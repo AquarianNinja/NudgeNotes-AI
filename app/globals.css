@@ -1,0 +1,314 @@
+@import "tailwindcss";
+
+/* Theme switching: data-theme="light" | "dark" on <html>; "system" leaves it unset and follows the OS. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * Design tokens (T-14.1, UI_DESIGN_SPECIFICATION.md §4). Light "Notetaker" + dark "Local AI" palettes.
+ * Text and interactive colours are tuned for WCAG 2.2 AA (4.5:1 body text); the original spec hues
+ * are kept for fills/decoration.
+ */
+:root {
+  --canvas: #f7f7f3;
+  --surface: #ffffff;
+  --surface-2: #f3f2ee;
+  --surface-3: #ecebe6;
+  --fg: #272427;
+  --fg-2: #625d65;
+  --fg-3: #6b666e; /* AA ≥4.5:1 on canvas, surfaces and soft accents */
+  --divider: #e6e4e3;
+  --divider-strong: #d6d3d1;
+  --rose: #f8e6e9;
+  --mint: #e6f1eb;
+  --lavender: #ece8f6;
+  --sky: #e5edfb;
+  --sand: #f6eedd;
+  --action: #282628;
+  --on-action: #ffffff;
+  --accent: #2f6fe0;
+  --accent-fg: #2459c2;
+  --on-accent: #ffffff;
+  --accent-soft: #e5edfb;
+  --recording: #4a917e;
+  --recording-fg: #3b7a69;
+  --on-recording: #ffffff;
+  --recording-soft: #e6f1eb;
+  --danger: #c23f47;
+  --danger-fg: #b3373f;
+  --danger-soft: #f8e6e9;
+  --warning: #85590c;
+  --warning-soft: #f6eedd;
+  --success: #2a6e47;
+  --success-soft: #e6f1eb;
+  --purple: #8a3fa3;
+  --purple-soft: #f1e6f5;
+  --focus: #2f6fe0;
+  --shadow-soft: 0 16px 42px rgba(30, 25, 30, 0.06);
+  --overlay: rgba(25, 22, 25, 0.38);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --canvas: #1c1c1e;
+    --surface: #2c2c2e;
+    --surface-2: #343436;
+    --surface-3: #3c3c3f;
+    --fg: #ffffff;
+    --fg-2: #b3b0b6;
+    --fg-3: #a5a2a8;
+    --divider: #484548;
+    --divider-strong: #5a575a;
+    --rose: #3a2b30;
+    --mint: #233229;
+    --lavender: #322b3c;
+    --sky: #26304a;
+    --sand: #3a3324;
+    --action: #f2f2f4;
+    --on-action: #1c1c1e;
+    --accent: #2f6fe0;
+    --accent-fg: #8fb4ff;
+    --on-accent: #ffffff;
+    --accent-soft: #26304a;
+    --recording: #55c56d;
+    --recording-fg: #6fd685;
+    --on-recording: #0f2a1a;
+    --recording-soft: #233229;
+    --danger: #c23f47;
+    --danger-fg: #ff8a8c;
+    --danger-soft: #3a2b30;
+    --warning: #e9d253;
+    --warning-soft: #3a3324;
+    --success: #55c56d;
+    --success-soft: #233229;
+    --purple: #d08be6;
+    --purple-soft: #322b3c;
+    --focus: #8fb4ff;
+    --shadow-soft: 0 16px 42px rgba(0, 0, 0, 0.3);
+    --overlay: rgba(0, 0, 0, 0.55);
+    color-scheme: dark;
+  }
+}
+
+[data-theme="dark"] {
+  --canvas: #1c1c1e;
+  --surface: #2c2c2e;
+  --surface-2: #343436;
+  --surface-3: #3c3c3f;
+  --fg: #ffffff;
+  --fg-2: #b3b0b6;
+  --fg-3: #a5a2a8;
+  --divider: #484548;
+  --divider-strong: #5a575a;
+  --rose: #3a2b30;
+  --mint: #233229;
+  --lavender: #322b3c;
+  --sky: #26304a;
+  --sand: #3a3324;
+  --action: #f2f2f4;
+  --on-action: #1c1c1e;
+  --accent: #2f6fe0;
+  --accent-fg: #8fb4ff;
+  --on-accent: #ffffff;
+  --accent-soft: #26304a;
+  --recording: #55c56d;
+  --recording-fg: #6fd685;
+  --on-recording: #0f2a1a;
+  --recording-soft: #233229;
+  --danger: #c23f47;
+  --danger-fg: #ff8a8c;
+  --danger-soft: #3a2b30;
+  --warning: #e9d253;
+  --warning-soft: #3a3324;
+  --success: #55c56d;
+  --success-soft: #233229;
+  --purple: #d08be6;
+  --purple-soft: #322b3c;
+  --focus: #8fb4ff;
+  --shadow-soft: 0 16px 42px rgba(0, 0, 0, 0.3);
+  --overlay: rgba(0, 0, 0, 0.55);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-fg-3: var(--fg-3);
+  --color-divider: var(--divider);
+  --color-divider-strong: var(--divider-strong);
+  --color-rose: var(--rose);
+  --color-mint: var(--mint);
+  --color-lavender: var(--lavender);
+  --color-sky: var(--sky);
+  --color-sand: var(--sand);
+  --color-action: var(--action);
+  --color-on-action: var(--on-action);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-recording: var(--recording);
+  --color-recording-fg: var(--recording-fg);
+  --color-on-recording: var(--on-recording);
+  --color-recording-soft: var(--recording-soft);
+  --color-danger: var(--danger);
+  --color-danger-fg: var(--danger-fg);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-purple: var(--purple);
+  --color-purple-soft: var(--purple-soft);
+  --color-focus: var(--focus);
+  --color-overlay: var(--overlay);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Arial, sans-serif;
+  --font-serif: "New York", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+
+  --radius-card: 20px;
+  --radius-sheet: 28px;
+  --shadow-soft: var(--shadow-soft);
+  --ease-calm: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html {
+  background: var(--canvas);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--fg);
+  min-height: 100dvh;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Ivory field with weak pink and mint radial gradients (light); soft lilac haze (dark). */
+.canvas-field {
+  background-color: var(--canvas);
+  background-image:
+    radial-gradient(1100px 520px at 0% -10%, color-mix(in srgb, var(--rose) 70%, transparent), transparent 60%),
+    radial-gradient(900px 480px at 100% 0%, color-mix(in srgb, var(--mint) 70%, transparent), transparent 60%);
+  background-attachment: fixed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.label-caps {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--divider-strong);
+  border-radius: 999px;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.recording-dot {
+  animation: pulse-dot 1.4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface-3) 50%, var(--surface-2) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
+  border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Rendered markdown (notes, summaries). */
+.prose-notes h1,
+.prose-notes h2 {
+  font-size: 1.05rem;
+  font-weight: 650;
+  margin: 1.25rem 0 0.5rem;
+}
+.prose-notes h3 {
+  font-size: 0.95rem;
+  font-weight: 650;
+  margin: 1rem 0 0.4rem;
+}
+.prose-notes p {
+  margin: 0.4rem 0;
+}
+.prose-notes ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin: 0.4rem 0;
+}
+.prose-notes ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+  margin: 0.4rem 0;
+}
+.prose-notes li {
+  margin: 0.2rem 0;
+}
+.prose-notes a {
+  color: var(--accent-fg);
+  text-decoration: underline;
+}
+.prose-notes code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--surface-2);
+  padding: 0.1rem 0.3rem;
+  border-radius: 6px;
+}

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="t d">
+  <title id="t">Nudge Notes</title>
+  <desc id="d">Accurate transcripts, honest notes, private by default.</desc>
+  <defs>
+    <radialGradient id="rose" cx="12%" cy="0%" r="70%">
+      <stop offset="0" stop-color="#F8E6E9"/>
+      <stop offset="1" stop-color="#F8E6E9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mint" cx="92%" cy="100%" r="70%">
+      <stop offset="0" stop-color="#E6F1EB"/>
+      <stop offset="1" stop-color="#E6F1EB" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4A917E"/>
+      <stop offset="1" stop-color="#3B7A69"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="360" rx="28" fill="#F7F7F3"/>
+  <rect width="1280" height="360" rx="28" fill="url(#rose)"/>
+  <rect width="1280" height="360" rx="28" fill="url(#mint)"/>
+  <rect x="0.5" y="0.5" width="1279" height="359" rx="27.5" fill="none" stroke="#E6E4E3"/>
+
+  <!-- Logo mark -->
+  <circle cx="118" cy="138" r="38" fill="#282628"/>
+  <circle cx="118" cy="138" r="13" fill="#4A917E"/>
+
+  <text x="180" y="160" font-family="Georgia, 'New York', 'Times New Roman', serif" font-size="68" font-weight="700" fill="#272427" letter-spacing="-1">Nudge Notes</text>
+  <text x="82" y="228" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="27" fill="#625D65">Accurate transcripts, honest notes, private by default.</text>
+
+  <!-- Capability pills -->
+  <g font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="600">
+    <rect x="82" y="262" width="118" height="40" rx="20" fill="#FFFFFF" stroke="#E6E4E3"/>
+    <text x="141" y="288" text-anchor="middle" fill="#272427">Record</text>
+    <rect x="212" y="262" width="140" height="40" rx="20" fill="#FFFFFF" stroke="#E6E4E3"/>
+    <text x="282" y="288" text-anchor="middle" fill="#272427">Transcribe</text>
+    <rect x="364" y="262" width="154" height="40" rx="20" fill="#FFFFFF" stroke="#E6E4E3"/>
+    <text x="441" y="288" text-anchor="middle" fill="#272427">Understand</text>
+    <rect x="530" y="262" width="166" height="40" rx="20" fill="#282628"/>
+    <text x="613" y="288" text-anchor="middle" fill="#FFFFFF">Share safely</text>
+  </g>
+
+  <!-- Waveform -->
+  <g fill="url(#bar)">
+    <rect x="842" y="166" width="10" height="28" rx="5"/>
+    <rect x="866" y="140" width="10" height="80" rx="5"/>
+    <rect x="890" y="112" width="10" height="136" rx="5"/>
+    <rect x="914" y="150" width="10" height="60" rx="5"/>
+    <rect x="938" y="96" width="10" height="168" rx="5"/>
+    <rect x="962" y="128" width="10" height="104" rx="5"/>
+    <rect x="986" y="84" width="10" height="192" rx="5"/>
+    <rect x="1010" y="120" width="10" height="120" rx="5"/>
+    <rect x="1034" y="146" width="10" height="68" rx="5"/>
+    <rect x="1058" y="104" width="10" height="152" rx="5"/>
+    <rect x="1082" y="136" width="10" height="88" rx="5"/>
+    <rect x="1106" y="158" width="10" height="44" rx="5"/>
+    <rect x="1130" y="124" width="10" height="112" rx="5"/>
+    <rect x="1154" y="168" width="10" height="24" rx="5"/>
+  </g>
+</svg>

@@ -1,0 +1,5 @@
+{
+  "APP01-F053": "Native iPhone keyboard extension — not buildable in the web build. Smart spacing (APP01-F038) is used by web dictation.",
+  "APP16-F001": "Desktop app meeting detection — not buildable in the web build. Web shows calendar events starting soon instead.",
+  "APP07-F002": "Desktop window participant names — not buildable on the web. The naming-precedence slot exists in the identity resolver; bot participant names fill the same source."
+}
