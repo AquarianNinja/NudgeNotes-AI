@@ -32,3 +32,9 @@ look right in both schemes.
 
 Done when `./build.sh test` passes, every snapshot page renders in light and
 dark, and the story's acceptance lines are checked in `docs/STORIES.md`.
+
+## Design rules
+
+`docs/DESIGN-SYSTEM.md`. Use its tokens; never raw colors, radii, or
+durations (`Theme`, `Grid`, `Radius`, `Motion` in `NudgeNotes/UI/Theme.swift`
+mirror the prototype's CSS tokens).

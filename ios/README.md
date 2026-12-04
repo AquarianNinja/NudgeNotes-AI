@@ -35,11 +35,20 @@ cd ios
 ./build.sh snap    # render every page in light and dark into build/snapshots
 ```
 
+## Design system
+
+`docs/DESIGN-SYSTEM.md` defines the tokens (accent, surfaces, color, radius,
+spacing, type, motion, component and wording rules) following BAMA's
+design-system skill. The browser prototype mirrors them in its `:root` block;
+SwiftUI mirrors them in `Theme.swift` (`Theme`, `Grid`, `Radius`, `Motion`).
+
 ## Browser prototype
 
 `ios/prototype/index.html` is a self-contained, no-dependency preview of the
-same screens (6 tabs + Processing, Recovery, Search and Import) that runs in
-any browser — useful for reviewing flows without a Mac.
+same screens (7 tabs including Team Chat, plus Processing, Recovery, Search
+and Import) that runs in any browser — useful for reviewing flows without a
+Mac. It renders inside an iPhone shell (Dynamic Island, status bar, home
+indicator) using the design tokens above.
 
 ## What version one does
 

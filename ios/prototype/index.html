@@ -6,51 +6,74 @@
 <title>Nudge Notes — iPhone prototype (wave 2)</title>
 <style>
 :root{
-  --bg:#eef1f2; --card:#ffffff; --ink:#0e1b1e; --mut:#5d6f74; --line:#e1e8ea;
-  --acc:#009494; --accd:#0b6f6f; --danger:#c43d3d; --warn:#b07a12; --ok:#2f8a4c; --info:#3b6ea5;
-  --chip:#e6f2f2; --soft:#f5f8f8; --shadow:0 18px 50px rgba(10,30,40,.18);
+  --bg:#eef1f2; --card:#ffffff; --elev:#ffffff; --ink:#0e1b1e; --ink2:#33454b; --mut:#5d6f74;
+  --line:#e1e8ea; --hairline:rgba(14,27,30,.10);
+  --acc:#009494; --accd:#0b6f6f; --accsoft:rgba(0,148,148,.10);
+  --danger:#c43d3d; --warn:#b07a12; --ok:#2f8a4c; --info:#3b6ea5;
+  --chip:#e6f2f2; --soft:#f5f8f8;
+  --r-xs:6px; --r-sm:8px; --r-row:10px; --r-md:12px; --r-lg:18px; --r-xl:26px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:28px;
+  --dur-quick:120ms; --dur-ui:220ms; --dur-appear:320ms; --ease:cubic-bezier(.2,.7,.3,1);
+  --shadow:0 18px 50px rgba(10,30,40,.20);
+  --shadow-card:0 1px 2px rgba(10,30,40,.05),0 8px 24px rgba(10,30,40,.07);
 }
 body.dark{
-  --bg:#0a1315; --card:#142126; --ink:#e9f1f2; --mut:#93a8ae; --line:#24363d;
-  --acc:#35bdbd; --accd:#7bd6d6; --danger:#e06b6b; --warn:#d9a04a; --ok:#5cb87b; --info:#6fa3d8;
-  --chip:#173430; --soft:#101d21; --shadow:0 18px 50px rgba(0,0,0,.55);
+  --bg:#0a1315; --card:#142126; --elev:#1b2c32; --ink:#e9f1f2; --ink2:#c3d3d8; --mut:#93a8ae;
+  --line:#24363d; --hairline:rgba(233,241,242,.10);
+  --acc:#35bdbd; --accd:#7bd6d6; --accsoft:rgba(53,189,189,.14);
+  --danger:#e06b6b; --warn:#d9a04a; --ok:#5cb87b; --info:#6fa3d8;
+  --chip:#173430; --soft:#101d21;
+  --shadow:0 18px 50px rgba(0,0,0,.55);
+  --shadow-card:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
 }
 *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent}
 body{font-family:-apple-system,"SF Pro Text",system-ui,Segoe UI,Roboto,sans-serif; background:#1a2226; color:var(--ink)}
 .stage{display:flex; gap:34px; justify-content:center; align-items:flex-start; padding:34px 20px 60px; flex-wrap:wrap}
 .phone{position:relative; width:392px; height:832px; background:var(--bg); border-radius:52px; box-shadow:var(--shadow); border:10px solid #0d1214; overflow:hidden; flex:none}
-.notch{position:absolute; top:0; left:50%; transform:translateX(-50%); width:150px; height:30px; background:#0d1214; border-radius:0 0 20px 20px; z-index:40}
-.screen{position:absolute; inset:0; top:34px; bottom:86px; overflow-y:auto; padding:10px 14px 18px; scrollbar-width:none}
+.island{position:absolute; top:12px; left:50%; transform:translateX(-50%); width:122px; height:34px; background:#0d1214; border-radius:var(--r-xl); z-index:42}
+.statusbar{position:absolute; top:0; left:0; right:0; height:54px; z-index:41; display:flex; align-items:flex-end; justify-content:space-between; padding:0 30px 6px; font-size:14px; font-weight:700; color:var(--ink); pointer-events:none; font-variant-numeric:tabular-nums}
+.statusbar .sig{font-size:12px; letter-spacing:2px}
+.homebar{position:absolute; bottom:8px; left:50%; transform:translateX(-50%); width:130px; height:5px; border-radius:3px; background:var(--hairline); z-index:43}
+.screen{position:absolute; inset:0; top:54px; bottom:88px; overflow-y:auto; padding:var(--s2) var(--s4) var(--s5); scrollbar-width:none; transition:opacity var(--dur-ui) var(--ease), transform var(--dur-ui) var(--ease)}
 .screen::-webkit-scrollbar{display:none}
 .tabbar{position:absolute; left:0; right:0; bottom:0; height:86px; background:var(--card); border-top:1px solid var(--line); display:flex; z-index:30; padding-bottom:16px}
-.tabbar button{flex:1; background:none; border:0; color:var(--mut); font-size:10px; font-weight:600; display:flex; flex-direction:column; align-items:center; gap:3px; padding-top:9px; cursor:pointer}
-.tabbar button .ic{font-size:21px}
+.tabbar button{flex:1; background:none; border:0; color:var(--mut); font-size:10px; font-weight:600; display:flex; flex-direction:column; align-items:center; gap:3px; padding-top:10px; cursor:pointer; border-radius:var(--r-row); transition:color var(--dur-quick)}
+.tabbar button:active{transform:scale(.94)}
+.tabbar button .ic{font-size:21px; transition:transform var(--dur-quick) var(--ease)}
 .tabbar button.on{color:var(--acc)}
+.tabbar button.on .ic{transform:translateY(-1px) scale(1.06)}
 .side{max-width:330px; color:#dfe9ec; padding-top:8px}
 .side h1{font-size:20px; margin-bottom:8px}
 .side p{font-size:13px; line-height:1.55; color:#aebfc5; margin-bottom:10px}
 .side .pill{display:inline-block; background:#223036; color:#9fd8d8; border-radius:20px; padding:4px 12px; font-size:11px; font-weight:600; margin-bottom:14px}
 .side button{background:#223036; color:#e6f1f2; border:1px solid #35474e; border-radius:12px; padding:9px 14px; font-size:13px; font-weight:600; cursor:pointer; margin-right:8px; margin-bottom:8px}
 h2.sect{font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--mut); margin:18px 2px 8px}
-.card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px; margin-bottom:10px}
-.card.tap{cursor:pointer; transition:transform .08s}
+.card{background:var(--card); border:1px solid var(--hairline); border-radius:var(--r-lg); padding:14px; margin-bottom:10px; box-shadow:var(--shadow-card)}
+.card.tap{cursor:pointer; transition:transform var(--dur-quick) var(--ease), box-shadow var(--dur-quick)}
+.card.tap:hover{box-shadow:0 2px 4px rgba(10,30,40,.08),0 12px 32px rgba(10,30,40,.12)}
 .card.tap:active{transform:scale(.985)}
 .row{display:flex; align-items:center; gap:10px}
 .grow{flex:1; min-width:0}
-.tt{font-size:15px; font-weight:700; line-height:1.3}
-.sub{font-size:12px; color:var(--mut); margin-top:3px; line-height:1.4}
+.tt{font-size:15px; font-weight:700; line-height:1.3; letter-spacing:-.01em; color:var(--ink)}
+.sub{font-size:12.5px; color:var(--mut); margin-top:3px; line-height:1.45}
 .badge{display:inline-block; font-size:10px; font-weight:700; padding:3px 8px; border-radius:20px; white-space:nowrap}
 .b-ok{background:rgba(47,138,76,.14); color:var(--ok)} .b-warn{background:rgba(176,122,18,.15); color:var(--warn)}
 .b-bad{background:rgba(196,61,61,.13); color:var(--danger)} .b-info{background:rgba(59,110,165,.14); color:var(--info)}
 .b-mut{background:var(--soft); color:var(--mut)} .b-acc{background:var(--chip); color:var(--accd)}
-.btn{background:var(--acc); color:#fff; border:0; border-radius:13px; padding:11px 16px; font-size:14px; font-weight:700; cursor:pointer; width:100%}
+.btn{background:var(--acc); color:#fff; border:0; border-radius:var(--r-md); padding:12px 16px; font-size:14px; font-weight:700; cursor:pointer; width:100%; transition:transform var(--dur-quick) var(--ease), filter var(--dur-quick)}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:scale(.98)}
 .btn.sec{background:var(--soft); color:var(--ink); border:1px solid var(--line)}
+.btn.sec:hover{filter:none; background:var(--line)}
 .btn.dan{background:var(--danger); color:#fff}
-.btn.sm{width:auto; padding:7px 13px; font-size:12.5px; border-radius:10px}
-.btn:disabled{opacity:.45}
-.topbar{display:flex; align-items:center; gap:10px; padding:4px 0 10px}
-.topbar .bk{background:var(--card); border:1px solid var(--line); color:var(--ink); width:34px; height:34px; border-radius:12px; font-size:16px; cursor:pointer; flex:none}
-.topbar h1{font-size:17px; flex:1; line-height:1.2}
+.btn.ghost{background:none; color:var(--accd); border:0}
+.btn.sm{width:auto; padding:8px 14px; font-size:12.5px; border-radius:var(--r-sm)}
+.btn:disabled{opacity:.4; pointer-events:none}
+.topbar{display:flex; align-items:center; gap:10px; padding:6px 0 10px; position:sticky; top:calc(-1 * var(--s2)); z-index:20; background:linear-gradient(var(--bg) 82%,transparent)}
+.topbar .bk{background:var(--card); border:1px solid var(--hairline); color:var(--acc); width:36px; height:36px; border-radius:var(--r-md); font-size:18px; cursor:pointer; flex:none; box-shadow:var(--shadow-card); transition:transform var(--dur-quick)}
+.topbar .bk:active{transform:scale(.92)}
+.topbar h1{font-size:22px; font-weight:800; letter-spacing:-.02em; flex:1; line-height:1.15; color:var(--ink)}
+.topbar .trail{display:flex; gap:8px}
 .hero{background:linear-gradient(135deg,var(--acc),var(--accd)); color:#fff; border-radius:20px; padding:18px 16px; margin-bottom:12px}
 .hero .tt{color:#fff; font-size:18px}
 .hero .sub{color:rgba(255,255,255,.82)}
@@ -59,8 +82,8 @@ h2.sect{font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:va
 .prog{height:6px; background:var(--soft); border-radius:6px; overflow:hidden; margin-top:9px}
 .prog i{display:block; height:100%; background:var(--acc); border-radius:6px; transition:width .4s}
 .seg{display:flex; background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:3px; margin-bottom:10px}
-.seg button{flex:1; border:0; background:none; color:var(--mut); font-size:12.5px; font-weight:700; padding:8px 4px; border-radius:9px; cursor:pointer}
-.seg button.on{background:var(--card); color:var(--ink); box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.seg button{flex:1; border:0; background:none; color:var(--mut); font-size:12.5px; font-weight:700; padding:8px 4px; border-radius:9px; cursor:pointer; transition:color var(--dur-quick), background var(--dur-quick)}
+.seg button.on{background:var(--card); color:var(--ink); box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .chiprow{display:flex; gap:7px; flex-wrap:wrap; margin-bottom:10px}
 .chip{font-size:11.5px; font-weight:700; padding:6px 12px; border-radius:20px; background:var(--card); border:1px solid var(--line); color:var(--mut); cursor:pointer}
 .chip.on{background:var(--chip); color:var(--accd); border-color:var(--accd)}
@@ -92,14 +115,23 @@ textarea{resize:vertical; min-height:52px; line-height:1.45}
 .r-stop{background:var(--danger)} .r-pause{background:var(--warn); width:58px; height:58px; font-size:20px}
 .r-mini{background:var(--card); color:var(--ink); border:1px solid var(--line); width:58px; height:58px; font-size:19px}
 .sheetbg{position:absolute; inset:0; background:rgba(6,16,18,.45); z-index:50; display:flex; align-items:flex-end}
-.sheet{background:var(--card); width:100%; border-radius:22px 22px 0 0; padding:16px 16px 26px; max-height:78%; overflow-y:auto; animation:up .22s}
-@keyframes up{from{transform:translateY(40px); opacity:.4}to{transform:none; opacity:1}}
+.sheetbg{position:absolute; inset:0; background:rgba(6,16,18,.45); z-index:50; display:flex; align-items:flex-end; backdrop-filter:blur(2px)}
+.sheet{background:var(--card); width:100%; border-radius:var(--r-xl) var(--r-xl) 0 0; padding:16px 16px 30px; max-height:80%; overflow-y:auto; animation:up var(--dur-ui) var(--ease); box-shadow:0 -10px 40px rgba(0,0,0,.2)}
+@keyframes up{from{transform:translateY(48px); opacity:.5}to{transform:none; opacity:1}}
 .sheet h3{font-size:16px; margin-bottom:4px}
 .sheet .sub{margin-bottom:12px}
 .grab{width:38px; height:4px; background:var(--line); border-radius:4px; margin:0 auto 12px}
 .toast{position:absolute; left:50%; bottom:104px; transform:translateX(-50%); background:#0d1214; color:#fff; font-size:12.5px; font-weight:600; padding:9px 16px; border-radius:20px; z-index:60; opacity:0; transition:opacity .25s; pointer-events:none; white-space:nowrap}
 .toast.show{opacity:.95}
-.list-empty{font-size:12.5px; color:var(--mut); background:var(--soft); border:1px dashed var(--line); border-radius:14px; padding:14px; text-align:center}
+.list-empty{font-size:12.5px; color:var(--mut); background:var(--soft); border:1px dashed var(--line); border-radius:var(--r-lg); padding:14px; text-align:center}
+.empty{text-align:center; padding:34px var(--s4) 26px; color:var(--mut)}
+.empty .eic{width:56px; height:56px; margin:0 auto 12px; border-radius:50%; background:var(--accsoft); display:flex; align-items:center; justify-content:center; font-size:24px}
+.empty .ett{font-size:15px; font-weight:700; color:var(--ink); margin-bottom:4px}
+.empty .esb{font-size:12.5px; line-height:1.5; margin-bottom:14px}
+.page-enter{animation:pagein var(--dur-ui) var(--ease)}
+@keyframes pagein{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+:focus-visible{outline:2px solid var(--acc); outline-offset:2px; border-radius:var(--r-xs)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important; transition:none!important}}
 .kv{font-size:12px; color:var(--mut); line-height:1.5}
 .note-sec{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:11px 13px; margin-bottom:8px}
 .note-sec h4{font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--acc); margin-bottom:5px}
@@ -125,11 +157,13 @@ textarea{resize:vertical; min-height:52px; line-height:1.45}
 <body>
 <div class="stage">
   <div class="phone">
-    <div class="notch"></div>
-    <div id="screen" class="screen"></div>
-    <nav class="tabbar" id="tabbar"></nav>
+    <div class="island"></div>
+    <div class="statusbar" aria-hidden="true"><span id="sbTime">9:41</span><span class="sig">●●●⌁ ▮</span></div>
+    <div id="screen" class="screen" role="main"></div>
+    <nav class="tabbar" id="tabbar" aria-label="Main tabs"></nav>
     <div id="sheetwrap"></div>
-    <div id="toast" class="toast"></div>
+    <div id="toast" class="toast" role="status"></div>
+    <div class="homebar" aria-hidden="true"></div>
   </div>
   <div class="side">
     <span class="pill">Wave 2 · matches SwiftUI app</span>
@@ -286,10 +320,18 @@ const BUDGETS=['Pro plan','Your API key (BYOK)','Approved workspace budget'];
 function render(){
  const p=view.page||view.tab;
  (PAGES[p]||renderHome)();
+ const screen=$('#screen');
+ screen.classList.remove('page-enter');void screen.offsetWidth;screen.classList.add('page-enter');
  const tabs=[['home','Home','⌂'],['library','Library','☰'],['record','Record','●'],['actions','Actions','✓'],['chat','Chat','💬'],['diary','Diary','✎'],['settings','Settings','⚙']];
- $('#tabbar').innerHTML=tabs.map(t=>'<button class="'+(view.tab===t[0]&&!view.page?'on':'')+'" onclick="setTab(\''+t[0]+'\')"><span class="ic">'+t[2]+'</span>'+t[1]+'</button>').join('');
+ $('#tabbar').innerHTML=tabs.map(t=>'<button class="'+(view.tab===t[0]&&!view.page?'on':'')+'" aria-label="'+t[1]+' tab" onclick="setTab(\''+t[0]+'\')"><span class="ic">'+t[2]+'</span>'+t[1]+'</button>').join('');
 }
-function topbar(title,backTo){return '<div class="topbar"><button class="bk" onclick="go(\''+(backTo||'home')+'\')">‹</button><h1>'+esc(title)+'</h1></div>';}
+function emptyState(icon,title,sub,action){
+ return '<div class="empty"><div class="eic">'+icon+'</div><div class="ett">'+esc(title)+'</div><div class="esb">'+esc(sub)+'</div>'+(action||'')+'</div>';
+}
+setInterval(()=>{const el=document.getElementById('sbTime');if(el)el.textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});},15000);
+function topbar(title,backTo,trailing){
+ return '<div class="topbar"><button class="bk" aria-label="Back" title="Back" onclick="go(\''+(backTo||'home')+'\')">‹</button><h1>'+esc(title)+'</h1>'+(trailing?'<div class="trail">'+trailing+'</div>':'')+'</div>';
+}
 function meetingCard(m){
  return '<div class="card tap" onclick="go(\'detail\',\''+m.id+'\')"><div class="row"><span style="font-size:18px">'+srcIcon(m.source)+'</span>'+
   '<div class="grow"><div class="tt">'+esc(m.title)+'</div><div class="sub">'+esc(m.date)+' · '+esc(m.dur)+'</div></div>'+
@@ -322,7 +364,7 @@ function renderLibrary(){
  h+='<div class="chiprow">'+['all','recorded','watch','imported'].map(s=>'<button class="chip '+(view.src===s?'on':'')+'" onclick="view.src=\''+s+'\';render()">'+
   (s==='all'?'All':srcName(s))+'</button>').join('')+'</div>';
  let f=live.filter(m=>view.src==='all'||m.source===view.src);
- h+=f.length?f.map(meetingCard).join(''):'<div class="list-empty">No '+esc(view.src)+' meetings yet.</div>';
+ h+=f.length?f.map(meetingCard).join(''):emptyState('🎙','No meetings here yet','Record a meeting or import a file — everything stays on this iPhone.','<button class="btn sm" onclick="setTab(\'record\')">Start recording</button>');
  h+='<div class="card" style="margin-top:14px"><div class="row"><div class="grow"><div class="tt" style="font-size:13.5px">Import audio or video</div><div class="sub">Files stay local until processing</div></div>'+
   '<button class="btn sm" onclick="go(\'import\')">Import</button></div></div>';
  $('#screen').innerHTML=h;
@@ -448,7 +490,7 @@ function renderDetail(){
  if(m.bookmarks.length)h+='<h2 class="sect">Bookmarks</h2><div class="card">'+m.bookmarks.map(b=>'<div class="row"><span>🔖</span><div class="grow"><div class="tt" style="font-size:13px">'+esc(b.label)+'</div></div><span class="badge b-mut">'+esc(b.at)+'</span></div>').join('')+'</div>';
  if(m.photos.length)h+='<h2 class="sect">Photo moments</h2>'+m.photos.map(p=>'<div class="photo-card"><div class="ph"></div><div class="grow"><div class="tt" style="font-size:13px">'+esc(p.label)+'</div><div class="sub">'+esc(p.when)+'</div></div></div>').join('');
  h+='<h2 class="sect">Actions</h2><div class="card"><button class="btn sec sm" onclick="setTab(\'actions\')">Open Action Center</button></div>';
- h+='<div style="height:14px"></div><button class="btn dan" onclick="openDiscard()">Discard meeting</button>';
+ h+='<div style="height:14px"></div><button class="btn dan" onclick="openDiscard()">Discard…</button>';
  h+='<div class="sub" style="text-align:center;margin-top:12px">Discarded meetings stay recoverable until deleted.</div>';
  $('#screen').innerHTML=h;
 }
@@ -467,7 +509,7 @@ function detailMenu(){
  openSheet('<h3>Meeting</h3>'+
   [['openTitleRename()','✎ Rename meeting'],['view.editing=!view.editing;render()','⌨ Edit transcript'],
    ['openVersions()','🕘 Transcript versions'],['openTemplates()','📋 Apply note template'],
-   ['openExport()','⇪ Export notes'],['openShare()','↗ Share'],['openReplacements()','⇄ Clean-up rules']]
+   ['openExport()','⇪ Export…'],['openShare()','↗ Share…'],['openReplacements()','⇄ Clean-up rules']]
   .map(x=>'<div class="setrow" style="cursor:pointer" onclick="closeSheet();'+x[0]+'"><div class="tt">'+x[1]+'</div></div>').join('')+
   '<div class="setrow" style="cursor:pointer" onclick="closeSheet();openDiscard()"><div class="tt" style="color:var(--danger)">🗑 Discard meeting</div></div>');
 }
@@ -529,7 +571,7 @@ function openExport(){
   '<div class="seg">'+[['md','Markdown'],['txt','Plain text'],['json','JSON']].map(f=>'<button class="'+(view.exp.format===f[0]?'on':'')+'" onclick="view.exp.format=\''+f[0]+'\';openExportRefresh()">'+f[1]+'</button>').join('')+'</div>'+
   '<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">Include Key moments</div></div><label class="sw"><input type="checkbox" id="expKM" '+(view.exp.km?'checked':'')+' onchange="view.exp.km=this.checked"><i></i></label></div>'+
   '<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">Include My Thoughts</div><div class="sub">Off by default — never auto-shared</div></div><label class="sw"><input type="checkbox" id="expTH" onchange="view.exp.th=this.checked"><i></i></label></div>'+
-  '<div style="height:12px"></div><button class="btn" onclick="copyAll()">Copy all</button>');
+  '<div style="height:12px"></div><button class="btn" onclick="copyAll()">Copy Meeting</button>');
 }
 function openExportRefresh(){const km=document.getElementById('expKM'),th=document.getElementById('expTH');openExport();document.getElementById('expKM').checked=km?km.checked:view.exp.km;document.getElementById('expTH').checked=th?th.checked:view.exp.th;}
 function buildMarkdown(){
@@ -554,7 +596,7 @@ function openShare(){
   '<h2 class="sect" style="margin-top:14px">Link visibility</h2>'+
   '<div class="seg2">'+[['summary','Summary only'],['notes','Notes'],['full','Full meeting']].map(l=>'<button class="'+(state.linkVisibility===l[0]?'on':'')+'" onclick="state.linkVisibility=\''+l[0]+'\';openShareRefresh()">'+l[1]+'</button>').join('')+'</div>'+
   '<div class="sub" style="margin-top:8px">Public links show the summary only — transcripts and My Thoughts stay private (APP07-F032).</div>'+
-  '<div style="height:12px"></div><button class="btn" onclick="closeSheet();toast(\'Share sheet ready — parts as ticked\')">Share…</button>'+
+  '<div style="height:12px"></div><button class="btn" onclick="closeSheet();toast(\'Share sheet ready — parts as ticked\')">Share</button>'+
   '<div style="height:8px"></div><button class="btn sec" onclick="closeSheet();toast(\'Invite email drafted (summary link)\')">Invite by email</button>');
 }
 function openShareRefresh(){openShare();}
@@ -571,7 +613,7 @@ function renderActions(){
   h+='<div class="card"><div class="tt" style="font-size:12px;color:var(--acc);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">'+k[1]+' · '+list.length+'</div>'+
    list.map(actionCard).join('')+'</div>';
  });
- if(!any)h+='<div class="list-empty">No open actions. Extracted ones land here grouped by kind.</div>';
+ if(!any)h+=emptyState('✓','No open actions','Actions extracted from meetings land here, grouped by kind.','');
  h+='<div style="height:10px"></div><button class="btn sec sm" onclick="go(\'search\')">Search across meetings</button>';
  $('#screen').innerHTML=h;
 }
@@ -650,7 +692,12 @@ function renderRecovery(){
  $('#screen').innerHTML=h;
 }
 function recoverMeeting(id){const m=state.meetings.find(x=>x.id===id);m.discarded=false;m.badges=['Recovered'];render();toast('Restored to Library');}
-function deleteForever(id){state.meetings=state.meetings.filter(x=>x.id!==id);render();toast('Deleted permanently');}
+function deleteForever(id){
+ const m=state.meetings.find(x=>x.id===id);
+ openSheet('<h3>Delete “'+esc(m?m.title:'meeting')+'”?</h3><div class="sub">This cannot be undone. The audio and notes are removed from this iPhone.</div>'+
+  '<button class="btn dan" onclick="state.meetings=state.meetings.filter(x=>x.id!==\''+id+'\');closeSheet();render();toast(\'Deleted permanently\')">Delete</button>'+
+  '<div style="height:8px"></div><button class="btn sec" onclick="closeSheet()">Cancel</button>');
+}
 function renderSearch(){
  let h=topbar('Search','home');
  h+='<div class="seg">'+[['exact','Exact'],['approx','Approximate']].map(m=>'<button class="'+(state.searchMode===m[0]?'on':'')+'" onclick="state.searchMode=\''+m[0]+'\';render()">'+m[1]+'</button>').join('')+'</div>';
