@@ -62,3 +62,29 @@ Final: `python3 scripts/ui_checks.py --strict` → `ALL UI CHECKS PASS`;
 
 Out of scope (recorded, not done): SwiftUI screens (needs Mac `./build.sh snap`
 pass), `.r-mini` inline override on the diary favourite button.
+
+## Research pass — /ecc + /bama skills (round 2)
+
+Sources studied before touching the UI: **ECC** ([affaan-m/ECC](https://github.com/affaan-m/ECC),
+328 skills) — `frontend-design-direction`, `make-interfaces-feel-better`,
+`frontend-a11y`, `motion-foundations`, `liquid-glass-design`,
+`swiftui-patterns`, `design-system` (slop-audit mode); **BAMA** (21 skills) —
+`design/ux-design`, `design/design-kit`, `design/layout-grid`, `design/mac-design`.
+
+Already compliant (verified, no change needed): `-webkit-font-smoothing`,
+`tabular-numeric` status bar + timer, press-scale feedback on every control,
+motion tokens only (`--dur-*`), transform/opacity-only animation, reduced-motion
+kill switch, empty states with action buttons, glass chrome.
+
+Applied from the research:
+
+| Change | Source rule | Commit |
+|--------|-------------|--------|
+| `transition:all` ×3 → explicit property lists | make-interfaces-feel-better "never transition: all" | `f04bc86` |
+| `text-wrap: balance` on headings, `pretty` on supporting text | make-interfaces-feel-better text wrapping | `f04bc86` |
+| Destructive discard toast gains **Undo** (restores via Recovery) | BAMA ux-design "Done: feedback + Undo"; ECC design-direction success state | (this commit) |
+| `ui_checks.py` extended: transition:all = 0, text-wrap, Undo affordance | agentic loop: criteria must be re-runnable | (this commit) |
+
+Considered and not applied (recorded per minimalism): concentric-radius
+re-math (padding large → treat as separate surfaces), image outlines (no
+bitmap images), ECC motion-library tokens (prototype already tokenised).

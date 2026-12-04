@@ -103,6 +103,11 @@ def main():
     if not bal and strict:
         failures.append("no text-wrap:balance")
 
+    undo = 'function toast(t,act,fn)' in src and '.toast .tact' in src
+    print(f"{'PASS' if undo else 'FAIL'} destructive-action Undo affordance present")
+    if not undo:
+        failures.append("toast Undo affordance missing")
+
     print("\n== Result ==")
     if failures:
         print("FAILURES:", len(failures))
