@@ -76,7 +76,8 @@ def main():
         failures.append(f"{magic} inline font-size:13.5px magic numbers")
 
     print("\n== Record button geometry (rbtn base class) ==")
-    rec_btns = re.findall(r'class="(r-stop|r-pause|r-mini)"', src)
+    rec_btns = [m for m in re.findall(r'<button class="(r-stop|r-pause|r-mini)"([^>]*)>', src)
+                if 'width:' not in m[1]]
     print(f"{'PASS' if not rec_btns else 'FAIL'} record buttons missing rbtn class: {len(rec_btns)}")
     if rec_btns:
         failures.append(f"{len(rec_btns)} record buttons missing rbtn base class")

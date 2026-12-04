@@ -640,11 +640,11 @@ function renderRecord(){
    '<div class="timer">'+fmt(elapsed())+'</div><div class="silence"></div>'+
    '<div class="meter"><i style="height:'+(18+rec.meter*96)+'px"></i></div>'+
    '<div class="row" style="justify-content:center;gap:6px">'+
-    '<button class="r-mini" onclick="rec.bookmarks.push({at:fmt(elapsed()),label:\'Bookmark\'});haptic();toast(\'Bookmark added\')">🔖</button>'+
-    '<button class="r-pause" onclick="togglePause()">'+(rec.pausedMs?'▶':'⏸')+'</button>'+
-    '<button class="r-stop" onclick="stopRecording()">■</button>'+
-    '<button class="r-mini" onclick="rec.photos++;haptic();toast(\'Photo moment attached\')">📷</button>'+
-    '<button class="r-mini" onclick="openModelPicker()">⚙</button></div>'+
+    '<button class="rbtn r-mini" onclick="rec.bookmarks.push({at:fmt(elapsed()),label:\'Bookmark\'});haptic();toast(\'Bookmark added\')">🔖</button>'+
+    '<button class="rbtn r-pause" onclick="togglePause()">'+(rec.pausedMs?'▶':'⏸')+'</button>'+
+    '<button class="rbtn r-stop" onclick="stopRecording()">■</button>'+
+    '<button class="rbtn r-mini" onclick="rec.photos++;haptic();toast(\'Photo moment attached\')">📷</button>'+
+    '<button class="rbtn r-mini" onclick="openModelPicker()">⚙</button></div>'+
    '<div class="sub" style="margin-top:10px">'+rec.bookmarks.length+' bookmarks · '+rec.photos+' photo moments</div>'+
    '<div class="livebox">'+(rec.lines.length?rec.lines.map(l=>'<p><b>'+esc(l[0])+':</b> '+esc(l[1])+'</p>').join(''):'<p class="sub">Live transcript appears here…</p>')+'</div></div>';
   return;
