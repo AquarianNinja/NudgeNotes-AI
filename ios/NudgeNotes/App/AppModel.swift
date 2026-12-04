@@ -204,6 +204,71 @@ final class AppModel: ObservableObject {
         return lines.joined(separator: "\n")
     }
 
+    // MARK: Team Chat and NanoBots (UF-02 R1 core)
+
+    /// NanoBots respond only in DMs or when @mentioned in groups (UF-02).
+    static func botShouldRespond(isDirectMessage: Bool, mentionsBot: Bool) -> Bool {
+        isDirectMessage || mentionsBot
+    }
+
+    /// APP07-F033: 'internal' = same email domain.
+    static func isInternalContact(_ email: String, myEmail: String) -> Bool {
+        guard let mine = myEmail.split(separator: "@").last,
+              let theirs = email.split(separator: "@").last else { return false }
+        return mine.lowercased() == theirs.lowercased()
+    }
+
+    /// Audience rule: bots reveal only what everyone in the chat may see, so
+    /// personal note sections (and My Thoughts) are never part of a reply.
+    static func audienceSafeSummary(_ meeting: Meeting) -> String {
+        let personal = meeting.sortedNotes.filter { $0.isPersonal }
+        let shared = meeting.sortedNotes.filter { !$0.isPersonal }
+        if personal.isEmpty {
+            return shared.map { "\($0.heading): \($0.text)" }.joined(separator: " ")
+        }
+        let omitted = personal.map(\.heading).joined(separator: ", ")
+        let base = shared.map { "\($0.heading): \($0.text)" }.joined(separator: " ")
+        return "\(base) (Omitted: \(omitted) \u{2014} visible only to you)"
+    }
+
+    /// APP07-F032/F033: chat share card text; summary-only is the suggested part.
+    static func chatShareCard(_ meeting: Meeting, scope: String) -> String {
+        switch scope {
+        case "Notes":
+            let shared = meeting.sortedNotes.filter { !$0.isPersonal }
+            return shared.map { "\($0.heading): \($0.text)" }.joined(separator: " ")
+        case "Full meeting":
+            return meetingMarkdown(meeting, includeThoughts: false)
+        default:
+            return "\(meeting.title) \u{2014} shared as summary only. Full notes stay private until you change visibility."
+        }
+    }
+
+    /// UF-02: approving a bot proposal flows into APP01-F052 only.
+    @discardableResult
+    func approveBotProposal(_ message: ChatMessage, in conversation: ChatConversation, context: ModelContext) -> ActionItem? {
+        guard message.kind == .botProposal, message.approvalStatus == .waiting else { return nil }
+        message.approvalStatus = .approved
+        let action = ActionItem(
+            text: message.text,
+            kind: .action,
+            status: .needsReview,
+            meeting: conversation.linkedMeeting
+        )
+        context.insert(action)
+        return action
+    }
+
+    func declineBotProposal(_ message: ChatMessage) {
+        guard message.kind == .botProposal else { return }
+        message.approvalStatus = .declined
+    }
+
+    /// APP02-F005: free-text bot name up to 50 characters, no forced AI marker.
+    static func sanitiseBotName(_ raw: String) -> String {
+        String(raw.trimmingCharacters(in: .whitespacesAndNewlines).prefix(50))
+    }
+
     // MARK: Sample data
 
     /// Sample data for snapshots and first-run demo. Everything it creates is
@@ -311,6 +376,75 @@ final class AppModel: ObservableObject {
 
         context.insert(DictionaryEntry(term: "Parakeet", category: "Engineering", isLearned: true))
         context.insert(ReplacementRule(find: "nudge notes", replaceWith: "Nudge Notes"))
+        seedChatData(context: context, meeting: meeting)
         return meeting
+    }
+
+    /// UF-02 sample chats: a Meeting Room, a group, a DM, a bot proposal and a
+    /// pending invitation. Everything here is creatable in the app.
+    private func seedChatData(context: ModelContext, meeting: Meeting) {
+        let maya = ChatContact(name: "Maya", email: "maya@nudgenotes.app")
+        let tom = ChatContact(name: "Tom", email: "tom@nudgenotes.app")
+        context.insert(maya)
+        context.insert(tom)
+        context.insert(ChatInvitation(email: "ana@contractor.example", status: .pending))
+
+        let room = ChatConversation(kind: .room, title: "Product sync room", linkedMeeting: meeting)
+        room.unreadCount = 1
+        context.insert(room)
+        context.insert(ChatMessage(
+            kind: .system,
+            sender: .system,
+            senderName: "Meeting Room",
+            text: "Linked to \u{201C}Product sync\u{201D}. Summary-only sharing is suggested (APP07-F032).",
+            createdAt: Date().addingTimeInterval(-1_800),
+            conversation: room
+        ))
+        context.insert(ChatMessage(
+            sender: .contact,
+            senderName: "Maya",
+            text: "Dropping the revised pricing table here before Friday.",
+            createdAt: Date().addingTimeInterval(-900),
+            conversation: room
+        ))
+
+        let group = ChatConversation(kind: .group, title: "Launch crew")
+        context.insert(group)
+        context.insert(ChatMessage(
+            sender: .me,
+            senderName: "You",
+            text: "@SummaryBot catch me up on this thread",
+            createdAt: Date().addingTimeInterval(-600),
+            mentionsBot: true,
+            conversation: group
+        ))
+        context.insert(ChatMessage(
+            kind: .botProposal,
+            sender: .bot,
+            senderName: "ActionBot",
+            text: "Add \u{201C}Send revised pricing table\u{201D} to the Action Center",
+            createdAt: Date().addingTimeInterval(-480),
+            mentionsBot: true,
+            approvalStatus: .waiting,
+            conversation: group
+        ))
+
+        let dm = ChatConversation(kind: .dm, title: "Maya")
+        context.insert(dm)
+        context.insert(ChatMessage(
+            sender: .contact,
+            senderName: "Maya",
+            text: "Typing this offline \u{2014} will send when I have signal.",
+            createdAt: Date().addingTimeInterval(-3_600),
+            isDraft: true,
+            conversation: dm
+        ))
+        context.insert(ChatMessage(
+            sender: .me,
+            senderName: "You",
+            text: "Got it. I will hold the fencepost floor at twelve percent.",
+            createdAt: Date().addingTimeInterval(-3_500),
+            conversation: dm
+        ))
     }
 }

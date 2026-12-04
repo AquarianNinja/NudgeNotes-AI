@@ -108,6 +108,18 @@ textarea{resize:vertical; min-height:52px; line-height:1.45}
 .seg-line:last-child{border-bottom:0}
 .photo-card{display:flex; align-items:center; gap:10px; background:var(--soft); border-radius:12px; padding:10px 12px; margin-bottom:7px}
 .photo-card .ph{width:42px; height:42px; border-radius:10px; background:linear-gradient(135deg,#7fb9b9,#3f7d7d); flex:none}
+.msg{max-width:82%; margin-bottom:10px}
+.msg .who{font-size:10.5px; font-weight:700; color:var(--mut); margin:0 4px 3px; display:flex; gap:5px; align-items:center}
+.msg .bub{font-size:13px; line-height:1.45; padding:9px 11px; border-radius:14px; background:var(--card); border:1px solid var(--line)}
+.msg.me{margin-left:auto}
+.msg.me .bub{background:var(--chip); border-color:var(--accd)}
+.msg.bot .bub{border-style:dashed}
+.msg.sys{max-width:100%; text-align:center; font-size:10.5px; color:var(--mut); padding:4px 0}
+.sharecard{border-left:3px solid var(--acc); padding-left:9px}
+.roomhdr{background:var(--chip); border-radius:14px; padding:10px 12px; margin-bottom:10px; font-size:12px}
+.inputbar{display:flex; gap:8px; padding:8px 0 4px}
+.inputbar input{flex:1}
+.inputbar button{width:44px; height:44px; border-radius:50%; border:0; background:var(--acc); color:#fff; font-size:17px; cursor:pointer; flex:none}
 </style>
 </head>
 <body>
@@ -122,13 +134,13 @@ textarea{resize:vertical; min-height:52px; line-height:1.45}
   <div class="side">
     <span class="pill">Wave 2 · matches SwiftUI app</span>
     <h1>Nudge Notes — iPhone prototype</h1>
-    <p>Interactive preview of the native app in <b>ios/</b>. 6 tabs plus Processing, Recovery, Search and Import pages, driven by the recorded decisions in <b>MASTER_PRODUCT_DECISIONS v-4.0.md</b>.</p>
+    <p>Interactive preview of the native app in <b>ios/</b>. 7 tabs including Team Chat with NanoBots (UF-02 wave 3), plus Processing, Recovery, Search and Import pages, driven by the recorded decisions in <b>MASTER_PRODUCT_DECISIONS v-4.0.md</b>.</p>
     <p>Local-first, no accounts. Consent is confirmed before every capture (APP07-F016). “Not established” is never guessed. My Thoughts never auto-appear in exports.</p>
     <div>
       <button onclick="toggleTheme()">◐ Light / Dark</button>
       <button onclick="resetDemo()">↺ Reset demo data</button>
     </div>
-    <p style="margin-top:10px">Flows to try: Record → consent → stop → Processing Centre · Discard a meeting → Recovery · Rename a speaker everywhere · Export / Share · Dictionary &amp; replacements.</p>
+    <p style="margin-top:10px">Flows to try: Record → consent → stop → Processing Centre · Team Chat: open the Meeting Room, message SummaryBot in a DM, approve ActionBot's proposal · Discard a meeting → Recovery · Export / Share · Dictionary &amp; replacements.</p>
   </div>
 </div>
 <script>
@@ -215,10 +227,24 @@ function freshState(){return{
   {id:'a2',title:'Legal sign-off on discount ladder',kind:'approval',status:'needsReview',owner:'Legal',due:'—',mid:'m1'},
   {id:'a3',title:'How do q3 changes affect renewals already quoted?',kind:'question',status:'waiting',owner:'Tom',due:'—',mid:'m1'}
  ],
- nextId:7,nextAct:4,nextD:3,nextA:4
+ nextId:7,nextAct:4,nextD:3,nextA:4,
+ botBudget:'Pro plan',botCustomName:'',
+ contacts:[{name:'Maya',email:'maya@nudgenotes.app'},{name:'Tom',email:'tom@nudgenotes.app'}],
+ invitations:[{email:'ana@contractor.example',status:'Pending'}],
+ chats:[
+  {id:'c1',kind:'room',title:'Product sync room',meeting:'m1',unread:1,messages:[
+    {sender:'sys',name:'Meeting Room',text:'Linked to “Product sync”. Summary-only sharing is suggested (APP07-F032).'},
+    {sender:'contact',name:'Maya',text:'Dropping the revised pricing table here before Friday.'}]},
+  {id:'c2',kind:'group',title:'Launch crew',meeting:null,unread:0,messages:[
+    {sender:'me',name:'You',text:'@SummaryBot catch me up on this thread'},
+    {sender:'bot',name:'ActionBot',text:'Add “Send revised pricing table” to the Action Center',proposal:'waiting'}]},
+  {id:'c3',kind:'dm',title:'Maya',meeting:null,unread:0,messages:[
+    {sender:'contact',name:'Maya',text:'Typing this offline — will send when I have signal.',draft:true},
+    {sender:'me',name:'You',text:'Got it. I will hold the fencepost floor at twelve percent.'}]}
+ ]
 };}
 
-let view={tab:'home',page:null,mid:null,editing:false,rn:null,scope:1,mode:'exact',src:'all',q:'',dq:'',favOnly:false,impQ:[],exp:null,shr:null};
+let view={tab:'home',page:null,mid:null,editing:false,rn:null,scope:1,mode:'exact',src:'all',q:'',dq:'',favOnly:false,impQ:[],exp:null,shr:null,cid:null};
 let rec=null;
 
 function freshRec(){return{phase:'idle',model:'hybrid',consent:false,startMs:0,acc:0,pausedMs:0,
@@ -237,16 +263,30 @@ function openSheet(html){$('#sheetwrap').innerHTML='<div class="sheetbg" onclick
 function closeSheet(){$('#sheetwrap').innerHTML='';}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();});
 function toggleTheme(){document.body.classList.toggle('dark');}
-function resetDemo(){state=freshState();rec=freshRec();view={tab:'home',page:null,mid:null,editing:false,rn:null,scope:1,mode:'exact',src:'all',q:'',dq:'',favOnly:false,impQ:[],exp:null,shr:null};render();toast('Demo data reset');}
+function resetDemo(){state=freshState();rec=freshRec();view={tab:'home',page:null,mid:null,editing:false,rn:null,scope:1,mode:'exact',src:'all',q:'',dq:'',favOnly:false,impQ:[],exp:null,shr:null,cid:null};render();toast('Demo data reset');}
 function go(page,mid){view.page=page;view.mid=mid||null;view.editing=false;view.rn=null;haptic();render();}
 function setTab(t){view.tab=t;view.page=null;view.mid=null;view.editing=false;haptic();render();if(t==='record'&&rec.phase==='idle')openConsent();}
 function needsAttention(a){return a.status==='needsReview'||a.status==='waiting';}
+function chatGo(id){view.cid=id;go('thread');}
 const PAGES={home:renderHome,library:renderLibrary,record:renderRecord,actions:renderActions,diary:renderDiary,settings:renderSettings,
- detail:renderDetail,processing:renderProcessing,recovery:renderRecovery,search:renderSearch,import:renderImport};
+ detail:renderDetail,processing:renderProcessing,recovery:renderRecovery,search:renderSearch,import:renderImport,
+ chat:renderChat,thread:renderThread};
+const BOTS=[
+ ['KnowledgeBot','Answers from your library','Retrieval and Answer service'],
+ ['SummaryBot','Summarises threads and meetings','Drafting service'],
+ ['ActionBot','Turns chat into Action Center items','Action extraction'],
+ ['MindNoteBot','Drafts a mind map from a meeting','MindNote service'],
+ ['RequirementsBot','Collects requirements from discussion','Drafting service'],
+ ['DecisionBot','Tracks decisions made in chat','Action extraction'],
+ ['FollowUpBot','Suggests follow-ups with owners','Action extraction'],
+ ['MeetingDelegateBot','Attends a meeting on your behalf','Meeting bot service'],
+ ['PrivacyBot','Explains who can see what','Access policy engine']
+];
+const BUDGETS=['Pro plan','Your API key (BYOK)','Approved workspace budget'];
 function render(){
  const p=view.page||view.tab;
  (PAGES[p]||renderHome)();
- const tabs=[['home','Home','⌂'],['library','Library','☰'],['record','Record','●'],['actions','Actions','✓'],['diary','Diary','✎'],['settings','Settings','⚙']];
+ const tabs=[['home','Home','⌂'],['library','Library','☰'],['record','Record','●'],['actions','Actions','✓'],['chat','Chat','💬'],['diary','Diary','✎'],['settings','Settings','⚙']];
  $('#tabbar').innerHTML=tabs.map(t=>'<button class="'+(view.tab===t[0]&&!view.page?'on':'')+'" onclick="setTab(\''+t[0]+'\')"><span class="ic">'+t[2]+'</span>'+t[1]+'</button>').join('');
 }
 function topbar(title,backTo){return '<div class="topbar"><button class="bk" onclick="go(\''+(backTo||'home')+'\')">‹</button><h1>'+esc(title)+'</h1></div>';}
@@ -651,6 +691,178 @@ function importFile(inp){
   discarded:false,badges:['Imported file'],notes:[],segments:[],bookmarks:[],thoughts:[],versions:[],activeVersion:1,photos:[]});
  view.impQ.push(f);render();toast('Queued: '+f);
 }
+
+// MARK: Team Chat (UF-02 R1 core) — wave 3
+function conv(){return state.chats.find(c=>c.id===view.cid);}
+function renderChat(){
+ let inv=state.invitations.filter(i=>i.status==='Pending');
+ let proposals=[];
+ state.chats.forEach(c=>c.messages.forEach(m=>{if(m.proposal==='waiting')proposals.push({c:c,m:m});}));
+ let h=topbar('Team Chat','home');
+ if(inv.length||proposals.length){
+  h+='<h2 class="sect">Activity</h2>';
+  inv.forEach(i=>h+='<div class="card"><div class="row"><span>✉</span><div class="grow"><div class="tt" style="font-size:13.5px">Invitation to '+esc(i.email)+'</div><div class="sub">Waiting for a response</div></div>'+badge('Pending','warn')+'</div></div>');
+  proposals.forEach(p=>h+='<div class="card tap" onclick="chatGo(\''+p.c.id+'\')"><div class="row"><span>✦</span><div class="grow"><div class="tt" style="font-size:13.5px">'+esc(p.m.name)+' proposal</div><div class="sub">'+esc(p.m.text)+'</div></div>'+badge('Awaiting approval','warn')+'</div></div>');
+ }
+ [['room','Meeting Rooms'],['group','Groups'],['dm','Direct messages']].forEach(g=>{
+  const list=state.chats.filter(c=>c.kind===g[0]);
+  h+='<h2 class="sect">'+g[1]+'</h2>';
+  h+=list.length?list.map(c=>'<div class="card tap" onclick="chatGo(\''+c.id+'\')"><div class="row">'+
+   '<span>'+(c.kind==='room'?'◉':c.kind==='group'?'👥':'👤')+'</span>'+
+   '<div class="grow"><div class="tt" style="font-size:13.5px">'+esc(c.title)+'</div>'+
+   '<div class="sub">'+esc(chatSubtitle(c))+'</div></div>'+
+   (c.unread?'<span class="badge b-acc">'+c.unread+'</span>':'')+'</div></div>').join(''):
+   '<div class="list-empty">No '+g[1].toLowerCase()+' yet.</div>';
+ });
+ h+='<div class="chiprow" style="margin-top:8px"><button class="chip" onclick="openNewChat()">＋ New chat</button><button class="chip" onclick="openBotHub()">✦ NanoBots</button></div>';
+ $('#screen').innerHTML=h;
+}
+function chatSubtitle(c){
+ if(c.kind==='room'&&c.meeting){const m=state.meetings.find(x=>x.id===c.meeting);return 'Linked to '+(m?m.title:'meeting');}
+ const last=c.messages[c.messages.length-1];
+ return last?last.name+': '+last.text:'No messages yet';
+}
+function chatIcon(s){return s==='me'?'':s==='bot'?'✦ ':'';}
+function renderThread(){
+ const c=conv();if(!c){go('chat');return;}
+ let h=topbar(c.title,'chat');
+ if(c.kind==='room'&&c.meeting){
+  const m=state.meetings.find(x=>x.id===c.meeting);
+  h+='<div class="roomhdr"><b>◉ '+(m?esc(m.title):'Meeting')+'</b> · '+esc(m?m.proc==='done'?'AI notes ready':'Processing':'')+'<br>Summary-only sharing is suggested for this room (APP07-F032).</div>';
+ }
+ h+='<div class="card" style="padding:10px 4px 4px">';
+ c.messages.forEach((msg,i)=>{
+  if(msg.sender==='sys'){h+='<div class="msg sys">'+esc(msg.text)+'</div>';return;}
+  h+='<div class="msg '+(msg.sender==='me'?'me':msg.sender==='bot'?'bot':'')+'">'+
+   '<div class="who">'+(msg.sender==='bot'?'✦ ':'')+esc(msg.name)+(msg.draft?' '+badge('Draft — offline','warn'):'')+'</div>'+
+   '<div class="bub">'+(msg.kind==='share'?'<div class="sharecard">⇪ <b>Shared meeting</b><br>'+esc(msg.text):esc(msg.text));
+  if(msg.proposal){
+   if(msg.proposal==='waiting'){
+    h+='<div style="margin-top:8px;display:flex;gap:8px"><button class="btn sm" onclick="approveProposal(\''+c.id+'\','+i+')">Approve</button><button class="btn sm sec" onclick="declineProposal(\''+c.id+'\','+i+')">Decline</button></div>';
+   }else{
+    h+='<div class="sub" style="margin-top:6px">'+(msg.proposal==='approved'?'Approved — added to the Action Center':'Declined')+'</div>';
+   }
+  }
+  h+='</div></div>';
+ });
+ h+='</div>';
+ h+='<div class="inputbar"><input type="text" id="chatInput" placeholder="Message" onkeydown="if(event.key===\'Enter\')sendChat()">'+
+  '<button onclick="sendChat()">↑</button></div>';
+ h+='<div class="chiprow"><button class="chip" onclick="openShareToChat()">⇪ Share a meeting</button><button class="chip" onclick="openBotPicker('+JSON.stringify(c.id)+')">✦ Add a NanoBot</button></div>';
+ $('#screen').innerHTML=h;
+}
+function sendChat(){
+ const c=conv();const el=document.getElementById('chatInput');
+ const t=(el?el.value:'').trim();if(!t)return;
+ const mentions=BOTS.some(b=>t.toLowerCase().includes(b[0].toLowerCase()));
+ c.messages.push({sender:'me',name:'You',text:t});
+ const isDM=c.kind==='dm';
+ if(isDM||mentions){
+  const hit=BOTS.find(b=>t.toLowerCase().includes(b[0].toLowerCase()));
+  const bot=hit?hit[0]:'SummaryBot';
+  let reply;
+  if(c.meeting){
+   const m=state.meetings.find(x=>x.id===c.meeting);
+   const personal=(m?m.notes:[]).filter(n=>n.personal);
+   const shared=(m?m.notes:[]).filter(n=>!n.personal);
+   reply=shared.map(n=>n.t+': '+n.b).join(' ')+(personal.length?' (Omitted: '+personal.map(n=>n.t).join(', ')+' — visible only to you)':'');
+  }else{
+   reply='Here is what everyone in this chat can see. Nothing private was included.';
+  }
+  c.messages.push({sender:'bot',name:bot,text:reply});
+ }
+ c.unread=0;
+ render();haptic();
+}
+function approveProposal(cid,i){
+ const c=state.chats.find(x=>x.id===cid);const m=c.messages[i];
+ m.proposal='approved';
+ const meeting=c.meeting?state.meetings.find(x=>x.id===c.meeting):null;
+ state.actions.push({id:'a'+state.nextAct++,title:m.text.replace(/^Add | to the Action Center$/g,m=>m).replace('Add ','').replace(' to the Action Center',''),kind:'task',status:'needsReview',owner:'You',due:'—',mid:c.meeting||'m1'});
+ toast('Approved — added to the Action Center');render();
+}
+function declineProposal(cid,i){
+ const c=state.chats.find(x=>x.id===cid);c.messages[i].proposal='declined';render();toast('Declined');
+}
+function openNewChat(){
+ openSheet('<h3>New chat</h3><div class="sub">Email-based connections (UF-02). No workspaces or channels until the team release.</div>'+
+  '<div class="seg">'+[['dm','Direct'],['group','Group'],['invite','Invite']].map((m,i)=>'<button class="'+(i===0?'on':'')+'" onclick="newChatMode('+i+')">'+m[1]+'</button>').join('')+'</div>'+
+  '<div id="ncBody">'+newChatBody(0)+'</div>');
+}
+function newChatMode(i){document.getElementById('ncBody').innerHTML=newChatBody(i);}
+function newChatBody(mode){
+ if(mode===0){
+  return state.contacts.map(ct=>'<div class="card tap" onclick="createDM(\''+esc(ct.name)+'\')"><div class="tt" style="font-size:13.5px">'+esc(ct.name)+'</div><div class="sub">'+esc(ct.email)+'</div></div>').join('')||'<div class="list-empty">No connections yet — invite by email.</div>';
+ }
+ if(mode===1){
+  return '<div class="field"><label>Group name</label><input type="text" id="gTitle" placeholder="Launch crew"></div>'+
+   state.contacts.map(ct=>'<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">'+esc(ct.name)+'</div></div><input type="checkbox" class="gm" value="'+esc(ct.name)+'" checked></div>').join('')+
+   '<div style="height:10px"></div><button class="btn" onclick="createGroup()">Create group</button>';
+ }
+ return '<div class="field"><label>Name</label><input type="text" id="iName"></div>'+
+  '<div class="field"><label>Email</label><input type="text" id="iEmail" placeholder="name@example.com"></div>'+
+  '<button class="btn" onclick="sendInvite()">Send invitation</button>';
+}
+function createDM(name){
+ state.chats.push({id:'c'+state.nextId++,kind:'dm',title:name,meeting:null,unread:0,messages:[]});
+ closeSheet();go('chat');toast('Direct message created');
+}
+function createGroup(){
+ const t=document.getElementById('gTitle').value.trim();if(!t)return;
+ state.chats.push({id:'c'+state.nextId++,kind:'group',title:t,meeting:null,unread:0,messages:[]});
+ closeSheet();go('chat');toast('Group created');
+}
+function sendInvite(){
+ const e=document.getElementById('iEmail').value.trim();if(!e.includes('@'))return;
+ const n=document.getElementById('iName').value.trim();
+ state.contacts.push({name:n||e,email:e});
+ state.invitations.push({email:e,status:'Pending'});
+ closeSheet();render();toast('Invitation sent to '+e);
+}
+function openShareToChat(){
+ const c=conv();
+ openSheet('<h3>Share a meeting into '+esc(c.title)+'</h3><div class="sub">Summary-only is suggested. My Thoughts are never included (APP07-F032/F033).</div>'+
+  '<div class="field"><label>Meeting</label><select id="smMeeting">'+state.meetings.filter(m=>!m.discarded).map(m=>'<option value="'+m.id+'">'+esc(m.title)+'</option>').join('')+'</select></div>'+
+  '<div class="seg">'+[['Summary only (suggested)','Summary'],['Notes','Notes'],['Full meeting','Full']].map((o,i)=>'<button class="'+(i===0?'on':'')+'" onclick="shareScope('+i+',this)">'+o[1]+'</button>').join('')+'</div>'+
+  '<div id="smScope">0</div><button class="btn" onclick="doShareToChat()">Share</button>');
+}
+function shareScope(i,el){document.getElementById('smScope').textContent=String(i);
+ el.parentElement.querySelectorAll('.on').forEach(b=>b.classList.remove('on'));
+ el.classList.add('on');
+}
+function doShareToChat(){
+ const c=conv();const mid=document.getElementById('smMeeting').value;
+ const scope=parseInt(document.getElementById('smScope').textContent||'0',10);
+ const m=state.meetings.find(x=>x.id===mid);if(!m)return;
+ let text;
+ if(scope===0)text=m.title+' — shared as summary only. Full notes stay private until you change visibility.';
+ else if(scope===1)text=(m.notes.filter(n=>!n.personal).map(n=>n.t+': '+n.b).join(' '))||'No shared notes yet.';
+ else text='# '+m.title+'\n'+(m.notes.filter(n=>!n.personal).map(n=>'## '+n.t+'\n'+n.b).join('\n'))+'\n## Transcript\n'+(m.segments.map(s=>s.who+': '+s.text).join('\n'));
+ c.messages.push({sender:'me',name:'You',kind:'share',text:text});
+ c.unread=0;closeSheet();render();toast('Shared into '+c.title);
+}
+function openBotPicker(cid){
+ view.cid=cid;const c=conv();
+ openSheet('<h3>Add a NanoBot</h3><div class="sub">NanoBots respond only when messaged directly or @mentioned, and reveal only what everyone here may see.</div>'+
+  BOTS.map(b=>'<div class="card tap" onclick="addBot(\''+b[0]+'\')"><div class="tt" style="font-size:13.5px">'+b[0]+'</div><div class="sub">'+esc(b[1])+' · reuses '+esc(b[2])+'</div></div>').join('')+
+  '<div class="field"><label>Paid from</label><select onchange="state.botBudget=this.value">'+BUDGETS.map(b=>'<option'+(state.botBudget===b?' selected':'')+'>'+esc(b)+'</option>').join('')+'</select></div>');
+}
+function addBot(name){
+ const c=conv();
+ c.messages.push({sender:'sys',name:name,text:name+' joined. Read-only by default; changes need your approval. Paid from '+state.botBudget+'.'});
+ closeSheet();render();toast(name+' joined');
+}
+function openBotHub(){
+ openSheet('<h3>NanoBots</h3><div class="sub">'+esc('R1 keeps conversation history only — no long-term bot memory (X-02).')+'</div>'+
+  BOTS.map(b=>'<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">'+b[0]+'</div><div class="sub">'+esc(b[1])+'</div></div></div>').join('')+
+  '<div class="field" style="margin-top:10px"><label>Custom bot name (APP02-F005)</label><input type="text" id="bName" value="'+esc(state.botCustomName)+'" maxlength="50" placeholder="e.g. Notes Buddy"></div>'+
+  '<div class="sub" style="margin-bottom:10px"><span id="bCount">'+state.botCustomName.length+'</span>/50 characters. No forced AI marker.</div>'+
+  '<div class="field"><label>Paid from</label><select onchange="state.botBudget=this.value">'+BUDGETS.map(b=>'<option'+(state.botBudget===b?' selected':'')+'>'+esc(b)+'</option>').join('')+'</select></div>'+
+  '<button class="btn" onclick="state.botCustomName=document.getElementById(\'bName\').value.trim();closeSheet();toast(\'Bot name saved\')">Save</button>');
+ const inp=document.getElementById('bName');
+ if(inp)inp.addEventListener('input',()=>{document.getElementById('bCount').textContent=String(inp.value.length);});
+}
+
 function renderSettings(){
  const s=state;
  let h=topbar('Settings','home');

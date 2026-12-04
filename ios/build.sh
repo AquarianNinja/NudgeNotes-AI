@@ -57,7 +57,7 @@ case "${1:-build}" in
       -derivedDataPath "$DERIVED" build
     xcrun simctl install "$BOOTED" "$APP_PATH"
     mkdir -p "$SNAP_DIR"
-    for PAGE in 01-home 02-meetings 03-meeting-detail 05-record 06-action-center 07-settings 08-search 09-diary 10-processing; do
+    for PAGE in 01-home 02-meetings 03-meeting-detail 05-record 06-action-center 07-settings 08-search 09-diary 10-processing 11-chat; do
       for SCHEME in light dark; do
         echo "Snapshot $PAGE ($SCHEME)"
         SIMCTL_CHILD_SNAPSHOT_PAGE="$PAGE" SIMCTL_CHILD_SNAPSHOT_SCHEME="$SCHEME" \

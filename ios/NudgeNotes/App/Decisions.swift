@@ -37,6 +37,35 @@ enum Decisions {
 
     // APP07-F047 search modes.
     static let searchModes = ["Exact", "Approximate"]
+
+    // UF-02 R1 NanoBot catalogue; every bot reuses an existing engine (CS-18).
+    static let nanoBotCatalogue: [NanoBotDescriptor] = [
+        NanoBotDescriptor(id: "knowledge", name: "KnowledgeBot", blurb: "Answers from your library", engine: "Retrieval and Answer service"),
+        NanoBotDescriptor(id: "summary", name: "SummaryBot", blurb: "Summarises threads and meetings", engine: "Drafting service"),
+        NanoBotDescriptor(id: "action", name: "ActionBot", blurb: "Turns chat into Action Center items", engine: "Action extraction"),
+        NanoBotDescriptor(id: "mindnote", name: "MindNoteBot", blurb: "Drafts a mind map from a meeting", engine: "MindNote service"),
+        NanoBotDescriptor(id: "requirements", name: "RequirementsBot", blurb: "Collects requirements from discussion", engine: "Drafting service"),
+        NanoBotDescriptor(id: "decision", name: "DecisionBot", blurb: "Tracks decisions made in chat", engine: "Action extraction"),
+        NanoBotDescriptor(id: "followup", name: "FollowUpBot", blurb: "Suggests follow-ups with owners", engine: "Action extraction"),
+        NanoBotDescriptor(id: "delegate", name: "MeetingDelegateBot", blurb: "Attends a meeting on your behalf", engine: "Meeting bot service"),
+        NanoBotDescriptor(id: "privacy", name: "PrivacyBot", blurb: "Explains who can see what", engine: "Access policy engine"),
+    ]
+
+    // UF-02: each NanoBot shows which account/budget pays for its calls.
+    static let botBudgetSources = ["Pro plan", "Your API key (BYOK)", "Approved workspace budget"]
+
+    // UF-02 audience rule shown wherever bots appear.
+    static let chatAudienceRule = "NanoBots respond only when messaged directly or @mentioned, and reveal only what everyone in this chat may see."
+
+    // APP07-F032/F033: sharing meeting content into chat; summary-only is suggested.
+    static let chatShareOptions = ["Summary only (suggested)", "Notes", "Full meeting"]
+}
+
+struct NanoBotDescriptor: Identifiable, Hashable {
+    let id: String
+    let name: String
+    let blurb: String
+    let engine: String
 }
 
 struct TranscriptionModel: Identifiable, Hashable {

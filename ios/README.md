@@ -70,8 +70,20 @@ Center (APP01-F052), Office Diary (APP07-F024), export and Copy All
 set (APP01-F004/F005/F011/F028/F035/F061/F007.3, APP07-F016, APP02-F035/037).
 `docs/SCREENS.md` maps every page; `docs/STORIES.md` wave 2 lists the stories.
 
+## Wave 3: Team Chat and NanoBots (UF-02 R1 core)
+
+Email-based connections and invitations (X-05 invitation states), direct
+messages, group chats and Meeting Rooms linked to meetings; the nine NanoBots
+(KnowledgeBot through PrivacyBot) reusing existing engines, responding only in
+DMs or on @mention, read-only by default with approval cards whose accepted
+proposals flow into APP01-F052, budget labels (Pro / BYOK / workspace), custom
+bot names up to 50 characters (APP02-F005), audience-filtered bot replies that
+never include personal note sections, summary-only meeting sharing into chat
+(APP07-F032/F033), offline drafts and a chat Activity section. No workspaces
+or channels — team release.
+
 ## Out of scope for version one
 
-Cloud transcription and AI notes, Team Chat, sharing and public links,
-accounts, photo moments, phone-as-second-mic, calendar and bots. The web app
-covers them; the phone app stays local-first. See `docs/BRIEF.md`.
+Cloud transcription and AI notes, team workspaces and channels, sharing and
+public links, accounts, phone-as-second-mic, calendar and meeting bots. The
+web app covers them; the phone app stays local-first. See `docs/BRIEF.md`.

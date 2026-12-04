@@ -35,6 +35,7 @@ enum Snapshot {
             case "08-search": SearchView()
             case "09-diary": DiaryView()
             case "10-processing": ProcessingCenterView()
+            case "11-chat": TeamChatView()
             default: HomeView()
             }
         }
@@ -77,7 +78,7 @@ enum Snapshot {
 }
 
 enum Tab: Hashable {
-    case home, meetings, record, actions, diary, settings
+    case home, meetings, record, actions, chat, diary, settings
 
     var label: String {
         switch self {
@@ -85,6 +86,7 @@ enum Tab: Hashable {
         case .meetings: return "Meetings"
         case .record: return "Record"
         case .actions: return "Action Center"
+        case .chat: return "Team Chat"
         case .diary: return "Diary"
         case .settings: return "Settings"
         }
@@ -96,6 +98,7 @@ enum Tab: Hashable {
         case .meetings: return "books.vertical"
         case .record: return "mic.fill"
         case .actions: return "checkmark.square"
+        case .chat: return "bubble.left.and.bubble.right.fill"
         case .diary: return "notebook"
         case .settings: return "gearshape"
         }
@@ -108,6 +111,7 @@ enum Tab: Hashable {
         case "06-action-center": return .actions
         case "07-settings": return .settings
         case "09-diary": return .diary
+        case "11-chat": return .chat
         default: return .home
         }
     }
@@ -131,6 +135,9 @@ struct RootView: View {
             ActionCenterView()
                 .tabItem { Label(Tab.actions.label, systemImage: Tab.actions.icon) }
                 .tag(Tab.actions)
+            TeamChatView()
+                .tabItem { Label(Tab.chat.label, systemImage: Tab.chat.icon) }
+                .tag(Tab.chat)
             DiaryView()
                 .tabItem { Label(Tab.diary.label, systemImage: Tab.diary.icon) }
                 .tag(Tab.diary)
@@ -158,6 +165,7 @@ struct NudgeNotesApp: App {
             container = try ModelContainer(
                 for: Meeting.self, TranscriptSegment.self, NoteSection.self,
                 ActionItem.self, Bookmark.self, Thought.self,
+                ChatContact.self, ChatConversation.self, ChatMessage.self, ChatInvitation.self,
                 configurations: ModelConfiguration(isStoredInMemoryOnly: inMemory)
             )
         } catch {

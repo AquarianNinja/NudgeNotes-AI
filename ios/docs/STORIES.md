@@ -203,3 +203,25 @@ Status: doing
 Acceptance:
 - [self] Discard sets `discardedAt`; library hides discarded meetings; recovery text explains the 7-day window.
 Status: doing
+
+### S-031 Team Chat list (UF-02 R1 core)
+Acceptance:
+- [snap] Team Chat shows Meeting Rooms, Groups and Direct messages plus pending invitations and bot proposals in Activity.
+- [unit] `ChatKind` covers dm/group/room only; no workspaces or channels (team release).
+- [unit] Invitation statuses follow the X-05 invitation machine (Pending/Accepted/Declined).
+Status: doing
+
+### S-032 Chat thread with NanoBots (UF-02, APP02-F005)
+Acceptance:
+- [snap] Thread shows messages, offline-draft badges, system notices, meeting-share cards and bot proposal cards.
+- [unit] `botShouldRespond` answers in DMs always, in groups only on @mention.
+- [unit] `sanitiseBotName` trims whitespace and caps at 50 characters, no forced AI marker.
+- [self] Approving a proposal adds an Action Center item (APP01-F052); declining never does.
+Status: doing
+
+### S-033 Meeting Rooms and sharing into chat (UF-02, APP07-F032/F033)
+Acceptance:
+- [snap] Meeting Room header links the meeting and shows summary-only sharing guidance.
+- [unit] `audienceSafeSummary` excludes personal note sections and lists them as omitted.
+- [unit] `chatShareCard` offers summary-only (suggested), notes, full meeting; My Thoughts never auto-shared.
+Status: doing

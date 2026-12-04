@@ -208,6 +208,7 @@ struct CleanupAndExportTests {
             ActionItem.self, Bookmark.self, Thought.self,
             TranscriptVersion.self, PhotoMoment.self,
             DictionaryEntry.self, ReplacementRule.self,
+            ChatContact.self, ChatConversation.self, ChatMessage.self, ChatInvitation.self,
             configurations: ModelConfiguration(isStoredInMemoryOnly: true)
         )
         let context = ModelContext(container)
@@ -224,5 +225,93 @@ struct CleanupAndExportTests {
         #expect(meeting.photoMoments.count == 1)
         #expect(meeting.sortedNotes[3].isPersonal)
         #expect(meeting.sortedNotes[2].evidenceMs == nil)
+
+        let rooms = try context.fetch(FetchDescriptor<ChatConversation>()).filter { $0.kind == .room }
+        #expect(rooms.count == 1)
+        #expect(rooms.first?.linkedMeeting?.title == "Product sync")
+    }
+}
+
+@MainActor
+struct TeamChatTests {
+    private func makeContainer() throws -> ModelContainer {
+        try ModelContainer(
+            for: Meeting.self, NoteSection.self, ActionItem.self,
+            ChatContact.self, ChatConversation.self, ChatMessage.self, ChatInvitation.self,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true)
+        )
+    }
+
+    // UF-02: bots respond in DMs, and in groups only when @mentioned.
+    @Test func botsRespondOnlyWhenDirectOrMentioned() {
+        #expect(AppModel.botShouldRespond(isDirectMessage: true, mentionsBot: false))
+        #expect(!AppModel.botShouldRespond(isDirectMessage: false, mentionsBot: false))
+        #expect(AppModel.botShouldRespond(isDirectMessage: false, mentionsBot: true))
+    }
+
+    // APP07-F033: 'internal' = same email domain, case-insensitive.
+    @Test func internalContactsShareAnEmailDomain() {
+        #expect(AppModel.isInternalContact("maya@NudgeNotes.app", myEmail: "me@nudgenotes.APP"))
+        #expect(!AppModel.isInternalContact("ana@contractor.example", myEmail: "me@nudgenotes.app"))
+    }
+
+    // UF-02 audience rule: bot replies never include personal note sections.
+    @Test func botSummariesHidePersonalSections() {
+        let meeting = Meeting(title: "Sync")
+        meeting.notes.append(NoteSection(heading: "Decisions", text: "Ship it", order: 0, meeting: meeting))
+        meeting.notes.append(NoteSection(heading: "My private summary", text: "secret wording", order: 1, isPersonal: true, meeting: meeting))
+
+        let reply = AppModel.audienceSafeSummary(meeting)
+        #expect(reply.contains("Ship it"))
+        #expect(!reply.contains("secret wording"))
+        #expect(reply.contains("Omitted"))
+    }
+
+    // UF-02: read-only bots; approving flows into APP01-F052, declining does not.
+    @Test func approvingAProposalCreatesAnAction() throws {
+        let container = try makeContainer()
+        let context = ModelContext(container)
+        let meeting = Meeting(title: "Sync")
+        context.insert(meeting)
+        let conversation = ChatConversation(kind: .group, title: "Launch crew", linkedMeeting: meeting)
+        context.insert(conversation)
+        let proposal = ChatMessage(kind: .botProposal, sender: .bot, senderName: "ActionBot", text: "Send the table", approvalStatus: .waiting, conversation: conversation)
+        context.insert(proposal)
+
+        let model = AppModel()
+        let action = model.approveBotProposal(proposal, in: conversation, context: context)
+        #expect(action != nil)
+        #expect(proposal.approvalStatus == .approved)
+        #expect(meeting.actions.count == 1)
+        #expect(meeting.actions.first?.text == "Send the table")
+
+        model.declineBotProposal(proposal)
+        #expect(proposal.approvalStatus == .approved)
+    }
+
+    // APP02-F005: free-text bot name, 50 characters, whitespace trimmed.
+    @Test func botNameIsTrimmedAndCapped() {
+        #expect(AppModel.sanitiseBotName("  Notes Buddy  ") == "Notes Buddy")
+        let long = String(repeating: "x", count: 80)
+        #expect(AppModel.sanitiseBotName(long).count == 50)
+    }
+
+    // APP07-F032: chat share card; summary-only suggested, thoughts never auto-shared.
+    @Test func chatShareScopesRespectPrivacy() {
+        let meeting = Meeting(title: "Sync")
+        meeting.notes.append(NoteSection(heading: "Decisions", text: "Ship it", order: 0, meeting: meeting))
+        meeting.notes.append(NoteSection(heading: "My private summary", text: "secret", order: 1, isPersonal: true, meeting: meeting))
+
+        let summary = AppModel.chatShareCard(meeting, scope: "Summary only (suggested)")
+        #expect(summary.contains("summary only"))
+        #expect(!summary.contains("Ship it"))
+
+        let notes = AppModel.chatShareCard(meeting, scope: "Notes")
+        #expect(notes.contains("Ship it"))
+        #expect(!notes.contains("secret"))
+
+        let full = AppModel.chatShareCard(meeting, scope: "Full meeting")
+        #expect(full.contains("Transcript"))
+        #expect(!full.contains("secret"))
     }
 }

@@ -18,6 +18,8 @@ through `./build.sh snap`. Feature IDs are from the master decisions file.
 | 10 | Processing Center      | APP01-F007.1, F007.2, F007.5                                                      | Central activity, pause/resume/retry, honest ETAs        |
 | 11 | Recovery Center        | APP01-F007.4, F007.6                                                              | Recovery offered, mic never auto-reactivated             |
 | 12 | Import                 | APP01-F014, F015                                                                  | Audio/video files, batch queue                           |
+| 13 | Team Chat (list)       | UF-02 R1 core, X-05 invitations, APP07-F033                                       | DMs, groups, Meeting Rooms, Activity, invitations        |
+| 14 | Chat thread            | UF-02, APP07-F032/F033, APP02-F005, APP02-F002                                     | Messages, drafts, share meeting, NanoBots, approvals     |
 
 ## Sheets
 - Rename speaker (scope choice: line / meeting / everywhere) — APP01-F017.1
@@ -25,9 +27,13 @@ through `./build.sh snap`. Feature IDs are from the master decisions file.
 - Export sheet (formats, Copy All, key moments, My Thoughts opt-in) — APP01-F023
 - Share sheet (per-part, invited-only default, summary-only public link) — APP07-F031/F032/F033
 - Discard confirmation with 7-day recovery — APP07-F060.2
+- New chat / invite by email — UF-02 email-based connections
+- Share meeting into chat (summary-only suggested) — APP07-F032/F033
+- NanoBot picker and NanoBot hub (custom name ≤ 50 chars, budget label) — UF-02, APP02-F005
 
 ## Dropped from the web app (per master decisions, "Later" or platform)
-Team Chat R1 core (UF-02) arrives as its own wave; MindNote (UF-01),
+Team Chat R1 core (UF-02) ships as pages 13–14. Still out: MindNote (UF-01),
 Infographics (APP13-F002), Multi-meeting reports (APP12-F001), Migration
 Studio (APP07-F051), scheduler and booking (APP10-F003), bots (APP02-F002+)
-are R1 elsewhere but not on the phone UI in this wave.
+are R1 elsewhere but not on the phone UI in this wave. Team workspaces and
+channels are team-release (UF-02 later parts).

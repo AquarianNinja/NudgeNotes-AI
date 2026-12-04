@@ -481,6 +481,188 @@ final class ReplacementRule {
     }
 }
 
+// UF-02 R1 core: DMs, group chats and Meeting Rooms. No workspaces or channels
+// until the team release.
+enum ChatKind: String, Codable, CaseIterable {
+    case dm
+    case group
+    case room
+
+    var label: String {
+        switch self {
+        case .dm: return "Direct message"
+        case .group: return "Group chat"
+        case .room: return "Meeting Room"
+        }
+    }
+}
+
+enum ChatSenderKind: String, Codable {
+    case me
+    case contact
+    case bot
+    case system
+}
+
+// Message kinds: plain text, a shared meeting card, a bot proposal awaiting
+// approval, and system notices.
+enum ChatMessageKind: String, Codable {
+    case text
+    case meetingShare
+    case botProposal
+    case system
+}
+
+// X-05 invitation state machine: Pending, Accepted, Declined.
+enum InvitationStatus: String, Codable, CaseIterable {
+    case pending
+    case accepted
+    case declined
+
+    var label: String {
+        switch self {
+        case .pending: return "Pending"
+        case .accepted: return "Accepted"
+        case .declined: return "Declined"
+        }
+    }
+}
+
+// Approval state for read-only bot proposals (UF-02: approval for changes).
+enum BotApprovalStatus: String, Codable {
+    case waiting
+    case approved
+    case declined
+
+    var label: String {
+        switch self {
+        case .waiting: return "Awaiting approval"
+        case .approved: return "Approved"
+        case .declined: return "Declined"
+        }
+    }
+}
+
+// Email-based connection (UF-02). 'Internal' = same email domain (APP07-F033).
+@Model
+final class ChatContact {
+    var name: String
+    var email: String
+    var createdAt: Date
+
+    init(name: String, email: String, createdAt: Date = Date()) {
+        self.name = name
+        self.email = email
+        self.createdAt = createdAt
+    }
+}
+
+@Model
+final class ChatConversation {
+    var kindRaw: String
+    var title: String
+    var createdAt: Date
+    var lastMessageAt: Date
+    var unreadCount: Int
+    var linkedMeeting: Meeting?
+
+    @Relationship(deleteRule: .cascade, inverse: \ChatMessage.conversation)
+    var messages: [ChatMessage] = []
+
+    init(
+        kind: ChatKind,
+        title: String,
+        createdAt: Date = Date(),
+        linkedMeeting: Meeting? = nil
+    ) {
+        self.kindRaw = kind.rawValue
+        self.title = title
+        self.createdAt = createdAt
+        self.lastMessageAt = createdAt
+        self.unreadCount = 0
+        self.linkedMeeting = linkedMeeting
+    }
+
+    var kind: ChatKind {
+        get { ChatKind(rawValue: kindRaw) ?? .dm }
+        set { kindRaw = newValue.rawValue }
+    }
+
+    var sortedMessages: [ChatMessage] {
+        messages.sorted { $0.createdAt < $1.createdAt }
+    }
+}
+
+@Model
+final class ChatMessage {
+    var kindRaw: String
+    var senderRaw: String
+    var senderName: String
+    var text: String
+    var createdAt: Date
+    // UF-02 offline drafts: typed while offline, sent when connected.
+    var isDraft: Bool
+    var mentionsBot: Bool
+    var approvalStatusRaw: String
+    var conversation: ChatConversation?
+
+    init(
+        kind: ChatMessageKind = .text,
+        sender: ChatSenderKind,
+        senderName: String,
+        text: String,
+        createdAt: Date = Date(),
+        isDraft: Bool = false,
+        mentionsBot: Bool = false,
+        approvalStatus: BotApprovalStatus? = nil,
+        conversation: ChatConversation? = nil
+    ) {
+        self.kindRaw = kind.rawValue
+        self.senderRaw = sender.rawValue
+        self.senderName = senderName
+        self.text = text
+        self.createdAt = createdAt
+        self.isDraft = isDraft
+        self.mentionsBot = mentionsBot
+        self.approvalStatusRaw = approvalStatus?.rawValue ?? ""
+        self.conversation = conversation
+    }
+
+    var kind: ChatMessageKind {
+        get { ChatMessageKind(rawValue: kindRaw) ?? .text }
+        set { kindRaw = newValue.rawValue }
+    }
+
+    var sender: ChatSenderKind {
+        get { ChatSenderKind(rawValue: senderRaw) ?? .contact }
+        set { senderRaw = newValue.rawValue }
+    }
+
+    var approvalStatus: BotApprovalStatus? {
+        get { BotApprovalStatus(rawValue: approvalStatusRaw) }
+        set { approvalStatusRaw = newValue?.rawValue ?? "" }
+    }
+}
+
+// Email invitations to connect (UF-02 R1: email-based connections).
+@Model
+final class ChatInvitation {
+    var email: String
+    var statusRaw: String
+    var createdAt: Date
+
+    init(email: String, status: InvitationStatus = .pending, createdAt: Date = Date()) {
+        self.email = email
+        self.statusRaw = status.rawValue
+        self.createdAt = createdAt
+    }
+
+    var status: InvitationStatus {
+        get { InvitationStatus(rawValue: statusRaw) ?? .pending }
+        set { statusRaw = newValue.rawValue }
+    }
+}
+
 enum Clock {
     static func format(_ ms: Int) -> String {
         let total = max(0, ms) / 1000
