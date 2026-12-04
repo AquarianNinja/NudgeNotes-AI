@@ -47,9 +47,18 @@ Prototype audited via `python3 scripts/ui_checks.py` and targeted greps.
 
 ## Phase 4 — Verification & close-out
 
-`python3 scripts/ui_checks.py --strict` + `node --check` + headless flow
-harness (`ALL NAV FLOWS OK`) + `git diff --stat` scoped to
-`ios/prototype/index.html`, `ios/scripts/`, `ios/docs/`.
+Executed evidence (all committed as single-purpose commits):
+
+| Fix | Commit | Verification |
+|-----|--------|--------------|
+| Plan + checks script | `3cf7569` | baseline reproduced all 5 failures |
+| F1 typography tokens | `4559d82` | inline `font-size:13.5px` count 45 → 0 |
+| F2 rbtn geometry bug | `96f5e5e` | record buttons missing `rbtn`: 6 → 0 |
+| F3 contrast AA | `7acd4ec` | `--faint` 3.07 → 4.73:1 (dark), 2.74 → 4.63:1 (light) |
+| F4 tap targets | `d949d9f` | `.btn` 44px, `.btn.sm` 36px, `.lr-btn` 44px, tab bar 48px |
+
+Final: `python3 scripts/ui_checks.py --strict` → `ALL UI CHECKS PASS`;
+`node --check` clean; headless flow harness → `ALL NAV FLOWS OK`.
 
 Out of scope (recorded, not done): SwiftUI screens (needs Mac `./build.sh snap`
 pass), `.r-mini` inline override on the diary favourite button.
