@@ -5,6 +5,13 @@ SwiftUI (`ios/NudgeNotes/UI/Theme.swift`). Screens use tokens, never raw
 values. A change in one place changes the whole app. Following the BAMA
 `design-system` skill.
 
+**Dark-first.** The default surface stack is layered near-black
+(`--bg #05080a` → `--card #0f181d` → `--elev`) with a glowing teal accent
+(`--acc #2fd4c4`) used sparingly: the record affordance, one primary button
+per view, selection, and one hero element. Glass surfaces (tab bar, sheets,
+toasts) blur the content behind them. A light preview theme exists via the
+`body:not(.dark)` token block — same tokens, tuned values.
+
 ## Accent (`--acc`, `--accd`, `--accsoft`, `Theme.accent`)
 
 The teal accent is the only brand color. Use it for: the record affordance,
