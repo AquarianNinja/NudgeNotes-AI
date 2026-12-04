@@ -35,6 +35,12 @@ cd ios
 ./build.sh snap    # render every page in light and dark into build/snapshots
 ```
 
+## Browser prototype
+
+`ios/prototype/index.html` is a self-contained, no-dependency preview of the
+same screens (6 tabs + Processing, Recovery, Search and Import) that runs in
+any browser — useful for reviewing flows without a Mac.
+
 ## What version one does
 
 - Record with consent confirmed before capture (never assumed), timer, live

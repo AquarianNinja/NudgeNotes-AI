@@ -1,736 +1,715 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nudge Notes for iPhone — interactive prototype</title>
+<title>Nudge Notes — iPhone prototype (wave 2)</title>
 <style>
-  :root {
-    --bg: #f2f2f7;
-    --card: #ffffff;
-    --fg: #1c1c1e;
-    --fg2: #6e6e73;
-    --sep: rgba(60,60,67,.12);
-    --accent: #009494;
-    --accent-soft: rgba(0,148,148,.14);
-    --danger: #db4540;
-    --danger-soft: rgba(219,69,64,.14);
-    --tabbar: rgba(249,249,249,.92);
-  }
-  html[data-theme="dark"] {
-    --bg: #000000;
-    --card: #1c1c1e;
-    --fg: #f2f2f7;
-    --fg2: #98989f;
-    --sep: rgba(84,84,88,.6);
-    --accent: #2fbdbd;
-    --accent-soft: rgba(47,189,189,.18);
-    --danger: #ff6961;
-    --danger-soft: rgba(255,105,97,.18);
-    --tabbar: rgba(28,28,30,.92);
-  }
-  * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-    background: #e3e3e8;
-    display: flex; align-items: center; justify-content: center;
-    min-height: 100vh; padding: 24px; gap: 28px; flex-wrap: wrap;
-    color: var(--fg);
-  }
-  .side { max-width: 300px; font-size: 14px; color: #555; line-height: 1.55; }
-  html[data-theme="dark"] .side { color: #aaa; }
-  .side h1 { font-size: 20px; color: inherit; margin-bottom: 10px; }
-  .side b { color: inherit; }
-  .side .hint { margin-top: 14px; padding: 10px 12px; border-left: 3px solid var(--accent); background: rgba(0,148,148,.08); border-radius: 6px; }
-  .phone {
-    width: 393px; height: 852px; border-radius: 54px;
-    background: var(--bg); color: var(--fg);
-    box-shadow: 0 0 0 12px #111, 0 0 0 14px #333, 0 30px 60px rgba(0,0,0,.45);
-    overflow: hidden; position: relative;
-    display: flex; flex-direction: column;
-    transition: background .25s;
-  }
-  .notch {
-    position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
-    width: 120px; height: 34px; background: #111; border-radius: 20px; z-index: 30;
-  }
-  .screen { flex: 1; overflow-y: auto; padding: 62px 16px 20px; scrollbar-width: none; }
-  .screen::-webkit-scrollbar { display: none; }
-  h2.title { font-size: 34px; font-weight: 800; letter-spacing: -.5px; margin: 4px 0 16px; }
-  section { margin-bottom: 22px; }
-  .section-label {
-    font-size: 13px; font-weight: 600; color: var(--fg2);
-    text-transform: uppercase; letter-spacing: .4px; margin: 0 4px 8px;
-  }
-  .card {
-    background: var(--card); border-radius: 12px; padding: 13px 14px;
-    box-shadow: 0 1px 2px rgba(0,0,0,.05);
-  }
-  .card + .card { margin-top: 8px; }
-  .row { display: flex; align-items: center; gap: 10px; }
-  .grow { flex: 1; min-width: 0; }
-  .muted { color: var(--fg2); font-size: 13px; }
-  .headline { font-weight: 600; font-size: 16px; }
-  .badge {
-    font-size: 11px; font-weight: 600; color: var(--accent);
-    background: var(--accent-soft); border-radius: 999px; padding: 2px 8px;
-  }
-  .badge.rec { color: var(--danger); background: var(--danger-soft); }
-  .tabbar {
-    display: flex; justify-content: space-around; padding: 8px 6px 26px;
-    background: var(--tabbar); backdrop-filter: blur(10px);
-    border-top: 1px solid var(--sep); position: relative; z-index: 20;
-  }
-  .tab {
-    display: flex; flex-direction: column; align-items: center; gap: 2px;
-    font-size: 10px; color: var(--fg2); cursor: pointer; width: 64px;
-    background: none; border: none; font-family: inherit;
-  }
-  .tab.active { color: var(--accent); }
-  .tab svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .tab .mic-dot { color: var(--danger); }
-  .tab.active .mic-dot { color: var(--accent); }
-  .page { display: none; }
-  .page.active { display: block; }
-  .chip {
-    display: inline-flex; align-items: center; gap: 4px;
-    font-size: 12px; font-weight: 600; color: var(--accent);
-    background: var(--accent-soft); border: none; border-radius: 999px;
-    padding: 4px 9px; cursor: pointer; font-family: inherit;
-  }
-  .chip svg { width: 9px; height: 9px; fill: currentColor; }
-  button.primary {
-    width: 100%; padding: 15px; font-size: 17px; font-weight: 700;
-    color: #fff; background: var(--accent); border: none; border-radius: 14px;
-    cursor: pointer; font-family: inherit;
-  }
-  button.secondary {
-    width: 100%; padding: 14px; font-size: 16px; font-weight: 600;
-    color: var(--accent); background: var(--accent-soft); border: none;
-    border-radius: 14px; cursor: pointer; font-family: inherit;
-  }
-  .overlay {
-    position: absolute; inset: 0; background: rgba(0,0,0,.4); z-index: 40;
-    display: none; align-items: flex-end; padding: 12px;
-  }
-  .overlay.show { display: flex; }
-  .sheet {
-    background: var(--card); border-radius: 18px; padding: 22px 18px;
-    width: 100%; text-align: center; animation: up .25s ease;
-  }
-  @keyframes up { from { transform: translateY(40px); opacity: 0; } }
-  .sheet .big-icon { font-size: 44px; }
-  .sheet h3 { font-size: 18px; margin: 8px 0 6px; }
-  .sheet p { font-size: 14px; color: var(--fg2); margin-bottom: 18px; line-height: 1.5; }
-  .timer { font-size: 62px; font-weight: 700; font-variant-numeric: tabular-nums; text-align: center; letter-spacing: -1px; }
-  .meter { display: flex; align-items: flex-end; justify-content: center; gap: 5px; height: 40px; margin: 14px 0 26px; }
-  .meter span { width: 9px; border-radius: 5px; background: var(--accent-soft); transition: background .1s, height .1s; }
-  .meter span.on { background: var(--danger); }
-  .controls { display: flex; justify-content: center; gap: 34px; margin-bottom: 20px; }
-  .ctl {
-    width: 74px; height: 74px; border-radius: 50%; border: none; cursor: pointer;
-    font-size: 30px; display: flex; align-items: center; justify-content: center;
-    background: var(--card); box-shadow: 0 2px 6px rgba(0,0,0,.12); color: var(--fg);
-    transition: transform .1s; font-family: inherit;
-  }
-  .ctl:active { transform: scale(.92); }
-  .ctl.stop { color: var(--danger); }
-  .ctl.book { color: var(--accent); }
-  .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 4px 0; }
-  .switch { position: relative; width: 51px; height: 31px; flex-shrink: 0; }
-  .switch input { opacity: 0; width: 100%; height: 100%; position: absolute; cursor: pointer; z-index: 2; margin: 0; }
-  .knob {
-    position: absolute; inset: 0; background: #d1d1d6; border-radius: 999px; transition: background .2s;
-  }
-  .knob::after {
-    content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px;
-    background: #fff; border-radius: 50%; transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.3);
-  }
-  .switch input:checked + .knob { background: #34c759; }
-  .switch input:checked + .knob::after { transform: translateX(20px); }
-  .theme-btn {
-    position: absolute; right: -210px; top: 0; padding: 9px 14px; font-size: 13px;
-    border-radius: 10px; border: 1px solid #bbb; background: #fff; cursor: pointer; font-family: inherit;
-    box-shadow: 0 2px 6px rgba(0,0,0,.12);
-  }
-  .toast {
-    position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%);
-    background: rgba(30,30,32,.92); color: #fff; font-size: 13px; font-weight: 600;
-    padding: 9px 16px; border-radius: 999px; z-index: 50; opacity: 0; pointer-events: none;
-    transition: opacity .25s; white-space: nowrap;
-  }
-  .toast.show { opacity: 1; }
-  .seg { display: flex; background: var(--accent-soft); border-radius: 9px; padding: 2px; margin-bottom: 14px; }
-  .seg button {
-    flex: 1; border: none; background: none; font-size: 13px; font-weight: 600;
-    padding: 6px; border-radius: 7px; color: var(--fg2); cursor: pointer; font-family: inherit;
-  }
-  .seg button.on { background: var(--card); color: var(--fg); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
-  .done-item { opacity: .5; }
-  .done-item .headline { text-decoration: line-through; }
-  .seg-head { display: flex; align-items: center; justify-content: space-between; margin: 10px 4px 0; }
-  .speaker { font-size: 13px; font-weight: 700; }
-  .seg-text { font-size: 14px; line-height: 1.45; margin-top: 3px; }
-  .empty { text-align: center; color: var(--fg2); font-size: 14px; padding: 30px 20px; line-height: 1.5; }
-  .saved-note {
-    display: none; align-items: center; gap: 8px; justify-content: center;
-    color: var(--accent); font-weight: 600; font-size: 14px; margin-bottom: 10px;
-  }
-  .saved-note.show { display: flex; }
-  input.thought {
-    width: 100%; padding: 12px 14px; font-size: 15px; border-radius: 12px;
-    border: 1px solid var(--sep); background: var(--card); color: var(--fg); font-family: inherit;
-  }
-  input.thought::placeholder { color: var(--fg2); }
-  .statusbar { position: absolute; top: 0; left: 0; right: 0; height: 54px; z-index: 25; display:flex; align-items:center; justify-content:center; font-size: 15px; font-weight: 700; }
-  .navbtn {
-    background: none; border: none; color: var(--accent); font-size: 17px; cursor: pointer;
-    padding: 0; font-family: inherit;
-  }
+:root{
+  --bg:#eef1f2; --card:#ffffff; --ink:#0e1b1e; --mut:#5d6f74; --line:#e1e8ea;
+  --acc:#009494; --accd:#0b6f6f; --danger:#c43d3d; --warn:#b07a12; --ok:#2f8a4c; --info:#3b6ea5;
+  --chip:#e6f2f2; --soft:#f5f8f8; --shadow:0 18px 50px rgba(10,30,40,.18);
+}
+body.dark{
+  --bg:#0a1315; --card:#142126; --ink:#e9f1f2; --mut:#93a8ae; --line:#24363d;
+  --acc:#35bdbd; --accd:#7bd6d6; --danger:#e06b6b; --warn:#d9a04a; --ok:#5cb87b; --info:#6fa3d8;
+  --chip:#173430; --soft:#101d21; --shadow:0 18px 50px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"SF Pro Text",system-ui,Segoe UI,Roboto,sans-serif; background:#1a2226; color:var(--ink)}
+.stage{display:flex; gap:34px; justify-content:center; align-items:flex-start; padding:34px 20px 60px; flex-wrap:wrap}
+.phone{position:relative; width:392px; height:832px; background:var(--bg); border-radius:52px; box-shadow:var(--shadow); border:10px solid #0d1214; overflow:hidden; flex:none}
+.notch{position:absolute; top:0; left:50%; transform:translateX(-50%); width:150px; height:30px; background:#0d1214; border-radius:0 0 20px 20px; z-index:40}
+.screen{position:absolute; inset:0; top:34px; bottom:86px; overflow-y:auto; padding:10px 14px 18px; scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.tabbar{position:absolute; left:0; right:0; bottom:0; height:86px; background:var(--card); border-top:1px solid var(--line); display:flex; z-index:30; padding-bottom:16px}
+.tabbar button{flex:1; background:none; border:0; color:var(--mut); font-size:10px; font-weight:600; display:flex; flex-direction:column; align-items:center; gap:3px; padding-top:9px; cursor:pointer}
+.tabbar button .ic{font-size:21px}
+.tabbar button.on{color:var(--acc)}
+.side{max-width:330px; color:#dfe9ec; padding-top:8px}
+.side h1{font-size:20px; margin-bottom:8px}
+.side p{font-size:13px; line-height:1.55; color:#aebfc5; margin-bottom:10px}
+.side .pill{display:inline-block; background:#223036; color:#9fd8d8; border-radius:20px; padding:4px 12px; font-size:11px; font-weight:600; margin-bottom:14px}
+.side button{background:#223036; color:#e6f1f2; border:1px solid #35474e; border-radius:12px; padding:9px 14px; font-size:13px; font-weight:600; cursor:pointer; margin-right:8px; margin-bottom:8px}
+h2.sect{font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--mut); margin:18px 2px 8px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px; margin-bottom:10px}
+.card.tap{cursor:pointer; transition:transform .08s}
+.card.tap:active{transform:scale(.985)}
+.row{display:flex; align-items:center; gap:10px}
+.grow{flex:1; min-width:0}
+.tt{font-size:15px; font-weight:700; line-height:1.3}
+.sub{font-size:12px; color:var(--mut); margin-top:3px; line-height:1.4}
+.badge{display:inline-block; font-size:10px; font-weight:700; padding:3px 8px; border-radius:20px; white-space:nowrap}
+.b-ok{background:rgba(47,138,76,.14); color:var(--ok)} .b-warn{background:rgba(176,122,18,.15); color:var(--warn)}
+.b-bad{background:rgba(196,61,61,.13); color:var(--danger)} .b-info{background:rgba(59,110,165,.14); color:var(--info)}
+.b-mut{background:var(--soft); color:var(--mut)} .b-acc{background:var(--chip); color:var(--accd)}
+.btn{background:var(--acc); color:#fff; border:0; border-radius:13px; padding:11px 16px; font-size:14px; font-weight:700; cursor:pointer; width:100%}
+.btn.sec{background:var(--soft); color:var(--ink); border:1px solid var(--line)}
+.btn.dan{background:var(--danger); color:#fff}
+.btn.sm{width:auto; padding:7px 13px; font-size:12.5px; border-radius:10px}
+.btn:disabled{opacity:.45}
+.topbar{display:flex; align-items:center; gap:10px; padding:4px 0 10px}
+.topbar .bk{background:var(--card); border:1px solid var(--line); color:var(--ink); width:34px; height:34px; border-radius:12px; font-size:16px; cursor:pointer; flex:none}
+.topbar h1{font-size:17px; flex:1; line-height:1.2}
+.hero{background:linear-gradient(135deg,var(--acc),var(--accd)); color:#fff; border-radius:20px; padding:18px 16px; margin-bottom:12px}
+.hero .tt{color:#fff; font-size:18px}
+.hero .sub{color:rgba(255,255,255,.82)}
+.qs{display:flex; gap:9px; margin-top:13px}
+.qs button{flex:1; background:rgba(255,255,255,.16); border:0; color:#fff; border-radius:13px; padding:10px 6px; font-size:11.5px; font-weight:700; cursor:pointer}
+.prog{height:6px; background:var(--soft); border-radius:6px; overflow:hidden; margin-top:9px}
+.prog i{display:block; height:100%; background:var(--acc); border-radius:6px; transition:width .4s}
+.seg{display:flex; background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:3px; margin-bottom:10px}
+.seg button{flex:1; border:0; background:none; color:var(--mut); font-size:12.5px; font-weight:700; padding:8px 4px; border-radius:9px; cursor:pointer}
+.seg button.on{background:var(--card); color:var(--ink); box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.chiprow{display:flex; gap:7px; flex-wrap:wrap; margin-bottom:10px}
+.chip{font-size:11.5px; font-weight:700; padding:6px 12px; border-radius:20px; background:var(--card); border:1px solid var(--line); color:var(--mut); cursor:pointer}
+.chip.on{background:var(--chip); color:var(--accd); border-color:var(--accd)}
+input[type=text],textarea,select{width:100%; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; font-size:14px; color:var(--ink); font-family:inherit}
+textarea{resize:vertical; min-height:52px; line-height:1.45}
+.field{margin-bottom:10px}
+.field label{display:block; font-size:11px; font-weight:700; color:var(--mut); text-transform:uppercase; letter-spacing:.06em; margin-bottom:5px}
+.sw{position:relative; width:46px; height:27px; flex:none; cursor:pointer}
+.sw input{opacity:0; width:0; height:0}
+.sw i{position:absolute; inset:0; background:var(--soft); border:1px solid var(--line); border-radius:20px; transition:.2s}
+.sw i:before{content:""; position:absolute; top:2px; left:2px; width:21px; height:21px; background:#fff; border-radius:50%; box-shadow:0 1px 3px rgba(0,0,0,.25); transition:.2s}
+.sw input:checked + i{background:var(--acc); border-color:var(--acc)}
+.sw input:checked + i:before{transform:translateX(19px)}
+.setrow{display:flex; align-items:center; gap:10px; padding:12px 2px; border-bottom:1px solid var(--line)}
+.setrow:last-child{border-bottom:0}
+.setrow .tt{font-size:13.5px}
+.seg2{display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end}
+.seg2 button{font-size:11px; font-weight:700; padding:6px 10px; border-radius:9px; border:1px solid var(--line); background:var(--card); color:var(--mut); cursor:pointer}
+.seg2 button.on{background:var(--chip); color:var(--accd); border-color:var(--accd)}
+.recwrap{text-align:center; padding-top:8px}
+.timer{font-size:52px; font-weight:200; letter-spacing:.02em; font-variant-numeric:tabular-nums}
+.meter{width:130px; height:130px; margin:16px auto; border-radius:50%; background:radial-gradient(circle,var(--chip) 30%,var(--soft) 70%); display:flex; align-items:center; justify-content:center}
+.meter i{width:56px; border-radius:28px; background:linear-gradient(180deg,var(--acc),var(--accd)); display:block; transition:height .18s}
+.silence{font-size:12px; color:var(--warn); font-weight:700; min-height:16px}
+.livebox{text-align:left; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 12px; margin-top:14px; max-height:150px; overflow-y:auto}
+.livebox p{font-size:12px; line-height:1.5; padding:3px 0; border-bottom:1px dashed var(--line)}
+.livebox p b{color:var(--acc)}
+.rbtn{width:78px; height:78px; border-radius:50%; border:0; font-size:28px; color:#fff; cursor:pointer; margin:6px 8px 0; box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.r-stop{background:var(--danger)} .r-pause{background:var(--warn); width:58px; height:58px; font-size:20px}
+.r-mini{background:var(--card); color:var(--ink); border:1px solid var(--line); width:58px; height:58px; font-size:19px}
+.sheetbg{position:absolute; inset:0; background:rgba(6,16,18,.45); z-index:50; display:flex; align-items:flex-end}
+.sheet{background:var(--card); width:100%; border-radius:22px 22px 0 0; padding:16px 16px 26px; max-height:78%; overflow-y:auto; animation:up .22s}
+@keyframes up{from{transform:translateY(40px); opacity:.4}to{transform:none; opacity:1}}
+.sheet h3{font-size:16px; margin-bottom:4px}
+.sheet .sub{margin-bottom:12px}
+.grab{width:38px; height:4px; background:var(--line); border-radius:4px; margin:0 auto 12px}
+.toast{position:absolute; left:50%; bottom:104px; transform:translateX(-50%); background:#0d1214; color:#fff; font-size:12.5px; font-weight:600; padding:9px 16px; border-radius:20px; z-index:60; opacity:0; transition:opacity .25s; pointer-events:none; white-space:nowrap}
+.toast.show{opacity:.95}
+.list-empty{font-size:12.5px; color:var(--mut); background:var(--soft); border:1px dashed var(--line); border-radius:14px; padding:14px; text-align:center}
+.kv{font-size:12px; color:var(--mut); line-height:1.5}
+.note-sec{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:11px 13px; margin-bottom:8px}
+.note-sec h4{font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--acc); margin-bottom:5px}
+.note-sec p{font-size:13px; line-height:1.5; white-space:pre-wrap}
+.seg-line{padding:9px 2px; border-bottom:1px solid var(--line)}
+.seg-line:last-child{border-bottom:0}
+.photo-card{display:flex; align-items:center; gap:10px; background:var(--soft); border-radius:12px; padding:10px 12px; margin-bottom:7px}
+.photo-card .ph{width:42px; height:42px; border-radius:10px; background:linear-gradient(135deg,#7fb9b9,#3f7d7d); flex:none}
 </style>
 </head>
 <body>
-
-<div class="side">
-  <h1>Nudge Notes for iPhone</h1>
-  <p>Interactive prototype of the SwiftUI app in <b>PR #1</b> — same five tabs, same flows as the native build (<code>ios/NudgeNotes/</code>).</p>
-  <p style="margin-top:8px"><b>Try:</b> Record → consent sheet → live timer + meter → bookmark → stop (saves to Home &amp; Meetings). Tap evidence chips in Meeting detail to jump to the transcript moment. Toggle done in Action Center. Switch light/dark with the button beside the phone.</p>
-  <div class="hint">This mirrors milestone M1 of <code>ios/docs/STORIES.md</code>. The native app itself compiles on a Mac via <code>cd ios &amp;&amp; ./build.sh build</code>.</div>
-</div>
-
-<div style="position:relative">
-  <button class="theme-btn" onclick="toggleTheme()">◐ Light / Dark</button>
-  <div class="phone" id="phone">
+<div class="stage">
+  <div class="phone">
     <div class="notch"></div>
-    <div class="statusbar">9:41</div>
-    <div class="screen">
-
-      <!-- HOME -->
-      <div class="page active" id="page-home">
-        <h2 class="title">Home</h2>
-        <section>
-          <p class="section-label">Needs your attention</p>
-          <div class="card row" id="attention">
-            <div class="grow">
-              <div class="headline">Draft Action Center grouping rules</div>
-              <div class="muted">Product sync</div>
-            </div>
-            <button class="chip" onclick="go('record')"><svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5"/></svg>0:40</button>
-          </div>
-        </section>
-        <section>
-          <p class="section-label">Past meetings</p>
-          <div class="card row" style="cursor:pointer" onclick="openMeeting('Product sync')">
-            <div class="grow">
-              <div class="headline" id="home-latest-title">Product sync</div>
-              <div class="row" style="gap:8px; margin-top:2px">
-                <span class="muted" id="home-latest-date">Nov 5, 9:12 AM</span>
-                <span class="muted" id="home-latest-dur">25 min 12 sec</span>
-                <span class="badge" id="home-latest-state">Ready</span>
-              </div>
-            </div>
-            <span class="muted">›</span>
-          </div>
-          <div class="card row" style="cursor:pointer" onclick="openMeeting('Design review — recorder')">
-            <div class="grow">
-              <div class="headline">Design review — recorder</div>
-              <div class="row" style="gap:8px; margin-top:2px">
-                <span class="muted">Nov 3, 2:40 PM</span><span class="muted">14 min 05 sec</span><span class="badge">Ready</span>
-              </div>
-            </div>
-            <span class="muted">›</span>
-          </div>
-        </section>
-      </div>
-
-      <!-- MEETINGS -->
-      <div class="page" id="page-meetings">
-        <h2 class="title">Meetings</h2>
-        <div id="meetings-list">
-          <div class="card row" style="cursor:pointer" onclick="openMeeting('Product sync')">
-            <div class="grow">
-              <div class="headline">Product sync</div>
-              <div class="row" style="gap:8px; margin-top:2px"><span class="muted">Nov 5, 9:12 AM</span><span class="muted">25 min 12 sec</span><span class="badge">Ready</span></div>
-            </div><span class="muted">›</span>
-          </div>
-          <div class="card row" style="cursor:pointer" onclick="openMeeting('Design review — recorder')">
-            <div class="grow">
-              <div class="headline">Design review — recorder</div>
-              <div class="row" style="gap:8px; margin-top:2px"><span class="muted">Nov 3, 2:40 PM</span><span class="muted">14 min 05 sec</span><span class="badge">Ready</span></div>
-            </div><span class="muted">›</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- RECORD -->
-      <div class="page" id="page-record">
-        <h2 class="title">Record</h2>
-
-        <div id="record-idle">
-          <div class="card" style="text-align:center; padding:30px 20px">
-            <div style="font-size:52px">🎙️</div>
-            <p class="muted" style="margin-top:10px; line-height:1.5">Accurate transcripts, honest notes, private by default.</p>
-            <div class="saved-note" id="saved-note">✓ Saved to your library.</div>
-            <button class="primary" style="margin-top:18px" onclick="showConsent()">⏺ Start recording</button>
-            <p class="muted" style="font-size:12px; margin-top:12px" id="rec-error"></p>
-          </div>
-        </div>
-
-        <div id="record-live" style="display:none">
-          <div class="card">
-            <div class="timer" id="timer">0:00</div>
-            <div class="meter" id="meter"></div>
-            <div class="controls">
-              <button class="ctl" id="pause-btn" onclick="togglePause()" title="Pause">⏸</button>
-              <button class="ctl book" onclick="bookmark()" title="Bookmark">🔖</button>
-              <button class="ctl stop" onclick="stopRecording()" title="Stop">⏹</button>
-            </div>
-            <p class="muted" style="text-align:center" id="bookmark-count">No bookmarks yet</p>
-          </div>
-          <div style="margin-top:14px">
-            <input class="thought" id="thought" placeholder="Private thought, just for you"
-                   onkeydown="if(event.key==='Enter'){addThought();}">
-          </div>
-          <div id="live-bookmarks" style="margin-top:12px"></div>
-        </div>
-
-        <div id="record-saved" style="display:none">
-          <div class="card" style="text-align:center; padding:34px 20px">
-            <div style="font-size:52px">✅</div>
-            <div class="headline" style="margin-top:10px" id="saved-title">Meeting Nov 5</div>
-            <p class="muted" id="saved-dur" style="margin-top:4px"></p>
-            <button class="secondary" style="margin-top:20px" onclick="openMeetingFromSaved()">Open meeting</button>
-            <button class="primary" style="margin-top:10px; background:var(--accent-soft); color:var(--accent)" onclick="resetRecorder()">Record another</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- MEETING DETAIL -->
-      <div class="page" id="page-detail">
-        <div class="row" style="margin-bottom:8px">
-          <button class="navbtn" onclick="go('home')">‹ Home</button>
-        </div>
-        <h2 class="title" id="detail-title" style="font-size:28px">Product sync</h2>
-        <section>
-          <p class="section-label">Notes</p>
-          <div class="card">
-            <div class="headline">Decisions</div>
-            <p class="seg-text">Version one records locally and never uploads audio.</p>
-            <div style="margin-top:8px"><button class="chip" onclick="jumpTo(25000)"><svg viewBox="0 0 10 10"><path d="M1 0 L9 5 L1 10 Z"/></svg>0:25</button></div>
-          </div>
-          <div class="card">
-            <div class="headline">Next steps</div>
-            <p class="seg-text">Draft the Action Center grouping rules.</p>
-            <div style="margin-top:8px"><button class="chip" onclick="jumpTo(40000)"><svg viewBox="0 0 10 10"><path d="M1 0 L9 5 L1 10 Z"/></svg>0:40</button></div>
-          </div>
-          <div class="card">
-            <div class="headline">Open questions</div>
-            <p class="seg-text" style="color:var(--fg2)"><i>Not established</i></p>
-          </div>
-        </section>
-        <section>
-          <p class="section-label">Transcript</p>
-          <div id="transcript"></div>
-        </section>
-        <section>
-          <p class="section-label">Bookmarks</p>
-          <div class="card row"><span>🔖</span><span class="seg-text" style="margin:0">0:25 &nbsp;Decision: local only</span></div>
-          <div class="card row" id="detail-extra-bookmark" style="display:none"><span>🔖</span><span class="seg-text" style="margin:0" id="detail-extra-label"></span></div>
-        </section>
-        <section>
-          <p class="section-label">Private thoughts</p>
-          <div class="card"><p class="seg-text" style="margin:0">Check whether the meter needs smoothing.</p></div>
-          <div id="detail-extra-thoughts"></div>
-        </section>
-      </div>
-
-      <!-- ACTION CENTER -->
-      <div class="page" id="page-actions">
-        <h2 class="title">Action Center</h2>
-        <section>
-          <p class="section-label">Open</p>
-          <div class="card row" id="action-1">
-            <button class="chip" style="width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--fg2);font-size:0" onclick="toggleAction('action-1',this)">○</button>
-            <div class="grow">
-              <div class="headline">Draft Action Center grouping rules</div>
-              <div class="row" style="gap:10px;margin-top:3px;flex-wrap:wrap">
-                <span class="muted">👤 Tom</span><span class="muted">📅 Nov 8</span>
-                <button class="chip" onclick="event.stopPropagation();openMeeting('Product sync')"><svg viewBox="0 0 10 10"><path d="M1 0 L9 5 L1 10 Z"/></svg>0:40</button>
-              </div>
-            </div>
-          </div>
-          <div class="card row" id="action-2">
-            <button class="chip" style="width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--fg2);font-size:0" onclick="toggleAction('action-2',this)">○</button>
-            <div class="grow">
-              <div class="headline">Confirm consent wording version</div>
-              <div class="row" style="gap:10px;margin-top:3px;flex-wrap:wrap">
-                <span class="muted">👤 Maya</span><span class="muted">📅 Nov 6</span>
-                <button class="chip" onclick="event.stopPropagation();openMeeting('Product sync')"><svg viewBox="0 0 10 10"><path d="M1 0 L9 5 L1 10 Z"/></svg>0:04</button>
-              </div>
-            </div>
-          </div>
-        </section>
-        <section id="done-section" style="display:none">
-          <p class="section-label">Done</p>
-          <div id="done-list"></div>
-        </section>
-      </div>
-
-      <!-- SETTINGS -->
-      <div class="page" id="page-settings">
-        <h2 class="title">Settings</h2>
-        <section>
-          <p class="section-label">Recording</p>
-          <div class="card">
-            <div class="toggle-row">
-              <span>Haptics on bookmark</span>
-              <label class="switch"><input type="checkbox" checked><span class="knob"></span></label>
-            </div>
-          </div>
-          <div class="card toggle-row">
-            <span class="muted" style="font-size:15px">Default bookmark label</span>
-            <span style="font-size:15px">Bookmark</span>
-          </div>
-        </section>
-        <section>
-          <p class="section-label">Data</p>
-          <div class="card">
-            <button class="secondary" onclick="toast('Sample added to your library')">Load sample meeting</button>
-            <p class="muted" style="font-size:12px;margin-top:10px">Audio and data stay on this device. Nothing uploads without you.</p>
-          </div>
-        </section>
-        <section>
-          <p class="section-label">About</p>
-          <div class="card toggle-row"><span class="muted" style="font-size:15px">Version</span><span style="font-size:15px">1.0.0</span></div>
-          <div class="card"><p class="muted" style="line-height:1.5">Accurate transcripts, honest notes, private by default.</p></div>
-        </section>
-      </div>
-
+    <div id="screen" class="screen"></div>
+    <nav class="tabbar" id="tabbar"></nav>
+    <div id="sheetwrap"></div>
+    <div id="toast" class="toast"></div>
+  </div>
+  <div class="side">
+    <span class="pill">Wave 2 · matches SwiftUI app</span>
+    <h1>Nudge Notes — iPhone prototype</h1>
+    <p>Interactive preview of the native app in <b>ios/</b>. 6 tabs plus Processing, Recovery, Search and Import pages, driven by the recorded decisions in <b>MASTER_PRODUCT_DECISIONS v-4.0.md</b>.</p>
+    <p>Local-first, no accounts. Consent is confirmed before every capture (APP07-F016). “Not established” is never guessed. My Thoughts never auto-appear in exports.</p>
+    <div>
+      <button onclick="toggleTheme()">◐ Light / Dark</button>
+      <button onclick="resetDemo()">↺ Reset demo data</button>
     </div>
-
-    <!-- TAB BAR -->
-    <div class="tabbar">
-      <button class="tab active" data-tab="home" onclick="go('home')">
-        <svg viewBox="0 0 24 24"><path d="M3 11 L12 3 L21 11 M5 10 V21 H19 V10"/></svg>Home
-      </button>
-      <button class="tab" data-tab="meetings" onclick="go('meetings')">
-        <svg viewBox="0 0 24 24"><path d="M4 4 H10 V20 H4 Z M14 4 H20 V20 H14 Z"/></svg>Meetings
-      </button>
-      <button class="tab" data-tab="record" onclick="go('record')">
-        <svg viewBox="0 0 24 24" class="mic-dot"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11 a7 7 0 0 0 14 0 M12 18 V21"/></svg>Record
-      </button>
-      <button class="tab" data-tab="actions" onclick="go('actions')">
-        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12.5 L11 15.5 L16 9"/></svg>Actions
-      </button>
-      <button class="tab" data-tab="settings" onclick="go('settings')">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8 V5.4 M12 18.6 V21.2 M21.2 12 H18.6 M5.4 12 H2.8 M18.5 5.5 L16.7 7.3 M7.3 16.7 L5.5 18.5 M18.5 18.5 L16.7 16.7 M7.3 7.3 L5.5 5.5"/></svg>Settings
-      </button>
-    </div>
-
-    <!-- CONSENT SHEET -->
-    <div class="overlay" id="consent">
-      <div class="sheet">
-        <div class="big-icon">✋</div>
-        <h3>Confirm consent to record</h3>
-        <p>Everyone in this room agrees to be recorded. The audio stays on this device unless you share it.</p>
-        <button class="primary" onclick="confirmConsent()">I have consent</button>
-        <button class="secondary" style="margin-top:10px; background:none; color:var(--fg2)" onclick="hideConsent()">Cancel</button>
-      </div>
-    </div>
-
-    <div class="toast" id="toast"></div>
+    <p style="margin-top:10px">Flows to try: Record → consent → stop → Processing Centre · Discard a meeting → Recovery · Rename a speaker everywhere · Export / Share · Dictionary &amp; replacements.</p>
   </div>
 </div>
-
 <script>
-(function(){
-  if (location.protocol === 'file:') document.title += ' (local)';
-})();
+'use strict';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* ---------- navigation ---------- */
-let currentTab = 'home';
-const pageBeforeDetail = { home: 'home', meetings: 'meetings' };
-let detailReturn = 'home';
-
-function go(tab) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.getElementById('page-' + tab).classList.add('active');
-  document.querySelectorAll('.tab').forEach(t =>
-    t.classList.toggle('active', t.dataset.tab === tab));
-  currentTab = tab;
-  document.getElementById('phone').querySelector('.screen').scrollTop = 0;
-}
-
-/* ---------- theme ---------- */
-function toggleTheme() {
-  const html = document.documentElement;
-  html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
-}
-
-/* ---------- toast ---------- */
-let toastTimer;
-function toast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
-}
-
-/* ---------- consent + recording (S-001, S-002) ---------- */
-const meterEl = document.getElementById('meter');
-for (let i = 0; i < 5; i++) {
-  const bar = document.createElement('span');
-  bar.style.height = (10 + i * 6) + 'px';
-  meterEl.appendChild(bar);
-}
-
-let recording = false, paused = false;
-let startAt = 0, accumulated = 0, tick = null, meterTick = null;
-let bookmarks = [], thoughts = [];
-
-function showConsent() { document.getElementById('consent').classList.add('show'); }
-function hideConsent() { document.getElementById('consent').classList.remove('show'); }
-
-function confirmConsent() {
-  hideConsent();
-  recording = true; paused = false; accumulated = 0; bookmarks = []; thoughts = [];
-  startAt = Date.now();
-  document.getElementById('record-idle').style.display = 'none';
-  document.getElementById('record-live').style.display = 'block';
-  document.getElementById('saved-note').classList.remove('show');
-  document.getElementById('live-bookmarks').innerHTML = '';
-  updateBookmarkCount();
-  tick = setInterval(updateTimer, 100);
-  meterTick = setInterval(updateMeter, 100);
-  toast('Recording — audio stays on this device');
-}
-
-function elapsedMs() {
-  return accumulated + (paused ? 0 : Date.now() - startAt);
-}
-
-function fmt(ms) {
-  const s = Math.max(0, Math.floor(ms / 1000));
-  return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
-}
-
-function updateTimer() { document.getElementById('timer').textContent = fmt(elapsedMs()); }
-
-function updateMeter() {
-  if (paused) { setBars(0); return; }
-  setBars(1 + Math.floor(Math.random() * 5));
-}
-function setBars(n) {
-  [...meterEl.children].forEach((b, i) => b.classList.toggle('on', i < n));
-}
-
-function togglePause() {
-  if (!recording) return;
-  if (!paused) {
-    accumulated += Date.now() - startAt;   /* paused time is excluded (S-002) */
-    paused = true;
-    document.getElementById('pause-btn').textContent = '▶';
-    toast('Paused');
-  } else {
-    startAt = Date.now();
-    paused = false;
-    document.getElementById('pause-btn').textContent = '⏸';
-    toast('Resumed');
-  }
-}
-
-/* ---------- bookmarks (S-003) ---------- */
-function bookmark() {
-  const ms = elapsedMs();
-  bookmarks.push(ms);
-  const row = document.createElement('div');
-  row.className = 'card row';
-  row.style.marginTop = '8px';
-  row.innerHTML = '<span>🔖</span><span class="grow" style="font-size:14px">' + fmt(ms) + '&nbsp;&nbsp;Bookmark</span>';
-  document.getElementById('live-bookmarks').appendChild(row);
-  updateBookmarkCount();
-  toast('Bookmarked at ' + fmt(ms));
-}
-
-function updateBookmarkCount() {
-  const n = bookmarks.length;
-  document.getElementById('bookmark-count').textContent =
-    n === 0 ? 'No bookmarks yet' : n + ' bookmark' + (n === 1 ? '' : 's');
-}
-
-/* ---------- thoughts (S-007) ---------- */
-function addThought() {
-  const input = document.getElementById('thought');
-  const text = input.value.trim();
-  if (!text) return;
-  thoughts.push(text);
-  input.value = '';
-  toast('Private thought saved');
-}
-
-/* ---------- stop + save (S-004) ---------- */
-let lastSaved = null;
-function stopRecording() {
-  if (!recording) return;
-  if (!paused) accumulated += Date.now() - startAt;
-  clearInterval(tick); clearInterval(meterTick);
-  recording = false; paused = false;
-  setBars(0);
-  addThought();
-
-  const now = new Date();
-  lastSaved = {
-    title: 'Meeting ' + now.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),
-    date: now.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ', ' +
-          now.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }),
-    dur: fmt(accumulated),
-    ms: accumulated,
-    bookmarks: bookmarks.slice(),
-    thoughts: thoughts.slice(),
-  };
-
-  document.getElementById('record-live').style.display = 'none';
-  document.getElementById('record-saved').style.display = 'block';
-  document.getElementById('saved-title').textContent = lastSaved.title;
-  document.getElementById('saved-dur').textContent = Clock.duration(accumulated);
-  document.getElementById('saved-note').classList.add('show');
-
-  addMeetingToLibrary(lastSaved);
-  toast('Saved to your library');
-}
-
-const Clock = {
-  duration(ms) {
-    const s = Math.floor(ms / 1000);
-    if (s < 60) return s + ' sec';
-    return Math.floor(s / 60) + ' min ' + String(s % 60).padStart(2, '0') + ' sec';
-  }
-};
-
-function resetRecorder() {
-  document.getElementById('record-saved').style.display = 'none';
-  document.getElementById('record-idle').style.display = 'block';
-  document.getElementById('timer').textContent = '0:00';
-}
-
-function addMeetingToLibrary(m) {
-  document.getElementById('home-latest-title').textContent = m.title;
-  document.getElementById('home-latest-date').textContent = m.date;
-  document.getElementById('home-latest-dur').textContent = m.dur;
-  document.getElementById('home-latest-state').textContent = 'Ready';
-
-  const card = document.createElement('div');
-  card.className = 'card row';
-  card.style.cursor = 'pointer';
-  card.style.marginTop = '8px';
-  card.innerHTML =
-    '<div class="grow"><div class="headline">' + m.title + '</div>' +
-    '<div class="row" style="gap:8px;margin-top:2px"><span class="muted">' + m.date + '</span>' +
-    '<span class="muted">' + m.dur + '</span><span class="badge">Ready</span></div></div><span class="muted">›</span>';
-  card.onclick = () => openMeetingFromSaved();
-  const list = document.getElementById('meetings-list');
-  list.insertBefore(card, list.firstChild);
-}
-
-function openMeetingFromSaved() {
-  if (!lastSaved) return go('home');
-  openMeeting(lastSaved.title, lastSaved);
-}
-
-/* ---------- meeting detail (S-005) ---------- */
-const demoSegments = [
-  { speaker: 'Maya', text: 'We ship the mobile recorder behind a consent dialog, no exceptions.', s: 4000, e: 12500 },
-  { speaker: 'Tom',  text: 'The level meter should update ten times a second.', s: 15000, e: 21000 },
-  { speaker: 'Maya', text: 'Decision: version one records locally and never uploads audio.', s: 25000, e: 38500 },
-  { speaker: 'Tom',  text: 'I will draft the Action Center grouping rules this week.', s: 40000, e: 52000 },
-  { speaker: 'Maya', text: 'If the transcript is missing, the note says Not established.', s: 56000, e: 66500 },
+const MODELS=[
+ {id:'ondevice',name:'On-device small',note:'Private · fastest · good notes',stars:3},
+ {id:'hybrid',name:'Hybrid (recommended)',note:'On-device draft, cloud polish on tap',stars:4},
+ {id:'cloud',name:'Cloud large',note:'Highest accuracy · uploads audio',stars:5}
 ];
+const KINDS=[['task','Tasks'],['approval','Approvals'],['question','Questions'],['decision','Decisions'],['scheduling','Scheduling'],['commitment','Commitments'],['risk','Risks']];
+const ACT_STATUS={open:'Open',inProgress:'In progress',waiting:'Waiting',needsReview:'Needs review',done:'Done',dismissed:'Dismissed'};
+const LIVE_DEMO=[
+ ['Maya','Okay, so the q3 pricing table — the floor is what I want to nail down today.'],
+ ['You','Agreed. I think we hold the fencepost floor at twelve percent and trade service level instead.'],
+ ['Maya','That works for me. Can you send the revised table by Friday?'],
+ ['You','Yes. One approval needed — legal has to sign off on the discount ladder.'],
+ ['Tom','From my side: how does this affect the enterprise renewals already quoted?']
+];
+const TEMPLATES=['Standard meeting','Interview','Site visit','Decision log'];
 
-function openMeeting(title, saved) {
-  detailReturn = currentTab === 'detail' ? detailReturn : currentTab;
-  document.getElementById('detail-title').textContent = title;
+let state=null;
+function freshState(){return{
+ localOnly:true,localOnlyOpen:false,consentRequired:true,linkVisibility:'summary',
+ uploadPref:'ask',feedbackProfile:'subtle',cleanupTone:'gentle',searchMode:'exact',
+ keys:[{label:'Whisper proxy',masked:'sk-••••••••7f2a'}],
+ dict:[{term:'Fencepost floor',def:'Internal name for the 12% pricing floor.'}],
+ rules:[{from:'fencepost',to:'Fencepost'}],
+ diary:[
+  {id:'d1',text:'Push back on the 12% floor — trade service level instead.',cat:'Decision',fav:true,when:'Today 09:40'},
+  {id:'d2',text:'Ask Tom for the renewal quote list before Friday.',cat:'Follow-up',fav:false,when:'Today 09:52'}
+ ],
+ meetings:[
+  {id:'m1',title:'Product sync — q3 pricing',source:'recorded',titleSource:'you',
+   proc:'done',procTone:'ok',upload:'synced',uploadTone:'ok',pct:100,eta:'',
+   date:'Today · 09:12',dur:'24 min',state:'notes',discarded:false,
+   badges:['Consent confirmed','On-device draft'],
+   notes:[
+    {t:'Summary',b:'Team aligned on holding the q3 pricing floor at 12% and trading service level instead of price.'},
+    {t:'Key moments',b:'• Maya proposes floor at 12% (09:14)\n• You counter with service-level trade (09:21)\n• Legal sign-off flagged as blocker (09:33)'},
+    {t:'Action items',b:'• You — send revised pricing table by Friday\n• Legal — approve discount ladder'},
+    {t:'My thoughts',b:'Maya seemed softer on renewals than expected.',personal:true}],
+   segments:[
+    {spid:'s1',who:'Maya',text:'Okay, so the q3 pricing table — the floor is what I want to nail down today.',edited:false},
+    {spid:'s2',who:'You',text:'Agreed. I think we hold the fencepost floor at twelve percent and trade service level instead.',edited:false},
+    {spid:'s3',who:'Maya',text:'That works for me. Can you send the revised table by Friday?',edited:false},
+    {spid:'s4',who:'Tom',text:'How does this affect the enterprise renewals already quoted?',edited:false}],
+   bookmarks:[{at:'09:14',label:'Maya: pricing floor'}],
+   thoughts:[{text:'Maya went quiet on renewals — follow up 1:1.',cat:'Observation',fav:false}],
+   versions:[{id:1,label:'On-device draft',when:'Today 09:41'},{id:2,label:'Cloud pass',when:'Today 09:58'}],
+   activeVersion:2,photos:[{label:'Whiteboard — pricing ladder',when:'09:20'}]},
+  {id:'m2',title:'Board call — platform review',source:'recorded',titleSource:'ai',
+   proc:'processing',procTone:'warn',upload:'pending',uploadTone:'info',pct:62,eta:'~2 min left',
+   date:'Today · 11:02',dur:'41 min',state:'processing',discarded:false,
+   badges:['Generating notes'],notes:[],segments:[
+    {spid:'s1',who:'Director',text:'We need the platform costs split by product line before the offsite.',edited:false}],
+   bookmarks:[],thoughts:[],versions:[],activeVersion:1,photos:[]},
+  {id:'m3',title:'Site visit — depot walk',source:'watch',titleSource:'fallback',
+   proc:'waiting',procTone:'mut',upload:'offline',uploadTone:'info',pct:0,eta:'Calculating estimate…',
+   date:'Yesterday · 15:40',dur:'12 min',state:'processing',discarded:false,
+   badges:['Waiting for connection'],notes:[],segments:[],bookmarks:[],thoughts:[],versions:[],activeVersion:1,photos:[]},
+  {id:'m4',title:'Vendor call — audio partially failed',source:'recorded',titleSource:'fallback',
+   proc:'failed',procTone:'bad',upload:'failed',uploadTone:'bad',pct:30,eta:'Stalled — retry to continue',
+   date:'Mon · 13:15',dur:'18 min',state:'processing',discarded:false,
+   badges:['Retry needed'],notes:[],segments:[],bookmarks:[],thoughts:[],versions:[],activeVersion:1,photos:[]},
+  {id:'m5',title:'Imported — customer interview 04',source:'imported',titleSource:'you',
+   proc:'done',procTone:'ok',upload:'synced',uploadTone:'ok',pct:100,eta:'',
+   date:'Sun · 10:00',dur:'33 min',state:'notes',discarded:false,
+   badges:['Imported file'],notes:[
+    {t:'Summary',b:'Interview about onboarding friction; strong signal that the first-run checklist is skipped.'},
+    {t:'Key moments',b:'• “I never found the checklist” (04:12)'},
+    {t:'Action items',b:'• You — revisit first-run checklist copy'}],
+   segments:[{spid:'s1',who:'Interviewee',text:'Honestly, I never found the checklist. I just poked around until it made sense.',edited:false}],
+   bookmarks:[],thoughts:[],versions:[],activeVersion:1,photos:[]},
+  {id:'m6',title:'Hallway chat — mic test',source:'recorded',titleSource:'you',
+   proc:'done',procTone:'ok',upload:'synced',uploadTone:'ok',pct:100,eta:'',
+   date:'Fri · 17:02',dur:'1 min',state:'notes',discarded:true,
+   badges:['Discarded'],notes:[],segments:[],bookmarks:[],thoughts:[],versions:[],activeVersion:1,photos:[]}
+ ],
+ actions:[
+  {id:'a1',title:'Send revised pricing table to Maya',kind:'task',status:'open',owner:'You',due:'Fri',mid:'m1'},
+  {id:'a2',title:'Legal sign-off on discount ladder',kind:'approval',status:'needsReview',owner:'Legal',due:'—',mid:'m1'},
+  {id:'a3',title:'How do q3 changes affect renewals already quoted?',kind:'question',status:'waiting',owner:'Tom',due:'—',mid:'m1'}
+ ],
+ nextId:7,nextAct:4,nextD:3,nextA:4
+};}
 
-  const transcript = document.getElementById('transcript');
-  transcript.innerHTML = '';
-  demoSegments.forEach(seg => {
-    const card = document.createElement('div');
-    card.className = 'card';
-    card.id = 'seg-' + seg.s;
-    card.innerHTML =
-      '<div class="row" style="justify-content:space-between"><span class="speaker">' + seg.speaker + '</span>' +
-      '<button class="chip" data-ms="' + seg.s + '"><svg viewBox="0 0 10 10"><path d="M1 0 L9 5 L1 10 Z"/></svg>' + fmt(seg.s) + '</button></div>' +
-      '<p class="seg-text">' + seg.text + '</p>';
-    transcript.appendChild(card);
-  });
+let view={tab:'home',page:null,mid:null,editing:false,rn:null,scope:1,mode:'exact',src:'all',q:'',dq:'',favOnly:false,impQ:[],exp:null,shr:null};
+let rec=null;
 
-  const extraB = document.getElementById('detail-extra-bookmark');
-  if (saved && saved.bookmarks.length) {
-    extraB.style.display = 'flex';
-    document.getElementById('detail-extra-label').textContent =
-      saved.bookmarks.map(fmt).join(', ') + '  Bookmark';
-  } else {
-    extraB.style.display = 'none';
-  }
+function freshRec(){return{phase:'idle',model:'hybrid',consent:false,startMs:0,acc:0,pausedMs:0,
+ lines:[],bookmarks:[],photos:0,meter:0,idleMs:0,tick:null,seg:0,forgotShown:false,shortShown:false,durMs:0,newId:null};}
 
-  const extraT = document.getElementById('detail-extra-thoughts');
-  extraT.innerHTML = '';
-  if (saved) {
-    saved.thoughts.forEach(t => {
-      const c = document.createElement('div');
-      c.className = 'card';
-      c.style.marginTop = '8px';
-      c.innerHTML = '<p class="seg-text" style="margin:0">' + t.replace(/</g, '&lt;') + '</p>';
-      extraT.appendChild(c);
-    });
-  }
-
-  transcript.querySelectorAll('button.chip').forEach(btn => {
-    btn.onclick = () => jumpTo(+btn.dataset.ms);
-  });
-
-  go('detail');
-  document.querySelector('.screen').scrollTop = 0;
+function mt(){return state.meetings.find(m=>m.id===view.mid);}
+function fmt(ms){const t=Math.floor(ms/1000);return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');}
+function dur(ms){const m=Math.round(ms/60000);return m<1?'under a minute':m+(m===1?' min':' min');}
+function srcName(s){return s==='imported'?'Imported':s==='watch'?'Watch clip':'Recorded';}
+function srcIcon(s){return s==='imported'?'⤵':s==='watch'?'⌚':'🎙';}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),1900);}
+function haptic(){if(state.feedbackProfile==='off')return;if(navigator.vibrate)try{navigator.vibrate(state.feedbackProfile==='strong'?24:8);}catch(e){}}
+function badge(t,tone){return '<span class="badge b-'+tone+'">'+esc(t)+'</span>';}
+function progress(pct,eta){return '<div class="prog"><i style="width:'+Math.min(100,Math.max(2,pct))+'%"></i></div><div class="sub">'+esc(eta||'')+'</div>';}
+function openSheet(html){$('#sheetwrap').innerHTML='<div class="sheetbg" onclick="if(event.target===this)closeSheet()"><div class="sheet"><div class="grab"></div>'+html+'</div></div>';}
+function closeSheet(){$('#sheetwrap').innerHTML='';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();});
+function toggleTheme(){document.body.classList.toggle('dark');}
+function resetDemo(){state=freshState();rec=freshRec();view={tab:'home',page:null,mid:null,editing:false,rn:null,scope:1,mode:'exact',src:'all',q:'',dq:'',favOnly:false,impQ:[],exp:null,shr:null};render();toast('Demo data reset');}
+function go(page,mid){view.page=page;view.mid=mid||null;view.editing=false;view.rn=null;haptic();render();}
+function setTab(t){view.tab=t;view.page=null;view.mid=null;view.editing=false;haptic();render();if(t==='record'&&rec.phase==='idle')openConsent();}
+function needsAttention(a){return a.status==='needsReview'||a.status==='waiting';}
+const PAGES={home:renderHome,library:renderLibrary,record:renderRecord,actions:renderActions,diary:renderDiary,settings:renderSettings,
+ detail:renderDetail,processing:renderProcessing,recovery:renderRecovery,search:renderSearch,import:renderImport};
+function render(){
+ const p=view.page||view.tab;
+ (PAGES[p]||renderHome)();
+ const tabs=[['home','Home','⌂'],['library','Library','☰'],['record','Record','●'],['actions','Actions','✓'],['diary','Diary','✎'],['settings','Settings','⚙']];
+ $('#tabbar').innerHTML=tabs.map(t=>'<button class="'+(view.tab===t[0]&&!view.page?'on':'')+'" onclick="setTab(\''+t[0]+'\')"><span class="ic">'+t[2]+'</span>'+t[1]+'</button>').join('');
 }
-
-function jumpTo(ms) {
-  /* snap to the segment covering this moment, like the native scroll target */
-  const target = [...demoSegments].reverse().find(s => s.s <= ms);
-  const el = document.getElementById('seg-' + (target ? target.s : demoSegments[0].s));
-  if (!el) return;
-  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  el.style.outline = '2px solid var(--accent)';
-  setTimeout(() => (el.style.outline = 'none'), 1200);
-  toast('Jumped to ' + fmt(ms));
+function topbar(title,backTo){return '<div class="topbar"><button class="bk" onclick="go(\''+(backTo||'home')+'\')">‹</button><h1>'+esc(title)+'</h1></div>';}
+function meetingCard(m){
+ return '<div class="card tap" onclick="go(\'detail\',\''+m.id+'\')"><div class="row"><span style="font-size:18px">'+srcIcon(m.source)+'</span>'+
+  '<div class="grow"><div class="tt">'+esc(m.title)+'</div><div class="sub">'+esc(m.date)+' · '+esc(m.dur)+'</div></div>'+
+  badge(m.proc==='done'?'Ready':m.proc==='processing'?'Processing':m.proc==='failed'?'Failed':m.proc==='waiting'?'Waiting':'—',m.procTone)+'</div>'+
+  (m.pct<100&&m.pct>0?progress(m.pct,m.eta):'')+'</div>';
 }
-
-/* ---------- action center (S-006) ---------- */
-function toggleAction(id, btn) {
-  const card = document.getElementById(id);
-  const isDone = card.classList.toggle('done-item');
-  btn.textContent = isDone ? '✓' : '○';
-  btn.style.color = isDone ? 'var(--accent)' : 'var(--fg2)';
-  const doneList = document.getElementById('done-list');
-  const section = document.getElementById('done-section');
-  if (isDone) {
-    const clone = card.cloneNode(true);
-    clone.querySelector('button').onclick = function () { undoAction(id, this); };
-    doneList.appendChild(clone);
-    card.style.display = 'none';
-  }
-  section.style.display = doneList.children.length ? 'block' : 'none';
+function renderHome(){
+ let att=state.actions.filter(needsAttention);
+ let busy=state.meetings.filter(m=>!m.discarded&&m.proc!=='done');
+ let recov=state.meetings.filter(m=>m.discarded);
+ let recent=state.meetings.filter(m=>!m.discarded).slice(0,3);
+ let h='<div class="hero"><div class="tt">Good morning</div><div class="sub">Everything stays on this iPhone until you say otherwise.</div>'+
+  '<div class="qs"><button onclick="setTab(\'record\')">● Record</button><button onclick="go(\'import\')">⤵ Import</button><button onclick="go(\'search\')">⌕ Search</button></div></div>';
+ h+='<h2 class="sect">Needs my attention</h2>';
+ h+=att.length?att.map(a=>'<div class="card tap" onclick="setTab(\'actions\')"><div class="row"><div class="grow"><div class="tt" style="font-size:13.5px">'+esc(a.title)+'</div>'+
+  '<div class="sub">'+esc(a.kind)+' · '+esc(a.owner)+'</div></div>'+badge(ACT_STATUS[a.status],a.status==='needsReview'?'warn':'info')+'</div></div>').join(''):'<div class="list-empty">Nothing waiting on you.</div>';
+ h+='<h2 class="sect">Processing activity</h2>';
+ h+=busy.length?busy.map(m=>'<div class="card tap" onclick="go(\'processing\')"><div class="row"><div class="grow"><div class="tt" style="font-size:13.5px">'+esc(m.title)+'</div>'+
+  '<div class="sub">'+esc(m.eta||'Waiting to start')+'</div></div>'+badge(m.pct+'%',m.procTone)+'</div>'+(m.pct>0?progress(m.pct,''):'')+'</div>').join('')+
+  '<button class="btn sec sm" onclick="go(\'processing\')">Open Processing Centre</button>':'<div class="list-empty">No meetings in the pipeline.</div>';
+ if(recov.length)h+='<h2 class="sect">Recovery</h2><div class="card tap" onclick="go(\'recovery\')"><div class="row"><div class="grow"><div class="tt" style="font-size:13.5px">'+recov.length+' discarded meeting'+(recov.length>1?'s':'')+'</div>'+
+  '<div class="sub">Kept on device until you delete them</div></div><span style="color:var(--mut)">›</span></div></div>';
+ h+='<h2 class="sect">Recent meetings</h2>'+recent.map(meetingCard).join('')+
+  '<button class="btn sec sm" onclick="setTab(\'library\')">Open Library</button>';
+ $('#screen').innerHTML=h;
 }
-
-function undoAction(id, btn) {
-  document.getElementById(id).style.display = '';
-  btn.closest('.card').remove();
-  const doneList = document.getElementById('done-list');
-  document.getElementById('done-section').style.display = doneList.children.length ? 'block' : 'none';
-  toast('Moved back to Open');
+function renderLibrary(){
+ let live=state.meetings.filter(m=>!m.discarded);
+ let h=topbar('Library','home');
+ h+='<div class="chiprow">'+['all','recorded','watch','imported'].map(s=>'<button class="chip '+(view.src===s?'on':'')+'" onclick="view.src=\''+s+'\';render()">'+
+  (s==='all'?'All':srcName(s))+'</button>').join('')+'</div>';
+ let f=live.filter(m=>view.src==='all'||m.source===view.src);
+ h+=f.length?f.map(meetingCard).join(''):'<div class="list-empty">No '+esc(view.src)+' meetings yet.</div>';
+ h+='<div class="card" style="margin-top:14px"><div class="row"><div class="grow"><div class="tt" style="font-size:13.5px">Import audio or video</div><div class="sub">Files stay local until processing</div></div>'+
+  '<button class="btn sm" onclick="go(\'import\')">Import</button></div></div>';
+ $('#screen').innerHTML=h;
 }
-
-/* esc closes the consent sheet */
-document.addEventListener('keydown', e => { if (e.key === 'Escape') hideConsent(); });
+function openConsent(){
+ if(rec.phase!=='idle')return;
+ openSheet('<h3>Before we record</h3><div class="sub">This recording captures audio of everyone present. Recording only starts after you confirm consent (APP07-F016).'+(state.consentRequired?'':' Consent prompt is off in Settings — confirming here is still required in this demo.')+'</div>'+
+  '<div class="field"><label>Audio is captured for</label><select><option>This meeting only</option><option>Until I delete it</option></select></div>'+
+  '<button class="btn" onclick="confirmConsent()">I have consent to record</button><div style="height:8px"></div>'+
+  '<button class="btn sec" onclick="closeSheet()">Cancel</button>');
+}
+function confirmConsent(){rec.consent=true;rec.phase='recording';rec.startMs=Date.now();rec.acc=0;rec.pausedMs=0;closeSheet();startTick();haptic();render();toast('Recording — consent confirmed');}
+function elapsed(){if(rec.phase!=='recording')return rec.acc;return rec.acc+(Date.now()-rec.startMs-rec.pausedMs);}
+function startTick(){
+ stopTick();
+ rec.tick=setInterval(()=>{
+  rec.meter=Math.max(0.04,Math.min(1,rec.meter*0.55+(Math.random()<0.85?Math.random()*0.7:0.02)));
+  let m=document.querySelector('.meter i');if(m)m.style.height=(18+rec.meter*96)+'px';
+  let t=document.querySelector('.timer');if(t)t.textContent=fmt(elapsed());
+  if(rec.meter>0.12)rec.idleMs=0;else rec.idleMs+=250;
+  let s=document.querySelector('.silence');if(s)s.textContent=rec.idleMs>12000?'Still quiet — is anyone speaking?':'';
+  if(rec.idleMs>90000&&!rec.forgotShown){rec.forgotShown=true;openForgot();}
+ },250);
+ rec.seg=setInterval(()=>{
+  if(rec.pausedMs&&!rec.startMs)return;
+  if(rec.lines.length>=LIVE_DEMO.length)return;
+  rec.lines.push(LIVE_DEMO[rec.lines.length]);
+  let lb=document.querySelector('.livebox');
+  if(lb)lb.innerHTML=rec.lines.map(l=>'<p><b>'+esc(l[0])+':</b> '+esc(l[1])+'</p>').join('')||'<p class="sub">Live transcript appears here…</p>';
+  lb&&(lb.scrollTop=lb.scrollHeight);
+ },6000);
+}
+function stopTick(){if(rec.tick)clearInterval(rec.tick);if(rec.seg)clearInterval(rec.seg);rec.tick=null;rec.seg=null;}
+function togglePause(){
+ if(rec.pausedMs){rec.startMs=Date.now();rec.pausedMs=0;toast('Resumed');}
+ else{rec.acc=elapsed();rec.startMs=0;rec.pausedMs=1;toast('Paused');}
+ render();
+}
+function openForgot(){
+ openSheet('<h3>Still recording</h3><div class="sub">It has been quiet for a while. Keep recording, or stop and save what you have — nothing is deleted either way.</div>'+
+  '<button class="btn" onclick="closeSheet();toast(\'Kept recording\')">Keep recording</button><div style="height:8px"></div>'+
+  '<button class="btn dan" onclick="closeSheet();stopRecording()">Stop and save</button>');
+}
+function stopRecording(){
+ stopTick();
+ rec.durMs=elapsed();
+ const lines=rec.lines.slice();
+ const id='m'+state.nextId++;
+ state.meetings.unshift({id:id,title:'Recording '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),source:'recorded',titleSource:'fallback',
+  proc:'waiting',procTone:'mut',upload:'offline',uploadTone:'info',pct:0,eta:'Calculating estimate…',
+  date:'Just now',dur:dur(rec.durMs),state:'processing',discarded:false,badges:['Waiting to start'],
+  notes:[],segments:lines.map((l,i)=>({spid:'s'+(i+1),who:l[0],text:l[1],edited:false})),
+  bookmarks:rec.bookmarks.slice(),thoughts:[],versions:[],activeVersion:1,photos:[]});
+ rec.newId=id;rec.phase='saved';
+ haptic();render();
+ if(rec.durMs<30000&&!rec.shortShown){rec.shortShown=true;openShort();}
+ else toast('Saved locally · processing queued');
+}
+function openShort(){
+ openSheet('<h3>That was short</h3><div class="sub">'+fmt(rec.durMs)+' — under 30 seconds. Short clips are usually accidental. Keep or discard? (APP07-F024)</div>'+
+  '<button class="btn" onclick="closeSheet()">Keep it</button><div style="height:8px"></div>'+
+  '<button class="btn dan" onclick="discardMeeting(\''+rec.newId+'\',null);rec.phase=\'idle\';rec=freshRec();setTab(\'record\')">Discard</button>');
+}
+function openModelPicker(){
+ openSheet('<h3>Transcription model</h3><div class="sub">You can change this per recording.</div>'+MODELS.map(m=>
+  '<div class="card tap" onclick="rec.model=\''+m.id+'\';closeSheet();render();toast(\''+esc(m.name)+' selected\')"><div class="row"><div class="grow"><div class="tt" style="font-size:13.5px">'+esc(m.name)+(rec.model===m.id?' ✓':'')+'</div>'+
+  '<div class="sub">'+esc(m.note)+'</div></div><span class="badge b-acc">'+'★'.repeat(m.stars)+'</span></div></div>').join(''));
+}
+function renderRecord(){
+ if(rec.phase==='saved'){
+  const m=mt()&&mt().id===rec.newId?mt():state.meetings.find(x=>x.id===rec.newId);
+  $('#screen').innerHTML='<div class="recwrap" style="padding-top:60px"><div style="font-size:52px">✓</div>'+
+   '<div class="tt" style="margin-top:12px;font-size:19px">Saved on this iPhone</div>'+
+   '<div class="sub">'+esc(m?m.dur:'')+' · waiting to process · nothing uploaded yet</div>'+
+   '<div style="margin-top:26px"><button class="btn" onclick="rec=freshRec();go(\'processing\')">Open Processing Centre</button><div style="height:9px"></div>'+
+   '<button class="btn sec" onclick="rec=freshRec();go(\'detail\',\''+(m?m.id:'')+'\')">Open meeting</button><div style="height:9px"></div>'+
+   '<button class="btn sec" onclick="rec=freshRec();render()">Record another</button></div></div>';
+  return;
+ }
+ if(rec.phase==='recording'){
+  $('#screen').innerHTML='<div class="recwrap">'+
+   '<div class="row" style="justify-content:center;gap:8px">'+badge('REC','bad')+badge(MODELS.find(x=>x.id===rec.model).name,'mut')+'</div>'+
+   '<div class="timer">'+fmt(elapsed())+'</div><div class="silence"></div>'+
+   '<div class="meter"><i style="height:'+(18+rec.meter*96)+'px"></i></div>'+
+   '<div class="row" style="justify-content:center;gap:6px">'+
+    '<button class="r-mini" onclick="rec.bookmarks.push({at:fmt(elapsed()),label:\'Bookmark\'});haptic();toast(\'Bookmark added\')">🔖</button>'+
+    '<button class="r-pause" onclick="togglePause()">'+(rec.pausedMs?'▶':'⏸')+'</button>'+
+    '<button class="r-stop" onclick="stopRecording()">■</button>'+
+    '<button class="r-mini" onclick="rec.photos++;haptic();toast(\'Photo moment attached\')">📷</button>'+
+    '<button class="r-mini" onclick="openModelPicker()">⚙</button></div>'+
+   '<div class="sub" style="margin-top:10px">'+rec.bookmarks.length+' bookmarks · '+rec.photos+' photo moments</div>'+
+   '<div class="livebox">'+(rec.lines.length?rec.lines.map(l=>'<p><b>'+esc(l[0])+':</b> '+esc(l[1])+'</p>').join(''):'<p class="sub">Live transcript appears here…</p>')+'</div></div>';
+  return;
+ }
+ const mo=MODELS.find(x=>x.id===rec.model);
+ $('#screen').innerHTML='<div class="recwrap"><div class="tt" style="font-size:19px">Ready to record</div>'+
+  '<div class="sub">Local-only · consent checked before capture</div>'+
+  '<div class="card tap" style="margin-top:16px;text-align:left" onclick="openModelPicker()"><div class="row"><div class="grow"><div class="tt" style="font-size:13.5px">'+esc(mo.name)+'</div>'+
+  '<div class="sub">'+esc(mo.note)+'</div></div><span class="badge b-acc">'+'★'.repeat(mo.stars)+'</span></div></div>'+
+  '<div class="card" style="text-align:left"><div class="tt" style="font-size:13.5px">Input check</div>'+
+  '<div class="sub">🎙 Microphone — ready'+(state.localOnly?' · 🔒 Local Only Mode on':'')+'</div></div>'+
+  '<button class="btn" style="margin-top:8px;border-radius:40px;padding:15px" onclick="openConsent()">● Start recording</button>'+
+  '<div class="sub" style="margin-top:12px">Tip: forgot-to-stop protection nudges you after 90 s of silence.</div></div>';
+}
+function renderDetail(){
+ const m=mt();if(!m){go('library');return;}
+ const tsLabel=m.titleSource==='you'?'You named this':m.titleSource==='ai'?'AI title (auto-applied)':'Fallback title';
+ let h=topbar('Meeting','library');
+ h+='<div class="card"><div class="row"><div class="grow"><div class="tt" style="font-size:16px">'+esc(m.title)+'</div>'+
+  '<div class="sub" style="margin-top:6px">'+esc(m.date)+' · '+esc(m.dur)+' · '+srcName(m.source)+'</div></div>'+
+  '<button class="btn sm sec" onclick="openTitleRename()">Rename</button></div>'+
+  '<div class="chiprow" style="margin:10px 0 0">'+badge(tsLabel,m.titleSource==='you'?'acc':m.titleSource==='ai'?'info':'mut')+badge(m.proc==='done'?'Notes ready':m.eta||'Waiting',m.procTone)+badge(m.upload==='synced'?'Synced':m.upload==='offline'?'Saved locally':m.upload==='pending'?'Upload queued':'Upload failed',m.uploadTone)+'</div></div>';
+ h+='<div class="chiprow"><button class="chip" onclick="openExport()">⇪ Export</button><button class="chip" onclick="openShare()">↗ Share</button><button class="chip" onclick="detailMenu()">☰ More</button></div>';
+ h+='<h2 class="sect">Notes'+(m.notes.some(n=>n.personal)?' · personal section never auto-shares':'')+'</h2>';
+ h+=m.notes.length?m.notes.map(n=>'<div class="note-sec"'+(n.personal?' style="border-style:dashed"':'')+'><h4>'+esc(n.t)+(n.personal?' · only you':'')+'</h4><p>'+esc(n.b)+'</p></div>').join(''):
+  '<div class="list-empty">Notes are still being generated — see Processing Centre.</div>';
+ if(m.segments.length){
+  h+='<h2 class="sect">Transcript '+(view.editing?'· editing':'')+' <span style="float:right"><button class="btn sm sec" onclick="view.editing=!view.editing;render()">'+(view.editing?'Done':'Edit')+'</button></span></h2>';
+  h+='<div class="card">'+m.segments.map((s,i)=>'<div class="seg-line"><div class="row"><div class="tt" style="font-size:12px;color:var(--acc)">'+esc(s.who)+
+   (s.edited?' '+badge('edited','mut'):'')+'</div><div class="grow"></div><button class="btn sm sec" onclick="view.rn={spid:\''+s.spid+'\'};openRenameScope()">Rename</button></div>'+
+   (view.editing?'<textarea onchange="editSegment('+i+',this.value)" style="margin-top:6px">'+esc(s.text)+'</textarea>':'<div class="sub" style="margin-top:4px;font-size:13px;color:var(--ink)">'+esc(s.text)+'</div>')+'</div>').join('')+'</div>';
+ }
+ if(m.bookmarks.length)h+='<h2 class="sect">Bookmarks</h2><div class="card">'+m.bookmarks.map(b=>'<div class="row"><span>🔖</span><div class="grow"><div class="tt" style="font-size:13px">'+esc(b.label)+'</div></div><span class="badge b-mut">'+esc(b.at)+'</span></div>').join('')+'</div>';
+ if(m.photos.length)h+='<h2 class="sect">Photo moments</h2>'+m.photos.map(p=>'<div class="photo-card"><div class="ph"></div><div class="grow"><div class="tt" style="font-size:13px">'+esc(p.label)+'</div><div class="sub">'+esc(p.when)+'</div></div></div>').join('');
+ h+='<h2 class="sect">Actions</h2><div class="card"><button class="btn sec sm" onclick="setTab(\'actions\')">Open Action Center</button></div>';
+ h+='<div style="height:14px"></div><button class="btn dan" onclick="openDiscard()">Discard meeting</button>';
+ h+='<div class="sub" style="text-align:center;margin-top:12px">Discarded meetings stay recoverable until deleted.</div>';
+ $('#screen').innerHTML=h;
+}
+function openTitleRename(){
+ const m=mt();
+ openSheet('<h3>Rename meeting</h3><div class="sub">Your title always wins over AI suggestions (APP07-F045).</div>'+
+  '<div class="field"><input type="text" id="rnTitle" value="'+esc(m.title)+'"></div>'+
+  '<button class="btn" onclick="doTitleRename()">Save title</button>');
+}
+function doTitleRename(){
+ const m=mt();const v=document.getElementById('rnTitle').value.trim();
+ if(v){m.title=v;m.titleSource='you';}
+ closeSheet();render();toast('Renamed · “You named this”');
+}
+function detailMenu(){
+ openSheet('<h3>Meeting</h3>'+
+  [['openTitleRename()','✎ Rename meeting'],['view.editing=!view.editing;render()','⌨ Edit transcript'],
+   ['openVersions()','🕘 Transcript versions'],['openTemplates()','📋 Apply note template'],
+   ['openExport()','⇪ Export notes'],['openShare()','↗ Share'],['openReplacements()','⇄ Clean-up rules']]
+  .map(x=>'<div class="setrow" style="cursor:pointer" onclick="closeSheet();'+x[0]+'"><div class="tt">'+x[1]+'</div></div>').join('')+
+  '<div class="setrow" style="cursor:pointer" onclick="closeSheet();openDiscard()"><div class="tt" style="color:var(--danger)">🗑 Discard meeting</div></div>');
+}
+function editSegment(i,v){const m=mt();m.segments[i].text=v;m.segments[i].edited=true;toast('Edit saved · tracked');}
+function openRenameScope(){
+ const m=mt();if(!m||!m.segments.length)return;
+ if(!view.rn||!m.segments.find(x=>x.spid===view.rn.spid))view.rn={spid:m.segments[0].spid};
+ const sp=view.rn.spid;const s=m.segments.find(x=>x.spid===sp);
+ openSheet('<h3>Rename “'+esc(s.who)+'”</h3><div class="sub">Choose how far the rename applies (APP02-F020).</div>'+
+  [[1,'This line only'],[0,'This meeting'],[2,'Everywhere (all meetings)']].map(o=>
+  '<div class="setrow" style="cursor:pointer" onclick="view.scope='+o[0]+';openRenameScope()"><div class="grow"><div class="tt" style="font-size:13.5px">'+o[1]+'</div></div>'+
+  '<input type="radio" name="sc" '+(view.scope===o[0]?'checked':'')+'></div>').join('')+
+  '<div class="field" style="margin-top:10px"><label>New name</label><input type="text" id="rnName" value="'+esc(s.who)+'"></div>'+
+  '<button class="btn" onclick="doRename()">Rename</button>');
+}
+function doRename(){
+ const m0=mt();if(!view.rn||!m0)return;
+ const name=document.getElementById('rnName').value.trim();if(!name)return;
+ const scope=view.scope;const m=mt();const old=m.segments.find(x=>x.spid===view.rn.spid).who;
+ state.meetings.forEach(mm=>{
+  if(mm.discarded)return;
+  if(scope===2||mm.id===m.id)mm.segments.forEach(s=>{if(s.who===old)s.who=name;});
+  if(scope===0)mm.segments.forEach(s=>{if(s.spid===view.rn.spid&&mm.id===m.id)s.who=name;});
+ });
+ view.rn=null;closeSheet();render();
+ toast(scope===2?'Renamed everywhere':scope===1?'Renamed in this meeting':'Renamed this line');
+}
+function openVersions(){
+ const m=mt();
+ openSheet('<h3>Transcript versions</h3><div class="sub">Nothing is overwritten — edits create a new version.</div>'+
+  m.versions.map(v=>'<div class="setrow" style="cursor:pointer" onclick="mt().activeVersion='+v.id+';render();toast(\'Version '+v.id+' active\')">'+
+  '<div class="grow"><div class="tt" style="font-size:13.5px">'+esc(v.label)+(m.activeVersion===v.id?' '+badge('active','acc'):'')+'</div><div class="sub">'+esc(v.when)+'</div></div></div>').join('')+
+  '<div style="height:10px"></div><button class="btn sec" onclick="addVersion()">Run cloud pass (creates version)</button>');
+}
+function addVersion(){
+ const m=mt();const id=m.versions.length+1;
+ m.versions.push({id:id,label:'Cloud pass '+id,when:'Just now'});m.activeVersion=id;
+ closeSheet();render();toast('Cloud pass queued · version '+id);
+}
+function openTemplates(){
+ openSheet('<h3>Note template</h3><div class="sub">Sections regenerate in this order. My Thoughts are never removed.</div>'+
+  TEMPLATES.map(t=>'<div class="card tap" onclick="closeSheet();toast(\'Template “'+esc(t)+'” applied\')"><div class="tt" style="font-size:13.5px">'+esc(t)+'</div></div>').join(''));
+}
+function openDiscard(){
+ const m=mt();
+ openSheet('<h3>Discard “'+esc(m.title)+'”?</h3><div class="sub">It moves to Recovery and stays on this iPhone until you delete it there.</div>'+
+  '<button class="btn dan" onclick="discardMeeting(\''+m.id+'\',\'library\')">Discard</button><div style="height:8px"></div>'+
+  '<button class="btn sec" onclick="closeSheet()">Keep</button>');
+}
+function discardMeeting(id,returnTo){
+ const m=state.meetings.find(x=>x.id===id);if(m){m.discarded=true;m.badges=['Discarded'];}
+ closeSheet();
+ if(returnTo)go(returnTo);else render();
+ toast('Moved to Recovery');
+}
+function openExport(){
+ const m=mt();view.exp={format:'md',km:true,th:false};
+ openSheet('<h3>Export</h3><div class="sub">My Thoughts are never included unless you tick them (APP07-F039).</div>'+
+  '<div class="seg">'+[['md','Markdown'],['txt','Plain text'],['json','JSON']].map(f=>'<button class="'+(view.exp.format===f[0]?'on':'')+'" onclick="view.exp.format=\''+f[0]+'\';openExportRefresh()">'+f[1]+'</button>').join('')+'</div>'+
+  '<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">Include Key moments</div></div><label class="sw"><input type="checkbox" id="expKM" '+(view.exp.km?'checked':'')+' onchange="view.exp.km=this.checked"><i></i></label></div>'+
+  '<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">Include My Thoughts</div><div class="sub">Off by default — never auto-shared</div></div><label class="sw"><input type="checkbox" id="expTH" onchange="view.exp.th=this.checked"><i></i></label></div>'+
+  '<div style="height:12px"></div><button class="btn" onclick="copyAll()">Copy all</button>');
+}
+function openExportRefresh(){const km=document.getElementById('expKM'),th=document.getElementById('expTH');openExport();document.getElementById('expKM').checked=km?km.checked:view.exp.km;document.getElementById('expTH').checked=th?th.checked:view.exp.th;}
+function buildMarkdown(){
+ const m=mt();let out='# '+m.title+'\n\n'+m.date+' · '+m.dur+' · '+srcName(m.source)+'\n\n';
+ m.notes.forEach(n=>{if(n.personal&&!view.exp.th)return;if(n.t==='Key moments'&&!view.exp.km)return;out+='## '+n.t+'\n'+n.b+'\n\n';});
+ if(view.exp.th&&m.thoughts.length){out+='## My thoughts\n'+m.thoughts.map(t=>'- '+t.text).join('\n')+'\n\n';}
+ out+='## Transcript\n'+m.segments.map(s=>s.who+': '+s.text).join('\n');
+ return out;
+}
+function copyAll(){
+ const txt=buildMarkdown();
+ try{navigator.clipboard.writeText(txt).then(()=>toast('Copied as '+view.exp.format.toUpperCase()+' (no My Thoughts unless ticked)'),fbCopy);}
+ catch(e){fbCopy(txt);}
+}
+function fbCopy(){toast('Export ready — clipboard blocked in preview, use Share instead');}
+function openShare(){
+ const m=mt();view.shr={notes:true,transcript:false,photos:false};
+ openSheet('<h3>Share</h3><div class="sub">You choose the parts. Nothing leaves the phone until you pick a destination.</div>'+
+  '<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">Notes</div></div><label class="sw"><input type="checkbox" checked onchange="view.shr.notes=this.checked"><i></i></label></div>'+
+  '<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">Transcript</div></div><label class="sw"><input type="checkbox" onchange="view.shr.transcript=this.checked"><i></i></label></div>'+
+  '<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">Photo moments</div></div><label class="sw"><input type="checkbox" onchange="view.shr.photos=this.checked"><i></i></label></div>'+
+  '<h2 class="sect" style="margin-top:14px">Link visibility</h2>'+
+  '<div class="seg2">'+[['summary','Summary only'],['notes','Notes'],['full','Full meeting']].map(l=>'<button class="'+(state.linkVisibility===l[0]?'on':'')+'" onclick="state.linkVisibility=\''+l[0]+'\';openShareRefresh()">'+l[1]+'</button>').join('')+'</div>'+
+  '<div class="sub" style="margin-top:8px">Public links show the summary only — transcripts and My Thoughts stay private (APP07-F032).</div>'+
+  '<div style="height:12px"></div><button class="btn" onclick="closeSheet();toast(\'Share sheet ready — parts as ticked\')">Share…</button>'+
+  '<div style="height:8px"></div><button class="btn sec" onclick="closeSheet();toast(\'Invite email drafted (summary link)\')">Invite by email</button>');
+}
+function openShareRefresh(){openShare();}
+function renderActions(){
+ const att=state.actions.filter(needsAttention);
+ const rest=state.actions.filter(a=>!needsAttention(a)&&a.status!=='dismissed');
+ let h=topbar('Action Center','home');
+ h+=att.length?'<h2 class="sect">Needs my attention</h2>'+att.map(actionCard).join(''):'';
+ h+='<h2 class="sect">All actions</h2>';
+ let any=false;
+ KINDS.forEach(k=>{
+  const list=rest.filter(a=>a.kind===k[0]);
+  if(!list.length)return;any=true;
+  h+='<div class="card"><div class="tt" style="font-size:12px;color:var(--acc);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">'+k[1]+' · '+list.length+'</div>'+
+   list.map(actionCard).join('')+'</div>';
+ });
+ if(!any)h+='<div class="list-empty">No open actions. Extracted ones land here grouped by kind.</div>';
+ h+='<div style="height:10px"></div><button class="btn sec sm" onclick="go(\'search\')">Search across meetings</button>';
+ $('#screen').innerHTML=h;
+}
+function actionCard(a){
+ return '<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">'+esc(a.title)+'</div>'+
+  '<div class="sub">'+esc(a.owner)+' · due '+esc(a.due)+' · from '+esc((state.meetings.find(m=>m.id===a.mid)||{}).title||'meeting')+'</div></div>'+
+  '<button class="btn sm '+(a.status==='done'?'sec':'')+'" onclick="toggleAction(\''+a.id+'\')">'+(a.status==='done'?'Undo':'Done')+'</button></div>';
+}
+function toggleAction(id){
+ const a=state.actions.find(x=>x.id===id);
+ a.status=a.status==='done'?'open':'done';
+ haptic();render();
+}
+function renderDiary(){
+ let h=topbar('Diary — My Thoughts','home');
+ h+='<div class="sub" style="margin-bottom:10px">Private by default. Never auto-included in exports or shares.</div>';
+ h+='<div class="card"><div class="field"><textarea id="dText" placeholder="A thought, decision or follow-up…"></textarea></div>'+
+  '<div class="field"><select id="dCat"><option>Decision</option><option>Observation</option><option>Follow-up</option><option>Idea</option></select></div>'+
+  '<button class="btn" onclick="addDiary()">Add thought</button></div>';
+ h+='<div class="field"><input type="text" placeholder="⌕ Search thoughts" value="'+esc(view.dq)+'" oninput="view.dq=this.value;renderDiaryList(this)"></div>';
+ h+='<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">Favourites only</div></div><label class="sw"><input type="checkbox" '+(view.favOnly?'checked':'')+' onchange="view.favOnly=this.checked;render()"><i></i></label></div>';
+ h+='<div id="dList"></div>';
+ $('#screen').innerHTML=h;renderDiaryList();
+}
+function renderDiaryList(inp){
+ if(inp)view.dq=inp.value;
+ const q=view.dq.toLowerCase();
+ const list=state.diary.filter(d=>(!q||d.text.toLowerCase().includes(q))&&(!view.favOnly||d.fav));
+ const el=document.getElementById('dList');
+ if(el)el.innerHTML=list.length?list.map(d=>'<div class="card"><div class="row"><div class="grow"><div class="tt" style="font-size:13.5px">'+esc(d.text)+'</div>'+
+  '<div class="sub">'+esc(d.cat)+' · '+esc(d.when)+'</div></div>'+
+  '<button class="r-mini" style="width:40px;height:40px;font-size:15px" onclick="toggleFav(\''+d.id+'\')">'+(d.fav?'★':'☆')+'</button></div></div>').join(''):'<div class="list-empty">No thoughts match.</div>';
+}
+function addDiary(){
+ const t=document.getElementById('dText').value.trim();if(!t)return;
+ state.diary.unshift({id:'d'+state.nextD++,text:t,cat:document.getElementById('dCat').value,fav:false,when:'Just now'});
+ render();haptic();toast('Added to Diary');
+}
+function toggleFav(id){const d=state.diary.find(x=>x.id===id);d.fav=!d.fav;render();}
+function renderProcessing(){
+ let h=topbar('Processing Centre','home');
+ const busy=state.meetings.filter(m=>!m.discarded&&m.proc!=='done');
+ h+='<div class="sub" style="margin-bottom:10px">Honest states only — no fake progress bars (APP01-F007).</div>';
+ h+=busy.length?busy.map(m=>{
+  let btns='';
+  if(m.proc==='waiting')btns='<button class="btn sm" onclick="setProc(\''+m.id+'\',\'processing\')">Start now</button>';
+  else if(m.proc==='processing')btns='<button class="btn sm sec" onclick="setProc(\''+m.id+'\',\'paused\')">Pause</button>';
+  else if(m.proc==='paused')btns='<button class="btn sm" onclick="setProc(\''+m.id+'\',\'processing\')">Resume</button>';
+  else if(m.proc==='failed')btns='<button class="btn sm" onclick="setProc(\''+m.id+'\',\'processing\')">Retry</button>';
+  const upBtn=m.upload!=='synced'?'<button class="btn sm sec" onclick="setUpload(\''+m.id+'\',\'pending\');toast(\'Upload queued\')">Retry upload</button>':'';
+  return '<div class="card"><div class="row"><div class="grow"><div class="tt" style="font-size:13.5px">'+esc(m.title)+'</div>'+
+   '<div class="sub">'+esc(m.eta||'Waiting to start')+' · upload: '+esc(m.upload)+'</div></div>'+badge(m.pct+'%',m.procTone)+'</div>'+
+   (m.pct>0?progress(m.pct,''):'')+'<div class="chiprow" style="margin-top:10px">'+btns+upBtn+'</div></div>';
+ }).join(''):'<div class="list-empty">Pipeline is clear — every meeting has notes.</div>';
+ h+='<div class="card" style="margin-top:6px"><div class="tt" style="font-size:13.5px">Upload preference</div>'+
+  '<div class="seg2" style="justify-content:flex-start;margin-top:8px">'+[['ask','Ask each time'],['wifi','Wi-Fi only'],['always','Always']].map(u=>'<button class="'+(state.uploadPref===u[0]?'on':'')+'" onclick="state.uploadPref=\''+u[0]+'\';render()">'+u[1]+'</button>').join('')+'</div></div>';
+ $('#screen').innerHTML=h;
+}
+function setProc(id,s){
+ const m=state.meetings.find(x=>x.id===id);
+ m.proc=s;m.procTone=s==='done'?'ok':s==='processing'?'warn':s==='failed'?'bad':'mut';
+ if(s==='processing'){m.pct=Math.min(100,m.pct+20);m.eta=m.pct>=100?'Finishing notes…':'~'+Math.ceil((100-m.pct)/30)+' min left';if(m.pct>=100){m.proc='done';m.procTone='ok';m.eta='';m.state='notes';m.badges=['Notes ready'];m.notes=[{t:'Summary',b:'Generated from the recording — review before sharing.'},{t:'Key moments',b:'• (from transcript)'},{t:'Action items',b:'• (from transcript)'}];}}
+ else if(s==='paused')m.eta='Paused — resume any time';
+ else if(s==='waiting')m.eta='Calculating estimate…';
+ closeSheet();render();haptic();toast('Processing: '+s);
+}
+function setUpload(id,s){const m=state.meetings.find(x=>x.id===id);m.upload=s;m.uploadTone=s==='synced'?'ok':s==='failed'?'bad':'info';render();}
+function renderRecovery(){
+ const recov=state.meetings.filter(m=>m.discarded);
+ let h=topbar('Recovery','home');
+ h+='<div class="sub" style="margin-bottom:10px">Nothing here has left the iPhone. Recordings made while the mic never reactivated were never uploaded at all.</div>';
+ h+=recov.length?recov.map(m=>'<div class="card"><div class="row"><div class="grow"><div class="tt" style="font-size:13.5px">'+esc(m.title)+'</div>'+
+  '<div class="sub">'+esc(m.date)+' · '+esc(m.dur)+'</div></div></div><div class="chiprow" style="margin-top:10px">'+
+  '<button class="btn sm" onclick="recoverMeeting(\''+m.id+'\')">Restore</button>'+
+  '<button class="btn sm dan" onclick="deleteForever(\''+m.id+'\')">Delete forever</button></div></div>').join(''):'<div class="list-empty">Recovery is empty.</div>';
+ $('#screen').innerHTML=h;
+}
+function recoverMeeting(id){const m=state.meetings.find(x=>x.id===id);m.discarded=false;m.badges=['Recovered'];render();toast('Restored to Library');}
+function deleteForever(id){state.meetings=state.meetings.filter(x=>x.id!==id);render();toast('Deleted permanently');}
+function renderSearch(){
+ let h=topbar('Search','home');
+ h+='<div class="seg">'+[['exact','Exact'],['approx','Approximate']].map(m=>'<button class="'+(state.searchMode===m[0]?'on':'')+'" onclick="state.searchMode=\''+m[0]+'\';render()">'+m[1]+'</button>').join('')+'</div>';
+ h+='<div class="chiprow">'+['all','recorded','watch','imported'].map(s=>'<button class="chip '+(view.src===s?'on':'')+'" onclick="view.src=\''+s+'\';render()">'+(s==='all'?'All':srcName(s))+'</button>').join('')+'</div>';
+ h+='<div class="field"><input type="text" placeholder="Search titles, notes, transcripts" value="'+esc(view.q)+'" oninput="view.q=this.value;renderSearchList(this)"></div>';
+ h+='<div id="sRes"><div class="list-empty">Type to search. Approximate mode also matches cleaned-up variants.</div></div>';
+ $('#screen').innerHTML=h;
+}
+function renderSearchList(inp){
+ if(inp)view.q=inp.value;
+ const q=view.q.trim().toLowerCase();
+ const el=document.getElementById('sRes');
+ if(!q){el.innerHTML='<div class="list-empty">Type to search.</div>';return;}
+ const hits=[];
+ state.meetings.filter(m=>!m.discarded&&(view.src==='all'||m.source===view.src)).forEach(m=>{
+  if(m.title.toLowerCase().includes(q))hits.push({m:m,ev:'Title'});
+  m.notes.forEach(n=>{if(n.b.toLowerCase().includes(q))hits.push({m:m,ev:n.t});});
+  m.segments.forEach(s=>{if(s.text.toLowerCase().includes(q))hits.push({m:m,ev:s.who+' (transcript)',txt:s.text});});
+ });
+ el.innerHTML=hits.length?hits.slice(0,20).map(h=>'<div class="card tap" onclick="go(\'detail\',\''+h.m.id+'\')"><div class="row"><div class="grow"><div class="tt" style="font-size:13.5px">'+esc(h.m.title)+'</div>'+
+  '<div class="sub">'+esc(h.txt?h.txt:h.ev)+'</div></div>'+badge(h.ev,'acc')+'</div></div>').join(''):'<div class="list-empty">No matches — “Not established” is never guessed.</div>';
+}
+function renderImport(){
+ let h=topbar('Import','home');
+ h+='<div class="sub" style="margin-bottom:10px">Bring in audio or video files. They are queued locally and processed like recordings.</div>';
+ h+='<div class="card"><input type="file" id="impFile" accept="audio/*,video/mp4" style="display:none" onchange="importFile(this)">'+
+  '<button class="btn" onclick="document.getElementById(\'impFile\').click()">Choose file…</button>'+
+  '<div class="sub" style="margin-top:8px">Supported: audio, .m4a, .mp4</div></div>';
+ h+='<h2 class="sect">Queue</h2>';
+ h+=view.impQ.length?view.impQ.map(f=>'<div class="card"><div class="row"><div class="grow"><div class="tt" style="font-size:13.5px">'+esc(f)+'</div><div class="sub">Queued locally · waiting to process</div></div>'+badge('Queued','mut')+'</div></div>').join(''):'<div class="list-empty">No imported files yet.</div>';
+ $('#screen').innerHTML=h;
+}
+function importFile(inp){
+ const f=inp.files&&inp.files[0]?inp.files[0].name:'interview-recording.m4a';
+ const id='m'+state.nextId++;
+ state.meetings.push({id:id,title:'Imported — '+f,source:'imported',titleSource:'fallback',proc:'waiting',procTone:'mut',
+  upload:'offline',uploadTone:'info',pct:0,eta:'Calculating estimate…',date:'Just now',dur:'— min',state:'processing',
+  discarded:false,badges:['Imported file'],notes:[],segments:[],bookmarks:[],thoughts:[],versions:[],activeVersion:1,photos:[]});
+ view.impQ.push(f);render();toast('Queued: '+f);
+}
+function renderSettings(){
+ const s=state;
+ let h=topbar('Settings','home');
+ h+='<div class="card"><div class="setrow" style="cursor:pointer" onclick="s.localOnlyOpen=!s.localOnlyOpen;render()"><div class="grow"><div class="tt" style="font-size:13.5px">🔒 Local Only Mode</div>'+
+  '<div class="sub">'+(s.localOnly?'On — nothing leaves this iPhone':'Off — uploads follow the preference below')+'</div></div><span>'+(s.localOnlyOpen?'▾':'›')+'</span></div>'+
+  (s.localOnlyOpen?'<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">Local Only Mode</div><div class="sub">Blocks all network features</div></div><label class="sw"><input type="checkbox" '+(s.localOnly?'checked':'')+' onchange="s.localOnly=this.checked;render()"><i></i></label></div>'+
+  '<div class="kv" style="padding:6px 2px 2px">When on: no uploads, no cloud pass, no public links. Everything works on-device.</div>':'')+'</div>';
+ h+='<div class="card"><div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">Require consent every recording</div><div class="sub">APP07-F016 — cannot be silently skipped</div></div><label class="sw"><input type="checkbox" '+(s.consentRequired?'checked':'')+' onchange="s.consentRequired=this.checked"><i></i></label></div>'+
+  '<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">Public link visibility</div></div><div class="seg2">'+[['summary','Summary'],['notes','Notes'],['full','Full']].map(l=>'<button class="'+(s.linkVisibility===l[0]?'on':'')+'" onclick="s.linkVisibility=\''+l[0]+'\';render()">'+l[1]+'</button>').join('')+'</div></div>'+
+  '<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">Upload preference</div></div><div class="seg2">'+[['ask','Ask'],['wifi','Wi-Fi'],['always','Always']].map(u=>'<button class="'+(s.uploadPref===u[0]?'on':'')+'" onclick="s.uploadPref=\''+u[0]+'\';render()">'+u[1]+'</button>').join('')+'</div></div>'+
+  '<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">Clean-up tone</div></div><div class="seg2">'+[['gentle','Gentle'],['thorough','Thorough'],['off','Off']].map(t=>'<button class="'+(s.cleanupTone===t[0]?'on':'')+'" onclick="s.cleanupTone=\''+t[0]+'\';render()">'+t[1]+'</button>').join('')+'</div></div></div>';
+ h+='<h2 class="sect">Advanced</h2><div class="card">'+
+  '<div class="setrow" style="cursor:pointer" onclick="openKeys()"><div class="grow"><div class="tt" style="font-size:13.5px">API keys</div><div class="sub">'+s.keys.length+' stored · always masked</div></div><span>›</span></div>'+
+  '<div class="setrow" style="cursor:pointer" onclick="openDictionary()"><div class="grow"><div class="tt" style="font-size:13.5px">Dictionary</div><div class="sub">'+s.dict.length+' terms</div></div><span>›</span></div>'+
+  '<div class="setrow" style="cursor:pointer" onclick="openReplacements()"><div class="grow"><div class="tt" style="font-size:13.5px">Replacement rules</div><div class="sub">'+s.rules.length+' rules · run on transcripts</div></div><span>›</span></div>'+
+  '<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">Haptics</div></div><div class="seg2">'+[['off','Off'],['subtle','Subtle'],['strong','Strong']].map(f=>'<button class="'+(s.feedbackProfile===f[0]?'on':'')+'" onclick="s.feedbackProfile=\''+f[0]+'\';render()">'+f[1]+'</button>').join('')+'</div></div></div>';
+ h+='<h2 class="sect">Data</h2><div class="card">'+
+  '<div class="setrow" style="cursor:pointer" onclick="resetDemo()"><div class="grow"><div class="tt" style="font-size:13.5px">Reload sample data</div></div><span>›</span></div>'+
+  '<div class="setrow" style="cursor:pointer" onclick="go(\'recovery\')"><div class="grow"><div class="tt" style="font-size:13.5px">Archive &amp; recovery</div><div class="sub">'+state.meetings.filter(m=>m.discarded).length+' in recovery</div></div><span>›</span></div></div>';
+ $('#screen').innerHTML=h;
+}
+function openKeys(){
+ openSheet('<h3>API keys</h3><div class="sub">Stored in the Keychain, always shown masked.</div>'+
+  state.keys.map(k=>'<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">'+esc(k.label)+'</div><div class="sub">'+esc(k.masked)+'</div></div></div>').join('')+
+  '<div class="field" style="margin-top:10px"><label>Add key</label><input type="text" id="nkLabel" placeholder="Label (e.g. Whisper proxy)"></div>'+
+  '<button class="btn" onclick="addKey()">Save key</button>');
+}
+function addKey(){
+ const l=document.getElementById('nkLabel').value.trim();if(!l)return;
+ state.keys.push({label:l,masked:'sk-••••••••'+Math.random().toString(16).slice(2,6)});
+ closeSheet();render();toast('Key stored (masked)');
+}
+function openDictionary(){
+ openSheet('<h3>Dictionary</h3><div class="sub">Custom terms improve transcription accuracy.</div>'+
+  state.dict.map(d=>'<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">'+esc(d.term)+'</div><div class="sub">'+esc(d.def)+'</div></div>'+
+  '<button class="btn sm sec" onclick="state.dict=state.dict.filter(x=>x.term!==\''+esc(d.term)+'\');openDictionary()">Remove</button></div>').join('')+
+  '<div class="field" style="margin-top:10px"><label>Term</label><input type="text" id="dtTerm" placeholder="e.g. Fencepost floor"></div>'+
+  '<div class="field"><label>Definition (optional)</label><input type="text" id="dtDef"></div>'+
+  '<button class="btn" onclick="addTerm()">Add term</button>');
+}
+function addTerm(){
+ const t=document.getElementById('dtTerm').value.trim();if(!t)return;
+ state.dict.push({term:t,def:document.getElementById('dtDef').value.trim()||'—'});
+ openDictionary();toast('Term added');
+}
+function openReplacements(){
+ openSheet('<h3>Replacement rules</h3><div class="sub">Applied to transcripts. Variants are matched case-insensitively.</div>'+
+  state.rules.map(r=>'<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">“'+esc(r.from)+'” → “'+esc(r.to)+'”</div></div>'+
+  '<button class="btn sm sec" onclick="state.rules=state.rules.filter(x=>x.from!==\''+esc(r.from)+'\');openReplacements()">Remove</button></div>').join('')+
+  '<div class="field" style="margin-top:10px"><label>Find</label><input type="text" id="rfFrom" placeholder="fencepost"></div>'+
+  '<div class="field"><label>Replace with</label><input type="text" id="rfTo" placeholder="Fencepost"></div>'+
+  '<button class="btn" onclick="addRule()">Add rule</button>');
+}
+function addRule(){
+ const f=document.getElementById('rfFrom').value.trim(),t=document.getElementById('rfTo').value.trim();
+ if(!f||!t)return;
+ state.rules.push({from:f,to:t});openReplacements();toast('Rule added');
+}
+state=freshState();rec=freshRec();render();
 </script>
 </body>
 </html>
