@@ -1,20 +1,33 @@
 # Screen index
 
-The web app's screens, mapped to iPhone pages. The web build is the source of
-truth (`app/(app)` pages and `docs/screenshots/`). Each iPhone page gets a
-snapshot in light and dark mode through snapshot mode (`build.sh snap`).
+The web app and the recorded R1 decisions (`MASTER_PRODUCT_DECISIONS v-4.0.md`)
+mapped to iPhone pages. Each page gets a snapshot in light and dark mode
+through `./build.sh snap`. Feature IDs are from the master decisions file.
 
-| #  | iPhone page      | Web source                          | Notes                                                    |
-|----|------------------|-------------------------------------|----------------------------------------------------------|
-| 01 | Home             | `/home`, `home-light.png`           | Upcoming, needs your attention, past meetings             |
-| 02 | Meetings         | `/meetings`                         | Library list with state badges                            |
-| 03 | Meeting detail   | `/meetings/[id]`                    | Notes first, transcript below, evidence chips             |
-| 04 | Transcript       | `/meetings/[id]/transcript`         | Segments with speakers, tap a chip to scroll and play     |
-| 05 | Record           | `/record`, `recorder-dark.png`      | Consent dialog, timer, level meter, pause, bookmark, thought |
-| 06 | Action Center    | `/actions`                          | Actions and deadlines, each with evidence                 |
-| 07 | Settings         | `/settings/*`                       | Appearance, recording defaults, local data                |
+| #  | iPhone page            | Recorded decisions                                                              | Notes                                                    |
+|----|------------------------|----------------------------------------------------------------------------------|----------------------------------------------------------|
+| 01 | Home                   | APP01-F052, F007.1, F007.2, F007.6, F055, APP07-F017.2                            | Quick start, attention, processing activity, recovery    |
+| 02 | Meetings (library)     | APP07-F047, APP02-F020, APP07-F045, APP07-F060.2                                  | Search, source filter, discard with recovery             |
+| 03 | Meeting detail         | APP01-F021, F017.1/.2, F008, F022, F039, APP07-F042, F023, F031/F032, F060        | Notes, transcript edit, versions, share/export, discard  |
+| 04 | Transcript             | APP01-F006, F021                                                                  | Segments with speakers, chips, tracked edits             |
+| 05 | Record                 | APP07-F016, APP01-F002/F001, F006, F061.1, F062, APP13-F001, APP07-F060.1         | Consent, model choice, live transcript, meter, photos    |
+| 06 | Action Center          | APP01-F052                                                                        | Categories, statuses, attention, evidence, filters       |
+| 07 | Settings               | APP01-F004, F005, F011, F028/F030, F035, F061, F007.3, APP07-F016, APP02-F035/037 | Local Only, keys, dictionary, replacements, uploads      |
+| 08 | Search                 | APP07-F047, APP02-F020                                                            | Exact/approximate, source filter, jump to moment         |
+| 09 | Office Diary           | APP07-F024                                                                        | My Thoughts: linked or standalone, favourites, private   |
+| 10 | Processing Center      | APP01-F007.1, F007.2, F007.5                                                      | Central activity, pause/resume/retry, honest ETAs        |
+| 11 | Recovery Center        | APP01-F007.4, F007.6                                                              | Recovery offered, mic never auto-reactivated             |
+| 12 | Import                 | APP01-F014, F015                                                                  | Audio/video files, batch queue                           |
 
-## Dropped from the web app
-Team Chat, Reports, Scheduler, Templates, Dictionary, Shared with me,
-Import, Upcoming & bots, Processing, Recently Discarded. Reasons live in
-`docs/BRIEF.md` under "Not in version one".
+## Sheets
+- Rename speaker (scope choice: line / meeting / everywhere) — APP01-F017.1
+- Note template picker — APP01-F039 (with APP06-F002 scorecard)
+- Export sheet (formats, Copy All, key moments, My Thoughts opt-in) — APP01-F023
+- Share sheet (per-part, invited-only default, summary-only public link) — APP07-F031/F032/F033
+- Discard confirmation with 7-day recovery — APP07-F060.2
+
+## Dropped from the web app (per master decisions, "Later" or platform)
+Team Chat R1 core (UF-02) arrives as its own wave; MindNote (UF-01),
+Infographics (APP13-F002), Multi-meeting reports (APP12-F001), Migration
+Studio (APP07-F051), scheduler and booking (APP10-F003), bots (APP02-F002+)
+are R1 elsewhere but not on the phone UI in this wave.

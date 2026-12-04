@@ -48,6 +48,22 @@ cd ios
   done and back.
 - Settings: recording defaults and a sample meeting for demos.
 
+## Wave 2: recorded R1 UI decisions
+
+The UI recorded in `MASTER_PRODUCT_DECISIONS v-4.0.md` is implemented as
+screens and sheets with traceability IDs in code and docs: model catalogue
+and per-meeting choice (APP01-F001/F002), live transcript as a version
+(APP01-F006/F008), input check and silence alert (APP01-F061.1),
+forgot-to-stop (APP01-F062), photo moments (APP13-F001), short-recording
+Keep/Discard (APP07-F060.1), Processing Center (APP01-F007.1/.2/.5), Recovery
+and Continuity (APP01-F007.4/.6), library search with source filters
+(APP07-F047, APP02-F020), speaker rename with scope (APP01-F017.1/.2),
+transcript editing (APP01-F021), title priority (APP07-F045), unified Action
+Center (APP01-F052), Office Diary (APP07-F024), export and Copy All
+(APP01-F023), per-part sharing (APP07-F031/F032/F033), and the full settings
+set (APP01-F004/F005/F011/F028/F035/F061/F007.3, APP07-F016, APP02-F035/037).
+`docs/SCREENS.md` maps every page; `docs/STORIES.md` wave 2 lists the stories.
+
 ## Out of scope for version one
 
 Cloud transcription and AI notes, Team Chat, sharing and public links,

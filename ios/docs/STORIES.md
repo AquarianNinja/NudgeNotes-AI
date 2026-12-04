@@ -100,3 +100,106 @@ Status: doing (code ships in this PR; close after ./build.sh test and snap pass 
 
 Done when every main job in `docs/BRIEF.md` maps to a story above or a
 `Dropped` line, and every M1 story with UI has a snapshot page.
+
+## Wave 2 — recorded R1 UI decisions (this PR)
+
+Stories below implement the iPhone UI recorded in `MASTER_PRODUCT_DECISIONS
+v-4.0.md`. IDs reference the master file for traceability (agent rule 7).
+
+### S-014 Choose on-device or cloud per meeting (APP01-F001/F002)
+Acceptance:
+- [snap] Record page lists the catalogue with plain labels (Most accurate · Cloud).
+- [unit] `ratingLabel` uses plain wording; English-only models are flagged.
+Status: doing
+
+### S-015 Live transcript as its own version (APP01-F006/F008)
+Acceptance:
+- [self] Starting a recording creates a "Live transcript" version with the chosen engine.
+- [unit] Seed data has exactly one active version.
+Status: doing
+
+### S-016 Input check and silence alert (APP01-F061.1)
+Acceptance:
+- [snap] Input check card shows live/paused state during capture.
+- [self] Silence shows an alert with switch mic / check permissions / continue; recording never stops.
+Status: doing
+
+### S-017 Forgot-to-stop prompt (APP01-F062)
+Acceptance:
+- [self] 90 s without interaction raises "Still recording?"; stopping always saves.
+- [unit] `needsShortRecordingPrompt` is true only under 30 s (APP07-F060.1).
+Status: doing
+
+### S-018 Photo moments (APP13-F001)
+Acceptance:
+- [self] PhotosPicker adds a PhotoMoment stamped at the current time.
+- [snap] Meeting detail lists photo moments when present.
+Status: doing
+
+### S-019 Processing Center with honest states (APP01-F007.1/F007.2/F007.5)
+Acceptance:
+- [snap] Processing Center shows Pending/Transcribing/Generating Notes/Failed with progress and honest ETA lines.
+- [self] Pause/Resume/Retry mutate only the status, never delete audio.
+Status: doing
+
+### S-020 Recovery and Continuity (APP01-F007.4/F007.6)
+Acceptance:
+- [snap] Recovery Center lists recoverable meetings with "Recovery available".
+- [self] Restore resumes processing; mic is never reactivated automatically.
+Status: doing
+
+### S-021 Library search and source filter (APP07-F047, APP02-F020)
+Acceptance:
+- [unit] Search hits titles, notes and transcripts; source filter narrows.
+- [snap] Search page shows exact/approximate picker and filters.
+Status: doing
+
+### S-022 Rename speakers with scope (APP01-F017.1/.2)
+Acceptance:
+- [unit] thisMeeting renames only that meeting; everywhere renames across meetings; stable IDs unaffected.
+- [snap] Rename sheet offers This line only / This meeting / Everywhere.
+Status: doing
+
+### S-023 Transcript editing (APP01-F021)
+Acceptance:
+- [self] Edit mode marks edited segments; display shows an "edited" badge.
+Status: doing
+
+### S-024 Titles with priority (APP07-F045)
+Acceptance:
+- [unit] AI title auto-applies only to fallback titles; user renames win.
+Status: doing
+
+### S-025 Unified Action Center (APP01-F052)
+Acceptance:
+- [snap] Categories grouped (Questions for me, Approvals, …) with statuses and evidence.
+- [unit] `groupByKind` drops dismissed items; attention set is Needs Review + Pending Response.
+Status: doing
+
+### S-026 Office Diary > My Thoughts (APP07-F024)
+Acceptance:
+- [snap] Diary lists thoughts with categories and favourites; search field present.
+- [self] Adding a standalone thought works; nothing is auto-shared.
+Status: doing
+
+### S-027 Export and Copy All (APP01-F023/.1)
+Acceptance:
+- [unit] Markdown copy excludes personal notes unless opted in; includes Key moments section from bookmarks.
+- [snap] Export sheet shows audio/transcript/notes formats and My Thoughts opt-in with privacy reminder.
+Status: doing
+
+### S-028 Share with per-part visibility (APP07-F031/F032/F033)
+Acceptance:
+- [snap] Share sheet: per-part toggles, invited-only default, summary-only public link explanation.
+Status: doing
+
+### S-029 Settings for the recorded decisions (APP01-F004/F005/F011/F028/F035/F061/F007.3)
+Acceptance:
+- [snap] Settings shows Local Only Mode with expandable capabilities, API keys, dictionary, replacements, feedback profiles, upload preference.
+- [unit] Replacement rules apply variants and regex patterns before the AI step.
+Status: doing
+
+### S-030 Discard with recovery (APP07-F060.2)
+Acceptance:
+- [self] Discard sets `discardedAt`; library hides discarded meetings; recovery text explains the 7-day window.
+Status: doing
