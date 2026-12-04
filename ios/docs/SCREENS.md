@@ -23,10 +23,12 @@ through `./build.sh snap`. Feature IDs are from the master decisions file.
 
 ## Navigation
 - Bottom tab bar keeps four destinations: **Home · Meetings · Studio (Record) · Settings**.
-- **Action Center, Team Chat and Diary** live on the swipe-left **More panel**: a vertical
-  glass panel that slides in from the left edge (swipe left anywhere, tap the left-edge
-  handle, or press Escape to close). Entries show live badge counts and tap through to
-  the full screens.
+- A **left vertical bar** (glass rail, always visible) holds **Action Center, Team Chat and
+  Diary** as icon buttons with an active-state highlight; tapping an icon opens the screen
+  directly.
+- **Swiping left** anywhere (or tapping the rail's ⋮⋮ grip) expands the bar into the full
+  **More panel**: entries show live badge counts (attention items, pending invitations,
+  thought count). The panel closes by swiping right, tapping the backdrop, or Escape.
 - Processing, Recovery, Search and Import remain pushed pages from Home.
 
 ## Sheets
