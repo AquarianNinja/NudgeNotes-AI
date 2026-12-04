@@ -21,6 +21,14 @@ through `./build.sh snap`. Feature IDs are from the master decisions file.
 | 13 | Team Chat (list)       | UF-02 R1 core, X-05 invitations, APP07-F033                                       | DMs, groups, Meeting Rooms, Activity, invitations        |
 | 14 | Chat thread            | UF-02, APP07-F032/F033, APP02-F005, APP02-F002                                     | Messages, drafts, share meeting, NanoBots, approvals     |
 
+## Navigation
+- Bottom tab bar keeps four destinations: **Home · Meetings · Studio (Record) · Settings**.
+- **Action Center, Team Chat and Diary** live on the swipe-left **More panel**: a vertical
+  glass panel that slides in from the left edge (swipe left anywhere, tap the left-edge
+  handle, or press Escape to close). Entries show live badge counts and tap through to
+  the full screens.
+- Processing, Recovery, Search and Import remain pushed pages from Home.
+
 ## Sheets
 - Rename speaker (scope choice: line / meeting / everywhere) — APP01-F017.1
 - Note template picker — APP01-F039 (with APP06-F002 scorecard)

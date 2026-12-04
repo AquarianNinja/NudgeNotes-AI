@@ -45,10 +45,11 @@ SwiftUI mirrors them in `Theme.swift` (`Theme`, `Grid`, `Radius`, `Motion`).
 ## Browser prototype
 
 `ios/prototype/index.html` is a self-contained, no-dependency preview of the
-same screens (7 tabs including Team Chat, plus Processing, Recovery, Search
-and Import) that runs in any browser — useful for reviewing flows without a
-Mac. It renders inside an iPhone shell (Dynamic Island, status bar, home
-indicator) using the design tokens above.
+same screens (4 tabs — Home, Meetings, Studio, Settings — plus a swipe-left
+More panel holding Action Center, Team Chat and Diary, and pushed Processing,
+Recovery, Search and Import pages) that runs in any browser — useful for
+reviewing flows without a Mac. It renders inside an iPhone shell (Dynamic
+Island, status bar, home indicator) using the design tokens above.
 
 ## What version one does
 
