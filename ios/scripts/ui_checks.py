@@ -92,6 +92,17 @@ def main():
         if not has and strict:
             failures.append(f"no tap-target height for {sel}")
 
+
+    print("\n== Motion & type hygiene (ECC make-interfaces-feel-better) ==")
+    tall = len(re.findall(r"transition:all", src))
+    print(f"{'PASS' if tall == 0 else 'FAIL'} 'transition:all' occurrences: {tall}")
+    if tall:
+        failures.append(f"{tall} 'transition:all' usages")
+    bal = "text-wrap:balance" in src
+    print(f"{'PASS' if bal else 'WARN'} text-wrap:balance on headings")
+    if not bal and strict:
+        failures.append("no text-wrap:balance")
+
     print("\n== Result ==")
     if failures:
         print("FAILURES:", len(failures))
