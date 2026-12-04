@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nudge Notes for iPhone — interactive prototype</title>
+<style>
+  :root {
+    --bg: #f2f2f7;
+    --card: #ffffff;
+    --fg: #1c1c1e;
+    --fg2: #6e6e73;
+    --sep: rgba(60,60,67,.12);
+    --accent: #009494;
+    --accent-soft: rgba(0,148,148,.14);
+    --danger: #db4540;
+    --danger-soft: rgba(219,69,64,.14);
+    --tabbar: rgba(249,249,249,.92);
+  }
+  html[data-theme="dark"] {
+    --bg: #000000;
+    --card: #1c1c1e;
+    --fg: #f2f2f7;
+    --fg2: #98989f;
+    --sep: rgba(84,84,88,.6);
+    --accent: #2fbdbd;
+    --accent-soft: rgba(47,189,189,.18);
+    --danger: #ff6961;
+    --danger-soft: rgba(255,105,97,.18);
+    --tabbar: rgba(28,28,30,.92);
+  }
+  * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    background: #e3e3e8;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh; padding: 24px; gap: 28px; flex-wrap: wrap;
+    color: var(--fg);
+  }
+  .side { max-width: 300px; font-size: 14px; color: #555; line-height: 1.55; }
+  html[data-theme="dark"] .side { color: #aaa; }
+  .side h1 { font-size: 20px; color: inherit; margin-bottom: 10px; }
+  .side b { color: inherit; }
+  .side .hint { margin-top: 14px; padding: 10px 12px; border-left: 3px solid var(--accent); background: rgba(0,148,148,.08); border-radius: 6px; }
+  .phone {
+    width: 393px; height: 852px; border-radius: 54px;
+    background: var(--bg); color: var(--fg);
+    box-shadow: 0 0 0 12px #111, 0 0 0 14px #333, 0 30px 60px rgba(0,0,0,.45);
+    overflow: hidden; position: relative;
+    display: flex; flex-direction: column;
+    transition: background .25s;
+  }
+  .notch {
+    position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+    width: 120px; height: 34px; background: #111; border-radius: 20px; z-index: 30;
+  }
+  .screen { flex: 1; overflow-y: auto; padding: 62px 16px 20px; scrollbar-width: none; }
+  .screen::-webkit-scrollbar { display: none; }
+  h2.title { font-size: 34px; font-weight: 800; letter-spacing: -.5px; margin: 4px 0 16px; }
+  section { margin-bottom: 22px; }
+  .section-label {
+    font-size: 13px; font-weight: 600; color: var(--fg2);
+    text-transform: uppercase; letter-spacing: .4px; margin: 0 4px 8px;
+  }
+  .card {
+    background: var(--card); border-radius: 12px; padding: 13px 14px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.05);
+  }
+  .card + .card { margin-top: 8px; }
+  .row { display: flex; align-items: center; gap: 10px; }
+  .grow { flex: 1; min-width: 0; }
+  .muted { color: var(--fg2); font-size: 13px; }
+  .headline { font-weight: 600; font-size: 16px; }
+  .badge {
+    font-size: 11px; font-weight: 600; color: var(--accent);
+    background: var(--accent-soft); border-radius: 999px; padding: 2px 8px;
+  }
+  .badge.rec { color: var(--danger); background: var(--danger-soft); }
+  .tabbar {
+    display: flex; justify-content: space-around; padding: 8px 6px 26px;
+    background: var(--tabbar); backdrop-filter: blur(10px);
+    border-top: 1px solid var(--sep); position: relative; z-index: 20;
+  }
+  .tab {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    font-size: 10px; color: var(--fg2); cursor: pointer; width: 64px;
+    background: none; border: none; font-family: inherit;
+  }
+  .tab.active { color: var(--accent); }
+  .tab svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tab .mic-dot { color: var(--danger); }
+  .tab.active .mic-dot { color: var(--accent); }
+  .page { display: none; }
+  .page.active { display: block; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12px; font-weight: 600; color: var(--accent);
+    background: var(--accent-soft); border: none; border-radius: 999px;
+    padding: 4px 9px; cursor: pointer; font-family: inherit;
+  }
+  .chip svg { width: 9px; height: 9px; fill: currentColor; }
+  button.primary {
+    width: 100%; padding: 15px; font-size: 17px; font-weight: 700;
+    color: #fff; background: var(--accent); border: none; border-radius: 14px;
+    cursor: pointer; font-family: inherit;
+  }
+  button.secondary {
+    width: 100%; padding: 14px; font-size: 16px; font-weight: 600;
+    color: var(--accent); background: var(--accent-soft); border: none;
+    border-radius: 14px; cursor: pointer; font-family: inherit;
+  }
+  .overlay {
+    position: absolute; inset: 0; background: rgba(0,0,0,.4); z-index: 40;
+    display: none; align-items: flex-end; padding: 12px;
+  }
+  .overlay.show { display: flex; }
+  .sheet {
+    background: var(--card); border-radius: 18px; padding: 22px 18px;
+    width: 100%; text-align: center; animation: up .25s ease;
+  }
+  @keyframes up { from { transform: translateY(40px); opacity: 0; } }
+  .sheet .big-icon { font-size: 44px; }
+  .sheet h3 { font-size: 18px; margin: 8px 0 6px; }
+  .sheet p { font-size: 14px; color: var(--fg2); margin-bottom: 18px; line-height: 1.5; }
+  .timer { font-size: 62px; font-weight: 700; font-variant-numeric: tabular-nums; text-align: center; letter-spacing: -1px; }
+  .meter { display: flex; align-items: flex-end; justify-content: center; gap: 5px; height: 40px; margin: 14px 0 26px; }
+  .meter span { width: 9px; border-radius: 5px; background: var(--accent-soft); transition: background .1s, height .1s; }
+  .meter span.on { background: var(--danger); }
+  .controls { display: flex; justify-content: center; gap: 34px; margin-bottom: 20px; }
+  .ctl {
+    width: 74px; height: 74px; border-radius: 50%; border: none; cursor: pointer;
+    font-size: 30px; display: flex; align-items: center; justify-content: center;
+    background: var(--card); box-shadow: 0 2px 6px rgba(0,0,0,.12); color: var(--fg);
+    transition: transform .1s; font-family: inherit;
+  }
+  .ctl:active { transform: scale(.92); }
+  .ctl.stop { color: var(--danger); }
+  .ctl.book { color: var(--accent); }
+  .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 4px 0; }
+  .switch { position: relative; width: 51px; height: 31px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 100%; height: 100%; position: absolute; cursor: pointer; z-index: 2; margin: 0; }
+  .knob {
+    position: absolute; inset: 0; background: #d1d1d6; border-radius: 999px; transition: background .2s;
+  }
+  .knob::after {
+    content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px;
+    background: #fff; border-radius: 50%; transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.3);
+  }
+  .switch input:checked + .knob { background: #34c759; }
+  .switch input:checked + .knob::after { transform: translateX(20px); }
+  .theme-btn {
+    position: absolute; right: -210px; top: 0; padding: 9px 14px; font-size: 13px;
+    border-radius: 10px; border: 1px solid #bbb; background: #fff; cursor: pointer; font-family: inherit;
+    box-shadow: 0 2px 6px rgba(0,0,0,.12);
+  }
+  .toast {
+    position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%);
+    background: rgba(30,30,32,.92); color: #fff; font-size: 13px; font-weight: 600;
+    padding: 9px 16px; border-radius: 999px; z-index: 50; opacity: 0; pointer-events: none;
+    transition: opacity .25s; white-space: nowrap;
+  }
+  .toast.show { opacity: 1; }
+  .seg { display: flex; background: var(--accent-soft); border-radius: 9px; padding: 2px; margin-bottom: 14px; }
+  .seg button {
+    flex: 1; border: none; background: none; font-size: 13px; font-weight: 600;
+    padding: 6px; border-radius: 7px; color: var(--fg2); cursor: pointer; font-family: inherit;
+  }
+  .seg button.on { background: var(--card); color: var(--fg); box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+  .done-item { opacity: .5; }
+  .done-item .headline { text-decoration: line-through; }
+  .seg-head { display: flex; align-items: center; justify-content: space-between; margin: 10px 4px 0; }
+  .speaker { font-size: 13px; font-weight: 700; }
+  .seg-text { font-size: 14px; line-height: 1.45; margin-top: 3px; }
+  .empty { text-align: center; color: var(--fg2); font-size: 14px; padding: 30px 20px; line-height: 1.5; }
+  .saved-note {
+    display: none; align-items: center; gap: 8px; justify-content: center;
+    color: var(--accent); font-weight: 600; font-size: 14px; margin-bottom: 10px;
+  }
+  .saved-note.show { display: flex; }
+  input.thought {
+    width: 100%; padding: 12px 14px; font-size: 15px; border-radius: 12px;
+    border: 1px solid var(--sep); background: var(--card); color: var(--fg); font-family: inherit;
+  }
+  input.thought::placeholder { color: var(--fg2); }
+  .statusbar { position: absolute; top: 0; left: 0; right: 0; height: 54px; z-index: 25; display:flex; align-items:center; justify-content:center; font-size: 15px; font-weight: 700; }
+  .navbtn {
+    background: none; border: none; color: var(--accent); font-size: 17px; cursor: pointer;
+    padding: 0; font-family: inherit;
+  }
+</style>
+</head>
+<body>
+
+<div class="side">
+  <h1>Nudge Notes for iPhone</h1>
+  <p>Interactive prototype of the SwiftUI app in <b>PR #1</b> — same five tabs, same flows as the native build (<code>ios/NudgeNotes/</code>).</p>
+  <p style="margin-top:8px"><b>Try:</b> Record → consent sheet → live timer + meter → bookmark → stop (saves to Home &amp; Meetings). Tap evidence chips in Meeting detail to jump to the transcript moment. Toggle done in Action Center. Switch light/dark with the button beside the phone.</p>
+  <div class="hint">This mirrors milestone M1 of <code>ios/docs/STORIES.md</code>. The native app itself compiles on a Mac via <code>cd ios &amp;&amp; ./build.sh build</code>.</div>
+</div>
+
+<div style="position:relative">
+  <button class="theme-btn" onclick="toggleTheme()">◐ Light / Dark</button>
+  <div class="phone" id="phone">
+    <div class="notch"></div>
+    <div class="statusbar">9:41</div>
+    <div class="screen">
+
+      <!-- HOME -->
+      <div class="page active" id="page-home">
+        <h2 class="title">Home</h2>
+        <section>
+          <p class="section-label">Needs your attention</p>
+          <div class="card row" id="attention">
+            <div class="grow">
+              <div class="headline">Draft Action Center grouping rules</div>
+              <div class="muted">Product sync</div>
+            </div>
+            <button class="chip" onclick="go('record')"><svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="5"/></svg>0:40</button>
+          </div>
+        </section>
+        <section>
+          <p class="section-label">Past meetings</p>
+          <div class="card row" style="cursor:pointer" onclick="openMeeting('Product sync')">
+            <div class="grow">
+              <div class="headline" id="home-latest-title">Product sync</div>
+              <div class="row" style="gap:8px; margin-top:2px">
+                <span class="muted" id="home-latest-date">Nov 5, 9:12 AM</span>
+                <span class="muted" id="home-latest-dur">25 min 12 sec</span>
+                <span class="badge" id="home-latest-state">Ready</span>
+              </div>
+            </div>
+            <span class="muted">›</span>
+          </div>
+          <div class="card row" style="cursor:pointer" onclick="openMeeting('Design review — recorder')">
+            <div class="grow">
+              <div class="headline">Design review — recorder</div>
+              <div class="row" style="gap:8px; margin-top:2px">
+                <span class="muted">Nov 3, 2:40 PM</span><span class="muted">14 min 05 sec</span><span class="badge">Ready</span>
+              </div>
+            </div>
+            <span class="muted">›</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- MEETINGS -->
+      <div class="page" id="page-meetings">
+        <h2 class="title">Meetings</h2>
+        <div id="meetings-list">
+          <div class="card row" style="cursor:pointer" onclick="openMeeting('Product sync')">
+            <div class="grow">
+              <div class="headline">Product sync</div>
+              <div class="row" style="gap:8px; margin-top:2px"><span class="muted">Nov 5, 9:12 AM</span><span class="muted">25 min 12 sec</span><span class="badge">Ready</span></div>
+            </div><span class="muted">›</span>
+          </div>
+          <div class="card row" style="cursor:pointer" onclick="openMeeting('Design review — recorder')">
+            <div class="grow">
+              <div class="headline">Design review — recorder</div>
+              <div class="row" style="gap:8px; margin-top:2px"><span class="muted">Nov 3, 2:40 PM</span><span class="muted">14 min 05 sec</span><span class="badge">Ready</span></div>
+            </div><span class="muted">›</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECORD -->
+      <div class="page" id="page-record">
+        <h2 class="title">Record</h2>
+
+        <div id="record-idle">
+          <div class="card" style="text-align:center; padding:30px 20px">
+            <div style="font-size:52px">🎙️</div>
+            <p class="muted" style="margin-top:10px; line-height:1.5">Accurate transcripts, honest notes, private by default.</p>
+            <div class="saved-note" id="saved-note">✓ Saved to your library.</div>
+            <button class="primary" style="margin-top:18px" onclick="showConsent()">⏺ Start recording</button>
+            <p class="muted" style="font-size:12px; margin-top:12px" id="rec-error"></p>
+          </div>
+        </div>
+
+        <div id="record-live" style="display:none">
+          <div class="card">
+            <div class="timer" id="timer">0:00</div>
+            <div class="meter" id="meter"></div>
+            <div class="controls">
+              <button class="ctl" id="pause-btn" onclick="togglePause()" title="Pause">⏸</button>
+              <button class="ctl book" onclick="bookmark()" title="Bookmark">🔖</button>
+              <button class="ctl stop" onclick="stopRecording()" title="Stop">⏹</button>
+            </div>
+            <p class="muted" style="text-align:center" id="bookmark-count">No bookmarks yet</p>
+          </div>
+          <div style="margin-top:14px">
+            <input class="thought" id="thought" placeholder="Private thought, just for you"
+                   onkeydown="if(event.key==='Enter'){addThought();}">
+          </div>
+          <div id="live-bookmarks" style="margin-top:12px"></div>
+        </div>
+
+        <div id="record-saved" style="display:none">
+          <div class="card" style="text-align:center; padding:34px 20px">
+            <div style="font-size:52px">✅</div>
+            <div class="headline" style="margin-top:10px" id="saved-title">Meeting Nov 5</div>
+            <p class="muted" id="saved-dur" style="margin-top:4px"></p>
+            <button class="secondary" style="margin-top:20px" onclick="openMeetingFromSaved()">Open meeting</button>
+            <button class="primary" style="margin-top:10px; background:var(--accent-soft); color:var(--accent)" onclick="resetRecorder()">Record another</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MEETING DETAIL -->
+      <div class="page" id="page-detail">
+        <div class="row" style="margin-bottom:8px">
+          <button class="navbtn" onclick="go('home')">‹ Home</button>
+        </div>
+        <h2 class="title" id="detail-title" style="font-size:28px">Product sync</h2>
+        <section>
+          <p class="section-label">Notes</p>
+          <div class="card">
+            <div class="headline">Decisions</div>
+            <p class="seg-text">Version one records locally and never uploads audio.</p>
+            <div style="margin-top:8px"><button class="chip" onclick="jumpTo(25000)"><svg viewBox="0 0 10 10"><path d="M1 0 L9 5 L1 10 Z"/></svg>0:25</button></div>
+          </div>
+          <div class="card">
+            <div class="headline">Next steps</div>
+            <p class="seg-text">Draft the Action Center grouping rules.</p>
+            <div style="margin-top:8px"><button class="chip" onclick="jumpTo(40000)"><svg viewBox="0 0 10 10"><path d="M1 0 L9 5 L1 10 Z"/></svg>0:40</button></div>
+          </div>
+          <div class="card">
+            <div class="headline">Open questions</div>
+            <p class="seg-text" style="color:var(--fg2)"><i>Not established</i></p>
+          </div>
+        </section>
+        <section>
+          <p class="section-label">Transcript</p>
+          <div id="transcript"></div>
+        </section>
+        <section>
+          <p class="section-label">Bookmarks</p>
+          <div class="card row"><span>🔖</span><span class="seg-text" style="margin:0">0:25 &nbsp;Decision: local only</span></div>
+          <div class="card row" id="detail-extra-bookmark" style="display:none"><span>🔖</span><span class="seg-text" style="margin:0" id="detail-extra-label"></span></div>
+        </section>
+        <section>
+          <p class="section-label">Private thoughts</p>
+          <div class="card"><p class="seg-text" style="margin:0">Check whether the meter needs smoothing.</p></div>
+          <div id="detail-extra-thoughts"></div>
+        </section>
+      </div>
+
+      <!-- ACTION CENTER -->
+      <div class="page" id="page-actions">
+        <h2 class="title">Action Center</h2>
+        <section>
+          <p class="section-label">Open</p>
+          <div class="card row" id="action-1">
+            <button class="chip" style="width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--fg2);font-size:0" onclick="toggleAction('action-1',this)">○</button>
+            <div class="grow">
+              <div class="headline">Draft Action Center grouping rules</div>
+              <div class="row" style="gap:10px;margin-top:3px;flex-wrap:wrap">
+                <span class="muted">👤 Tom</span><span class="muted">📅 Nov 8</span>
+                <button class="chip" onclick="event.stopPropagation();openMeeting('Product sync')"><svg viewBox="0 0 10 10"><path d="M1 0 L9 5 L1 10 Z"/></svg>0:40</button>
+              </div>
+            </div>
+          </div>
+          <div class="card row" id="action-2">
+            <button class="chip" style="width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--fg2);font-size:0" onclick="toggleAction('action-2',this)">○</button>
+            <div class="grow">
+              <div class="headline">Confirm consent wording version</div>
+              <div class="row" style="gap:10px;margin-top:3px;flex-wrap:wrap">
+                <span class="muted">👤 Maya</span><span class="muted">📅 Nov 6</span>
+                <button class="chip" onclick="event.stopPropagation();openMeeting('Product sync')"><svg viewBox="0 0 10 10"><path d="M1 0 L9 5 L1 10 Z"/></svg>0:04</button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="done-section" style="display:none">
+          <p class="section-label">Done</p>
+          <div id="done-list"></div>
+        </section>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="page" id="page-settings">
+        <h2 class="title">Settings</h2>
+        <section>
+          <p class="section-label">Recording</p>
+          <div class="card">
+            <div class="toggle-row">
+              <span>Haptics on bookmark</span>
+              <label class="switch"><input type="checkbox" checked><span class="knob"></span></label>
+            </div>
+          </div>
+          <div class="card toggle-row">
+            <span class="muted" style="font-size:15px">Default bookmark label</span>
+            <span style="font-size:15px">Bookmark</span>
+          </div>
+        </section>
+        <section>
+          <p class="section-label">Data</p>
+          <div class="card">
+            <button class="secondary" onclick="toast('Sample added to your library')">Load sample meeting</button>
+            <p class="muted" style="font-size:12px;margin-top:10px">Audio and data stay on this device. Nothing uploads without you.</p>
+          </div>
+        </section>
+        <section>
+          <p class="section-label">About</p>
+          <div class="card toggle-row"><span class="muted" style="font-size:15px">Version</span><span style="font-size:15px">1.0.0</span></div>
+          <div class="card"><p class="muted" style="line-height:1.5">Accurate transcripts, honest notes, private by default.</p></div>
+        </section>
+      </div>
+
+    </div>
+
+    <!-- TAB BAR -->
+    <div class="tabbar">
+      <button class="tab active" data-tab="home" onclick="go('home')">
+        <svg viewBox="0 0 24 24"><path d="M3 11 L12 3 L21 11 M5 10 V21 H19 V10"/></svg>Home
+      </button>
+      <button class="tab" data-tab="meetings" onclick="go('meetings')">
+        <svg viewBox="0 0 24 24"><path d="M4 4 H10 V20 H4 Z M14 4 H20 V20 H14 Z"/></svg>Meetings
+      </button>
+      <button class="tab" data-tab="record" onclick="go('record')">
+        <svg viewBox="0 0 24 24" class="mic-dot"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11 a7 7 0 0 0 14 0 M12 18 V21"/></svg>Record
+      </button>
+      <button class="tab" data-tab="actions" onclick="go('actions')">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12.5 L11 15.5 L16 9"/></svg>Actions
+      </button>
+      <button class="tab" data-tab="settings" onclick="go('settings')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8 V5.4 M12 18.6 V21.2 M21.2 12 H18.6 M5.4 12 H2.8 M18.5 5.5 L16.7 7.3 M7.3 16.7 L5.5 18.5 M18.5 18.5 L16.7 16.7 M7.3 7.3 L5.5 5.5"/></svg>Settings
+      </button>
+    </div>
+
+    <!-- CONSENT SHEET -->
+    <div class="overlay" id="consent">
+      <div class="sheet">
+        <div class="big-icon">✋</div>
+        <h3>Confirm consent to record</h3>
+        <p>Everyone in this room agrees to be recorded. The audio stays on this device unless you share it.</p>
+        <button class="primary" onclick="confirmConsent()">I have consent</button>
+        <button class="secondary" style="margin-top:10px; background:none; color:var(--fg2)" onclick="hideConsent()">Cancel</button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  if (location.protocol === 'file:') document.title += ' (local)';
+})();
+
+/* ---------- navigation ---------- */
+let currentTab = 'home';
+const pageBeforeDetail = { home: 'home', meetings: 'meetings' };
+let detailReturn = 'home';
+
+function go(tab) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + tab).classList.add('active');
+  document.querySelectorAll('.tab').forEach(t =>
+    t.classList.toggle('active', t.dataset.tab === tab));
+  currentTab = tab;
+  document.getElementById('phone').querySelector('.screen').scrollTop = 0;
+}
+
+/* ---------- theme ---------- */
+function toggleTheme() {
+  const html = document.documentElement;
+  html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
+}
+
+/* ---------- toast ---------- */
+let toastTimer;
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* ---------- consent + recording (S-001, S-002) ---------- */
+const meterEl = document.getElementById('meter');
+for (let i = 0; i < 5; i++) {
+  const bar = document.createElement('span');
+  bar.style.height = (10 + i * 6) + 'px';
+  meterEl.appendChild(bar);
+}
+
+let recording = false, paused = false;
+let startAt = 0, accumulated = 0, tick = null, meterTick = null;
+let bookmarks = [], thoughts = [];
+
+function showConsent() { document.getElementById('consent').classList.add('show'); }
+function hideConsent() { document.getElementById('consent').classList.remove('show'); }
+
+function confirmConsent() {
+  hideConsent();
+  recording = true; paused = false; accumulated = 0; bookmarks = []; thoughts = [];
+  startAt = Date.now();
+  document.getElementById('record-idle').style.display = 'none';
+  document.getElementById('record-live').style.display = 'block';
+  document.getElementById('saved-note').classList.remove('show');
+  document.getElementById('live-bookmarks').innerHTML = '';
+  updateBookmarkCount();
+  tick = setInterval(updateTimer, 100);
+  meterTick = setInterval(updateMeter, 100);
+  toast('Recording — audio stays on this device');
+}
+
+function elapsedMs() {
+  return accumulated + (paused ? 0 : Date.now() - startAt);
+}
+
+function fmt(ms) {
+  const s = Math.max(0, Math.floor(ms / 1000));
+  return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+}
+
+function updateTimer() { document.getElementById('timer').textContent = fmt(elapsedMs()); }
+
+function updateMeter() {
+  if (paused) { setBars(0); return; }
+  setBars(1 + Math.floor(Math.random() * 5));
+}
+function setBars(n) {
+  [...meterEl.children].forEach((b, i) => b.classList.toggle('on', i < n));
+}
+
+function togglePause() {
+  if (!recording) return;
+  if (!paused) {
+    accumulated += Date.now() - startAt;   /* paused time is excluded (S-002) */
+    paused = true;
+    document.getElementById('pause-btn').textContent = '▶';
+    toast('Paused');
+  } else {
+    startAt = Date.now();
+    paused = false;
+    document.getElementById('pause-btn').textContent = '⏸';
+    toast('Resumed');
+  }
+}
+
+/* ---------- bookmarks (S-003) ---------- */
+function bookmark() {
+  const ms = elapsedMs();
+  bookmarks.push(ms);
+  const row = document.createElement('div');
+  row.className = 'card row';
+  row.style.marginTop = '8px';
+  row.innerHTML = '<span>🔖</span><span class="grow" style="font-size:14px">' + fmt(ms) + '&nbsp;&nbsp;Bookmark</span>';
+  document.getElementById('live-bookmarks').appendChild(row);
+  updateBookmarkCount();
+  toast('Bookmarked at ' + fmt(ms));
+}
+
+function updateBookmarkCount() {
+  const n = bookmarks.length;
+  document.getElementById('bookmark-count').textContent =
+    n === 0 ? 'No bookmarks yet' : n + ' bookmark' + (n === 1 ? '' : 's');
+}
+
+/* ---------- thoughts (S-007) ---------- */
+function addThought() {
+  const input = document.getElementById('thought');
+  const text = input.value.trim();
+  if (!text) return;
+  thoughts.push(text);
+  input.value = '';
+  toast('Private thought saved');
+}
+
+/* ---------- stop + save (S-004) ---------- */
+let lastSaved = null;
+function stopRecording() {
+  if (!recording) return;
+  if (!paused) accumulated += Date.now() - startAt;
+  clearInterval(tick); clearInterval(meterTick);
+  recording = false; paused = false;
+  setBars(0);
+  addThought();
+
+  const now = new Date();
+  lastSaved = {
+    title: 'Meeting ' + now.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),
+    date: now.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ', ' +
+          now.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }),
+    dur: fmt(accumulated),
+    ms: accumulated,
+    bookmarks: bookmarks.slice(),
+    thoughts: thoughts.slice(),
+  };
+
+  document.getElementById('record-live').style.display = 'none';
+  document.getElementById('record-saved').style.display = 'block';
+  document.getElementById('saved-title').textContent = lastSaved.title;
+  document.getElementById('saved-dur').textContent = Clock.duration(accumulated);
+  document.getElementById('saved-note').classList.add('show');
+
+  addMeetingToLibrary(lastSaved);
+  toast('Saved to your library');
+}
+
+const Clock = {
+  duration(ms) {
+    const s = Math.floor(ms / 1000);
+    if (s < 60) return s + ' sec';
+    return Math.floor(s / 60) + ' min ' + String(s % 60).padStart(2, '0') + ' sec';
+  }
+};
+
+function resetRecorder() {
+  document.getElementById('record-saved').style.display = 'none';
+  document.getElementById('record-idle').style.display = 'block';
+  document.getElementById('timer').textContent = '0:00';
+}
+
+function addMeetingToLibrary(m) {
+  document.getElementById('home-latest-title').textContent = m.title;
+  document.getElementById('home-latest-date').textContent = m.date;
+  document.getElementById('home-latest-dur').textContent = m.dur;
+  document.getElementById('home-latest-state').textContent = 'Ready';
+
+  const card = document.createElement('div');
+  card.className = 'card row';
+  card.style.cursor = 'pointer';
+  card.style.marginTop = '8px';
+  card.innerHTML =
+    '<div class="grow"><div class="headline">' + m.title + '</div>' +
+    '<div class="row" style="gap:8px;margin-top:2px"><span class="muted">' + m.date + '</span>' +
+    '<span class="muted">' + m.dur + '</span><span class="badge">Ready</span></div></div><span class="muted">›</span>';
+  card.onclick = () => openMeetingFromSaved();
+  const list = document.getElementById('meetings-list');
+  list.insertBefore(card, list.firstChild);
+}
+
+function openMeetingFromSaved() {
+  if (!lastSaved) return go('home');
+  openMeeting(lastSaved.title, lastSaved);
+}
+
+/* ---------- meeting detail (S-005) ---------- */
+const demoSegments = [
+  { speaker: 'Maya', text: 'We ship the mobile recorder behind a consent dialog, no exceptions.', s: 4000, e: 12500 },
+  { speaker: 'Tom',  text: 'The level meter should update ten times a second.', s: 15000, e: 21000 },
+  { speaker: 'Maya', text: 'Decision: version one records locally and never uploads audio.', s: 25000, e: 38500 },
+  { speaker: 'Tom',  text: 'I will draft the Action Center grouping rules this week.', s: 40000, e: 52000 },
+  { speaker: 'Maya', text: 'If the transcript is missing, the note says Not established.', s: 56000, e: 66500 },
+];
+
+function openMeeting(title, saved) {
+  detailReturn = currentTab === 'detail' ? detailReturn : currentTab;
+  document.getElementById('detail-title').textContent = title;
+
+  const transcript = document.getElementById('transcript');
+  transcript.innerHTML = '';
+  demoSegments.forEach(seg => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.id = 'seg-' + seg.s;
+    card.innerHTML =
+      '<div class="row" style="justify-content:space-between"><span class="speaker">' + seg.speaker + '</span>' +
+      '<button class="chip" data-ms="' + seg.s + '"><svg viewBox="0 0 10 10"><path d="M1 0 L9 5 L1 10 Z"/></svg>' + fmt(seg.s) + '</button></div>' +
+      '<p class="seg-text">' + seg.text + '</p>';
+    transcript.appendChild(card);
+  });
+
+  const extraB = document.getElementById('detail-extra-bookmark');
+  if (saved && saved.bookmarks.length) {
+    extraB.style.display = 'flex';
+    document.getElementById('detail-extra-label').textContent =
+      saved.bookmarks.map(fmt).join(', ') + '  Bookmark';
+  } else {
+    extraB.style.display = 'none';
+  }
+
+  const extraT = document.getElementById('detail-extra-thoughts');
+  extraT.innerHTML = '';
+  if (saved) {
+    saved.thoughts.forEach(t => {
+      const c = document.createElement('div');
+      c.className = 'card';
+      c.style.marginTop = '8px';
+      c.innerHTML = '<p class="seg-text" style="margin:0">' + t.replace(/</g, '&lt;') + '</p>';
+      extraT.appendChild(c);
+    });
+  }
+
+  transcript.querySelectorAll('button.chip').forEach(btn => {
+    btn.onclick = () => jumpTo(+btn.dataset.ms);
+  });
+
+  go('detail');
+  document.querySelector('.screen').scrollTop = 0;
+}
+
+function jumpTo(ms) {
+  /* snap to the segment covering this moment, like the native scroll target */
+  const target = [...demoSegments].reverse().find(s => s.s <= ms);
+  const el = document.getElementById('seg-' + (target ? target.s : demoSegments[0].s));
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  el.style.outline = '2px solid var(--accent)';
+  setTimeout(() => (el.style.outline = 'none'), 1200);
+  toast('Jumped to ' + fmt(ms));
+}
+
+/* ---------- action center (S-006) ---------- */
+function toggleAction(id, btn) {
+  const card = document.getElementById(id);
+  const isDone = card.classList.toggle('done-item');
+  btn.textContent = isDone ? '✓' : '○';
+  btn.style.color = isDone ? 'var(--accent)' : 'var(--fg2)';
+  const doneList = document.getElementById('done-list');
+  const section = document.getElementById('done-section');
+  if (isDone) {
+    const clone = card.cloneNode(true);
+    clone.querySelector('button').onclick = function () { undoAction(id, this); };
+    doneList.appendChild(clone);
+    card.style.display = 'none';
+  }
+  section.style.display = doneList.children.length ? 'block' : 'none';
+}
+
+function undoAction(id, btn) {
+  document.getElementById(id).style.display = '';
+  btn.closest('.card').remove();
+  const doneList = document.getElementById('done-list');
+  document.getElementById('done-section').style.display = doneList.children.length ? 'block' : 'none';
+  toast('Moved back to Open');
+}
+
+/* esc closes the consent sheet */
+document.addEventListener('keydown', e => { if (e.key === 'Escape') hideConsent(); });
+</script>
+</body>
+</html>
