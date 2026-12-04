@@ -70,7 +70,7 @@ def main():
             failures.append(f"light contrast {fg} = {r:.2f}")
 
     print("\n== Typography token discipline ==")
-    magic = len(re.findall(r'font-size:13\.5px', src))
+    magic = len(re.findall(r'style="[^"]*font-size:13\.5px', src))
     print(f"{'PASS' if magic == 0 else 'FAIL'} inline 'font-size:13.5px' occurrences: {magic}")
     if magic:
         failures.append(f"{magic} inline font-size:13.5px magic numbers")

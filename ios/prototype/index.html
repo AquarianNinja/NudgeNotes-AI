@@ -106,7 +106,7 @@ body:not(.dark) .swipepanel{background:rgba(250,252,252,.94)}
 .pnl-item{display:flex; align-items:center; gap:12px; text-align:left; padding:14px; border:1px solid var(--hairline); border-radius:var(--r-lg); background:var(--card); box-shadow:0 1px 0 rgba(255,255,255,.05) inset; cursor:pointer; transition:transform var(--dur-quick) var(--ease), border-color var(--dur-quick)}
 .pnl-item:hover{transform:translateX(3px); border-color:rgba(47,212,196,.4)}
 .pnl-ic{width:38px; height:38px; flex:0 0 38px; display:flex; align-items:center; justify-content:center; border-radius:var(--r-md); background:var(--accsoft); color:var(--acc); font-size:17px; box-shadow:0 0 14px var(--glow-soft)}
-.pnl-item .tt{display:block; font-size:13.5px; font-weight:600; color:var(--ink)}
+.tt{display:block; font-size:13.5px; font-weight:600; color:var(--ink)}
 .pnl-item .sub{display:block; font-size:11px; color:var(--mut); margin-top:2px}
 .pnl-badge{font-size:10px; color:var(--acc); white-space:nowrap}
 .pnl-chev{color:var(--mut)}
@@ -536,13 +536,13 @@ function renderHome(){
  let h='<div class="hero"><div class="tt">Good morning</div><div class="sub">Everything stays on this iPhone until you say otherwise.</div>'+
   '<div class="qs"><button onclick="setTab(\'record\')">● Record</button><button onclick="go(\'import\')">⤵ Import</button><button onclick="go(\'search\')">⌕ Search</button></div></div>';
  h+='<h2 class="sect">Needs my attention</h2>';
- h+=att.length?att.map(a=>'<div class="card tap" onclick="setTab(\'actions\')"><div class="row"><div class="grow"><div class="tt" style="font-size:13.5px">'+esc(a.title)+'</div>'+
+ h+=att.length?att.map(a=>'<div class="card tap" onclick="setTab(\'actions\')"><div class="row"><div class="grow"><div class="tt sm">'+esc(a.title)+'</div>'+
   '<div class="sub">'+esc(a.kind)+' · '+esc(a.owner)+'</div></div>'+badge(ACT_STATUS[a.status],a.status==='needsReview'?'warn':'info')+'</div></div>').join(''):'<div class="list-empty">Nothing waiting on you.</div>';
  h+='<h2 class="sect">Processing activity</h2>';
- h+=busy.length?busy.map(m=>'<div class="card tap" onclick="go(\'processing\')"><div class="row"><div class="grow"><div class="tt" style="font-size:13.5px">'+esc(m.title)+'</div>'+
+ h+=busy.length?busy.map(m=>'<div class="card tap" onclick="go(\'processing\')"><div class="row"><div class="grow"><div class="tt sm">'+esc(m.title)+'</div>'+
   '<div class="sub">'+esc(m.eta||'Waiting to start')+'</div></div>'+badge(m.pct+'%',m.procTone)+'</div>'+(m.pct>0?progress(m.pct,''):'')+'</div>').join('')+
   '<button class="btn sec sm" onclick="go(\'processing\')">Open Processing Centre</button>':'<div class="list-empty">No meetings in the pipeline.</div>';
- if(recov.length)h+='<h2 class="sect">Recovery</h2><div class="card tap" onclick="go(\'recovery\')"><div class="row"><div class="grow"><div class="tt" style="font-size:13.5px">'+recov.length+' discarded meeting'+(recov.length>1?'s':'')+'</div>'+
+ if(recov.length)h+='<h2 class="sect">Recovery</h2><div class="card tap" onclick="go(\'recovery\')"><div class="row"><div class="grow"><div class="tt sm">'+recov.length+' discarded meeting'+(recov.length>1?'s':'')+'</div>'+
   '<div class="sub">Kept on device until you delete them</div></div><span style="color:var(--mut)">›</span></div></div>';
  h+='<h2 class="sect">Recent meetings</h2>'+recent.map(meetingCard).join('')+
   '<button class="btn sec sm" onclick="setTab(\'library\')">Open Meetings</button>';
@@ -555,7 +555,7 @@ function renderLibrary(){
   (s==='all'?'All':srcName(s))+'</button>').join('')+'</div>';
  let f=live.filter(m=>view.src==='all'||m.source===view.src);
  h+=f.length?f.map(meetingCard).join(''):emptyState('🎙','No meetings here yet','Record a meeting or import a file — everything stays on this iPhone.','<button class="btn sm" onclick="setTab(\'record\')">Start recording</button>');
- h+='<div class="card" style="margin-top:14px"><div class="row"><div class="grow"><div class="tt" style="font-size:13.5px">Import audio or video</div><div class="sub">Files stay local until processing</div></div>'+
+ h+='<div class="card" style="margin-top:14px"><div class="row"><div class="grow"><div class="tt sm">Import audio or video</div><div class="sub">Files stay local until processing</div></div>'+
   '<button class="btn sm" onclick="go(\'import\')">Import</button></div></div>';
  $('#screen').innerHTML=h;
 }
@@ -620,7 +620,7 @@ function openShort(){
 }
 function openModelPicker(){
  openSheet('<h3>Transcription model</h3><div class="sub">You can change this per recording.</div>'+MODELS.map(m=>
-  '<div class="card tap" onclick="rec.model=\''+m.id+'\';closeSheet();render();toast(\''+esc(m.name)+' selected\')"><div class="row"><div class="grow"><div class="tt" style="font-size:13.5px">'+esc(m.name)+(rec.model===m.id?' ✓':'')+'</div>'+
+  '<div class="card tap" onclick="rec.model=\''+m.id+'\';closeSheet();render();toast(\''+esc(m.name)+' selected\')"><div class="row"><div class="grow"><div class="tt sm">'+esc(m.name)+(rec.model===m.id?' ✓':'')+'</div>'+
   '<div class="sub">'+esc(m.note)+'</div></div><span class="badge b-acc">'+'★'.repeat(m.stars)+'</span></div></div>').join(''));
 }
 function renderRecord(){
@@ -652,9 +652,9 @@ function renderRecord(){
  const mo=MODELS.find(x=>x.id===rec.model);
  $('#screen').innerHTML='<div class="recwrap"><div class="tt" style="font-size:19px">Ready to record</div>'+
   '<div class="sub">Local-only · consent checked before capture</div>'+
-  '<div class="card tap" style="margin-top:16px;text-align:left" onclick="openModelPicker()"><div class="row"><div class="grow"><div class="tt" style="font-size:13.5px">'+esc(mo.name)+'</div>'+
+  '<div class="card tap" style="margin-top:16px;text-align:left" onclick="openModelPicker()"><div class="row"><div class="grow"><div class="tt sm">'+esc(mo.name)+'</div>'+
   '<div class="sub">'+esc(mo.note)+'</div></div><span class="badge b-acc">'+'★'.repeat(mo.stars)+'</span></div></div>'+
-  '<div class="card" style="text-align:left"><div class="tt" style="font-size:13.5px">Input check</div>'+
+  '<div class="card" style="text-align:left"><div class="tt sm">Input check</div>'+
   '<div class="sub">🎙 Microphone — ready'+(state.localOnly?' · 🔒 Local Only Mode on':'')+'</div></div>'+
   '<button class="btn" style="margin-top:8px;border-radius:40px;padding:15px" onclick="openConsent()">● Start recording</button>'+
   '<div class="sub" style="margin-top:12px">Tip: forgot-to-stop protection nudges you after 90 s of silence.</div></div>';
@@ -710,7 +710,7 @@ function openRenameScope(){
  const sp=view.rn.spid;const s=m.segments.find(x=>x.spid===sp);
  openSheet('<h3>Rename “'+esc(s.who)+'”</h3><div class="sub">Choose how far the rename applies (APP02-F020).</div>'+
   [[1,'This line only'],[0,'This meeting'],[2,'Everywhere (all meetings)']].map(o=>
-  '<div class="setrow" style="cursor:pointer" onclick="view.scope='+o[0]+';openRenameScope()"><div class="grow"><div class="tt" style="font-size:13.5px">'+o[1]+'</div></div>'+
+  '<div class="setrow" style="cursor:pointer" onclick="view.scope='+o[0]+';openRenameScope()"><div class="grow"><div class="tt sm">'+o[1]+'</div></div>'+
   '<input type="radio" name="sc" '+(view.scope===o[0]?'checked':'')+'></div>').join('')+
   '<div class="field" style="margin-top:10px"><label>New name</label><input type="text" id="rnName" value="'+esc(s.who)+'"></div>'+
   '<button class="btn" onclick="doRename()">Rename</button>');
@@ -731,7 +731,7 @@ function openVersions(){
  const m=mt();
  openSheet('<h3>Transcript versions</h3><div class="sub">Nothing is overwritten — edits create a new version.</div>'+
   m.versions.map(v=>'<div class="setrow" style="cursor:pointer" onclick="mt().activeVersion='+v.id+';render();toast(\'Version '+v.id+' active\')">'+
-  '<div class="grow"><div class="tt" style="font-size:13.5px">'+esc(v.label)+(m.activeVersion===v.id?' '+badge('active','acc'):'')+'</div><div class="sub">'+esc(v.when)+'</div></div></div>').join('')+
+  '<div class="grow"><div class="tt sm">'+esc(v.label)+(m.activeVersion===v.id?' '+badge('active','acc'):'')+'</div><div class="sub">'+esc(v.when)+'</div></div></div>').join('')+
   '<div style="height:10px"></div><button class="btn sec" onclick="addVersion()">Run cloud pass (creates version)</button>');
 }
 function addVersion(){
@@ -741,7 +741,7 @@ function addVersion(){
 }
 function openTemplates(){
  openSheet('<h3>Note template</h3><div class="sub">Sections regenerate in this order. My Thoughts are never removed.</div>'+
-  TEMPLATES.map(t=>'<div class="card tap" onclick="closeSheet();toast(\'Template “'+esc(t)+'” applied\')"><div class="tt" style="font-size:13.5px">'+esc(t)+'</div></div>').join(''));
+  TEMPLATES.map(t=>'<div class="card tap" onclick="closeSheet();toast(\'Template “'+esc(t)+'” applied\')"><div class="tt sm">'+esc(t)+'</div></div>').join(''));
 }
 function openDiscard(){
  const m=mt();
@@ -759,8 +759,8 @@ function openExport(){
  const m=mt();view.exp={format:'md',km:true,th:false};
  openSheet('<h3>Export</h3><div class="sub">My Thoughts are never included unless you tick them (APP07-F039).</div>'+
   '<div class="seg">'+[['md','Markdown'],['txt','Plain text'],['json','JSON']].map(f=>'<button class="'+(view.exp.format===f[0]?'on':'')+'" onclick="view.exp.format=\''+f[0]+'\';openExportRefresh()">'+f[1]+'</button>').join('')+'</div>'+
-  '<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">Include Key moments</div></div><label class="sw"><input type="checkbox" id="expKM" '+(view.exp.km?'checked':'')+' onchange="view.exp.km=this.checked"><i></i></label></div>'+
-  '<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">Include My Thoughts</div><div class="sub">Off by default — never auto-shared</div></div><label class="sw"><input type="checkbox" id="expTH" onchange="view.exp.th=this.checked"><i></i></label></div>'+
+  '<div class="setrow"><div class="grow"><div class="tt sm">Include Key moments</div></div><label class="sw"><input type="checkbox" id="expKM" '+(view.exp.km?'checked':'')+' onchange="view.exp.km=this.checked"><i></i></label></div>'+
+  '<div class="setrow"><div class="grow"><div class="tt sm">Include My Thoughts</div><div class="sub">Off by default — never auto-shared</div></div><label class="sw"><input type="checkbox" id="expTH" onchange="view.exp.th=this.checked"><i></i></label></div>'+
   '<div style="height:12px"></div><button class="btn" onclick="copyAll()">Copy Meeting</button>');
 }
 function openExportRefresh(){const km=document.getElementById('expKM'),th=document.getElementById('expTH');openExport();document.getElementById('expKM').checked=km?km.checked:view.exp.km;document.getElementById('expTH').checked=th?th.checked:view.exp.th;}
@@ -780,9 +780,9 @@ function fbCopy(){toast('Export ready — clipboard blocked in preview, use Shar
 function openShare(){
  const m=mt();view.shr={notes:true,transcript:false,photos:false};
  openSheet('<h3>Share</h3><div class="sub">You choose the parts. Nothing leaves the phone until you pick a destination.</div>'+
-  '<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">Notes</div></div><label class="sw"><input type="checkbox" checked onchange="view.shr.notes=this.checked"><i></i></label></div>'+
-  '<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">Transcript</div></div><label class="sw"><input type="checkbox" onchange="view.shr.transcript=this.checked"><i></i></label></div>'+
-  '<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">Photo moments</div></div><label class="sw"><input type="checkbox" onchange="view.shr.photos=this.checked"><i></i></label></div>'+
+  '<div class="setrow"><div class="grow"><div class="tt sm">Notes</div></div><label class="sw"><input type="checkbox" checked onchange="view.shr.notes=this.checked"><i></i></label></div>'+
+  '<div class="setrow"><div class="grow"><div class="tt sm">Transcript</div></div><label class="sw"><input type="checkbox" onchange="view.shr.transcript=this.checked"><i></i></label></div>'+
+  '<div class="setrow"><div class="grow"><div class="tt sm">Photo moments</div></div><label class="sw"><input type="checkbox" onchange="view.shr.photos=this.checked"><i></i></label></div>'+
   '<h2 class="sect" style="margin-top:14px">Link visibility</h2>'+
   '<div class="seg2">'+[['summary','Summary only'],['notes','Notes'],['full','Full meeting']].map(l=>'<button class="'+(state.linkVisibility===l[0]?'on':'')+'" onclick="state.linkVisibility=\''+l[0]+'\';openShareRefresh()">'+l[1]+'</button>').join('')+'</div>'+
   '<div class="sub" style="margin-top:8px">Public links show the summary only — transcripts and My Thoughts stay private (APP07-F032).</div>'+
@@ -808,7 +808,7 @@ function renderActions(){
  $('#screen').innerHTML=h;
 }
 function actionCard(a){
- return '<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">'+esc(a.title)+'</div>'+
+ return '<div class="setrow"><div class="grow"><div class="tt sm">'+esc(a.title)+'</div>'+
   '<div class="sub">'+esc(a.owner)+' · due '+esc(a.due)+' · from '+esc((state.meetings.find(m=>m.id===a.mid)||{}).title||'meeting')+'</div></div>'+
   '<button class="btn sm '+(a.status==='done'?'sec':'')+'" onclick="toggleAction(\''+a.id+'\')">'+(a.status==='done'?'Undo':'Done')+'</button></div>';
 }
@@ -824,7 +824,7 @@ function renderDiary(){
   '<div class="field"><select id="dCat"><option>Decision</option><option>Observation</option><option>Follow-up</option><option>Idea</option></select></div>'+
   '<button class="btn" onclick="addDiary()">Add thought</button></div>';
  h+='<div class="field"><input type="text" placeholder="⌕ Search thoughts" value="'+esc(view.dq)+'" oninput="view.dq=this.value;renderDiaryList(this)"></div>';
- h+='<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">Favourites only</div></div><label class="sw"><input type="checkbox" '+(view.favOnly?'checked':'')+' onchange="view.favOnly=this.checked;render()"><i></i></label></div>';
+ h+='<div class="setrow"><div class="grow"><div class="tt sm">Favourites only</div></div><label class="sw"><input type="checkbox" '+(view.favOnly?'checked':'')+' onchange="view.favOnly=this.checked;render()"><i></i></label></div>';
  h+='<div id="dList"></div>';
  $('#screen').innerHTML=h;renderDiaryList();
 }
@@ -833,7 +833,7 @@ function renderDiaryList(inp){
  const q=view.dq.toLowerCase();
  const list=state.diary.filter(d=>(!q||d.text.toLowerCase().includes(q))&&(!view.favOnly||d.fav));
  const el=document.getElementById('dList');
- if(el)el.innerHTML=list.length?list.map(d=>'<div class="card"><div class="row"><div class="grow"><div class="tt" style="font-size:13.5px">'+esc(d.text)+'</div>'+
+ if(el)el.innerHTML=list.length?list.map(d=>'<div class="card"><div class="row"><div class="grow"><div class="tt sm">'+esc(d.text)+'</div>'+
   '<div class="sub">'+esc(d.cat)+' · '+esc(d.when)+'</div></div>'+
   '<button class="r-mini" style="width:40px;height:40px;font-size:15px" onclick="toggleFav(\''+d.id+'\')">'+(d.fav?'★':'☆')+'</button></div></div>').join(''):'<div class="list-empty">No thoughts match.</div>';
 }
@@ -854,11 +854,11 @@ function renderProcessing(){
   else if(m.proc==='paused')btns='<button class="btn sm" onclick="setProc(\''+m.id+'\',\'processing\')">Resume</button>';
   else if(m.proc==='failed')btns='<button class="btn sm" onclick="setProc(\''+m.id+'\',\'processing\')">Retry</button>';
   const upBtn=m.upload!=='synced'?'<button class="btn sm sec" onclick="setUpload(\''+m.id+'\',\'pending\');toast(\'Upload queued\')">Retry upload</button>':'';
-  return '<div class="card"><div class="row"><div class="grow"><div class="tt" style="font-size:13.5px">'+esc(m.title)+'</div>'+
+  return '<div class="card"><div class="row"><div class="grow"><div class="tt sm">'+esc(m.title)+'</div>'+
    '<div class="sub">'+esc(m.eta||'Waiting to start')+' · upload: '+esc(m.upload)+'</div></div>'+badge(m.pct+'%',m.procTone)+'</div>'+
    (m.pct>0?progress(m.pct,''):'')+'<div class="chiprow" style="margin-top:10px">'+btns+upBtn+'</div></div>';
  }).join(''):'<div class="list-empty">Pipeline is clear — every meeting has notes.</div>';
- h+='<div class="card" style="margin-top:6px"><div class="tt" style="font-size:13.5px">Upload preference</div>'+
+ h+='<div class="card" style="margin-top:6px"><div class="tt sm">Upload preference</div>'+
   '<div class="seg2" style="justify-content:flex-start;margin-top:8px">'+[['ask','Ask each time'],['wifi','Wi-Fi only'],['always','Always']].map(u=>'<button class="'+(state.uploadPref===u[0]?'on':'')+'" onclick="state.uploadPref=\''+u[0]+'\';render()">'+u[1]+'</button>').join('')+'</div></div>';
  $('#screen').innerHTML=h;
 }
@@ -875,7 +875,7 @@ function renderRecovery(){
  const recov=state.meetings.filter(m=>m.discarded);
  let h=topbar('Recovery','home');
  h+='<div class="sub" style="margin-bottom:10px">Nothing here has left the iPhone. Recordings made while the mic never reactivated were never uploaded at all.</div>';
- h+=recov.length?recov.map(m=>'<div class="card"><div class="row"><div class="grow"><div class="tt" style="font-size:13.5px">'+esc(m.title)+'</div>'+
+ h+=recov.length?recov.map(m=>'<div class="card"><div class="row"><div class="grow"><div class="tt sm">'+esc(m.title)+'</div>'+
   '<div class="sub">'+esc(m.date)+' · '+esc(m.dur)+'</div></div></div><div class="chiprow" style="margin-top:10px">'+
   '<button class="btn sm" onclick="recoverMeeting(\''+m.id+'\')">Restore</button>'+
   '<button class="btn sm dan" onclick="deleteForever(\''+m.id+'\')">Delete forever</button></div></div>').join(''):'<div class="list-empty">Recovery is empty.</div>';
@@ -907,7 +907,7 @@ function renderSearchList(inp){
   m.notes.forEach(n=>{if(n.b.toLowerCase().includes(q))hits.push({m:m,ev:n.t});});
   m.segments.forEach(s=>{if(s.text.toLowerCase().includes(q))hits.push({m:m,ev:s.who+' (transcript)',txt:s.text});});
  });
- el.innerHTML=hits.length?hits.slice(0,20).map(h=>'<div class="card tap" onclick="go(\'detail\',\''+h.m.id+'\')"><div class="row"><div class="grow"><div class="tt" style="font-size:13.5px">'+esc(h.m.title)+'</div>'+
+ el.innerHTML=hits.length?hits.slice(0,20).map(h=>'<div class="card tap" onclick="go(\'detail\',\''+h.m.id+'\')"><div class="row"><div class="grow"><div class="tt sm">'+esc(h.m.title)+'</div>'+
   '<div class="sub">'+esc(h.txt?h.txt:h.ev)+'</div></div>'+badge(h.ev,'acc')+'</div></div>').join(''):'<div class="list-empty">No matches — “Not established” is never guessed.</div>';
 }
 function renderImport(){
@@ -917,7 +917,7 @@ function renderImport(){
   '<button class="btn" onclick="document.getElementById(\'impFile\').click()">Choose file…</button>'+
   '<div class="sub" style="margin-top:8px">Supported: audio, .m4a, .mp4</div></div>';
  h+='<h2 class="sect">Queue</h2>';
- h+=view.impQ.length?view.impQ.map(f=>'<div class="card"><div class="row"><div class="grow"><div class="tt" style="font-size:13.5px">'+esc(f)+'</div><div class="sub">Queued locally · waiting to process</div></div>'+badge('Queued','mut')+'</div></div>').join(''):'<div class="list-empty">No imported files yet.</div>';
+ h+=view.impQ.length?view.impQ.map(f=>'<div class="card"><div class="row"><div class="grow"><div class="tt sm">'+esc(f)+'</div><div class="sub">Queued locally · waiting to process</div></div>'+badge('Queued','mut')+'</div></div>').join(''):'<div class="list-empty">No imported files yet.</div>';
  $('#screen').innerHTML=h;
 }
 function importFile(inp){
@@ -938,15 +938,15 @@ function renderChat(){
  let h=topbar('Team Chat','home');
  if(inv.length||proposals.length){
   h+='<h2 class="sect">Activity</h2>';
-  inv.forEach(i=>h+='<div class="card"><div class="row"><span>✉</span><div class="grow"><div class="tt" style="font-size:13.5px">Invitation to '+esc(i.email)+'</div><div class="sub">Waiting for a response</div></div>'+badge('Pending','warn')+'</div></div>');
-  proposals.forEach(p=>h+='<div class="card tap" onclick="chatGo(\''+p.c.id+'\')"><div class="row"><span>✦</span><div class="grow"><div class="tt" style="font-size:13.5px">'+esc(p.m.name)+' proposal</div><div class="sub">'+esc(p.m.text)+'</div></div>'+badge('Awaiting approval','warn')+'</div></div>');
+  inv.forEach(i=>h+='<div class="card"><div class="row"><span>✉</span><div class="grow"><div class="tt sm">Invitation to '+esc(i.email)+'</div><div class="sub">Waiting for a response</div></div>'+badge('Pending','warn')+'</div></div>');
+  proposals.forEach(p=>h+='<div class="card tap" onclick="chatGo(\''+p.c.id+'\')"><div class="row"><span>✦</span><div class="grow"><div class="tt sm">'+esc(p.m.name)+' proposal</div><div class="sub">'+esc(p.m.text)+'</div></div>'+badge('Awaiting approval','warn')+'</div></div>');
  }
  [['room','Meeting Rooms'],['group','Groups'],['dm','Direct messages']].forEach(g=>{
   const list=state.chats.filter(c=>c.kind===g[0]);
   h+='<h2 class="sect">'+g[1]+'</h2>';
   h+=list.length?list.map(c=>'<div class="card tap" onclick="chatGo(\''+c.id+'\')"><div class="row">'+
    '<span>'+(c.kind==='room'?'◉':c.kind==='group'?'👥':'👤')+'</span>'+
-   '<div class="grow"><div class="tt" style="font-size:13.5px">'+esc(c.title)+'</div>'+
+   '<div class="grow"><div class="tt sm">'+esc(c.title)+'</div>'+
    '<div class="sub">'+esc(chatSubtitle(c))+'</div></div>'+
    (c.unread?'<span class="badge b-acc">'+c.unread+'</span>':'')+'</div></div>').join(''):
    '<div class="list-empty">No '+g[1].toLowerCase()+' yet.</div>';
@@ -1029,11 +1029,11 @@ function openNewChat(){
 function newChatMode(i){document.getElementById('ncBody').innerHTML=newChatBody(i);}
 function newChatBody(mode){
  if(mode===0){
-  return state.contacts.map(ct=>'<div class="card tap" onclick="createDM(\''+esc(ct.name)+'\')"><div class="tt" style="font-size:13.5px">'+esc(ct.name)+'</div><div class="sub">'+esc(ct.email)+'</div></div>').join('')||'<div class="list-empty">No connections yet — invite by email.</div>';
+  return state.contacts.map(ct=>'<div class="card tap" onclick="createDM(\''+esc(ct.name)+'\')"><div class="tt sm">'+esc(ct.name)+'</div><div class="sub">'+esc(ct.email)+'</div></div>').join('')||'<div class="list-empty">No connections yet — invite by email.</div>';
  }
  if(mode===1){
   return '<div class="field"><label>Group name</label><input type="text" id="gTitle" placeholder="Launch crew"></div>'+
-   state.contacts.map(ct=>'<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">'+esc(ct.name)+'</div></div><input type="checkbox" class="gm" value="'+esc(ct.name)+'" checked></div>').join('')+
+   state.contacts.map(ct=>'<div class="setrow"><div class="grow"><div class="tt sm">'+esc(ct.name)+'</div></div><input type="checkbox" class="gm" value="'+esc(ct.name)+'" checked></div>').join('')+
    '<div style="height:10px"></div><button class="btn" onclick="createGroup()">Create group</button>';
  }
  return '<div class="field"><label>Name</label><input type="text" id="iName"></div>'+
@@ -1081,7 +1081,7 @@ function doShareToChat(){
 function openBotPicker(cid){
  view.cid=cid;const c=conv();
  openSheet('<h3>Add a NanoBot</h3><div class="sub">NanoBots respond only when messaged directly or @mentioned, and reveal only what everyone here may see.</div>'+
-  BOTS.map(b=>'<div class="card tap" onclick="addBot(\''+b[0]+'\')"><div class="tt" style="font-size:13.5px">'+b[0]+'</div><div class="sub">'+esc(b[1])+' · reuses '+esc(b[2])+'</div></div>').join('')+
+  BOTS.map(b=>'<div class="card tap" onclick="addBot(\''+b[0]+'\')"><div class="tt sm">'+b[0]+'</div><div class="sub">'+esc(b[1])+' · reuses '+esc(b[2])+'</div></div>').join('')+
   '<div class="field"><label>Paid from</label><select onchange="state.botBudget=this.value">'+BUDGETS.map(b=>'<option'+(state.botBudget===b?' selected':'')+'>'+esc(b)+'</option>').join('')+'</select></div>');
 }
 function addBot(name){
@@ -1091,7 +1091,7 @@ function addBot(name){
 }
 function openBotHub(){
  openSheet('<h3>NanoBots</h3><div class="sub">'+esc('R1 keeps conversation history only — no long-term bot memory (X-02).')+'</div>'+
-  BOTS.map(b=>'<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">'+b[0]+'</div><div class="sub">'+esc(b[1])+'</div></div></div>').join('')+
+  BOTS.map(b=>'<div class="setrow"><div class="grow"><div class="tt sm">'+b[0]+'</div><div class="sub">'+esc(b[1])+'</div></div></div>').join('')+
   '<div class="field" style="margin-top:10px"><label>Custom bot name (APP02-F005)</label><input type="text" id="bName" value="'+esc(state.botCustomName)+'" maxlength="50" placeholder="e.g. Notes Buddy"></div>'+
   '<div class="sub" style="margin-bottom:10px"><span id="bCount">'+state.botCustomName.length+'</span>/50 characters. No forced AI marker.</div>'+
   '<div class="field"><label>Paid from</label><select onchange="state.botBudget=this.value">'+BUDGETS.map(b=>'<option'+(state.botBudget===b?' selected':'')+'>'+esc(b)+'</option>').join('')+'</select></div>'+
@@ -1103,27 +1103,27 @@ function openBotHub(){
 function renderSettings(){
  const s=state;
  let h=topbar('Settings','home');
- h+='<div class="card"><div class="setrow" style="cursor:pointer" onclick="s.localOnlyOpen=!s.localOnlyOpen;render()"><div class="grow"><div class="tt" style="font-size:13.5px">🔒 Local Only Mode</div>'+
+ h+='<div class="card"><div class="setrow" style="cursor:pointer" onclick="s.localOnlyOpen=!s.localOnlyOpen;render()"><div class="grow"><div class="tt sm">🔒 Local Only Mode</div>'+
   '<div class="sub">'+(s.localOnly?'On — nothing leaves this iPhone':'Off — uploads follow the preference below')+'</div></div><span>'+(s.localOnlyOpen?'▾':'›')+'</span></div>'+
-  (s.localOnlyOpen?'<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">Local Only Mode</div><div class="sub">Blocks all network features</div></div><label class="sw"><input type="checkbox" '+(s.localOnly?'checked':'')+' onchange="s.localOnly=this.checked;render()"><i></i></label></div>'+
+  (s.localOnlyOpen?'<div class="setrow"><div class="grow"><div class="tt sm">Local Only Mode</div><div class="sub">Blocks all network features</div></div><label class="sw"><input type="checkbox" '+(s.localOnly?'checked':'')+' onchange="s.localOnly=this.checked;render()"><i></i></label></div>'+
   '<div class="kv" style="padding:6px 2px 2px">When on: no uploads, no cloud pass, no public links. Everything works on-device.</div>':'')+'</div>';
- h+='<div class="card"><div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">Require consent every recording</div><div class="sub">APP07-F016 — cannot be silently skipped</div></div><label class="sw"><input type="checkbox" '+(s.consentRequired?'checked':'')+' onchange="s.consentRequired=this.checked"><i></i></label></div>'+
-  '<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">Public link visibility</div></div><div class="seg2">'+[['summary','Summary'],['notes','Notes'],['full','Full']].map(l=>'<button class="'+(s.linkVisibility===l[0]?'on':'')+'" onclick="s.linkVisibility=\''+l[0]+'\';render()">'+l[1]+'</button>').join('')+'</div></div>'+
-  '<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">Upload preference</div></div><div class="seg2">'+[['ask','Ask'],['wifi','Wi-Fi'],['always','Always']].map(u=>'<button class="'+(s.uploadPref===u[0]?'on':'')+'" onclick="s.uploadPref=\''+u[0]+'\';render()">'+u[1]+'</button>').join('')+'</div></div>'+
-  '<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">Clean-up tone</div></div><div class="seg2">'+[['gentle','Gentle'],['thorough','Thorough'],['off','Off']].map(t=>'<button class="'+(s.cleanupTone===t[0]?'on':'')+'" onclick="s.cleanupTone=\''+t[0]+'\';render()">'+t[1]+'</button>').join('')+'</div></div></div>';
+ h+='<div class="card"><div class="setrow"><div class="grow"><div class="tt sm">Require consent every recording</div><div class="sub">APP07-F016 — cannot be silently skipped</div></div><label class="sw"><input type="checkbox" '+(s.consentRequired?'checked':'')+' onchange="s.consentRequired=this.checked"><i></i></label></div>'+
+  '<div class="setrow"><div class="grow"><div class="tt sm">Public link visibility</div></div><div class="seg2">'+[['summary','Summary'],['notes','Notes'],['full','Full']].map(l=>'<button class="'+(s.linkVisibility===l[0]?'on':'')+'" onclick="s.linkVisibility=\''+l[0]+'\';render()">'+l[1]+'</button>').join('')+'</div></div>'+
+  '<div class="setrow"><div class="grow"><div class="tt sm">Upload preference</div></div><div class="seg2">'+[['ask','Ask'],['wifi','Wi-Fi'],['always','Always']].map(u=>'<button class="'+(s.uploadPref===u[0]?'on':'')+'" onclick="s.uploadPref=\''+u[0]+'\';render()">'+u[1]+'</button>').join('')+'</div></div>'+
+  '<div class="setrow"><div class="grow"><div class="tt sm">Clean-up tone</div></div><div class="seg2">'+[['gentle','Gentle'],['thorough','Thorough'],['off','Off']].map(t=>'<button class="'+(s.cleanupTone===t[0]?'on':'')+'" onclick="s.cleanupTone=\''+t[0]+'\';render()">'+t[1]+'</button>').join('')+'</div></div></div>';
  h+='<h2 class="sect">Advanced</h2><div class="card">'+
-  '<div class="setrow" style="cursor:pointer" onclick="openKeys()"><div class="grow"><div class="tt" style="font-size:13.5px">API keys</div><div class="sub">'+s.keys.length+' stored · always masked</div></div><span>›</span></div>'+
-  '<div class="setrow" style="cursor:pointer" onclick="openDictionary()"><div class="grow"><div class="tt" style="font-size:13.5px">Dictionary</div><div class="sub">'+s.dict.length+' terms</div></div><span>›</span></div>'+
-  '<div class="setrow" style="cursor:pointer" onclick="openReplacements()"><div class="grow"><div class="tt" style="font-size:13.5px">Replacement rules</div><div class="sub">'+s.rules.length+' rules · run on transcripts</div></div><span>›</span></div>'+
-  '<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">Haptics</div></div><div class="seg2">'+[['off','Off'],['subtle','Subtle'],['strong','Strong']].map(f=>'<button class="'+(s.feedbackProfile===f[0]?'on':'')+'" onclick="s.feedbackProfile=\''+f[0]+'\';render()">'+f[1]+'</button>').join('')+'</div></div></div>';
+  '<div class="setrow" style="cursor:pointer" onclick="openKeys()"><div class="grow"><div class="tt sm">API keys</div><div class="sub">'+s.keys.length+' stored · always masked</div></div><span>›</span></div>'+
+  '<div class="setrow" style="cursor:pointer" onclick="openDictionary()"><div class="grow"><div class="tt sm">Dictionary</div><div class="sub">'+s.dict.length+' terms</div></div><span>›</span></div>'+
+  '<div class="setrow" style="cursor:pointer" onclick="openReplacements()"><div class="grow"><div class="tt sm">Replacement rules</div><div class="sub">'+s.rules.length+' rules · run on transcripts</div></div><span>›</span></div>'+
+  '<div class="setrow"><div class="grow"><div class="tt sm">Haptics</div></div><div class="seg2">'+[['off','Off'],['subtle','Subtle'],['strong','Strong']].map(f=>'<button class="'+(s.feedbackProfile===f[0]?'on':'')+'" onclick="s.feedbackProfile=\''+f[0]+'\';render()">'+f[1]+'</button>').join('')+'</div></div></div>';
  h+='<h2 class="sect">Data</h2><div class="card">'+
-  '<div class="setrow" style="cursor:pointer" onclick="resetDemo()"><div class="grow"><div class="tt" style="font-size:13.5px">Reload sample data</div></div><span>›</span></div>'+
-  '<div class="setrow" style="cursor:pointer" onclick="go(\'recovery\')"><div class="grow"><div class="tt" style="font-size:13.5px">Archive &amp; recovery</div><div class="sub">'+state.meetings.filter(m=>m.discarded).length+' in recovery</div></div><span>›</span></div></div>';
+  '<div class="setrow" style="cursor:pointer" onclick="resetDemo()"><div class="grow"><div class="tt sm">Reload sample data</div></div><span>›</span></div>'+
+  '<div class="setrow" style="cursor:pointer" onclick="go(\'recovery\')"><div class="grow"><div class="tt sm">Archive &amp; recovery</div><div class="sub">'+state.meetings.filter(m=>m.discarded).length+' in recovery</div></div><span>›</span></div></div>';
  $('#screen').innerHTML=h;
 }
 function openKeys(){
  openSheet('<h3>API keys</h3><div class="sub">Stored in the Keychain, always shown masked.</div>'+
-  state.keys.map(k=>'<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">'+esc(k.label)+'</div><div class="sub">'+esc(k.masked)+'</div></div></div>').join('')+
+  state.keys.map(k=>'<div class="setrow"><div class="grow"><div class="tt sm">'+esc(k.label)+'</div><div class="sub">'+esc(k.masked)+'</div></div></div>').join('')+
   '<div class="field" style="margin-top:10px"><label>Add key</label><input type="text" id="nkLabel" placeholder="Label (e.g. Whisper proxy)"></div>'+
   '<button class="btn" onclick="addKey()">Save key</button>');
 }
@@ -1134,7 +1134,7 @@ function addKey(){
 }
 function openDictionary(){
  openSheet('<h3>Dictionary</h3><div class="sub">Custom terms improve transcription accuracy.</div>'+
-  state.dict.map(d=>'<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">'+esc(d.term)+'</div><div class="sub">'+esc(d.def)+'</div></div>'+
+  state.dict.map(d=>'<div class="setrow"><div class="grow"><div class="tt sm">'+esc(d.term)+'</div><div class="sub">'+esc(d.def)+'</div></div>'+
   '<button class="btn sm sec" onclick="state.dict=state.dict.filter(x=>x.term!==\''+esc(d.term)+'\');openDictionary()">Remove</button></div>').join('')+
   '<div class="field" style="margin-top:10px"><label>Term</label><input type="text" id="dtTerm" placeholder="e.g. Fencepost floor"></div>'+
   '<div class="field"><label>Definition (optional)</label><input type="text" id="dtDef"></div>'+
@@ -1147,7 +1147,7 @@ function addTerm(){
 }
 function openReplacements(){
  openSheet('<h3>Replacement rules</h3><div class="sub">Applied to transcripts. Variants are matched case-insensitively.</div>'+
-  state.rules.map(r=>'<div class="setrow"><div class="grow"><div class="tt" style="font-size:13.5px">“'+esc(r.from)+'” → “'+esc(r.to)+'”</div></div>'+
+  state.rules.map(r=>'<div class="setrow"><div class="grow"><div class="tt sm">“'+esc(r.from)+'” → “'+esc(r.to)+'”</div></div>'+
   '<button class="btn sm sec" onclick="state.rules=state.rules.filter(x=>x.from!==\''+esc(r.from)+'\');openReplacements()">Remove</button></div>').join('')+
   '<div class="field" style="margin-top:10px"><label>Find</label><input type="text" id="rfFrom" placeholder="fencepost"></div>'+
   '<div class="field"><label>Replace with</label><input type="text" id="rfTo" placeholder="Fencepost"></div>'+
