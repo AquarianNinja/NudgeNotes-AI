@@ -84,11 +84,13 @@ def main():
 
     print("\n== Tap-target minimums declared ==")
     for sel in [r"\.btn\{", r"\.lr-btn\{", r"\.tabbar button\{"]:
-        block = re.search(sel + r"\n(.+?)\}", css, re.S)
-        has = block and "min-height" in block.group(1)
-        print(f"{'PASS' if has else 'WARN'} min-height declared for {sel.rstrip('{')}")
+        block = re.search(sel + r"\n?(.+?)\}", css, re.S)
+        body = block.group(1) if block else ""
+        mh = re.search(r"(?:min-)?height:\s*(\d+)px", body)
+        has = mh and int(mh.group(1)) >= 36
+        print(f"{'PASS' if has else 'WARN'} tap-target height >= 36px declared for {sel.rstrip('{')}")
         if not has and strict:
-            failures.append(f"no min-height for {sel}")
+            failures.append(f"no tap-target height for {sel}")
 
     print("\n== Result ==")
     if failures:

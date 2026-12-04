@@ -81,7 +81,7 @@ body:not(.dark) .homebar{background:rgba(10,30,40,.25)}
 }
 body:not(.dark) .tabbar{background:rgba(255,255,255,.82)}
 .tabbar button{
-  flex:1; background:none; border:0; color:var(--mut); font-size:9.5px; font-weight:600;
+  flex:1; min-height:48px; background:none; border:0; color:var(--mut); font-size:9.5px; font-weight:600;
   display:flex; flex-direction:column; align-items:center; gap:3px; padding-top:8px; cursor:pointer;
   border-radius:var(--r-lg); transition:color var(--dur-quick), background var(--dur-quick);
 }
@@ -91,7 +91,7 @@ body:not(.dark) .tabbar{background:rgba(255,255,255,.82)}
 .tabbar button.on .ic{transform:translateY(-1px) scale(1.08); filter:drop-shadow(0 0 8px var(--glow))}
 .lrail{position:absolute; left:0; top:56px; bottom:88px; width:54px; z-index:35; display:flex; flex-direction:column; align-items:center; gap:8px; padding:14px 0 12px; background:rgba(13,22,26,.72); backdrop-filter:blur(24px) saturate(1.4); border-right:1px solid var(--hairline)}
 body:not(.dark) .lrail{background:rgba(250,252,252,.85)}
-.lr-btn{width:40px; height:40px; border:1px solid transparent; border-radius:var(--r-md); background:none; color:var(--mut); font-size:17px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:color var(--dur-quick), background var(--dur-quick), box-shadow var(--dur-quick), transform var(--dur-quick) var(--ease)}
+.lr-btn{width:44px; height:44px; border:1px solid transparent; border-radius:var(--r-md); background:none; color:var(--mut); font-size:17px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:color var(--dur-quick), background var(--dur-quick), box-shadow var(--dur-quick), transform var(--dur-quick) var(--ease)}
 .lr-btn:hover{color:var(--ink); background:var(--soft); transform:translateY(-1px)}
 .lr-btn.on{color:var(--acc); background:var(--accsoft); border-color:rgba(47,212,196,.3); box-shadow:0 0 14px var(--glow-soft)}
 .lr-grip{margin-top:auto; width:40px; height:34px; border:0; border-radius:var(--r-sm); background:none; color:var(--faint); font-size:11px; letter-spacing:-1px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:color var(--dur-quick)}
@@ -146,7 +146,7 @@ h2.sect{font-size:11px; text-transform:uppercase; letter-spacing:.14em; color:va
 /* ---------- buttons ---------- */
 .btn{
   position:relative; background:linear-gradient(180deg,var(--acc),var(--acc2)); color:#032220; border:0;
-  border-radius:var(--r-md); padding:12px 16px; font-size:14px; font-weight:700; cursor:pointer; width:100%;
+  border-radius:var(--r-md); padding:12px 16px; min-height:44px; font-size:14px; font-weight:700; cursor:pointer; width:100%;
   transition:transform var(--dur-quick) var(--ease), box-shadow var(--dur-quick), filter var(--dur-quick);
   box-shadow:0 6px 20px var(--glow-soft), 0 1px 0 rgba(255,255,255,.25) inset;
 }
@@ -157,7 +157,7 @@ h2.sect{font-size:11px; text-transform:uppercase; letter-spacing:.14em; color:va
 .btn.dan{background:linear-gradient(180deg,#ff7668,#d6453a); color:#2a0603; box-shadow:0 6px 20px rgba(255,107,94,.2), 0 1px 0 rgba(255,255,255,.25) inset}
 .btn.dan:hover{filter:brightness(1.06)}
 .btn.ghost{background:none; color:var(--acc); border:0; box-shadow:none}
-.btn.sm{width:auto; padding:8px 14px; font-size:12.5px; border-radius:var(--r-sm)}
+.btn.sm{min-height:36px; width:auto; padding:8px 14px; font-size:12.5px; border-radius:var(--r-sm)}
 .btn:disabled{opacity:.35; pointer-events:none}
 
 /* ---------- segmented / chips / fields ---------- */
