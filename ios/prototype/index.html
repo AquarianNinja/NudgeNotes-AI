@@ -224,6 +224,37 @@ body:not(.dark) .sw i{background:rgba(10,30,40,.12)}
 .rpt-act{font-size:13px; color:var(--mut); padding:2px 0 2px 4px}
 .rpt-act .evo-at{margin-left:6px}
 
+/* ---------- wave 11: redaction studio (APP05-F003) ---------- */
+.rstage{display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:10.5px; font-weight:700;
+  color:var(--faint); padding:10px 12px; border:1px solid var(--hairline); border-radius:var(--r-md);
+  background:linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.015)); margin-bottom:12px}
+.rstage .on{color:var(--acc); text-shadow:0 0 12px var(--glow)}
+.rstage .done{color:var(--ok)}
+.rstage i{color:var(--hairline2); font-style:normal}
+.wavebox{display:flex; align-items:center; gap:2px; height:64px; padding:10px; border:1px solid var(--hairline);
+  border-radius:var(--r-md); background:rgba(255,255,255,.04); overflow:hidden}
+.wavebox b{flex:1; border-radius:2px; background:rgba(255,255,255,.22); min-width:2px}
+.wavebox b.sel{background:linear-gradient(180deg,var(--danger),#d6453a); box-shadow:0 0 8px rgba(255,107,94,.4)}
+.wavebox b.enh{background:linear-gradient(180deg,var(--acc),#64d2ff)}
+.rsugg{border:1px dashed rgba(255,180,84,.45); background:var(--warn-soft); border-radius:var(--r-md);
+  padding:10px 12px; margin-bottom:8px}
+.impact li{font-size:12.5px; color:var(--mut); padding:4px 0 4px 2px; list-style:none}
+.impact li:before{content:"\2713"; color:var(--ok); margin-right:7px; font-weight:700}
+
+/* ---------- wave 12: audio enhancement (APP09-F001) ---------- */
+.health{display:flex; align-items:center; gap:14px}
+.score{font-size:34px; font-weight:800; letter-spacing:-.03em;
+  background:linear-gradient(92deg,#4ade80,#64d2ff); -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent}
+.mbar{height:7px; border-radius:5px; background:rgba(255,255,255,.08); overflow:hidden; flex:1}
+.mbar i{display:block; height:100%; border-radius:5px}
+
+/* ---------- wave 10: upcoming & bot center (APP07-F017.2) ---------- */
+.upslot{font-size:11px; font-weight:700; color:var(--faint); letter-spacing:.06em}
+.up-conf{color:var(--warn); font-weight:600}
+.bkrow{display:flex; align-items:center; gap:10px; padding:11px 0; border-bottom:1px solid var(--hairline)}
+.bkrow:last-child{border-bottom:0}
+
 /* ---------- wave 7: infographics (APP13-F002) ---------- */
 .ig-tiles{display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:8px}
 .ig-tile{padding:12px 8px; text-align:center; border-radius:var(--r-md);
@@ -523,6 +554,7 @@ function freshState(){return{
   {id:'a2',title:'Legal sign-off on discount ladder',kind:'approval',status:'needsReview',owner:'Legal',due:'—',mid:'m1'},
   {id:'a3',title:'How do q3 changes affect renewals already quoted?',kind:'question',status:'waiting',owner:'Tom',due:'—',mid:'m1'}
  ],
+ botRuns:[{id:'br1',title:'Design review',status:'completed'},{id:'br2',title:'Vendor negotiation',status:'failed',cause:'Not admitted from the room'},{id:'br3',title:'Launch crew sync',status:'joining'}],nextBot:4,
  nextId:7,nextAct:4,nextD:3,nextA:4,nextB:1,bookings:[{id:'b0',day:'Thu',slot:'13:00',kind:'30 min intro call',notice:true,bot:false}],
  botBudget:'Pro plan',botCustomName:'',
  contacts:[{name:'Maya',email:'maya@nudgenotes.app'},{name:'Tom',email:'tom@nudgenotes.app'}],
@@ -540,7 +572,7 @@ function freshState(){return{
  ]
 };}
 
-let view={tab:'home',page:null,mid:null,editing:false,rn:null,scope:1,mode:'exact',src:'all',q:'',dq:'',favOnly:false,impQ:[],exp:null,shr:null,cid:null,sel:[],report:null,migSrc:null,migTypes:{meetings:true,transcripts:true,tags:false},migLocal:true,migRun:null,slot:null,bookNotice:true,bookBot:false};
+let view={tab:'home',page:null,mid:null,editing:false,rn:null,scope:1,mode:'exact',src:'all',q:'',dq:'',favOnly:false,impQ:[],exp:null,shr:null,cid:null,sel:[],report:null,migSrc:null,migTypes:{meetings:true,transcripts:true,tags:false},migLocal:true,migRun:null,slot:null,bookNotice:true,bookBot:false,rStage:1,rSel:[],rAI:false,rAuth:false,audioMode:'Automatic'};
 let rec=null;
 
 function freshRec(){return{phase:'idle',model:'hybrid',consent:false,startMs:0,acc:0,pausedMs:0,
@@ -559,7 +591,7 @@ function openSheet(html){$('#sheetwrap').innerHTML='<div class="sheetbg" onclick
 function closeSheet(){$('#sheetwrap').innerHTML='';}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();closePanel();}});
 function toggleTheme(){document.body.classList.toggle('dark');}
-function resetDemo(){state=freshState();rec=freshRec();view={tab:'home',page:null,mid:null,editing:false,rn:null,scope:1,mode:'exact',src:'all',q:'',dq:'',favOnly:false,impQ:[],exp:null,shr:null,cid:null,sel:[],report:null,migSrc:null,migTypes:{meetings:true,transcripts:true,tags:false},migLocal:true,migRun:null,slot:null,bookNotice:true,bookBot:false};render();toast('Demo data reset');}
+function resetDemo(){state=freshState();rec=freshRec();view={tab:'home',page:null,mid:null,editing:false,rn:null,scope:1,mode:'exact',src:'all',q:'',dq:'',favOnly:false,impQ:[],exp:null,shr:null,cid:null,sel:[],report:null,migSrc:null,migTypes:{meetings:true,transcripts:true,tags:false},migLocal:true,migRun:null,slot:null,bookNotice:true,bookBot:false,rStage:1,rSel:[],rAI:false,rAuth:false,audioMode:'Automatic'};render();toast('Demo data reset');}
 function go(page,mid){view.page=page;view.mid=mid||null;view.editing=false;view.rn=null;haptic();render();}
 function setTab(t){view.tab=t;view.page=null;view.mid=null;view.editing=false;haptic();render();if(t==='record'&&rec.phase==='idle')openConsent();}
 function needsAttention(a){return a.status==='needsReview'||a.status==='waiting';}
@@ -581,7 +613,7 @@ function closePanel(){$('#swipePanel').classList.remove('open');$('#swipebg').cl
 function panelGo(t){closePanel();setTab(t);}
 const PAGES={home:renderHome,library:renderLibrary,record:renderRecord,actions:renderActions,diary:renderDiary,settings:renderSettings,
  detail:renderDetail,processing:renderProcessing,recovery:renderRecovery,search:renderSearch,import:renderImport,
- chat:renderChat,thread:renderThread,mindnote:renderMindNote,chatactivity:renderChatActivity,reports:renderReports,infographic:renderInfographic,migration:renderMigration,scheduler:renderScheduler};
+ chat:renderChat,thread:renderThread,mindnote:renderMindNote,chatactivity:renderChatActivity,reports:renderReports,infographic:renderInfographic,migration:renderMigration,scheduler:renderScheduler,upcoming:renderUpcoming,redact:renderRedact,audio:renderAudio};
 const BOTS=[
  ['KnowledgeBot','Answers from your library','Retrieval and Answer service'],
  ['SummaryBot','Summarises threads and meetings','Drafting service'],
@@ -857,6 +889,135 @@ function renderScheduler(){
  h+='<div class="sub" style="text-align:center; margin-top:12px">Reschedule and cancel live on the booking page · payments stay separate from subscription (APP01-F071)</div>';
  $('#screen').innerHTML=h;
 }
+const BOT_STATUSES=[['scheduled','mut'],['joining','info'],['waiting','warn'],['recording','acc'],['processing','info'],['completed','ok'],['failed','bad'],['cancelled','mut']];
+const UPCOMING=[
+ {d:'Today',t:'15:00',title:'Sprint review',link:true},
+ {d:'Today',t:'17:30',title:'One to one with Maya',conflict:true},
+ {d:'Tomorrow',t:'09:30',title:'Vendor negotiation'},
+ {d:'Thu',t:'11:00',title:'Board follow-up'},
+ {d:'Fri',t:'14:00',title:'Customer interview 05'}
+];
+function statBadge(s){
+ const st=BOT_STATUSES.find(x=>x[0]===s)||['?','mut'];
+ return badge(s.charAt(0).toUpperCase()+s.slice(1),st[1]);
+}
+function openDelegate(title){
+ openSheet('<h3>Send a bot — '+esc(title)+'</h3>'+
+  '<div class="sub">Paste a link for meetings not on the calendar (APP02-F003). Instructions guide the bot\u2019s focus \u2014 they never authorise it to act.</div>'+
+  '<div class="field"><label>Meeting link</label><input type="text" id="dlgLink" placeholder="https://…"></div>'+
+  '<div class="field"><label>Instructions (optional)</label><textarea id="dlgNote" placeholder="Focus on pricing and renewal questions"></textarea></div>'+
+  '<div class="sub">The recording notice is carried into the room (APP02-F002).</div>'+
+  '<button class="btn" onclick="scheduleBot(\''+esc(title)+'\')">Schedule bot</button><div style="height:8px"></div>'+
+  '<button class="btn sec" onclick="closeSheet()">Cancel</button>');
+}
+function scheduleBot(title){
+ state.botRuns.unshift({id:'br'+(state.nextBot++),title:title,status:'scheduled'});
+ closeSheet();haptic();render();toast('Bot scheduled \u2014 it asks before anything else');
+}
+function renderUpcoming(){
+ let h=topbar('Coming up','home');
+ h+='<div class="sub" style="margin:2px 4px 0">Today plus the next four days. A clash suggests bot coverage \u2014 it never authorises the bot by itself (APP07-F017.2).</div>';
+ h+='<h2 class="sect">Upcoming meetings</h2>';
+ h+=UPCOMING.map(u=>'<div class="card"><div class="row"><div class="grow"><div class="tt sm">'+esc(u.title)+'</div><div class="sub upslot">'+esc(u.d)+' · '+esc(u.t)+(u.conflict?' <span class="up-conf">· clashes with another meeting</span>':'')+'</div></div></div>'+
+  '<div class="row" style="margin-top:8px; gap:8px"><button class="btn sm" onclick="openDelegate(\''+esc(u.title)+'\')">Send bot</button><button class="btn sec sm" onclick="setTab(\'record\')">Record here</button></div></div>').join('');
+ h+='<h2 class="sect">Bot Center</h2><div class="card">';
+ h+=state.botRuns.length?state.botRuns.map(b=>'<div class="bkrow"><div class="grow"><div class="tt sm">'+esc(b.title)+'</div>'+(b.cause?'<div class="sub">'+esc(b.cause)+'</div>':'')+'</div>'+statBadge(b.status)+'</div>').join(''):'<div class="list-empty">No bots scheduled.</div>';
+ h+='</div>';
+ const failed=state.botRuns.filter(b=>b.status==='failed');
+ h+='<h2 class="sect">Failure alerts (APP07-F017.4)</h2>';
+ h+=failed.length?failed.map(b=>actCard('⚠',b.title+' — '+b.cause,'One alert per meeting per cause · push + optional email','Needs you','warn',null)).join(''):'<div class="list-empty">No failures — nothing waiting on you.</div>';
+ h+='<h2 class="sect">While you are away</h2>';
+ h+='<div class="card"><div class="tt sm">My Absence Briefing</div><div class="sub">Decisions made, questions closed, what still waits for you — ready after each bot meeting.</div><button class="btn sec sm" style="margin-top:8px" onclick="toast(\'Briefing queued — lands in the Action Center (APP01-F052)\')">Request briefing</button></div>';
+ h+='<div class="card"><div class="tt sm">Questions for Me</div><div class="sub">Questions the room wants you to answer → straight to the Action Center.</div><button class="btn sec sm" style="margin-top:8px" onclick="setTab(\'actions\')">Open Action Center</button></div>';
+ h+='<div class="sub" style="text-align:center; margin-top:12px">A bot never votes, approves, commits or speaks for you · APP07-F017.2</div>';
+ $('#screen').innerHTML=h;
+}
+const REDACT_REASONS=['Credentials','Personal data','Financial details','Legal privilege','Other'];
+const IMPACT_SURFACES=['Transcript (all versions)','Audio','Notes','MindNote','AI chats','Search index','NanoBots','Action Center','Recipients & web viewer','Exports'];
+const AUDIO_MODES=['Automatic','Gentle','Balanced','Strong','Meeting Conversation','Focused Listening'];
+const AUDIO_REPORT=['Noise reduction applied · conservative','Echo tail shortened · 240 ms','Loudness levelled · ±2 LUFS','Speech fidelity protected · accents preserved'];
+function rStageGo(n){view.rStage=n;haptic();render();}
+function toggleRSel(spid){const i=view.rSel.indexOf(spid);if(i>=0)view.rSel.splice(i,1);else view.rSel.push(spid);haptic();render();}
+function toggleRAI(){view.rAI=!view.rAI;render();}
+function setRAuth(){view.rAuth=true;haptic();render();}
+function confirmRedact(){
+ if(!view.rSel.length){toast('Select at least one passage first');return;}
+ if(!view.rAuth){toast('Confirm with Face ID first — never a swipe alone');return;}
+ view.rStage=5;haptic();render();toast('Redaction authorised · every version protected (APP05-F003)');
+}
+function renderRedact(){
+ const m=mt();if(!m){go('library');return;}
+ let h=topbar('Redaction Studio','detail',null,m.id);
+ const steps=['Select','Audio range','Impact','Authorise','Status'];
+ h+='<div class="rstage">'+steps.map((s,i)=>{
+  const n=i+1;
+  return '<span class="'+(view.rStage===n?'on':view.rStage>n?'done':'')+'">'+n+'. '+s+'</span>';
+ }).join('<i>›</i>')+'</div>';
+ if(view.rStage===1){
+  h+='<div class="sub" style="margin:0 4px 10px">Remove sensitive passages permanently without deleting the meeting. Nothing is applied by closing or swiping — only at the Authorise step (APP05-F003).</div>';
+  h+='<div class="setrow"><div class="grow"><div class="tt sm">AI sensitive-content suggestions</div><div class="sub">Optional · marked unconfirmed · never deletes automatically (APP05-F003.1)</div></div><label class="sw"><input type="checkbox" '+(view.rAI?'checked':'')+' onchange="toggleRAI()" aria-label="AI suggestions"><i></i></label></div>';
+  if(view.rAI){
+   h+='<div class="rsugg"><div class="tt sm">⚠ Suggested: card number in segment 3</div><div class="sub">Financial details · unconfirmed — you decide (APP05-F003.1)</div><button class="btn sm" style="margin-top:6px" onclick="toggleRSel(\'s3\')">Add to selection</button></div>';
+  }
+  h+='<h2 class="sect">Select content</h2><div class="card">';
+  (m.segments||[]).forEach(s=>{
+   const on=view.rSel.includes(s.spid);
+   h+='<div class="setrow selrow" onclick="toggleRSel(\''+s.spid+'\')"><input type="checkbox" '+(on?'checked':'')+' aria-label="Select passage" onchange="event.stopPropagation();toggleRSel(\''+s.spid+'\')"><div class="grow"><div class="tt sm">'+esc(s.who)+'</div><div class="sub">'+esc(s.text)+'</div></div></div>';
+  });
+  h+='</div><div style="margin-top:14px"><button class="btn" onclick="'+(view.rSel.length?"rStageGo(2)":"toast('Select at least one passage')")+'">Refine audio range ('+view.rSel.length+')</button></div>';
+ }
+ if(view.rStage===2){
+  h+='<div class="sub" style="margin:0 4px 10px">Silence replaces the audio in the selected range. The timeline and everything around it stay intact.</div>';
+  let bars='';
+  for(let i=0;i<44;i++){const sel=i>=12&&i<=22;const ht=18+Math.round(46*Math.abs(Math.sin(i*.52))+10);bars+='<b class="'+(sel?'sel':'')+'" style="height:'+ht+'px"></b>';}
+  h+='<div class="wavebox">'+bars+'</div>';
+  h+='<div class="sub" style="margin-top:8px">Handles set the precise range · '+view.rSel.length+' passage'+(view.rSel.length===1?'':'s')+' · 0:41–0:58 selected</div>';
+  h+='<div style="margin-top:14px"><button class="btn" onclick="rStageGo(3)">Review impact</button><div style="height:8px"></div><button class="btn sec" onclick="rStageGo(1)">Back</button></div>';
+ }
+ if(view.rStage===3){
+  h+='<h2 class="sect">Reason</h2><div class="chiprow">'+REDACT_REASONS.map(r=>'<button class="chip" onclick="toast(\''+esc(r)+' noted\')">'+esc(r)+'</button>').join('')+'</div>';
+  h+='<h2 class="sect">Before / After</h2><div class="card"><div class="tt sm">Before</div><div class="sub">Card ending 4242 · expires 11/27</div><div class="tt sm" style="margin-top:10px">After</div><div class="sub">[redacted · audio silenced]</div></div>';
+  h+='<h2 class="sect">Impact preview (APP05-F003)</h2><div class="card"><ul class="impact" style="margin:0; padding:0">'+IMPACT_SURFACES.map(i=>'<li>'+esc(i)+' — redacted everywhere, immediately</li>').join('')+'</ul><div class="sub" style="margin-top:8px">Explicit exception to preserve-originals · original audio is silenced too.</div></div>';
+  h+='<div style="margin-top:14px"><button class="btn" onclick="rStageGo(4)">Authorise</button><div style="height:8px"></div><button class="btn sec" onclick="rStageGo(2)">Back</button></div>';
+ }
+ if(view.rStage===4){
+  h+='<div class="card"><div class="tt sm">Secure confirmation required</div><div class="sub">Redaction is permanent. Confirm with biometrics — never a swipe alone (APP05-F003).</div>';
+  h+='<div style="margin-top:12px">'+(view.rAuth?badge('Face ID confirmed','ok')+'<div class="sub" style="margin-top:6px">'+view.rSel.length+' passage'+(view.rSel.length===1?'':'s')+' · reason noted · all versions affected</div><button class="btn dan" style="margin-top:10px" onclick="confirmRedact()">Redact permanently</button>':'<button class="btn" onclick="setRAuth()">Confirm with Face ID</button>')+'</div></div>';
+  h+='<div class="sub" style="margin-top:10px; text-align:center">Immediate protection, then redaction of ALL versions · Local Only on-device</div>';
+  h+='<div style="margin-top:10px"><button class="btn sec" onclick="rStageGo(3)">Back</button></div>';
+ }
+ if(view.rStage===5){
+  h+='<h2 class="sect">Status (APP05-F003)</h2><div class="card">';
+  [['Verified redaction','ok'],['Protected · cleanup pending','ok'],['Redaction in progress','info'],['Review required','warn']].forEach(st=>{
+   h+='<div class="bkrow"><div class="grow"><div class="tt sm">'+esc(st[0])+'</div></div>'+badge(st[0].split(' ')[0],st[1])+'</div>';
+  });
+  h+='</div>';
+  h+='<h2 class="sect">Privacy-safe audit</h2><div class="card">';
+  h+='<div class="bkrow"><div class="grow"><div class="sub" style="margin:0">2 passages redacted · audio silenced · all versions covered</div></div>'+badge('Logged','mut')+'</div>';
+  h+='<div class="sub" style="margin-top:6px">The audit never shows the removed content · restored meetings cannot bring it back.</div></div>';
+  h+='<div class="sub" style="text-align:center; margin-top:12px">External copies are flagged, not recalled · retention policy can restrict (APP05-F003)</div>';
+ }
+ $('#screen').innerHTML=h;
+}
+function setAudioMode(mo){view.audioMode=mo;haptic();render();}
+function renderAudio(){
+ const m=mt();if(!m){go('library');return;}
+ let h=topbar('Audio Enhancement','detail',null,m.id);
+ h+='<div class="sub" style="margin:2px 4px 0">Audio Health Assessment · enhancement may be skipped entirely (APP09-F001).</div>';
+ h+='<h2 class="sect">Health assessment</h2><div class="card"><div class="health"><div class="score">82</div><div class="grow">'+
+  [['Noise',62,'#ffb454'],['Reverb',34,'#0a84ff'],['Loudness',12,'#4ade80']].map(r=>'<div class="row" style="margin:5px 0"><span class="sub" style="margin:0; width:64px">'+r[0]+'</span><div class="mbar"><i style="width:'+r[1]+'%; background:'+r[2]+'"></i></div></div>').join('')+
+  '</div></div><div class="sub" style="margin-top:10px">Moderate noise, mild reverb. Enhancement recommended — your call, never automatic without you.</div></div>';
+ h+='<h2 class="sect">Enhancement mode</h2><div class="chiprow">'+AUDIO_MODES.map(mo=>'<button class="chip '+(view.audioMode===mo?'on':'')+'" onclick="setAudioMode(\''+mo+'\')">'+esc(mo)+'</button>').join('')+'</div>';
+ h+='<div class="sub" style="margin:0 4px">Meeting Conversation keeps every speaker — participants are never treated as noise.</div>';
+ h+='<h2 class="sect">Before / After</h2><div class="card">';
+ let wb='';for(let i=0;i<40;i++){const ht=16+Math.round(42*Math.abs(Math.sin(i*.5))+10);wb+='<b style="height:'+ht+'px"></b>';}
+ let we='';for(let i=0;i<40;i++){const ht=14+Math.round(34*Math.abs(Math.sin(i*.5))+8);we+='<b class="enh" style="height:'+ht+'px"></b>';}
+ h+='<div class="tt sm">Original <span class="evo-at">kept</span></div><div class="wavebox" style="height:46px">'+wb+'</div>';
+ h+='<div class="tt sm" style="margin-top:10px">Enhanced <span class="evo-at">labelled</span></div><div class="wavebox" style="height:46px">'+we+'</div></div>';
+ h+='<h2 class="sect">Audio quality report</h2><div class="card">'+AUDIO_REPORT.map(r=>'<div class="bkrow"><div class="sub" style="margin:0">'+esc(r)+'</div></div>').join('')+'</div>';
+ h+='<div class="sub" style="text-align:center; margin-top:12px">Original always kept (except authorised redaction) · cleaner sound is not always a better transcript (APP09-F001)</div>';
+ $('#screen').innerHTML=h;
+}
 function renderHome(){
  let att=state.actions.filter(needsAttention);
  let busy=state.meetings.filter(m=>!m.discarded&&m.proc!=='done');
@@ -865,6 +1026,7 @@ function renderHome(){
  let h='<div class="hero"><div class="tt">Good morning</div><div class="sub">Everything stays on this iPhone until you say otherwise.</div>'+
   '<div class="qs"><button onclick="setTab(\'record\')">● Record</button><button onclick="go(\'import\')">⤵ Import</button><button onclick="go(\'search\')">⌕ Search</button></div></div>';
  h+='<div class="card"><div class="row"><div class="grow"><div class="tt sm">Scheduler & booking (APP10-F003)</div><div class="sub">Share a free/busy link · bookings land here</div></div><button class="btn sm" onclick="go(\'scheduler\')">Open</button></div></div>';
+ h+='<div class="card"><div class="row"><div class="grow"><div class="tt sm">Coming up & Bot Center (APP07-F017.2)</div><div class="sub">Today + 4 days · send a bot or record here</div></div><button class="btn sm" onclick="go(\'upcoming\')">Open</button></div></div>';
  h+='<h2 class="sect">Needs my attention</h2>';
  h+=att.length?att.map(a=>'<div class="card tap" onclick="setTab(\'actions\')"><div class="row"><div class="grow"><div class="tt sm">'+esc(a.title)+'</div>'+
   '<div class="sub">'+esc(a.kind)+' · '+esc(a.owner)+'</div></div>'+badge(ACT_STATUS[a.status],a.status==='needsReview'?'warn':'info')+'</div></div>').join(''):'<div class="list-empty">Nothing waiting on you.</div>';
@@ -1009,7 +1171,7 @@ function renderDetail(){
  }
  if(m.bookmarks.length)h+='<h2 class="sect">Bookmarks</h2><div class="card">'+m.bookmarks.map(b=>'<div class="row"><span>🔖</span><div class="grow"><div class="tt" style="font-size:13px">'+esc(b.label)+'</div></div><span class="badge b-mut">'+esc(b.at)+'</span></div>').join('')+'</div>';
  if(m.photos.length)h+='<h2 class="sect">Photo moments</h2>'+m.photos.map(p=>'<div class="photo-card"><div class="ph"></div><div class="grow"><div class="tt" style="font-size:13px">'+esc(p.label)+'</div><div class="sub">'+esc(p.when)+'</div></div></div>').join('');
- h+='<h2 class="sect">Actions</h2><div class="card"><button class="btn sec sm" onclick="setTab(\'actions\')">Open Action Center</button><div style="height:8px"></div><button class="btn sec sm" onclick="go(\'mindnote\',\''+view.mid+'\')">Open MindNote (UF-01)</button><div style="height:8px"></div><button class="btn sec sm" onclick="go(\'infographic\',\''+view.mid+'\')">Open Infographics (APP13-F002)</button></div>';
+ h+='<h2 class="sect">Actions</h2><div class="card"><button class="btn sec sm" onclick="setTab(\'actions\')">Open Action Center</button><div style="height:8px"></div><button class="btn sec sm" onclick="go(\'mindnote\',\''+view.mid+'\')">Open MindNote (UF-01)</button><div style="height:8px"></div><button class="btn sec sm" onclick="go(\'infographic\',\''+view.mid+'\')">Open Infographics (APP13-F002)</button><div style="height:8px"></div><button class="btn sec sm" onclick="go(\'redact\',\''+view.mid+'\')">Redaction Studio (APP05-F003)</button><div style="height:8px"></div><button class="btn sec sm" onclick="go(\'audio\',\''+view.mid+'\')">Audio Enhancement (APP09-F001)</button></div>';
  h+='<div style="height:14px"></div><button class="btn dan" onclick="openDiscard()">Discard…</button>';
  h+='<div class="sub" style="text-align:center;margin-top:12px">Discarded meetings stay recoverable until deleted.</div>';
  $('#screen').innerHTML=h;
@@ -1108,13 +1270,14 @@ function copyAll(){
 }
 function fbCopy(){toast('Export ready — clipboard blocked in preview, use Share instead');}
 function openShare(){
- const m=mt();view.shr={notes:true,transcript:false,photos:false};
+ const m=mt();view.shr={notes:true,transcript:false,photos:false,pwd:false};
  openSheet('<h3>Share</h3><div class="sub">You choose the parts. Nothing leaves the phone until you pick a destination.</div>'+
   '<div class="setrow"><div class="grow"><div class="tt sm">Notes</div></div><label class="sw"><input type="checkbox" checked onchange="view.shr.notes=this.checked"><i></i></label></div>'+
   '<div class="setrow"><div class="grow"><div class="tt sm">Transcript</div></div><label class="sw"><input type="checkbox" onchange="view.shr.transcript=this.checked"><i></i></label></div>'+
   '<div class="setrow"><div class="grow"><div class="tt sm">Photo moments</div></div><label class="sw"><input type="checkbox" onchange="view.shr.photos=this.checked"><i></i></label></div>'+
   '<h2 class="sect" style="margin-top:14px">Link visibility</h2>'+
   '<div class="seg2">'+[['summary','Summary only'],['notes','Notes'],['full','Full meeting']].map(l=>'<button class="'+(state.linkVisibility===l[0]?'on':'')+'" onclick="state.linkVisibility=\''+l[0]+'\';openShareRefresh()">'+l[1]+'</button>').join('')+'</div>'+
+  '<div class="setrow"><div class="grow"><div class="tt sm">Require password (APP08-F002)</div><div class="sub">Optional · 5 wrong attempts lock the link · never unlocks more than summary-only</div></div><label class="sw"><input type="checkbox" '+(view.shr.pwd?'checked':'')+' onchange="view.shr.pwd=this.checked"><i></i></label></div>'+
   '<div class="sub" style="margin-top:8px">Public links show the summary only — transcripts and My Thoughts stay private (APP07-F032).</div>'+
   '<div style="height:12px"></div><button class="btn" onclick="closeSheet();toast(\'Share sheet ready — parts as ticked\')">Share</button>'+
   '<div style="height:8px"></div><button class="btn sec" onclick="closeSheet();toast(\'Invite email drafted (summary link)\')">Invite by email</button>');
