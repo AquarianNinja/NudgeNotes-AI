@@ -231,3 +231,30 @@ Explore the engineering toolkit, specialist AI agents, UI/UX design systems, aut
 | Resource | Description |
 | :--- | :--- |
 | [Agentic Development Guide](docs/Agentic-Development-Guide.md) | 41 GitHub repositories, installation instructions, engineering workflows and security recommendations for Claude Code and Google Antigravity. |
+
+## Developer Resources
+
+Explore the engineering toolkit, specialist AI agents, premium UI/UX design systems, Apple Liquid Glass, backend integration, automated testing and cybersecurity integrations used to support intelligent application development.
+
+[![Agentic Development Guide](https://img.shields.io/badge/Explore-Agentic_Development_Guide-6366F1?style=for-the-badge&logo=github&logoColor=white)](docs/Agentic-Development-Guide.md)
+
+[![Advanced Developer Resources](https://img.shields.io/badge/Explore-Advanced_Developer_Resources-0D9488?style=for-the-badge&logo=github&logoColor=white)](docs/Advanced-Developer-Resources.md)
+
+| Resource | Description |
+| :--- | :--- |
+| [Agentic Development Guide](docs/Agentic-Development-Guide.md) | 41 GitHub repositories, installation instructions, engineering workflows and security recommendations for Claude Code and Google Antigravity. |
+| [Advanced Developer Resources](docs/Advanced-Developer-Resources.md) | Advanced research covering 28 assessed repositories, 55 specialist tools, 8 development phases, installation commands, compatibility assessments and 118 research references. |
+
+### Advanced Developer Resources
+
+| Engineering capability | Detailed guide |
+| :--- | :--- |
+| Agentic Orchestration | [Explore workflows and specialist agents](docs/Advanced-Developer-Resources.md#phase-1-orchestration) |
+| Premium UI Design | [Explore frontend design tools](docs/Advanced-Developer-Resources.md#phase-2-ui-design-and-front-end) |
+| UX and Accessibility | [Explore UX and accessibility tools](docs/Advanced-Developer-Resources.md#phase-3-ux-and-accessibility) |
+| Apple Liquid Glass | [Explore native and web design resources](docs/Advanced-Developer-Resources.md#phase-4-liquid-glass-native-and-web) |
+| Backend and Database | [Explore database and API integration](docs/Advanced-Developer-Resources.md#phase-5-backend-database-and-ui-wiring) |
+| Automated Testing | [Explore testing and safe execution](docs/Advanced-Developer-Resources.md#phase-6-testing-and-elevated-access) |
+| Defects and Debugging | [Explore code review and defect resolution](docs/Advanced-Developer-Resources.md#phase-7-defects-and-bugs) |
+| Cybersecurity | [Explore security and vulnerability assessment](docs/Advanced-Developer-Resources.md#phase-8-security) |
+| Installation Handbook | [Explore installation commands](docs/Advanced-Developer-Resources.md#install-handbook) |
