@@ -1,0 +1,58 @@
+name: NudgeNotes
+options:
+  bundleIdPrefix: com.nudgenotes
+  createIntermediateGroups: true
+  deploymentTarget:
+    iOS: "18.0"
+
+settings:
+  base:
+    TARGETED_DEVICE_FAMILY: "1"
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    GENERATE_INFOPLIST_FILE: false
+
+targets:
+  NudgeNotes:
+    type: application
+    platform: iOS
+    sources:
+      - NudgeNotes
+    info:
+      path: NudgeNotes/Info.plist
+      properties:
+        CFBundleDisplayName: Nudge Notes
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations~iphone:
+          - UIInterfaceOrientationPortrait
+        NSMicrophoneUsageDescription: "Nudge Notes records the meeting you choose to capture. Audio stays on your device."
+        UIBackgroundModes:
+          - audio
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nudgenotes.mobile
+        INFOPLIST_KEY_UIUserInterfaceStyle: Automatic
+
+  NudgeNotesTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests/NudgeNotesTests
+    dependencies:
+      - target: NudgeNotes
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nudgenotes.mobile.tests
+
+schemes:
+  NudgeNotes:
+    build:
+      targets:
+        NudgeNotes: all
+        NudgeNotesTests: [test]
+    test:
+      targets:
+        - NudgeNotesTests

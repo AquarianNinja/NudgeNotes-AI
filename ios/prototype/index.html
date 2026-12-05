@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nudge Notes — iPhone prototype (wave 2)</title>
+<style>
+/* ============================================================
+   Nudge Notes — design tokens (docs/DESIGN-SYSTEM.md)
+   Dark-first. Layered near-black surfaces, teal glow accent.
+   ============================================================ */
+:root{
+  --bg:#05080a; --bg2:#080d10; --card:#0f181d; --card2:#132026; --elev:#182a31;
+  --ink:#eef6f7; --ink2:#b9cbcf; --mut:#7e949b; --faint:#6d8792;
+  --hairline:rgba(255,255,255,.07); --hairline2:rgba(255,255,255,.12);
+  --acc:#0a84ff; --acc2:#0668d9; --accdeep:#0a63c9; --accsoft:rgba(10,132,255,.14);
+  --glow:rgba(10,132,255,.32); --glow-soft:rgba(10,132,255,.15);
+  --danger:#ff6b5e; --danger-soft:rgba(255,107,94,.13);
+  --warn:#ffb454; --warn-soft:rgba(255,180,84,.13);
+  --ok:#4ade80; --info:#6cb2ff;
+  --chip:rgba(10,132,255,.12); --soft:rgba(255,255,255,.045);
+  --r-xs:6px; --r-sm:8px; --r-row:10px; --r-md:12px; --r-lg:18px; --r-xl:26px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:28px;
+  --dur-quick:120ms; --dur-ui:240ms; --dur-appear:360ms;
+  --ease:cubic-bezier(.22,.68,.28,1); --spring:cubic-bezier(.34,1.4,.44,1);
+  --card-edge:0 1px 0 rgba(255,255,255,.05) inset, 0 0 0 1px var(--hairline), 0 12px 32px rgba(0,0,0,.45);
+  --shadow:0 30px 80px rgba(0,0,0,.6), 0 8px 24px rgba(0,0,0,.5);
+}
+/* light theme stays available for preview */
+body:not(.dark){
+  --bg:#f4f6f9; --bg2:#edf0f4; --card:#ffffff; --card2:#f7f9fb; --elev:#ffffff;
+  --ink:#0b1220; --ink2:#3c4350; --mut:#667085; --faint:#6b7684;
+  --hairline:rgba(20,40,80,.09); --hairline2:rgba(20,40,80,.16);
+  --acc:#0a6cd6; --acc2:#0668d9; --accdeep:#0a63c9; --accsoft:rgba(10,108,214,.10);
+  --glow:rgba(10,108,214,.28); --glow-soft:rgba(10,108,214,.12);
+  --danger:#d92d20; --danger-soft:rgba(217,45,32,.10);
+  --warn:#b54708; --warn-soft:rgba(181,71,8,.10);
+  --ok:#12805c; --info:#175cd3;
+  --chip:rgba(10,108,214,.08); --soft:rgba(20,40,80,.05);
+  --card-edge:0 1px 0 rgba(255,255,255,.8) inset, 0 0 0 1px var(--hairline), 0 8px 24px rgba(20,40,80,.07);
+  --shadow:0 24px 64px rgba(20,40,80,.16), 0 6px 18px rgba(20,40,80,.10);
+}
+body:not(.dark) .tabbar{background:rgba(255,255,255,.88)}
+body:not(.dark) .lrail{background:rgba(255,255,255,.85)}
+body:not(.dark) .swipepanel{background:rgba(255,255,255,.96)}
+body:not(.dark) .sheetbg{background:rgba(15,25,45,.35)}
+body:not(.dark) .sheet{background:rgba(255,255,255,.97)}
+body:not(.dark) .toast{background:rgba(255,255,255,.95); color:var(--ink); border-color:rgba(10,108,214,.35)}
+body:not(.dark) .statusbar:before{background:linear-gradient(rgba(244,246,249,.9) 26%,transparent)}
+body:not(.dark) .qs button{background:var(--card2); border-color:var(--hairline)}
+body:not(.dark) .hero{background:var(--card); border-color:rgba(10,108,214,.16); box-shadow:var(--card-edge)}
+body:not(.dark) .card{background:rgba(255,255,255,.94); border-color:var(--hairline); box-shadow:var(--card-edge)}
+body:not(.dark) .card:after{display:none}
+body:not(.dark) .hero .tt{background:none; -webkit-text-fill-color:initial; color:var(--ink)}
+body:not(.dark) .hero:before{display:none}
+body:not(.dark) .msg .bub{background:var(--card2); color:var(--ink)}
+body:not(.dark) .msg .bub.me{background:var(--acc); color:#fff}
+body:not(.dark) .seg button.on{background:#fff; box-shadow:0 1px 6px rgba(20,40,80,.12), 0 0 0 1px var(--hairline)}
+body:not(.dark) .island{background:#05070a}
+*{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent}
+::selection{background:var(--glow-soft); color:var(--ink)}
+html{color-scheme:dark}
+body:not(.dark){color-scheme:light}
+body{
+  font-family:-apple-system,"SF Pro Display","SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;
+  background:var(--bg2);
+  background-image:
+    radial-gradient(1100px 640px at 78% -12%,rgba(10,132,255,.16),transparent 62%),
+    radial-gradient(880px 560px at -12% 34%,rgba(94,92,230,.12),transparent 60%),
+    radial-gradient(900px 560px at 22% 112%,rgba(45,212,191,.10),transparent 60%),
+    linear-gradient(180deg,#04070a 0%,#060b12 48%,#04070c 100%);
+  background-attachment:fixed;
+  color:var(--ink); -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- stage & device shell ---------- */
+.stage{display:flex; gap:38px; justify-content:center; align-items:flex-start; padding:40px 20px 64px; flex-wrap:wrap}
+.phone{
+  position:relative; width:392px; height:832px; flex:none;
+  background:var(--bg); border-radius:56px; border:10px solid #05070a; overflow:hidden;
+  box-shadow:var(--shadow), 0 0 0 2px rgba(255,255,255,.06), 0 0 120px rgba(10,132,255,.07);
+}
+.island{position:absolute; top:12px; left:50%; transform:translateX(-50%); width:124px; height:35px; background:#030507; border-radius:var(--r-xl); z-index:42; box-shadow:0 0 0 1px rgba(255,255,255,.04)}
+.statusbar{position:absolute; top:0; left:0; right:0; height:56px; z-index:41; display:flex; align-items:flex-end; justify-content:space-between; padding:0 32px 7px; font-size:14px; font-weight:700; color:var(--ink); pointer-events:none; font-variant-numeric:tabular-nums; letter-spacing:.01em}
+.statusbar .sig{font-size:11px; letter-spacing:2px; color:var(--ink2)}
+.statusbar:before{content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(rgba(4,8,12,.88) 26%,transparent)}
+.homebar{position:absolute; bottom:8px; left:50%; transform:translateX(-50%); width:132px; height:5px; border-radius:3px; background:rgba(255,255,255,.22); z-index:43}
+body:not(.dark) .homebar{background:rgba(10,30,40,.25)}
+.screen{
+  position:absolute; left:54px; right:0; top:0; bottom:88px; overflow-y:auto; overflow-x:hidden;
+  padding:64px 14px var(--s5) 14px; scrollbar-width:none;
+  transition:opacity var(--dur-ui) var(--ease), transform var(--dur-ui) var(--ease);
+}
+.screen::-webkit-scrollbar{display:none}
+
+/* ---------- tab bar: floating glass ---------- */
+.tabbar{
+  position:absolute; left:12px; right:12px; bottom:18px; height:74px; z-index:30;
+  background:rgba(9,15,20,.60); backdrop-filter:blur(30px) saturate(1.7); -webkit-backdrop-filter:blur(30px) saturate(1.7);
+  border:1px solid var(--hairline); border-radius:var(--r-xl);
+  display:flex; padding:6px 8px calc(6px); box-shadow:0 12px 40px rgba(0,0,0,.5);
+}
+body:not(.dark) .tabbar{background:rgba(255,255,255,.82)}
+.tabbar button{
+  flex:1; min-height:48px; background:none; border:0; color:var(--mut); font-size:9.5px; font-weight:600;
+  display:flex; flex-direction:column; align-items:center; gap:3px; padding-top:8px; cursor:pointer;
+  border-radius:var(--r-lg); transition:color var(--dur-quick), background var(--dur-quick);
+}
+.tabbar button:active{transform:scale(.94)}
+.tabbar button .ic{font-size:20px; transition:transform var(--dur-ui) var(--spring), filter var(--dur-quick)}
+.tabbar button.on{color:var(--acc)}
+.tabbar button.on .ic{transform:translateY(-1px) scale(1.08); filter:drop-shadow(0 0 8px var(--glow))}
+.lrail{position:absolute; left:0; top:56px; bottom:88px; width:54px; z-index:35; display:flex; flex-direction:column; align-items:center; gap:8px; padding:14px 0 12px; background:rgba(9,15,20,.58); backdrop-filter:blur(30px) saturate(1.7); -webkit-backdrop-filter:blur(30px) saturate(1.7); border-right:1px solid rgba(255,255,255,.07)}
+body:not(.dark) .lrail{background:rgba(250,252,252,.85)}
+.lr-btn{width:44px; height:44px; border:1px solid transparent; border-radius:var(--r-md); background:none; color:var(--mut); font-size:17px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:color var(--dur-quick), background var(--dur-quick), box-shadow var(--dur-quick), transform var(--dur-quick) var(--ease)}
+.lr-btn:hover{color:var(--ink); background:var(--soft); transform:translateY(-1px)}
+.lr-btn.on{color:var(--acc); background:var(--accsoft); border-color:rgba(10,132,255,.3); box-shadow:0 0 14px var(--glow-soft)}
+.lr-grip{margin-top:auto; width:40px; height:34px; border:0; border-radius:var(--r-sm); background:none; color:var(--faint); font-size:11px; letter-spacing:-1px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:color var(--dur-quick)}
+.lr-grip:hover{color:var(--acc)}
+.swipebg{position:absolute; inset:0; z-index:48; background:rgba(2,6,8,.5); opacity:0; pointer-events:none; transition:opacity var(--dur-ui) var(--ease)}
+.swipebg.open{opacity:1; pointer-events:auto}
+.swipepanel{position:absolute; left:0; top:0; bottom:0; width:78%; max-width:300px; z-index:50; padding:60px 14px 26px; background:rgba(8,13,18,.78); backdrop-filter:blur(34px) saturate(1.7); -webkit-backdrop-filter:blur(34px) saturate(1.7); border-right:1px solid var(--hairline); transform:translateX(-104%); transition:transform var(--dur-appear) var(--spring); display:flex; flex-direction:column; gap:10px; overflow-y:auto; box-shadow:var(--shadow)}
+.swipepanel.open{transform:none}
+body:not(.dark) .swipepanel{background:rgba(250,252,252,.94)}
+.pnl-h{font-size:20px; font-weight:700; color:var(--ink); letter-spacing:-.02em}
+.pnl-sub{font-size:11.5px; color:var(--mut); margin:-6px 0 6px}
+.pnl-item{display:flex; align-items:center; gap:12px; text-align:left; padding:14px; border:1px solid var(--hairline); border-radius:var(--r-lg); background:var(--card); box-shadow:0 1px 0 rgba(255,255,255,.05) inset; cursor:pointer; transition:transform var(--dur-quick) var(--ease), border-color var(--dur-quick)}
+.pnl-item:hover{transform:translateX(3px); border-color:rgba(10,132,255,.4)}
+.pnl-ic{width:38px; height:38px; flex:0 0 38px; display:flex; align-items:center; justify-content:center; border-radius:var(--r-md); background:var(--accsoft); color:var(--acc); font-size:17px; box-shadow:0 0 14px var(--glow-soft)}
+.tt{display:block; font-size:13.5px; font-weight:600; color:var(--ink)}
+.pnl-item .sub{display:block; font-size:11px; color:var(--mut); margin-top:2px}
+.pnl-badge{font-size:10px; color:var(--acc); white-space:nowrap}
+.pnl-chev{color:var(--mut)}
+.pnl-foot{margin-top:auto; font-size:10.5px; color:var(--faint); text-align:center; padding-top:10px}
+
+/* ---------- side panel ---------- */
+.side{max-width:340px; color:#c6d6da; padding-top:10px}
+.side h1{font-size:22px; font-weight:800; letter-spacing:-.02em; margin-bottom:8px; color:#f2fafb}
+.side p{font-size:13px; line-height:1.6; color:#8fa6ac; margin-bottom:10px}
+.side b{color:#d7e6e9}
+.side .pill{display:inline-flex; align-items:center; gap:6px; background:rgba(10,132,255,.10); border:1px solid rgba(10,132,255,.25); color:var(--acc); border-radius:20px; padding:5px 13px; font-size:11px; font-weight:700; margin-bottom:14px}
+.side button{background:rgba(255,255,255,.06); color:#e6f1f2; border:1px solid var(--hairline2); border-radius:12px; padding:9px 14px; font-size:13px; font-weight:600; cursor:pointer; margin-right:8px; margin-bottom:8px; transition:background var(--dur-quick)}
+.side button:hover{background:rgba(255,255,255,.1)}
+
+/* ---------- typography & sections ---------- */
+h2.sect{font-size:11px; text-transform:uppercase; letter-spacing:.14em; color:var(--faint); font-weight:700; margin:22px 4px 9px}
+.tt{font-size:15px; font-weight:700; line-height:1.3; letter-spacing:-.01em; color:var(--ink)}
+.sub{font-size:12.5px; color:var(--mut); margin-top:3px; line-height:1.5}
+.hero .tt,.pnl-h,.empty .ett{text-wrap:balance}
+.sub,.empty .esb,.pnl-item .sub{text-wrap:pretty}
+
+/* ---------- cards ---------- */
+.card{
+  position:relative;
+  background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.022) 52%,rgba(255,255,255,.045));
+  -webkit-backdrop-filter:blur(22px) saturate(1.55); backdrop-filter:blur(22px) saturate(1.55);
+  border:1px solid rgba(255,255,255,.09); border-radius:var(--r-lg); padding:14px; margin-bottom:10px;
+  box-shadow:0 1px 0 rgba(255,255,255,.09) inset, 0 18px 44px rgba(0,0,0,.45), 0 2px 10px rgba(0,0,0,.3);
+}
+.card:after{content:""; position:absolute; top:0; left:14%; right:14%; height:1px; pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.30),transparent)}
+.card.tap{cursor:pointer; transition:transform var(--dur-quick) var(--ease), box-shadow var(--dur-quick), background var(--dur-quick)}
+.card.tap:hover{background:linear-gradient(165deg,rgba(255,255,255,.095),rgba(255,255,255,.035) 55%,rgba(255,255,255,.06)); transform:translateY(-1px); box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 0 0 1px var(--hairline2),0 16px 40px rgba(0,0,0,.5),0 0 24px var(--glow-soft)}
+.card.tap:active{transform:scale(.985)}
+.row{display:flex; align-items:center; gap:10px}
+.grow{flex:1; min-width:0}
+
+/* ---------- badges ---------- */
+.badge{display:inline-flex; align-items:center; gap:4px; font-size:10px; font-weight:700; padding:3px 9px; border-radius:20px; white-space:nowrap; letter-spacing:.02em}
+.b-ok{background:rgba(74,222,128,.12); color:var(--ok)} .b-warn{background:var(--warn-soft); color:var(--warn)}
+.b-bad{background:var(--danger-soft); color:var(--danger)} .b-info{background:rgba(108,178,255,.13); color:var(--info)}
+.b-mut{background:var(--soft); color:var(--mut)} .b-acc{background:var(--chip); color:var(--acc)}
+
+/* ---------- buttons ---------- */
+.btn{
+  position:relative; background:linear-gradient(135deg,#0a84ff,#2f9bff 52%,#64d2ff); color:#ffffff; border:0;
+  border-radius:var(--r-md); padding:12px 16px; min-height:44px; font-size:14px; font-weight:700; cursor:pointer; width:100%;
+  transition:transform var(--dur-quick) var(--ease), box-shadow var(--dur-quick), filter var(--dur-quick);
+  box-shadow:0 8px 26px rgba(10,132,255,.38), 0 1px 0 rgba(255,255,255,.35) inset, 0 0 0 1px rgba(255,255,255,.14) inset;
+}
+.btn:hover{filter:brightness(1.08); box-shadow:0 8px 28px var(--glow), 0 1px 0 rgba(255,255,255,.25) inset}
+.btn:active{transform:scale(.98)}
+.btn.sec{background:var(--soft); color:var(--ink); border:1px solid var(--hairline2); box-shadow:none}
+.btn.sec:hover{filter:none; background:rgba(255,255,255,.09); box-shadow:none}
+.btn.dan{background:linear-gradient(180deg,#ff7668,#d6453a); color:#2a0603; box-shadow:0 6px 20px rgba(255,107,94,.2), 0 1px 0 rgba(255,255,255,.25) inset}
+.btn.dan:hover{filter:brightness(1.06)}
+.btn.ghost{background:none; color:var(--acc); border:0; box-shadow:none}
+.btn.sm{min-height:36px; width:auto; padding:8px 14px; font-size:12.5px; border-radius:var(--r-sm)}
+.btn:disabled{opacity:.35; pointer-events:none}
+
+/* ---------- segmented / chips / fields ---------- */
+.seg{display:flex; background:var(--soft); border:1px solid var(--hairline); border-radius:var(--r-md); padding:3px; margin-bottom:10px}
+.seg button{flex:1; border:0; background:none; color:var(--mut); font-size:12.5px; font-weight:700; padding:8px 4px; border-radius:9px; cursor:pointer; transition:color var(--dur-quick), background var(--dur-quick), box-shadow var(--dur-quick)}
+.seg button.on{background:var(--elev); color:var(--ink); box-shadow:0 2px 8px rgba(0,0,0,.4), 0 0 0 1px var(--hairline2)}
+.chiprow{display:flex; gap:7px; flex-wrap:wrap; margin-bottom:10px}
+.chip{font-size:11.5px; font-weight:700; padding:7px 13px; border-radius:20px; background:var(--soft); border:1px solid var(--hairline); color:var(--mut); cursor:pointer; transition:color var(--dur-quick), background var(--dur-quick), border-color var(--dur-quick), box-shadow var(--dur-quick)}
+.chip:hover{color:var(--ink2); border-color:var(--hairline2)}
+.chip.on{background:var(--chip); color:var(--acc); border-color:rgba(10,132,255,.4); box-shadow:0 0 12px var(--glow-soft)}
+input[type=text],textarea,select{
+  width:100%; background:rgba(255,255,255,.05); border:1px solid var(--hairline2); border-radius:var(--r-md);
+  padding:10px 12px; font-size:14px; color:var(--ink); font-family:inherit; transition:border-color var(--dur-quick), box-shadow var(--dur-quick);
+}
+body:not(.dark) input[type=text],body:not(.dark) textarea,body:not(.dark) select{background:#fff}
+textarea{resize:vertical; min-height:52px; line-height:1.45}
+input:focus,textarea:focus,select:focus{outline:none; border-color:var(--acc); box-shadow:0 0 0 3px var(--glow-soft)}
+select{appearance:none; background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%); background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%; background-size:5px 5px; background-repeat:no-repeat}
+.field{margin-bottom:10px}
+.field label{display:block; font-size:10.5px; font-weight:700; color:var(--faint); text-transform:uppercase; letter-spacing:.1em; margin-bottom:5px}
+
+/* ---------- switch ---------- */
+.sw{position:relative; width:46px; height:27px; flex:none; cursor:pointer}
+.sw input{opacity:0; width:0; height:0}
+.sw i{position:absolute; inset:0; background:rgba(255,255,255,.1); border:1px solid var(--hairline2); border-radius:20px; transition:.2s}
+.sw i:before{content:""; position:absolute; top:2px; left:2px; width:21px; height:21px; background:#aebfc4; border-radius:50%; box-shadow:0 1px 3px rgba(0,0,0,.4); transition:.2s var(--spring)}
+.sw input:checked + i{background:linear-gradient(180deg,var(--acc),var(--acc2)); border-color:transparent; box-shadow:0 0 14px var(--glow-soft)}
+.sw input:checked + i:before{transform:translateX(19px); background:#fff}
+body:not(.dark) .sw i{background:rgba(10,30,40,.12)}
+
+/* ---------- settings rows ---------- */
+.setrow{display:flex; align-items:center; gap:10px; padding:12px 2px; border-bottom:1px solid var(--hairline)}
+.selrow{cursor:pointer}
+.selrow input[type=checkbox]{width:20px; height:20px; accent-color:var(--acc); flex:none}
+.rpt-owner{font-size:12.5px; font-weight:700; margin:10px 0 3px}
+.rpt-act{font-size:13px; color:var(--mut); padding:2px 0 2px 4px}
+.rpt-act .evo-at{margin-left:6px}
+
+/* ---------- wave 7: infographics (APP13-F002) ---------- */
+.ig-tiles{display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:8px}
+.ig-tile{padding:12px 8px; text-align:center; border-radius:var(--r-md);
+  background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.08)}
+.ig-num{font-size:22px; font-weight:800; letter-spacing:-.02em}
+.ig-cap{font-size:9px; text-transform:uppercase; letter-spacing:.12em; color:var(--faint); font-weight:700; margin-top:2px}
+.ig-bar{height:12px; border-radius:7px; background:rgba(255,255,255,.07); overflow:hidden; display:flex; gap:2px}
+.ig-bar i{height:100%; border-radius:5px; min-width:4px}
+.ig-leg{display:flex; align-items:center; gap:8px; padding:7px 0; border-bottom:1px solid var(--hairline)}
+.ig-leg:last-child{border-bottom:0}
+.ig-dot{width:9px; height:9px; border-radius:50%; flex:none; box-shadow:0 0 8px rgba(255,255,255,.18)}
+.ig-tl{border-left:1px solid rgba(255,255,255,.14); margin-left:5px; padding-left:14px}
+.ig-ev{padding:5px 0; position:relative}
+.ig-ev:before{content:""; position:absolute; left:-18px; top:12px; width:7px; height:7px; border-radius:50%;
+  background:var(--acc); box-shadow:0 0 10px var(--glow)}
+
+/* ---------- wave 8: migration studio (APP07-F051) ---------- */
+.mig-src{position:relative; border:1px solid var(--hairline); border-radius:var(--r-md); padding:13px; margin-bottom:8px;
+  cursor:pointer; transition:border-color var(--dur-quick), box-shadow var(--dur-quick), background var(--dur-quick)}
+.mig-src.on{border-color:rgba(10,132,255,.5); background:var(--accsoft); box-shadow:0 0 18px var(--glow-soft)}
+.mig-src .tick{font-size:16px; color:var(--acc); visibility:hidden}
+.mig-src.on .tick{visibility:visible}
+
+/* ---------- wave 9: scheduler & booking (APP10-F003) ---------- */
+.slot-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:6px}
+.slot-day{grid-column:span 3; font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--faint); margin-top:6px}
+.slot{min-height:38px; border:1px solid var(--hairline); border-radius:var(--r-sm); background:rgba(255,255,255,.05);
+  color:var(--ink); font-size:12px; font-weight:700; cursor:pointer; transition:color var(--dur-quick), background var(--dur-quick), border-color var(--dur-quick), box-shadow var(--dur-quick)}
+.slot:hover{border-color:rgba(10,132,255,.45); color:var(--acc)}
+.slot.on{background:linear-gradient(135deg,rgba(10,132,255,.32),rgba(100,210,255,.20)); border-color:rgba(10,132,255,.6);
+  color:#fff; box-shadow:0 0 16px var(--glow-soft)}
+.slot:disabled{opacity:.32; cursor:not-allowed; text-decoration:line-through}
+.bkrow{display:flex; align-items:center; gap:10px; padding:11px 0; border-bottom:1px solid var(--hairline)}
+.bkrow:last-child{border-bottom:0}
+.setrow:last-child{border-bottom:0}
+.setrow .tt{font-size:13.5px}
+.seg2{display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end}
+.seg2 button{font-size:11px; font-weight:700; padding:6px 10px; border-radius:9px; border:1px solid var(--hairline); background:var(--soft); color:var(--mut); cursor:pointer; transition:color var(--dur-quick), background var(--dur-quick), border-color var(--dur-quick), box-shadow var(--dur-quick)}
+.seg2 button:hover{color:var(--ink2)}
+.seg2 button.on{background:var(--chip); color:var(--acc); border-color:rgba(10,132,255,.4)}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative; overflow:hidden; border-radius:var(--r-xl); padding:20px 18px; margin-bottom:14px;
+  background:radial-gradient(130% 150% at 88% -25%,rgba(100,210,255,.22),transparent 56%),
+             radial-gradient(130% 170% at -15% 115%,rgba(94,92,230,.18),transparent 58%),
+             linear-gradient(160deg,rgba(10,132,255,.16),rgba(10,132,255,.04) 62%),
+             linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.015));
+  -webkit-backdrop-filter:blur(24px) saturate(1.55); backdrop-filter:blur(24px) saturate(1.55);
+  border:1px solid rgba(10,132,255,.28);
+  box-shadow:0 0 0 1px rgba(255,255,255,.05) inset, 0 18px 50px rgba(0,0,0,.45), 0 0 70px var(--glow-soft);
+}
+.hero .tt{background:linear-gradient(92deg,#ffffff 30%,#9fd4ff); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:#fff}
+.hero:before{content:""; position:absolute; top:-70px; right:-50px; width:220px; height:220px; border-radius:50%; background:radial-gradient(circle,var(--glow-soft),transparent 70%); pointer-events:none}
+.hero .tt{font-size:19px; letter-spacing:-.02em}
+.hero .sub{color:var(--ink2)}
+.qs{display:flex; gap:9px; margin-top:15px}
+.qs button{flex:1; background:rgba(255,255,255,.07); border:1px solid var(--hairline); color:var(--ink); border-radius:13px; padding:11px 6px; font-size:11.5px; font-weight:700; cursor:pointer; transition:color var(--dur-quick), background var(--dur-quick), border-color var(--dur-quick), box-shadow var(--dur-quick)}
+.qs button:hover{background:rgba(10,132,255,.12); border-color:rgba(10,132,255,.35); color:var(--acc)}
+.qs button:active{transform:scale(.96)}
+
+/* ---------- progress ---------- */
+.prog{height:5px; background:rgba(255,255,255,.07); border-radius:6px; overflow:hidden; margin-top:9px}
+body:not(.dark) .prog{background:rgba(10,30,40,.08)}
+.prog i{display:block; height:100%; background:linear-gradient(90deg,var(--acc2),var(--acc)); border-radius:6px; box-shadow:0 0 10px var(--glow); transition:width .4s var(--ease)}
+
+/* ---------- record screen ---------- */
+.recwrap{text-align:center; padding-top:10px}
+.timer{
+  font-size:58px; font-weight:100; letter-spacing:.01em; font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,var(--ink),var(--mut)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+}
+.meter{
+  width:136px; height:136px; margin:18px auto; border-radius:50%; position:relative;
+  background:radial-gradient(circle at 50% 42%,var(--accsoft) 0%,transparent 62%),conic-gradient(from 210deg,rgba(255,255,255,.05),rgba(255,255,255,.02) 40%,rgba(10,132,255,.08) 75%,rgba(10,132,255,.16));
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 0 0 1px var(--hairline), 0 0 40px var(--glow-soft), 0 20px 40px rgba(0,0,0,.35) inset;
+}
+.meter i{width:58px; border-radius:29px; background:linear-gradient(180deg,var(--acc),var(--accdeep)); display:block; transition:height .18s var(--ease); box-shadow:0 0 24px var(--glow), 0 1px 0 rgba(255,255,255,.35) inset}
+.silence{font-size:12px; color:var(--warn); font-weight:700; min-height:16px}
+.livebox{text-align:left; background:var(--card); border-radius:14px; padding:10px 12px; margin-top:14px; max-height:150px; overflow-y:auto; box-shadow:var(--card-edge)}
+.livebox p{font-size:12px; line-height:1.5; padding:4px 0; border-bottom:1px solid var(--hairline); color:var(--ink2)}
+.livebox p b{color:var(--acc)}
+.rbtn{width:80px; height:80px; border-radius:50%; border:0; font-size:28px; cursor:pointer; margin:6px 8px 0; transition:transform var(--dur-quick) var(--spring), filter var(--dur-quick)}
+.rbtn:active{transform:scale(.92)}
+.r-stop{background:linear-gradient(180deg,#ff7668,#c73e33); color:#2a0603; box-shadow:0 10px 30px rgba(255,107,94,.3), 0 1px 0 rgba(255,255,255,.3) inset}
+.r-pause{background:var(--soft); color:var(--warn); width:60px; height:60px; font-size:20px; border:1px solid var(--hairline2); box-shadow:var(--card-edge)}
+.r-mini{background:var(--soft); color:var(--ink); border:1px solid var(--hairline); width:60px; height:60px; font-size:19px; box-shadow:var(--card-edge)}
+.r-mini:active{transform:scale(.92)}
+
+/* ---------- chat ---------- */
+.msg{max-width:84%; margin-bottom:10px}
+.msg .who{font-size:10.5px; font-weight:700; color:var(--faint); margin:0 4px 3px; display:flex; gap:5px; align-items:center}
+.msg .bub{font-size:13px; line-height:1.5; padding:9px 12px; border-radius:16px; background:var(--card); border:1px solid var(--hairline); color:var(--ink2); box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.msg.me{margin-left:auto}
+.msg.me .bub{background:linear-gradient(160deg,rgba(10,132,255,.22),rgba(14,148,136,.14)); border-color:rgba(10,132,255,.35); color:var(--ink)}
+.msg.bot .bub{border-style:dashed; border-color:rgba(10,132,255,.3)}
+.msg.bot .who{color:var(--acc)}
+.msg.sys{max-width:100%; text-align:center; font-size:10.5px; color:var(--faint); padding:4px 0}
+.sharecard{border-left:2px solid var(--acc); padding-left:9px}
+.sharecard b{color:var(--acc)}
+.roomhdr{background:var(--chip); border:1px solid rgba(10,132,255,.25); border-radius:14px; padding:10px 12px; margin-bottom:10px; font-size:12px; color:var(--ink2)}
+.roomhdr b{color:var(--acc)}
+.inputbar{display:flex; gap:8px; padding:8px 0 4px}
+.inputbar input{flex:1}
+.inputbar button{
+  width:44px; height:44px; border-radius:50%; border:0; cursor:pointer; flex:none; font-size:17px;
+  background:var(--acc); color:#ffffff; box-shadow:0 4px 16px var(--glow-soft), 0 1px 0 rgba(255,255,255,.18) inset; transition:transform var(--dur-quick);
+}
+.inputbar button:active{transform:scale(.9)}
+
+/* ---------- notes / transcript / photos ---------- */
+.kv{font-size:12px; color:var(--mut); line-height:1.55}
+.note-sec{background:var(--card); border-radius:14px; padding:11px 13px; margin-bottom:8px; box-shadow:var(--card-edge)}
+.note-sec h4{font-size:10.5px; text-transform:uppercase; letter-spacing:.1em; color:var(--acc); margin-bottom:5px}
+.note-sec p{font-size:13px; line-height:1.55; white-space:pre-wrap; color:var(--ink2)}
+.seg-line{padding:9px 2px; border-bottom:1px solid var(--hairline)}
+.seg-line:last-child{border-bottom:0}
+.photo-card{display:flex; align-items:center; gap:10px; background:var(--soft); border:1px solid var(--hairline); border-radius:12px; padding:10px 12px; margin-bottom:7px}
+.photo-card .ph{width:42px; height:42px; border-radius:10px; background:linear-gradient(135deg,var(--acc2),var(--accdeep)); flex:none; box-shadow:0 0 16px var(--glow-soft)}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex; align-items:center; gap:10px; padding:6px 0 10px; position:sticky; top:-8px; z-index:20; background:linear-gradient(var(--bg) 78%,transparent)}
+.topbar .bk{
+  background:var(--soft); border:1px solid var(--hairline2); color:var(--acc); width:36px; height:36px; border-radius:var(--r-md);
+  font-size:18px; cursor:pointer; flex:none; transition:transform var(--dur-quick), background var(--dur-quick); box-shadow:0 4px 12px rgba(0,0,0,.3);
+}
+.topbar .bk:hover{background:rgba(255,255,255,.09)}
+.topbar .bk:active{transform:scale(.9)}
+.topbar h1{font-size:22px; font-weight:800; letter-spacing:-.025em; flex:1; line-height:1.15; color:var(--ink)}
+.topbar .trail{display:flex; gap:8px}
+
+/* ---------- sheets ---------- */
+.sheetbg{position:absolute; inset:0; background:rgba(2,6,8,.6); z-index:50; display:flex; align-items:flex-end; backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); animation:fadein var(--dur-quick)}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.sheet{
+  background:rgba(10,16,22,.80); backdrop-filter:blur(36px) saturate(1.6); -webkit-backdrop-filter:blur(36px) saturate(1.6);
+  width:100%; border-radius:var(--r-xl) var(--r-xl) 0 0; padding:16px 16px 32px; max-height:80%; overflow-y:auto;
+  animation:up var(--dur-ui) var(--spring); box-shadow:0 -20px 60px rgba(0,0,0,.5), 0 0 0 1px var(--hairline2);
+}
+body:not(.dark) .sheet{background:rgba(255,255,255,.96)}
+.sheet h3{font-size:17px; font-weight:800; letter-spacing:-.01em; margin-bottom:4px}
+.sheet .sub{margin-bottom:12px}
+.grab{width:38px; height:4px; background:var(--hairline2); border-radius:4px; margin:0 auto 12px}
+@keyframes up{from{transform:translateY(56px); opacity:.4}to{transform:none; opacity:1}}
+
+/* ---------- toast ---------- */
+.toast{
+  position:absolute; left:50%; bottom:106px; transform:translateX(-50%);
+  background:rgba(12,20,27,.72); backdrop-filter:blur(26px) saturate(1.6); -webkit-backdrop-filter:blur(26px) saturate(1.6);
+  border:1px solid rgba(10,132,255,.3); color:#d9f5f2; font-size:12.5px; font-weight:600;
+  padding:10px 18px; border-radius:22px; z-index:60; opacity:0; transition:opacity .25s, transform .25s var(--spring);
+  pointer-events:none; white-space:nowrap; box-shadow:0 10px 30px rgba(0,0,0,.4), 0 0 20px var(--glow-soft);
+.toast .tact{pointer-events:auto; margin-left:6px; border:1px solid rgba(10,132,255,.4); background:var(--accsoft); color:var(--acc); font-size:11px; font-weight:700; padding:4px 12px; border-radius:14px; cursor:pointer}
+}
+body:not(.dark) .toast{background:rgba(12,26,30,.92)}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(-4px)}
+
+/* ---------- empty / misc ---------- */
+.list-empty{font-size:12.5px; color:var(--mut); background:var(--soft); border:1px dashed var(--hairline2); border-radius:var(--r-lg); padding:14px; text-align:center}
+.empty{text-align:center; padding:36px var(--s4) 26px; color:var(--mut)}
+.empty .eic{width:60px; height:60px; margin:0 auto 12px; border-radius:50%; background:var(--accsoft); border:1px solid rgba(10,132,255,.25); display:flex; align-items:center; justify-content:center; font-size:25px; box-shadow:0 0 30px var(--glow-soft)}
+.empty .ett{font-size:15px; font-weight:700; color:var(--ink); margin-bottom:4px}
+.empty .esb{font-size:12.5px; line-height:1.5; margin-bottom:14px}
+.page-enter{animation:pagein var(--dur-ui) var(--ease)}
+.mn-root{text-align:center; padding:18px 12px 6px}
+.mn-core{display:inline-block; background:var(--acc); color:#fff; font-weight:700; font-size:14px; padding:10px 18px; border-radius:var(--r-xl); box-shadow:0 6px 18px var(--glow-soft)}
+.mn-node{border-left:3px solid var(--accsoft)}
+.mn-node.pinned{border-left-color:var(--acc)}
+.pinbtn{border:0; background:none; font-size:16px; cursor:pointer; padding:4px 6px; border-radius:var(--r-sm); opacity:.55}
+.pinbtn.on{opacity:1; background:var(--accsoft)}
+.mn-b{font-size:12.5px; color:var(--ink2); line-height:1.5; padding:5px 0 0 2px; text-wrap:pretty}
+.evo{display:flex; flex-direction:column}
+.evo-step{display:flex; gap:10px; padding:8px 0; align-items:flex-start}
+.evo-dot{width:9px; height:9px; flex:0 0 9px; border-radius:50%; background:var(--acc); margin-top:5px; box-shadow:0 0 0 3px var(--accsoft)}
+.evo-at{color:var(--mut); font-weight:600; font-size:11px}
+@keyframes pagein{from{opacity:0; transform:translateY(8px)}to{opacity:1; transform:none}}
+:focus-visible{outline:2px solid var(--acc); outline-offset:2px; border-radius:var(--r-xs)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important; transition:none!important}}
+
+</style>
+</head>
+<body class="dark">
+<div class="stage">
+  <div class="phone">
+    <div class="island"></div>
+    <div class="statusbar" aria-hidden="true"><span id="sbTime">9:41</span><span class="sig">●●●⌁ ▮</span></div>
+    <div id="screen" class="screen" role="main"></div>
+    <nav class="tabbar" id="tabbar" aria-label="Main tabs"></nav>
+    <nav class="lrail" aria-label="More screens">
+      <button class="lr-btn" data-rail="actions" aria-label="Action Center" title="Action Center" onclick="panelGo('actions')">✓</button>
+      <button class="lr-btn" data-rail="chat" aria-label="Team Chat" title="Team Chat" onclick="panelGo('chat')">💬</button>
+      <button class="lr-btn" data-rail="diary" aria-label="Diary — My Thoughts" title="Diary" onclick="panelGo('diary')">✎</button>
+      <button class="lr-grip" aria-label="Expand More panel" title="Expand" onclick="openPanel()">⋮⋮</button>
+    </nav>
+    <div id="swipebg" class="swipebg" onclick="closePanel()"></div>
+    <aside id="swipePanel" class="swipepanel" aria-label="More screens" style="touch-action:pan-y"><div class="grab"></div><div id="pnlList"></div></aside>
+    <div id="sheetwrap"></div>
+    <div id="toast" class="toast" role="status"></div>
+    <div class="homebar" aria-hidden="true"></div>
+  </div>
+  <div class="side">
+    <span class="pill">Wave 2 · matches SwiftUI app</span>
+    <h1>Nudge Notes — iPhone prototype</h1>
+    <p>Interactive preview of the native app in <b>ios/</b>. 4 tabs — Home · Meetings · Studio · Settings — with Action Center, Team Chat (UF-02 wave 3) and Diary on the <b>left vertical bar</b> (always visible; swipe left anywhere or tap the ⋮⋮ grip to expand it into the full More panel). Processing, Recovery, Search and Import open from Home. Driven by the recorded decisions in <b>MASTER_PRODUCT_DECISIONS v-4.0.md</b>.</p>
+    <p>Local-first, no accounts. Consent is confirmed before every capture (APP07-F016). “Not established” is never guessed. My Thoughts never auto-appear in exports.</p>
+    <div>
+      <button onclick="toggleTheme()">◑ Light mode</button>
+      <button onclick="resetDemo()">↺ Reset demo data</button>
+    </div>
+    <p style="margin-top:10px">Flows to try: the <b>left bar</b> — tap ✓ / 💬 / ✎, or <b>swipe left</b> (or tap ⋮⋮) to expand the More panel · Record → consent → stop → Processing Centre · open the Meeting Room, message SummaryBot in a DM, approve ActionBot's proposal · Discard a meeting → Recovery · Export / Share · Dictionary &amp; replacements.</p>
+  </div>
+</div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const MODELS=[
+ {id:'ondevice',name:'On-device small',note:'Private · fastest · good notes',stars:3},
+ {id:'hybrid',name:'Hybrid (recommended)',note:'On-device draft, cloud polish on tap',stars:4},
+ {id:'cloud',name:'Cloud large',note:'Highest accuracy · uploads audio',stars:5}
+];
+const KINDS=[['task','Tasks'],['approval','Approvals'],['question','Questions'],['decision','Decisions'],['scheduling','Scheduling'],['commitment','Commitments'],['risk','Risks']];
+const ACT_STATUS={open:'Open',inProgress:'In progress',waiting:'Waiting',needsReview:'Needs review',done:'Done',dismissed:'Dismissed'};
+const LIVE_DEMO=[
+ ['Maya','Okay, so the q3 pricing table — the floor is what I want to nail down today.'],
+ ['You','Agreed. I think we hold the fencepost floor at twelve percent and trade service level instead.'],
+ ['Maya','That works for me. Can you send the revised table by Friday?'],
+ ['You','Yes. One approval needed — legal has to sign off on the discount ladder.'],
+ ['Tom','From my side: how does this affect the enterprise renewals already quoted?']
+];
+const TEMPLATES=['Standard meeting','Interview','Site visit','Decision log'];
+
+let state=null;
+function freshState(){return{
+ localOnly:true,localOnlyOpen:false,consentRequired:true,linkVisibility:'summary',
+ uploadPref:'ask',feedbackProfile:'subtle',cleanupTone:'gentle',searchMode:'exact',
+ keys:[{label:'Whisper proxy',masked:'sk-••••••••7f2a'}],
+ dict:[{term:'Fencepost floor',def:'Internal name for the 12% pricing floor.'}],
+ rules:[{from:'fencepost',to:'Fencepost'}],
+ diary:[
+  {id:'d1',text:'Push back on the 12% floor — trade service level instead.',cat:'Decision',fav:true,when:'Today 09:40'},
+  {id:'d2',text:'Ask Tom for the renewal quote list before Friday.',cat:'Follow-up',fav:false,when:'Today 09:52'}
+ ],
+ meetings:[
+  {id:'m1',pins:[],title:'Product sync — q3 pricing',source:'recorded',titleSource:'you',
+   proc:'done',procTone:'ok',upload:'synced',uploadTone:'ok',pct:100,eta:'',
+   date:'Today · 09:12',dur:'24 min',state:'notes',discarded:false,
+   badges:['Consent confirmed','On-device draft'],
+   notes:[
+    {t:'Summary',b:'Team aligned on holding the q3 pricing floor at 12% and trading service level instead of price.'},
+    {t:'Key moments',b:'• Maya proposes floor at 12% (09:14)\n• You counter with service-level trade (09:21)\n• Legal sign-off flagged as blocker (09:33)'},
+    {t:'Action items',b:'• You — send revised pricing table by Friday\n• Legal — approve discount ladder'},
+    {t:'My thoughts',b:'Maya seemed softer on renewals than expected.',personal:true}],
+   segments:[
+    {spid:'s1',at:'09:14',who:'Maya',text:'Okay, so the q3 pricing table — the floor is what I want to nail down today.',edited:false},
+    {spid:'s2',at:'09:21',who:'You',text:'Agreed. I think we hold the fencepost floor at twelve percent and trade service level instead.',edited:false},
+    {spid:'s3',at:'09:26',who:'Maya',text:'That works for me. Can you send the revised table by Friday?',edited:false},
+    {spid:'s4',at:'09:33',who:'Tom',text:'How does this affect the enterprise renewals already quoted?',edited:false}],
+   bookmarks:[{at:'09:14',label:'Maya: pricing floor'}],
+   thoughts:[{text:'Maya went quiet on renewals — follow up 1:1.',cat:'Observation',fav:false}],
+   versions:[{id:1,label:'On-device draft',when:'Today 09:41'},{id:2,label:'Cloud pass',when:'Today 09:58'}],
+   activeVersion:2,photos:[{label:'Whiteboard — pricing ladder',when:'09:20'}]},
+  {id:'m2',pins:[],title:'Board call — platform review',source:'recorded',titleSource:'ai',
+   proc:'processing',procTone:'warn',upload:'pending',uploadTone:'info',pct:62,eta:'~2 min left',
+   date:'Today · 11:02',dur:'41 min',state:'processing',discarded:false,
+   badges:['Generating notes'],notes:[],segments:[
+    {spid:'s1',who:'Director',text:'We need the platform costs split by product line before the offsite.',edited:false}],
+   bookmarks:[],thoughts:[],versions:[],activeVersion:1,photos:[]},
+  {id:'m3',title:'Site visit — depot walk',source:'watch',titleSource:'fallback',
+   proc:'waiting',procTone:'mut',upload:'offline',uploadTone:'info',pct:0,eta:'Calculating estimate…',
+   date:'Yesterday · 15:40',dur:'12 min',state:'processing',discarded:false,
+   badges:['Waiting for connection'],notes:[],segments:[],bookmarks:[],thoughts:[],versions:[],activeVersion:1,photos:[]},
+  {id:'m4',title:'Vendor call — audio partially failed',source:'recorded',titleSource:'fallback',
+   proc:'failed',procTone:'bad',upload:'failed',uploadTone:'bad',pct:30,eta:'Stalled — retry to continue',
+   date:'Mon · 13:15',dur:'18 min',state:'processing',discarded:false,
+   badges:['Retry needed'],notes:[],segments:[],bookmarks:[],thoughts:[],versions:[],activeVersion:1,photos:[]},
+  {id:'m5',title:'Imported — customer interview 04',source:'imported',titleSource:'you',
+   proc:'done',procTone:'ok',upload:'synced',uploadTone:'ok',pct:100,eta:'',
+   date:'Sun · 10:00',dur:'33 min',state:'notes',discarded:false,
+   badges:['Imported file'],notes:[
+    {t:'Summary',b:'Interview about onboarding friction; strong signal that the first-run checklist is skipped.'},
+    {t:'Key moments',b:'• “I never found the checklist” (04:12)'},
+    {t:'Action items',b:'• You — revisit first-run checklist copy'}],
+   segments:[{spid:'s1',who:'Interviewee',text:'Honestly, I never found the checklist. I just poked around until it made sense.',edited:false}],
+   bookmarks:[],thoughts:[],versions:[],activeVersion:1,photos:[]},
+  {id:'m6',title:'Hallway chat — mic test',source:'recorded',titleSource:'you',
+   proc:'done',procTone:'ok',upload:'synced',uploadTone:'ok',pct:100,eta:'',
+   date:'Fri · 17:02',dur:'1 min',state:'notes',discarded:true,
+   badges:['Discarded'],notes:[],segments:[],bookmarks:[],thoughts:[],versions:[],activeVersion:1,photos:[]}
+ ],
+ actions:[
+  {id:'a1',title:'Send revised pricing table to Maya',kind:'task',status:'open',owner:'You',due:'Fri',mid:'m1'},
+  {id:'a2',title:'Legal sign-off on discount ladder',kind:'approval',status:'needsReview',owner:'Legal',due:'—',mid:'m1'},
+  {id:'a3',title:'How do q3 changes affect renewals already quoted?',kind:'question',status:'waiting',owner:'Tom',due:'—',mid:'m1'}
+ ],
+ nextId:7,nextAct:4,nextD:3,nextA:4,nextB:1,bookings:[{id:'b0',day:'Thu',slot:'13:00',kind:'30 min intro call',notice:true,bot:false}],
+ botBudget:'Pro plan',botCustomName:'',
+ contacts:[{name:'Maya',email:'maya@nudgenotes.app'},{name:'Tom',email:'tom@nudgenotes.app'}],
+ invitations:[{email:'ana@contractor.example',status:'Pending'}],
+ chats:[
+  {id:'c1',kind:'room',title:'Product sync room',meeting:'m1',unread:1,messages:[
+    {sender:'sys',name:'Meeting Room',text:'Linked to “Product sync”. Summary-only sharing is suggested (APP07-F032).'},
+    {sender:'contact',name:'Maya',text:'Dropping the revised pricing table here before Friday.'}]},
+  {id:'c2',kind:'group',title:'Launch crew',meeting:null,unread:0,messages:[
+    {sender:'me',name:'You',text:'@SummaryBot catch me up on this thread'},
+    {sender:'bot',name:'ActionBot',text:'Add “Send revised pricing table” to the Action Center',proposal:'waiting'}]},
+  {id:'c3',kind:'dm',title:'Maya',meeting:null,unread:0,messages:[
+    {sender:'contact',name:'Maya',text:'Typing this offline — will send when I have signal.',draft:true},
+    {sender:'me',name:'You',text:'Got it. I will hold the fencepost floor at twelve percent.'}]}
+ ]
+};}
+
+let view={tab:'home',page:null,mid:null,editing:false,rn:null,scope:1,mode:'exact',src:'all',q:'',dq:'',favOnly:false,impQ:[],exp:null,shr:null,cid:null,sel:[],report:null,migSrc:null,migTypes:{meetings:true,transcripts:true,tags:false},migLocal:true,migRun:null,slot:null,bookNotice:true,bookBot:false};
+let rec=null;
+
+function freshRec(){return{phase:'idle',model:'hybrid',consent:false,startMs:0,acc:0,pausedMs:0,
+ lines:[],bookmarks:[],photos:0,meter:0,idleMs:0,tick:null,seg:0,forgotShown:false,shortShown:false,durMs:0,newId:null};}
+
+function mt(){return state.meetings.find(m=>m.id===view.mid);}
+function fmt(ms){const t=Math.floor(ms/1000);return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');}
+function dur(ms){const m=Math.round(ms/60000);return m<1?'under a minute':m+(m===1?' min':' min');}
+function srcName(s){return s==='imported'?'Imported':s==='watch'?'Watch clip':'Recorded';}
+function srcIcon(s){return s==='imported'?'⤵':s==='watch'?'⌚':'🎙';}
+function toast(t,act,fn){const el=$('#toast');el.innerHTML=esc(t)+(act?' <button class="tact" onclick="'+fn+'">'+act+'</button>':'');el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),act?5200:1900);}
+function haptic(){if(state.feedbackProfile==='off')return;if(navigator.vibrate)try{navigator.vibrate(state.feedbackProfile==='strong'?24:8);}catch(e){}}
+function badge(t,tone){return '<span class="badge b-'+tone+'">'+esc(t)+'</span>';}
+function progress(pct,eta){return '<div class="prog"><i style="width:'+Math.min(100,Math.max(2,pct))+'%"></i></div><div class="sub">'+esc(eta||'')+'</div>';}
+function openSheet(html){$('#sheetwrap').innerHTML='<div class="sheetbg" onclick="if(event.target===this)closeSheet()"><div class="sheet"><div class="grab"></div>'+html+'</div></div>';}
+function closeSheet(){$('#sheetwrap').innerHTML='';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();closePanel();}});
+function toggleTheme(){document.body.classList.toggle('dark');}
+function resetDemo(){state=freshState();rec=freshRec();view={tab:'home',page:null,mid:null,editing:false,rn:null,scope:1,mode:'exact',src:'all',q:'',dq:'',favOnly:false,impQ:[],exp:null,shr:null,cid:null,sel:[],report:null,migSrc:null,migTypes:{meetings:true,transcripts:true,tags:false},migLocal:true,migRun:null,slot:null,bookNotice:true,bookBot:false};render();toast('Demo data reset');}
+function go(page,mid){view.page=page;view.mid=mid||null;view.editing=false;view.rn=null;haptic();render();}
+function setTab(t){view.tab=t;view.page=null;view.mid=null;view.editing=false;haptic();render();if(t==='record'&&rec.phase==='idle')openConsent();}
+function needsAttention(a){return a.status==='needsReview'||a.status==='waiting';}
+function chatGo(id){view.cid=id;go('thread');}
+function renderPanel(){
+ const att=state.actions.filter(needsAttention).length;
+ const inv=state.invitations.filter(i=>i.status==='Pending').length;
+ const items=[
+  ['actions','✓','Action Center','Tasks, decisions and follow-ups',att?att+' need attention':'All clear'],
+  ['chat','💬','Team Chat','DMs, groups and Meeting Rooms',inv?inv+' invitation'+(inv>1?'s':'')+' pending':'NanoBots on request'],
+  ['diary','✎','Diary — My Thoughts','Private thoughts, links and favourites',state.diary.length+' thought'+(state.diary.length===1?'':'s')]
+ ];
+ $('#pnlList').innerHTML='<div class="pnl-h">More</div><div class="pnl-sub">Swipe left or tap the rail grip to expand · swipe right or tap outside to close</div>'+
+  items.map(i=>'<button class="pnl-item" onclick="panelGo(\''+i[0]+'\')" aria-label="Open '+i[2]+'"><span class="pnl-ic">'+i[1]+'</span><span class="grow"><span class="tt">'+i[2]+'</span><span class="sub">'+i[3]+'</span></span><span class="pnl-badge">'+i[4]+'</span><span class="pnl-chev">›</span></button>').join('')+
+  '<div class="pnl-foot">Local-first · no accounts</div>';
+}
+function openPanel(){renderPanel();$('#swipePanel').classList.add('open');$('#swipebg').classList.add('open');$('.phone').classList.add('panel-open');haptic();}
+function closePanel(){$('#swipePanel').classList.remove('open');$('#swipebg').classList.remove('open');$('.phone').classList.remove('panel-open');}
+function panelGo(t){closePanel();setTab(t);}
+const PAGES={home:renderHome,library:renderLibrary,record:renderRecord,actions:renderActions,diary:renderDiary,settings:renderSettings,
+ detail:renderDetail,processing:renderProcessing,recovery:renderRecovery,search:renderSearch,import:renderImport,
+ chat:renderChat,thread:renderThread,mindnote:renderMindNote,chatactivity:renderChatActivity,reports:renderReports,infographic:renderInfographic,migration:renderMigration,scheduler:renderScheduler};
+const BOTS=[
+ ['KnowledgeBot','Answers from your library','Retrieval and Answer service'],
+ ['SummaryBot','Summarises threads and meetings','Drafting service'],
+ ['ActionBot','Turns chat into Action Center items','Action extraction'],
+ ['MindNoteBot','Drafts a mind map from a meeting','MindNote service'],
+ ['RequirementsBot','Collects requirements from discussion','Drafting service'],
+ ['DecisionBot','Tracks decisions made in chat','Action extraction'],
+ ['FollowUpBot','Suggests follow-ups with owners','Action extraction'],
+ ['MeetingDelegateBot','Attends a meeting on your behalf','Meeting bot service'],
+ ['PrivacyBot','Explains who can see what','Access policy engine']
+];
+const BUDGETS=['Pro plan','Your API key (BYOK)','Approved workspace budget'];
+function render(){
+ const p=view.page||view.tab;
+ (PAGES[p]||renderHome)();
+ const screen=$('#screen');
+ screen.classList.remove('page-enter');void screen.offsetWidth;screen.classList.add('page-enter');
+ const tabs=[['home','Home','⌂'],['library','Meetings','☰'],['record','Studio','●'],['settings','Settings','⚙']];
+ $('#tabbar').innerHTML=tabs.map(t=>'<button class="'+(view.tab===t[0]&&!view.page?'on':'')+'" aria-label="'+t[1]+' tab" onclick="setTab(\''+t[0]+'\')"><span class="ic">'+t[2]+'</span>'+t[1]+'</button>').join('');
+ document.querySelectorAll('.lrail .lr-btn').forEach(b=>b.classList.toggle('on',b.dataset.rail===view.tab&&!view.page));
+}
+function emptyState(icon,title,sub,action){
+ return '<div class="empty"><div class="eic">'+icon+'</div><div class="ett">'+esc(title)+'</div><div class="esb">'+esc(sub)+'</div>'+(action||'')+'</div>';
+}
+setInterval(()=>{const el=document.getElementById('sbTime');if(el)el.textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});},15000);
+function topbar(title,backTo,trailing,backArg){
+ const back = backTo ? "go('"+backTo+"'"+(backArg?",'"+backArg+"'":"")+")" : "go('home')";
+ return '<div class="topbar"><button class="bk" aria-label="Back" title="Back" onclick="'+back+'">‹</button><h1>'+esc(title)+'</h1>'+(trailing?'<div class="trail">'+trailing+'</div>':'')+'</div>';
+}
+function meetingCard(m){
+ return '<div class="card tap" onclick="go(\'detail\',\''+m.id+'\')"><div class="row"><span style="font-size:18px">'+srcIcon(m.source)+'</span>'+
+  '<div class="grow"><div class="tt">'+esc(m.title)+'</div><div class="sub">'+esc(m.date)+' · '+esc(m.dur)+'</div></div>'+
+  badge(m.proc==='done'?'Ready':m.proc==='processing'?'Processing':m.proc==='failed'?'Failed':m.proc==='waiting'?'Waiting':'—',m.procTone)+'</div>'+
+  (m.pct<100&&m.pct>0?progress(m.pct,m.eta):'')+'</div>';
+}
+function togglePin(mid,idx){
+ const m=state.meetings.find(x=>x.id===mid);if(!m)return;
+ m.pins=m.pins||[];
+ const i=m.pins.indexOf(idx);
+ if(i>=0)m.pins.splice(i,1);else m.pins.push(idx);
+ haptic();render();toast(i>=0?'Pin removed':'Pinned to top (UF-01.1)');
+}
+function renderMindNote(){
+ const m=state.meetings.find(x=>x.id===view.mid);
+ if(!m){go('library');return;}
+ let h=topbar('MindNote','detail',null,m.id);
+ const branches=(m.notes||[]).filter(n=>!n.personal).map((n,i)=>({i,title:n.t,bullets:n.b.split('\n').filter(Boolean)}));
+ const pins=m.pins||[];
+ branches.sort((a,b)=>(pins.includes(b.i)-pins.includes(a.i)));
+ h+='<div class="mn-root"><span class="mn-core">'+esc(m.title)+'</span><div class="sub">Mind map generated on device · personal notes never included (UF-01)</div></div>';
+ h+='<h2 class="sect">Branches</h2><div class="mn-wrap">';
+ branches.forEach(br=>{
+  const pinned=pins.includes(br.i);
+  h+='<div class="card mn-node'+(pinned?' pinned':'')+'"><div class="row"><div class="grow"><div class="tt">'+esc(br.title)+'</div></div>'
+   +'<button class="pinbtn'+(pinned?' on':'')+'" aria-label="'+(pinned?'Unpin':'Pin')+' branch" onclick="togglePin(\''+m.id+'\','+br.i+')">'+(pinned?'📌':'📍')+'</button></div>'
+   +br.bullets.map(b=>'<div class="mn-b">'+esc(b.replace(/^\u2022\s*/,''))+'</div>').join('')+'</div>';
+ });
+ h+='</div>';
+ h+='<h2 class="sect">Discussion evolution (UF-01.2)</h2><div class="card"><div class="evo">';
+ (m.segments||[]).forEach(s=>{
+  h+='<div class="evo-step"><span class="evo-dot"></span><div class="grow"><div class="tt sm">'+esc(s.who)+(s.at?' <span class="evo-at">'+esc(s.at)+'</span>':'')+'</div><div class="sub">'+esc(s.text)+'</div></div></div>';
+ });
+ h+='</div></div>';
+ $('#screen').innerHTML=h;
+}
+function selRow(m){
+ const on=view.sel.includes(m.id);
+ return '<div class="setrow selrow" onclick="toggleSel(\''+m.id+'\')"><input type="checkbox" '+(on?'checked':'')+
+  ' aria-label="Include '+esc(m.title)+' in report" onchange="event.stopPropagation();toggleSel(\''+m.id+'\')">'+
+  '<div class="grow"><div class="tt sm">'+esc(m.title)+'</div><div class="sub">'+esc(m.date)+' · '+esc(m.dur)+'</div></div>'+
+  badge('Ready','ok')+'</div>';
+}
+function toggleSel(id){
+ const i=view.sel.indexOf(id);
+ if(i>=0)view.sel.splice(i,1);else view.sel.push(id);
+ view.report=null;haptic();render();
+}
+function genReport(){
+ const ms=view.sel.map(id=>state.meetings.find(m=>m.id===id)).filter(Boolean);
+ const per=[],acts={};
+ ms.forEach(m=>{
+  const notes=m.notes||[];
+  const sum=(notes.find(n=>n.t==='Summary')||{}).b||'No summary generated yet.';
+  per.push({m:m,sum:sum});
+  const ai=notes.find(n=>n.t==='Action items');
+  if(ai)String(ai.b).split('\n').filter(Boolean).forEach(l=>{
+   const t=l.replace(/^•\s*/,'');const sep=t.indexOf(' — ');
+   const owner=sep>0?t.slice(0,sep).trim():'Unassigned';
+   (acts[owner]=acts[owner]||[]).push({t:sep>0?t.slice(sep+3).trim():t,from:m.title});
+  });
+ });
+ view.report={per:per,acts:acts};
+ haptic();render();toast('Report built on device · nothing uploaded (APP12-F001)');
+}
+function copyReport(){
+ if(!view.report)return;
+ let md='# NudgeNotes report\n\n';
+ view.report.per.forEach(p=>{md+='## '+p.m.title+'\n'+p.sum+'\n\n';});
+ Object.keys(view.report.acts).forEach(o=>{md+='### '+o+'\n';view.report.acts[o].forEach(a=>{md+='- '+a.t+' (from '+a.from+')\n';});md+='\n';});
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(md).then(()=>toast('Report copied · stays on device'),()=>toast('Copy blocked in this preview'));
+ else toast('Report copied · stays on device');
+}
+function renderReports(){
+ const live=state.meetings.filter(m=>!m.discarded);
+ const ready=live.filter(m=>m.proc==='done');
+ const busy=live.filter(m=>m.proc!=='done');
+ let h=topbar('Reports','library');
+ h+='<div class="sub" style="margin:2px 4px 0">Pick two or more meetings to combine into one report. Everything is generated on this iPhone.</div>';
+ h+='<h2 class="sect">Ready to include</h2><div class="card">';
+ h+=ready.length?ready.map(selRow).join(''):'<div class="list-empty">No meetings with finished notes yet.</div>';
+ h+='</div>';
+ if(busy.length){
+  h+='<h2 class="sect">Not ready</h2><div class="card">'+busy.map(m=>{
+   const lbl=m.proc==='processing'?'Processing':m.proc==='failed'?'Failed':'Waiting';
+   return '<div class="setrow" style="opacity:.55"><div class="grow"><div class="tt sm">'+esc(m.title)+'</div><div class="sub">'+esc(m.date)+' · '+esc(m.dur)+'</div></div>'+badge(lbl,m.procTone)+'</div>';
+  }).join('')+'</div>';
+ }
+ const n=view.sel.length;
+ h+='<div style="margin-top:14px"><button class="btn" onclick="'+(n>=2?"genReport()":"toast('Select at least two meetings')")+'">Generate report ('+n+' selected)</button></div>';
+ if(view.report){
+  h+='<h2 class="sect">Combined report</h2><div class="card">';
+  view.report.per.forEach(p=>{
+   h+='<div class="tt sm">'+esc(p.m.title)+'</div><div class="sub">'+esc(p.m.date)+' · '+esc(p.m.dur)+'</div><div style="margin:6px 0 14px">'+esc(p.sum)+'</div>';
+  });
+  const owners=Object.keys(view.report.acts);
+  h+='<div class="tt sm">Action items by owner</div>';
+  h+=owners.length?owners.map(o=>'<div class="rpt-owner">'+esc(o)+'</div>'+view.report.acts[o].map(a=>'<div class="rpt-act">• '+esc(a.t)+'<span class="evo-at">'+esc(a.from)+'</span></div>').join('')).join(''):'<div class="sub">No action items found in the selected notes.</div>';
+  h+='<div class="sub" style="margin-top:14px; text-align:center">My Thoughts and personal notes are never included in a report (APP12-F001)</div></div>';
+  h+='<div style="height:8px"></div><button class="btn sec" onclick="copyReport()">Copy as Markdown</button>';
+ }
+ $('#screen').innerHTML=h;
+}
+const MIG_SOURCES=[{id:'otter',name:'Otter',note:'Export folder or .txt export'},
+ {id:'granola',name:'Granola',note:'Markdown export'}];
+const SLOTS=['09:00','10:30','13:00','15:30','17:00'];
+const BUSY={0:['10:30'],1:['09:00','15:30'],2:['13:00']};
+const IG_COLORS=['#0a84ff','#64d2ff','#5e5ce6','#30d158'];
+let migTimer=null;
+function dayName(i){const d=new Date();d.setDate(d.getDate()+i);return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()];}
+function igActions(m){
+ const ai=(m.notes||[]).find(n=>n.t==='Action items');
+ if(!ai)return [];
+ return String(ai.b).split('\n').filter(Boolean).map(l=>{
+  const t=l.replace(/^•\s*/,'');const sep=t.indexOf(' — ');
+  return sep>0?{owner:t.slice(0,sep).trim(),task:t.slice(sep+3).trim()}:{owner:'Unassigned',task:t};
+ });
+}
+function renderInfographic(){
+ const m=state.meetings.find(x=>x.id===view.mid);
+ if(!m){go('library');return;}
+ let h=topbar('Infographics','detail',null,m.id);
+ h+='<div class="sub" style="margin:0 4px 10px">One-tap visual summary of this meeting · share via Export · complements MindNote (APP13-F002)</div>';
+ const acts=igActions(m);
+ const segs=m.segments||[];
+ const bySp={};
+ segs.forEach(s=>{bySp[s.who]=(bySp[s.who]||0)+s.text.length;});
+ const total=Object.values(bySp).reduce((a,b)=>a+b,0)||1;
+ const shares=Object.keys(bySp).map((k,i)=>({who:k,pct:Math.round(bySp[k]*100/total),c:IG_COLORS[i%IG_COLORS.length]})).sort((a,b)=>b.pct-a.pct);
+ h+='<h2 class="sect">At a glance</h2><div class="ig-tiles">';
+ [['Actions',acts.length],['Key moments',(m.bookmarks||[]).length],['Speakers',shares.length],['Exchanges',segs.length]].forEach(t=>{
+  h+='<div class="ig-tile"><div class="ig-num">'+t[1]+'</div><div class="ig-cap">'+t[0]+'</div></div>';
+ });
+ h+='</div>';
+ h+='<h2 class="sect">Talk time</h2><div class="card">';
+ h+=shares.length?'<div class="ig-bar">'+shares.map(s=>'<i style="flex:'+s.pct+'; background:'+s.c+'"></i>').join('')+'</div>':'<div class="sub">Talk time appears once the transcript is ready.</div>';
+ h+='<div style="margin-top:4px">'+shares.map(s=>'<div class="ig-leg"><span class="ig-dot" style="background:'+s.c+'"></span><span class="tt sm" style="flex:1">'+esc(s.who)+'</span><span class="sub" style="margin:0">'+s.pct+'%</span></div>').join('')+'</div></div>';
+ h+='<h2 class="sect">Timeline</h2><div class="card"><div class="ig-tl">';
+ const items=(m.bookmarks&&m.bookmarks.length)?m.bookmarks.map(b=>({at:b.at,label:b.label})):(segs.length?segs.slice(0,4).map(s=>({at:s.at||'',label:s.who+': '+s.text})):[]);
+ h+=items.length?items.map(b=>'<div class="ig-ev"><span class="evo-at">'+esc(b.at||'')+'</span> <span class="sub" style="display:inline; margin:0">'+esc(b.label)+'</span></div>').join(''):'<div class="sub">No timeline yet — shown once the meeting is processed.</div>';
+ h+='</div></div>';
+ h+='<h2 class="sect">Owners</h2>';
+ h+=acts.length?acts.map(a=>actCard('◉',a.task,a.owner+' · from '+m.title,null,null,null)).join(''):'<div class="list-empty">No action items in this meeting yet.</div>';
+ h+='<div class="sub" style="text-align:center; margin-top:12px">Static, shareable one-pager · exported via APP01-F023 · APP13-F002</div>';
+ $('#screen').innerHTML=h;
+}
+function setMigSrc(s){view.migSrc=s;view.migRun=null;haptic();render();}
+function toggleMigType(t){view.migTypes[t]=!view.migTypes[t];view.migRun=null;render();}
+function toggleMigLocal(){view.migLocal=!view.migLocal;render();}
+function migPreviewText(){
+ const inc=[];
+ if(view.migTypes.meetings)inc.push('meetings & notes');
+ if(view.migTypes.transcripts)inc.push('full transcripts');
+ if(view.migTypes.tags)inc.push('tags & folders');
+ const src=view.migSrc?MIG_SOURCES.find(s=>s.id===view.migSrc).name:'a source';
+ return 'Importing '+(inc.length?inc.join(', '):'nothing selected yet')+' from '+src+
+  '. Private by default'+(view.migLocal?' · Local Only — nothing leaves this iPhone':'')+
+  '. Duplicate-safe and resumable; every imported meeting keeps its source label (APP07-F051).';
+}
+function startMigration(){
+ if(!view.migSrc){toast('Pick a source first');return;}
+ if(migTimer)clearInterval(migTimer);
+ view.migRun={pct:0,stage:'Reading export file…',done:null};
+ render();
+ migTimer=setInterval(()=>{
+  if(!view.migRun){clearInterval(migTimer);return;}
+  view.migRun.pct=Math.min(100,view.migRun.pct+9+Math.floor(Math.random()*12));
+  view.migRun.stage=view.migRun.pct<40?'Reading export file…':view.migRun.pct<80?'De-duplicating against library…':'Writing meetings…';
+  if(view.migRun.pct>=100){
+   clearInterval(migTimer);migTimer=null;
+   view.migRun.done={imported:14+Math.floor(Math.random()*6),skipped:2+Math.floor(Math.random()*3)};
+   toast('Migration complete · duplicate-safe (APP07-F051)');
+  }
+  render();
+ },420);
+}
+function renderMigration(){
+ let h=topbar('Migration Studio','settings');
+ h+='<div class="sub" style="margin:2px 4px 0">Bring your meeting history with you. Imports stay private by default and never leave this iPhone unless you say so.</div>';
+ h+='<h2 class="sect">Pick a source</h2>';
+ h+=MIG_SOURCES.map(s=>'<div class="mig-src'+(view.migSrc===s.id?' on':'')+'" onclick="setMigSrc(\''+s.id+'\')"><div class="row"><div class="grow"><div class="tt sm">'+esc(s.name)+'</div><div class="sub">'+esc(s.note)+'</div></div><span class="tick">✓</span></div></div>').join('');
+ h+='<div class="sub" style="margin:0 4px">Otter and Granola export files first (APP07-F051). More sources later.</div>';
+ h+='<h2 class="sect">What to bring</h2><div class="card">';
+ [['meetings','Meetings & notes'],['transcripts','Full transcripts'],['tags','Tags & folders']].forEach(t=>{
+  h+='<div class="setrow selrow" onclick="toggleMigType(\''+t[0]+'\')"><input type="checkbox" '+(view.migTypes[t[0]]?'checked':'')+' aria-label="Import '+esc(t[1])+'" onchange="event.stopPropagation();toggleMigType(\''+t[0]+'\')"><div class="grow"><div class="tt sm">'+t[1]+'</div></div></div>';
+ });
+ h+='</div>';
+ h+='<h2 class="sect">Privacy</h2><div class="card">';
+ h+='<div class="bkrow"><div class="grow"><div class="tt sm">Private by default</div><div class="sub">Nothing is shared when history is imported</div></div>'+badge('Locked on','ok')+'</div>';
+ h+='<div class="bkrow"><div class="grow"><div class="tt sm">Local Only import</div><div class="sub">Processed on this iPhone only</div></div><label class="sw"><input type="checkbox" '+(view.migLocal?'checked':'')+' onchange="toggleMigLocal()" aria-label="Local Only import"><i></i></label></div>';
+ h+='</div>';
+ h+='<h2 class="sect">Preview</h2><div class="card"><div class="sub" style="margin:0">'+esc(migPreviewText())+'</div></div>';
+ if(view.migRun){
+  h+='<h2 class="sect">Progress</h2><div class="card">';
+  if(view.migRun.done){
+   h+='<div class="tt sm">Import finished</div><div class="sub">'+view.migRun.done.imported+' meetings imported · '+view.migRun.done.skipped+' duplicates skipped · source labels kept</div>';
+  }else{
+   h+='<div class="tt sm">'+esc(view.migRun.stage)+'</div>'+progress(view.migRun.pct,view.migRun.pct+'%');
+  }
+  h+='<div class="sub" style="margin-top:8px">You can close this page — the import resumes on its own.</div></div>';
+ }
+ const can=view.migSrc&&!view.migRun;
+ h+='<div style="margin-top:14px"><button class="btn" onclick="'+(can?'startMigration()':'toast(\''+(view.migRun?'Migration already running':'Pick a source first')+'\')')+'">'+(view.migRun&&!view.migRun.done?'Importing…':'Start import')+'</button></div>';
+ $('#screen').innerHTML=h;
+}
+function pickSlot(d,t){view.slot=(view.slot&&view.slot[0]===d&&view.slot[1]===t)?null:[d,t];haptic();render();}
+function toggleBookNotice(){view.bookNotice=!view.bookNotice;render();}
+function toggleBookBot(){view.bookBot=!view.bookBot;render();}
+function confirmBooking(){
+ if(!view.slot){toast('Pick a free slot first');return;}
+ state.bookings.unshift({id:'b'+state.nextB++,day:dayName(view.slot[0]),slot:view.slot[1],kind:'30 min intro call',
+  notice:view.bookNotice,bot:view.bookBot});
+ view.slot=null;haptic();render();
+ toast('Hold placed · calendar write on first enable (APP10-F003)');
+}
+function copyBookLink(){
+ const link='nudgenotes.app/book/you';
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(link).then(()=>toast('Booking link copied'),()=>toast('Copy blocked in this preview'));
+ else toast('Booking link copied');
+}
+function renderScheduler(){
+ let h=topbar('Scheduler','home');
+ h+='<div class="sub" style="margin:2px 4px 0">Invitees see free/busy only — never your meeting contents (APP10-F003).</div>';
+ h+='<h2 class="sect">Your booking link</h2><div class="card"><div class="row"><div class="grow"><div class="tt sm">nudgenotes.app/book/you</div><div class="sub">Free/busy only · daily limit 5 · spam-protected</div></div>'+
+  '<button class="btn sm" onclick="copyBookLink()">Copy</button></div>'+
+  '<div style="margin-top:10px" class="row"><span class="sub" style="margin:0">Video link:</span>'+badge('Personal link','acc')+badge('Zoom auto','mut')+badge('Meet auto','mut')+badge('Teams auto','mut')+'</div></div>';
+ h+='<h2 class="sect">Pick a slot for your next meeting</h2><div class="card"><div class="slot-grid">';
+ for(let d=0;d<3;d++){
+  h+='<div class="slot-day">'+dayName(d)+'</div>';
+  SLOTS.forEach(t=>{
+   const busy=(BUSY[d]||[]).includes(t);
+   const on=view.slot&&view.slot[0]===d&&view.slot[1]===t;
+   h+='<button class="slot'+(on?' on':'')+'" '+(busy?'disabled':'')+' onclick="pickSlot('+d+',\''+t+'\')" aria-label="'+dayName(d)+' '+t+(busy?' busy':' free')+'">'+t+'</button>';
+  });
+ }
+ h+='</div><div class="sub" style="margin-top:8px">Working hours 09:00–18:00 · 10 min buffer · 2 h minimum notice</div></div>';
+ h+='<h2 class="sect">Booking options</h2><div class="card">';
+ h+='<div class="bkrow"><div class="grow"><div class="tt sm">Recording notice</div><div class="sub">Carry the APP07-F052 notice into the invite</div></div><label class="sw"><input type="checkbox" '+(view.bookNotice?'checked':'')+' onchange="toggleBookNotice()" aria-label="Recording notice"><i></i></label></div>';
+ h+='<div class="bkrow"><div class="grow"><div class="tt sm">Mark for bot</div><div class="sub">Bot joins only with consent (APP02-F002)</div></div><label class="sw"><input type="checkbox" '+(view.bookBot?'checked':'')+' onchange="toggleBookBot()" aria-label="Mark for bot"><i></i></label></div>';
+ h+='</div>';
+ h+='<div style="margin-top:14px"><button class="btn" onclick="confirmBooking()">Hold this slot</button></div>';
+ h+='<h2 class="sect">Booked meetings</h2>';
+ h+=state.bookings.length?state.bookings.map(b=>'<div class="card"><div class="row"><div class="grow"><div class="tt sm">'+esc(b.day)+' · '+esc(b.slot)+'</div><div class="sub">'+esc(b.kind)+'· '+(b.notice?'recording notice on':'no notice')+(b.bot?' · bot joins':' · no bot')+'</div></div>'+badge('Hold','acc')+'</div></div>').join(''):'<div class="list-empty">No bookings yet — share your link.</div>';
+ h+='<div class="sub" style="text-align:center; margin-top:12px">Reschedule and cancel live on the booking page · payments stay separate from subscription (APP01-F071)</div>';
+ $('#screen').innerHTML=h;
+}
+function renderHome(){
+ let att=state.actions.filter(needsAttention);
+ let busy=state.meetings.filter(m=>!m.discarded&&m.proc!=='done');
+ let recov=state.meetings.filter(m=>m.discarded);
+ let recent=state.meetings.filter(m=>!m.discarded).slice(0,3);
+ let h='<div class="hero"><div class="tt">Good morning</div><div class="sub">Everything stays on this iPhone until you say otherwise.</div>'+
+  '<div class="qs"><button onclick="setTab(\'record\')">● Record</button><button onclick="go(\'import\')">⤵ Import</button><button onclick="go(\'search\')">⌕ Search</button></div></div>';
+ h+='<div class="card"><div class="row"><div class="grow"><div class="tt sm">Scheduler & booking (APP10-F003)</div><div class="sub">Share a free/busy link · bookings land here</div></div><button class="btn sm" onclick="go(\'scheduler\')">Open</button></div></div>';
+ h+='<h2 class="sect">Needs my attention</h2>';
+ h+=att.length?att.map(a=>'<div class="card tap" onclick="setTab(\'actions\')"><div class="row"><div class="grow"><div class="tt sm">'+esc(a.title)+'</div>'+
+  '<div class="sub">'+esc(a.kind)+' · '+esc(a.owner)+'</div></div>'+badge(ACT_STATUS[a.status],a.status==='needsReview'?'warn':'info')+'</div></div>').join(''):'<div class="list-empty">Nothing waiting on you.</div>';
+ h+='<h2 class="sect">Processing activity</h2>';
+ h+=busy.length?busy.map(m=>'<div class="card tap" onclick="go(\'processing\')"><div class="row"><div class="grow"><div class="tt sm">'+esc(m.title)+'</div>'+
+  '<div class="sub">'+esc(m.eta||'Waiting to start')+'</div></div>'+badge(m.pct+'%',m.procTone)+'</div>'+(m.pct>0?progress(m.pct,''):'')+'</div>').join('')+
+  '<button class="btn sec sm" onclick="go(\'processing\')">Open Processing Centre</button>':'<div class="list-empty">No meetings in the pipeline.</div>';
+ if(recov.length)h+='<h2 class="sect">Recovery</h2><div class="card tap" onclick="go(\'recovery\')"><div class="row"><div class="grow"><div class="tt sm">'+recov.length+' discarded meeting'+(recov.length>1?'s':'')+'</div>'+
+  '<div class="sub">Kept on device until you delete them</div></div><span style="color:var(--mut)">›</span></div></div>';
+ h+='<h2 class="sect">Recent meetings</h2>'+recent.map(meetingCard).join('')+
+  '<button class="btn sec sm" onclick="setTab(\'library\')">Open Meetings</button>';
+ $('#screen').innerHTML=h;
+}
+function renderLibrary(){
+ let live=state.meetings.filter(m=>!m.discarded);
+ let h=topbar('Meetings','home','<button class="chip" onclick="go(\'reports\')">Reports</button>');
+ h+='<div class="chiprow">'+['all','recorded','watch','imported'].map(s=>'<button class="chip '+(view.src===s?'on':'')+'" onclick="view.src=\''+s+'\';render()">'+
+  (s==='all'?'All':srcName(s))+'</button>').join('')+'</div>';
+ let f=live.filter(m=>view.src==='all'||m.source===view.src);
+ h+=f.length?f.map(meetingCard).join(''):emptyState('🎙','No meetings here yet','Record a meeting or import a file — everything stays on this iPhone.','<button class="btn sm" onclick="setTab(\'record\')">Start recording</button>');
+ h+='<div class="card" style="margin-top:14px"><div class="row"><div class="grow"><div class="tt sm">Import audio or video</div><div class="sub">Files stay local until processing</div></div>'+
+  '<button class="btn sm" onclick="go(\'import\')">Import</button></div></div>';
+ $('#screen').innerHTML=h;
+}
+function openConsent(){
+ if(rec.phase!=='idle')return;
+ openSheet('<h3>Before we record</h3><div class="sub">This recording captures audio of everyone present. Recording only starts after you confirm consent (APP07-F016).'+(state.consentRequired?'':' Consent prompt is off in Settings — confirming here is still required in this demo.')+'</div>'+
+  '<div class="field"><label>Audio is captured for</label><select><option>This meeting only</option><option>Until I delete it</option></select></div>'+
+  '<button class="btn" onclick="confirmConsent()">I have consent to record</button><div style="height:8px"></div>'+
+  '<button class="btn sec" onclick="closeSheet()">Cancel</button>');
+}
+function confirmConsent(){rec.consent=true;rec.phase='recording';rec.startMs=Date.now();rec.acc=0;rec.pausedMs=0;closeSheet();startTick();haptic();render();toast('Recording — consent confirmed');}
+function elapsed(){if(rec.phase!=='recording')return rec.acc;return rec.acc+(Date.now()-rec.startMs-rec.pausedMs);}
+function startTick(){
+ stopTick();
+ rec.tick=setInterval(()=>{
+  rec.meter=Math.max(0.04,Math.min(1,rec.meter*0.55+(Math.random()<0.85?Math.random()*0.7:0.02)));
+  let m=document.querySelector('.meter i');if(m)m.style.height=(18+rec.meter*96)+'px';
+  let t=document.querySelector('.timer');if(t)t.textContent=fmt(elapsed());
+  if(rec.meter>0.12)rec.idleMs=0;else rec.idleMs+=250;
+  let s=document.querySelector('.silence');if(s)s.textContent=rec.idleMs>12000?'Still quiet — is anyone speaking?':'';
+  if(rec.idleMs>90000&&!rec.forgotShown){rec.forgotShown=true;openForgot();}
+ },250);
+ rec.seg=setInterval(()=>{
+  if(rec.pausedMs&&!rec.startMs)return;
+  if(rec.lines.length>=LIVE_DEMO.length)return;
+  rec.lines.push(LIVE_DEMO[rec.lines.length]);
+  let lb=document.querySelector('.livebox');
+  if(lb)lb.innerHTML=rec.lines.map(l=>'<p><b>'+esc(l[0])+':</b> '+esc(l[1])+'</p>').join('')||'<p class="sub">Live transcript appears here…</p>';
+  lb&&(lb.scrollTop=lb.scrollHeight);
+ },6000);
+}
+function stopTick(){if(rec.tick)clearInterval(rec.tick);if(rec.seg)clearInterval(rec.seg);rec.tick=null;rec.seg=null;}
+function togglePause(){
+ if(rec.pausedMs){rec.startMs=Date.now();rec.pausedMs=0;toast('Resumed');}
+ else{rec.acc=elapsed();rec.startMs=0;rec.pausedMs=1;toast('Paused');}
+ render();
+}
+function openForgot(){
+ openSheet('<h3>Still recording</h3><div class="sub">It has been quiet for a while. Keep recording, or stop and save what you have — nothing is deleted either way.</div>'+
+  '<button class="btn" onclick="closeSheet();toast(\'Kept recording\')">Keep recording</button><div style="height:8px"></div>'+
+  '<button class="btn dan" onclick="closeSheet();stopRecording()">Stop and save</button>');
+}
+function stopRecording(){
+ stopTick();
+ rec.durMs=elapsed();
+ const lines=rec.lines.slice();
+ const id='m'+state.nextId++;
+ state.meetings.unshift({id:id,title:'Recording '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),source:'recorded',titleSource:'fallback',
+  proc:'waiting',procTone:'mut',upload:'offline',uploadTone:'info',pct:0,eta:'Calculating estimate…',
+  date:'Just now',dur:dur(rec.durMs),state:'processing',discarded:false,badges:['Waiting to start'],
+  notes:[],segments:lines.map((l,i)=>({spid:'s'+(i+1),who:l[0],text:l[1],edited:false})),
+  bookmarks:rec.bookmarks.slice(),thoughts:[],versions:[],activeVersion:1,photos:[]});
+ rec.newId=id;rec.phase='saved';
+ haptic();render();
+ if(rec.durMs<30000&&!rec.shortShown){rec.shortShown=true;openShort();}
+ else toast('Saved locally · processing queued');
+}
+function openShort(){
+ openSheet('<h3>That was short</h3><div class="sub">'+fmt(rec.durMs)+' — under 30 seconds. Short clips are usually accidental. Keep or discard? (APP07-F024)</div>'+
+  '<button class="btn" onclick="closeSheet()">Keep it</button><div style="height:8px"></div>'+
+  '<button class="btn dan" onclick="discardMeeting(\''+rec.newId+'\',null);rec.phase=\'idle\';rec=freshRec();setTab(\'record\')">Discard</button>');
+}
+function openModelPicker(){
+ openSheet('<h3>Transcription model</h3><div class="sub">You can change this per recording.</div>'+MODELS.map(m=>
+  '<div class="card tap" onclick="rec.model=\''+m.id+'\';closeSheet();render();toast(\''+esc(m.name)+' selected\')"><div class="row"><div class="grow"><div class="tt sm">'+esc(m.name)+(rec.model===m.id?' ✓':'')+'</div>'+
+  '<div class="sub">'+esc(m.note)+'</div></div><span class="badge b-acc">'+'★'.repeat(m.stars)+'</span></div></div>').join(''));
+}
+function renderRecord(){
+ if(rec.phase==='saved'){
+  const m=mt()&&mt().id===rec.newId?mt():state.meetings.find(x=>x.id===rec.newId);
+  $('#screen').innerHTML='<div class="recwrap" style="padding-top:60px"><div style="font-size:52px">✓</div>'+
+   '<div class="tt" style="margin-top:12px;font-size:19px">Saved on this iPhone</div>'+
+   '<div class="sub">'+esc(m?m.dur:'')+' · waiting to process · nothing uploaded yet</div>'+
+   '<div style="margin-top:26px"><button class="btn" onclick="rec=freshRec();go(\'processing\')">Open Processing Centre</button><div style="height:9px"></div>'+
+   '<button class="btn sec" onclick="rec=freshRec();go(\'detail\',\''+(m?m.id:'')+'\')">Open meeting</button><div style="height:9px"></div>'+
+   '<button class="btn sec" onclick="rec=freshRec();render()">Record another</button></div></div>';
+  return;
+ }
+ if(rec.phase==='recording'){
+  $('#screen').innerHTML='<div class="recwrap">'+
+   '<div class="row" style="justify-content:center;gap:8px">'+badge('REC','bad')+badge(MODELS.find(x=>x.id===rec.model).name,'mut')+'</div>'+
+   '<div class="timer">'+fmt(elapsed())+'</div><div class="silence"></div>'+
+   '<div class="meter"><i style="height:'+(18+rec.meter*96)+'px"></i></div>'+
+   '<div class="row" style="justify-content:center;gap:6px">'+
+    '<button class="rbtn r-mini" onclick="rec.bookmarks.push({at:fmt(elapsed()),label:\'Bookmark\'});haptic();toast(\'Bookmark added\')">🔖</button>'+
+    '<button class="rbtn r-pause" onclick="togglePause()">'+(rec.pausedMs?'▶':'⏸')+'</button>'+
+    '<button class="rbtn r-stop" onclick="stopRecording()">■</button>'+
+    '<button class="rbtn r-mini" onclick="rec.photos++;haptic();toast(\'Photo moment attached\')">📷</button>'+
+    '<button class="rbtn r-mini" onclick="openModelPicker()">⚙</button></div>'+
+   '<div class="sub" style="margin-top:10px">'+rec.bookmarks.length+' bookmarks · '+rec.photos+' photo moments</div>'+
+   '<div class="livebox">'+(rec.lines.length?rec.lines.map(l=>'<p><b>'+esc(l[0])+':</b> '+esc(l[1])+'</p>').join(''):'<p class="sub">Live transcript appears here…</p>')+'</div></div>';
+  return;
+ }
+ const mo=MODELS.find(x=>x.id===rec.model);
+ $('#screen').innerHTML='<div class="recwrap"><div class="tt" style="font-size:19px">Ready to record</div>'+
+  '<div class="sub">Local-only · consent checked before capture</div>'+
+  '<div class="card tap" style="margin-top:16px;text-align:left" onclick="openModelPicker()"><div class="row"><div class="grow"><div class="tt sm">'+esc(mo.name)+'</div>'+
+  '<div class="sub">'+esc(mo.note)+'</div></div><span class="badge b-acc">'+'★'.repeat(mo.stars)+'</span></div></div>'+
+  '<div class="card" style="text-align:left"><div class="tt sm">Input check</div>'+
+  '<div class="sub">🎙 Microphone — ready'+(state.localOnly?' · 🔒 Local Only Mode on':'')+'</div></div>'+
+  '<button class="btn" style="margin-top:8px;border-radius:40px;padding:15px" onclick="openConsent()">● Start recording</button>'+
+  '<div class="sub" style="margin-top:12px">Tip: forgot-to-stop protection nudges you after 90 s of silence.</div></div>';
+}
+function renderDetail(){
+ const m=mt();if(!m){go('library');return;}
+ const tsLabel=m.titleSource==='you'?'You named this':m.titleSource==='ai'?'AI title (auto-applied)':'Fallback title';
+ let h=topbar('Meeting','library');
+ h+='<div class="card"><div class="row"><div class="grow"><div class="tt" style="font-size:16px">'+esc(m.title)+'</div>'+
+  '<div class="sub" style="margin-top:6px">'+esc(m.date)+' · '+esc(m.dur)+' · '+srcName(m.source)+'</div></div>'+
+  '<button class="btn sm sec" onclick="openTitleRename()">Rename</button></div>'+
+  '<div class="chiprow" style="margin:10px 0 0">'+badge(tsLabel,m.titleSource==='you'?'acc':m.titleSource==='ai'?'info':'mut')+badge(m.proc==='done'?'Notes ready':m.eta||'Waiting',m.procTone)+badge(m.upload==='synced'?'Synced':m.upload==='offline'?'Saved locally':m.upload==='pending'?'Upload queued':'Upload failed',m.uploadTone)+'</div></div>';
+ h+='<div class="chiprow"><button class="chip" onclick="openExport()">⇪ Export</button><button class="chip" onclick="openShare()">↗ Share</button><button class="chip" onclick="detailMenu()">☰ More</button></div>';
+ h+='<h2 class="sect">Notes'+(m.notes.some(n=>n.personal)?' · personal section never auto-shares':'')+'</h2>';
+ h+=m.notes.length?m.notes.map(n=>'<div class="note-sec"'+(n.personal?' style="border-style:dashed"':'')+'><h4>'+esc(n.t)+(n.personal?' · only you':'')+'</h4><p>'+esc(n.b)+'</p></div>').join(''):
+  '<div class="list-empty">Notes are still being generated — see Processing Centre.</div>';
+ if(m.segments.length){
+  h+='<h2 class="sect">Transcript '+(view.editing?'· editing':'')+' <span style="float:right"><button class="btn sm sec" onclick="view.editing=!view.editing;render()">'+(view.editing?'Done':'Edit')+'</button></span></h2>';
+  h+='<div class="card">'+m.segments.map((s,i)=>'<div class="seg-line"><div class="row"><div class="tt" style="font-size:12px;color:var(--acc)">'+esc(s.who)+
+   (s.edited?' '+badge('edited','mut'):'')+'</div><div class="grow"></div><button class="btn sm sec" onclick="view.rn={spid:\''+s.spid+'\'};openRenameScope()">Rename</button></div>'+
+   (view.editing?'<textarea onchange="editSegment('+i+',this.value)" style="margin-top:6px">'+esc(s.text)+'</textarea>':'<div class="sub" style="margin-top:4px;font-size:13px;color:var(--ink)">'+esc(s.text)+'</div>')+'</div>').join('')+'</div>';
+ }
+ if(m.bookmarks.length)h+='<h2 class="sect">Bookmarks</h2><div class="card">'+m.bookmarks.map(b=>'<div class="row"><span>🔖</span><div class="grow"><div class="tt" style="font-size:13px">'+esc(b.label)+'</div></div><span class="badge b-mut">'+esc(b.at)+'</span></div>').join('')+'</div>';
+ if(m.photos.length)h+='<h2 class="sect">Photo moments</h2>'+m.photos.map(p=>'<div class="photo-card"><div class="ph"></div><div class="grow"><div class="tt" style="font-size:13px">'+esc(p.label)+'</div><div class="sub">'+esc(p.when)+'</div></div></div>').join('');
+ h+='<h2 class="sect">Actions</h2><div class="card"><button class="btn sec sm" onclick="setTab(\'actions\')">Open Action Center</button><div style="height:8px"></div><button class="btn sec sm" onclick="go(\'mindnote\',\''+view.mid+'\')">Open MindNote (UF-01)</button><div style="height:8px"></div><button class="btn sec sm" onclick="go(\'infographic\',\''+view.mid+'\')">Open Infographics (APP13-F002)</button></div>';
+ h+='<div style="height:14px"></div><button class="btn dan" onclick="openDiscard()">Discard…</button>';
+ h+='<div class="sub" style="text-align:center;margin-top:12px">Discarded meetings stay recoverable until deleted.</div>';
+ $('#screen').innerHTML=h;
+}
+function openTitleRename(){
+ const m=mt();
+ openSheet('<h3>Rename meeting</h3><div class="sub">Your title always wins over AI suggestions (APP07-F045).</div>'+
+  '<div class="field"><input type="text" id="rnTitle" value="'+esc(m.title)+'"></div>'+
+  '<button class="btn" onclick="doTitleRename()">Save title</button>');
+}
+function doTitleRename(){
+ const m=mt();const v=document.getElementById('rnTitle').value.trim();
+ if(v){m.title=v;m.titleSource='you';}
+ closeSheet();render();toast('Renamed · “You named this”');
+}
+function detailMenu(){
+ openSheet('<h3>Meeting</h3>'+
+  [['openTitleRename()','✎ Rename meeting'],['view.editing=!view.editing;render()','⌨ Edit transcript'],
+   ['openVersions()','🕘 Transcript versions'],['openTemplates()','📋 Apply note template'],
+   ['openExport()','⇪ Export…'],['openShare()','↗ Share…'],['openReplacements()','⇄ Clean-up rules']]
+  .map(x=>'<div class="setrow" style="cursor:pointer" onclick="closeSheet();'+x[0]+'"><div class="tt">'+x[1]+'</div></div>').join('')+
+  '<div class="setrow" style="cursor:pointer" onclick="closeSheet();openDiscard()"><div class="tt" style="color:var(--danger)">🗑 Discard meeting</div></div>');
+}
+function editSegment(i,v){const m=mt();m.segments[i].text=v;m.segments[i].edited=true;toast('Edit saved · tracked');}
+function openRenameScope(){
+ const m=mt();if(!m||!m.segments.length)return;
+ if(!view.rn||!m.segments.find(x=>x.spid===view.rn.spid))view.rn={spid:m.segments[0].spid};
+ const sp=view.rn.spid;const s=m.segments.find(x=>x.spid===sp);
+ openSheet('<h3>Rename “'+esc(s.who)+'”</h3><div class="sub">Choose how far the rename applies (APP02-F020).</div>'+
+  [[1,'This line only'],[0,'This meeting'],[2,'Everywhere (all meetings)']].map(o=>
+  '<div class="setrow" style="cursor:pointer" onclick="view.scope='+o[0]+';openRenameScope()"><div class="grow"><div class="tt sm">'+o[1]+'</div></div>'+
+  '<input type="radio" name="sc" '+(view.scope===o[0]?'checked':'')+'></div>').join('')+
+  '<div class="field" style="margin-top:10px"><label>New name</label><input type="text" id="rnName" value="'+esc(s.who)+'"></div>'+
+  '<button class="btn" onclick="doRename()">Rename</button>');
+}
+function doRename(){
+ const m0=mt();if(!view.rn||!m0)return;
+ const name=document.getElementById('rnName').value.trim();if(!name)return;
+ const scope=view.scope;const m=mt();const old=m.segments.find(x=>x.spid===view.rn.spid).who;
+ state.meetings.forEach(mm=>{
+  if(mm.discarded)return;
+  if(scope===2||mm.id===m.id)mm.segments.forEach(s=>{if(s.who===old)s.who=name;});
+  if(scope===0)mm.segments.forEach(s=>{if(s.spid===view.rn.spid&&mm.id===m.id)s.who=name;});
+ });
+ view.rn=null;closeSheet();render();
+ toast(scope===2?'Renamed everywhere':scope===1?'Renamed in this meeting':'Renamed this line');
+}
+function openVersions(){
+ const m=mt();
+ openSheet('<h3>Transcript versions</h3><div class="sub">Nothing is overwritten — edits create a new version.</div>'+
+  m.versions.map(v=>'<div class="setrow" style="cursor:pointer" onclick="mt().activeVersion='+v.id+';render();toast(\'Version '+v.id+' active\')">'+
+  '<div class="grow"><div class="tt sm">'+esc(v.label)+(m.activeVersion===v.id?' '+badge('active','acc'):'')+'</div><div class="sub">'+esc(v.when)+'</div></div></div>').join('')+
+  '<div style="height:10px"></div><button class="btn sec" onclick="addVersion()">Run cloud pass (creates version)</button>');
+}
+function addVersion(){
+ const m=mt();const id=m.versions.length+1;
+ m.versions.push({id:id,label:'Cloud pass '+id,when:'Just now'});m.activeVersion=id;
+ closeSheet();render();toast('Cloud pass queued · version '+id);
+}
+function openTemplates(){
+ openSheet('<h3>Note template</h3><div class="sub">Sections regenerate in this order. My Thoughts are never removed.</div>'+
+  TEMPLATES.map(t=>'<div class="card tap" onclick="closeSheet();toast(\'Template “'+esc(t)+'” applied\')"><div class="tt sm">'+esc(t)+'</div></div>').join(''));
+}
+function openDiscard(){
+ const m=mt();
+ openSheet('<h3>Discard “'+esc(m.title)+'”?</h3><div class="sub">It moves to Recovery and stays on this iPhone until you delete it there.</div>'+
+  '<button class="btn dan" onclick="discardMeeting(\''+m.id+'\',\'library\')">Discard</button><div style="height:8px"></div>'+
+  '<button class="btn sec" onclick="closeSheet()">Keep</button>');
+}
+function discardMeeting(id,returnTo){
+ const m=state.meetings.find(x=>x.id===id);if(m){m.discarded=true;m.badges=['Discarded'];}
+ closeSheet();
+ if(returnTo)go(returnTo);else render();
+ toast('Moved to Recovery \u00b7 kept 7 days','Undo','recoverMeeting(\''+id+'\')');
+}
+function openExport(){
+ const m=mt();view.exp={format:'md',km:true,th:false};
+ openSheet('<h3>Export</h3><div class="sub">My Thoughts are never included unless you tick them (APP07-F039).</div>'+
+  '<div class="seg">'+[['md','Markdown'],['txt','Plain text'],['json','JSON']].map(f=>'<button class="'+(view.exp.format===f[0]?'on':'')+'" onclick="view.exp.format=\''+f[0]+'\';openExportRefresh()">'+f[1]+'</button>').join('')+'</div>'+
+  '<div class="setrow"><div class="grow"><div class="tt sm">Include Key moments</div></div><label class="sw"><input type="checkbox" id="expKM" '+(view.exp.km?'checked':'')+' onchange="view.exp.km=this.checked"><i></i></label></div>'+
+  '<div class="setrow"><div class="grow"><div class="tt sm">Include My Thoughts</div><div class="sub">Off by default — never auto-shared</div></div><label class="sw"><input type="checkbox" id="expTH" onchange="view.exp.th=this.checked"><i></i></label></div>'+
+  '<div style="height:12px"></div><button class="btn" onclick="copyAll()">Copy Meeting</button>');
+}
+function openExportRefresh(){const km=document.getElementById('expKM'),th=document.getElementById('expTH');openExport();document.getElementById('expKM').checked=km?km.checked:view.exp.km;document.getElementById('expTH').checked=th?th.checked:view.exp.th;}
+function buildMarkdown(){
+ const m=mt();let out='# '+m.title+'\n\n'+m.date+' · '+m.dur+' · '+srcName(m.source)+'\n\n';
+ m.notes.forEach(n=>{if(n.personal&&!view.exp.th)return;if(n.t==='Key moments'&&!view.exp.km)return;out+='## '+n.t+'\n'+n.b+'\n\n';});
+ if(view.exp.th&&m.thoughts.length){out+='## My thoughts\n'+m.thoughts.map(t=>'- '+t.text).join('\n')+'\n\n';}
+ out+='## Transcript\n'+m.segments.map(s=>s.who+': '+s.text).join('\n');
+ return out;
+}
+function copyAll(){
+ const txt=buildMarkdown();
+ try{navigator.clipboard.writeText(txt).then(()=>toast('Copied as '+view.exp.format.toUpperCase()+' (no My Thoughts unless ticked)'),fbCopy);}
+ catch(e){fbCopy(txt);}
+}
+function fbCopy(){toast('Export ready — clipboard blocked in preview, use Share instead');}
+function openShare(){
+ const m=mt();view.shr={notes:true,transcript:false,photos:false};
+ openSheet('<h3>Share</h3><div class="sub">You choose the parts. Nothing leaves the phone until you pick a destination.</div>'+
+  '<div class="setrow"><div class="grow"><div class="tt sm">Notes</div></div><label class="sw"><input type="checkbox" checked onchange="view.shr.notes=this.checked"><i></i></label></div>'+
+  '<div class="setrow"><div class="grow"><div class="tt sm">Transcript</div></div><label class="sw"><input type="checkbox" onchange="view.shr.transcript=this.checked"><i></i></label></div>'+
+  '<div class="setrow"><div class="grow"><div class="tt sm">Photo moments</div></div><label class="sw"><input type="checkbox" onchange="view.shr.photos=this.checked"><i></i></label></div>'+
+  '<h2 class="sect" style="margin-top:14px">Link visibility</h2>'+
+  '<div class="seg2">'+[['summary','Summary only'],['notes','Notes'],['full','Full meeting']].map(l=>'<button class="'+(state.linkVisibility===l[0]?'on':'')+'" onclick="state.linkVisibility=\''+l[0]+'\';openShareRefresh()">'+l[1]+'</button>').join('')+'</div>'+
+  '<div class="sub" style="margin-top:8px">Public links show the summary only — transcripts and My Thoughts stay private (APP07-F032).</div>'+
+  '<div style="height:12px"></div><button class="btn" onclick="closeSheet();toast(\'Share sheet ready — parts as ticked\')">Share</button>'+
+  '<div style="height:8px"></div><button class="btn sec" onclick="closeSheet();toast(\'Invite email drafted (summary link)\')">Invite by email</button>');
+}
+function openShareRefresh(){openShare();}
+function renderActions(){
+ const att=state.actions.filter(needsAttention);
+ const rest=state.actions.filter(a=>!needsAttention(a)&&a.status!=='dismissed');
+ let h=topbar('Action Center','home');
+ h+=att.length?'<h2 class="sect">Needs my attention</h2>'+att.map(actionCard).join(''):'';
+ h+='<h2 class="sect">All actions</h2>';
+ let any=false;
+ KINDS.forEach(k=>{
+  const list=rest.filter(a=>a.kind===k[0]);
+  if(!list.length)return;any=true;
+  h+='<div class="card"><div class="tt" style="font-size:12px;color:var(--acc);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">'+k[1]+' · '+list.length+'</div>'+
+   list.map(actionCard).join('')+'</div>';
+ });
+ if(!any)h+=emptyState('✓','No open actions','Actions extracted from meetings land here, grouped by kind.','');
+ h+='<div style="height:10px"></div><button class="btn sec sm" onclick="go(\'search\')">Search across meetings</button>';
+ $('#screen').innerHTML=h;
+}
+function actionCard(a){
+ return '<div class="setrow"><div class="grow"><div class="tt sm">'+esc(a.title)+'</div>'+
+  '<div class="sub">'+esc(a.owner)+' · due '+esc(a.due)+' · from '+esc((state.meetings.find(m=>m.id===a.mid)||{}).title||'meeting')+'</div></div>'+
+  '<button class="btn sm '+(a.status==='done'?'sec':'')+'" onclick="toggleAction(\''+a.id+'\')">'+(a.status==='done'?'Undo':'Done')+'</button></div>';
+}
+function toggleAction(id){
+ const a=state.actions.find(x=>x.id===id);
+ a.status=a.status==='done'?'open':'done';
+ haptic();render();
+}
+function renderDiary(){
+ let h=topbar('Diary — My Thoughts','home');
+ h+='<div class="sub" style="margin-bottom:10px">Private by default. Never auto-included in exports or shares.</div>';
+ h+='<div class="card"><div class="field"><textarea id="dText" placeholder="A thought, decision or follow-up…"></textarea></div>'+
+  '<div class="field"><select id="dCat"><option>Decision</option><option>Observation</option><option>Follow-up</option><option>Idea</option></select></div>'+
+  '<button class="btn" onclick="addDiary()">Add thought</button></div>';
+ h+='<div class="field"><input type="text" placeholder="⌕ Search thoughts" value="'+esc(view.dq)+'" oninput="view.dq=this.value;renderDiaryList(this)"></div>';
+ h+='<div class="setrow"><div class="grow"><div class="tt sm">Favourites only</div></div><label class="sw"><input type="checkbox" '+(view.favOnly?'checked':'')+' onchange="view.favOnly=this.checked;render()"><i></i></label></div>';
+ h+='<div id="dList"></div>';
+ $('#screen').innerHTML=h;renderDiaryList();
+}
+function renderDiaryList(inp){
+ if(inp)view.dq=inp.value;
+ const q=view.dq.toLowerCase();
+ const list=state.diary.filter(d=>(!q||d.text.toLowerCase().includes(q))&&(!view.favOnly||d.fav));
+ const el=document.getElementById('dList');
+ if(el)el.innerHTML=list.length?list.map(d=>'<div class="card"><div class="row"><div class="grow"><div class="tt sm">'+esc(d.text)+'</div>'+
+  '<div class="sub">'+esc(d.cat)+' · '+esc(d.when)+'</div></div>'+
+  '<button class="r-mini" style="width:40px;height:40px;font-size:15px" onclick="toggleFav(\''+d.id+'\')">'+(d.fav?'★':'☆')+'</button></div></div>').join(''):'<div class="list-empty">No thoughts match.</div>';
+}
+function addDiary(){
+ const t=document.getElementById('dText').value.trim();if(!t)return;
+ state.diary.unshift({id:'d'+state.nextD++,text:t,cat:document.getElementById('dCat').value,fav:false,when:'Just now'});
+ render();haptic();toast('Added to Diary');
+}
+function toggleFav(id){const d=state.diary.find(x=>x.id===id);d.fav=!d.fav;render();}
+function renderProcessing(){
+ let h=topbar('Processing Centre','home');
+ const busy=state.meetings.filter(m=>!m.discarded&&m.proc!=='done');
+ h+='<div class="sub" style="margin-bottom:10px">Honest states only — no fake progress bars (APP01-F007).</div>';
+ h+=busy.length?busy.map(m=>{
+  let btns='';
+  if(m.proc==='waiting')btns='<button class="btn sm" onclick="setProc(\''+m.id+'\',\'processing\')">Start now</button>';
+  else if(m.proc==='processing')btns='<button class="btn sm sec" onclick="setProc(\''+m.id+'\',\'paused\')">Pause</button>';
+  else if(m.proc==='paused')btns='<button class="btn sm" onclick="setProc(\''+m.id+'\',\'processing\')">Resume</button>';
+  else if(m.proc==='failed')btns='<button class="btn sm" onclick="setProc(\''+m.id+'\',\'processing\')">Retry</button>';
+  const upBtn=m.upload!=='synced'?'<button class="btn sm sec" onclick="setUpload(\''+m.id+'\',\'pending\');toast(\'Upload queued\')">Retry upload</button>':'';
+  return '<div class="card"><div class="row"><div class="grow"><div class="tt sm">'+esc(m.title)+'</div>'+
+   '<div class="sub">'+esc(m.eta||'Waiting to start')+' · upload: '+esc(m.upload)+'</div></div>'+badge(m.pct+'%',m.procTone)+'</div>'+
+   (m.pct>0?progress(m.pct,''):'')+'<div class="chiprow" style="margin-top:10px">'+btns+upBtn+'</div></div>';
+ }).join(''):'<div class="list-empty">Pipeline is clear — every meeting has notes.</div>';
+ h+='<div class="card" style="margin-top:6px"><div class="tt sm">Upload preference</div>'+
+  '<div class="seg2" style="justify-content:flex-start;margin-top:8px">'+[['ask','Ask each time'],['wifi','Wi-Fi only'],['always','Always']].map(u=>'<button class="'+(state.uploadPref===u[0]?'on':'')+'" onclick="state.uploadPref=\''+u[0]+'\';render()">'+u[1]+'</button>').join('')+'</div></div>';
+ $('#screen').innerHTML=h;
+}
+function setProc(id,s){
+ const m=state.meetings.find(x=>x.id===id);
+ m.proc=s;m.procTone=s==='done'?'ok':s==='processing'?'warn':s==='failed'?'bad':'mut';
+ if(s==='processing'){m.pct=Math.min(100,m.pct+20);m.eta=m.pct>=100?'Finishing notes…':'~'+Math.ceil((100-m.pct)/30)+' min left';if(m.pct>=100){m.proc='done';m.procTone='ok';m.eta='';m.state='notes';m.badges=['Notes ready'];m.notes=[{t:'Summary',b:'Generated from the recording — review before sharing.'},{t:'Key moments',b:'• (from transcript)'},{t:'Action items',b:'• (from transcript)'}];}}
+ else if(s==='paused')m.eta='Paused — resume any time';
+ else if(s==='waiting')m.eta='Calculating estimate…';
+ closeSheet();render();haptic();toast('Processing: '+s);
+}
+function setUpload(id,s){const m=state.meetings.find(x=>x.id===id);m.upload=s;m.uploadTone=s==='synced'?'ok':s==='failed'?'bad':'info';render();}
+function renderRecovery(){
+ const recov=state.meetings.filter(m=>m.discarded);
+ let h=topbar('Recovery','home');
+ h+='<div class="sub" style="margin-bottom:10px">Nothing here has left the iPhone. Recordings made while the mic never reactivated were never uploaded at all.</div>';
+ h+=recov.length?recov.map(m=>'<div class="card"><div class="row"><div class="grow"><div class="tt sm">'+esc(m.title)+'</div>'+
+  '<div class="sub">'+esc(m.date)+' · '+esc(m.dur)+'</div></div></div><div class="chiprow" style="margin-top:10px">'+
+  '<button class="btn sm" onclick="recoverMeeting(\''+m.id+'\')">Restore</button>'+
+  '<button class="btn sm dan" onclick="deleteForever(\''+m.id+'\')">Delete forever</button></div></div>').join(''):'<div class="list-empty">Recovery is empty.</div>';
+ $('#screen').innerHTML=h;
+}
+function recoverMeeting(id){const m=state.meetings.find(x=>x.id===id);m.discarded=false;m.badges=['Recovered'];render();toast('Restored to Meetings');}
+function deleteForever(id){
+ const m=state.meetings.find(x=>x.id===id);
+ openSheet('<h3>Delete “'+esc(m?m.title:'meeting')+'”?</h3><div class="sub">This cannot be undone. The audio and notes are removed from this iPhone.</div>'+
+  '<button class="btn dan" onclick="state.meetings=state.meetings.filter(x=>x.id!==\''+id+'\');closeSheet();render();toast(\'Deleted permanently\')">Delete</button>'+
+  '<div style="height:8px"></div><button class="btn sec" onclick="closeSheet()">Cancel</button>');
+}
+function renderSearch(){
+ let h=topbar('Search','home');
+ h+='<div class="seg">'+[['exact','Exact'],['approx','Approximate']].map(m=>'<button class="'+(state.searchMode===m[0]?'on':'')+'" onclick="state.searchMode=\''+m[0]+'\';render()">'+m[1]+'</button>').join('')+'</div>';
+ h+='<div class="chiprow">'+['all','recorded','watch','imported'].map(s=>'<button class="chip '+(view.src===s?'on':'')+'" onclick="view.src=\''+s+'\';render()">'+(s==='all'?'All':srcName(s))+'</button>').join('')+'</div>';
+ h+='<div class="field"><input type="text" placeholder="Search titles, notes, transcripts" value="'+esc(view.q)+'" oninput="view.q=this.value;renderSearchList(this)"></div>';
+ h+='<div id="sRes"><div class="list-empty">Type to search. Approximate mode also matches cleaned-up variants.</div></div>';
+ $('#screen').innerHTML=h;
+}
+function renderSearchList(inp){
+ if(inp)view.q=inp.value;
+ const q=view.q.trim().toLowerCase();
+ const el=document.getElementById('sRes');
+ if(!q){el.innerHTML='<div class="list-empty">Type to search.</div>';return;}
+ const hits=[];
+ state.meetings.filter(m=>!m.discarded&&(view.src==='all'||m.source===view.src)).forEach(m=>{
+  if(m.title.toLowerCase().includes(q))hits.push({m:m,ev:'Title'});
+  m.notes.forEach(n=>{if(n.b.toLowerCase().includes(q))hits.push({m:m,ev:n.t});});
+  m.segments.forEach(s=>{if(s.text.toLowerCase().includes(q))hits.push({m:m,ev:s.who+' (transcript)',txt:s.text});});
+ });
+ el.innerHTML=hits.length?hits.slice(0,20).map(h=>'<div class="card tap" onclick="go(\'detail\',\''+h.m.id+'\')"><div class="row"><div class="grow"><div class="tt sm">'+esc(h.m.title)+'</div>'+
+  '<div class="sub">'+esc(h.txt?h.txt:h.ev)+'</div></div>'+badge(h.ev,'acc')+'</div></div>').join(''):'<div class="list-empty">No matches — “Not established” is never guessed.</div>';
+}
+function renderImport(){
+ let h=topbar('Import','home');
+ h+='<div class="sub" style="margin-bottom:10px">Bring in audio or video files. They are queued locally and processed like recordings.</div>';
+ h+='<div class="card"><input type="file" id="impFile" accept="audio/*,video/mp4" style="display:none" onchange="importFile(this)">'+
+  '<button class="btn" onclick="document.getElementById(\'impFile\').click()">Choose file…</button>'+
+  '<div class="sub" style="margin-top:8px">Supported: audio, .m4a, .mp4</div></div>';
+ h+='<h2 class="sect">Queue</h2>';
+ h+=view.impQ.length?view.impQ.map(f=>'<div class="card"><div class="row"><div class="grow"><div class="tt sm">'+esc(f)+'</div><div class="sub">Queued locally · waiting to process</div></div>'+badge('Queued','mut')+'</div></div>').join(''):'<div class="list-empty">No imported files yet.</div>';
+ $('#screen').innerHTML=h;
+}
+function importFile(inp){
+ const f=inp.files&&inp.files[0]?inp.files[0].name:'interview-recording.m4a';
+ const id='m'+state.nextId++;
+ state.meetings.push({id:id,title:'Imported — '+f,source:'imported',titleSource:'fallback',proc:'waiting',procTone:'mut',
+  upload:'offline',uploadTone:'info',pct:0,eta:'Calculating estimate…',date:'Just now',dur:'— min',state:'processing',
+  discarded:false,badges:['Imported file'],notes:[],segments:[],bookmarks:[],thoughts:[],versions:[],activeVersion:1,photos:[]});
+ view.impQ.push(f);render();toast('Queued: '+f);
+}
+
+// MARK: Team Chat (UF-02 R1 core) — wave 3
+function conv(){return state.chats.find(c=>c.id===view.cid);}
+function renderChat(){
+ let inv=state.invitations.filter(i=>i.status==='Pending');
+ let proposals=[];
+ state.chats.forEach(c=>c.messages.forEach(m=>{if(m.proposal==='waiting')proposals.push({c:c,m:m});}));
+ let h=topbar('Team Chat','home','<button class="chip" onclick="go(\'chatactivity\')">◈ Activity centre</button>');
+ if(inv.length||proposals.length){
+  h+='<h2 class="sect">Activity</h2>';
+  inv.forEach(i=>h+='<div class="card"><div class="row"><span>✉</span><div class="grow"><div class="tt sm">Invitation to '+esc(i.email)+'</div><div class="sub">Waiting for a response</div></div>'+badge('Pending','warn')+'</div></div>');
+  proposals.forEach(p=>h+='<div class="card tap" onclick="chatGo(\''+p.c.id+'\')"><div class="row"><span>✦</span><div class="grow"><div class="tt sm">'+esc(p.m.name)+' proposal</div><div class="sub">'+esc(p.m.text)+'</div></div>'+badge('Awaiting approval','warn')+'</div></div>');
+ }
+ [['room','Meeting Rooms'],['group','Groups'],['dm','Direct messages']].forEach(g=>{
+  const list=state.chats.filter(c=>c.kind===g[0]);
+  h+='<h2 class="sect">'+g[1]+'</h2>';
+  h+=list.length?list.map(c=>'<div class="card tap" onclick="chatGo(\''+c.id+'\')"><div class="row">'+
+   '<span>'+(c.kind==='room'?'◉':c.kind==='group'?'👥':'👤')+'</span>'+
+   '<div class="grow"><div class="tt sm">'+esc(c.title)+'</div>'+
+   '<div class="sub">'+esc(chatSubtitle(c))+'</div></div>'+
+   (c.unread?'<span class="badge b-acc">'+c.unread+'</span>':'')+'</div></div>').join(''):
+   '<div class="list-empty">No '+g[1].toLowerCase()+' yet.</div>';
+ });
+ h+='<div class="chiprow" style="margin-top:8px"><button class="chip" onclick="openNewChat()">＋ New chat</button><button class="chip" onclick="openBotHub()">✦ NanoBots</button></div>';
+ $('#screen').innerHTML=h;
+}
+function actCard(icon,title,sub,badgeText,badgeTone,onclick){
+ return '<div class="card'+(onclick?' tap" onclick="'+onclick:'')+'"><div class="row"><span>'+icon+'</span><div class="grow"><div class="tt sm">'+esc(title)+'</div><div class="sub">'+esc(sub)+'</div></div>'+(badgeText?badge(badgeText,badgeTone):'')+'</div></div>';
+}
+function renderChatActivity(){
+ let h=topbar('Chat Activity','chat');
+ const proposals=[];
+ state.chats.forEach(c=>c.messages.forEach(m=>{if(m.proposal==='waiting')proposals.push({c:c,m:m});}));
+ const inv=state.invitations.filter(i=>i.status==='Pending');
+ const unread=state.chats.filter(c=>c.unread);
+ h+='<h2 class="sect">Needs you</h2>';
+ h+=proposals.length?proposals.map(p=>actCard('✦',p.m.name+' proposal in '+p.c.title,p.m.text,'Awaiting approval','warn',"chatGo('"+p.c.id+"')")).join(''):'<div class="list-empty">No bot proposals waiting.</div>';
+ h+='<h2 class="sect">Invitations (X-05)</h2>';
+ h+=inv.length?inv.map(i=>actCard('✉','Invitation to '+esc(i.email),'Waiting for a response · email connection','Pending','warn',null)).join(''):'<div class="list-empty">No pending invitations.</div>';
+ h+='<h2 class="sect">Unread</h2>';
+ h+=unread.length?unread.map(c=>actCard('●',c.title,chatSubtitle(c),c.unread+' new','acc',"chatGo('"+c.id+"')")).join(''):'<div class="list-empty">Everything read.</div>';
+ h+='<h2 class="sect">Latest messages</h2>';
+ h+=state.chats.map(c=>{const last=c.messages[c.messages.length-1];return last?actCard(c.kind==='room'?'◉':c.kind==='group'?'👥':'👤',c.title,chatSubtitle(c),null,null,"chatGo('"+c.id+"')"):'';}).join('')||'<div class="list-empty">No conversations yet.</div>';
+ h+='<div class="sub" style="text-align:center; margin-top:14px">Summary-only sharing · @mention or DM for bots (UF-02)</div>';
+ $('#screen').innerHTML=h;
+}
+function chatSubtitle(c){
+ if(c.kind==='room'&&c.meeting){const m=state.meetings.find(x=>x.id===c.meeting);return 'Linked to '+(m?m.title:'meeting');}
+ const last=c.messages[c.messages.length-1];
+ return last?last.name+': '+last.text:'No messages yet';
+}
+function chatIcon(s){return s==='me'?'':s==='bot'?'✦ ':'';}
+function renderThread(){
+ const c=conv();if(!c){go('chat');return;}
+ let h=topbar(c.title,'chat');
+ if(c.kind==='room'&&c.meeting){
+  const m=state.meetings.find(x=>x.id===c.meeting);
+  h+='<div class="roomhdr"><b>◉ '+(m?esc(m.title):'Meeting')+'</b> · '+esc(m?m.proc==='done'?'AI notes ready':'Processing':'')+'<br>Summary-only sharing is suggested for this room (APP07-F032).</div>';
+ }
+ h+='<div class="card" style="padding:10px 4px 4px">';
+ c.messages.forEach((msg,i)=>{
+  if(msg.sender==='sys'){h+='<div class="msg sys">'+esc(msg.text)+'</div>';return;}
+  h+='<div class="msg '+(msg.sender==='me'?'me':msg.sender==='bot'?'bot':'')+'">'+
+   '<div class="who">'+(msg.sender==='bot'?'✦ ':'')+esc(msg.name)+(msg.draft?' '+badge('Draft — offline','warn'):'')+'</div>'+
+   '<div class="bub">'+(msg.kind==='share'?'<div class="sharecard">⇪ <b>Shared meeting</b><br>'+esc(msg.text):esc(msg.text));
+  if(msg.proposal){
+   if(msg.proposal==='waiting'){
+    h+='<div style="margin-top:8px;display:flex;gap:8px"><button class="btn sm" onclick="approveProposal(\''+c.id+'\','+i+')">Approve</button><button class="btn sm sec" onclick="declineProposal(\''+c.id+'\','+i+')">Decline</button></div>';
+   }else{
+    h+='<div class="sub" style="margin-top:6px">'+(msg.proposal==='approved'?'Approved — added to the Action Center':'Declined')+'</div>';
+   }
+  }
+  h+='</div></div>';
+ });
+ h+='</div>';
+ h+='<div class="inputbar"><input type="text" id="chatInput" placeholder="Message" onkeydown="if(event.key===\'Enter\')sendChat()">'+
+  '<button onclick="sendChat()">↑</button></div>';
+ h+='<div class="chiprow"><button class="chip" onclick="openShareToChat()">⇪ Share a meeting</button><button class="chip" onclick="openBotPicker('+JSON.stringify(c.id)+')">✦ Add a NanoBot</button></div>';
+ $('#screen').innerHTML=h;
+}
+function sendChat(){
+ const c=conv();const el=document.getElementById('chatInput');
+ const t=(el?el.value:'').trim();if(!t)return;
+ const mentions=BOTS.some(b=>t.toLowerCase().includes(b[0].toLowerCase()));
+ c.messages.push({sender:'me',name:'You',text:t});
+ const isDM=c.kind==='dm';
+ if(isDM||mentions){
+  const hit=BOTS.find(b=>t.toLowerCase().includes(b[0].toLowerCase()));
+  const bot=hit?hit[0]:'SummaryBot';
+  let reply;
+  if(c.meeting){
+   const m=state.meetings.find(x=>x.id===c.meeting);
+   const personal=(m?m.notes:[]).filter(n=>n.personal);
+   const shared=(m?m.notes:[]).filter(n=>!n.personal);
+   reply=shared.map(n=>n.t+': '+n.b).join(' ')+(personal.length?' (Omitted: '+personal.map(n=>n.t).join(', ')+' — visible only to you)':'');
+  }else{
+   reply='Here is what everyone in this chat can see. Nothing private was included.';
+  }
+  c.messages.push({sender:'bot',name:bot,text:reply});
+ }
+ c.unread=0;
+ render();haptic();
+}
+function approveProposal(cid,i){
+ const c=state.chats.find(x=>x.id===cid);const m=c.messages[i];
+ m.proposal='approved';
+ const meeting=c.meeting?state.meetings.find(x=>x.id===c.meeting):null;
+ state.actions.push({id:'a'+state.nextAct++,title:m.text.replace(/^Add | to the Action Center$/g,m=>m).replace('Add ','').replace(' to the Action Center',''),kind:'task',status:'needsReview',owner:'You',due:'—',mid:c.meeting||'m1'});
+ toast('Approved — added to the Action Center');render();
+}
+function declineProposal(cid,i){
+ const c=state.chats.find(x=>x.id===cid);c.messages[i].proposal='declined';render();toast('Declined');
+}
+function openNewChat(){
+ openSheet('<h3>New chat</h3><div class="sub">Email-based connections (UF-02). No workspaces or channels until the team release.</div>'+
+  '<div class="seg">'+[['dm','Direct'],['group','Group'],['invite','Invite']].map((m,i)=>'<button class="'+(i===0?'on':'')+'" onclick="newChatMode('+i+')">'+m[1]+'</button>').join('')+'</div>'+
+  '<div id="ncBody">'+newChatBody(0)+'</div>');
+}
+function newChatMode(i){document.getElementById('ncBody').innerHTML=newChatBody(i);}
+function newChatBody(mode){
+ if(mode===0){
+  return state.contacts.map(ct=>'<div class="card tap" onclick="createDM(\''+esc(ct.name)+'\')"><div class="tt sm">'+esc(ct.name)+'</div><div class="sub">'+esc(ct.email)+'</div></div>').join('')||'<div class="list-empty">No connections yet — invite by email.</div>';
+ }
+ if(mode===1){
+  return '<div class="field"><label>Group name</label><input type="text" id="gTitle" placeholder="Launch crew"></div>'+
+   state.contacts.map(ct=>'<div class="setrow"><div class="grow"><div class="tt sm">'+esc(ct.name)+'</div></div><input type="checkbox" class="gm" value="'+esc(ct.name)+'" checked></div>').join('')+
+   '<div style="height:10px"></div><button class="btn" onclick="createGroup()">Create group</button>';
+ }
+ return '<div class="field"><label>Name</label><input type="text" id="iName"></div>'+
+  '<div class="field"><label>Email</label><input type="text" id="iEmail" placeholder="name@example.com"></div>'+
+  '<button class="btn" onclick="sendInvite()">Send invitation</button>';
+}
+function createDM(name){
+ state.chats.push({id:'c'+state.nextId++,kind:'dm',title:name,meeting:null,unread:0,messages:[]});
+ closeSheet();go('chat');toast('Direct message created');
+}
+function createGroup(){
+ const t=document.getElementById('gTitle').value.trim();if(!t)return;
+ state.chats.push({id:'c'+state.nextId++,kind:'group',title:t,meeting:null,unread:0,messages:[]});
+ closeSheet();go('chat');toast('Group created');
+}
+function sendInvite(){
+ const e=document.getElementById('iEmail').value.trim();if(!e.includes('@'))return;
+ const n=document.getElementById('iName').value.trim();
+ state.contacts.push({name:n||e,email:e});
+ state.invitations.push({email:e,status:'Pending'});
+ closeSheet();render();toast('Invitation sent to '+e);
+}
+function openShareToChat(){
+ const c=conv();
+ openSheet('<h3>Share a meeting into '+esc(c.title)+'</h3><div class="sub">Summary-only is suggested. My Thoughts are never included (APP07-F032/F033).</div>'+
+  '<div class="field"><label>Meeting</label><select id="smMeeting">'+state.meetings.filter(m=>!m.discarded).map(m=>'<option value="'+m.id+'">'+esc(m.title)+'</option>').join('')+'</select></div>'+
+  '<div class="seg">'+[['Summary only (suggested)','Summary'],['Notes','Notes'],['Full meeting','Full']].map((o,i)=>'<button class="'+(i===0?'on':'')+'" onclick="shareScope('+i+',this)">'+o[1]+'</button>').join('')+'</div>'+
+  '<div id="smScope">0</div><button class="btn" onclick="doShareToChat()">Share</button>');
+}
+function shareScope(i,el){document.getElementById('smScope').textContent=String(i);
+ el.parentElement.querySelectorAll('.on').forEach(b=>b.classList.remove('on'));
+ el.classList.add('on');
+}
+function doShareToChat(){
+ const c=conv();const mid=document.getElementById('smMeeting').value;
+ const scope=parseInt(document.getElementById('smScope').textContent||'0',10);
+ const m=state.meetings.find(x=>x.id===mid);if(!m)return;
+ let text;
+ if(scope===0)text=m.title+' — shared as summary only. Full notes stay private until you change visibility.';
+ else if(scope===1)text=(m.notes.filter(n=>!n.personal).map(n=>n.t+': '+n.b).join(' '))||'No shared notes yet.';
+ else text='# '+m.title+'\n'+(m.notes.filter(n=>!n.personal).map(n=>'## '+n.t+'\n'+n.b).join('\n'))+'\n## Transcript\n'+(m.segments.map(s=>s.who+': '+s.text).join('\n'));
+ c.messages.push({sender:'me',name:'You',kind:'share',text:text});
+ c.unread=0;closeSheet();render();toast('Shared into '+c.title);
+}
+function openBotPicker(cid){
+ view.cid=cid;const c=conv();
+ openSheet('<h3>Add a NanoBot</h3><div class="sub">NanoBots respond only when messaged directly or @mentioned, and reveal only what everyone here may see.</div>'+
+  BOTS.map(b=>'<div class="card tap" onclick="addBot(\''+b[0]+'\')"><div class="tt sm">'+b[0]+'</div><div class="sub">'+esc(b[1])+' · reuses '+esc(b[2])+'</div></div>').join('')+
+  '<div class="field"><label>Paid from</label><select onchange="state.botBudget=this.value">'+BUDGETS.map(b=>'<option'+(state.botBudget===b?' selected':'')+'>'+esc(b)+'</option>').join('')+'</select></div>');
+}
+function addBot(name){
+ const c=conv();
+ c.messages.push({sender:'sys',name:name,text:name+' joined. Read-only by default; changes need your approval. Paid from '+state.botBudget+'.'});
+ closeSheet();render();toast(name+' joined');
+}
+function openBotHub(){
+ openSheet('<h3>NanoBots</h3><div class="sub">'+esc('R1 keeps conversation history only — no long-term bot memory (X-02).')+'</div>'+
+  BOTS.map(b=>'<div class="setrow"><div class="grow"><div class="tt sm">'+b[0]+'</div><div class="sub">'+esc(b[1])+'</div></div></div>').join('')+
+  '<div class="field" style="margin-top:10px"><label>Custom bot name (APP02-F005)</label><input type="text" id="bName" value="'+esc(state.botCustomName)+'" maxlength="50" placeholder="e.g. Notes Buddy"></div>'+
+  '<div class="sub" style="margin-bottom:10px"><span id="bCount">'+state.botCustomName.length+'</span>/50 characters. No forced AI marker.</div>'+
+  '<div class="field"><label>Paid from</label><select onchange="state.botBudget=this.value">'+BUDGETS.map(b=>'<option'+(state.botBudget===b?' selected':'')+'>'+esc(b)+'</option>').join('')+'</select></div>'+
+  '<button class="btn" onclick="state.botCustomName=document.getElementById(\'bName\').value.trim();closeSheet();toast(\'Bot name saved\')">Save</button>');
+ const inp=document.getElementById('bName');
+ if(inp)inp.addEventListener('input',()=>{document.getElementById('bCount').textContent=String(inp.value.length);});
+}
+
+function renderSettings(){
+ const s=state;
+ let h=topbar('Settings','home');
+ h+='<div class="card"><div class="row"><div class="grow"><div class="tt sm">Migration Studio (APP07-F051)</div><div class="sub">Import history from Otter or Granola · duplicate-safe</div></div><button class="btn sm" onclick="go(\'migration\')">Open</button></div></div>';
+ h+='<div class="card"><div class="setrow" style="cursor:pointer" onclick="s.localOnlyOpen=!s.localOnlyOpen;render()"><div class="grow"><div class="tt sm">🔒 Local Only Mode</div>'+
+  '<div class="sub">'+(s.localOnly?'On — nothing leaves this iPhone':'Off — uploads follow the preference below')+'</div></div><span>'+(s.localOnlyOpen?'▾':'›')+'</span></div>'+
+  (s.localOnlyOpen?'<div class="setrow"><div class="grow"><div class="tt sm">Local Only Mode</div><div class="sub">Blocks all network features</div></div><label class="sw"><input type="checkbox" '+(s.localOnly?'checked':'')+' onchange="s.localOnly=this.checked;render()"><i></i></label></div>'+
+  '<div class="kv" style="padding:6px 2px 2px">When on: no uploads, no cloud pass, no public links. Everything works on-device.</div>':'')+'</div>';
+ h+='<div class="card"><div class="setrow"><div class="grow"><div class="tt sm">Require consent every recording</div><div class="sub">APP07-F016 — cannot be silently skipped</div></div><label class="sw"><input type="checkbox" '+(s.consentRequired?'checked':'')+' onchange="s.consentRequired=this.checked"><i></i></label></div>'+
+  '<div class="setrow"><div class="grow"><div class="tt sm">Public link visibility</div></div><div class="seg2">'+[['summary','Summary'],['notes','Notes'],['full','Full']].map(l=>'<button class="'+(s.linkVisibility===l[0]?'on':'')+'" onclick="s.linkVisibility=\''+l[0]+'\';render()">'+l[1]+'</button>').join('')+'</div></div>'+
+  '<div class="setrow"><div class="grow"><div class="tt sm">Upload preference</div></div><div class="seg2">'+[['ask','Ask'],['wifi','Wi-Fi'],['always','Always']].map(u=>'<button class="'+(s.uploadPref===u[0]?'on':'')+'" onclick="s.uploadPref=\''+u[0]+'\';render()">'+u[1]+'</button>').join('')+'</div></div>'+
+  '<div class="setrow"><div class="grow"><div class="tt sm">Clean-up tone</div></div><div class="seg2">'+[['gentle','Gentle'],['thorough','Thorough'],['off','Off']].map(t=>'<button class="'+(s.cleanupTone===t[0]?'on':'')+'" onclick="s.cleanupTone=\''+t[0]+'\';render()">'+t[1]+'</button>').join('')+'</div></div></div>';
+ h+='<h2 class="sect">Advanced</h2><div class="card">'+
+  '<div class="setrow" style="cursor:pointer" onclick="openKeys()"><div class="grow"><div class="tt sm">API keys</div><div class="sub">'+s.keys.length+' stored · always masked</div></div><span>›</span></div>'+
+  '<div class="setrow" style="cursor:pointer" onclick="openDictionary()"><div class="grow"><div class="tt sm">Dictionary</div><div class="sub">'+s.dict.length+' terms</div></div><span>›</span></div>'+
+  '<div class="setrow" style="cursor:pointer" onclick="openReplacements()"><div class="grow"><div class="tt sm">Replacement rules</div><div class="sub">'+s.rules.length+' rules · run on transcripts</div></div><span>›</span></div>'+
+  '<div class="setrow"><div class="grow"><div class="tt sm">Haptics</div></div><div class="seg2">'+[['off','Off'],['subtle','Subtle'],['strong','Strong']].map(f=>'<button class="'+(s.feedbackProfile===f[0]?'on':'')+'" onclick="s.feedbackProfile=\''+f[0]+'\';render()">'+f[1]+'</button>').join('')+'</div></div></div>';
+ h+='<h2 class="sect">Data</h2><div class="card">'+
+  '<div class="setrow" style="cursor:pointer" onclick="resetDemo()"><div class="grow"><div class="tt sm">Reload sample data</div></div><span>›</span></div>'+
+  '<div class="setrow" style="cursor:pointer" onclick="go(\'recovery\')"><div class="grow"><div class="tt sm">Archive &amp; recovery</div><div class="sub">'+state.meetings.filter(m=>m.discarded).length+' in recovery</div></div><span>›</span></div></div>';
+ $('#screen').innerHTML=h;
+}
+function openKeys(){
+ openSheet('<h3>API keys</h3><div class="sub">Stored in the Keychain, always shown masked.</div>'+
+  state.keys.map(k=>'<div class="setrow"><div class="grow"><div class="tt sm">'+esc(k.label)+'</div><div class="sub">'+esc(k.masked)+'</div></div></div>').join('')+
+  '<div class="field" style="margin-top:10px"><label>Add key</label><input type="text" id="nkLabel" placeholder="Label (e.g. Whisper proxy)"></div>'+
+  '<button class="btn" onclick="addKey()">Save key</button>');
+}
+function addKey(){
+ const l=document.getElementById('nkLabel').value.trim();if(!l)return;
+ state.keys.push({label:l,masked:'sk-••••••••'+Math.random().toString(16).slice(2,6)});
+ closeSheet();render();toast('Key stored (masked)');
+}
+function openDictionary(){
+ openSheet('<h3>Dictionary</h3><div class="sub">Custom terms improve transcription accuracy.</div>'+
+  state.dict.map(d=>'<div class="setrow"><div class="grow"><div class="tt sm">'+esc(d.term)+'</div><div class="sub">'+esc(d.def)+'</div></div>'+
+  '<button class="btn sm sec" onclick="state.dict=state.dict.filter(x=>x.term!==\''+esc(d.term)+'\');openDictionary()">Remove</button></div>').join('')+
+  '<div class="field" style="margin-top:10px"><label>Term</label><input type="text" id="dtTerm" placeholder="e.g. Fencepost floor"></div>'+
+  '<div class="field"><label>Definition (optional)</label><input type="text" id="dtDef"></div>'+
+  '<button class="btn" onclick="addTerm()">Add term</button>');
+}
+function addTerm(){
+ const t=document.getElementById('dtTerm').value.trim();if(!t)return;
+ state.dict.push({term:t,def:document.getElementById('dtDef').value.trim()||'—'});
+ openDictionary();toast('Term added');
+}
+function openReplacements(){
+ openSheet('<h3>Replacement rules</h3><div class="sub">Applied to transcripts. Variants are matched case-insensitively.</div>'+
+  state.rules.map(r=>'<div class="setrow"><div class="grow"><div class="tt sm">“'+esc(r.from)+'” → “'+esc(r.to)+'”</div></div>'+
+  '<button class="btn sm sec" onclick="state.rules=state.rules.filter(x=>x.from!==\''+esc(r.from)+'\');openReplacements()">Remove</button></div>').join('')+
+  '<div class="field" style="margin-top:10px"><label>Find</label><input type="text" id="rfFrom" placeholder="fencepost"></div>'+
+  '<div class="field"><label>Replace with</label><input type="text" id="rfTo" placeholder="Fencepost"></div>'+
+  '<button class="btn" onclick="addRule()">Add rule</button>');
+}
+function addRule(){
+ const f=document.getElementById('rfFrom').value.trim(),t=document.getElementById('rfTo').value.trim();
+ if(!f||!t)return;
+ state.rules.push({from:f,to:t});openReplacements();toast('Rule added');
+}
+state=freshState();rec=freshRec();render();
+let sw=null, pw=null;
+const screenEl=$('#screen'), panelEl=$('#swipePanel');
+screenEl.addEventListener('pointerdown',e=>{sw={x:e.clientX,y:e.clientY};});
+screenEl.addEventListener('pointermove',e=>{if(!sw)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;if(dx<-45&&Math.abs(dx)>Math.abs(dy)*1.4){openPanel();sw=null;}});
+screenEl.addEventListener('pointerup',()=>{sw=null;});
+screenEl.addEventListener('pointercancel',()=>{sw=null;});
+panelEl.addEventListener('pointerdown',e=>{pw={x:e.clientX};});
+panelEl.addEventListener('pointermove',e=>{if(!pw)return;const dx=e.clientX-pw.x;if(dx>45){closePanel();pw=null;}});
+panelEl.addEventListener('pointerup',()=>{pw=null;});
+panelEl.addEventListener('pointercancel',()=>{pw=null;});
+</script>
+</body>
+</html>
