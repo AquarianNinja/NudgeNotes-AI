@@ -206,6 +206,11 @@ body:not(.dark) .sw i{background:rgba(10,30,40,.12)}
 
 /* ---------- settings rows ---------- */
 .setrow{display:flex; align-items:center; gap:10px; padding:12px 2px; border-bottom:1px solid var(--hairline)}
+.selrow{cursor:pointer}
+.selrow input[type=checkbox]{width:20px; height:20px; accent-color:var(--acc); flex:none}
+.rpt-owner{font-size:12.5px; font-weight:700; margin:10px 0 3px}
+.rpt-act{font-size:13px; color:var(--mut); padding:2px 0 2px 4px}
+.rpt-act .evo-at{margin-left:6px}
 .setrow:last-child{border-bottom:0}
 .setrow .tt{font-size:13.5px}
 .seg2{display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end}
@@ -480,7 +485,7 @@ function freshState(){return{
  ]
 };}
 
-let view={tab:'home',page:null,mid:null,editing:false,rn:null,scope:1,mode:'exact',src:'all',q:'',dq:'',favOnly:false,impQ:[],exp:null,shr:null,cid:null};
+let view={tab:'home',page:null,mid:null,editing:false,rn:null,scope:1,mode:'exact',src:'all',q:'',dq:'',favOnly:false,impQ:[],exp:null,shr:null,cid:null,sel:[],report:null};
 let rec=null;
 
 function freshRec(){return{phase:'idle',model:'hybrid',consent:false,startMs:0,acc:0,pausedMs:0,
@@ -499,7 +504,7 @@ function openSheet(html){$('#sheetwrap').innerHTML='<div class="sheetbg" onclick
 function closeSheet(){$('#sheetwrap').innerHTML='';}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();closePanel();}});
 function toggleTheme(){document.body.classList.toggle('dark');}
-function resetDemo(){state=freshState();rec=freshRec();view={tab:'home',page:null,mid:null,editing:false,rn:null,scope:1,mode:'exact',src:'all',q:'',dq:'',favOnly:false,impQ:[],exp:null,shr:null,cid:null};render();toast('Demo data reset');}
+function resetDemo(){state=freshState();rec=freshRec();view={tab:'home',page:null,mid:null,editing:false,rn:null,scope:1,mode:'exact',src:'all',q:'',dq:'',favOnly:false,impQ:[],exp:null,shr:null,cid:null,sel:[],report:null};render();toast('Demo data reset');}
 function go(page,mid){view.page=page;view.mid=mid||null;view.editing=false;view.rn=null;haptic();render();}
 function setTab(t){view.tab=t;view.page=null;view.mid=null;view.editing=false;haptic();render();if(t==='record'&&rec.phase==='idle')openConsent();}
 function needsAttention(a){return a.status==='needsReview'||a.status==='waiting';}
@@ -521,7 +526,7 @@ function closePanel(){$('#swipePanel').classList.remove('open');$('#swipebg').cl
 function panelGo(t){closePanel();setTab(t);}
 const PAGES={home:renderHome,library:renderLibrary,record:renderRecord,actions:renderActions,diary:renderDiary,settings:renderSettings,
  detail:renderDetail,processing:renderProcessing,recovery:renderRecovery,search:renderSearch,import:renderImport,
- chat:renderChat,thread:renderThread,mindnote:renderMindNote,chatactivity:renderChatActivity};
+ chat:renderChat,thread:renderThread,mindnote:renderMindNote,chatactivity:renderChatActivity,reports:renderReports};
 const BOTS=[
  ['KnowledgeBot','Answers from your library','Retrieval and Answer service'],
  ['SummaryBot','Summarises threads and meetings','Drafting service'],
@@ -587,6 +592,73 @@ function renderMindNote(){
  h+='</div></div>';
  $('#screen').innerHTML=h;
 }
+function selRow(m){
+ const on=view.sel.includes(m.id);
+ return '<div class="setrow selrow" onclick="toggleSel(\''+m.id+'\')"><input type="checkbox" '+(on?'checked':'')+
+  ' aria-label="Include '+esc(m.title)+' in report" onchange="event.stopPropagation();toggleSel(\''+m.id+'\')">'+
+  '<div class="grow"><div class="tt sm">'+esc(m.title)+'</div><div class="sub">'+esc(m.date)+' · '+esc(m.dur)+'</div></div>'+
+  badge('Ready','ok')+'</div>';
+}
+function toggleSel(id){
+ const i=view.sel.indexOf(id);
+ if(i>=0)view.sel.splice(i,1);else view.sel.push(id);
+ view.report=null;haptic();render();
+}
+function genReport(){
+ const ms=view.sel.map(id=>state.meetings.find(m=>m.id===id)).filter(Boolean);
+ const per=[],acts={};
+ ms.forEach(m=>{
+  const notes=m.notes||[];
+  const sum=(notes.find(n=>n.t==='Summary')||{}).b||'No summary generated yet.';
+  per.push({m:m,sum:sum});
+  const ai=notes.find(n=>n.t==='Action items');
+  if(ai)String(ai.b).split('\n').filter(Boolean).forEach(l=>{
+   const t=l.replace(/^•\s*/,'');const sep=t.indexOf(' — ');
+   const owner=sep>0?t.slice(0,sep).trim():'Unassigned';
+   (acts[owner]=acts[owner]||[]).push({t:sep>0?t.slice(sep+3).trim():t,from:m.title});
+  });
+ });
+ view.report={per:per,acts:acts};
+ haptic();render();toast('Report built on device · nothing uploaded (APP12-F001)');
+}
+function copyReport(){
+ if(!view.report)return;
+ let md='# NudgeNotes report\n\n';
+ view.report.per.forEach(p=>{md+='## '+p.m.title+'\n'+p.sum+'\n\n';});
+ Object.keys(view.report.acts).forEach(o=>{md+='### '+o+'\n';view.report.acts[o].forEach(a=>{md+='- '+a.t+' (from '+a.from+')\n';});md+='\n';});
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(md).then(()=>toast('Report copied · stays on device'),()=>toast('Copy blocked in this preview'));
+ else toast('Report copied · stays on device');
+}
+function renderReports(){
+ const live=state.meetings.filter(m=>!m.discarded);
+ const ready=live.filter(m=>m.proc==='done');
+ const busy=live.filter(m=>m.proc!=='done');
+ let h=topbar('Reports','library');
+ h+='<div class="sub" style="margin:2px 4px 0">Pick two or more meetings to combine into one report. Everything is generated on this iPhone.</div>';
+ h+='<h2 class="sect">Ready to include</h2><div class="card">';
+ h+=ready.length?ready.map(selRow).join(''):'<div class="list-empty">No meetings with finished notes yet.</div>';
+ h+='</div>';
+ if(busy.length){
+  h+='<h2 class="sect">Not ready</h2><div class="card">'+busy.map(m=>{
+   const lbl=m.proc==='processing'?'Processing':m.proc==='failed'?'Failed':'Waiting';
+   return '<div class="setrow" style="opacity:.55"><div class="grow"><div class="tt sm">'+esc(m.title)+'</div><div class="sub">'+esc(m.date)+' · '+esc(m.dur)+'</div></div>'+badge(lbl,m.procTone)+'</div>';
+  }).join('')+'</div>';
+ }
+ const n=view.sel.length;
+ h+='<div style="margin-top:14px"><button class="btn" onclick="'+(n>=2?"genReport()":"toast('Select at least two meetings')")+'">Generate report ('+n+' selected)</button></div>';
+ if(view.report){
+  h+='<h2 class="sect">Combined report</h2><div class="card">';
+  view.report.per.forEach(p=>{
+   h+='<div class="tt sm">'+esc(p.m.title)+'</div><div class="sub">'+esc(p.m.date)+' · '+esc(p.m.dur)+'</div><div style="margin:6px 0 14px">'+esc(p.sum)+'</div>';
+  });
+  const owners=Object.keys(view.report.acts);
+  h+='<div class="tt sm">Action items by owner</div>';
+  h+=owners.length?owners.map(o=>'<div class="rpt-owner">'+esc(o)+'</div>'+view.report.acts[o].map(a=>'<div class="rpt-act">• '+esc(a.t)+'<span class="evo-at">'+esc(a.from)+'</span></div>').join('')).join(''):'<div class="sub">No action items found in the selected notes.</div>';
+  h+='<div class="sub" style="margin-top:14px; text-align:center">My Thoughts and personal notes are never included in a report (APP12-F001)</div></div>';
+  h+='<div style="height:8px"></div><button class="btn sec" onclick="copyReport()">Copy as Markdown</button>';
+ }
+ $('#screen').innerHTML=h;
+}
 function renderHome(){
  let att=state.actions.filter(needsAttention);
  let busy=state.meetings.filter(m=>!m.discarded&&m.proc!=='done');
@@ -609,7 +681,7 @@ function renderHome(){
 }
 function renderLibrary(){
  let live=state.meetings.filter(m=>!m.discarded);
- let h=topbar('Meetings','home');
+ let h=topbar('Meetings','home','<button class="chip" onclick="go(\'reports\')">Reports</button>');
  h+='<div class="chiprow">'+['all','recorded','watch','imported'].map(s=>'<button class="chip '+(view.src===s?'on':'')+'" onclick="view.src=\''+s+'\';render()">'+
   (s==='all'?'All':srcName(s))+'</button>').join('')+'</div>';
  let f=live.filter(m=>view.src==='all'||m.source===view.src);
