@@ -49,7 +49,9 @@ same screens (4 tabs — Home, Meetings, Studio, Settings — plus a left vertic
 bar with Action Center, Team Chat and Diary that expands into a swipe-out More
 panel, and pushed Processing, Recovery, Search, Import, MindNote (UF-01),
 Chat Activity (UF-02), Reports (APP12-F001), Infographics (APP13-F002),
-Migration Studio (APP07-F051) and Scheduler (APP10-F003) pages. The default
+Migration Studio (APP07-F051), Scheduler (APP10-F003), Coming up & Bot Center
+(APP07-F017.2/.4), Redaction Studio (APP05-F003) and Audio Enhancement
+(APP09-F001) pages. The default
 look is an award-pass **liquid glass dark gradient** theme — aurora glows,
 translucent blurred surfaces, specular card edges and an iOS-blue gradient
 accent; a light theme stays one toggle away) that runs in any browser —

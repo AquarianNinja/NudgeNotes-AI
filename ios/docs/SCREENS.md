@@ -30,9 +30,11 @@ through `./build.sh snap`. Feature IDs are from the master decisions file.
   **More panel**: entries show live badge counts (attention items, pending invitations,
   thought count). The panel closes by swiping right, tapping the backdrop, or Escape.
 - Processing, Recovery, Search and Import remain pushed pages from Home; Scheduler
-  & booking (APP10-F003) joins Home via the Book quick action.
+  & booking (APP10-F003) joins Home via the Book quick action; Coming up & Bot
+  Center (APP07-F017.2) joins Home as its own section.
 - Infographics (APP13-F002) is pushed from a meeting; Migration Studio (APP07-F051)
-  is pushed from Settings → Data.
+  is pushed from Settings → Data; Redaction Studio (APP05-F003) and Audio
+  Enhancement (APP09-F001) are pushed from a meeting's toolbar.
 
 ## Sheets
 - Rename speaker (scope choice: line / meeting / everywhere) — APP01-F017.1
@@ -43,17 +45,24 @@ through `./build.sh snap`. Feature IDs are from the master decisions file.
 - New chat / invite by email — UF-02 email-based connections
 - Share meeting into chat (summary-only suggested) — APP07-F032/F033
 - NanoBot picker and NanoBot hub (custom name ≤ 50 chars, budget label) — UF-02, APP02-F005
+- Bot delegation (link, instructions, recording notice) — APP07-F017.2, APP02-F002
+- Share sheet "Require password" row — APP08-F002 (5 wrong attempts lock the link)
 
 ## Dropped from the web app (per master decisions, "Later" or platform)
 Team Chat R1 core (UF-02) ships as pages 13–14, MindNote (UF-01) as page 15,
 Chat Activity as page 16, Multi-meeting Reports (APP12-F001) as page 17,
 Infographics (APP13-F002) as page 18, Migration Studio (APP07-F051) as page 19
-and Scheduler & booking (APP10-F003) as page 20. Still out: bots beyond the
-R1 set (APP02-F002+) are R1 elsewhere but not on the phone UI in this wave.
-Team workspaces and channels are team-release (UF-02 later parts).
+and Scheduler & booking (APP10-F003) as page 20. Bot Center & delegation
+(APP07-F017.2/.4) arrive as page 21 with the R1 bot scope, Redaction Studio
+(APP05-F003) as page 22 and Audio Enhancement (APP09-F001) as page 23. Still
+out: bots beyond the R1 set (APP02-F002+), team workspaces and channels
+(UF-02 later parts).
 | 15 | MindNote (wave 4)      | UF-01, UF-01.1, UF-01.2                                                          | Branches from notes, pins, discussion evolution           |
 | 16 | Chat Activity (wave 5) | UF-02, X-05, APP01-F052                                                          | Proposals, invitations, unread, latest; jump to thread    |
 | 17 | Multi-meeting Reports (wave 6) | APP12-F001                                                              | Multi-select finished meetings, combined report, actions grouped by owner |
 | 18 | Infographics (wave 7)  | APP13-F002, APP01-F023                                                           | At-a-glance tiles, talk-time split, timeline, owners; one-pager export    |
 | 19 | Migration Studio (wave 8) | APP07-F051                                                                    | Otter/Granola sources, data selection, privacy, preview, resumable import |
 | 20 | Scheduler & booking (wave 9) | APP10-F003, APP07-F052, APP02-F002                                         | Booking link, free/busy slots, advanced rules, holds with notice/bot      |
+| 21 | Coming up & Bot Center (wave 10) | APP07-F017.2, APP07-F017.4                                              | Upcoming list with clash banner, bot delegation, Bot Center statuses, failure alerts, absence briefing |
+| 22 | Redaction Studio (wave 11) | APP05-F003, APP05-F003.1                                                       | 5-stage flow: select, audio range, impact, Face ID authorise, status + privacy-safe audit |
+| 23 | Audio Enhancement (wave 12) | APP09-F001, APP08-F002                                                         | Health assessment, 6 modes, before/after kept+labelled, quality report, recap password |

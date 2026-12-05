@@ -252,13 +252,6 @@ Acceptance:
 - [unit] Changing the selection clears any stale generated report.
 Status: doing
 
-Swift parity note (waves 4-9): `MindNoteView`, `ReportsView`,
-`InfographicsView`, `MigrationStudioView`, `SchedulerView`, `Meeting.pins`,
-`AppModel.mindNoteBranches`, `multiMeetingReport`, `talkTimeShares`,
-`actionOwners`, `migrationPreview`, `isBookable` and `bookingSlots` are
-implemented with Swift Testing coverage; S-034–S-039 stay "doing" until a Mac
-`./build.sh build && ./build.sh test && ./build.sh snap` pass.
-
 ### S-037 Infographics from meetings (APP13-F002)
 Acceptance:
 - [snap] Meeting detail opens a one-page visual: at-a-glance tiles, talk-time split per speaker, timeline and owner cards.
@@ -281,3 +274,39 @@ Acceptance:
 - [unit] `isBookable` enforces minimum notice + working hours; `bookingSlots` returns sorted slots for N days.
 - [self] A hold can carry the recording notice (APP07-F052) and bot marking with consent (APP02-F002).
 Status: doing
+
+### S-040 Bot Center and delegation (APP07-F017.2, APP07-F017.4)
+Acceptance:
+- [snap] Home opens Coming up: upcoming meetings with a clash banner, Send bot and Record here actions.
+- [snap] Delegation sheet takes the meeting link and focus instructions and shows the recording notice (APP02-F002); scheduling a bot adds a Bot Center run.
+- [snap] Bot Center shows 8 live statuses; failed runs raise exactly one alert per meeting per cause with a specific cause (APP07-F017.4).
+- [self] Instructions guide focus and never authorise the bot; a clash never authorises it; a bot never votes, approves, commits or speaks.
+- [unit] `delegationAuthorises` is always false; `upcomingDays` spans today plus the next days; `botFailureCauses` holds only the specific causes.
+Status: doing
+
+### S-041 Sensitive Content Redaction Studio (APP05-F003, APP05-F003.1)
+Acceptance:
+- [snap] Five stages: select passages, audio range, impact, Face ID authorise, status with privacy-safe audit.
+- [snap] Impact lists every surface the redaction covers immediately (transcript versions, audio, notes, AI chats, search index, NanoBots, exports...).
+- [self] Redaction is applied only at Authorise with biometric confirmation; closing or swiping never applies it. AI suggestions are unconfirmed and never delete anything.
+- [unit] `aiSensitiveSuggestions` flags credentials and card numbers without altering text; `redactionImpactSurfaces` covers 10 surfaces; `RedactionRecord` persists with a status.
+Status: doing
+
+### S-042 Audio Enhancement and recap passwords (APP09-F001, APP08-F002)
+Acceptance:
+- [snap] Health assessment shows a score plus named issues; 6 enhancement modes with Automatic default.
+- [snap] Before/After keeps the original and labels the enhanced version; quality report summarises noise, reverb and loudness.
+- [snap] Share sheet gains a "Require password" row; five wrong attempts lock the link.
+- [unit] `audioHealthAssessment` bounds the score and names issues; `recapLinkAllows` accepts a correct password before 5 wrong attempts and locks after.
+Status: doing
+
+Swift parity note (waves 4-12): `MindNoteView`, `ReportsView`,
+`InfographicsView`, `MigrationStudioView`, `SchedulerView`, `UpcomingView`,
+`RedactionStudioView`, `AudioEnhancementView`, `Meeting.pins`, `BotRun`,
+`RedactionRecord`, `AppModel.mindNoteBranches`, `multiMeetingReport`,
+`talkTimeShares`, `actionOwners`, `migrationPreview`, `isBookable`,
+`bookingSlots`, `upcomingDays`, `delegationAuthorises`, `botFailureCauses`,
+`redactionImpactSurfaces`, `aiSensitiveSuggestions`, `audioHealthAssessment`
+and `recapLinkAllows` are implemented with Swift Testing coverage; S-034–S-042
+stay "doing" until a Mac
+`./build.sh build && ./build.sh test && ./build.sh snap` pass.
