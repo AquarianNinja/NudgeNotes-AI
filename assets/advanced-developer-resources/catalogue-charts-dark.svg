@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="470" viewBox="0 0 1280 470" role="img" aria-labelledby="title desc">
+<title id="title">The catalogue in two charts</title>
+<desc id="desc">Fit of the 28 repositories: add 10, optional or pick one 11, reference 4, skip 2, keep 1. Route to Antigravity: ports as skills 12, ports as an MCP server 7, Claude Code only 5, native Antigravity plugin 2, not applicable 2.</desc>
+<defs>
+<style>.s{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif}.m{font-family:'SF Mono','Cascadia Code',Consolas,Menlo,'Liberation Mono',monospace}</style>
+<linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A0F1C"/><stop offset="1" stop-color="#141D33"/></linearGradient>
+<filter id="blob" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="77"/></filter>
+<filter id="frost" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="20"/><feColorMatrix type="saturate" values="1.6"/></filter>
+<filter id="soft" x="-30%" y="-30%" width="160%" height="190%"><feGaussianBlur stdDeviation="13"/></filter>
+<linearGradient id="spec" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.3"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.85"/><stop offset=".45" stop-color="#FFFFFF" stop-opacity="0.1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.45"/></linearGradient>
+<linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9F5A"/><stop offset="1" stop-color="#D9621A"/></linearGradient>
+<radialGradient id="sphere" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".3" stop-color="#FFFFFF" stop-opacity=".28"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".06"/></radialGradient>
+<clipPath id="card"><rect x="0" y="0" width="1280" height="470" rx="30"/></clipPath>
+<g id="wall"><rect x="0" y="0" width="1280" height="470" fill="url(#base)"/><circle cx="154" cy="38" r="461" fill="#2F6FED" fill-opacity="0.55" filter="url(#blob)"/><circle cx="614" cy="479" r="384" fill="#5E5CE6" fill-opacity="0.48" filter="url(#blob)"/><circle cx="1178" cy="414" r="435" fill="#E8772E" fill-opacity="0.44" filter="url(#blob)"/><circle cx="998" cy="9" r="282" fill="#1FA7B8" fill-opacity="0.34" filter="url(#blob)"/></g>
+<clipPath id="clip1"><rect x="24.0" y="24.0" width="604.0" height="422.0" rx="28"/></clipPath><clipPath id="clip2"><rect x="652.0" y="24.0" width="604.0" height="422.0" rx="28"/></clipPath>
+</defs>
+<g clip-path="url(#card)"><use href="#wall" xlink:href="#wall"/>
+<rect x="30.0" y="36.0" width="592.0" height="416.0" rx="28" fill="#000000" fill-opacity="0.55" filter="url(#soft)"/>
+<g clip-path="url(#clip1)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="24.0" y="24.0" width="604.0" height="422.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="24.0" y="24.0" width="604.0" height="422.0" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="24.0" y="24.0" width="604.0" height="232.1" fill="url(#spec)"/>
+</g>
+<rect x="24.8" y="24.8" width="602.5" height="420.5" rx="27.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<rect x="658.0" y="36.0" width="592.0" height="416.0" rx="28" fill="#000000" fill-opacity="0.55" filter="url(#soft)"/>
+<g clip-path="url(#clip2)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="652.0" y="24.0" width="604.0" height="422.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="652.0" y="24.0" width="604.0" height="422.0" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="652.0" y="24.0" width="604.0" height="232.1" fill="url(#spec)"/>
+</g>
+<rect x="652.8" y="24.8" width="602.5" height="420.5" rx="27.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<text class="s" x="56.0" y="70.0" font-size="22" font-weight="800" fill="#FFFFFF" letter-spacing="-0.3">Fit of the 28 repositories</text>
+<text class="s" x="56.0" y="96.0" font-size="14" font-weight="500" fill="#8E9BB1">What to do with each one</text>
+<circle cx="176" cy="270" r="104" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="30"/>
+<circle cx="176" cy="270" r="104" fill="none" stroke="#30D158" stroke-width="30" stroke-dasharray="227.38 653.45" stroke-dashoffset="0.00" transform="rotate(-90 176 270)"/>
+<circle cx="176" cy="270" r="104" fill="none" stroke="#FF9F0A" stroke-width="30" stroke-dasharray="250.71 653.45" stroke-dashoffset="-233.38" transform="rotate(-90 176 270)"/>
+<circle cx="176" cy="270" r="104" fill="none" stroke="#98989D" stroke-width="30" stroke-dasharray="87.35 653.45" stroke-dashoffset="-490.09" transform="rotate(-90 176 270)"/>
+<circle cx="176" cy="270" r="104" fill="none" stroke="#FF453A" stroke-width="30" stroke-dasharray="40.68 653.45" stroke-dashoffset="-583.44" transform="rotate(-90 176 270)"/>
+<circle cx="176" cy="270" r="104" fill="none" stroke="#0A84FF" stroke-width="30" stroke-dasharray="17.34 653.45" stroke-dashoffset="-630.11" transform="rotate(-90 176 270)"/>
+<text class="s" x="176.0" y="274.0" font-size="44" font-weight="800" fill="#FFFFFF" text-anchor="middle" letter-spacing="-1">28</text>
+<text class="s" x="176.0" y="298.0" font-size="14" font-weight="600" fill="#8E9BB1" text-anchor="middle">repositories</text>
+<circle cx="332" cy="163" r="7" fill="#30D158"/>
+<text class="s" x="350.0" y="168.0" font-size="16" font-weight="600" fill="#C9D2DF">Add</text>
+<text class="s" x="596.0" y="168.0" font-size="20" font-weight="800" fill="#FFFFFF" text-anchor="end">10</text>
+<circle cx="332" cy="211" r="7" fill="#FF9F0A"/>
+<text class="s" x="350.0" y="216.0" font-size="16" font-weight="600" fill="#C9D2DF">Optional or pick one</text>
+<text class="s" x="596.0" y="216.0" font-size="20" font-weight="800" fill="#FFFFFF" text-anchor="end">11</text>
+<circle cx="332" cy="259" r="7" fill="#98989D"/>
+<text class="s" x="350.0" y="264.0" font-size="16" font-weight="600" fill="#C9D2DF">Reference</text>
+<text class="s" x="596.0" y="264.0" font-size="20" font-weight="800" fill="#FFFFFF" text-anchor="end">4</text>
+<circle cx="332" cy="307" r="7" fill="#FF453A"/>
+<text class="s" x="350.0" y="312.0" font-size="16" font-weight="600" fill="#C9D2DF">Skip</text>
+<text class="s" x="596.0" y="312.0" font-size="20" font-weight="800" fill="#FFFFFF" text-anchor="end">2</text>
+<circle cx="332" cy="355" r="7" fill="#0A84FF"/>
+<text class="s" x="350.0" y="360.0" font-size="16" font-weight="600" fill="#C9D2DF">Keep, built in</text>
+<text class="s" x="596.0" y="360.0" font-size="20" font-weight="800" fill="#FFFFFF" text-anchor="end">1</text>
+<text class="s" x="684.0" y="70.0" font-size="22" font-weight="800" fill="#FFFFFF" letter-spacing="-0.3">How each one reaches Antigravity</text>
+<text class="s" x="684.0" y="96.0" font-size="14" font-weight="500" fill="#8E9BB1">Route for all 28 repositories</text>
+<text class="s" x="684.0" y="150.0" font-size="15" font-weight="600" fill="#C9D2DF">Ports as skills</text>
+<rect x="684" y="162" width="470" height="14" rx="7" fill="#FFFFFF" fill-opacity="0.12"/>
+<rect x="684" y="162" width="470.0" height="14" rx="7" fill="#0A84FF"/>
+<text class="s" x="1224.0" y="175.0" font-size="20" font-weight="800" fill="#FFFFFF" text-anchor="end">12</text>
+<text class="s" x="684.0" y="206.0" font-size="15" font-weight="600" fill="#C9D2DF">Ports as an MCP server</text>
+<rect x="684" y="218" width="470" height="14" rx="7" fill="#FFFFFF" fill-opacity="0.12"/>
+<rect x="684" y="218" width="274.2" height="14" rx="7" fill="#7A78FF"/>
+<text class="s" x="1224.0" y="231.0" font-size="20" font-weight="800" fill="#FFFFFF" text-anchor="end">7</text>
+<text class="s" x="684.0" y="262.0" font-size="15" font-weight="600" fill="#C9D2DF">Claude Code only</text>
+<rect x="684" y="274" width="470" height="14" rx="7" fill="#FFFFFF" fill-opacity="0.12"/>
+<rect x="684" y="274" width="195.8" height="14" rx="7" fill="#98989D"/>
+<text class="s" x="1224.0" y="287.0" font-size="20" font-weight="800" fill="#FFFFFF" text-anchor="end">5</text>
+<text class="s" x="684.0" y="318.0" font-size="15" font-weight="600" fill="#C9D2DF">Native Antigravity plugin</text>
+<rect x="684" y="330" width="470" height="14" rx="7" fill="#FFFFFF" fill-opacity="0.12"/>
+<rect x="684" y="330" width="78.3" height="14" rx="7" fill="#30D158"/>
+<text class="s" x="1224.0" y="343.0" font-size="20" font-weight="800" fill="#FFFFFF" text-anchor="end">2</text>
+<text class="s" x="684.0" y="374.0" font-size="15" font-weight="600" fill="#C9D2DF">Not applicable</text>
+<rect x="684" y="386" width="470" height="14" rx="7" fill="#FFFFFF" fill-opacity="0.12"/>
+<rect x="684" y="386" width="78.3" height="14" rx="7" fill="#40C8E0"/>
+<text class="s" x="1224.0" y="399.0" font-size="20" font-weight="800" fill="#FFFFFF" text-anchor="end">2</text>
+</g>
+<rect x="0.5" y="0.5" width="1279" height="469" rx="30" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+</svg>

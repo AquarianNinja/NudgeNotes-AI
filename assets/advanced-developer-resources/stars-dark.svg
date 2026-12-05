@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="740" viewBox="0 0 1280 740" role="img" aria-labelledby="title desc">
+<title id="title">Community traction</title>
+<desc id="desc">Approximate GitHub stars on a log scale: anthropics/skills ~204k; github/spec-kit ~152k; pbakaus/impeccable ~61k–110k; ChromeDevTools/chrome-devtools-mcp 60.5k; bmad-code-org/BMAD-METHOD 55,842; microsoft/playwright-mcp ~40k; anthropics/knowledge-work-plugins 37.6k; anthropics/claude-plugins-official ~32k; EveryInc/compound-engineering-plugin 26.3k; mobile-next/mobile-mcp 9,893; rdev/liquid-glass-react 6.9k; getsentry/MobileBuildMCP 6,498; anthropics/claude-code-security-review ~4.3k; supabase/agent-skills ~2.9k; semgrep/mcp (archived) ~683</desc>
+<defs>
+<style>.s{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif}.m{font-family:'SF Mono','Cascadia Code',Consolas,Menlo,'Liberation Mono',monospace}</style>
+<linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A0F1C"/><stop offset="1" stop-color="#141D33"/></linearGradient>
+<filter id="blob" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="77"/></filter>
+<filter id="frost" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="20"/><feColorMatrix type="saturate" values="1.6"/></filter>
+<filter id="soft" x="-30%" y="-30%" width="160%" height="190%"><feGaussianBlur stdDeviation="13"/></filter>
+<linearGradient id="spec" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.3"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.85"/><stop offset=".45" stop-color="#FFFFFF" stop-opacity="0.1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.45"/></linearGradient>
+<linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9F5A"/><stop offset="1" stop-color="#D9621A"/></linearGradient>
+<radialGradient id="sphere" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".3" stop-color="#FFFFFF" stop-opacity=".28"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".06"/></radialGradient>
+<clipPath id="card"><rect x="0" y="0" width="1280" height="740" rx="30"/></clipPath>
+<g id="wall"><rect x="0" y="0" width="1280" height="740" fill="url(#base)"/><circle cx="154" cy="59" r="461" fill="#2F6FED" fill-opacity="0.55" filter="url(#blob)"/><circle cx="614" cy="755" r="384" fill="#5E5CE6" fill-opacity="0.48" filter="url(#blob)"/><circle cx="1178" cy="651" r="435" fill="#E8772E" fill-opacity="0.44" filter="url(#blob)"/><circle cx="998" cy="15" r="282" fill="#1FA7B8" fill-opacity="0.34" filter="url(#blob)"/></g>
+<clipPath id="clip1"><rect x="24.0" y="24.0" width="1232.0" height="692.0" rx="30"/></clipPath>
+</defs>
+<g clip-path="url(#card)"><use href="#wall" xlink:href="#wall"/>
+<rect x="30.0" y="36.0" width="1220.0" height="686.0" rx="30" fill="#000000" fill-opacity="0.55" filter="url(#soft)"/>
+<g clip-path="url(#clip1)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="24.0" y="24.0" width="1232.0" height="692.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="24.0" y="24.0" width="1232.0" height="692.0" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="24.0" y="24.0" width="1232.0" height="380.6" fill="url(#spec)"/>
+</g>
+<rect x="24.8" y="24.8" width="1230.5" height="690.5" rx="29.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<text class="s" x="64.0" y="78.0" font-size="26" font-weight="800" fill="#FFFFFF" letter-spacing="-0.3">Community traction</text>
+<text class="s" x="64.0" y="104.0" font-size="14" font-weight="500" fill="#8E9BB1">Approximate GitHub stars, log scale  ·  pages dated September to December 2026</text>
+<circle cx="1174.17578125" cy="86" r="6" fill="#98989D"/>
+<text class="s" x="1186.2" y="91.0" font-size="13" font-weight="700" fill="#C9D2DF">Info</text>
+<circle cx="1110.38671875" cy="86" r="6" fill="#0A84FF"/>
+<text class="s" x="1122.4" y="91.0" font-size="13" font-weight="700" fill="#C9D2DF">Keep</text>
+<circle cx="1050.9296875" cy="86" r="6" fill="#FF453A"/>
+<text class="s" x="1062.9" y="91.0" font-size="13" font-weight="700" fill="#C9D2DF">Skip</text>
+<circle cx="966.20703125" cy="86" r="6" fill="#FF9F0A"/>
+<text class="s" x="978.2" y="91.0" font-size="13" font-weight="700" fill="#C9D2DF">Optional</text>
+<circle cx="908.9375" cy="86" r="6" fill="#30D158"/>
+<text class="s" x="920.9" y="91.0" font-size="13" font-weight="700" fill="#C9D2DF">Add</text>
+<line x1="644.2" y1="142" x2="644.2" y2="645" stroke="#FFFFFF" stroke-opacity="0.19" stroke-dasharray="3 5"/>
+<text class="s" x="644.2" y="667.0" font-size="13" font-weight="700" fill="#8E9BB1" text-anchor="middle">1k</text>
+<line x1="848.4" y1="142" x2="848.4" y2="645" stroke="#FFFFFF" stroke-opacity="0.19" stroke-dasharray="3 5"/>
+<text class="s" x="848.4" y="667.0" font-size="13" font-weight="700" fill="#8E9BB1" text-anchor="middle">10k</text>
+<line x1="1052.6" y1="142" x2="1052.6" y2="645" stroke="#FFFFFF" stroke-opacity="0.19" stroke-dasharray="3 5"/>
+<text class="s" x="1052.6" y="667.0" font-size="13" font-weight="700" fill="#8E9BB1" text-anchor="middle">100k</text>
+<text class="s" x="64.0" y="163.0" font-size="14" font-weight="600" fill="#C9D2DF">anthropics/skills</text>
+<rect x="440" y="150" width="710" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="440" y="150" width="675.8" height="16" rx="8" fill="#98989D"/>
+<text class="s" x="1125.8" y="163.0" font-size="13" font-weight="800" fill="#FFFFFF">~204k</text>
+<text class="s" x="64.0" y="196.0" font-size="14" font-weight="600" fill="#C9D2DF">github/spec-kit</text>
+<rect x="440" y="183" width="710" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="440" y="183" width="649.7" height="16" rx="8" fill="#FF9F0A"/>
+<text class="s" x="1099.7" y="196.0" font-size="13" font-weight="800" fill="#FFFFFF">~152k</text>
+<text class="s" x="64.0" y="229.0" font-size="14" font-weight="600" fill="#C9D2DF">pbakaus/impeccable</text>
+<rect x="440" y="216" width="710" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="440" y="216" width="621.0" height="16" rx="8" fill="#FF9F0A" fill-opacity=".38"/>
+<rect x="440" y="216" width="568.7" height="16" rx="8" fill="#FF9F0A"/>
+<text class="s" x="1071.0" y="229.0" font-size="13" font-weight="800" fill="#FFFFFF">~61k–110k</text>
+<text class="s" x="64.0" y="262.0" font-size="14" font-weight="600" fill="#C9D2DF">ChromeDevTools/chrome-devtools-mcp</text>
+<rect x="440" y="249" width="710" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="440" y="249" width="568.0" height="16" rx="8" fill="#30D158"/>
+<text class="s" x="1018.0" y="262.0" font-size="13" font-weight="800" fill="#FFFFFF">60.5k</text>
+<text class="s" x="64.0" y="295.0" font-size="14" font-weight="600" fill="#C9D2DF">bmad-code-org/BMAD-METHOD</text>
+<rect x="440" y="282" width="710" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="440" y="282" width="560.9" height="16" rx="8" fill="#FF453A"/>
+<text class="s" x="1010.9" y="295.0" font-size="13" font-weight="800" fill="#FFFFFF">55,842</text>
+<text class="s" x="64.0" y="328.0" font-size="14" font-weight="600" fill="#C9D2DF">microsoft/playwright-mcp</text>
+<rect x="440" y="315" width="710" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="440" y="315" width="531.3" height="16" rx="8" fill="#FF9F0A"/>
+<text class="s" x="981.3" y="328.0" font-size="13" font-weight="800" fill="#FFFFFF">~40k</text>
+<text class="s" x="64.0" y="361.0" font-size="14" font-weight="600" fill="#C9D2DF">anthropics/knowledge-work-plugins</text>
+<rect x="440" y="348" width="710" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="440" y="348" width="525.8" height="16" rx="8" fill="#98989D"/>
+<text class="s" x="975.8" y="361.0" font-size="13" font-weight="800" fill="#FFFFFF">37.6k</text>
+<text class="s" x="64.0" y="394.0" font-size="14" font-weight="600" fill="#C9D2DF">anthropics/claude-plugins-official</text>
+<rect x="440" y="381" width="710" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="440" y="381" width="511.5" height="16" rx="8" fill="#30D158"/>
+<text class="s" x="961.5" y="394.0" font-size="13" font-weight="800" fill="#FFFFFF">~32k</text>
+<text class="s" x="64.0" y="427.0" font-size="14" font-weight="600" fill="#C9D2DF">EveryInc/compound-engineering-plugin</text>
+<rect x="440" y="414" width="710" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="440" y="414" width="494.1" height="16" rx="8" fill="#FF453A"/>
+<text class="s" x="944.1" y="427.0" font-size="13" font-weight="800" fill="#FFFFFF">26.3k</text>
+<text class="s" x="64.0" y="460.0" font-size="14" font-weight="600" fill="#C9D2DF">mobile-next/mobile-mcp</text>
+<rect x="440" y="447" width="710" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="440" y="447" width="407.4" height="16" rx="8" fill="#FF9F0A"/>
+<text class="s" x="857.4" y="460.0" font-size="13" font-weight="800" fill="#FFFFFF">9,893</text>
+<text class="s" x="64.0" y="493.0" font-size="14" font-weight="600" fill="#C9D2DF">rdev/liquid-glass-react</text>
+<rect x="440" y="480" width="710" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="440" y="480" width="375.5" height="16" rx="8" fill="#98989D"/>
+<text class="s" x="825.5" y="493.0" font-size="13" font-weight="800" fill="#FFFFFF">6.9k</text>
+<text class="s" x="64.0" y="526.0" font-size="14" font-weight="600" fill="#C9D2DF">getsentry/MobileBuildMCP</text>
+<rect x="440" y="513" width="710" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="440" y="513" width="370.2" height="16" rx="8" fill="#30D158"/>
+<text class="s" x="820.2" y="526.0" font-size="13" font-weight="800" fill="#FFFFFF">6,498</text>
+<text class="s" x="64.0" y="559.0" font-size="14" font-weight="600" fill="#C9D2DF">anthropics/claude-code-security-review</text>
+<rect x="440" y="546" width="710" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="440" y="546" width="333.5" height="16" rx="8" fill="#0A84FF"/>
+<text class="s" x="783.5" y="559.0" font-size="13" font-weight="800" fill="#FFFFFF">~4.3k</text>
+<text class="s" x="64.0" y="592.0" font-size="14" font-weight="600" fill="#C9D2DF">supabase/agent-skills</text>
+<rect x="440" y="579" width="710" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="440" y="579" width="298.6" height="16" rx="8" fill="#FF9F0A"/>
+<text class="s" x="748.6" y="592.0" font-size="13" font-weight="800" fill="#FFFFFF">~2.9k</text>
+<text class="s" x="64.0" y="625.0" font-size="14" font-weight="600" fill="#C9D2DF">semgrep/mcp (archived)</text>
+<rect x="440" y="612" width="710" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="440" y="612" width="170.4" height="16" rx="8" fill="#98989D"/>
+<text class="s" x="620.4" y="625.0" font-size="13" font-weight="800" fill="#FFFFFF">~683</text>
+<text class="s" x="64.0" y="694.0" font-size="13" font-weight="500" fill="#8E9BB1">Bar colour shows the fit verdict. impeccable's sources conflict, so its bar spans the reported range.</text>
+</g>
+<rect x="0.5" y="0.5" width="1279" height="739" rx="30" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+</svg>
