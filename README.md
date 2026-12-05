@@ -221,3 +221,13 @@ Open product questions are collected in [`docs/OPEN_QUESTIONS.md`](docs/OPEN_QUE
 ## 📄 License
 
 No license has been chosen yet, so all rights are reserved by default. Open an issue if you'd like to use or contribute to the project.
+
+## Developer Resources
+
+Explore the engineering toolkit, specialist AI agents, UI/UX design systems, automated testing and cybersecurity integrations used to support intelligent application development.
+
+[![Agentic Development Guide](https://img.shields.io/badge/Explore-Agentic_Development_Guide-6366F1?style=for-the-badge&logo=github&logoColor=white)](docs/Agentic-Development-Guide.md)
+
+| Resource | Description |
+| :--- | :--- |
+| [Agentic Development Guide](docs/Agentic-Development-Guide.md) | 41 GitHub repositories, installation instructions, engineering workflows and security recommendations for Claude Code and Google Antigravity. |
