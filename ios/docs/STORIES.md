@@ -225,3 +225,17 @@ Acceptance:
 - [unit] `audienceSafeSummary` excludes personal note sections and lists them as omitted.
 - [unit] `chatShareCard` offers summary-only (suggested), notes, full meeting; My Thoughts never auto-shared.
 Status: doing
+
+### S-034 MindNote with Pins and Discussion Evolution (UF-01, UF-01.1, UF-01.2)
+Acceptance:
+- [snap] MindNote renders the meeting as a central node with branches from note sections; personal sections are never included.
+- [unit] Pinned branches sort to the top and persist on the meeting (UF-01.1).
+- [snap] Discussion Evolution shows the ordered speaker timeline with timestamps (UF-01.2).
+Status: doing
+
+### S-035 Chat Activity Center (UF-02)
+Acceptance:
+- [snap] Aggregated feed: bot proposals awaiting approval, pending invitations (X-05), unread conversations, latest messages; every row jumps to its thread.
+- [self] Approving from a thread clears the proposal from the activity feed.
+- [unit] Feed is audience-filtered: personal note content never appears in activity rows.
+Status: doing

@@ -47,3 +47,5 @@ Infographics (APP13-F002), Multi-meeting reports (APP12-F001), Migration
 Studio (APP07-F051), scheduler and booking (APP10-F003), bots (APP02-F002+)
 are R1 elsewhere but not on the phone UI in this wave. Team workspaces and
 channels are team-release (UF-02 later parts).
+| 15 | MindNote (wave 4)      | UF-01, UF-01.1, UF-01.2                                                          | Branches from notes, pins, discussion evolution           |
+| 16 | Chat Activity (wave 5) | UF-02, X-05, APP01-F052                                                          | Proposals, invitations, unread, latest; jump to thread    |

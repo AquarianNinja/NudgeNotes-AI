@@ -6,7 +6,7 @@ values. A change in one place changes the whole app. Following the BAMA
 `design-system` skill.
 
 **Dark-first.** The default surface stack is layered near-black
-(`--bg #05080a` → `--card #0f181d` → `--elev`) with a glowing teal accent
+(`--bg #05080a` → `--card #0f181d` → `--elev`) with a Spokenly-style iOS blue accent (`#0a84ff` dark / `#0a6cd6` light)
 (`--acc #2fd4c4`) used sparingly: the record affordance, one primary button
 per view, selection, and one hero element. Glass surfaces (tab bar, sheets,
 toasts) blur the content behind them. A light preview theme exists via the
@@ -14,7 +14,7 @@ toasts) blur the content behind them. A light preview theme exists via the
 
 ## Accent (`--acc`, `--accd`, `--accsoft`, `Theme.accent`)
 
-The teal accent is the only brand color. Use it for: the record affordance,
+The iOS blue accent is the only brand color (Spokenly-style identity); dark theme uses `#0a84ff`, light `#0a6cd6`. Use it for: the record affordance,
 primary buttons (one per view), selection, active tab, links, and one hero
 element. Keep it off body text and most surfaces.
 
