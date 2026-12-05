@@ -26,6 +26,14 @@ struct HomeView: View {
                     .listRowInsets(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
                 }
 
+                Section("Coming up (APP07-F017.2)") {
+                    NavigationLink {
+                        UpcomingView()
+                    } label: {
+                        Label("Coming up & Bot Center", systemImage: "calendar")
+                    }
+                }
+
                 Section("Needs your attention") {
                     if attention.isEmpty {
                         Label("Nothing needs you right now.", systemImage: "checkmark.circle")

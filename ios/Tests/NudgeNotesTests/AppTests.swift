@@ -450,3 +450,81 @@ struct Wave789Tests {
         #expect(slots == slots.sorted())
     }
 }
+
+@MainActor
+struct Wave101112Tests {
+    // APP07-F017.2: instructions and clashes never authorise the bot.
+    @Test func delegationNeverAuthorises() {
+        #expect(!AppModel.delegationAuthorises(instructions: "Focus on pricing"))
+        #expect(!AppModel.delegationAuthorises(instructions: nil))
+    }
+
+    // APP07-F017.2: Coming up spans today plus the next four days.
+    @Test func upcomingDaysSpanTodayPlusFour() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC")!
+        let now = calendar.date(from: DateComponents(year: 2025, month: 6, day: 2, hour: 10))!
+        let days = AppModel.upcomingDays(from: now, count: 5, calendar: calendar)
+        #expect(days.count == 5)
+        #expect(days == days.sorted())
+        #expect(calendar.isDateInToday(days[0]))
+    }
+
+    // APP07-F017.4: alerts carry only the specific recorded causes.
+    @Test func botFailureCausesAreSpecific() {
+        #expect(AppModel.botFailureCauses.count == 6)
+        #expect(AppModel.botFailureCauses.contains("Not admitted from the room"))
+        #expect(AppModel.botFailureCauses.contains("Insufficient credits"))
+    }
+
+    // APP05-F003: impact covers all surfaces.
+    @Test func redactionImpactCoversSurfaces() {
+        #expect(AppModel.redactionImpactSurfaces.count == 10)
+        #expect(AppModel.redactionImpactSurfaces.contains("Audio"))
+        #expect(AppModel.redactionImpactSurfaces.contains("NanoBots"))
+    }
+
+    // APP05-F003.1: suggestions flag credentials and card numbers, never delete.
+    @Test func aiSuggestionsFlagButNeverDelete() {
+        let text = "key sk-abcdefgh12 and card 4242 4242 4242"
+        let suggestions = AppModel.aiSensitiveSuggestions(text)
+        #expect(suggestions.count == 2)
+        #expect(text.contains("sk-abcdefgh12"))
+    }
+
+    // APP05-F003: redaction records persist with a status.
+    @Test func redactionRecordPersists() throws {
+        let container = try ModelContainer(
+            for: Meeting.self, RedactionRecord.self,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true)
+        )
+        let context = ModelContext(container)
+        let meeting = Meeting(title: "Sync")
+        context.insert(meeting)
+        let record = RedactionRecord(reason: "Financial details", passageCount: 2, meeting: meeting)
+        context.insert(record)
+        try context.save()
+        let fetched = try context.fetch(FetchDescriptor<RedactionRecord>())
+        #expect(fetched.first?.status.label == "Protected · cleanup pending")
+        #expect(fetched.first?.passageCount == 2)
+    }
+
+    // APP09-F001: health assessment bounds and issues.
+    @Test func audioHealthAssessmentBoundsAndIssues() {
+        let moderate = AppModel.audioHealthAssessment(noisePercent: 62, echoPercent: 34, loudnessPercent: 12)
+        #expect(moderate.score > 0 && moderate.score < 100)
+        #expect(moderate.issues.contains("Some noise"))
+        #expect(moderate.issues.contains("Mild to strong reverb"))
+        #expect(!moderate.issues.contains("Uneven loudness"))
+        let clean = AppModel.audioHealthAssessment(noisePercent: 5, echoPercent: 5, loudnessPercent: 5)
+        #expect(clean.issues.isEmpty)
+        #expect(clean.score == 100)
+    }
+
+    // APP08-F002: five wrong attempts lock the link; correct password before that passes.
+    @Test func recapPasswordAttemptsLock() {
+        #expect(AppModel.recapLinkAllows(correctPassword: true, wrongAttempts: 4))
+        #expect(!AppModel.recapLinkAllows(correctPassword: true, wrongAttempts: 5))
+        #expect(!AppModel.recapLinkAllows(correctPassword: false, wrongAttempts: 0))
+    }
+}

@@ -166,6 +166,7 @@ struct NudgeNotesApp: App {
                 for: Meeting.self, TranscriptSegment.self, NoteSection.self,
                 ActionItem.self, Bookmark.self, Thought.self,
                 ChatContact.self, ChatConversation.self, ChatMessage.self, ChatInvitation.self,
+                BotRun.self, RedactionRecord.self,
                 configurations: ModelConfiguration(isStoredInMemoryOnly: inMemory)
             )
         } catch {

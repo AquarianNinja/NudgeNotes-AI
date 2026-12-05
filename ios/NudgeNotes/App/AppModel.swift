@@ -351,6 +351,75 @@ final class AppModel: ObservableObject {
         return slots
     }
 
+    // MARK: Upcoming list and Bot Center (APP07-F017.2, APP07-F017.4)
+
+    /// APP07-F017.4: specific failure causes; one alert per meeting per cause.
+    static let botFailureCauses = [
+        "Not admitted from the room",
+        "Organisation blocks bots",
+        "Invalid meeting link",
+        "Insufficient credits",
+        "Calendar expired",
+        "Platform unsupported"
+    ]
+
+    /// APP07-F017.2: the Coming up list spans today plus the next days.
+    static func upcomingDays(from date: Date, count: Int = 5, calendar: Calendar = .current) -> [Date] {
+        (0..<max(0, count)).compactMap {
+            calendar.date(byAdding: .day, value: $0, to: calendar.startOfDay(for: date))
+        }
+    }
+
+    /// APP07-F017.2: delegation instructions guide focus; they never authorise
+    /// the bot, and a scheduling clash never authorises it by itself.
+    static func delegationAuthorises(instructions: String?) -> Bool { false }
+
+    // MARK: Sensitive Content Redaction Studio (APP05-F003, APP05-F003.1)
+
+    /// APP05-F003: every surface the redaction covers, immediately.
+    static let redactionImpactSurfaces = [
+        "Transcript (all versions)", "Audio", "Notes", "MindNote", "AI chats",
+        "Search index", "NanoBots", "Action Center", "Recipients & web viewer", "Exports"
+    ]
+
+    /// APP05-F003.1: optional, unconfirmed suggestions for credentials, IDs and
+    /// financial details. Suggestions never delete anything by themselves.
+    static func aiSensitiveSuggestions(_ text: String) -> [String] {
+        let patterns = ["sk-[A-Za-z0-9]{8,}", "\\b\\d{4}[ -]\\d{4}[ -]\\d{4}\\b"]
+        var found: [String] = []
+        for pattern in patterns {
+            guard let regex = try? NSRegularExpression(pattern: pattern) else { continue }
+            let range = NSRange(text.startIndex..<text.endIndex, in: text)
+            regex.enumerateMatches(in: text, range: range) { match, _, _ in
+                guard let match, let r = Range(match.range, in: text) else { return }
+                let snippet = String(text[r])
+                if !found.contains(snippet) { found.append(snippet) }
+            }
+        }
+        return found
+    }
+
+    // MARK: Audio Enhancement (APP09-F001) and recap passwords (APP08-F002)
+
+    /// APP09-F001: health assessment; enhancement may be skipped entirely and
+    /// the original is always kept.
+    static func audioHealthAssessment(noisePercent: Int, echoPercent: Int, loudnessPercent: Int) -> (score: Int, issues: [String]) {
+        var issues: [String] = []
+        if noisePercent >= 50 { issues.append("Moderate to strong noise") } else if noisePercent >= 30 { issues.append("Some noise") }
+        if echoPercent >= 30 { issues.append("Mild to strong reverb") }
+        if loudnessPercent >= 30 { issues.append("Uneven loudness") }
+        let score = max(0, min(100, 100 - noisePercent / 2 - echoPercent / 3 - loudnessPercent / 3))
+        return (score, issues)
+    }
+
+    /// APP08-F002: 5 wrong attempts lock the link; a correct password before
+    /// that is accepted. Public links never unlock more than summary-only.
+    static let recapMaxWrongAttempts = 5
+
+    static func recapLinkAllows(correctPassword: Bool, wrongAttempts: Int) -> Bool {
+        correctPassword && wrongAttempts < recapMaxWrongAttempts
+    }
+
     // MARK: Team Chat and NanoBots (UF-02 R1 core)
 
     /// NanoBots respond only in DMs or when @mentioned in groups (UF-02).

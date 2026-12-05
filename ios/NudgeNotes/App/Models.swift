@@ -666,6 +666,80 @@ final class ChatInvitation {
     }
 }
 
+// MARK: Upcoming list and Bot Center (APP07-F017.2, APP07-F017.4)
+
+enum BotRunStatus: String, Codable {
+    case scheduled, joining, waiting, recording, processing, completed, failed, cancelled
+
+    var label: String {
+        rawValue.prefix(1).uppercased() + rawValue.dropFirst()
+    }
+}
+
+@Model
+final class BotRun {
+    var title: String
+    var statusRaw: String
+    var failureCause: String?
+    var createdAt: Date
+
+    init(title: String, status: BotRunStatus = .scheduled, failureCause: String? = nil, createdAt: Date = Date()) {
+        self.title = title
+        self.statusRaw = status.rawValue
+        self.failureCause = failureCause
+        self.createdAt = createdAt
+    }
+
+    var status: BotRunStatus {
+        get { BotRunStatus(rawValue: statusRaw) ?? .scheduled }
+        set { statusRaw = newValue.rawValue }
+    }
+}
+
+// MARK: Sensitive Content Redaction Studio (APP05-F003)
+
+enum RedactionStatus: String, Codable {
+    case protectedCleanupPending
+    case inProgress
+    case reviewRequired
+    case verified
+    case restrictedByRetention
+    case externalCopyNotRecalled
+
+    var label: String {
+        switch self {
+        case .protectedCleanupPending: return "Protected · cleanup pending"
+        case .inProgress: return "Redaction in progress"
+        case .reviewRequired: return "Review required"
+        case .verified: return "Verified redaction"
+        case .restrictedByRetention: return "Restricted by retention policy"
+        case .externalCopyNotRecalled: return "External copy not recalled"
+        }
+    }
+}
+
+@Model
+final class RedactionRecord {
+    var reason: String
+    var statusRaw: String
+    var passageCount: Int
+    var createdAt: Date
+    var meeting: Meeting?
+
+    init(reason: String, status: RedactionStatus = .protectedCleanupPending, passageCount: Int = 0, meeting: Meeting? = nil) {
+        self.reason = reason
+        self.statusRaw = status.rawValue
+        self.passageCount = passageCount
+        self.createdAt = Date()
+        self.meeting = meeting
+    }
+
+    var status: RedactionStatus {
+        get { RedactionStatus(rawValue: statusRaw) ?? .protectedCleanupPending }
+        set { statusRaw = newValue.rawValue }
+    }
+}
+
 enum Clock {
     static func format(_ ms: Int) -> String {
         let total = max(0, ms) / 1000

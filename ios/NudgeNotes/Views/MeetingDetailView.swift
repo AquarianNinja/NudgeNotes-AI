@@ -153,6 +153,16 @@ struct MeetingDetailView: View {
             } label: {
                 Label("Infographics", systemImage: "chart.pie")
             }
+            NavigationLink {
+                RedactionStudioView(meeting: meeting)
+            } label: {
+                Label("Redact…", systemImage: "eye.slash")
+            }
+            NavigationLink {
+                AudioEnhancementView(meeting: meeting)
+            } label: {
+                Label("Audio", systemImage: "waveform")
+            }
         }
     }
 
