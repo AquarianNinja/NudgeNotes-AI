@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="title desc">
+<title id="title">Every guide follows five steps</title>
+<desc id="desc">1 Vet: Read its skills, hooks, scripts and MCP config; 2 Install: Run the documented command in Claude Code; 3 Configure: Tokens, read-only modes, telemetry, OAuth; 4 Verify: Check /plugin, /skills or /mcp; 5 Antigravity: Native plugin, ported skills or MCP config</desc>
+<defs>
+<style>.s{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif}.m{font-family:'SF Mono','Cascadia Code',Consolas,Menlo,'Liberation Mono',monospace}</style>
+<linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A0F1C"/><stop offset="1" stop-color="#141D33"/></linearGradient>
+<filter id="blob" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="77"/></filter>
+<filter id="frost" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="20"/><feColorMatrix type="saturate" values="1.6"/></filter>
+<filter id="soft" x="-30%" y="-30%" width="160%" height="190%"><feGaussianBlur stdDeviation="13"/></filter>
+<linearGradient id="spec" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.3"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.85"/><stop offset=".45" stop-color="#FFFFFF" stop-opacity="0.1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.45"/></linearGradient>
+<linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9F5A"/><stop offset="1" stop-color="#D9621A"/></linearGradient>
+<radialGradient id="sphere" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".3" stop-color="#FFFFFF" stop-opacity=".28"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".06"/></radialGradient>
+<clipPath id="card"><rect x="0" y="0" width="1280" height="320" rx="30"/></clipPath>
+<g id="wall"><rect x="0" y="0" width="1280" height="320" fill="url(#base)"/><circle cx="154" cy="26" r="461" fill="#2F6FED" fill-opacity="0.55" filter="url(#blob)"/><circle cx="614" cy="326" r="384" fill="#5E5CE6" fill-opacity="0.48" filter="url(#blob)"/><circle cx="1178" cy="282" r="435" fill="#E8772E" fill-opacity="0.44" filter="url(#blob)"/><circle cx="998" cy="6" r="282" fill="#1FA7B8" fill-opacity="0.34" filter="url(#blob)"/></g>
+<clipPath id="clip1"><rect x="24.0" y="24.0" width="1232.0" height="272.0" rx="28"/></clipPath><clipPath id="clip2"><rect x="64.0" y="110.0" width="212.8" height="160.0" rx="22"/></clipPath><clipPath id="clip3"><rect x="298.8" y="110.0" width="212.8" height="160.0" rx="22"/></clipPath><clipPath id="clip4"><rect x="533.6" y="110.0" width="212.8" height="160.0" rx="22"/></clipPath><clipPath id="clip5"><rect x="768.4" y="110.0" width="212.8" height="160.0" rx="22"/></clipPath><clipPath id="clip6"><rect x="1003.2" y="110.0" width="212.8" height="160.0" rx="22"/></clipPath>
+</defs>
+<g clip-path="url(#card)"><use href="#wall" xlink:href="#wall"/>
+<rect x="30.0" y="36.0" width="1220.0" height="266.0" rx="28" fill="#000000" fill-opacity="0.55" filter="url(#soft)"/>
+<g clip-path="url(#clip1)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="24.0" y="24.0" width="1232.0" height="272.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="24.0" y="24.0" width="1232.0" height="272.0" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="24.0" y="24.0" width="1232.0" height="149.6" fill="url(#spec)"/>
+</g>
+<rect x="24.8" y="24.8" width="1230.5" height="270.5" rx="27.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<text class="s" x="64.0" y="74.0" font-size="24" font-weight="800" fill="#FFFFFF" letter-spacing="-0.3">Every guide follows the same five steps</text>
+<text class="s" x="64.0" y="100.0" font-size="14" font-weight="500" fill="#8E9BB1">Skip a step when the research documents nothing for it</text>
+<rect x="70.0" y="122.0" width="200.8" height="154.0" rx="22" fill="#000000" fill-opacity="0.55" filter="url(#soft)"/>
+<g clip-path="url(#clip2)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="64.0" y="110.0" width="212.8" height="160.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="64.0" y="110.0" width="212.8" height="160.0" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="64.0" y="110.0" width="212.8" height="88.0" fill="url(#spec)"/>
+</g>
+<rect x="64.8" y="110.8" width="211.3" height="158.5" rx="21.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<circle cx="102.0" cy="148" r="22" fill="#0A84FF" fill-opacity="0.28"/>
+<svg x="89.0" y="135.0" width="26" height="26" stroke="#5EAEFF" fill="#5EAEFF" stroke-width="0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"></path></svg>
+<text class="s" x="256.8" y="156.0" font-size="30" font-weight="800" fill="#8E9BB1" text-anchor="end">1</text>
+<text class="s" x="84.0" y="202.0" font-size="18" font-weight="800" fill="#FFFFFF">Vet</text>
+<text class="s" x="84.0" y="226.0" font-size="13" font-weight="500" fill="#C9D2DF">Read its skills, hooks, scripts</text>
+<text class="s" x="84.0" y="245.0" font-size="13" font-weight="500" fill="#C9D2DF">and MCP config</text>
+<path d="M284.8 183.0 l6 7 l-6 7" fill="none" stroke="#8E9BB1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="304.8" y="122.0" width="200.8" height="154.0" rx="22" fill="#000000" fill-opacity="0.55" filter="url(#soft)"/>
+<g clip-path="url(#clip3)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="298.8" y="110.0" width="212.8" height="160.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="298.8" y="110.0" width="212.8" height="160.0" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="298.8" y="110.0" width="212.8" height="88.0" fill="url(#spec)"/>
+</g>
+<rect x="299.6" y="110.8" width="211.3" height="158.5" rx="21.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<circle cx="336.8" cy="148" r="22" fill="#0A84FF" fill-opacity="0.28"/>
+<svg x="323.8" y="135.0" width="26" height="26" stroke="#5EAEFF" fill="#5EAEFF" stroke-width="0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M5 20h14v-2H5zM19 9h-4V3H9v6H5l7 7z"></path></svg>
+<text class="s" x="491.6" y="156.0" font-size="30" font-weight="800" fill="#8E9BB1" text-anchor="end">2</text>
+<text class="s" x="318.8" y="202.0" font-size="18" font-weight="800" fill="#FFFFFF">Install</text>
+<text class="s" x="318.8" y="226.0" font-size="13" font-weight="500" fill="#C9D2DF">Run the documented</text>
+<text class="s" x="318.8" y="245.0" font-size="13" font-weight="500" fill="#C9D2DF">command in Claude Code</text>
+<path d="M519.6 183.0 l6 7 l-6 7" fill="none" stroke="#8E9BB1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="539.6" y="122.0" width="200.8" height="154.0" rx="22" fill="#000000" fill-opacity="0.55" filter="url(#soft)"/>
+<g clip-path="url(#clip4)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="533.6" y="110.0" width="212.8" height="160.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="533.6" y="110.0" width="212.8" height="160.0" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="533.6" y="110.0" width="212.8" height="88.0" fill="url(#spec)"/>
+</g>
+<rect x="534.4" y="110.8" width="211.3" height="158.5" rx="21.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<circle cx="571.6" cy="148" r="22" fill="#0A84FF" fill-opacity="0.28"/>
+<svg x="558.6" y="135.0" width="26" height="26" stroke="#5EAEFF" fill="#5EAEFF" stroke-width="0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M3 17v2h6v-2zM3 5v2h10V5zm10 16v-2h8v-2h-8v-2h-2v6zM7 9v2H3v2h4v2h2V9zm14 4v-2H11v2zm-6-4h2V7h4V5h-4V3h-2z"></path></svg>
+<text class="s" x="726.4" y="156.0" font-size="30" font-weight="800" fill="#8E9BB1" text-anchor="end">3</text>
+<text class="s" x="553.6" y="202.0" font-size="18" font-weight="800" fill="#FFFFFF">Configure</text>
+<text class="s" x="553.6" y="226.0" font-size="13" font-weight="500" fill="#C9D2DF">Tokens, read-only modes,</text>
+<text class="s" x="553.6" y="245.0" font-size="13" font-weight="500" fill="#C9D2DF">telemetry, OAuth</text>
+<path d="M754.4 183.0 l6 7 l-6 7" fill="none" stroke="#8E9BB1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="774.4" y="122.0" width="200.8" height="154.0" rx="22" fill="#000000" fill-opacity="0.55" filter="url(#soft)"/>
+<g clip-path="url(#clip5)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="768.4" y="110.0" width="212.8" height="160.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="768.4" y="110.0" width="212.8" height="160.0" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="768.4" y="110.0" width="212.8" height="88.0" fill="url(#spec)"/>
+</g>
+<rect x="769.2" y="110.8" width="211.3" height="158.5" rx="21.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<circle cx="806.4000000000001" cy="148" r="22" fill="#0A84FF" fill-opacity="0.28"/>
+<svg x="793.4" y="135.0" width="26" height="26" stroke="#5EAEFF" fill="#5EAEFF" stroke-width="0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8z"></path></svg>
+<text class="s" x="961.2" y="156.0" font-size="30" font-weight="800" fill="#8E9BB1" text-anchor="end">4</text>
+<text class="s" x="788.4" y="202.0" font-size="18" font-weight="800" fill="#FFFFFF">Verify</text>
+<text class="s" x="788.4" y="226.0" font-size="13" font-weight="500" fill="#C9D2DF">Check /plugin, /skills or /mcp</text>
+<path d="M989.2 183.0 l6 7 l-6 7" fill="none" stroke="#8E9BB1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1009.2" y="122.0" width="200.8" height="154.0" rx="22" fill="#000000" fill-opacity="0.55" filter="url(#soft)"/>
+<g clip-path="url(#clip6)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="1003.2" y="110.0" width="212.8" height="160.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="1003.2" y="110.0" width="212.8" height="160.0" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="1003.2" y="110.0" width="212.8" height="88.0" fill="url(#spec)"/>
+</g>
+<rect x="1004.0" y="110.8" width="211.3" height="158.5" rx="21.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<circle cx="1041.2" cy="148" r="22" fill="#0A84FF" fill-opacity="0.28"/>
+<svg x="1028.2" y="135.0" width="26" height="26" stroke="#5EAEFF" fill="#5EAEFF" stroke-width="0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M9.19 6.35c-2.04 2.29-3.44 5.58-3.57 5.89L2 10.69l4.05-4.05c.47-.47 1.15-.68 1.81-.55zM11.17 17s3.74-1.55 5.89-3.7c5.4-5.4 4.5-9.62 4.21-10.57-.95-.3-5.17-1.19-10.57 4.21C8.55 9.09 7 12.83 7 12.83zm6.48-2.19c-2.29 2.04-5.58 3.44-5.89 3.57L13.31 22l4.05-4.05c.47-.47.68-1.15.55-1.81zM9 18c0 .83-.34 1.58-.88 2.12C6.94 21.3 2 22 2 22s.7-4.94 1.88-6.12A2.996 2.996 0 0 1 9 18m4-9c0-1.1.9-2 2-2s2 .9 2 2-.9 2-2 2-2-.9-2-2"></path></svg>
+<text class="s" x="1196.0" y="156.0" font-size="30" font-weight="800" fill="#8E9BB1" text-anchor="end">5</text>
+<text class="s" x="1023.2" y="202.0" font-size="18" font-weight="800" fill="#FFFFFF">Antigravity</text>
+<text class="s" x="1023.2" y="226.0" font-size="13" font-weight="500" fill="#C9D2DF">Native plugin, ported skills or</text>
+<text class="s" x="1023.2" y="245.0" font-size="13" font-weight="500" fill="#C9D2DF">MCP config</text>
+</g>
+<rect x="0.5" y="0.5" width="1279" height="319" rx="30" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+</svg>

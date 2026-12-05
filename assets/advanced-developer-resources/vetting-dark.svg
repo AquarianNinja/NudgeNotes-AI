@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="480" viewBox="0 0 1280 480" role="img" aria-labelledby="title desc">
+<title id="title">Ten checks before installing any plugin</title>
+<desc id="desc">1 Provenance: Vendor org or curated marketplace; 2 Liveness: A release within about 90 days; 3 Read every file: Skills, hooks, scripts, MCP config; 4 Pin versions: A git ref or tag; no @latest in CI; 5 Secrets and scope: Least-privilege, short-lived tokens; 6 Prompt injection: Approve writes, pushes, migrations; 7 Sandbox boundary: Trial plugins in a dev container; 8 Duplicates: One skill per job; 9 Licence: A LICENSE file must exist; 10 Dual-use: Authorised targets only</desc>
+<defs>
+<style>.s{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif}.m{font-family:'SF Mono','Cascadia Code',Consolas,Menlo,'Liberation Mono',monospace}</style>
+<linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A0F1C"/><stop offset="1" stop-color="#141D33"/></linearGradient>
+<filter id="blob" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="77"/></filter>
+<filter id="frost" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="20"/><feColorMatrix type="saturate" values="1.6"/></filter>
+<filter id="soft" x="-30%" y="-30%" width="160%" height="190%"><feGaussianBlur stdDeviation="13"/></filter>
+<linearGradient id="spec" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.3"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.85"/><stop offset=".45" stop-color="#FFFFFF" stop-opacity="0.1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.45"/></linearGradient>
+<linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9F5A"/><stop offset="1" stop-color="#D9621A"/></linearGradient>
+<radialGradient id="sphere" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".3" stop-color="#FFFFFF" stop-opacity=".28"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".06"/></radialGradient>
+<clipPath id="card"><rect x="0" y="0" width="1280" height="480" rx="30"/></clipPath>
+<g id="wall"><rect x="0" y="0" width="1280" height="480" fill="url(#base)"/><circle cx="154" cy="38" r="461" fill="#2F6FED" fill-opacity="0.55" filter="url(#blob)"/><circle cx="614" cy="490" r="384" fill="#5E5CE6" fill-opacity="0.48" filter="url(#blob)"/><circle cx="1178" cy="422" r="435" fill="#E8772E" fill-opacity="0.44" filter="url(#blob)"/><circle cx="998" cy="10" r="282" fill="#1FA7B8" fill-opacity="0.34" filter="url(#blob)"/></g>
+<clipPath id="clip1"><rect x="24.0" y="24.0" width="1232.0" height="432.0" rx="28"/></clipPath><clipPath id="clip2"><rect x="64.0" y="116.0" width="217.6" height="150.0" rx="22"/></clipPath><clipPath id="clip3"><rect x="297.6" y="116.0" width="217.6" height="150.0" rx="22"/></clipPath><clipPath id="clip4"><rect x="531.2" y="116.0" width="217.6" height="150.0" rx="22"/></clipPath><clipPath id="clip5"><rect x="764.8" y="116.0" width="217.6" height="150.0" rx="22"/></clipPath><clipPath id="clip6"><rect x="998.4" y="116.0" width="217.6" height="150.0" rx="22"/></clipPath><clipPath id="clip7"><rect x="64.0" y="284.0" width="217.6" height="150.0" rx="22"/></clipPath><clipPath id="clip8"><rect x="297.6" y="284.0" width="217.6" height="150.0" rx="22"/></clipPath><clipPath id="clip9"><rect x="531.2" y="284.0" width="217.6" height="150.0" rx="22"/></clipPath><clipPath id="clip10"><rect x="764.8" y="284.0" width="217.6" height="150.0" rx="22"/></clipPath><clipPath id="clip11"><rect x="998.4" y="284.0" width="217.6" height="150.0" rx="22"/></clipPath>
+</defs>
+<g clip-path="url(#card)"><use href="#wall" xlink:href="#wall"/>
+<rect x="30.0" y="36.0" width="1220.0" height="426.0" rx="28" fill="#000000" fill-opacity="0.55" filter="url(#soft)"/>
+<g clip-path="url(#clip1)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="24.0" y="24.0" width="1232.0" height="432.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="24.0" y="24.0" width="1232.0" height="432.0" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="24.0" y="24.0" width="1232.0" height="237.6" fill="url(#spec)"/>
+</g>
+<rect x="24.8" y="24.8" width="1230.5" height="430.5" rx="27.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<text class="s" x="64.0" y="74.0" font-size="24" font-weight="800" fill="#FFFFFF" letter-spacing="-0.3">Ten checks before installing any plugin</text>
+<text class="s" x="64.0" y="100.0" font-size="14" font-weight="500" fill="#8E9BB1">Run them on every third-party plugin or skill</text>
+<rect x="70.0" y="128.0" width="205.6" height="144.0" rx="22" fill="#000000" fill-opacity="0.55" filter="url(#soft)"/>
+<g clip-path="url(#clip2)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="64.0" y="116.0" width="217.6" height="150.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="64.0" y="116.0" width="217.6" height="150.0" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="64.0" y="116.0" width="217.6" height="82.5" fill="url(#spec)"/>
+</g>
+<rect x="64.8" y="116.8" width="216.1" height="148.5" rx="21.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<circle cx="98.0" cy="152.0" r="17" fill="url(#accentGrad)"/>
+<circle cx="98.0" cy="152.0" r="16.25" fill="none" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="1.2"/>
+<text class="s" x="98.0" y="157.4" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">1</text>
+<text class="s" x="84.0" y="202.0" font-size="17" font-weight="800" fill="#FFFFFF" letter-spacing="-0.2">Provenance</text>
+<text class="s" x="84.0" y="226.0" font-size="13" font-weight="500" fill="#C9D2DF">Vendor org or curated</text>
+<text class="s" x="84.0" y="245.0" font-size="13" font-weight="500" fill="#C9D2DF">marketplace</text>
+<rect x="303.6" y="128.0" width="205.6" height="144.0" rx="22" fill="#000000" fill-opacity="0.55" filter="url(#soft)"/>
+<g clip-path="url(#clip3)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="297.6" y="116.0" width="217.6" height="150.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="297.6" y="116.0" width="217.6" height="150.0" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="297.6" y="116.0" width="217.6" height="82.5" fill="url(#spec)"/>
+</g>
+<rect x="298.4" y="116.8" width="216.1" height="148.5" rx="21.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<circle cx="331.6" cy="152.0" r="17" fill="url(#accentGrad)"/>
+<circle cx="331.6" cy="152.0" r="16.25" fill="none" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="1.2"/>
+<text class="s" x="331.6" y="157.4" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">2</text>
+<text class="s" x="317.6" y="202.0" font-size="17" font-weight="800" fill="#FFFFFF" letter-spacing="-0.2">Liveness</text>
+<text class="s" x="317.6" y="226.0" font-size="13" font-weight="500" fill="#C9D2DF">A release within about 90 days</text>
+<rect x="537.2" y="128.0" width="205.6" height="144.0" rx="22" fill="#000000" fill-opacity="0.55" filter="url(#soft)"/>
+<g clip-path="url(#clip4)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="531.2" y="116.0" width="217.6" height="150.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="531.2" y="116.0" width="217.6" height="150.0" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="531.2" y="116.0" width="217.6" height="82.5" fill="url(#spec)"/>
+</g>
+<rect x="532.0" y="116.8" width="216.1" height="148.5" rx="21.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<circle cx="565.2" cy="152.0" r="17" fill="url(#accentGrad)"/>
+<circle cx="565.2" cy="152.0" r="16.25" fill="none" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="1.2"/>
+<text class="s" x="565.2" y="157.4" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">3</text>
+<text class="s" x="551.2" y="202.0" font-size="17" font-weight="800" fill="#FFFFFF" letter-spacing="-0.2">Read every file</text>
+<text class="s" x="551.2" y="226.0" font-size="13" font-weight="500" fill="#C9D2DF">Skills, hooks, scripts, MCP</text>
+<text class="s" x="551.2" y="245.0" font-size="13" font-weight="500" fill="#C9D2DF">config</text>
+<rect x="770.8" y="128.0" width="205.6" height="144.0" rx="22" fill="#000000" fill-opacity="0.55" filter="url(#soft)"/>
+<g clip-path="url(#clip5)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="764.8" y="116.0" width="217.6" height="150.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="764.8" y="116.0" width="217.6" height="150.0" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="764.8" y="116.0" width="217.6" height="82.5" fill="url(#spec)"/>
+</g>
+<rect x="765.5" y="116.8" width="216.1" height="148.5" rx="21.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<circle cx="798.8" cy="152.0" r="17" fill="url(#accentGrad)"/>
+<circle cx="798.8" cy="152.0" r="16.25" fill="none" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="1.2"/>
+<text class="s" x="798.8" y="157.4" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">4</text>
+<text class="s" x="784.8" y="202.0" font-size="17" font-weight="800" fill="#FFFFFF" letter-spacing="-0.2">Pin versions</text>
+<text class="s" x="784.8" y="226.0" font-size="13" font-weight="500" fill="#C9D2DF">A git ref or tag; no @latest in</text>
+<text class="s" x="784.8" y="245.0" font-size="13" font-weight="500" fill="#C9D2DF">CI</text>
+<rect x="1004.4" y="128.0" width="205.6" height="144.0" rx="22" fill="#000000" fill-opacity="0.55" filter="url(#soft)"/>
+<g clip-path="url(#clip6)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="998.4" y="116.0" width="217.6" height="150.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="998.4" y="116.0" width="217.6" height="150.0" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="998.4" y="116.0" width="217.6" height="82.5" fill="url(#spec)"/>
+</g>
+<rect x="999.1" y="116.8" width="216.1" height="148.5" rx="21.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<circle cx="1032.4" cy="152.0" r="17" fill="url(#accentGrad)"/>
+<circle cx="1032.4" cy="152.0" r="16.25" fill="none" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="1.2"/>
+<text class="s" x="1032.4" y="157.4" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">5</text>
+<text class="s" x="1018.4" y="202.0" font-size="17" font-weight="800" fill="#FFFFFF" letter-spacing="-0.2">Secrets and scope</text>
+<text class="s" x="1018.4" y="226.0" font-size="13" font-weight="500" fill="#C9D2DF">Least-privilege, short-lived</text>
+<text class="s" x="1018.4" y="245.0" font-size="13" font-weight="500" fill="#C9D2DF">tokens</text>
+<rect x="70.0" y="296.0" width="205.6" height="144.0" rx="22" fill="#000000" fill-opacity="0.55" filter="url(#soft)"/>
+<g clip-path="url(#clip7)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="64.0" y="284.0" width="217.6" height="150.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="64.0" y="284.0" width="217.6" height="150.0" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="64.0" y="284.0" width="217.6" height="82.5" fill="url(#spec)"/>
+</g>
+<rect x="64.8" y="284.8" width="216.1" height="148.5" rx="21.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<circle cx="98.0" cy="320.0" r="17" fill="url(#accentGrad)"/>
+<circle cx="98.0" cy="320.0" r="16.25" fill="none" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="1.2"/>
+<text class="s" x="98.0" y="325.4" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">6</text>
+<text class="s" x="84.0" y="370.0" font-size="17" font-weight="800" fill="#FFFFFF" letter-spacing="-0.2">Prompt injection</text>
+<text class="s" x="84.0" y="394.0" font-size="13" font-weight="500" fill="#C9D2DF">Approve writes, pushes,</text>
+<text class="s" x="84.0" y="413.0" font-size="13" font-weight="500" fill="#C9D2DF">migrations</text>
+<rect x="303.6" y="296.0" width="205.6" height="144.0" rx="22" fill="#000000" fill-opacity="0.55" filter="url(#soft)"/>
+<g clip-path="url(#clip8)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="297.6" y="284.0" width="217.6" height="150.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="297.6" y="284.0" width="217.6" height="150.0" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="297.6" y="284.0" width="217.6" height="82.5" fill="url(#spec)"/>
+</g>
+<rect x="298.4" y="284.8" width="216.1" height="148.5" rx="21.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<circle cx="331.6" cy="320.0" r="17" fill="url(#accentGrad)"/>
+<circle cx="331.6" cy="320.0" r="16.25" fill="none" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="1.2"/>
+<text class="s" x="331.6" y="325.4" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">7</text>
+<text class="s" x="317.6" y="370.0" font-size="17" font-weight="800" fill="#FFFFFF" letter-spacing="-0.2">Sandbox boundary</text>
+<text class="s" x="317.6" y="394.0" font-size="13" font-weight="500" fill="#C9D2DF">Trial plugins in a dev container</text>
+<rect x="537.2" y="296.0" width="205.6" height="144.0" rx="22" fill="#000000" fill-opacity="0.55" filter="url(#soft)"/>
+<g clip-path="url(#clip9)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="531.2" y="284.0" width="217.6" height="150.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="531.2" y="284.0" width="217.6" height="150.0" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="531.2" y="284.0" width="217.6" height="82.5" fill="url(#spec)"/>
+</g>
+<rect x="532.0" y="284.8" width="216.1" height="148.5" rx="21.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<circle cx="565.2" cy="320.0" r="17" fill="url(#accentGrad)"/>
+<circle cx="565.2" cy="320.0" r="16.25" fill="none" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="1.2"/>
+<text class="s" x="565.2" y="325.4" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">8</text>
+<text class="s" x="551.2" y="370.0" font-size="17" font-weight="800" fill="#FFFFFF" letter-spacing="-0.2">Duplicates</text>
+<text class="s" x="551.2" y="394.0" font-size="13" font-weight="500" fill="#C9D2DF">One skill per job</text>
+<rect x="770.8" y="296.0" width="205.6" height="144.0" rx="22" fill="#000000" fill-opacity="0.55" filter="url(#soft)"/>
+<g clip-path="url(#clip10)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="764.8" y="284.0" width="217.6" height="150.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="764.8" y="284.0" width="217.6" height="150.0" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="764.8" y="284.0" width="217.6" height="82.5" fill="url(#spec)"/>
+</g>
+<rect x="765.5" y="284.8" width="216.1" height="148.5" rx="21.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<circle cx="798.8" cy="320.0" r="17" fill="url(#accentGrad)"/>
+<circle cx="798.8" cy="320.0" r="16.25" fill="none" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="1.2"/>
+<text class="s" x="798.8" y="325.4" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">9</text>
+<text class="s" x="784.8" y="370.0" font-size="17" font-weight="800" fill="#FFFFFF" letter-spacing="-0.2">Licence</text>
+<text class="s" x="784.8" y="394.0" font-size="13" font-weight="500" fill="#C9D2DF">A LICENSE file must exist</text>
+<rect x="1004.4" y="296.0" width="205.6" height="144.0" rx="22" fill="#000000" fill-opacity="0.55" filter="url(#soft)"/>
+<g clip-path="url(#clip11)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="998.4" y="284.0" width="217.6" height="150.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="998.4" y="284.0" width="217.6" height="150.0" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="998.4" y="284.0" width="217.6" height="82.5" fill="url(#spec)"/>
+</g>
+<rect x="999.1" y="284.8" width="216.1" height="148.5" rx="21.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<circle cx="1032.4" cy="320.0" r="17" fill="url(#accentGrad)"/>
+<circle cx="1032.4" cy="320.0" r="16.25" fill="none" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="1.2"/>
+<text class="s" x="1032.4" y="325.4" font-size="15" font-weight="800" fill="#FFFFFF" text-anchor="middle">10</text>
+<text class="s" x="1018.4" y="370.0" font-size="17" font-weight="800" fill="#FFFFFF" letter-spacing="-0.2">Dual-use</text>
+<text class="s" x="1018.4" y="394.0" font-size="13" font-weight="500" fill="#C9D2DF">Authorised targets only</text>
+</g>
+<rect x="0.5" y="0.5" width="1279" height="479" rx="30" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+</svg>
