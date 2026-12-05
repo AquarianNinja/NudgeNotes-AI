@@ -69,6 +69,24 @@ def main():
         if not ok:
             failures.append(f"light contrast {fg} = {r:.2f}")
 
+    print("\n== Liquid glass dark gradient theme ==")
+    body = re.search(r"<body([^>]*)>", src).group(1)
+    ok = 'class="dark"' in body
+    print(f"{'PASS' if ok else 'FAIL'} dark theme is the default (body class)")
+    if not ok:
+        failures.append("body does not default to dark theme")
+    for sel, name in [(r"\.card\{", "card"), (r"\.tabbar\{", "tabbar"),
+                      (r"\.lrail\{", "lrail"), (r"\.hero\{", "hero")]:
+        ok = any("backdrop-filter" in m.group(1)
+                 for m in re.finditer(sel + r"(.{0,1400}?)\}", css, re.S))
+        print(f"{'PASS' if ok else 'FAIL'} backdrop-filter glass on {name}")
+        if not ok:
+            failures.append(f"no backdrop-filter on {name}")
+    ok = "radial-gradient" in re.search(r"body\{(.+?)\}", css, re.S).group(1)
+    print(f"{'PASS' if ok else 'FAIL'} aurora gradient field on body")
+    if not ok:
+        failures.append("no gradient field on body")
+
     print("\n== Typography token discipline ==")
     magic = len(re.findall(r'style="[^"]*font-size:13\.5px', src))
     print(f"{'PASS' if magic == 0 else 'FAIL'} inline 'font-size:13.5px' occurrences: {magic}")

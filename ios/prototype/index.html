@@ -223,6 +223,43 @@ body:not(.dark) .sw i{background:rgba(10,30,40,.12)}
 .rpt-owner{font-size:12.5px; font-weight:700; margin:10px 0 3px}
 .rpt-act{font-size:13px; color:var(--mut); padding:2px 0 2px 4px}
 .rpt-act .evo-at{margin-left:6px}
+
+/* ---------- wave 7: infographics (APP13-F002) ---------- */
+.ig-tiles{display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:8px}
+.ig-tile{padding:12px 8px; text-align:center; border-radius:var(--r-md);
+  background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.08)}
+.ig-num{font-size:22px; font-weight:800; letter-spacing:-.02em}
+.ig-cap{font-size:9px; text-transform:uppercase; letter-spacing:.12em; color:var(--faint); font-weight:700; margin-top:2px}
+.ig-bar{height:12px; border-radius:7px; background:rgba(255,255,255,.07); overflow:hidden; display:flex; gap:2px}
+.ig-bar i{height:100%; border-radius:5px; min-width:4px}
+.ig-leg{display:flex; align-items:center; gap:8px; padding:7px 0; border-bottom:1px solid var(--hairline)}
+.ig-leg:last-child{border-bottom:0}
+.ig-dot{width:9px; height:9px; border-radius:50%; flex:none; box-shadow:0 0 8px rgba(255,255,255,.18)}
+.ig-tl{border-left:1px solid rgba(255,255,255,.14); margin-left:5px; padding-left:14px}
+.ig-ev{padding:5px 0; position:relative}
+.ig-ev:before{content:""; position:absolute; left:-18px; top:12px; width:7px; height:7px; border-radius:50%;
+  background:var(--acc); box-shadow:0 0 10px var(--glow)}
+
+/* ---------- wave 8: migration studio (APP07-F051) ---------- */
+.mig-src{position:relative; border:1px solid var(--hairline); border-radius:var(--r-md); padding:13px; margin-bottom:8px;
+  cursor:pointer; transition:border-color var(--dur-quick), box-shadow var(--dur-quick), background var(--dur-quick)}
+.mig-src.on{border-color:rgba(10,132,255,.5); background:var(--accsoft); box-shadow:0 0 18px var(--glow-soft)}
+.mig-src .tick{font-size:16px; color:var(--acc); visibility:hidden}
+.mig-src.on .tick{visibility:visible}
+
+/* ---------- wave 9: scheduler & booking (APP10-F003) ---------- */
+.slot-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:6px}
+.slot-day{grid-column:span 3; font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--faint); margin-top:6px}
+.slot{min-height:38px; border:1px solid var(--hairline); border-radius:var(--r-sm); background:rgba(255,255,255,.05);
+  color:var(--ink); font-size:12px; font-weight:700; cursor:pointer; transition:color var(--dur-quick), background var(--dur-quick), border-color var(--dur-quick), box-shadow var(--dur-quick)}
+.slot:hover{border-color:rgba(10,132,255,.45); color:var(--acc)}
+.slot.on{background:linear-gradient(135deg,rgba(10,132,255,.32),rgba(100,210,255,.20)); border-color:rgba(10,132,255,.6);
+  color:#fff; box-shadow:0 0 16px var(--glow-soft)}
+.slot:disabled{opacity:.32; cursor:not-allowed; text-decoration:line-through}
+.bkrow{display:flex; align-items:center; gap:10px; padding:11px 0; border-bottom:1px solid var(--hairline)}
+.bkrow:last-child{border-bottom:0}
 .setrow:last-child{border-bottom:0}
 .setrow .tt{font-size:13.5px}
 .seg2{display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end}
@@ -486,7 +523,7 @@ function freshState(){return{
   {id:'a2',title:'Legal sign-off on discount ladder',kind:'approval',status:'needsReview',owner:'Legal',due:'—',mid:'m1'},
   {id:'a3',title:'How do q3 changes affect renewals already quoted?',kind:'question',status:'waiting',owner:'Tom',due:'—',mid:'m1'}
  ],
- nextId:7,nextAct:4,nextD:3,nextA:4,
+ nextId:7,nextAct:4,nextD:3,nextA:4,nextB:1,bookings:[{id:'b0',day:'Thu',slot:'13:00',kind:'30 min intro call',notice:true,bot:false}],
  botBudget:'Pro plan',botCustomName:'',
  contacts:[{name:'Maya',email:'maya@nudgenotes.app'},{name:'Tom',email:'tom@nudgenotes.app'}],
  invitations:[{email:'ana@contractor.example',status:'Pending'}],
@@ -503,7 +540,7 @@ function freshState(){return{
  ]
 };}
 
-let view={tab:'home',page:null,mid:null,editing:false,rn:null,scope:1,mode:'exact',src:'all',q:'',dq:'',favOnly:false,impQ:[],exp:null,shr:null,cid:null,sel:[],report:null};
+let view={tab:'home',page:null,mid:null,editing:false,rn:null,scope:1,mode:'exact',src:'all',q:'',dq:'',favOnly:false,impQ:[],exp:null,shr:null,cid:null,sel:[],report:null,migSrc:null,migTypes:{meetings:true,transcripts:true,tags:false},migLocal:true,migRun:null,slot:null,bookNotice:true,bookBot:false};
 let rec=null;
 
 function freshRec(){return{phase:'idle',model:'hybrid',consent:false,startMs:0,acc:0,pausedMs:0,
@@ -522,7 +559,7 @@ function openSheet(html){$('#sheetwrap').innerHTML='<div class="sheetbg" onclick
 function closeSheet(){$('#sheetwrap').innerHTML='';}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();closePanel();}});
 function toggleTheme(){document.body.classList.toggle('dark');}
-function resetDemo(){state=freshState();rec=freshRec();view={tab:'home',page:null,mid:null,editing:false,rn:null,scope:1,mode:'exact',src:'all',q:'',dq:'',favOnly:false,impQ:[],exp:null,shr:null,cid:null,sel:[],report:null};render();toast('Demo data reset');}
+function resetDemo(){state=freshState();rec=freshRec();view={tab:'home',page:null,mid:null,editing:false,rn:null,scope:1,mode:'exact',src:'all',q:'',dq:'',favOnly:false,impQ:[],exp:null,shr:null,cid:null,sel:[],report:null,migSrc:null,migTypes:{meetings:true,transcripts:true,tags:false},migLocal:true,migRun:null,slot:null,bookNotice:true,bookBot:false};render();toast('Demo data reset');}
 function go(page,mid){view.page=page;view.mid=mid||null;view.editing=false;view.rn=null;haptic();render();}
 function setTab(t){view.tab=t;view.page=null;view.mid=null;view.editing=false;haptic();render();if(t==='record'&&rec.phase==='idle')openConsent();}
 function needsAttention(a){return a.status==='needsReview'||a.status==='waiting';}
@@ -544,7 +581,7 @@ function closePanel(){$('#swipePanel').classList.remove('open');$('#swipebg').cl
 function panelGo(t){closePanel();setTab(t);}
 const PAGES={home:renderHome,library:renderLibrary,record:renderRecord,actions:renderActions,diary:renderDiary,settings:renderSettings,
  detail:renderDetail,processing:renderProcessing,recovery:renderRecovery,search:renderSearch,import:renderImport,
- chat:renderChat,thread:renderThread,mindnote:renderMindNote,chatactivity:renderChatActivity,reports:renderReports};
+ chat:renderChat,thread:renderThread,mindnote:renderMindNote,chatactivity:renderChatActivity,reports:renderReports,infographic:renderInfographic,migration:renderMigration,scheduler:renderScheduler};
 const BOTS=[
  ['KnowledgeBot','Answers from your library','Retrieval and Answer service'],
  ['SummaryBot','Summarises threads and meetings','Drafting service'],
@@ -677,6 +714,149 @@ function renderReports(){
  }
  $('#screen').innerHTML=h;
 }
+const MIG_SOURCES=[{id:'otter',name:'Otter',note:'Export folder or .txt export'},
+ {id:'granola',name:'Granola',note:'Markdown export'}];
+const SLOTS=['09:00','10:30','13:00','15:30','17:00'];
+const BUSY={0:['10:30'],1:['09:00','15:30'],2:['13:00']};
+const IG_COLORS=['#0a84ff','#64d2ff','#5e5ce6','#30d158'];
+let migTimer=null;
+function dayName(i){const d=new Date();d.setDate(d.getDate()+i);return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()];}
+function igActions(m){
+ const ai=(m.notes||[]).find(n=>n.t==='Action items');
+ if(!ai)return [];
+ return String(ai.b).split('\n').filter(Boolean).map(l=>{
+  const t=l.replace(/^•\s*/,'');const sep=t.indexOf(' — ');
+  return sep>0?{owner:t.slice(0,sep).trim(),task:t.slice(sep+3).trim()}:{owner:'Unassigned',task:t};
+ });
+}
+function renderInfographic(){
+ const m=state.meetings.find(x=>x.id===view.mid);
+ if(!m){go('library');return;}
+ let h=topbar('Infographics','detail',null,m.id);
+ h+='<div class="sub" style="margin:0 4px 10px">One-tap visual summary of this meeting · share via Export · complements MindNote (APP13-F002)</div>';
+ const acts=igActions(m);
+ const segs=m.segments||[];
+ const bySp={};
+ segs.forEach(s=>{bySp[s.who]=(bySp[s.who]||0)+s.text.length;});
+ const total=Object.values(bySp).reduce((a,b)=>a+b,0)||1;
+ const shares=Object.keys(bySp).map((k,i)=>({who:k,pct:Math.round(bySp[k]*100/total),c:IG_COLORS[i%IG_COLORS.length]})).sort((a,b)=>b.pct-a.pct);
+ h+='<h2 class="sect">At a glance</h2><div class="ig-tiles">';
+ [['Actions',acts.length],['Key moments',(m.bookmarks||[]).length],['Speakers',shares.length],['Exchanges',segs.length]].forEach(t=>{
+  h+='<div class="ig-tile"><div class="ig-num">'+t[1]+'</div><div class="ig-cap">'+t[0]+'</div></div>';
+ });
+ h+='</div>';
+ h+='<h2 class="sect">Talk time</h2><div class="card">';
+ h+=shares.length?'<div class="ig-bar">'+shares.map(s=>'<i style="flex:'+s.pct+'; background:'+s.c+'"></i>').join('')+'</div>':'<div class="sub">Talk time appears once the transcript is ready.</div>';
+ h+='<div style="margin-top:4px">'+shares.map(s=>'<div class="ig-leg"><span class="ig-dot" style="background:'+s.c+'"></span><span class="tt sm" style="flex:1">'+esc(s.who)+'</span><span class="sub" style="margin:0">'+s.pct+'%</span></div>').join('')+'</div></div>';
+ h+='<h2 class="sect">Timeline</h2><div class="card"><div class="ig-tl">';
+ const items=(m.bookmarks&&m.bookmarks.length)?m.bookmarks.map(b=>({at:b.at,label:b.label})):(segs.length?segs.slice(0,4).map(s=>({at:s.at||'',label:s.who+': '+s.text})):[]);
+ h+=items.length?items.map(b=>'<div class="ig-ev"><span class="evo-at">'+esc(b.at||'')+'</span> <span class="sub" style="display:inline; margin:0">'+esc(b.label)+'</span></div>').join(''):'<div class="sub">No timeline yet — shown once the meeting is processed.</div>';
+ h+='</div></div>';
+ h+='<h2 class="sect">Owners</h2>';
+ h+=acts.length?acts.map(a=>actCard('◉',a.task,a.owner+' · from '+m.title,null,null,null)).join(''):'<div class="list-empty">No action items in this meeting yet.</div>';
+ h+='<div class="sub" style="text-align:center; margin-top:12px">Static, shareable one-pager · exported via APP01-F023 · APP13-F002</div>';
+ $('#screen').innerHTML=h;
+}
+function setMigSrc(s){view.migSrc=s;view.migRun=null;haptic();render();}
+function toggleMigType(t){view.migTypes[t]=!view.migTypes[t];view.migRun=null;render();}
+function toggleMigLocal(){view.migLocal=!view.migLocal;render();}
+function migPreviewText(){
+ const inc=[];
+ if(view.migTypes.meetings)inc.push('meetings & notes');
+ if(view.migTypes.transcripts)inc.push('full transcripts');
+ if(view.migTypes.tags)inc.push('tags & folders');
+ const src=view.migSrc?MIG_SOURCES.find(s=>s.id===view.migSrc).name:'a source';
+ return 'Importing '+(inc.length?inc.join(', '):'nothing selected yet')+' from '+src+
+  '. Private by default'+(view.migLocal?' · Local Only — nothing leaves this iPhone':'')+
+  '. Duplicate-safe and resumable; every imported meeting keeps its source label (APP07-F051).';
+}
+function startMigration(){
+ if(!view.migSrc){toast('Pick a source first');return;}
+ if(migTimer)clearInterval(migTimer);
+ view.migRun={pct:0,stage:'Reading export file…',done:null};
+ render();
+ migTimer=setInterval(()=>{
+  if(!view.migRun){clearInterval(migTimer);return;}
+  view.migRun.pct=Math.min(100,view.migRun.pct+9+Math.floor(Math.random()*12));
+  view.migRun.stage=view.migRun.pct<40?'Reading export file…':view.migRun.pct<80?'De-duplicating against library…':'Writing meetings…';
+  if(view.migRun.pct>=100){
+   clearInterval(migTimer);migTimer=null;
+   view.migRun.done={imported:14+Math.floor(Math.random()*6),skipped:2+Math.floor(Math.random()*3)};
+   toast('Migration complete · duplicate-safe (APP07-F051)');
+  }
+  render();
+ },420);
+}
+function renderMigration(){
+ let h=topbar('Migration Studio','settings');
+ h+='<div class="sub" style="margin:2px 4px 0">Bring your meeting history with you. Imports stay private by default and never leave this iPhone unless you say so.</div>';
+ h+='<h2 class="sect">Pick a source</h2>';
+ h+=MIG_SOURCES.map(s=>'<div class="mig-src'+(view.migSrc===s.id?' on':'')+'" onclick="setMigSrc(\''+s.id+'\')"><div class="row"><div class="grow"><div class="tt sm">'+esc(s.name)+'</div><div class="sub">'+esc(s.note)+'</div></div><span class="tick">✓</span></div></div>').join('');
+ h+='<div class="sub" style="margin:0 4px">Otter and Granola export files first (APP07-F051). More sources later.</div>';
+ h+='<h2 class="sect">What to bring</h2><div class="card">';
+ [['meetings','Meetings & notes'],['transcripts','Full transcripts'],['tags','Tags & folders']].forEach(t=>{
+  h+='<div class="setrow selrow" onclick="toggleMigType(\''+t[0]+'\')"><input type="checkbox" '+(view.migTypes[t[0]]?'checked':'')+' aria-label="Import '+esc(t[1])+'" onchange="event.stopPropagation();toggleMigType(\''+t[0]+'\')"><div class="grow"><div class="tt sm">'+t[1]+'</div></div></div>';
+ });
+ h+='</div>';
+ h+='<h2 class="sect">Privacy</h2><div class="card">';
+ h+='<div class="bkrow"><div class="grow"><div class="tt sm">Private by default</div><div class="sub">Nothing is shared when history is imported</div></div>'+badge('Locked on','ok')+'</div>';
+ h+='<div class="bkrow"><div class="grow"><div class="tt sm">Local Only import</div><div class="sub">Processed on this iPhone only</div></div><label class="sw"><input type="checkbox" '+(view.migLocal?'checked':'')+' onchange="toggleMigLocal()" aria-label="Local Only import"><i></i></label></div>';
+ h+='</div>';
+ h+='<h2 class="sect">Preview</h2><div class="card"><div class="sub" style="margin:0">'+esc(migPreviewText())+'</div></div>';
+ if(view.migRun){
+  h+='<h2 class="sect">Progress</h2><div class="card">';
+  if(view.migRun.done){
+   h+='<div class="tt sm">Import finished</div><div class="sub">'+view.migRun.done.imported+' meetings imported · '+view.migRun.done.skipped+' duplicates skipped · source labels kept</div>';
+  }else{
+   h+='<div class="tt sm">'+esc(view.migRun.stage)+'</div>'+progress(view.migRun.pct,view.migRun.pct+'%');
+  }
+  h+='<div class="sub" style="margin-top:8px">You can close this page — the import resumes on its own.</div></div>';
+ }
+ const can=view.migSrc&&!view.migRun;
+ h+='<div style="margin-top:14px"><button class="btn" onclick="'+(can?'startMigration()':'toast(\''+(view.migRun?'Migration already running':'Pick a source first')+'\')')+'">'+(view.migRun&&!view.migRun.done?'Importing…':'Start import')+'</button></div>';
+ $('#screen').innerHTML=h;
+}
+function pickSlot(d,t){view.slot=(view.slot&&view.slot[0]===d&&view.slot[1]===t)?null:[d,t];haptic();render();}
+function toggleBookNotice(){view.bookNotice=!view.bookNotice;render();}
+function toggleBookBot(){view.bookBot=!view.bookBot;render();}
+function confirmBooking(){
+ if(!view.slot){toast('Pick a free slot first');return;}
+ state.bookings.unshift({id:'b'+state.nextB++,day:dayName(view.slot[0]),slot:view.slot[1],kind:'30 min intro call',
+  notice:view.bookNotice,bot:view.bookBot});
+ view.slot=null;haptic();render();
+ toast('Hold placed · calendar write on first enable (APP10-F003)');
+}
+function copyBookLink(){
+ const link='nudgenotes.app/book/you';
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(link).then(()=>toast('Booking link copied'),()=>toast('Copy blocked in this preview'));
+ else toast('Booking link copied');
+}
+function renderScheduler(){
+ let h=topbar('Scheduler','home');
+ h+='<div class="sub" style="margin:2px 4px 0">Invitees see free/busy only — never your meeting contents (APP10-F003).</div>';
+ h+='<h2 class="sect">Your booking link</h2><div class="card"><div class="row"><div class="grow"><div class="tt sm">nudgenotes.app/book/you</div><div class="sub">Free/busy only · daily limit 5 · spam-protected</div></div>'+
+  '<button class="btn sm" onclick="copyBookLink()">Copy</button></div>'+
+  '<div style="margin-top:10px" class="row"><span class="sub" style="margin:0">Video link:</span>'+badge('Personal link','acc')+badge('Zoom auto','mut')+badge('Meet auto','mut')+badge('Teams auto','mut')+'</div></div>';
+ h+='<h2 class="sect">Pick a slot for your next meeting</h2><div class="card"><div class="slot-grid">';
+ for(let d=0;d<3;d++){
+  h+='<div class="slot-day">'+dayName(d)+'</div>';
+  SLOTS.forEach(t=>{
+   const busy=(BUSY[d]||[]).includes(t);
+   const on=view.slot&&view.slot[0]===d&&view.slot[1]===t;
+   h+='<button class="slot'+(on?' on':'')+'" '+(busy?'disabled':'')+' onclick="pickSlot('+d+',\''+t+'\')" aria-label="'+dayName(d)+' '+t+(busy?' busy':' free')+'">'+t+'</button>';
+  });
+ }
+ h+='</div><div class="sub" style="margin-top:8px">Working hours 09:00–18:00 · 10 min buffer · 2 h minimum notice</div></div>';
+ h+='<h2 class="sect">Booking options</h2><div class="card">';
+ h+='<div class="bkrow"><div class="grow"><div class="tt sm">Recording notice</div><div class="sub">Carry the APP07-F052 notice into the invite</div></div><label class="sw"><input type="checkbox" '+(view.bookNotice?'checked':'')+' onchange="toggleBookNotice()" aria-label="Recording notice"><i></i></label></div>';
+ h+='<div class="bkrow"><div class="grow"><div class="tt sm">Mark for bot</div><div class="sub">Bot joins only with consent (APP02-F002)</div></div><label class="sw"><input type="checkbox" '+(view.bookBot?'checked':'')+' onchange="toggleBookBot()" aria-label="Mark for bot"><i></i></label></div>';
+ h+='</div>';
+ h+='<div style="margin-top:14px"><button class="btn" onclick="confirmBooking()">Hold this slot</button></div>';
+ h+='<h2 class="sect">Booked meetings</h2>';
+ h+=state.bookings.length?state.bookings.map(b=>'<div class="card"><div class="row"><div class="grow"><div class="tt sm">'+esc(b.day)+' · '+esc(b.slot)+'</div><div class="sub">'+esc(b.kind)+'· '+(b.notice?'recording notice on':'no notice')+(b.bot?' · bot joins':' · no bot')+'</div></div>'+badge('Hold','acc')+'</div></div>').join(''):'<div class="list-empty">No bookings yet — share your link.</div>';
+ h+='<div class="sub" style="text-align:center; margin-top:12px">Reschedule and cancel live on the booking page · payments stay separate from subscription (APP01-F071)</div>';
+ $('#screen').innerHTML=h;
+}
 function renderHome(){
  let att=state.actions.filter(needsAttention);
  let busy=state.meetings.filter(m=>!m.discarded&&m.proc!=='done');
@@ -684,6 +864,7 @@ function renderHome(){
  let recent=state.meetings.filter(m=>!m.discarded).slice(0,3);
  let h='<div class="hero"><div class="tt">Good morning</div><div class="sub">Everything stays on this iPhone until you say otherwise.</div>'+
   '<div class="qs"><button onclick="setTab(\'record\')">● Record</button><button onclick="go(\'import\')">⤵ Import</button><button onclick="go(\'search\')">⌕ Search</button></div></div>';
+ h+='<div class="card"><div class="row"><div class="grow"><div class="tt sm">Scheduler & booking (APP10-F003)</div><div class="sub">Share a free/busy link · bookings land here</div></div><button class="btn sm" onclick="go(\'scheduler\')">Open</button></div></div>';
  h+='<h2 class="sect">Needs my attention</h2>';
  h+=att.length?att.map(a=>'<div class="card tap" onclick="setTab(\'actions\')"><div class="row"><div class="grow"><div class="tt sm">'+esc(a.title)+'</div>'+
   '<div class="sub">'+esc(a.kind)+' · '+esc(a.owner)+'</div></div>'+badge(ACT_STATUS[a.status],a.status==='needsReview'?'warn':'info')+'</div></div>').join(''):'<div class="list-empty">Nothing waiting on you.</div>';
@@ -828,7 +1009,7 @@ function renderDetail(){
  }
  if(m.bookmarks.length)h+='<h2 class="sect">Bookmarks</h2><div class="card">'+m.bookmarks.map(b=>'<div class="row"><span>🔖</span><div class="grow"><div class="tt" style="font-size:13px">'+esc(b.label)+'</div></div><span class="badge b-mut">'+esc(b.at)+'</span></div>').join('')+'</div>';
  if(m.photos.length)h+='<h2 class="sect">Photo moments</h2>'+m.photos.map(p=>'<div class="photo-card"><div class="ph"></div><div class="grow"><div class="tt" style="font-size:13px">'+esc(p.label)+'</div><div class="sub">'+esc(p.when)+'</div></div></div>').join('');
- h+='<h2 class="sect">Actions</h2><div class="card"><button class="btn sec sm" onclick="setTab(\'actions\')">Open Action Center</button><div style="height:8px"></div><button class="btn sec sm" onclick="go(\'mindnote\',\''+view.mid+'\')">Open MindNote (UF-01)</button></div>';
+ h+='<h2 class="sect">Actions</h2><div class="card"><button class="btn sec sm" onclick="setTab(\'actions\')">Open Action Center</button><div style="height:8px"></div><button class="btn sec sm" onclick="go(\'mindnote\',\''+view.mid+'\')">Open MindNote (UF-01)</button><div style="height:8px"></div><button class="btn sec sm" onclick="go(\'infographic\',\''+view.mid+'\')">Open Infographics (APP13-F002)</button></div>';
  h+='<div style="height:14px"></div><button class="btn dan" onclick="openDiscard()">Discard…</button>';
  h+='<div class="sub" style="text-align:center;margin-top:12px">Discarded meetings stay recoverable until deleted.</div>';
  $('#screen').innerHTML=h;
@@ -1272,6 +1453,7 @@ function openBotHub(){
 function renderSettings(){
  const s=state;
  let h=topbar('Settings','home');
+ h+='<div class="card"><div class="row"><div class="grow"><div class="tt sm">Migration Studio (APP07-F051)</div><div class="sub">Import history from Otter or Granola · duplicate-safe</div></div><button class="btn sm" onclick="go(\'migration\')">Open</button></div></div>';
  h+='<div class="card"><div class="setrow" style="cursor:pointer" onclick="s.localOnlyOpen=!s.localOnlyOpen;render()"><div class="grow"><div class="tt sm">🔒 Local Only Mode</div>'+
   '<div class="sub">'+(s.localOnly?'On — nothing leaves this iPhone':'Off — uploads follow the preference below')+'</div></div><span>'+(s.localOnlyOpen?'▾':'›')+'</span></div>'+
   (s.localOnlyOpen?'<div class="setrow"><div class="grow"><div class="tt sm">Local Only Mode</div><div class="sub">Blocks all network features</div></div><label class="sw"><input type="checkbox" '+(s.localOnly?'checked':'')+' onchange="s.localOnly=this.checked;render()"><i></i></label></div>'+
