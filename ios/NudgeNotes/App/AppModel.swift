@@ -204,6 +204,75 @@ final class AppModel: ObservableObject {
         return lines.joined(separator: "\n")
     }
 
+    // MARK: MindNote (UF-01 R1)
+
+    /// UF-01: branches come from non-personal note sections only; My Thoughts
+    /// and other personal sections are never part of the mind map. `index` is
+    /// the stable position within the non-personal sections, used by pins.
+    static func mindNoteBranches(_ meeting: Meeting) -> [(index: Int, title: String, bullets: [String], pinned: Bool)] {
+        let eligible = meeting.sortedNotes.filter { !$0.isPersonal }
+        var branches: [(index: Int, title: String, bullets: [String], pinned: Bool)] = []
+        for (offset, note) in eligible.enumerated() {
+            let bullets = note.text
+                .split(separator: "\n")
+                .map { $0.trimmingCharacters(in: .whitespaces) }
+                .filter { !$0.isEmpty }
+            branches.append((offset, note.heading, bullets, meeting.pins.contains(offset)))
+        }
+        return branches.sorted { $0.pinned && !$1.pinned }
+    }
+
+    // MARK: Multi-meeting reports (APP12-F001)
+
+    /// APP12-F001: combine several meetings into one on-device report.
+    /// Personal note sections are never included; action bullets are grouped
+    /// by owner ("Owner — task" lines) with their source meeting.
+    static func multiMeetingReport(_ meetings: [Meeting]) -> String {
+        var lines: [String] = ["# Multi-meeting report", ""]
+        let ordered = meetings.sorted { $0.createdAt < $1.createdAt }
+        for meeting in ordered {
+            lines.append("## \(meeting.title)")
+            lines.append("\(meeting.createdAt.formatted(date: .long, time: .shortened)) · \(Clock.duration(meeting.durationMs))")
+            if let summary = meeting.sortedNotes.first(where: { !$0.isPersonal && $0.heading.lowercased() == "summary" }) {
+                lines.append(summary.text)
+            }
+            lines.append("")
+        }
+        var byOwner: [String: [String]] = [:]
+        for meeting in ordered {
+            let actionNotes = meeting.sortedNotes.filter { !$0.isPersonal && $0.heading.lowercased() == "action items" }
+            for note in actionNotes {
+                for raw in note.text.split(separator: "\n") {
+                    var text = String(raw).trimmingCharacters(in: .whitespaces)
+                    if text.hasPrefix("•") {
+                        text = String(text.dropFirst()).trimmingCharacters(in: .whitespaces)
+                    }
+                    guard !text.isEmpty else { continue }
+                    let owner: String
+                    if let range = text.range(of: " — ") {
+                        owner = String(text[..<range.lowerBound]).trimmingCharacters(in: .whitespaces)
+                        text = String(text[range.upperBound...]).trimmingCharacters(in: .whitespaces)
+                    } else {
+                        owner = "Unassigned"
+                    }
+                    byOwner[owner, default: []].append("\(text) (from \(meeting.title))")
+                }
+            }
+        }
+        if !byOwner.isEmpty {
+            lines.append("## Action items by owner")
+            for owner in byOwner.keys.sorted() {
+                lines.append("### \(owner)")
+                for item in byOwner[owner] ?? [] {
+                    lines.append("- \(item)")
+                }
+                lines.append("")
+            }
+        }
+        lines.append("_My Thoughts and personal notes are never included in a report (APP12-F001)._")
+        return lines.joined(separator: "\n")
+    }
+
     // MARK: Team Chat and NanoBots (UF-02 R1 core)
 
     /// NanoBots respond only in DMs or when @mentioned in groups (UF-02).

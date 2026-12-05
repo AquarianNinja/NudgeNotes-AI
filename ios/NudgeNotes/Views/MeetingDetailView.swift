@@ -67,7 +67,10 @@ struct MeetingDetailView: View {
             }
             .navigationTitle(meeting.title)
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { toolbarMenu(meeting) }
+            .toolbar {
+                toolbarMenu(meeting)
+                mindNoteLink(meeting)
+            }
             .sheet(isPresented: $showExport) { ExportSheet(meeting: meeting) }
             .sheet(isPresented: $showShare) { ShareSheetView(meeting: meeting) }
             .sheet(isPresented: $showTemplates) { TemplateSheet(meeting: meeting) }
@@ -133,6 +136,17 @@ struct MeetingDetailView: View {
                 Text(Clock.duration(meeting.durationMs))
                     .font(.caption)
                     .foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    // UF-01: MindNote entry for this meeting's notes.
+    private func mindNoteLink(_ meeting: Meeting) -> some ToolbarContent {
+        ToolbarItem(placement: .primaryAction) {
+            NavigationLink {
+                MindNoteView(meeting: meeting)
+            } label: {
+                Label("MindNote", systemImage: "map")
             }
         }
     }

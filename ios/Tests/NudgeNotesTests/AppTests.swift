@@ -315,3 +315,73 @@ struct TeamChatTests {
         #expect(!full.contains("secret"))
     }
 }
+
+@MainActor
+struct MindNoteTests {
+    // UF-01: personal note sections never become MindNote branches.
+    @Test func branchesExcludePersonalSections() {
+        let meeting = Meeting(title: "Sync")
+        meeting.notes.append(NoteSection(heading: "Summary", text: "Aligned on the floor.", order: 0, meeting: meeting))
+        meeting.notes.append(NoteSection(heading: "My thoughts", text: "Maya seemed softer than expected.", order: 1, isPersonal: true, meeting: meeting))
+        meeting.notes.append(NoteSection(heading: "Action items", text: "• You — send the revised table", order: 2, meeting: meeting))
+
+        let branches = AppModel.mindNoteBranches(meeting)
+        #expect(branches.count == 2)
+        #expect(!branches.contains { $0.title == "My thoughts" })
+        #expect(branches[0].bullets == ["You — send the revised table"])
+    }
+
+    // UF-01.1: pinned branches sort first and pins persist with the meeting.
+    @Test func pinnedBranchesSortFirstAndPersist() throws {
+        let container = try ModelContainer(
+            for: Meeting.self, NoteSection.self,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true)
+        )
+        let context = ModelContext(container)
+        let meeting = Meeting(title: "Sync")
+        meeting.notes.append(NoteSection(heading: "Summary", text: "One", order: 0, meeting: meeting))
+        meeting.notes.append(NoteSection(heading: "Key moments", text: "Two", order: 1, meeting: meeting))
+        meeting.pins = [1]
+        context.insert(meeting)
+        try context.save()
+
+        let fetched = try context.fetch(FetchDescriptor<Meeting>())
+        #expect(fetched.first?.pins == [1])
+
+        let branches = AppModel.mindNoteBranches(meeting)
+        #expect(branches.first?.title == "Key moments")
+        #expect(branches.first?.pinned == true)
+    }
+}
+
+@MainActor
+struct MultiMeetingReportTests {
+    // APP12-F001: the report combines summaries and groups actions by owner.
+    @Test func reportCombinesSummariesAndGroupsActions() {
+        let first = Meeting(title: "Product sync")
+        first.notes.append(NoteSection(heading: "Summary", text: "Held the floor at 12%.", order: 0, meeting: first))
+        first.notes.append(NoteSection(heading: "Action items", text: "• You — send revised pricing table\n• Legal — approve discount ladder", order: 1, meeting: first))
+        let second = Meeting(title: "Customer interview")
+        second.notes.append(NoteSection(heading: "Summary", text: "First-run checklist is skipped.", order: 0, meeting: second))
+        second.notes.append(NoteSection(heading: "Action items", text: "• You — revisit checklist copy", order: 1, meeting: second))
+
+        let report = AppModel.multiMeetingReport([first, second])
+        #expect(report.contains("Held the floor at 12%."))
+        #expect(report.contains("First-run checklist is skipped."))
+        #expect(report.contains("### You"))
+        #expect(report.contains("send revised pricing table (from Product sync)"))
+        #expect(report.contains("revisit checklist copy (from Customer interview)"))
+        #expect(report.contains("### Legal"))
+    }
+
+    // APP12-F001 honesty rule: personal note sections never enter a report.
+    @Test func reportExcludesPersonalSections() {
+        let meeting = Meeting(title: "Sync")
+        meeting.notes.append(NoteSection(heading: "Summary", text: "Shared summary.", order: 0, meeting: meeting))
+        meeting.notes.append(NoteSection(heading: "My thoughts", text: "Private doubt about renewals.", order: 1, isPersonal: true, meeting: meeting))
+
+        let report = AppModel.multiMeetingReport([meeting])
+        #expect(report.contains("Shared summary."))
+        #expect(!report.contains("Private doubt about renewals"))
+    }
+}

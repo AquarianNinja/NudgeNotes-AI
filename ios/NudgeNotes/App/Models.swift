@@ -177,6 +177,9 @@ final class Meeting {
     var processingPercent: Int
     var discardedAt: Date?
 
+    // UF-01.1: pinned MindNote branch indexes, persisted with the meeting.
+    var pins: [Int] = []
+
     @Relationship(deleteRule: .cascade, inverse: \TranscriptSegment.meeting)
     var segments: [TranscriptSegment] = []
 
