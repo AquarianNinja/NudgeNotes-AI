@@ -79,6 +79,7 @@ body.dark{background:#08070D}
 .btn.dan{background:var(--danger)}
 .btn.sm{width:auto;padding:8px 14px;font-size:12.5px;border-radius:11px}
 .av{width:34px;height:34px;border-radius:50%;background:var(--accsoft);color:var(--acc);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tg{width:44px;height:26px;border-radius:14px;background:var(--chipbg);position:relative;flex-shrink:0;display:inline-block}.tg i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s}.tg.on{background:var(--acc)}.tg.on i{left:21px}
 .sep{height:1px;background:var(--hair);margin:4px 0}
 .foot{font-size:10.5px;color:var(--sub);text-align:center;padding:14px 30px;line-height:1.5}
 .sheet-back{position:absolute;inset:0;background:rgba(0,0,0,.42);z-index:70;opacity:0;pointer-events:none;transition:opacity .25s}
@@ -173,7 +174,7 @@ body.dark{background:#08070D}
 'use strict';
 const S={
   ob:0, tour:0, notesTab:'Notes', rStage:1, rAuth:false, rReason:'Password/Credential',
-  recordMode:'Local Only', recSecs:767, aiMem:true, askScope:'All meetings'
+  recordMode:'Local Only', recSecs:767, aiMem:true, askScope:'All meetings', spMatch:true, spLearn:false, dvTone:0, dvPara:true, dvSpace:true
 };
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -378,7 +379,7 @@ function meetingBody(name){
     '<div class="card"><div class="small-caps">Actions</div>'+
     '<div class="row"><div class="rt"><div class="a" style="font-size:13.5px">Jon sends the staging request</div><div class="b">Due Friday \u00b7 draft ready</div></div>'+chip('Draft','blue')+'</div></div>';
   }else if(S.notesTab==='Transcript'){
-    body='<div class="card" style="background:var(--warnbg);border-color:transparent"><div style="display:flex;gap:8px"><span style="color:var(--warntx)">'+IC.warn.replace('<svg','<svg width="18" height="18"')+'</span><div class="d" style="color:var(--warntx)">Check speaker names before you share. Mei Lin is a suggestion. Speaker 4 is unknown.</div></div></div>'+
+    body='<div class="card" style="background:var(--warnbg);border-color:transparent"><div style="display:flex;gap:8px"><span style="color:var(--warntx)">'+IC.warn.replace('<svg','<svg width="18" height="18"')+'</span><div class="d" style="color:var(--warntx)">Check speaker names before you share. Mei Lin is a suggestion. Speaker 4 is unknown. <span style="color:var(--acc);font-weight:700;cursor:pointer" onclick="go(\'speakers\')">Review speakers</span></div></div></div>'+
     '<div class="card" style="padding:2px 14px">'+
     '<div class="trow"><div class="who">'+chip('ML','')+' Mei Lin <span class="pct">(suggested)</span> \u00b7 05:28</div><div class="tx">From finance, the Growth tier works if the annual discount stays at twelve percent.</div></div>'+
     '<div class="trow"><div class="who">'+chip('DO','')+' Daniel Okafor \u00b7 05:31 <span style="color:var(--acc);cursor:pointer" onclick="toast(\'Bookmark: Pricing condition\')">'+IC.bmark.replace('<svg','<svg width="13" height="13"')+'</span></div><div class="tx">Bookmark at 05:31: Pricing condition.</div></div>'+
@@ -408,7 +409,9 @@ function meetingBody(name){
    body+
    '<div class="card" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm ghost" onclick="go(\'words\')">4 words to check</button>'+
    '<button class="btn sm ghost" onclick="S.rStage=1;S.rAuth=false;go(\'redact\')">Redact</button>'+
-   '<button class="btn sm ghost" onclick="go(\'atlas\')">Atlas</button></div>'+
+   '<button class="btn sm ghost" onclick="go(\'atlas\')">Atlas</button>'+
+   '<button class="btn sm ghost" onclick="go(\'speakers\')">Speakers</button>'+
+   '<button class="btn sm ghost" onclick="go(\'recipients\')">Recipients</button></div>'+
    '</div></div>';
 }
 reg('meeting',function(n){return meetingBody(n||'Client Onboarding Workshop');});
@@ -728,12 +731,14 @@ reg('settings',function(){
   '<div class="row"><div class="rt"><div class="a">Plan</div></div>'+chip('Pro','acc')+'</div>'+
   '<div class="row"><div class="rt"><div class="a">AI credits</div><div class="b">1,240 left</div></div>'+IC.chev+'</div>'+
   '<div class="row"><div class="rt"><div class="a">Cloud transcription</div><div class="b">340 min left</div></div>'+IC.chev+'</div></div>'+
+  '<div class="sec">Transcription</div>'+
+  '<div class="card" style="padding:4px 14px">'+l('Speakers','Rename, split, merge, contacts','go(\'speakers\')')+l('Dictionary & clean-up','Terms, replacements, tone','go(\'dictionary\')')+l('Note templates','Workshop, 1:1, scorecards','go(\'templates\')')+'</div>'+
   '<div class="sec">AI</div>'+
   '<div class="card" style="padding:4px 14px">'+l('AI Models','Local Only, Cloud or your key','go(\'aimodels\')')+l('Your Own Keys','Provider A ends in 3f9a','go(\'ownkeys\')')+l('AI Memory','Off until you turn it on','go(\'memory\')')+'</div>'+
   '<div class="sec">Privacy</div>'+
   '<div class="card" style="padding:4px 14px">'+l('Privacy Report','0 bytes sent from Local Only','go(\'privacy\')')+l('Redaction Studio','Remove sensitive passages','S.rStage=1;S.rAuth=false;go(\'redact\')')+l('Recently Discarded','Kept for 7 days','go(\'discarded\')')+'</div>'+
   '<div class="sec">Team and devices</div>'+
-  '<div class="card" style="padding:4px 14px">'+l('Team workspaces','Channels, NanoBots, seats','go(\'team\')')+l('Meeting Bot','Zoom, Meet, Teams','go(\'bot\')')+l('Nudge Keyboard','Dictation in any app','go(\'keyboard\')')+'</div>'+
+  '<div class="card" style="padding:4px 14px">'+l('Team workspaces','Channels, NanoBots, seats','go(\'team\')')+l('Meeting Bot','Zoom, Meet, Teams','go(\'bot\')')+l('Bot Rules','Platforms, credits, leaving','go(\'botrules\')')+l('Watch & Devices','Remote, phone as mic','go(\'watch\')')+l('Nudge Keyboard','Dictation in any app','go(\'keyboard\')')+'</div>'+
   '<div class="sec">Design</div>'+
   '<div class="card" style="padding:4px 14px">'+l('Component kit','Buttons, chips and states','go(\'kit\')')+l('The tour','12 steps, Skip anytime','S.tour=0;go(\'tour\')')+'</div>'+
   '<div class="foot">Settings put privacy and quick starts in reach.</div></div></div>';
@@ -753,6 +758,193 @@ reg('kit',function(){
   '<div class="sec">Evidence chip and status chips</div>'+
   '<div class="card" style="display:flex;gap:6px;flex-wrap:wrap">'+chip('19:03','acc')+chip('Draft')+chip('Published','ok')+chip('Transcribing 62%','acc')+chip('Recovered','warn')+chip('Local Only')+'</div>'+
   '<div class="foot">One small kit builds every screen.</div></div>');
+});
+/* ================= SPEAKERS (M03) ================= */
+reg('speakers',function(){
+  const row=(ini,n,st,c,d,fn)=>'<div class="row" onclick="'+(fn||'openRename()')+'"><span class="av">'+ini+'</span>'+
+    '<div class="rt"><div class="a">'+n+'</div><div class="b">'+d+'</div></div>'+chip(st,c)+'</div>';
+  return pushNav('Speakers',
+  '<div class="pad">'+
+  '<div class="card" style="background:var(--warnbg);border-color:transparent"><div style="display:flex;gap:8px"><span style="color:var(--warntx)">'+IC.warn.replace('<svg','<svg width="18" height="18"')+'</span>'+
+  '<div class="d" style="color:var(--warntx)">Nudge never guesses a name. Mei Lin is a suggestion from conversation clues \u2014 confirm it or rename it.</div></div></div>'+
+  '<div class="sec">This meeting \u00b7 5 speakers</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  row('DO','Daniel Okafor','Confirmed','ok','Identified \u00b7 stable ID spk_02')+
+  row('ML','Mei Lin <span class="pct">(suggested)</span>','Suggested','warn','From conversation clues \u00b7 05:28')+
+  row('AM','Alex Morgan','Contact matched','blue','Matched to your invitees')+
+  row('SP4','Speaker 4','Unknown','warn','Not identified \u00b7 rename or merge')+
+  row('P?','Speaker 5','Unknown','warn',' spoke twice \u00b7 21:14, 26:02')+
+  '</div>'+
+  '<div class="sec">Fix speakers</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  '<div class="row" onclick="toast(\'Split speaker 5 at 21:14\')"><div class="rt"><div class="a">Split and merge speakers</div><div class="b">Fix two people joined into one</div></div>'+IC.chev+'</div>'+
+  '<div class="row" onclick="toast(\'Assign from summary\')"><div class="rt"><div class="a">Assign speakers from the summary</div><div class="b">"Daniel opened with pricing" \u2192 spk_02</div></div>'+IC.chev+'</div>'+
+  '<div class="row" onclick="toast(\'Live names connected\')"><div class="rt"><div class="a">Live names from the meeting window</div><div class="b">Desktop \u00b7 Zoom, Meet, Teams</div></div>'+IC.chev+'</div></div>'+
+  '<div class="sec">Recognition</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  '<div class="row" onclick="S.spMatch=!S.spMatch;renderPage()"><div class="rt"><div class="a">Match speakers to invitees</div><div class="b">Uses your calendar, never your private contacts</div></div><span class="tg '+(S.spMatch?'on':'')+'"><i></i></span></div>'+
+  '<div class="row" onclick="S.spLearn=!S.spLearn;renderPage()"><div class="rt"><div class="a">Recognise across meetings</div><div class="b">Learns voices on this device</div></div><span class="tg '+(S.spLearn?'on':'')+'"><i></i></span></div></div>'+
+  '<div class="card" style="background:var(--accsoft);border-color:transparent"><div class="d" style="color:var(--acc)">Private contacts stay private. Matching runs on device; your contact book never leaves this iPhone.</div></div>'+
+  '<div class="foot">Renames change the label only \u2014 speaker IDs stay stable.</div></div>');
+});
+function openRename(){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Cancel</button><div class="t">Rename speaker</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="av" style="width:44px;height:44px">SP4</span><div class="d">Stable ID spk_04 \u00b7 3 meetings so far</div></div>'+
+  '<div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;font-weight:600;color:var(--ink)">Mei Lin</div>'+
+  '<div class="sec">Applies to</div>'+
+  '<div class="seg" style="margin:0">'+['This meeting','Every meeting'].map((s,i)=>'<button class="'+(i===0?'on':'')+'" onclick="toast(\''+s+'\')">'+s+'</button>').join('')+'</div>'+
+  '<div class="d" style="margin-top:10px">A rename is a display label. The stable speaker ID never changes, so history stays correct.</div>'+
+  '<button class="btn" style="margin-top:16px" onclick="closeSheet();toast(\'Speaker renamed\')">Rename</button>'+
+  '<button class="btn dan sm" style="margin-top:8px" onclick="closeSheet();toast(\'Never guessed \u2014 you decide\')">Keep as Speaker 4</button></div>');
+}
+/* ================= DICTIONARY (M04) ================= */
+reg('dictionary',function(){
+  const rule=(a,b,extra)=>'<div class="row"><div class="rt"><div class="a" style="font-size:13.5px"><s style="color:var(--sub)">'+a+'</s> \u2192 '+b+'</div><div class="b">'+(extra||'')+'</div></div>'+IC.chev+'</div>';
+  return pushNav('Dictionary & Clean-up',
+  '<div class="pad">'+
+  '<div class="sec">Specialised vocabulary \u00b7 94 of 200 terms</div>'+
+  '<div class="card" style="display:flex;gap:8px;flex-wrap:wrap">'+['NudgeNotes','Staging cluster','MindNote','NanoBot','Priya Nair','Q3 ARR'].map(t=>'<span class="chip">'+esc(t)+'</span>').join('')+
+  '<button class="btn sm" onclick="openAddTerm()">+ Add term</button></div>'+
+  '<div class="d" style="margin-top:8px">Cloud models use this dictionary. Local models already hear these words.</div>'+
+  '<div class="sec">Word replacements</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  rule('gonna','going to','Always \u00b7 before the AI step')+
+  rule('per say','per se','2 variants \u00b7 \u201cpersay\u201d')+
+  rule('u x team','UX team','Case-insensitive')+
+  '<div class="row" onclick="openAddRule()"><div class="rt"><div class="a" style="color:var(--acc)">+ New replacement</div><div class="b">Words, variants or patterns</div></div>'+IC.chev+'</div></div>'+
+  '<div class="sec">Pattern rules</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  rule('dollar amounts','$1,250.00','Formats currencies')+
+  rule('times','14:30','24-hour clock')+'</div>'+
+  '<div class="sec">Ready-made templates</div>'+
+  '<div class="card" style="display:flex;gap:8px;flex-wrap:wrap">'+['Workshop vocabulary','Medical terms','Legal terms','Engineering'].map(t=>'<button class="btn sm ghost" onclick="toast(\''+esc(t)+' added\')">'+esc(t)+'</button>').join('')+'</div>'+
+  '<div class="sec">On-device clean-up</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  '<div class="row" onclick="S.dvTone=S.dvTone===0?1:0;renderPage()"><div class="rt"><div class="a">Clean-up tone</div><div class="b">Runs on this iPhone</div></div>'+chip(['Meeting notes','Verbatim','Bullet points'][S.dvTone],'acc')+'</div>'+
+  '<div class="row" onclick="S.dvPara=!S.dvPara;renderPage()"><div class="rt"><div class="a">Smart paragraphs</div><div class="b">Breaks at topic changes</div></div><span class="tg '+(S.dvPara?'on':'')+'"><i></i></span></div>'+
+  '<div class="row" onclick="S.dvSpace=!S.dvSpace;renderPage()"><div class="rt"><div class="a">Smart spacing</div><div class="b">Fixes punctuation gaps</div></div><span class="tg '+(S.dvSpace?'on':'')+'"><i></i></span></div></div>'+
+  '<div class="foot">Replacements run before the AI step, so notes and the transcript agree.</div></div>');
+});
+function openAddTerm(){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Cancel</button><div class="t">Add term</div><span class="sp"></span></div>'+
+  '<div class="bd"><div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;font-weight:600;color:var(--ink);margin-bottom:10px">Term</div>'+
+  '<div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--sub)">Spelled as it sounds (optional)</div>'+
+  '<button class="btn" style="margin-top:16px" onclick="closeSheet();toast(\'Added to dictionary\')">Add to dictionary</button></div>');
+}
+function openAddRule(){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Cancel</button><div class="t">New replacement</div><span class="sp"></span></div>'+
+  '<div class="bd"><div class="seg" style="margin:0 0 12px">'+['Words','Variants','Pattern'].map((s,i)=>'<button class="'+(i===0?'on':'')+'" onclick="toast(\''+s+'\')">'+s+'</button>').join('')+'</div>'+
+  '<div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--ink);margin-bottom:10px">Replace\u2026</div>'+
+  '<div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--ink)">With\u2026</div>'+
+  '<div class="d" style="margin-top:10px">Runs before the AI step. Existing recordings are never rewritten.</div>'+
+  '<button class="btn" style="margin-top:16px" onclick="closeSheet();toast(\'Rule saved\')">Save rule</button></div>');
+}
+/* ================= TEMPLATES (M05) ================= */
+reg('templates',function(){
+  const tp=(n,d,on)=>'<div class="row" onclick="toast(\''+esc(n)+' applied\')"><div class="rt"><div class="a">'+(on?'<b>'+esc(n)+'</b>':esc(n))+'</div><div class="b">'+esc(d)+'</div></div>'+(on?chip('In use','acc'):IC.chev)+'</div>';
+  return pushNav('Note Templates',
+  '<div class="pad">'+
+  '<div class="sec">Templates</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  tp('Standard notes','Summary \u00b7 Decisions \u00b7 Actions',true)+
+  tp('Workshop','Adds blockers and open questions')+
+  tp('Interview','Adds questions asked and answers')+
+  tp('1:1','Adds wins, worries and growth')+
+  tp('Board review','Adds resolutions and votes')+'</div>'+
+  '<div class="card" style="background:var(--accsoft);border-color:transparent"><div class="d" style="color:var(--acc)">Changing a template never rewrites existing notes. They keep their version until you regenerate on purpose.</div></div>'+
+  '<div class="sec">Meeting checklist scorecard</div>'+
+  '<div class="card">'+
+  '<div class="row"><div class="rt"><div class="a" style="font-size:13.5px">Decisions covered</div></div>'+chip('4 of 5','ok')+'</div>'+
+  '<div class="row"><div class="rt"><div class="a" style="font-size:13.5px">Actions have owners</div></div>'+chip('3 of 3','ok')+'</div>'+
+  '<div class="row"><div class="rt"><div class="a" style="font-size:13.5px">Next meeting booked</div></div>'+chip('Missing','warn')+'</div>'+
+  bars(72)+
+  '<div class="d" style="margin-top:8px">The scorecard describes coverage. It never scores people.</div></div>'+
+  '<div class="sec">Personal summary</div>'+
+  '<div class="card"><div class="row" onclick="toast(\'Private summary on\')"><div class="rt"><div class="a">Official vs private summary</div><div class="b">Your own view, kept out of shares</div></div>'+IC.chev+'</div>'+
+  '<div class="d">Non-destructive editing: regenerate any section without touching the rest.</div></div>'+
+  '<div class="foot">Notes update automatically when a source changes \u2014 always as a new version.</div></div>');
+});
+/* ================= RECIPIENTS (M09) ================= */
+reg('recipients',function(){
+  const who=(ini,n,d,st,c,fn)=>'<div class="row" onclick="'+(fn||'openRevoke()')+'"><span class="av">'+ini+'</span><div class="rt"><div class="a">'+n+'</div><div class="b">'+d+'</div></div>'+chip(st,c)+'</div>';
+  return pushNav('Sharing & Recipients',
+  '<div class="pad">'+
+  '<div class="sec">Client Onboarding Workshop</div>'+
+  '<div class="card"><div class="row"><div class="rt"><div class="a">Default link visibility</div></div>'+chip('Invited-only','ok')+'</div>'+
+  '<div class="d">Public links, if you ever make one, show the summary only.</div></div>'+
+  '<div class="sec">Recipients \u00b7 3</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  who('PN','Priya Nair','Can comment \u00b7 invited 2 Dec','Active','ok')+
+  who('JB','Jon Bright','View only \u00b7 invited 2 Dec','Active','ok')+
+  who('WK','web link','Read-only viewer \u00b7 summary only','1 visit','blue')+'</div>'+
+  '<div class="sec">What they can see</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  ['Notes','Transcript','Audio','MindNote'].map((t,i)=>'<div class="row" onclick="toast(\''+t+': '+(i<2?'visible':'hidden')+'\')"><div class="rt"><div class="a">'+t+'</div></div>'+(i<2?chip('Visible','ok'):chip('Hidden'))+'</div>').join('')+
+  '<div class="row"><div class="rt"><div class="a">My Thoughts</div><div class="b">Never shared, by design</div></div>'+chip('Locked','warn')+'</div></div>'+
+  '<div class="sec">Access review</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  '<div class="row" onclick="openRevoke()"><div class="rt"><div class="a">Review access</div><div class="b">Revoke anyone, any time</div></div>'+IC.chev+'</div>'+
+  '<div class="row" onclick="toast(\'Recipient notes shown\')"><div class="rt"><div class="a">Recipient notes</div><div class="b">Priya added a note \u00b7 2 Dec</div></div>'+IC.chev+'</div></div>'+
+  '<div class="card" style="background:var(--accsoft);border-color:transparent"><div class="d" style="color:var(--acc)">Revoking removes access everywhere, including the web viewer. Recipients keep nothing after revocation.</div></div>'+
+  '<div class="d">Recipients can ask questions only from what you shared \u2014 never from your private AI chats.</div>'+
+  '<div class="foot">Identity detail follows the access level: commenters see names, summary-only visitors do not.</div></div>');
+});
+function openRevoke(){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Cancel</button><div class="t">Review access</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  ['Priya Nair \u00b7 can comment','Jon Bright \u00b7 view only','Web link \u00b7 read-only'].map(r=>
+  '<div class="row"><div class="rt"><div class="a" style="font-size:13.5px">'+r+'</div></div><button class="btn sm dan" onclick="closeSheet();toast(\'Access revoked\')">Revoke</button></div>').join('')+
+  '<div class="d" style="margin-top:8px">Revocation is immediate. The web viewer stops rendering the moment access is removed.</div>'+
+  '<button class="btn" style="margin-top:14px" onclick="closeSheet()">Done</button></div>');
+}
+/* ================= BOT RULES (M07) ================= */
+reg('botrules',function(){
+  return pushNav('Bot Rules',
+  '<div class="pad">'+
+  '<div class="sec">Supported platforms</div>'+
+  '<div class="card" style="display:flex;gap:8px;flex-wrap:wrap">'+['Zoom','Google Meet','Microsoft Teams'].map(p=>'<span class="chip acc">'+esc(p)+'</span>').join('')+'</div>'+
+  '<div class="sec">Bot identity</div>'+
+  '<div class="card"><div class="row" onclick="toast(\'Bot name: Nudge Notetaker (Alex)\')"><div class="rt"><div class="a">Custom bot name</div><div class="b">Nudge Notetaker (Alex)</div></div>'+IC.chev+'</div>'+
+  '<div class="d">The bot announces itself and shows the recording notice when it joins.</div></div>'+
+  '<div class="sec">One bot per meeting</div>'+
+  '<div class="card"><div class="d">One bot joins each meeting \u2014 but you can send bots to several meetings at the same time.</div></div>'+
+  '<div class="sec">Credits</div>'+
+  '<div class="card"><div class="row"><div class="rt"><div class="a">Credit hold</div></div>'+chip('Held on join','acc')+'</div>'+
+  '<div class="d">Credits are held when the bot is admitted to the room, not when you schedule it. If credits run out, the bot never joins and you get an alert.</div></div>'+
+  '<div class="sec">Leaving rules</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  '<div class="row" onclick="toast(\'Rule saved\')"><div class="rt"><div class="a">Leave when the last attendee leaves</div></div><span style="color:var(--acc)">\u2713</span></div>'+
+  '<div class="row" onclick="toast(\'Rule saved\')"><div class="rt"><div class="a">Leave after 10 idle minutes</div></div><span style="color:var(--acc)">\u2713</span></div>'+
+  '<div class="row" onclick="toast(\'You can remove the bot any time\')"><div class="rt"><div class="a">Remove from the meeting</div><div class="b">Ends capture immediately</div></div>'+IC.chev+'</div></div>'+
+  '<div class="sec">Smart link detection</div>'+
+  '<div class="card"><div class="d">Paste a meeting link anywhere in Nudge and it offers to send your bot \u2014 with the consent sheet first.</div></div>'+
+  '<div class="foot">A bot never votes, approves, commits or speaks for you.</div></div>');
+});
+/* ================= WATCH & DEVICES (M01) ================= */
+reg('watch',function(){
+  return pushNav('Watch & Devices',
+  '<div class="pad">'+
+  '<div class="card" style="display:flex;align-items:center;gap:16px">'+
+  '<div style="width:86px;height:104px;border-radius:26px;background:var(--screen);border:5px solid var(--frame);position:relative;flex-shrink:0">'+
+    '<div style="position:absolute;top:14px;left:0;right:0;text-align:center;font-size:11px;font-weight:700;color:var(--sub)">9:41</div>'+
+    '<div style="position:absolute;bottom:18px;left:0;right:0;display:flex;justify-content:center;gap:8px">'+
+    '<span style="width:26px;height:26px;border-radius:50%;background:var(--danger);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:10px">\u25CF</span>'+
+    '<span style="width:26px;height:26px;border-radius:50%;background:var(--chipbg);display:inline-flex;align-items:center;justify-content:center;color:var(--ink);font-size:10px">'+IC.bmark.replace('<svg','<svg width="11" height="11"')+'</span></div>'+
+    '<div style="position:absolute;right:-9px;top:38px;width:8px;height:22px;border-radius:4px;background:var(--frame)"></div></div>'+
+  '<div style="flex:1"><div class="h">Apple Watch remote</div><div class="d">Start, pause and bookmark from your wrist \u2014 with haptic confirm.</div>'+chip('Connected','ok')+'</div></div>'+
+  '<div class="sec">Capture from anywhere</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  '<div class="row" onclick="toast(\'Phone is now the Mac microphone\')"><div class="rt"><div class="a">Phone as the computer\u2019s microphone</div><div class="b">Continuity \u00b7 high-quality input</div></div>'+IC.chev+'</div>'+
+  '<div class="row" onclick="toast(\'3 devices on this meeting\')"><div class="rt"><div class="a">Recording on multiple devices</div><div class="b">iPhone + Mac + Watch \u00b7 merged channels</div></div>'+IC.chev+'</div>'+
+  '<div class="row" onclick="toast(\'Quick start ready\')"><div class="rt"><div class="a">Start without opening the app</div><div class="b">Lock Screen, widgets, Shortcuts</div></div>'+IC.chev+'</div>'+
+  '<div class="row" onclick="toast(\'Photo attached at 12:05\')"><div class="rt"><div class="a">Photo moments</div><div class="b">Whiteboards, pinned to the moment</div></div>'+IC.chev+'</div></div>'+
+  '<div class="sec">Safeguards</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  '<div class="row" onclick="toast(\'Safeguard on\')"><div class="rt"><div class="a">Forgot-to-stop</div><div class="b">Nudge asks after 2 hours of non-stop recording</div></div><span class="tg on"><i></i></span></div>'+
+  '<div class="row" onclick="toast(\'Resume ready\')"><div class="rt"><div class="a">Resume a saved meeting</div><div class="b">Pick up where you left off</div></div>'+IC.chev+'</div>'+
+  '<div class="row" onclick="toast(\'Sounds and haptics\')"><div class="rt"><div class="a">Sounds and haptics</div><div class="b">Subtle start and stop cues</div></div><span class="tg on"><i></i></span></div></div>'+
+  '<div class="foot">Context-preserving retry: if a call drops mid-recording, capture resumes where it stopped.</div></div>');
 });
 /* ---------- chrome pieces ---------- */
 function tabBar(active){
