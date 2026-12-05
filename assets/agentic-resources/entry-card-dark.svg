@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="240" viewBox="0 0 1280 240" role="img" aria-labelledby="title desc">
+<title id="title">Agentic Resources</title>
+<desc id="desc">Open the guide: the plugin shortlist for every phase of an agentic build, with 28 repositories, 38 step-by-step guides and 118 linked sources.</desc>
+<defs>
+<style>.s{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif}.m{font-family:'SF Mono','Cascadia Code',Consolas,Menlo,'Liberation Mono',monospace}</style>
+<linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A0F1C"/><stop offset="1" stop-color="#141D33"/></linearGradient>
+<filter id="blob" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="77"/></filter>
+<filter id="frost" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="20"/><feColorMatrix type="saturate" values="1.6"/></filter>
+<filter id="soft" x="-30%" y="-30%" width="160%" height="190%"><feGaussianBlur stdDeviation="13"/></filter>
+<linearGradient id="spec" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.3"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.85"/><stop offset=".45" stop-color="#FFFFFF" stop-opacity="0.1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.45"/></linearGradient>
+<linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9F5A"/><stop offset="1" stop-color="#D9621A"/></linearGradient>
+<radialGradient id="sphere" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".3" stop-color="#FFFFFF" stop-opacity=".28"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".06"/></radialGradient>
+<clipPath id="card"><rect x="0" y="0" width="1280" height="240" rx="30"/></clipPath>
+<g id="wall"><rect x="0" y="0" width="1280" height="240" fill="url(#base)"/><circle cx="154" cy="19" r="461" fill="#2F6FED" fill-opacity="0.55" filter="url(#blob)"/><circle cx="614" cy="245" r="384" fill="#5E5CE6" fill-opacity="0.48" filter="url(#blob)"/><circle cx="1178" cy="211" r="435" fill="#E8772E" fill-opacity="0.44" filter="url(#blob)"/><circle cx="998" cy="5" r="282" fill="#1FA7B8" fill-opacity="0.34" filter="url(#blob)"/></g>
+<clipPath id="clip1"><rect x="64.0" y="180.0" width="122.5" height="32.0" rx="16"/></clipPath><clipPath id="clip2"><rect x="196.5" y="180.0" width="170.9" height="32.0" rx="16"/></clipPath><clipPath id="clip3"><rect x="377.4" y="180.0" width="145.6" height="32.0" rx="16"/></clipPath><clipPath id="clip4"><rect x="954.0" y="82.0" width="270.0" height="76.0" rx="38"/></clipPath>
+</defs>
+<g clip-path="url(#card)"><use href="#wall" xlink:href="#wall"/>
+<text class="s" x="64.0" y="66.0" font-size="13" font-weight="700" fill="#FFAB70" letter-spacing="2.2">RESEARCH GUIDE  ·  DECEMBER 2026</text>
+<text class="s" x="62.0" y="120.0" font-size="46" font-weight="800" fill="#FFFFFF" letter-spacing="-0.6" textLength="417" lengthAdjust="spacingAndGlyphs">Agentic Resources</text>
+<text class="s" x="64.0" y="156.0" font-size="18" font-weight="500" fill="#C9D2DF" textLength="431" lengthAdjust="spacingAndGlyphs">The plugin shortlist for every phase of an agentic build</text>
+<g clip-path="url(#clip1)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="64.0" y="180.0" width="122.5" height="32.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="64.0" y="180.0" width="122.5" height="32.0" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="64.0" y="180.0" width="122.5" height="17.6" fill="url(#spec)"/>
+</g>
+<rect x="64.8" y="180.8" width="121.0" height="30.5" rx="15.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<text class="s" x="125.2" y="201.0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">28 repositories</text>
+<g clip-path="url(#clip2)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="196.5" y="180.0" width="170.9" height="32.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="196.5" y="180.0" width="170.9" height="32.0" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="196.5" y="180.0" width="170.9" height="17.6" fill="url(#spec)"/>
+</g>
+<rect x="197.2" y="180.8" width="169.4" height="30.5" rx="15.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<text class="s" x="281.9" y="201.0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">38 step-by-step guides</text>
+<g clip-path="url(#clip3)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="377.4" y="180.0" width="145.6" height="32.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="377.4" y="180.0" width="145.6" height="32.0" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="377.4" y="180.0" width="145.6" height="17.6" fill="url(#spec)"/>
+</g>
+<rect x="378.1" y="180.8" width="144.1" height="30.5" rx="15.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<text class="s" x="450.2" y="201.0" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">118 linked sources</text>
+<circle cx="925" cy="64" r="14" fill="url(#sphere)" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.1"/>
+<circle cx="1210" cy="186" r="8" fill="url(#sphere)" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.1"/>
+<circle cx="884" cy="190" r="6" fill="url(#sphere)" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.1"/>
+<circle cx="1060" cy="40" r="5" fill="url(#sphere)" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.1"/>
+<rect x="960.0" y="94.0" width="258.0" height="70.0" rx="38" fill="#000000" fill-opacity="0.55" filter="url(#soft)"/>
+<g clip-path="url(#clip4)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="954.0" y="82.0" width="270.0" height="76.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="954.0" y="82.0" width="270.0" height="76.0" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="954.0" y="82.0" width="270.0" height="41.8" fill="url(#spec)"/>
+</g>
+<rect x="954.8" y="82.8" width="268.5" height="74.5" rx="37.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<rect x="962" y="90" width="254" height="60" rx="30" fill="#FFFFFF"/>
+<text class="s" x="994.0" y="127.0" font-size="19" font-weight="800" fill="#0B1220">Open the guide</text>
+<path d="M1162 120.0 h22 M1176 112.0 l8 8 l-8 8" fill="none" stroke="#0B1220" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="0.5" y="0.5" width="1279" height="239" rx="30" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+</svg>

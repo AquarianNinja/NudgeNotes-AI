@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="title desc">
+<title id="title">Agentic Resources</title>
+<desc id="desc">Agentic app-development plugins for Claude Code and Google Antigravity: 28 repositories assessed, 8 build phases, 118 linked sources.</desc>
+<defs>
+<style>.s{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif}.m{font-family:'SF Mono','Cascadia Code',Consolas,Menlo,'Liberation Mono',monospace}</style>
+<linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A0F1C"/><stop offset="1" stop-color="#141D33"/></linearGradient>
+<filter id="blob" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="77"/></filter>
+<filter id="frost" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="20"/><feColorMatrix type="saturate" values="1.6"/></filter>
+<filter id="soft" x="-30%" y="-30%" width="160%" height="190%"><feGaussianBlur stdDeviation="13"/></filter>
+<linearGradient id="spec" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.3"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.85"/><stop offset=".45" stop-color="#FFFFFF" stop-opacity="0.1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.45"/></linearGradient>
+<linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9F5A"/><stop offset="1" stop-color="#D9621A"/></linearGradient>
+<radialGradient id="sphere" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".3" stop-color="#FFFFFF" stop-opacity=".28"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".06"/></radialGradient>
+<clipPath id="card"><rect x="0" y="0" width="1280" height="360" rx="30"/></clipPath>
+<g id="wall"><rect x="0" y="0" width="1280" height="360" fill="url(#base)"/><circle cx="154" cy="29" r="461" fill="#2F6FED" fill-opacity="0.55" filter="url(#blob)"/><circle cx="614" cy="367" r="384" fill="#5E5CE6" fill-opacity="0.48" filter="url(#blob)"/><circle cx="1178" cy="317" r="435" fill="#E8772E" fill-opacity="0.44" filter="url(#blob)"/><circle cx="998" cy="7" r="282" fill="#1FA7B8" fill-opacity="0.34" filter="url(#blob)"/></g>
+<clipPath id="clip1"><rect x="900.0" y="34.0" width="300.0" height="140.0" rx="26"/></clipPath><clipPath id="clip2"><rect x="858.0" y="150.0" width="250.0" height="140.0" rx="26"/></clipPath><clipPath id="clip3"><rect x="1048.0" y="206.0" width="196.0" height="128.0" rx="26"/></clipPath><clipPath id="clip4"><rect x="64.0" y="232.0" width="110.8" height="40.0" rx="20"/></clipPath><clipPath id="clip5"><rect x="186.8" y="232.0" width="130.0" height="40.0" rx="20"/></clipPath><clipPath id="clip6"><rect x="328.9" y="232.0" width="102.5" height="40.0" rx="20"/></clipPath><clipPath id="clip7"><rect x="443.4" y="232.0" width="92.2" height="40.0" rx="20"/></clipPath>
+</defs>
+<g clip-path="url(#card)"><use href="#wall" xlink:href="#wall"/>
+<rect x="906.0" y="46.0" width="288.0" height="134.0" rx="26" fill="#000000" fill-opacity="0.55" filter="url(#soft)"/>
+<g clip-path="url(#clip1)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="900.0" y="34.0" width="300.0" height="140.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="900.0" y="34.0" width="300.0" height="140.0" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="900.0" y="34.0" width="300.0" height="77.0" fill="url(#spec)"/>
+</g>
+<rect x="900.8" y="34.8" width="298.5" height="138.5" rx="25.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<text class="s" x="924.0" y="96.0" font-size="46" font-weight="800" fill="#FFFFFF" letter-spacing="-1">118</text>
+<text class="s" x="925.0" y="126.0" font-size="15" font-weight="600" fill="#C9D2DF">linked sources</text>
+<rect x="864.0" y="162.0" width="238.0" height="134.0" rx="26" fill="#000000" fill-opacity="0.55" filter="url(#soft)"/>
+<g clip-path="url(#clip2)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="858.0" y="150.0" width="250.0" height="140.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="858.0" y="150.0" width="250.0" height="140.0" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="858.0" y="150.0" width="250.0" height="77.0" fill="url(#spec)"/>
+</g>
+<rect x="858.8" y="150.8" width="248.5" height="138.5" rx="25.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<text class="s" x="882.0" y="212.0" font-size="46" font-weight="800" fill="#FFFFFF" letter-spacing="-1">28</text>
+<text class="s" x="883.0" y="242.0" font-size="15" font-weight="600" fill="#C9D2DF">repositories assessed</text>
+<rect x="1054.0" y="218.0" width="184.0" height="122.0" rx="26" fill="#000000" fill-opacity="0.55" filter="url(#soft)"/>
+<g clip-path="url(#clip3)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="1048.0" y="206.0" width="196.0" height="128.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="1048.0" y="206.0" width="196.0" height="128.0" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="1048.0" y="206.0" width="196.0" height="70.4" fill="url(#spec)"/>
+</g>
+<rect x="1048.8" y="206.8" width="194.5" height="126.5" rx="25.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<text class="s" x="1072.0" y="268.0" font-size="46" font-weight="800" fill="#FFFFFF" letter-spacing="-1">8</text>
+<text class="s" x="1073.0" y="298.0" font-size="15" font-weight="600" fill="#C9D2DF">build phases</text>
+<circle cx="884" cy="58" r="13" fill="url(#sphere)" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.1"/>
+<circle cx="1226" cy="190" r="9" fill="url(#sphere)" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.1"/>
+<circle cx="1012" cy="318" r="16" fill="url(#sphere)" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.1"/>
+<circle cx="1160" cy="22" r="6" fill="url(#sphere)" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="1.1"/>
+<text class="s" x="64.0" y="90.0" font-size="14" font-weight="700" fill="#FFAB70" letter-spacing="2.4">RESEARCH GUIDE  ·  SNAPSHOT 4 DECEMBER 2026</text>
+<text class="s" x="62.0" y="156.0" font-size="58" font-weight="800" fill="#FFFFFF" letter-spacing="-0.8" textLength="525" lengthAdjust="spacingAndGlyphs">Agentic Resources</text>
+<text class="s" x="64.0" y="196.0" font-size="21" font-weight="500" fill="#C9D2DF" textLength="686" lengthAdjust="spacingAndGlyphs">Agentic app-development plugins for Claude Code and Google Antigravity</text>
+<g clip-path="url(#clip4)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="64.0" y="232.0" width="110.8" height="40.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="64.0" y="232.0" width="110.8" height="40.0" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="64.0" y="232.0" width="110.8" height="22.0" fill="url(#spec)"/>
+</g>
+<rect x="64.8" y="232.8" width="109.3" height="38.5" rx="19.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<text class="s" x="119.4" y="257.0" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">UI and UX</text>
+<g clip-path="url(#clip5)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="186.8" y="232.0" width="130.0" height="40.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="186.8" y="232.0" width="130.0" height="40.0" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="186.8" y="232.0" width="130.0" height="22.0" fill="url(#spec)"/>
+</g>
+<rect x="187.6" y="232.8" width="128.5" height="38.5" rx="19.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<text class="s" x="251.9" y="257.0" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Liquid Glass</text>
+<g clip-path="url(#clip6)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="328.9" y="232.0" width="102.5" height="40.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="328.9" y="232.0" width="102.5" height="40.0" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="328.9" y="232.0" width="102.5" height="22.0" fill="url(#spec)"/>
+</g>
+<rect x="329.6" y="232.8" width="101.0" height="38.5" rx="19.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<text class="s" x="380.1" y="257.0" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Backend</text>
+<g clip-path="url(#clip7)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="443.4" y="232.0" width="92.2" height="40.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="443.4" y="232.0" width="92.2" height="40.0" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="443.4" y="232.0" width="92.2" height="22.0" fill="url(#spec)"/>
+</g>
+<rect x="444.2" y="232.8" width="90.7" height="38.5" rx="19.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<text class="s" x="489.5" y="257.0" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Testing</text>
+<rect x="547.6" y="232" width="99.2" height="40" rx="20" fill="#FFFFFF"/>
+<text class="s" x="597.2" y="257.0" font-size="15" font-weight="700" fill="#0B1220" text-anchor="middle">Security</text>
+</g>
+<rect x="0.5" y="0.5" width="1279" height="359" rx="30" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+</svg>

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="450" viewBox="0 0 1280 450" role="img" aria-labelledby="title desc">
+<title id="title">Antigravity plugin anatomy and install routes</title>
+<desc id="desc">my-plugin/ holds plugin.json (required), mcp_config.json, hooks.json, skills/&lt;name&gt;/SKILL.md, agents/ and rules/. Install with agy plugin install &lt;git-url&gt; or /plugin, or Settings &gt; Customizations &gt; Marketplace; global plugins live in ~/.gemini/config/plugins/&lt;name&gt;. Workflows stopped on 19 Oct 2026.</desc>
+<defs>
+<style>.s{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif}.m{font-family:'SF Mono','Cascadia Code',Consolas,Menlo,'Liberation Mono',monospace}</style>
+<linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A0F1C"/><stop offset="1" stop-color="#141D33"/></linearGradient>
+<filter id="blob" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="77"/></filter>
+<filter id="frost" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="20"/><feColorMatrix type="saturate" values="1.6"/></filter>
+<filter id="soft" x="-30%" y="-30%" width="160%" height="190%"><feGaussianBlur stdDeviation="13"/></filter>
+<linearGradient id="spec" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.3"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.85"/><stop offset=".45" stop-color="#FFFFFF" stop-opacity="0.1"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.45"/></linearGradient>
+<linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9F5A"/><stop offset="1" stop-color="#D9621A"/></linearGradient>
+<radialGradient id="sphere" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".3" stop-color="#FFFFFF" stop-opacity=".28"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".06"/></radialGradient>
+<clipPath id="card"><rect x="0" y="0" width="1280" height="450" rx="30"/></clipPath>
+<g id="wall"><rect x="0" y="0" width="1280" height="450" fill="url(#base)"/><circle cx="154" cy="36" r="461" fill="#2F6FED" fill-opacity="0.55" filter="url(#blob)"/><circle cx="614" cy="459" r="384" fill="#5E5CE6" fill-opacity="0.48" filter="url(#blob)"/><circle cx="1178" cy="396" r="435" fill="#E8772E" fill-opacity="0.44" filter="url(#blob)"/><circle cx="998" cy="9" r="282" fill="#1FA7B8" fill-opacity="0.34" filter="url(#blob)"/></g>
+<clipPath id="clip1"><rect x="24.0" y="24.0" width="600.0" height="402.0" rx="28"/></clipPath><clipPath id="clip2"><rect x="648.0" y="24.0" width="608.0" height="402.0" rx="28"/></clipPath><clipPath id="clip3"><rect x="672.0" y="104.0" width="560.0" height="72.0" rx="18"/></clipPath><clipPath id="clip4"><rect x="672.0" y="190.0" width="560.0" height="72.0" rx="18"/></clipPath><clipPath id="clip5"><rect x="672.0" y="276.0" width="560.0" height="72.0" rx="18"/></clipPath>
+</defs>
+<g clip-path="url(#card)"><use href="#wall" xlink:href="#wall"/>
+<rect x="30.0" y="36.0" width="588.0" height="396.0" rx="28" fill="#000000" fill-opacity="0.55" filter="url(#soft)"/>
+<g clip-path="url(#clip1)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="24.0" y="24.0" width="600.0" height="402.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="24.0" y="24.0" width="600.0" height="402.0" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="24.0" y="24.0" width="600.0" height="221.1" fill="url(#spec)"/>
+</g>
+<rect x="24.8" y="24.8" width="598.5" height="400.5" rx="27.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<rect x="654.0" y="36.0" width="596.0" height="396.0" rx="28" fill="#000000" fill-opacity="0.55" filter="url(#soft)"/>
+<g clip-path="url(#clip2)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="648.0" y="24.0" width="608.0" height="402.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="648.0" y="24.0" width="608.0" height="402.0" fill="#FFFFFF" fill-opacity="0.07"/>
+<rect x="648.0" y="24.0" width="608.0" height="221.1" fill="url(#spec)"/>
+</g>
+<rect x="648.8" y="24.8" width="606.5" height="400.5" rx="27.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<svg x="56.0" y="52.0" width="30" height="30" stroke="#FFAB70" fill="#FFAB70" stroke-width="0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8z"></path></svg>
+<text class="s" x="96.0" y="76.0" font-size="22" font-weight="800" fill="#FFFFFF" letter-spacing="-0.2">Plugin anatomy</text>
+<text class="m" x="64.0" y="122.0" font-size="17" font-weight="700" fill="#FFFFFF">my-plugin/</text>
+<line x1="74" y1="134" x2="74" y2="380" stroke="#8E9BB1" stroke-opacity=".6" stroke-width="1.5"/>
+<line x1="74" y1="152" x2="96" y2="152" stroke="#8E9BB1" stroke-opacity=".6" stroke-width="1.5"/>
+<text class="m" x="106.0" y="158.0" font-size="15" font-weight="700" fill="#FFAB70">plugin.json</text>
+<text class="s" x="106.0" y="178.0" font-size="13" font-weight="500" fill="#8E9BB1">manifest</text>
+<rect x="221.0" y="140.0" width="90.5" height="24" rx="12.0" fill="#E8772E" fill-opacity="0.22"/>
+<text class="s" x="266.2" y="156.0" font-size="11" font-weight="700" fill="#FFAB70" text-anchor="middle" letter-spacing="0.8">REQUIRED</text>
+<line x1="74" y1="198" x2="96" y2="198" stroke="#8E9BB1" stroke-opacity=".6" stroke-width="1.5"/>
+<text class="m" x="106.0" y="204.0" font-size="15" font-weight="700" fill="#FFFFFF">mcp_config.json</text>
+<text class="s" x="106.0" y="224.0" font-size="13" font-weight="500" fill="#8E9BB1">MCP servers</text>
+<line x1="74" y1="244" x2="96" y2="244" stroke="#8E9BB1" stroke-opacity=".6" stroke-width="1.5"/>
+<text class="m" x="106.0" y="250.0" font-size="15" font-weight="700" fill="#FFFFFF">hooks.json</text>
+<text class="s" x="106.0" y="270.0" font-size="13" font-weight="500" fill="#8E9BB1">lifecycle hooks</text>
+<line x1="74" y1="290" x2="96" y2="290" stroke="#8E9BB1" stroke-opacity=".6" stroke-width="1.5"/>
+<text class="m" x="106.0" y="296.0" font-size="15" font-weight="700" fill="#FFFFFF">skills/&lt;name&gt;/SKILL.md</text>
+<text class="s" x="106.0" y="316.0" font-size="13" font-weight="500" fill="#8E9BB1">skills</text>
+<line x1="74" y1="336" x2="96" y2="336" stroke="#8E9BB1" stroke-opacity=".6" stroke-width="1.5"/>
+<text class="m" x="106.0" y="342.0" font-size="15" font-weight="700" fill="#FFFFFF">agents/</text>
+<text class="s" x="106.0" y="362.0" font-size="13" font-weight="500" fill="#8E9BB1">custom subagents</text>
+<line x1="74" y1="382" x2="96" y2="382" stroke="#8E9BB1" stroke-opacity=".6" stroke-width="1.5"/>
+<text class="m" x="106.0" y="388.0" font-size="15" font-weight="700" fill="#FFFFFF">rules/</text>
+<text class="s" x="106.0" y="408.0" font-size="13" font-weight="500" fill="#8E9BB1">rules</text>
+<svg x="680.0" y="52.0" width="30" height="30" stroke="#5EAEFF" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"></path><path d="M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4"></path><path d="M11 19h5.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h4.5"></path></svg>
+<text class="s" x="720.0" y="76.0" font-size="22" font-weight="800" fill="#FFFFFF" letter-spacing="-0.2">Install routes</text>
+<g clip-path="url(#clip3)">
+<rect x="672.0" y="104.0" width="560.0" height="72.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="672.0" y="104.0" width="560.0" height="72.0" fill="#FFFFFF" fill-opacity="0.06"/>
+<rect x="672.0" y="104.0" width="560.0" height="39.6" fill="url(#spec)"/>
+</g>
+<rect x="672.8" y="104.8" width="558.5" height="70.5" rx="17.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<svg x="690.0" y="126.0" width="28" height="28" stroke="#5EAEFF" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><path d="M8 9l3 3l-3 3"></path><path d="M13 15l3 0"></path><path d="M3 6a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2l0 -12"></path></svg>
+<text class="s" x="734.0" y="134.0" font-size="15" font-weight="700" fill="#FFFFFF">Command line</text>
+<text class="m" x="734.0" y="158.0" font-size="14" font-weight="500" fill="#C9D2DF">agy plugin install &lt;git-url&gt;   or   /plugin</text>
+<g clip-path="url(#clip4)">
+<rect x="672.0" y="190.0" width="560.0" height="72.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="672.0" y="190.0" width="560.0" height="72.0" fill="#FFFFFF" fill-opacity="0.06"/>
+<rect x="672.0" y="190.0" width="560.0" height="39.6" fill="url(#spec)"/>
+</g>
+<rect x="672.8" y="190.8" width="558.5" height="70.5" rx="17.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<svg x="690.0" y="212.0" width="28" height="28" stroke="#5EAEFF" fill="#5EAEFF" stroke-width="0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="m21.9 8.89-1.05-4.37c-.22-.9-1-1.52-1.91-1.52H5.05c-.9 0-1.69.63-1.9 1.52L2.1 8.89c-.24 1.02-.02 2.06.62 2.88.08.11.19.19.28.29V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-6.94c.09-.09.2-.18.28-.28.64-.82.87-1.87.62-2.89m-2.99-3.9 1.05 4.37c.1.42.01.84-.25 1.17-.14.18-.44.47-.94.47-.61 0-1.14-.49-1.21-1.14L16.98 5zM13 5h1.96l.54 4.52c.05.39-.07.78-.33 1.07-.22.26-.54.41-.95.41-.67 0-1.22-.59-1.22-1.31zM8.49 9.52 9.04 5H11v4.69c0 .72-.55 1.31-1.29 1.31-.34 0-.65-.15-.89-.41a1.42 1.42 0 0 1-.33-1.07m-4.45-.16L5.05 5h1.97l-.58 4.86c-.08.65-.6 1.14-1.21 1.14-.49 0-.8-.29-.93-.47-.27-.32-.36-.75-.26-1.17M5 19v-6.03c.08.01.15.03.23.03.87 0 1.66-.36 2.24-.95.6.6 1.4.95 2.31.95.87 0 1.65-.36 2.23-.93.59.57 1.39.93 2.29.93.84 0 1.64-.35 2.24-.95.58.59 1.37.95 2.24.95.08 0 .15-.02.23-.03V19z"></path></svg>
+<text class="s" x="734.0" y="220.0" font-size="15" font-weight="700" fill="#FFFFFF">App or IDE</text>
+<text class="s" x="734.0" y="244.0" font-size="14" font-weight="500" fill="#C9D2DF">Settings  ›  Customizations  ›  Marketplace</text>
+<g clip-path="url(#clip5)">
+<rect x="672.0" y="276.0" width="560.0" height="72.0" fill="#0A0F1C" fill-opacity="0.34"/>
+<rect x="672.0" y="276.0" width="560.0" height="72.0" fill="#FFFFFF" fill-opacity="0.06"/>
+<rect x="672.0" y="276.0" width="560.0" height="39.6" fill="url(#spec)"/>
+</g>
+<rect x="672.8" y="276.8" width="558.5" height="70.5" rx="17.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<svg x="690.0" y="298.0" width="28" height="28" stroke="#5EAEFF" fill="#5EAEFF" stroke-width="0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8z"></path></svg>
+<text class="s" x="734.0" y="306.0" font-size="15" font-weight="700" fill="#FFFFFF">Installed globally in</text>
+<text class="m" x="734.0" y="330.0" font-size="14" font-weight="500" fill="#C9D2DF">~/.gemini/config/plugins/&lt;name&gt;</text>
+<rect x="672" y="370" width="560" height="38" rx="19" fill="#FF453A" fill-opacity="0.22"/>
+<svg x="688.0" y="378.0" width="22" height="22" stroke="#FF7A70" fill="#FF7A70" stroke-width="0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M12 5.99 19.53 19H4.47zM12 2 1 21h22z"></path><path d="M13 16h-2v2h2zM13 10h-2v5h2z"></path></svg>
+<text class="s" x="718.0" y="395.0" font-size="14" font-weight="700" fill="#FF7A70">Workflows stopped on 19 Oct 2026: migrate them to skills</text>
+</g>
+<rect x="0.5" y="0.5" width="1279" height="449" rx="30" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="330" viewBox="0 0 1280 330" role="img" aria-labelledby="title desc">
+<title id="title">Liquid Glass React libraries by browser engine, as reported</title>
+<desc id="desc">liquid-glass-react: full effect in Chrome, Safari not stated, open issues in Firefox (fallback and anchoring). liquid-glass-web-react: works in Chrome, Safari and Firefox.</desc>
+<defs>
+<style>.s{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif}.m{font-family:'SF Mono','Cascadia Code',Consolas,Menlo,'Liberation Mono',monospace}</style>
+<linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6F8FC"/><stop offset="1" stop-color="#E7EDF7"/></linearGradient>
+<filter id="blob" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="77"/></filter>
+<filter id="frost" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="20"/><feColorMatrix type="saturate" values="1.6"/></filter>
+<filter id="soft" x="-30%" y="-30%" width="160%" height="190%"><feGaussianBlur stdDeviation="13"/></filter>
+<linearGradient id="spec" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.6"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1.0"/><stop offset=".45" stop-color="#FFFFFF" stop-opacity="0.55"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.85"/></linearGradient>
+<linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9F5A"/><stop offset="1" stop-color="#D9621A"/></linearGradient>
+<radialGradient id="sphere" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".3" stop-color="#FFFFFF" stop-opacity=".28"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".06"/></radialGradient>
+<clipPath id="card"><rect x="0" y="0" width="1280" height="330" rx="30"/></clipPath>
+<g id="wall"><rect x="0" y="0" width="1280" height="330" fill="url(#base)"/><circle cx="154" cy="26" r="461" fill="#7FB8FF" fill-opacity="0.62" filter="url(#blob)"/><circle cx="614" cy="337" r="384" fill="#B9A8FF" fill-opacity="0.5" filter="url(#blob)"/><circle cx="1178" cy="290" r="435" fill="#FFB98A" fill-opacity="0.6" filter="url(#blob)"/><circle cx="998" cy="7" r="282" fill="#8FE3D2" fill-opacity="0.45" filter="url(#blob)"/></g>
+<clipPath id="clip1"><rect x="24.0" y="24.0" width="1232.0" height="282.0" rx="28"/></clipPath><clipPath id="clip2"><rect x="573.6" y="106.0" width="92.9" height="34.0" rx="17"/></clipPath><clipPath id="clip3"><rect x="830.5" y="106.0" width="78.9" height="34.0" rx="17"/></clipPath><clipPath id="clip4"><rect x="1076.7" y="106.0" width="86.7" height="34.0" rx="17"/></clipPath>
+</defs>
+<g clip-path="url(#card)"><use href="#wall" xlink:href="#wall"/>
+<rect x="30.0" y="36.0" width="1220.0" height="276.0" rx="28" fill="#172033" fill-opacity="0.16" filter="url(#soft)"/>
+<g clip-path="url(#clip1)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="24.0" y="24.0" width="1232.0" height="282.0" fill="#FFFFFF" fill-opacity="0.55"/>
+<rect x="24.0" y="24.0" width="1232.0" height="155.1" fill="url(#spec)"/>
+</g>
+<rect x="24.8" y="24.8" width="1230.5" height="280.5" rx="27.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<rect x="24.0" y="24.0" width="1232.0" height="282.0" rx="28" fill="none" stroke="#172033" stroke-opacity="0.1" stroke-width="1"/>
+<text class="s" x="64.0" y="74.0" font-size="24" font-weight="800" fill="#0E1626" letter-spacing="-0.3">React libraries, as reported</text>
+<text class="s" x="64.0" y="100.0" font-size="14" font-weight="500" fill="#5F6C80">Liquid Glass effect support by browser engine</text>
+<g clip-path="url(#clip2)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="573.6" y="106.0" width="92.9" height="34.0" fill="#FFFFFF" fill-opacity="0.55"/>
+<rect x="573.6" y="106.0" width="92.9" height="18.7" fill="url(#spec)"/>
+</g>
+<rect x="574.3" y="106.8" width="91.4" height="32.5" rx="16.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<rect x="573.6" y="106.0" width="92.9" height="34.0" rx="17" fill="none" stroke="#172033" stroke-opacity="0.1" stroke-width="1"/>
+<text class="s" x="620.0" y="128.0" font-size="14" font-weight="700" fill="#0E1626" text-anchor="middle">Chrome</text>
+<g clip-path="url(#clip3)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="830.5" y="106.0" width="78.9" height="34.0" fill="#FFFFFF" fill-opacity="0.55"/>
+<rect x="830.5" y="106.0" width="78.9" height="18.7" fill="url(#spec)"/>
+</g>
+<rect x="831.3" y="106.8" width="77.4" height="32.5" rx="16.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<rect x="830.5" y="106.0" width="78.9" height="34.0" rx="17" fill="none" stroke="#172033" stroke-opacity="0.1" stroke-width="1"/>
+<text class="s" x="870.0" y="128.0" font-size="14" font-weight="700" fill="#0E1626" text-anchor="middle">Safari</text>
+<g clip-path="url(#clip4)">
+<use href="#wall" xlink:href="#wall" filter="url(#frost)"/>
+<rect x="1076.7" y="106.0" width="86.7" height="34.0" fill="#FFFFFF" fill-opacity="0.55"/>
+<rect x="1076.7" y="106.0" width="86.7" height="18.7" fill="url(#spec)"/>
+</g>
+<rect x="1077.4" y="106.8" width="85.2" height="32.5" rx="16.25" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+<rect x="1076.7" y="106.0" width="86.7" height="34.0" rx="17" fill="none" stroke="#172033" stroke-opacity="0.1" stroke-width="1"/>
+<text class="s" x="1120.0" y="128.0" font-size="14" font-weight="700" fill="#0E1626" text-anchor="middle">Firefox</text>
+<line x1="64" y1="156" x2="1216" y2="156" stroke="#172033" stroke-opacity="0.08"/>
+<text class="m" x="64.0" y="186.0" font-size="17" font-weight="800" fill="#0E1626">liquid-glass-react</text>
+<text class="s" x="64.0" y="208.0" font-size="13" font-weight="600" fill="#5F6C80">MIT  ·  6.9k stars</text>
+<rect x="557.9" y="172" width="124.1" height="36" rx="18" fill="#34C759" fill-opacity="0.14"/>
+<svg x="569.9" y="179.0" width="22" height="22" stroke="#17733A" fill="#17733A" stroke-width="0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8z"></path></svg>
+<text class="s" x="597.9" y="196.0" font-size="14" font-weight="700" fill="#17733A">Full effect</text>
+<rect x="806.8" y="172" width="126.4" height="36" rx="18" fill="#8E8E93" fill-opacity="0.14"/>
+<svg x="818.8" y="179.0" width="22" height="22" stroke="#56616F" fill="#56616F" stroke-width="0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M7 11v2h10v-2zm5-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8"></path></svg>
+<text class="s" x="846.8" y="196.0" font-size="14" font-weight="700" fill="#56616F">Not stated</text>
+<rect x="1049.4" y="172" width="141.2" height="36" rx="18" fill="#FF9F0A" fill-opacity="0.14"/>
+<svg x="1061.4" y="179.0" width="22" height="22" stroke="#8F5200" fill="#8F5200" stroke-width="0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M12 5.99 19.53 19H4.47zM12 2 1 21h22z"></path><path d="M13 16h-2v2h2zM13 10h-2v5h2z"></path></svg>
+<text class="s" x="1089.4" y="196.0" font-size="14" font-weight="700" fill="#8F5200">Open issues</text>
+<line x1="64" y1="222" x2="1216" y2="222" stroke="#172033" stroke-opacity="0.08"/>
+<text class="m" x="64.0" y="252.0" font-size="17" font-weight="800" fill="#0E1626">liquid-glass-web-react</text>
+<text class="s" x="64.0" y="274.0" font-size="13" font-weight="600" fill="#5F6C80">86 stars  ·  young project</text>
+<rect x="569.7" y="238" width="100.5" height="36" rx="18" fill="#34C759" fill-opacity="0.14"/>
+<svg x="581.7" y="245.0" width="22" height="22" stroke="#17733A" fill="#17733A" stroke-width="0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8z"></path></svg>
+<text class="s" x="609.7" y="262.0" font-size="14" font-weight="700" fill="#17733A">Works</text>
+<rect x="819.7" y="238" width="100.5" height="36" rx="18" fill="#34C759" fill-opacity="0.14"/>
+<svg x="831.7" y="245.0" width="22" height="22" stroke="#17733A" fill="#17733A" stroke-width="0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8z"></path></svg>
+<text class="s" x="859.7" y="262.0" font-size="14" font-weight="700" fill="#17733A">Works</text>
+<rect x="1069.7" y="238" width="100.5" height="36" rx="18" fill="#34C759" fill-opacity="0.14"/>
+<svg x="1081.7" y="245.0" width="22" height="22" stroke="#17733A" fill="#17733A" stroke-width="0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="none" d="M0 0h24v24H0z"></path><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8z"></path></svg>
+<text class="s" x="1109.7" y="262.0" font-size="14" font-weight="700" fill="#17733A">Works</text>
+</g>
+<rect x="0.5" y="0.5" width="1279" height="329" rx="30" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1"/>
+<rect x="0" y="0" width="1280" height="330" rx="30" fill="none" stroke="#172033" stroke-opacity=".08"/>
+</svg>
