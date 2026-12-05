@@ -385,3 +385,68 @@ struct MultiMeetingReportTests {
         #expect(!report.contains("Private doubt about renewals"))
     }
 }
+
+@MainActor
+struct Wave789Tests {
+    private func makeMeeting() -> Meeting {
+        let meeting = Meeting(title: "Product sync")
+        meeting.segments.append(TranscriptSegment(speakerID: "s1", speaker: "Maya", text: "Pricing floor discussion", startMs: 0, endMs: 30_000, meeting: meeting))
+        meeting.segments.append(TranscriptSegment(speakerID: "s1", speaker: "Maya", text: "Second long statement about pricing and renewals", startMs: 60_000, endMs: 90_000, meeting: meeting))
+        meeting.segments.append(TranscriptSegment(speakerID: "s2", speaker: "You", text: "Agreed", startMs: 120_000, endMs: 135_000, meeting: meeting))
+        meeting.notes.append(NoteSection(heading: "Action items", text: "• You — send the revised table\n• Legal — approve the ladder", order: 0, meeting: meeting))
+        meeting.notes.append(NoteSection(heading: "My thoughts", text: "Private observation", order: 1, isPersonal: true, meeting: meeting))
+        return meeting
+    }
+
+    // APP13-F002: talk-time shares come from the transcript, ordered by share.
+    @Test func talkTimeSharesComputeAndOrder() {
+        let shares = AppModel.talkTimeShares(makeMeeting())
+        #expect(shares.count == 2)
+        #expect(shares.first?.name == "Maya")
+        #expect(shares.first!.percent > shares.last!.percent)
+        #expect(shares.allSatisfy { $0.percent >= 0 && $0.percent <= 100 })
+    }
+
+    // APP13-F002: owners parsed from "Owner — task" bullets; personal excluded.
+    @Test func actionOwnersParseAndExcludePersonal() {
+        let owners = AppModel.actionOwners(makeMeeting())
+        #expect(owners.count == 2)
+        #expect(owners.contains { $0.owner == "You" && $0.task == "send the revised table" })
+        #expect(owners.contains { $0.owner == "Legal" })
+    }
+
+    // APP07-F051: preview states safeguards; Local Only is optional.
+    @Test func migrationPreviewStatesSafeguards() {
+        let local = AppModel.migrationPreview(source: "Otter", includeTranscripts: true, includeTags: false, localOnly: true)
+        #expect(local.contains("meetings & notes, full transcripts"))
+        #expect(local.contains("Local Only"))
+        #expect(local.contains("Duplicate-safe"))
+        #expect(local.contains("source label"))
+        #expect(local.contains("Private by default"))
+
+        let cloud = AppModel.migrationPreview(source: "Granola", includeTranscripts: false, includeTags: true, localOnly: false)
+        #expect(cloud.contains("tags & folders"))
+        #expect(!cloud.contains("Local Only"))
+        #expect(!cloud.contains("full transcripts"))
+    }
+
+    // APP10-F003: slots respect minimum notice and working hours.
+    @Test func bookingSlotRules() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC")!
+        let now = calendar.date(from: DateComponents(year: 2025, month: 6, day: 2, hour: 10))!
+
+        let noon = calendar.date(from: DateComponents(year: 2025, month: 6, day: 2, hour: 12))!
+        #expect(AppModel.isBookable(noon, now: now, minNoticeMinutes: 120, workingHours: 9...18, calendar: calendar))
+
+        let late = calendar.date(from: DateComponents(year: 2025, month: 6, day: 2, hour: 20))!
+        #expect(!AppModel.isBookable(late, now: now, minNoticeMinutes: 120, workingHours: 9...18, calendar: calendar))
+
+        let soon = calendar.date(from: DateComponents(year: 2025, month: 6, day: 2, hour: 11))!
+        #expect(!AppModel.isBookable(soon, now: now, minNoticeMinutes: 120, workingHours: 9...18, calendar: calendar))
+
+        let slots = AppModel.bookingSlots(from: now, days: 3, hours: [13, 9, 10], calendar: calendar)
+        #expect(slots.count == 9)
+        #expect(slots == slots.sorted())
+    }
+}

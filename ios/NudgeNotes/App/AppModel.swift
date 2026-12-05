@@ -273,6 +273,84 @@ final class AppModel: ObservableObject {
         return lines.joined(separator: "\n")
     }
 
+    // MARK: Infographics (APP13-F002)
+
+    /// APP13-F002: talk-time shares per speaker, computed on device from the
+    /// transcript. Percentages are rounded like the prototype, so the total
+    /// may drift slightly from 100.
+    static func talkTimeShares(_ meeting: Meeting) -> [(name: String, percent: Int)] {
+        var bySpeaker: [String: Int] = [:]
+        for segment in meeting.sortedSegments {
+            bySpeaker[segment.speaker, default: 0] += segment.text.count
+        }
+        let total = bySpeaker.values.reduce(0, +)
+        guard total > 0 else { return [] }
+        return bySpeaker
+            .map { (name: $0.key, percent: Int((Double($0.value) / Double(total) * 100).rounded())) }
+            .sorted { $0.percent > $1.percent }
+    }
+
+    /// APP13-F002: owners parsed from "Owner — task" action bullets.
+    static func actionOwners(_ meeting: Meeting) -> [(owner: String, task: String)] {
+        let actionNotes = meeting.sortedNotes.filter { !$0.isPersonal && $0.heading.lowercased() == "action items" }
+        var owners: [(owner: String, task: String)] = []
+        for note in actionNotes {
+            for raw in note.text.split(separator: "\n") {
+                var text = String(raw).trimmingCharacters(in: .whitespaces)
+                if text.hasPrefix("\u{2022}") {
+                    text = String(text.dropFirst()).trimmingCharacters(in: .whitespaces)
+                }
+                guard !text.isEmpty else { continue }
+                if let range = text.range(of: " — ") {
+                    owners.append((String(text[..<range.lowerBound]).trimmingCharacters(in: .whitespaces),
+                                   String(text[range.upperBound...]).trimmingCharacters(in: .whitespaces)))
+                } else {
+                    owners.append(("Unassigned", text))
+                }
+            }
+        }
+        return owners
+    }
+
+    // MARK: Migration Studio (APP07-F051)
+
+    /// APP07-F051: import plan preview. Otter and Granola export files first;
+    /// imports are private by default, duplicate-safe and resumable, and every
+    /// imported meeting keeps its source label.
+    static func migrationPreview(source: String, includeTranscripts: Bool, includeTags: Bool, localOnly: Bool) -> String {
+        var items = ["meetings & notes"]
+        if includeTranscripts { items.append("full transcripts") }
+        if includeTags { items.append("tags & folders") }
+        let privacy = localOnly ? " Local Only — nothing leaves the device." : ""
+        return "Importing \(items.joined(separator: ", ")) from \(source). Private by default.\(privacy) " +
+            "Duplicate-safe and resumable; every imported meeting keeps its source label (APP07-F051)."
+    }
+
+    // MARK: Scheduler and booking (APP10-F003)
+
+    /// APP10-F003: a slot is bookable when it respects the minimum notice and
+    /// falls inside working hours. Invitees see free/busy only, never contents.
+    static func isBookable(_ slot: Date, now: Date, minNoticeMinutes: Int, workingHours: ClosedRange<Int>, calendar: Calendar = .current) -> Bool {
+        guard slot.timeIntervalSince(now) >= TimeInterval(minNoticeMinutes * 60) else { return false }
+        return workingHours.contains(calendar.component(.hour, from: slot))
+    }
+
+    /// APP10-F003: candidate slots for the next N days inside working hours.
+    static func bookingSlots(from now: Date, days: Int, hours: [Int], calendar: Calendar = .current) -> [Date] {
+        var slots: [Date] = []
+        for offset in 0..<max(0, days) {
+            let day = calendar.date(byAdding: .day, value: offset, to: calendar.startOfDay(for: now))
+            for hour in hours.sorted() {
+                var components = calendar.dateComponents([.year, .month, .day], from: day)
+                components.hour = hour
+                if let slot = calendar.date(from: components) {
+                    slots.append(slot)
+                }
+            }
+        }
+        return slots
+    }
+
     // MARK: Team Chat and NanoBots (UF-02 R1 core)
 
     /// NanoBots respond only in DMs or when @mentioned in groups (UF-02).

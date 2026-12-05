@@ -108,6 +108,11 @@ struct SettingsView: View {
 
     private var dataSection: some View {
         Section("Data") {
+            NavigationLink {
+                MigrationStudioView()
+            } label: {
+                Label("Migration Studio", systemImage: "tray.and.arrow.down.fill")
+            }
             Button("Load sample meeting") {
                 model.seedSampleData(context: context)
                 sampleLoaded = true

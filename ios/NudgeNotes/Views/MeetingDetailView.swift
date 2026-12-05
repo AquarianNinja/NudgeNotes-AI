@@ -69,7 +69,7 @@ struct MeetingDetailView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 toolbarMenu(meeting)
-                mindNoteLink(meeting)
+                noteToolsLink(meeting)
             }
             .sheet(isPresented: $showExport) { ExportSheet(meeting: meeting) }
             .sheet(isPresented: $showShare) { ShareSheetView(meeting: meeting) }
@@ -140,13 +140,18 @@ struct MeetingDetailView: View {
         }
     }
 
-    // UF-01: MindNote entry for this meeting's notes.
-    private func mindNoteLink(_ meeting: Meeting) -> some ToolbarContent {
-        ToolbarItem(placement: .primaryAction) {
+    // UF-01 / APP13-F002: MindNote and Infographics entries for this meeting.
+    private func noteToolsLink(_ meeting: Meeting) -> some ToolbarContent {
+        ToolbarItemGroup(placement: .primaryAction) {
             NavigationLink {
                 MindNoteView(meeting: meeting)
             } label: {
                 Label("MindNote", systemImage: "map")
+            }
+            NavigationLink {
+                InfographicsView(meeting: meeting)
+            } label: {
+                Label("Infographics", systemImage: "chart.pie")
             }
         }
     }

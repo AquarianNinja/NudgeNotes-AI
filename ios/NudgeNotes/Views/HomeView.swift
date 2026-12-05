@@ -20,6 +20,7 @@ struct HomeView: View {
                         NavigationLink(value: HomeDestination.record) { quickAction("mic.fill", "Record") }
                         NavigationLink(value: HomeDestination.importFiles) { quickAction("square.and.arrow.down", "Import") }
                         NavigationLink(value: HomeDestination.search) { quickAction("magnifyingglass", "Search") }
+                        NavigationLink(value: HomeDestination.scheduler) { quickAction("calendar.badge.plus", "Book") }
                     }
                     .buttonStyle(.plain)
                     .listRowInsets(EdgeInsets(top: 8, leading: 12, bottom: 8, trailing: 12))
@@ -107,6 +108,7 @@ struct HomeView: View {
                 case .importFiles: ImportView()
                 case .search: SearchView()
                 case .processing: ProcessingCenterView()
+                case .scheduler: SchedulerView()
                 }
             }
         }
@@ -128,7 +130,7 @@ struct HomeView: View {
 }
 
 enum HomeDestination: Hashable {
-    case record, importFiles, search, processing
+    case record, importFiles, search, processing, scheduler
 }
 
 struct MeetingRow: View {
