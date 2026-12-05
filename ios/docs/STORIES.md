@@ -239,3 +239,20 @@ Acceptance:
 - [self] Approving from a thread clears the proposal from the activity feed.
 - [unit] Feed is audience-filtered: personal note content never appears in activity rows.
 Status: doing
+
+Swift parity note: ChatActivity UI exists in TeamChat flows via the prototype;
+Swift feeds live in ChatDetailView/TeamChatView until a dedicated activity
+page lands. Status: doing
+
+### S-036 Multi-meeting Reports (APP12-F001)
+Acceptance:
+- [snap] Meetings topbar opens Reports; finished meetings are multi-selectable, not-ready meetings are shown but locked.
+- [snap] Generating with two or more meetings produces a combined report: per-meeting summaries plus action items grouped by owner with their source meeting.
+- [unit] `multiMeetingReport` excludes personal note sections (My Thoughts) and includes the honesty footer (APP12-F001).
+- [unit] Changing the selection clears any stale generated report.
+Status: doing
+
+Swift parity note (waves 4-6): `MindNoteView`, `ReportsView`, `Meeting.pins`,
+`AppModel.mindNoteBranches` and `AppModel.multiMeetingReport` are implemented
+with Swift Testing coverage; S-034/S-035/S-036 stay "doing" until a Mac
+`./build.sh build && ./build.sh test && ./build.sh snap` pass.

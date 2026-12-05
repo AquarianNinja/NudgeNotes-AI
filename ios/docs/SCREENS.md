@@ -42,10 +42,12 @@ through `./build.sh snap`. Feature IDs are from the master decisions file.
 - NanoBot picker and NanoBot hub (custom name ≤ 50 chars, budget label) — UF-02, APP02-F005
 
 ## Dropped from the web app (per master decisions, "Later" or platform)
-Team Chat R1 core (UF-02) ships as pages 13–14. Still out: MindNote (UF-01),
-Infographics (APP13-F002), Multi-meeting reports (APP12-F001), Migration
-Studio (APP07-F051), scheduler and booking (APP10-F003), bots (APP02-F002+)
+Team Chat R1 core (UF-02) ships as pages 13–14, with MindNote (UF-01) as page 15,
+Chat Activity as page 16 and Multi-meeting Reports (APP12-F001) as page 17.
+Still out: Infographics (APP13-F002), Migration Studio (APP07-F051),
+scheduler and booking (APP10-F003), and bots beyond the R1 set (APP02-F002+)
 are R1 elsewhere but not on the phone UI in this wave. Team workspaces and
 channels are team-release (UF-02 later parts).
 | 15 | MindNote (wave 4)      | UF-01, UF-01.1, UF-01.2                                                          | Branches from notes, pins, discussion evolution           |
 | 16 | Chat Activity (wave 5) | UF-02, X-05, APP01-F052                                                          | Proposals, invitations, unread, latest; jump to thread    |
+| 17 | Multi-meeting Reports (wave 6) | APP12-F001                                                              | Multi-select finished meetings, combined report, actions grouped by owner |
