@@ -234,6 +234,7 @@ Explore the engineering toolkit, specialist AI agents, premium UI/UX design syst
 | :--- | :--- |
 | [Agentic Development Guide](docs/Agentic-Development-Guide.md) | 41 GitHub repositories, installation instructions, engineering workflows and security recommendations for Claude Code and Google Antigravity. |
 | [Advanced Developer Resources](docs/Advanced-Developer-Resources.md) | Advanced research covering 28 assessed repositories, 55 specialist tools, 8 development phases, installation commands, compatibility assessments and 118 research references. |
+| [Agentic Resources](Agentic%20Resources.md) | Curated agentic AI resources, specialist agents, development tools, integrations and intelligent automation workflows. |
 
 ### Premium Github Repos
 
