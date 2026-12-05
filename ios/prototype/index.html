@@ -521,7 +521,7 @@ function closePanel(){$('#swipePanel').classList.remove('open');$('#swipebg').cl
 function panelGo(t){closePanel();setTab(t);}
 const PAGES={home:renderHome,library:renderLibrary,record:renderRecord,actions:renderActions,diary:renderDiary,settings:renderSettings,
  detail:renderDetail,processing:renderProcessing,recovery:renderRecovery,search:renderSearch,import:renderImport,
- chat:renderChat,thread:renderThread,mindnote:renderMindNote};
+ chat:renderChat,thread:renderThread,mindnote:renderMindNote,chatactivity:renderChatActivity};
 const BOTS=[
  ['KnowledgeBot','Answers from your library','Retrieval and Answer service'],
  ['SummaryBot','Summarises threads and meetings','Drafting service'],
@@ -994,7 +994,7 @@ function renderChat(){
  let inv=state.invitations.filter(i=>i.status==='Pending');
  let proposals=[];
  state.chats.forEach(c=>c.messages.forEach(m=>{if(m.proposal==='waiting')proposals.push({c:c,m:m});}));
- let h=topbar('Team Chat','home');
+ let h=topbar('Team Chat','home','<button class="chip" onclick="go(\'chatactivity\')">◈ Activity centre</button>');
  if(inv.length||proposals.length){
   h+='<h2 class="sect">Activity</h2>';
   inv.forEach(i=>h+='<div class="card"><div class="row"><span>✉</span><div class="grow"><div class="tt sm">Invitation to '+esc(i.email)+'</div><div class="sub">Waiting for a response</div></div>'+badge('Pending','warn')+'</div></div>');
@@ -1011,6 +1011,26 @@ function renderChat(){
    '<div class="list-empty">No '+g[1].toLowerCase()+' yet.</div>';
  });
  h+='<div class="chiprow" style="margin-top:8px"><button class="chip" onclick="openNewChat()">＋ New chat</button><button class="chip" onclick="openBotHub()">✦ NanoBots</button></div>';
+ $('#screen').innerHTML=h;
+}
+function actCard(icon,title,sub,badgeText,badgeTone,onclick){
+ return '<div class="card'+(onclick?' tap" onclick="'+onclick:'')+'"><div class="row"><span>'+icon+'</span><div class="grow"><div class="tt sm">'+esc(title)+'</div><div class="sub">'+esc(sub)+'</div></div>'+(badgeText?badge(badgeText,badgeTone):'')+'</div></div>';
+}
+function renderChatActivity(){
+ let h=topbar('Chat Activity','chat');
+ const proposals=[];
+ state.chats.forEach(c=>c.messages.forEach(m=>{if(m.proposal==='waiting')proposals.push({c:c,m:m});}));
+ const inv=state.invitations.filter(i=>i.status==='Pending');
+ const unread=state.chats.filter(c=>c.unread);
+ h+='<h2 class="sect">Needs you</h2>';
+ h+=proposals.length?proposals.map(p=>actCard('✦',p.m.name+' proposal in '+p.c.title,p.m.text,'Awaiting approval','warn',"chatGo('"+p.c.id+"')")).join(''):'<div class="list-empty">No bot proposals waiting.</div>';
+ h+='<h2 class="sect">Invitations (X-05)</h2>';
+ h+=inv.length?inv.map(i=>actCard('✉','Invitation to '+esc(i.email),'Waiting for a response · email connection','Pending','warn',null)).join(''):'<div class="list-empty">No pending invitations.</div>';
+ h+='<h2 class="sect">Unread</h2>';
+ h+=unread.length?unread.map(c=>actCard('●',c.title,chatSubtitle(c),c.unread+' new','acc',"chatGo('"+c.id+"')")).join(''):'<div class="list-empty">Everything read.</div>';
+ h+='<h2 class="sect">Latest messages</h2>';
+ h+=state.chats.map(c=>{const last=c.messages[c.messages.length-1];return last?actCard(c.kind==='room'?'◉':c.kind==='group'?'👥':'👤',c.title,chatSubtitle(c),null,null,"chatGo('"+c.id+"')"):'';}).join('')||'<div class="list-empty">No conversations yet.</div>';
+ h+='<div class="sub" style="text-align:center; margin-top:14px">Summary-only sharing · @mention or DM for bots (UF-02)</div>';
  $('#screen').innerHTML=h;
 }
 function chatSubtitle(c){
