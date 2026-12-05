@@ -331,6 +331,17 @@ body:not(.dark) .toast{background:rgba(12,26,30,.92)}
 .empty .ett{font-size:15px; font-weight:700; color:var(--ink); margin-bottom:4px}
 .empty .esb{font-size:12.5px; line-height:1.5; margin-bottom:14px}
 .page-enter{animation:pagein var(--dur-ui) var(--ease)}
+.mn-root{text-align:center; padding:18px 12px 6px}
+.mn-core{display:inline-block; background:var(--acc); color:#fff; font-weight:700; font-size:14px; padding:10px 18px; border-radius:var(--r-xl); box-shadow:0 6px 18px var(--glow-soft)}
+.mn-node{border-left:3px solid var(--accsoft)}
+.mn-node.pinned{border-left-color:var(--acc)}
+.pinbtn{border:0; background:none; font-size:16px; cursor:pointer; padding:4px 6px; border-radius:var(--r-sm); opacity:.55}
+.pinbtn.on{opacity:1; background:var(--accsoft)}
+.mn-b{font-size:12.5px; color:var(--ink2); line-height:1.5; padding:5px 0 0 2px; text-wrap:pretty}
+.evo{display:flex; flex-direction:column}
+.evo-step{display:flex; gap:10px; padding:8px 0; align-items:flex-start}
+.evo-dot{width:9px; height:9px; flex:0 0 9px; border-radius:50%; background:var(--acc); margin-top:5px; box-shadow:0 0 0 3px var(--accsoft)}
+.evo-at{color:var(--mut); font-weight:600; font-size:11px}
 @keyframes pagein{from{opacity:0; transform:translateY(8px)}to{opacity:1; transform:none}}
 :focus-visible{outline:2px solid var(--acc); outline-offset:2px; border-radius:var(--r-xs)}
 @media (prefers-reduced-motion: reduce){*{animation:none!important; transition:none!important}}
@@ -401,7 +412,7 @@ function freshState(){return{
   {id:'d2',text:'Ask Tom for the renewal quote list before Friday.',cat:'Follow-up',fav:false,when:'Today 09:52'}
  ],
  meetings:[
-  {id:'m1',title:'Product sync — q3 pricing',source:'recorded',titleSource:'you',
+  {id:'m1',pins:[],title:'Product sync — q3 pricing',source:'recorded',titleSource:'you',
    proc:'done',procTone:'ok',upload:'synced',uploadTone:'ok',pct:100,eta:'',
    date:'Today · 09:12',dur:'24 min',state:'notes',discarded:false,
    badges:['Consent confirmed','On-device draft'],
@@ -411,15 +422,15 @@ function freshState(){return{
     {t:'Action items',b:'• You — send revised pricing table by Friday\n• Legal — approve discount ladder'},
     {t:'My thoughts',b:'Maya seemed softer on renewals than expected.',personal:true}],
    segments:[
-    {spid:'s1',who:'Maya',text:'Okay, so the q3 pricing table — the floor is what I want to nail down today.',edited:false},
-    {spid:'s2',who:'You',text:'Agreed. I think we hold the fencepost floor at twelve percent and trade service level instead.',edited:false},
-    {spid:'s3',who:'Maya',text:'That works for me. Can you send the revised table by Friday?',edited:false},
-    {spid:'s4',who:'Tom',text:'How does this affect the enterprise renewals already quoted?',edited:false}],
+    {spid:'s1',at:'09:14',who:'Maya',text:'Okay, so the q3 pricing table — the floor is what I want to nail down today.',edited:false},
+    {spid:'s2',at:'09:21',who:'You',text:'Agreed. I think we hold the fencepost floor at twelve percent and trade service level instead.',edited:false},
+    {spid:'s3',at:'09:26',who:'Maya',text:'That works for me. Can you send the revised table by Friday?',edited:false},
+    {spid:'s4',at:'09:33',who:'Tom',text:'How does this affect the enterprise renewals already quoted?',edited:false}],
    bookmarks:[{at:'09:14',label:'Maya: pricing floor'}],
    thoughts:[{text:'Maya went quiet on renewals — follow up 1:1.',cat:'Observation',fav:false}],
    versions:[{id:1,label:'On-device draft',when:'Today 09:41'},{id:2,label:'Cloud pass',when:'Today 09:58'}],
    activeVersion:2,photos:[{label:'Whiteboard — pricing ladder',when:'09:20'}]},
-  {id:'m2',title:'Board call — platform review',source:'recorded',titleSource:'ai',
+  {id:'m2',pins:[],title:'Board call — platform review',source:'recorded',titleSource:'ai',
    proc:'processing',procTone:'warn',upload:'pending',uploadTone:'info',pct:62,eta:'~2 min left',
    date:'Today · 11:02',dur:'41 min',state:'processing',discarded:false,
    badges:['Generating notes'],notes:[],segments:[
@@ -510,7 +521,7 @@ function closePanel(){$('#swipePanel').classList.remove('open');$('#swipebg').cl
 function panelGo(t){closePanel();setTab(t);}
 const PAGES={home:renderHome,library:renderLibrary,record:renderRecord,actions:renderActions,diary:renderDiary,settings:renderSettings,
  detail:renderDetail,processing:renderProcessing,recovery:renderRecovery,search:renderSearch,import:renderImport,
- chat:renderChat,thread:renderThread};
+ chat:renderChat,thread:renderThread,mindnote:renderMindNote};
 const BOTS=[
  ['KnowledgeBot','Answers from your library','Retrieval and Answer service'],
  ['SummaryBot','Summarises threads and meetings','Drafting service'],
@@ -536,14 +547,45 @@ function emptyState(icon,title,sub,action){
  return '<div class="empty"><div class="eic">'+icon+'</div><div class="ett">'+esc(title)+'</div><div class="esb">'+esc(sub)+'</div>'+(action||'')+'</div>';
 }
 setInterval(()=>{const el=document.getElementById('sbTime');if(el)el.textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});},15000);
-function topbar(title,backTo,trailing){
- return '<div class="topbar"><button class="bk" aria-label="Back" title="Back" onclick="go(\''+(backTo||'home')+'\')">‹</button><h1>'+esc(title)+'</h1>'+(trailing?'<div class="trail">'+trailing+'</div>':'')+'</div>';
+function topbar(title,backTo,trailing,backArg){
+ const back = backTo ? "go('"+backTo+"'"+(backArg?",'"+backArg+"'":"")+")" : "go('home')";
+ return '<div class="topbar"><button class="bk" aria-label="Back" title="Back" onclick="'+back+'">‹</button><h1>'+esc(title)+'</h1>'+(trailing?'<div class="trail">'+trailing+'</div>':'')+'</div>';
 }
 function meetingCard(m){
  return '<div class="card tap" onclick="go(\'detail\',\''+m.id+'\')"><div class="row"><span style="font-size:18px">'+srcIcon(m.source)+'</span>'+
   '<div class="grow"><div class="tt">'+esc(m.title)+'</div><div class="sub">'+esc(m.date)+' · '+esc(m.dur)+'</div></div>'+
   badge(m.proc==='done'?'Ready':m.proc==='processing'?'Processing':m.proc==='failed'?'Failed':m.proc==='waiting'?'Waiting':'—',m.procTone)+'</div>'+
   (m.pct<100&&m.pct>0?progress(m.pct,m.eta):'')+'</div>';
+}
+function togglePin(mid,idx){
+ const m=state.meetings.find(x=>x.id===mid);if(!m)return;
+ m.pins=m.pins||[];
+ const i=m.pins.indexOf(idx);
+ if(i>=0)m.pins.splice(i,1);else m.pins.push(idx);
+ haptic();render();toast(i>=0?'Pin removed':'Pinned to top (UF-01.1)');
+}
+function renderMindNote(){
+ const m=state.meetings.find(x=>x.id===view.mid);
+ if(!m){go('library');return;}
+ let h=topbar('MindNote','detail',null,m.id);
+ const branches=(m.notes||[]).filter(n=>!n.personal).map((n,i)=>({i,title:n.t,bullets:n.b.split('\n').filter(Boolean)}));
+ const pins=m.pins||[];
+ branches.sort((a,b)=>(pins.includes(b.i)-pins.includes(a.i)));
+ h+='<div class="mn-root"><span class="mn-core">'+esc(m.title)+'</span><div class="sub">Mind map generated on device · personal notes never included (UF-01)</div></div>';
+ h+='<h2 class="sect">Branches</h2><div class="mn-wrap">';
+ branches.forEach(br=>{
+  const pinned=pins.includes(br.i);
+  h+='<div class="card mn-node'+(pinned?' pinned':'')+'"><div class="row"><div class="grow"><div class="tt">'+esc(br.title)+'</div></div>'
+   +'<button class="pinbtn'+(pinned?' on':'')+'" aria-label="'+(pinned?'Unpin':'Pin')+' branch" onclick="togglePin(\''+m.id+'\','+br.i+')">'+(pinned?'📌':'📍')+'</button></div>'
+   +br.bullets.map(b=>'<div class="mn-b">'+esc(b.replace(/^\u2022\s*/,''))+'</div>').join('')+'</div>';
+ });
+ h+='</div>';
+ h+='<h2 class="sect">Discussion evolution (UF-01.2)</h2><div class="card"><div class="evo">';
+ (m.segments||[]).forEach(s=>{
+  h+='<div class="evo-step"><span class="evo-dot"></span><div class="grow"><div class="tt sm">'+esc(s.who)+(s.at?' <span class="evo-at">'+esc(s.at)+'</span>':'')+'</div><div class="sub">'+esc(s.text)+'</div></div></div>';
+ });
+ h+='</div></div>';
+ $('#screen').innerHTML=h;
 }
 function renderHome(){
  let att=state.actions.filter(needsAttention);
@@ -696,7 +738,7 @@ function renderDetail(){
  }
  if(m.bookmarks.length)h+='<h2 class="sect">Bookmarks</h2><div class="card">'+m.bookmarks.map(b=>'<div class="row"><span>🔖</span><div class="grow"><div class="tt" style="font-size:13px">'+esc(b.label)+'</div></div><span class="badge b-mut">'+esc(b.at)+'</span></div>').join('')+'</div>';
  if(m.photos.length)h+='<h2 class="sect">Photo moments</h2>'+m.photos.map(p=>'<div class="photo-card"><div class="ph"></div><div class="grow"><div class="tt" style="font-size:13px">'+esc(p.label)+'</div><div class="sub">'+esc(p.when)+'</div></div></div>').join('');
- h+='<h2 class="sect">Actions</h2><div class="card"><button class="btn sec sm" onclick="setTab(\'actions\')">Open Action Center</button></div>';
+ h+='<h2 class="sect">Actions</h2><div class="card"><button class="btn sec sm" onclick="setTab(\'actions\')">Open Action Center</button><div style="height:8px"></div><button class="btn sec sm" onclick="go(\'mindnote\',\''+view.mid+'\')">Open MindNote (UF-01)</button></div>';
  h+='<div style="height:14px"></div><button class="btn dan" onclick="openDiscard()">Discard…</button>';
  h+='<div class="sub" style="text-align:center;margin-top:12px">Discarded meetings stay recoverable until deleted.</div>';
  $('#screen').innerHTML=h;
