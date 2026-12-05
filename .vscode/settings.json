@@ -3,7 +3,5 @@
         "default": true,
         "mainThreadWebview-markdown.preview": true,
         "workbench.input.interactive": true
-    },
-    "git.useIntegratedAskPass": false,
-    "git.terminalAuthentication": false
+    }
 }
