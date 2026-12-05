@@ -47,12 +47,14 @@ SwiftUI mirrors them in `Theme.swift` (`Theme`, `Grid`, `Radius`, `Motion`).
 `ios/prototype/index.html` is a self-contained, no-dependency preview of the
 same screens (4 tabs — Home, Meetings, Studio, Settings — plus a left vertical
 bar with Action Center, Team Chat and Diary that expands into a swipe-out More
-panel, and pushed Processing, Recovery, Search, Import, MindNote (UF-01) and
-Chat Activity (UF-02) pages. The default look follows the Spokenly iOS app:
-light, inset grouped cards, iOS blue accent; dark mode stays one toggle away) that runs in
-any browser — useful for reviewing flows without a Mac. It renders inside an
-iPhone shell (Dynamic Island, status bar, home indicator) using the design
-tokens above.
+panel, and pushed Processing, Recovery, Search, Import, MindNote (UF-01),
+Chat Activity (UF-02), Reports (APP12-F001), Infographics (APP13-F002),
+Migration Studio (APP07-F051) and Scheduler (APP10-F003) pages. The default
+look is an award-pass **liquid glass dark gradient** theme — aurora glows,
+translucent blurred surfaces, specular card edges and an iOS-blue gradient
+accent; a light theme stays one toggle away) that runs in any browser —
+useful for reviewing flows without a Mac. It renders inside an iPhone shell
+(Dynamic Island, status bar, home indicator) using the design tokens above.
 
 ## What version one does
 

@@ -5,18 +5,26 @@ SwiftUI (`ios/NudgeNotes/UI/Theme.swift`). Screens use tokens, never raw
 values. A change in one place changes the whole app. Following the BAMA
 `design-system` skill.
 
-**Dark-first.** The default surface stack is layered near-black
-(`--bg #05080a` → `--card #0f181d` → `--elev`) with a Spokenly-style iOS blue accent (`#0a84ff` dark / `#0a6cd6` light)
-(`--acc #2fd4c4`) used sparingly: the record affordance, one primary button
-per view, selection, and one hero element. Glass surfaces (tab bar, sheets,
-toasts) blur the content behind them. A light preview theme exists via the
-`body:not(.dark)` token block — same tokens, tuned values.
+**Liquid glass, dark gradient — dark is the default.** The app sits on an
+aurora gradient field (layered radial glows in iOS blue, indigo and teal over
+near-black `#04070a–#060b12`) and every surface is translucent liquid glass:
+cards, tab bar, rail, panel, sheet and toast use `backdrop-filter` blur +
+saturate, a 1px white hairline, an inset top highlight and a specular top
+edge on cards. The accent is a Spokenly-style iOS blue gradient
+(`#0a84ff → #64d2ff`) used sparingly: the record affordance, one primary
+button per view, selection, and one hero element; the hero title renders as
+gradient text. A light preview theme exists via the `body:not(.dark)` token
+block — same tokens, solid tuned surfaces. `scripts/ui_checks.py --strict`
+gates the theme: dark default, backdrop-filter on card/tabbar/lrail/hero, and
+the aurora gradient field.
 
 ## Accent (`--acc`, `--accd`, `--accsoft`, `Theme.accent`)
 
-The iOS blue accent is the only brand color (Spokenly-style identity); dark theme uses `#0a84ff`, light `#0a6cd6`. Use it for: the record affordance,
-primary buttons (one per view), selection, active tab, links, and one hero
-element. Keep it off body text and most surfaces.
+The iOS blue accent is the only brand color; dark theme renders it as a
+diagonal gradient `#0a84ff → #2f9bff → #64d2ff`, light theme stays solid
+`#0a6cd6`. Use it for: the record affordance, primary buttons (one per
+view), selection, active tab, links, and one hero element. Keep it off body
+text and most surfaces.
 
 ## Surfaces
 

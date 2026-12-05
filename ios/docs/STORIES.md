@@ -252,7 +252,32 @@ Acceptance:
 - [unit] Changing the selection clears any stale generated report.
 Status: doing
 
-Swift parity note (waves 4-6): `MindNoteView`, `ReportsView`, `Meeting.pins`,
-`AppModel.mindNoteBranches` and `AppModel.multiMeetingReport` are implemented
-with Swift Testing coverage; S-034/S-035/S-036 stay "doing" until a Mac
+Swift parity note (waves 4-9): `MindNoteView`, `ReportsView`,
+`InfographicsView`, `MigrationStudioView`, `SchedulerView`, `Meeting.pins`,
+`AppModel.mindNoteBranches`, `multiMeetingReport`, `talkTimeShares`,
+`actionOwners`, `migrationPreview`, `isBookable` and `bookingSlots` are
+implemented with Swift Testing coverage; S-034–S-039 stay "doing" until a Mac
 `./build.sh build && ./build.sh test && ./build.sh snap` pass.
+
+### S-037 Infographics from meetings (APP13-F002)
+Acceptance:
+- [snap] Meeting detail opens a one-page visual: at-a-glance tiles, talk-time split per speaker, timeline and owner cards.
+- [snap] Meetings without a transcript show graceful empty states, never guessed numbers.
+- [unit] `talkTimeShares` derives shares from the transcript and orders them; `actionOwners` excludes personal sections.
+- [self] Export path is APP01-F023; personal thoughts never appear on the one-pager.
+Status: doing
+
+### S-038 Migration Studio (APP07-F051)
+Acceptance:
+- [snap] Otter and Granola are the first sources; data-type selection and privacy options are explicit.
+- [snap] Preview states the plan: private by default, duplicate-safe, resumable, source labels kept.
+- [unit] `migrationPreview` names the safeguards; Local Only wording appears only when enabled.
+Status: doing
+
+### S-039 Scheduler and booking links (APP10-F003)
+Acceptance:
+- [snap] Booking link card shows free/busy only, daily limit and spam protection; personal video link is the default with Zoom/Meet/Teams auto-create.
+- [snap] Slot grid honours busy marks; advanced rules shown (working hours, buffer, minimum notice).
+- [unit] `isBookable` enforces minimum notice + working hours; `bookingSlots` returns sorted slots for N days.
+- [self] A hold can carry the recording notice (APP07-F052) and bot marking with consent (APP02-F002).
+Status: doing
