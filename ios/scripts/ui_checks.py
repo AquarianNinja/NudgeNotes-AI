@@ -60,7 +60,7 @@ def main():
 
     print("\n== WCAG contrast (light preview theme) ==")
     light_pairs = [("--ink", "--card", 4.5), ("--mut", "--card", 4.5),
-                   ("--faint", "--card", 4.5)]
+                   ("--faint", "--card", 4.5), ("--acc", "--card", 4.5)]
     for fg, bg, need in light_pairs:
         f = token(css, fg, "light")
         r = cr(f, "#ffffff")
