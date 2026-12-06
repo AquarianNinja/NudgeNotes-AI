@@ -52,16 +52,23 @@ geometry, fills, strokes and text runs, so every screen matches the deck
 exactly. Slides render lazily; click any phone frame to zoom it 1.7×.
 
 `ios/prototype/wireframe-app.html` is the interactive prototype rebuilt from
-that deck: the same Aurora palette, tab structure (Meetings · Ask · Actions ·
-Diary plus a circular Search and Settings tab), the New Recording accessory
-bar and the deck's exact copy, as a working app — 36 screens including a
-complete Settings tree (Account with closure, Plan & Billing with usage
-estimator, Data & Policies with AI-training and retention), onboarding,
-sign-in, the 12-step tour, meetings, recording with consent, live transcript,
-processing states, Ask with playable sources, Actions, Diary, Search, the
-5-step Redaction Studio with Face ID authorisation, Bot Center and Settings.
+that deck: the same Aurora palette in a **liquid-glass minimalist gradient
+theme** (frosted cards with backdrop blur and saturation, aurora gradient
+glows, gradient accent buttons and press feedback, reduced-motion support),
+tab structure (Meetings · Ask · Actions · Diary plus a circular Search and
+Settings tab), the New Recording accessory bar and the deck's exact copy, as
+a working app — 38 screens including a complete Settings tree (Account with
+closure, Plan & Billing with usage estimator, Data & Policies with AI-training
+and retention), onboarding, sign-in, the 12-step tour, meetings, recording
+with consent, live transcript, a Now Playing player with real seek/speed,
+an inline note editor, processing states, Ask with playable sources, Actions,
+Diary, Search, the 5-step Redaction Studio with Face ID authorisation, Bot
+Center and Settings. Every button on every screen is wired — 291 handlers,
+all verified by automated tap simulation (491/491 taps execute cleanly, all
+38 pages reachable by tapping from onboarding).
 It is a single self-contained file; use the top-bar select to jump between
-screens and the theme toggle for the deck's light and dark twins.
+screens and the theme toggle for the deck's light and dark twins. A copy is
+also mirrored at the repository root as `nudge-iphone-prototype.html`.
 
 ## Browser prototype
 

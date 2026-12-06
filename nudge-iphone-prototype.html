@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nudge for iPhone — Interactive Prototype (Wireframes v2.0)</title>
+<style>
+:root{
+  --bg:#FFFFFF;--grouped:#F4F3F9;--card:#F9F8FD;--ink:#16141F;--sub:#5F5B70;
+  --acc:#5B3DF5;--accsoft:#EEEAFF;--line:#E9E7F2;--frame:#1C1B22;
+  --ok:#0B7D5D;--okbg:#DFF5EC;--warn:#985400;--warntx:#5C4400;--warnbg:#FFF0D6;
+  --danger:#D61F69;--dangerbg:#FCE3E8;--blue:#1366D6;--bluebg:#E1EEFC;
+  --screen:#FFFFFF;--hair:rgba(22,20,31,.08);--glass:rgba(255,255,255,.66);
+  --chipbg:#E9E7F2;--sel:#EEEAFF;--kbg:#F1EFF7;
+  --acc2:#9B4DFF;--accgrad:linear-gradient(135deg,#5B3DF5,#9B4DFF);
+  --glow:0 10px 30px rgba(91,61,245,.28);--glassbd:rgba(255,255,255,.75);
+  --blob1:rgba(91,61,245,.10);--blob2:rgba(255,92,157,.07);--blob3:rgba(11,125,93,.06);
+}
+body.dark{
+  --bg:#0C0B14;--grouped:#191824;--card:#1D1B29;--ink:#F3F1FA;--sub:#ABA7BE;
+  --acc:#6E54FF;--accsoft:#2D2759;--line:#24222F;--frame:#2E2C3B;
+  --ok:#4CDCA6;--okbg:#0E2C23;--warn:#FFD979;--warntx:#FFC46B;--warnbg:#33260E;
+  --danger:#FF5C9D;--dangerbg:#3B1220;--blue:#6CB2FF;--bluebg:#12294A;
+  --screen:#0C0B14;--hair:rgba(243,241,250,.10);--glass:rgba(19,17,28,.62);
+  --chipbg:#24222F;--sel:#2D2759;--kbg:#1D1B29;
+  --acc2:#A78BFF;--accgrad:linear-gradient(135deg,#6E54FF,#A78BFF);
+  --glow:0 10px 34px rgba(110,84,255,.38);--glassbd:rgba(243,241,250,.14);
+  --blob1:rgba(110,84,255,.20);--blob2:rgba(255,92,157,.10);--blob3:rgba(76,220,166,.08);
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Arial,Helvetica,sans-serif;background:radial-gradient(80% 60% at 15% 10%,rgba(91,61,245,.10),transparent 60%),radial-gradient(70% 55% at 90% 20%,rgba(255,92,157,.08),transparent 55%),radial-gradient(80% 60% at 50% 100%,rgba(11,125,93,.08),transparent 60%),#ECEBF2;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:26px 12px 60px;transition:background .25s,color .25s}
+body.dark{background:radial-gradient(80% 60% at 15% 10%,rgba(110,84,255,.16),transparent 60%),radial-gradient(70% 55% at 90% 20%,rgba(255,92,157,.10),transparent 55%),radial-gradient(80% 60% at 50% 100%,rgba(76,220,166,.08),transparent 60%),#08070D}
+.top{display:flex;gap:14px;align-items:center;margin-bottom:18px;flex-wrap:wrap;justify-content:center}
+.top h1{font-size:15px}
+.top .m{font-size:11px;color:var(--sub)}
+.tgl{font-size:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:5px 12px;cursor:pointer}
+.stage{position:relative}
+.phone{width:375px;height:812px;background:var(--frame);border-radius:54px;padding:8px;box-shadow:0 30px 80px rgba(22,20,31,.35),0 4px 14px rgba(22,20,31,.25),0 0 0 1px rgba(255,255,255,.06) inset,0 0 60px rgba(110,84,255,.12)}
+.screen{position:relative;width:359px;height:796px;background:var(--screen);border-radius:46px;overflow:hidden;transition:background .25s}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:112px;height:32px;background:#000;border-radius:20px;z-index:60}
+.homebar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:var(--ink);opacity:.85;z-index:60}
+.statusbar{position:absolute;top:0;left:0;right:0;height:52px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 6px;font-size:14px;font-weight:700;z-index:55;pointer-events:none}
+.sb-r{display:flex;gap:5px;align-items:center}
+.sb-r svg{display:block}
+.view{position:absolute;inset:0;display:none;flex-direction:column;overflow:hidden;background:
+ radial-gradient(90% 55% at 88% -6%,var(--blob1),transparent 62%),
+ radial-gradient(80% 50% at -12% 28%,var(--blob2),transparent 58%),
+ radial-gradient(95% 55% at 50% 112%,var(--blob3),transparent 60%),var(--screen)}
+.view.on{display:flex}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.pad{padding:0 18px}
+.nav{padding:64px 18px 6px;display:flex;align-items:center;gap:10px}
+.nav .ttl{font-size:30px;font-weight:800;letter-spacing:-.5px;flex:1}
+.nav .sub{font-size:12px;color:var(--sub)}
+.ib{width:34px;height:34px;border-radius:50%;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--hair);display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;color:var(--ink);flex-shrink:0;padding:0}
+.ib svg{width:16px;height:16px}
+.navbar-s{padding:58px 18px 8px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--hair)}
+.navbar-s .t{font-size:17px;font-weight:700;flex:1;text-align:center}
+.tabbar{position:absolute;left:10px;right:10px;bottom:22px;height:66px;background:var(--glass);backdrop-filter:blur(28px) saturate(1.8);-webkit-backdrop-filter:blur(28px) saturate(1.8);border:1px solid var(--hair);border-radius:26px;display:flex;align-items:center;padding:0 10px;z-index:40;box-shadow:0 1px 0 var(--glassbd) inset,0 12px 34px rgba(22,20,31,.14)}
+.tb{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:9.5px;color:var(--sub);cursor:pointer;border:none;background:none;padding:7px 0;border-radius:16px;position:relative;transition:transform .15s}
+.tb:active{transform:scale(.94)}
+.tb.on{background:var(--accgrad);color:#fff;font-weight:700;box-shadow:var(--glow)}
+.tb svg{width:20px;height:20px}
+.tb .badge{position:absolute;top:2px;right:14px;min-width:15px;height:15px;border-radius:8px;background:var(--danger);color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.tb-search{width:48px;height:48px;border-radius:50%;background:var(--card);border:1px solid var(--hair);display:flex;align-items:center;justify-content:center;cursor:pointer;margin-left:4px;color:var(--sub)}
+.tb-gear{width:48px;height:48px;border-radius:50%;background:var(--card);border:1px solid var(--hair);display:flex;align-items:center;justify-content:center;cursor:pointer;margin-left:4px;color:var(--sub)}
+.tb-search svg,.tb-gear svg{width:20px;height:20px}
+.ictile{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 12px rgba(22,20,31,.18),0 1px 0 rgba(255,255,255,.25) inset}
+.ictile svg{width:15px;height:15px}
+.recbar{position:absolute;left:14px;right:14px;bottom:100px;height:46px;background:var(--glass);backdrop-filter:blur(24px) saturate(1.6);border:1px solid var(--hair);border-radius:18px;display:flex;align-items:center;gap:10px;padding:0 8px 0 12px;z-index:40;cursor:pointer;box-shadow:0 8px 24px rgba(22,20,31,.12),0 1px 0 var(--glassbd) inset}
+.recdot{width:26px;height:26px;border-radius:50%;background:var(--accgrad);display:flex;align-items:center;justify-content:center;box-shadow:0 0 14px rgba(110,84,255,.5)}
+.recdot i{width:9px;height:9px;border-radius:50%;background:#fff;display:block;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.82)}}
+.recbar .t{flex:1;font-size:14px;font-weight:700}
+.recbar .u{font-size:16px;color:var(--sub)}
+.recbar .u svg{width:14px;height:14px}
+.sec{font-size:12px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.4px;margin:20px 0 8px}
+.card{background:var(--glass);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1px solid var(--hair);border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:0 1px 0 var(--glassbd) inset,0 8px 24px rgba(22,20,31,.06)}
+.card .h{font-size:15px;font-weight:700}
+.card .d{font-size:12.5px;color:var(--sub);margin-top:3px;line-height:1.45}
+.row{display:flex;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid var(--hair);cursor:pointer;border-radius:8px;transition:background .15s,transform .12s}
+.row:active{background:var(--sel);transform:scale(.985)}
+.row:last-child{border-bottom:none}
+.row .rt{flex:1;min-width:0}
+.row .rt .a{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .rt .b{font-size:11.5px;color:var(--sub);margin-top:2px;display:flex;gap:8px;align-items:center}
+.row > svg{width:16px;height:16px;flex-shrink:0;color:var(--sub)}
+.chip{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:20px;background:var(--chipbg);color:var(--ink);white-space:nowrap}
+.chip.ok{background:var(--okbg);color:var(--ok)}
+.chip.warn{background:var(--warnbg);color:var(--warntx)}
+.chip.acc{background:var(--accsoft);color:var(--acc)}
+.chip.dan{background:var(--dangerbg);color:var(--danger)}
+.chip.blue{background:var(--bluebg);color:var(--blue)}
+.btn{display:block;width:100%;padding:14px;border-radius:14px;border:none;background:var(--accgrad);color:#fff;font-size:15px;font-weight:700;cursor:pointer;text-align:center;box-shadow:var(--glow);transition:transform .15s ease,box-shadow .2s ease,opacity .2s}
+.btn.ghost{background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);border:1px solid var(--hair);box-shadow:none}
+.btn.line{background:none;border:1.5px solid var(--acc);color:var(--acc)}
+.btn.dan{background:linear-gradient(135deg,#D61F69,#FF5C9D);box-shadow:0 10px 30px rgba(214,31,105,.30)}
+.btn.sm{width:auto;padding:8px 14px;font-size:12.5px;border-radius:11px}
+.btn:active{transform:scale(.96)}
+.av{width:34px;height:34px;border-radius:50%;background:var(--accsoft);color:var(--acc);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tg{width:44px;height:26px;border-radius:14px;background:var(--chipbg);position:relative;flex-shrink:0;display:inline-block}.tg i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s}.tg.on{background:var(--acc)}.tg.on i{left:21px}
+.sep{height:1px;background:var(--hair);margin:4px 0}
+.foot{font-size:10.5px;color:var(--sub);text-align:center;padding:14px 30px;line-height:1.5}
+.sheet-back{position:absolute;inset:0;background:rgba(0,0,0,.42);z-index:70;opacity:0;pointer-events:none;transition:opacity .25s}
+.sheet-back.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--glass);backdrop-filter:blur(30px) saturate(1.7);-webkit-backdrop-filter:blur(30px) saturate(1.7);border-top:1px solid var(--glassbd);border-radius:28px 28px 0 0;z-index:71;transform:translateY(105%);transition:transform .32s cubic-bezier(.32,.72,.28,1);max-height:88%;display:flex;flex-direction:column}
+.sheet.on{transform:translateY(0)}
+.sheet .grab{width:38px;height:5px;border-radius:3px;background:var(--chipbg);margin:8px auto 0}
+.sheet .sh{padding:10px 18px 6px;display:flex;align-items:center}
+.sheet .sh .t{flex:1;text-align:center;font-size:16px;font-weight:700}
+.sheet .sh .x{font-size:14px;color:var(--acc);cursor:pointer;background:none;border:none;min-width:44px;text-align:left}
+.sheet .sh .sp{min-width:44px}
+.sheet .bd{padding:0 18px 26px;overflow-y:auto}
+.ob-dots{display:flex;gap:6px;justify-content:center;margin:10px 0}
+.ob-dots i{width:7px;height:7px;border-radius:4px;background:var(--chipbg)}
+.ob-dots i.on{background:var(--accgrad);width:20px}
+.hero-grad{height:300px;margin:60px 18px 0;border-radius:28px;position:relative;overflow:hidden;background:
+ radial-gradient(120% 90% at 20% 10%,rgba(91,61,245,.55),transparent 60%),
+ radial-gradient(110% 90% at 85% 25%,rgba(255,92,157,.35),transparent 55%),
+ radial-gradient(120% 120% at 60% 100%,rgba(11,125,93,.4),transparent 60%),var(--card)}
+.hero-grad .gl{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
+.hero-grad .pill{position:absolute;top:16px;left:16px;display:flex;gap:6px}
+.hero-grad .pill span{font-size:10px;font-weight:700;background:rgba(255,255,255,.85);color:#16141F;border-radius:14px;padding:4px 10px}
+.hero-grad h2{color:#fff;font-size:26px;letter-spacing:-.4px;line-height:1.2}
+.hero-grad p{color:rgba(255,255,255,.85);font-size:13px;margin-top:6px}
+.tour-ic{height:230px;margin:14px 18px;border-radius:24px;background:var(--accsoft);display:flex;align-items:center;justify-content:center;color:var(--acc)}
+.tstep{font-size:11px;font-weight:700;color:var(--acc);letter-spacing:.4px;text-transform:uppercase}
+.track{height:5px;border-radius:3px;background:var(--chipbg);overflow:hidden}
+.track i{display:block;height:100%;border-radius:3px;background:var(--accgrad)}
+.pct{font-size:12px;color:var(--sub)}
+.wave{display:flex;align-items:center;gap:2.5px;height:34px}
+.wave i{width:3px;border-radius:2px;background:var(--acc);opacity:.9}
+.wave i.dim{background:var(--chipbg)}
+.trow{padding:11px 2px;border-bottom:1px solid var(--hair)}
+.trow .who{font-size:11px;font-weight:700;color:var(--sub);margin-bottom:3px;display:flex;gap:8px;align-items:center}
+.trow .tx{font-size:13.5px;line-height:1.5}
+.flag{border-bottom:2px dotted var(--warn);cursor:help}
+.seg{display:flex;gap:6px;padding:8px 18px;border-bottom:1px solid var(--hair);overflow-x:auto;scrollbar-width:none}
+.seg button{border:none;background:var(--chipbg);color:var(--sub);font-size:12px;font-weight:600;padding:7px 14px;border-radius:16px;cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--accgrad);color:#fff;box-shadow:0 4px 14px rgba(110,84,255,.30)}
+.donut{width:120px;height:120px;border-radius:50%;position:relative;flex-shrink:0;
+ background:conic-gradient(#6E54FF 0 62%,#FF5C9D 62% 92%,#FFD979 92% 100%);box-shadow:var(--glow)}
+.donut::after{content:"";position:absolute;inset:26px;border-radius:50%;background:var(--card)}
+.donut .v{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:1}
+.legend{display:flex;flex-direction:column;gap:9px;flex:1}
+.legend .li{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.legend .li i{width:10px;height:10px;border-radius:3px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:120px;padding:8px 4px 0}
+.bars .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:9.5px;color:var(--sub)}
+.bars .b i{width:100%;border-radius:8px 8px 3px 3px;background:var(--accgrad)}
+.kb{background:var(--kbg);padding:8px 4px 2px;user-select:none}
+.krow{display:flex;justify-content:center;gap:5px;margin-bottom:7px}
+.kb .k{flex:1;max-width:32px;height:40px;background:var(--screen);border-radius:6px;box-shadow:0 1px 0 rgba(22,20,31,.25);display:flex;align-items:center;justify-content:center;font-size:15px}
+.kb .k.sp{max-width:180px}
+.map{position:relative;height:300px;margin:6px 0}
+.node{position:absolute;padding:7px 12px;border-radius:14px;background:var(--card);border:1px solid var(--hair);font-size:11.5px;font-weight:600;cursor:pointer}
+.node.hub{background:var(--accgrad);color:#fff;border-color:transparent;box-shadow:var(--glow)}
+.lockwall{position:absolute;inset:0;background:
+ radial-gradient(130% 90% at 25% 8%,rgba(91,61,245,.6),transparent 55%),
+ radial-gradient(120% 90% at 80% 20%,rgba(255,56,79,.35),transparent 50%),
+ radial-gradient(130% 110% at 55% 105%,rgba(11,125,93,.45),transparent 60%),#131120}
+.lock-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;color:#fff}
+.lock-c .dt{font-size:15px;margin-top:74px;opacity:.9}
+.lock-c .tm{font-size:72px;font-weight:300;letter-spacing:-2px;margin-top:2px}
+.lw{position:absolute;left:16px;right:16px;bottom:150px;background:rgba(13,11,22,.62);backdrop-filter:blur(22px);border-radius:24px;padding:14px 16px;color:#fff}
+.lw .r{display:flex;align-items:center;gap:10px;font-size:13px}
+.lw .acts{display:flex;gap:10px;margin-top:12px}
+.lw .acts button{flex:1;background:rgba(255,255,255,.16);border:none;color:#fff;border-radius:12px;padding:9px;font-size:12px;font-weight:700;cursor:pointer}
+.small-caps{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--sub);font-weight:700}
+body:has(.lockwall) .statusbar{color:#fff}
+body:has(.lockwall) .homebar{background:#fff}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Nudge for iPhone</h1>
+  <span class="m">Interactive prototype · built from UI Wireframes v2.0 (89 slides) · every Must/Should/Could Have (GR-05)</span>
+  <button class="tgl" id="themeBtn" onclick="toggleTheme()">Dark mode</button>
+  <select id="jumpSel" style="font-size:11px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)" onchange="go(this.value)"></select>
+</div>
+<div class="stage"><div class="phone"><div class="screen">
+  <div class="island"></div>
+  <div class="statusbar"><span>9:41</span><span class="sb-r">
+    <svg width="17" height="11" viewBox="0 0 17 11"><g fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></g></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 9.6a1.5 1.5 0 1 0 .01 3.01A1.5 1.5 0 0 0 8 9.6ZM8 6.2c1.9 0 3.6.8 4.8 2l-1.4 1.4A4.9 4.9 0 0 0 8 8.3c-1.3 0-2.5.5-3.4 1.3L3.2 8.2A6.9 6.9 0 0 1 8 6.2Zm0-4.2c3 0 5.8 1.2 7.8 3.2l-1.4 1.4A9.1 9.1 0 0 0 8 4C5.5 4 3.2 5 1.6 6.6L.2 5.2A11.1 11.1 0 0 1 8 2Z" fill="currentColor"/></svg>
+    <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="1.6" fill="currentColor"/><path d="M23 4v4c1-.2 1.6-1 1.6-2S24 4.2 23 4Z" fill="currentColor" opacity=".4"/></svg>
+  </span></div>
+  <div id="views"></div>
+  <div class="sheet-back" id="sheetBack" onclick="closeSheet()"></div>
+  <div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody" style="display:flex;flex-direction:column;min-height:0"></div></div>
+  <div class="homebar"></div>
+</div></div></div>
+<p class="foot" style="max-width:640px">Aurora palette, exact copy and component states from the wireframe deck · consent before capture · every AI point links to its source · private by default · working name, design stage — 5 December 2026</p>
+<script>
+'use strict';
+const S={
+  ob:0, tour:0, notesTab:'Notes', rStage:1, rAuth:false, rReason:'Password/Credential',
+  recordMode:'Local Only', recSecs:767, aiMem:true, askScope:'All meetings', spMatch:true, spLearn:false, dvTone:0, dvPara:true, dvSpace:true, budget:true,
+  paused:false, bmk:1, apprPub:false, actCat:'All', askQ:'', searchTab:0, searchQ:'', peopleTab:0, atlasTab:'All Meetings',
+  kube:'', checked:{}, keys:{stt:0,llm:0}, dl:0, mem:[['Priya prefers decisions summarised first.','From 3 meetings'],['Your team calls the Growth tier \u201CG2\u201D.','From the kickoff, 18 Nov']],
+  tmpl:'Standard notes', privSum:false, vis:{'Notes':true,'Transcript':false,'Audio':false,'MindNote':false},
+  rnApply:0, sp4:'Speaker 4', splitDone:false, assignDone:false, liveZoom:true, liveMeet:true, liveTeams:false,
+  dictExtra:[], userRules:[], ruleKind:0, ruleOff:{},
+  leave1:true, leave2:true, botName:'Nudge Notetaker (Alex)', botRetry:false, fgStop:true, sndHap:true,
+  procRetry:false, kbNote:'', kbShift:false, kbNum:false, pSpeed:1, pBmk:0, pOff:0, pLast:'', copied:false, srcFilter:'All Sources', back:'meetings',
+  micMode:false, qsLock:false, qsWid:false, qsSrt:false, photoPinned:false, v2pub:false, pubLink:false, invited:false,
+  hme:true, fid2fa:true, planSel:'Pro', planCancel:false, topup:{}, revoked:[], seatsInvited:false, rnReplied:false,
+  edTitle:'', edText:''
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/'/g,'&#39;').replace(/"/g,'&quot;');
+const jsq=s=>String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/</g,'\\u003C');
+let curPage='ob';
+const PAGES={};
+function reg(id,fn){PAGES[id]=fn;}
+let curParam=null;
+function go(id,param){ if(id!==curPage)S.back=curPage; if(param!==undefined)curParam=param; curPage=id; renderPage(); }
+function renderPage(){
+  const host=$('views');host.innerHTML='';
+  const v=document.createElement('div');v.className='view on';
+  v.innerHTML=PAGES[curPage]?PAGES[curPage](curParam):'<div class="center-empty">Not in prototype</div>';
+  host.appendChild(v);
+  const sel=$('jumpSel');if(sel)sel.value=curPage;
+  $('sheetBack').classList.remove('on');$('sheet').classList.remove('on');
+}
+function openSheet(html){$('sheetBody').innerHTML=html;$('sheetBack').classList.add('on');$('sheet').classList.add('on');}
+function closeSheet(){$('sheetBack').classList.remove('on');$('sheet').classList.remove('on');}
+function toggleTheme(){document.body.classList.toggle('dark');
+  $('themeBtn').textContent=document.body.classList.contains('dark')?'Light mode':'Dark mode';}
+const IC={
+  wave:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10v4M8 6v12M13 3v18M18 7v10M22 10v4"/></svg>',
+  spark:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 5.5L19 9l-5.2 1.5L12 16l-1.8-5.5L5 9l5.2-1.5L12 2Zm7 12l.9 2.6L22.5 18l-2.6.9L19 21.5l-.9-2.6L15.5 18l2.6-.9L19 14Z"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="4"/><path d="M8 12l3 3 5-6"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h14v18H6a2 2 0 0 0-2 2V5Z"/><path d="M4 19a2 2 0 0 1 2-2h14"/></svg>',
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+  person:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+  filter:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>',
+  chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="10" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
+  faceid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 10v1M15 10v1M12 10v3h-1M9 16c.9.7 2 1 3 1s2.1-.3 3-1"/></svg>',
+  mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+  bot:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="12" rx="4"/><circle cx="9.5" cy="13" r="1.4" fill="currentColor" stroke="none"/><circle cx="14.5" cy="13" r="1.4" fill="currentColor" stroke="none"/><path d="M12 7V4" stroke-linecap="round"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1.4"/><rect x="14" y="4" width="4" height="16" rx="1.4"/></svg>',
+  stop:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>',
+  bmark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 3h10v18l-5-4-5 4V3Z"/></svg>',
+  warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4M12 17.5v.1"/></svg>',
+  eyeslash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.5-7 10-7c2 0 3.8.6 5.3 1.5M22 12s-3.5 7-10 7c-2 0-3.8-.6-5.3-1.5"/><path d="M4 4l16 16"/></svg>',
+  moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
+  gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.09a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.09a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1Z"/></svg>'
+};
+function chip(t,c){return '<span class="chip '+(c||'')+'">'+esc(t)+'</span>';}
+function bars(p){return '<div class="track"><i style="width:'+p+'%"></i></div>';}
+function waveHTML(seed,n,dimAfter){
+  n=n||36;let h='<div class="wave">';
+  for(let i=0;i<n;i++){const v=4+Math.abs(Math.sin((i+seed)*1.7)*14+Math.cos(i*.9)*6);
+    h+='<i style="height:'+Math.max(3,v).toFixed(0)+'px" class="'+(dimAfter&&i>=dimAfter?'dim':'')+'"></i>';}
+  return h+'</div>';
+}
+function fmt(s){const m=Math.floor(s/60),ss=s%60;return m+':'+String(ss).padStart(2,'0');}
+function pageNav(title,right,sub){
+  return '<div class="nav"><div style="flex:1;min-width:0"><div class="ttl">'+esc(title)+'</div>'+(sub?'<div class="sub">'+esc(sub)+'</div>':'')+'</div>'+(right||'')+'</div>';
+}
+function iconBtn(ic,fn){return '<button class="ib" onclick="'+fn+'">'+IC[ic]+'</button>';}
+function pushNav(title,body){
+  return '<div class="navbar-s"><button class="ib" onclick="go(\'settings\')">'+IC.back+'</button>'+
+    '<div class="t">'+esc(title)+'</div><span style="min-width:34px"></span></div>'+
+    '<div class="scroll">'+body+'</div>';
+}
+
+/* ================= ONBOARDING ================= */
+const OB=[
+ {pill:['Live transcript','Notes ready'],h:'Every meeting, remembered.',d:'Record, transcribe and get notes you can trust.'},
+ {pill:['Consent first','Private by default'],h:'Nothing records until everyone knows.',d:'Every route goes through the same consent sheet. Local Only keeps audio on this iPhone.'},
+ {pill:['Sources','Honest states'],h:'Every AI point has a source.',d:'Tap any line to play the exact moment. Gated features show as off until approved.'}
+];
+reg('ob',function(){
+  const c=OB[S.ob];
+  return '<div class="scroll"><div class="hero-grad"><div class="gl">'+
+    '<div class="pill">'+c.pill.map(p=>'<span>'+esc(p)+'</span>').join('')+'</div>'+
+    '<h2>'+esc(c.h)+'</h2><p>'+esc(c.d)+'</p></div></div>'+
+    '<div class="pad" style="padding-top:16px">'+
+    '<div class="ob-dots">'+OB.map((_,i)=>'<i class="'+(i===S.ob?'on':'')+'"></i>').join('')+'</div>'+
+    '<button class="btn" onclick="S.ob=(S.ob+1)%3;renderPage()">'+(S.ob<2?'Continue':'Get started')+'</button>'+
+    '<button class="btn ghost" style="margin-top:10px" onclick="go(\'signin\')">I Already Have an Account</button>'+
+    '<button class="btn line" style="margin-top:10px" onclick="S.ob=2;S.tour=0;go(\'tour\')">Skip to the tour</button>'+
+    '<div class="foot">Working name. Design stage. 5 December 2026.</div></div></div>';
+});
+/* ================= SIGN IN ================= */
+reg('signin',function(){
+  return '<div class="scroll"><div style="padding:110px 24px 0;text-align:center">'+
+   '<div style="width:74px;height:74px;border-radius:22px;background:linear-gradient(135deg,var(--acc),var(--danger));margin:0 auto 18px"></div>'+
+   '<div style="font-size:26px;font-weight:800;letter-spacing:-.4px">Welcome to Nudge</div>'+
+   '<div style="font-size:13px;color:var(--sub);margin-top:8px;line-height:1.5">Sign in to keep your meetings private, safe and in sync.</div></div>'+
+   '<div class="pad" style="padding-top:34px">'+
+   '<button class="btn" onclick="S.tour=0;go(\'tour\')">Continue with Apple</button>'+
+   '<button class="btn ghost" style="margin-top:10px" onclick="S.tour=0;go(\'tour\')">Continue with Google</button>'+
+   '<button class="btn ghost" style="margin-top:10px" onclick="go(\'code\')">Continue with Email</button>'+
+   '<div class="foot">An account is required. There\u2019s no guest mode.<br>By continuing, you agree to the Terms and Privacy Policy.</div></div></div>';
+});
+reg('code',function(){
+  return '<div class="navbar-s"><button class="ib" onclick="go(\'signin\')">'+IC.back+'</button><div class="t">Email code</div><span style="min-width:34px"></span></div>'+
+  '<div class="scroll"><div class="pad" style="padding-top:26px">'+
+  '<div class="card"><div class="h">Enter the 6-digit code</div><div class="d">Sent to name@example.com. It fills itself from Messages.</div></div>'+
+  '<div style="display:flex;gap:8px;justify-content:center;margin:18px 0">'+
+  '123456'.split('').map(d=>'<div style="width:46px;height:56px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700">'+d+'</div>').join('')+'</div>'+
+  '<button class="btn" onclick="S.tour=0;go(\'tour\')">Verify</button>'+
+  '<div class="foot">6 digits \u00b7 autofill</div></div></div>';
+});
+/* ================= TOUR ================= */
+const TOUR=[
+ {n:1,t:'Record with consent',ic:'mic',d:'Start from the New Recording bar. Nothing is captured until everyone knows.',k:'Consent first',s:'One tap'},
+ {n:2,t:'Choose where it runs',ic:'spark',d:'Local Only, Nudge Cloud or your own key \u2014 for every job, per meeting.',k:'AI models',s:'Your choice'},
+ {n:3,t:'Watch it write itself',ic:'wave',d:'A live transcript appears while you talk, kept as its own version.',k:'Live',s:'Its own version'},
+ {n:4,t:'Honest processing',ic:'clock',d:'Real progress, real statuses. If something can\u2019t be processed, it says why.',k:'Honest states',s:'Nothing is lost'},
+ {n:5,t:'Notes you can trust',ic:'check',d:'Draft, review, publish. People you shared with see the published version.',k:'Review first',s:'Versioned'},
+ {n:6,t:'MindNote maps decisions',ic:'book',d:'Decisions, evolutions and unresolved questions, linked to the moment.',k:'MindNote',s:'Linked'},
+ {n:7,t:'Never drop a follow-up',ic:'check',d:'Actions gathers questions, approvals and drafts for you.',k:'7 need you',s:'Draft ready'},
+ {n:8,t:'Spot the patterns',ic:'spark',d:'Weekly rhythm and topic trackers describe what happened \u2014 they never score people.',k:'Data as the hero',s:'This Week'},
+ {n:9,t:'Ask with sources',ic:'spark',d:'Answers only use meetings you can open, with playable sources.',k:'Ask AI',s:'Playable sources'},
+ {n:10,t:'Sharing stays private',ic:'lock',d:'Invited-only by default; public links are summary-only.',k:'Private by default',s:'You decide'},
+ {n:11,t:'Redact in five steps',ic:'eyeslash',d:'Remove sensitive passages from every copy \u2014 only you can authorise it.',k:'Face ID',s:'Verified'},
+ {n:12,t:'Teamwork and privacy',ic:'person',d:'Channels, NanoBots and a privacy report, in plain sight.',k:'Team*',s:'Plain sight'}
+];
+reg('tour',function(){
+  const st=TOUR[S.tour];
+  return '<div class="navbar-s"><div class="t">'+st.n+'. '+esc(st.t)+'</div>'+
+   '<button class="btn sm ghost" style="border:1px solid var(--line)" onclick="go(\'aimodels\')">Skip</button></div>'+
+   '<div class="scroll"><div class="pad" style="padding-top:8px">'+
+   '<div class="tour-ic">'+IC[st.ic].replace('<svg','<svg width="84" height="84"')+'</div>'+
+   '<div style="display:flex;gap:8px;margin:16px 0 10px">'+chip(st.k,'acc')+chip(st.s)+'</div>'+
+   '<div class="pct" style="margin-bottom:6px">'+st.n+' of 12</div>'+bars(st.n/12*100)+
+   '<div class="card" style="margin-top:16px"><div class="d" style="font-size:14px;color:var(--ink)">'+esc(st.d)+'</div></div>'+
+   '<div style="display:flex;gap:10px;margin-top:8px">'+
+   (S.tour>0?'<button class="btn ghost" style="flex:1" onclick="S.tour--;renderPage()">Back</button>':'')+
+   '<button class="btn" style="flex:2" onclick="if(S.tour<11){S.tour++;renderPage();}else{go(\'aimodels\')}">Next</button></div>'+
+   '<div class="ob-dots" style="margin-top:14px">'+TOUR.map((_,i)=>'<i class="'+(i===S.tour?'on':'')+'"></i>').join('')+'</div>'+
+   '</div></div>';
+});
+/* ================= AI MODELS ================= */
+reg('aimodels',function(){
+  return pageNav('AI Models',iconBtn('person','go(\'settings\')'),'Choose where each job runs. You can still change it for any meeting.')+
+  '<div class="scroll"><div class="pad">'+
+  '<div class="sec">Where your AI ran this month</div>'+
+  '<div class="card" style="display:flex;gap:18px;align-items:center"><div class="donut"><div class="v"><b style="font-size:20px">1,240</b><span class="pct">jobs</span></div></div>'+
+  '<div class="legend">'+
+   '<div class="li"><i style="background:var(--acc)"></i>Local Only <b style="margin-left:auto">62%</b></div>'+
+   '<div class="li"><i style="background:var(--danger)"></i>Nudge Cloud <b style="margin-left:auto">30%</b></div>'+
+   '<div class="li"><i style="background:var(--warn)"></i>Your key <b style="margin-left:auto">8%</b></div>'+
+  '</div></div>'+
+  '<div class="sec">Jobs</div>'+
+  '<div class="card">'+
+   '<div class="row" onclick="openConsent()"><div class="rt"><div class="a">Live transcription</div><div class="b">Local Only \u00b7 nothing leaves this iPhone</div></div>'+IC.chev+'</div>'+
+   '<div class="row"><div class="rt"><div class="a">Full transcript</div><div class="b">Nudge Cloud \u00b7 best accuracy</div></div>'+IC.chev+'</div>'+
+   '<div class="row"><div class="rt"><div class="a">Ask AI and Copilot</div><div class="b">Your key \u00b7 Provider B</div></div>'+IC.chev+'</div>'+
+  '</div>'+
+  '<button class="btn ghost" style="margin-top:6px" onclick="go(\'ownkeys\')">Your own keys and on-device models</button>'+
+  '<button class="btn" style="margin-top:10px" onclick="go(\'meetings\')">Go to Meetings</button>'+
+  '<div class="foot">On-device models keep audio and text on this iPhone. Cloud jobs use up to 30 cloud minutes.</div></div></div>';
+});
+reg('ownkeys',function(){
+  const stc=k=>S.keys[k]===2?chip('Removed','dan'):S.keys[k]===1?chip('Updated','ok'):chip('Working','ok');
+  const key=(k,name,prov,mask,use,n)=>
+   '<div class="card"><div style="display:flex;align-items:center;gap:8px"><div class="h" style="flex:1">'+name+'</div>'+stc(k)+'</div>'+
+   '<div class="d">'+prov+' \u00b7 Ends in '+mask+'</div><div class="sep" style="margin:10px 0"></div>'+
+   '<div class="d" style="color:var(--ink)">Used for: '+use+'</div>'+
+   '<div class="d">'+n+' requests this month</div>'+
+   (S.keys[k]===2?'<button class="btn sm ghost" style="margin-top:10px" onclick="S.keys.'+k+'=0;renderPage();toast(\'Key re-added \u00b7 stored in Keychain\')">Re-add key</button>'
+   :'<div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm ghost" onclick="openKeyReplace(\''+k+'\',\''+jsq(name)+'\')">Replace</button><button class="btn sm ghost" onclick="S.keys.'+k+'=2;renderPage();toast(\'Key removed \u00b7 jobs using it pause\')">Remove</button></div>')+'</div>';
+  const dl=S.dl===0?'<button class="btn ghost" onclick="S.dl=1;renderPage()">Use an on-device model</button>'
+    :S.dl===1?'<div class="card"><div class="row"><div class="rt"><div class="a">On-device model</div><div class="b">Downloading \u00b7 62% \u00b7 Wi-Fi only</div></div>'+chip('Downloading','acc')+'</div>'+bars(62)+'<button class="btn sm ghost" style="margin-top:10px" onclick="S.dl=2;renderPage();toast(\'On-device model ready\')">Simulate finish</button></div>'
+    :'<div class="card" style="padding:4px 14px"><div class="row"><div class="rt"><div class="a">On-device model</div><div class="b">Runs without any network</div></div>'+chip('Ready','ok')+'</div></div>';
+  return pushNav('Your Own Keys',
+   '<div class="pad"><div class="card"><div class="d">Use your own provider accounts. Your provider bills you directly.</div></div>'+
+   key('stt','Speech-to-text key','Provider A','3f9a','Live transcription','214')+
+   key('llm','Language model key','Provider B','77c2','Ask AI and Copilot','96')+
+   dl+
+   '<div class="foot">Keys are stored in the iPhone Keychain and never sent to Nudge.</div></div>');
+});
+
+function openKeyReplace(k,name){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Cancel</button><div class="t">Replace Key</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div class="card"><div class="small-caps">'+esc(name)+'</div>'+
+  '<div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--sub);margin-top:8px">sk-\u2022\u2022\u2022\u2022 \u2014 paste the new key</div></div>'+
+  '<div class="card"><div class="d">Stored in the iPhone Keychain. Nudge servers never see it. Zero-retention mode is required before the next job runs.</div></div>'+
+  '<button class="btn" onclick="S.keys.'+k+'=1;closeSheet();renderPage();toast(\'Key updated \u00b7 stored in Keychain\')">Save key</button></div>');
+}
+/* ================= MEETINGS ================= */
+const MEETINGS=[
+ {t:'Client Onboarding Workshop',time:'10:00',src:'Desktop',dur:'44 min',chip:'Draft',c:''},
+ {t:'Product Stand-up',time:'09:15',src:'Phone',dur:'14 min',chip:'Published',c:'ok'},
+ {t:'Strategy Workshop',time:'08:30',src:'Phone',dur:'1 h 05 min',chip:'Transcribing 62%',c:'acc',prog:62},
+ {t:'Vendor Call: Data Migration',time:'16:30',src:'Imported file',dur:'52 min',chip:'Published',c:'ok',y:1},
+ {t:'Budget Review',time:'15:02',src:'Desktop',dur:'31 min',chip:'Recovered',c:'warn',y:1},
+ {t:'1:1 with Tom\u00e1s',time:'11:00',src:'Desktop',dur:'28 min',chip:'Local Only',c:'',y:1}
+];
+reg('meetings',function(){
+  const row=m=>'<div class="row" onclick="go(\'meeting\',\''+jsq(m.t)+'\')">'+
+   '<div class="rt"><div class="a">'+esc(m.t)+'</div>'+
+   '<div class="b"><span>'+m.time+'</span><span>'+m.src+'</span><span>'+m.dur+'</span></div></div>'+
+   chip(m.chip,m.c)+'</div>'+(m.prog?'<div style="padding:0 2px 8px">'+bars(m.prog)+'</div>':'');
+  const list=MEETINGS.filter(m=>S.srcFilter==='All Sources'||m.src===S.srcFilter);
+  const fchip=S.srcFilter!=='All Sources'?' '+chip(S.srcFilter,'acc'):'';
+  return pageNav('Meetings',iconBtn('filter','openFilter()')+iconBtn('person','go(\'people\')'),'Processing 3 in progress, 1 recovered')+
+   recbar()+tabBar('meetings')+
+   '<div class="scroll" style="padding-bottom:170px"><div class="pad">'+
+   '<div class="sec">Today'+fchip+'</div><div class="card" style="padding:4px 14px">'+
+   (list.filter(m=>!m.y).map(row).join('')||'<div class="d" style="padding:10px 0">No meetings from '+esc(S.srcFilter)+' yet.</div>')+'</div>'+
+   '<div class="sec">Yesterday</div><div class="card" style="padding:4px 14px">'+
+   (list.filter(m=>m.y).map(row).join('')||'<div class="d" style="padding:10px 0">No meetings from '+esc(S.srcFilter)+' yet.</div>')+'</div>'+
+   '<div class="foot">Filters are view-only. Search always sees everything you can open.</div></div></div>';
+});
+
+function openFilter(){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Cancel</button><div class="t">Show Meetings From</div><span class="sp"></span></div>'+
+  '<div class="bd">'+['All Sources','Phone','Desktop','Bot','Watch','Imported file','Migrated','Shared with me'].map(s=>
+   '<div class="row" onclick="S.srcFilter=\''+s+'\';closeSheet();renderPage()"><div class="rt"><div class="a">'+esc(s)+'</div></div>'+(S.srcFilter===s?'<span style="color:var(--acc)">\u2713</span>':'')+'</div>').join('')+
+  '<div class="foot">Filters change what Meetings shows. Nothing is hidden from search.</div></div>');
+}
+function openBranch(b){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Close</button><div class="t">'+esc(b)+'</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div class="card"><div class="small-caps">Branch</div><div class="d" style="color:var(--ink);margin-top:4px">'+esc(b)+' \u2014 evolves across meetings without rewriting history.</div></div>'+
+  '<div class="card" style="padding:4px 14px">'+
+'<div class="row" onclick="closeSheet();go(\'player\',\'Client Onboarding Workshop at 12:05\')"><div class="rt"><div class="a">View in transcript</div><div class="b">Play the moment</div></div>'+IC.chev+'</div>'+
+'<div class="row" onclick="closeSheet();go(\'atlas\')"><div class="rt"><div class="a">Open Atlas</div><div class="b">See every connected topic</div></div>'+IC.chev+'</div>'+
+  '</div>'+
+  '<button class="btn" onclick="closeSheet();go(\'meeting\',\'Client Onboarding Workshop\')">Open meeting</button></div>'+
+  '</div>');
+}
+
+/* ================= MEETING ================= */
+function meetingBody(name){
+  const seg=(id,l)=>'<button class="'+(S.notesTab===id?'on':'')+'" onclick="S.notesTab=\''+id+'\';renderPage()">'+l+'</button>';
+  let body='';
+  if(S.notesTab==='Notes'){
+    body='<div class="card"><div style="display:flex;align-items:center;gap:8px"><div class="h" style="flex:1">AI notes</div>'+chip('Draft, version 2','warn')+'</div>'+
+    '<div class="d">Workshop template, version 3. People you shared with see version 1 until you publish.</div></div>'+
+    '<div class="card"><div class="small-caps">Decisions</div>'+
+    '<div class="row"><div class="rt"><div class="a" style="font-size:13.5px">Growth tier agreed at 12%</div><div class="b">03:12 \u00b7 3 sources</div></div><span style="color:var(--acc);cursor:pointer" onclick="go(\'player\',\'Client Onboarding Workshop at 03:12\')">\u25B6</span></div>'+
+    '<div class="row"><div class="rt"><div class="a" style="font-size:13.5px">Go-live moves to 14 Jan</div><div class="b">19:03 \u00b7 unresolved \u2192 board on the 14th</div></div><span style="color:var(--acc);cursor:pointer" onclick="go(\'player\',\'Client Onboarding Workshop at 19:03\')">\u25B6</span></div></div>'+
+    '<div class="card"><div class="small-caps">Actions</div>'+
+    '<div class="row"><div class="rt"><div class="a" style="font-size:13.5px">Jon sends the staging request</div><div class="b">Due Friday \u00b7 draft ready</div></div>'+chip('Draft','blue')+'</div></div>';
+  }else if(S.notesTab==='Transcript'){
+    body='<div class="card" style="background:var(--warnbg);border-color:transparent"><div style="display:flex;gap:8px"><span style="color:var(--warntx)">'+IC.warn.replace('<svg','<svg width="18" height="18"')+'</span><div class="d" style="color:var(--warntx)">Check speaker names before you share. Mei Lin is a suggestion. Speaker 4 is unknown. <span style="color:var(--acc);font-weight:700;cursor:pointer" onclick="go(\'speakers\')">Review speakers</span></div></div></div>'+
+    '<div class="card" style="padding:2px 14px">'+
+    '<div class="trow"><div class="who">'+chip('ML','')+' Mei Lin <span class="pct">(suggested)</span> \u00b7 05:28</div><div class="tx">From finance, the Growth tier works if the annual discount stays at twelve percent.</div></div>'+
+    '<div class="trow"><div class="who">'+chip('DO','')+' Daniel Okafor \u00b7 05:31 <span style="color:var(--acc);cursor:pointer" onclick="S.bmk++;toast(\'Bookmark: Pricing condition\')">'+IC.bmark.replace('<svg','<svg width="13" height="13"')+'</span></div><div class="tx">Bookmark at 05:31: Pricing condition.</div></div>'+
+    '<div class="trow"><div class="who">'+chip('SP4','')+' Speaker 4 \u00b7 12:05</div><div class="tx">Quick one. For staging, the shared password is still the old one, <span class="flag" onclick="go(\'redact\')">tango seven four nine</span>. We should rotate it after the test.</div></div>'+
+    '</div>';
+  }else if(S.notesTab==='MindNote'){
+    body='<div class="card"><div style="display:flex;align-items:center;gap:8px"><div class="h" style="flex:1">Client Onboarding Workshop</div>'+chip('Map','acc')+'</div></div>'+
+    '<div class="card"><div class="row"><div class="rt"><div class="a" style="font-size:13.5px">Go-live date</div><div class="b">Moved twice \u00b7 evolution from 3 meetings</div></div>'+chip('Unresolved','warn')+'</div>'+
+    '<div class="d">Board meets on the 14th.</div></div>'+
+    '<div class="card"><div class="small-caps">Branches</div>'+
+    ['Pricing \u00b7 Growth tier at 12%','Staging access \u00b7 main risk','Training \u00b7 who signs off?','Approvals \u00b7 CFO above 12%'].map(b=>
+    '<div class="row" onclick="openBranch(\'+jsq(b)+\')"><div class="rt"><div class="a" style="font-size:13.5px">'+esc(b)+'</div></div>'+IC.chev+'</div>').join('')+'</div>';
+  }else{
+    body='<div class="card"><div class="h">Share of speaking time</div><div class="d">42 min total</div>'+
+    '<div class="bars">'+[['Alex',34],['Priya',28],['Jon',22],['Mei',16]].map(b=>
+     '<div class="b"><i style="height:'+(b[1]*2.2)+'px"></i>'+b[0]+' '+b[1]+'%</div>').join('')+'</div></div>'+
+    '<div class="card"><div class="small-caps">Timeline</div>'+
+    '<div class="row" onclick="go(\'player\',\'Client Onboarding Workshop at 05:28\')"><div class="rt"><div class="a" style="font-size:13.5px">Pricing discussion</div><div class="b">05:28 \u2013 14:40</div></div>'+IC.chev+'</div>'+
+    '<div class="row" onclick="go(\'player\',\'Client Onboarding Workshop at 21:14\')"><div class="rt"><div class="a" style="font-size:13.5px">Staging access</div><div class="b">21:14 \u2013 26:02</div></div>'+IC.chev+'</div></div>'+
+    '<div class="foot">Charts describe what happened. They never score people.</div>';
+  }
+  return '<div class="navbar-s"><button class="ib" onclick="go(\'meetings\')">'+IC.back+'</button><div class="t" style="font-size:15px">'+esc(name)+'</div>'+
+   '<button class="ib" onclick="openShare()">'+IC.share+'</button></div>'+
+   '<div class="seg">'+seg('Notes','Notes')+seg('Transcript','Transcript')+seg('MindNote','MindNote')+seg('Insights','Insights')+'</div>'+
+   '<div class="scroll"><div class="pad">'+
+   '<div style="font-size:11.5px;color:var(--sub);padding:10px 2px 0">Thu 3 Dec, 10:00 \u00b7 44 min \u00b7 5 speakers \u00b7 Desktop, microphone and system audio</div>'+
+   body+
+   '<div class="card" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm ghost" onclick="go(\'words\')">4 words to check</button>'+
+   '<button class="btn sm ghost" onclick="S.rStage=1;S.rAuth=false;go(\'redact\')">Redact</button>'+
+   '<button class="btn sm ghost" onclick="go(\'atlas\')">Atlas</button>'+
+   '<button class="btn sm ghost" onclick="go(\'speakers\')">Speakers</button>'+
+   '<button class="btn sm ghost" onclick="go(\'recipients\')">Recipients</button></div>'+
+   '</div></div>';
+}
+reg('meeting',function(n){return meetingBody(n||'Client Onboarding Workshop');});
+/* share sheet */
+function openShare(){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Cancel</button><div class="t">Share Meeting</div><button class="x" style="text-align:right" onclick="closeSheet()">Done</button></div>'+
+  '<div class="bd">'+
+  '<div class="card"><div class="d">'+(S.v2pub?'Version 2 is published. People see it the next time they open the meeting.':'People see version 1. Version 2 is a draft.')+'</div>'+
+  (S.v2pub?'<div class="row" style="margin-top:6px"><div class="rt"><div class="a" style="font-size:13.5px">Version 2 \u00b7 published</div></div>'+chip('Live','ok')+'</div>'
+  :'<button class="btn sm" style="margin-top:8px" onclick="S.v2pub=true;closeSheet();renderPage();toast(\'Version 2 published \u00b7 people see it on next open\')">Publish Version 2</button>')+'</div>'+
+  '<div class="card" style="background:var(--warnbg);border-color:transparent"><div class="d" style="color:var(--warntx)">Some speaker names are suggestions or unknown. Check them before sharing.</div></div>'+
+  '<div class="sec">Invite People</div>'+
+  '<div class="card" style="display:flex;gap:8px"><input placeholder="name@example.com" style="flex:1;border:none;background:none;color:var(--ink);font-size:14px;outline:none" readonly><button class="btn sm" onclick="S.invited=true;closeSheet();toast(\'Invite sent \u00b7 invited-only access\')">Invite</button></div>'+
+  '<div class="sec">What they can open</div>'+
+  '<div class="card">'+
+  '<div class="row"><div class="rt"><div class="a">Summary and notes</div></div><span style="color:var(--acc)">\u2713</span></div>'+
+  '<div class="row"><div class="rt"><div class="a">Transcript</div><div class="b">invited-only'+(S.invited?' \u00b7 1 invited':'')+'</div></div><span class="pct">off</span></div>'+
+  '<div class="row" onclick="S.pubLink=!S.pubLink;openShare()"><div class="rt"><div class="a">Public link</div><div class="b">summary-only \u00b7 optional password</div></div>'+(S.pubLink?'<span style="color:var(--acc)">\u2713</span>':'<span class="pct">off</span>')+'</div>'+
+  '</div><div class="foot">Sharing stays private unless you choose otherwise.</div></div>');
+}
+function openCopilot(q){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Cancel</button><div class="t">Copilot</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div class="card"><div class="small-caps">Question ready to ask</div><div class="d" style="color:var(--ink);font-size:15px;font-weight:600;margin-top:6px">\u201C'+esc(q)+'?\u201D</div></div>'+
+  '<div class="card"><div class="small-caps">Why this question</div><div class="d">Mei raised staging and sign-off, but nobody answered. Copilot drafted this so you can ask without breaking your flow.</div></div>'+
+  '<button class="btn" onclick="closeSheet();toast(\'Asked in the meeting \u00b7 answer lands in your notes\')">Ask in the meeting</button>'+
+  '<button class="btn ghost" style="margin-top:8px" onclick="closeSheet();go(\'editor\',\''+jsq(q)+'\')">Add to my notes instead</button>'+
+  '<div class="foot">Copilot drafts only. It never sends or speaks for you.</div></div>');
+}
+/* ================= CONSENT + RECORD ================= */
+function openConsent(){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Cancel</button><div class="t">New Recording</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div class="card"><div class="h">Weekly Client Check-in</div><div class="d">From your 11:00 calendar event. Edit anytime.</div></div>'+
+  '<div class="card" style="background:var(--accsoft);border-color:transparent"><div class="d" style="color:var(--acc);font-weight:700">Everyone in this meeting knows it will be recorded and transcribed.</div></div>'+
+  '<div class="sec">Live Transcription</div>'+
+  [['Local Only','On this iPhone. Nothing leaves the device.'],['Nudge Cloud','Best accuracy. Up to 30 cloud minutes.'],['Your Own Key','Provider A. Billed to your key.']].map(m=>
+  '<div class="card" style="cursor:pointer;border-width:2px;border-color:'+(S.recordMode===m[0]?'var(--acc)':'var(--hair)')+'" onclick="S.recordMode=\''+m[0]+'\';openConsent()">'+
+  '<div style="display:flex;align-items:center;gap:8px"><div class="h" style="flex:1">'+m[0]+'</div>'+(S.recordMode===m[0]?'<span style="color:var(--acc)">\u2713</span>':'')+'</div>'+
+  '<div class="d">'+m[1]+'</div></div>').join('')+
+  '<button class="btn" style="margin-top:8px" onclick="closeSheet();S.recSecs=0;go(\'record\')">Record with consent</button>'+
+  '<div class="foot">Consent comes first, every time.</div></div>');
+}
+reg('record',function(){
+  return '<div class="navbar-s"><span style="min-width:34px"></span><div class="t">Weekly Client Check-in</div>'+
+  '<button class="ib" onclick="go(\'lock\')">'+IC.lock+'</button></div>'+
+  '<div class="scroll"><div class="pad">'+
+  '<div class="card" style="text-align:center"><div class="small-caps">Recording \u00b7 '+S.recordMode+(S.paused?' \u00b7 Paused':'')+'</div>'+
+  '<div style="font-size:40px;font-weight:800;letter-spacing:-1px;margin:8px 0">'+fmt(S.recSecs)+'</div>'+
+  chip(S.bmk+' bookmark'+(S.bmk===1?'':'s'),'acc')+' <span class="pct" style="margin-left:6px">Live transcript kept as its own version</span></div>'+
+  '<div class="card">'+waveHTML(3,40,14)+
+  '<div class="trow"><div class="who">You \u00b7 12:47</div><div class="tx">Good. Mei is running the migration test on the 10th.</div></div>'+
+  '<div class="trow"><div class="who">Mei Lin (suggested) \u00b7 12:58</div><div class="tx">Staging is still the main risk for the go-live.</div></div></div>'+
+  '<div class="card" style="background:var(--accsoft);border-color:transparent">'+
+  '<div style="display:flex;align-items:center;gap:8px"><div class="h" style="color:var(--acc)">Copilot</div>'+chip('Only you can see this','acc')+'</div>'+
+  '<div class="sec" style="margin-top:10px">Live summary (provisional)</div>'+
+  ['Growth tier at 12% is the working option.','Staging access is the main risk.','Mei asked who signs off on training.'].map(l=>
+  '<div class="d" style="color:var(--ink);padding:3px 0">\u2022 '+esc(l)+'</div>').join('')+
+  '<div class="sec" style="margin-top:10px">Suggested next</div>'+
+  '<button class="btn ghost sm" style="margin:2px 4px 0 0" onclick="openCopilot(\'Confirm who owns staging access\')">Confirm who owns staging access</button>'+
+  '<button class="btn ghost sm" style="margin:2px 0 0 4px" onclick="openCopilot(\'Ask for the training date\')">Ask for the training date</button></div>'+
+  '<div style="display:flex;gap:10px;margin:8px 0 30px">'+
+  '<button class="btn ghost" style="flex:1" onclick="S.paused=!S.paused;renderPage()">'+(S.paused?'Resume':'Pause')+'</button>'+
+  '<button class="btn ghost" style="flex:1" onclick="S.bmk++;renderPage();toast(\'Bookmarked at '+fmt(S.recSecs)+'\')">Bookmark</button>'+
+  '<button class="btn dan" style="flex:1" onclick="go(\'processing\')">Stop</button></div>'+
+  '</div></div>';
+});
+
+reg('lock',function(){
+  return '<div class="lockwall"></div><div class="lock-c">'+
+  '<div class="dt">Thursday 3 December</div><div class="tm">11:14</div>'+
+  '<div class="lw"><div class="r"><span style="width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--acc),var(--danger));display:inline-block;flex-shrink:0"></span>'+
+  '<b>Nudge</b><span style="opacity:.75">Recording on this iPhone</span><span style="margin-left:auto;font-weight:700">'+fmt(S.recSecs)+'</span></div>'+
+  '<div class="acts"><button onclick="S.bmk++;toast(\'Bookmarked\')">Bookmark</button><button onclick="S.paused=!S.paused;toast(S.paused?\'Paused\':\'Resumed\')">'+(S.paused?'Resume':'Pause')+'</button><button onclick="go(\'processing\')">Stop</button></div></div>'+
+  '<div class="d" style="margin-top:18px;opacity:.75;font-size:12px">Bookmarks: '+S.bmk+(S.paused?' \u00b7 Paused':'')+'</div></div>';
+});
+
+/* ================= PROCESSING ================= */
+reg('processing',function(){
+  return '<div class="navbar-s"><button class="ib" onclick="go(\'meetings\')">'+IC.back+'</button><div class="t">Processing</div><span style="min-width:34px"></span></div>'+
+  '<div class="scroll"><div class="pad">'+
+  '<div class="sec">In Progress</div>'+
+  '<div class="card"><div style="display:flex;align-items:center;gap:8px"><div class="h" style="flex:1">Strategy Workshop</div><span class="pct">62%</span></div>'+
+  bars(62)+'<div class="d" style="margin-top:8px">Transcribing on this iPhone. About 4 min left.</div>'+
+  '<button class="btn sm ghost" style="margin-top:10px" onclick="go(\'meeting\',\'Strategy Workshop\')">Open transcript so far</button></div>'+
+  '<div class="card"><div style="display:flex;align-items:center;gap:8px"><div class="h" style="flex:1">client-demo-r\u2026</div>'+chip('Calculating Estimate','blue')+'</div>'+
+  '<div class="d">Imported file, 1.8 GB.</div>'+
+  '<div class="row" style="margin-top:6px" onclick="go(\'plan\')"><div class="rt"><div class="a" style="font-size:13.5px">Estimate before it runs</div><div class="b">Open your usage and estimator</div></div>'+IC.chev+'</div></div>'+
+  '<div class="card"><div style="display:flex;align-items:center;gap:8px"><div class="h" style="flex:1">Board prep call</div>'+chip('Waiting for Wi-Fi','warn')+'</div>'+
+  '<div class="d">Uploads run on Wi-Fi only. It continues where it stopped.</div></div>'+
+  '<div class="sec">Can\u2019t Be Processed</div>'+
+  '<div class="card"><div style="display:flex;align-items:center;gap:8px"><div class="h" style="flex:1">Corrupted export.wav</div>'+(S.procRetry?chip('Retrying \u00b7 8%','acc'):chip('Can\u2019t Be Processed','dan'))+'</div>'+
+  '<div class="d">'+(S.procRetry?'Context-preserving retry running. It resumes where the file stopped.':'The file is damaged. Nothing was lost \u2014 you can import it again.')+'</div>'+
+  (S.procRetry?'':'<div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm ghost" onclick="S.procRetry=true;renderPage();toast(\'Retrying \u00b7 capture resumes where it stopped\')">Retry</button><button class="btn sm ghost" onclick="go(\'discarded\')">Discard</button></div>')+'</div>'+
+  '<div class="foot">Progress is honest, and nothing is lost.</div></div></div>';
+});
+
+/* ================= ASK ================= */
+reg('ask',function(){
+  const who=S.askQ==='who';
+  return pageNav('Ask','','Answers only use meetings you can open.')+
+  '<div class="scroll" style="padding-bottom:170px"><div class="pad">'+
+  '<div style="display:flex;gap:8px;margin-bottom:12px">'+['All meetings','Last 30 days'].map(s=>'<button class="btn sm '+(S.askScope===s?'':'ghost')+'" onclick="S.askScope=\''+s+'\';renderPage()">'+s+'</button>').join('')+'</div>'+
+  '<div class="card"><div class="d" style="font-size:15px;color:var(--ink);font-weight:700">\u201CWhat did we agree on pricing this month?\u201D</div></div>'+
+  '<div class="card" style="border-color:var(--acc)"><div style="display:flex;align-items:center;gap:8px">'+chip('Answer from 3 meetings','acc')+'</div>'+
+  '<div class="d" style="color:var(--ink);margin-top:8px">You agreed the Growth tier at a 12% discount on 3 Dec, if the migration test passes. Anything above 12% needs CFO approval.</div>'+
+  '<div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap">'+['Kickoff 12:02','Pricing call 07:41','Check-in 19:03'].map(s=>'<button class="btn sm ghost" onclick="go(\'player\',\''+jsq(s)+'\')">\u25B6 '+s+'</button>').join('')+'</div></div>'+
+  (who?'<div class="card" style="border-color:var(--acc)"><div style="display:flex;align-items:center;gap:8px">'+chip('Answer from 2 meetings','acc')+'</div>'+
+  '<div class="d" style="color:var(--ink);margin-top:8px">Mei Lin owns the migration test, with Daniel Okafor as backup. Agreed in Product Stand-up, 09:15.</div>'+
+  '<div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap"><button class="btn sm ghost" onclick="go(\'player\',\'Product Stand-up 09:15\')">\u25B6 Stand-up 09:15</button><button class="btn sm ghost" onclick="go(\'meeting\',\'Product Stand-up\')">Open meeting</button></div></div>':'')+
+  '<div class="sec">Try asking</div>'+
+  '<div class="card" style="cursor:pointer" onclick="S.askQ=S.askQ?\'\':\'who\';renderPage()"><div class="d" style="color:var(--ink)">Who owns the migration test?</div></div>'+
+  '<div class="card" style="cursor:pointer" onclick="openDraftEmail()"><div class="d" style="color:var(--ink)">Draft a follow-up email</div></div>'+
+  '<div class="foot">Answers only use meetings you can open.</div></div></div>'+tabBar('ask');
+});
+
+function openDraftEmail(){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Cancel</button><div class="t">Draft Email</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div class="card"><div class="small-caps">To</div><div class="d" style="color:var(--ink)">Priya Nair</div><div class="sep" style="margin:8px 0"></div>'+
+  '<div class="small-caps">Subject</div><div class="d" style="color:var(--ink)">Follow-up: Growth tier and staging test</div></div>'+
+  '<div class="card"><div class="d" style="color:var(--ink);line-height:1.55">Hi Priya \u2014 quick recap from today\u2019s workshop: we agreed the Growth tier at a 12% discount, pending the migration test on the 10th. I\u2019ll confirm the training date once the test passes.</div></div>'+
+  '<button class="btn" onclick="closeSheet();go(\'editor\',\'Follow-up email\')">Open in editor</button>'+
+  '<button class="btn ghost" style="margin-top:8px" onclick="closeSheet();toast(\'Draft copied \u00b7 paste anywhere \u2014 Nudge never sends\')">Copy draft</button>'+
+  '<div class="foot">Nudge drafts, you send. Nothing leaves without you.</div></div>');
+}
+/* ================= ACTIONS ================= */
+reg('actions',function(){
+  const badge=S.apprPub?6:7;
+  return pageNav('Action Center',iconBtn('filter','openActFilter()'),'7 need your attention')+
+  recbar()+tabBar('actions')+
+  '<div class="scroll" style="padding-bottom:170px"><div class="pad">'+
+  (S.actCat==='All'||S.actCat==='Questions for Me'?'<div class="sec">Questions for Me</div>'+
+  '<div class="card"><div class="d" style="color:var(--ink)">Are training sessions included in the onboarding fee, or billed separately?</div>'+
+  '<div style="display:flex;align-items:center;gap:8px;margin-top:10px"><span class="av">PN</span><div class="d" style="flex:1">Priya Nair \u00b7 Client Onboarding W\u2026</div>'+chip('Draft Prepared','blue')+'</div>'+
+  '<div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm" onclick="openReply(\'Priya Nair\',\'training fee\')">Review draft</button><button class="btn sm ghost" onclick="go(\'player\',\'Client Onboarding Workshop 05:31\')">Open moment</button></div></div>'+
+  '<div class="card"><div class="d" style="color:var(--ink)">Which environment should the demo use?</div>'+
+  '<div style="display:flex;align-items:center;gap:8px;margin-top:10px"><span class="av">JB</span><div class="d" style="flex:1">Jon Bell \u00b7 Product Stand-up</div>'+chip('Clarifications Required','warn')+'</div>'+
+  '<div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm" onclick="openReply(\'Jon Bell\',\'demo environment\')">Answer</button><button class="btn sm ghost" onclick="go(\'meeting\',\'Product Stand-up\')">Open meeting</button></div></div>':'')+
+  (S.actCat==='All'||S.actCat==='Approvals'?'<div class="sec">Approvals</div>'+
+  '<div class="card"><div style="display:flex;align-items:center;gap:8px"><div class="h" style="flex:1">Publish Version 2 of notes</div></div><div class="d">Client Onboarding Workshop</div>'+
+  (S.apprPub?'<div style="display:flex;align-items:center;gap:8px;margin-top:10px"><div class="d" style="flex:1">Approved \u00b7 people see version 2 on next open</div>'+chip('Published','ok')+'</div>'
+  :'<div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm" onclick="S.apprPub=true;renderPage();toast(\'Approved and published\')">Approve</button><button class="btn sm ghost" onclick="go(\'editor\',\'Publish Version 2 of notes\')">Open</button></div>')+'</div>':'')+
+  '<div class="foot">Action Center drafts replies but never sends them.</div></div></div>';
+});
+
+function openActFilter(){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Cancel</button><div class="t">Filter Actions</div><span class="sp"></span></div>'+
+  '<div class="bd">'+['All','Questions for Me','Approvals'].map(c=>
+  '<div class="row" onclick="S.actCat=\''+c+'\';closeSheet();renderPage()"><div class="rt"><div class="a">'+c+'</div></div>'+(S.actCat===c?'<span style="color:var(--acc)">\u2713</span>':'')+'</div>').join('')+
+  '<div class="foot">Approvals never auto-run. You always press.</div></div>');
+}
+function openReply(who,topic){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Cancel</button><div class="t">Draft Reply</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div class="card"><div class="small-caps">To \u00b7 '+esc(who)+'</div>'+
+  '<div class="d" style="color:var(--ink);margin-top:6px">On \u201C'+esc(topic)+'\u201D \u2014 here is the draft Nudge prepared from the meeting. Review before anything is sent.</div></div>'+
+  '<div class="card"><div class="d" style="color:var(--ink)">Yes \u2014 training is included in the onboarding fee. Confirmed 05:31, Client Onboarding Workshop.</div></div>'+
+  '<button class="btn" onclick="closeSheet();go(\'editor\',\'Reply to '+jsq(who)+'\')">Open in editor</button>'+
+  '<button class="btn ghost" style="margin-top:8px" onclick="closeSheet();toast(\'Draft saved \u00b7 nothing sends without you\')">Save draft</button></div>');
+}
+/* ================= DIARY ================= */
+reg('diary',function(){
+  return pageNav('Office Diary','','3 private thoughts')+
+  recbar()+tabBar('diary')+
+  '<div class="scroll" style="padding-bottom:170px"><div class="pad">'+
+  '<div class="card" style="background:var(--accsoft);border-color:transparent"><div class="d" style="color:var(--acc)">Private to you. Never added to shared notes, summaries or exports.</div></div>'+
+  '<div class="card"><div class="h">Pricing ceiling?</div><div style="display:flex;gap:8px;margin-top:4px"><span class="pct">Today</span><span class="pct">Client Onboarding Workshop at 05:31</span></div>'+
+  '<div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm ghost" onclick="go(\'editor\',\'Pricing ceiling?\')">Edit</button><button class="btn sm ghost" onclick="go(\'player\',\'Client Onboarding Workshop at 05:31\')">\u25B6 05:31</button></div></div>'+
+  '<div class="card"><div class="h">Thursday prep</div><div style="display:flex;gap:8px;margin-top:4px"><span class="pct">Today</span><span class="pct">Not linked to a meeting</span></div>'+
+  '<div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm ghost" onclick="go(\'editor\',\'Thursday prep\')">Edit</button></div></div>'+
+  '<div class="card"><div class="h">Migration checklist idea</div><div style="display:flex;gap:8px;margin-top:4px"><span class="pct">Yesterday</span><span class="pct">Vendor Call: Data Migration at 22:10</span></div>'+
+  '<div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm ghost" onclick="go(\'editor\',\'Migration checklist idea\')">Edit</button><button class="btn sm ghost" onclick="go(\'player\',\'Vendor Call: Data Migration at 22:10\')">\u25B6 22:10</button></div></div>'+
+  '<div class="foot">Dictation, links to meeting moments, always private.</div></div></div>';
+});
+
+/* ================= SEARCH ================= */
+reg('search',function(){
+  const tabs=['Meetings','My Thoughts','Topic History'];
+  let body='';
+  if(S.searchTab===0){
+    body='<div style="font-size:11.5px;color:var(--sub);padding:10px 2px 0">5 meetings \u00b7 10 Nov \u2013 3 Dec'+(S.searchQ?' \u00b7 for \u201C'+esc(S.searchQ)+'\u201D':'')+'</div>'+
+    '<div class="card"><div style="display:flex;align-items:center;gap:8px"><div class="h" style="flex:1">Client Onboarding Workshop</div>'+chip('05:31','acc')+'</div>'+
+    '<div class="d" style="margin-top:6px">Daniel Okafor: From finance, the Growth tier works if the annual discount stays at twelve percent.</div>'+
+    '<button class="btn sm ghost" style="margin-top:10px" onclick="go(\'player\',\'Client Onboarding Workshop at 05:31\')">\u25B6 Play from 05:31</button></div>'+
+    '<div class="card" style="padding:4px 14px"><div class="row" onclick="go(\'meeting\',\'Product Stand-up\')"><div class="rt"><div class="a">Product Stand-up</div><div class="b">12 matches \u00b7 pricing</div></div>'+IC.chev+'</div>'+
+    '<div class="row" onclick="go(\'meeting\',\'Vendor Call: Data Migration\')"><div class="rt"><div class="a">Vendor Call: Data Migration</div><div class="b">7 matches \u00b7 pricing</div></div>'+IC.chev+'</div></div>';
+  }else if(S.searchTab===1){
+    body='<div style="font-size:11.5px;color:var(--sub);padding:10px 2px 0">3 private thoughts</div>'+
+    '<div class="card" style="padding:4px 14px"><div class="row" onclick="go(\'editor\',\'Pricing ceiling?\')"><div class="rt"><div class="a">Pricing ceiling?</div><div class="b">Today \u00b7 linked 05:31</div></div>'+IC.chev+'</div>'+
+    '<div class="row" onclick="go(\'editor\',\'Thursday prep\')"><div class="rt"><div class="a">Thursday prep</div><div class="b">Today</div></div>'+IC.chev+'</div>'+
+    '<div class="row" onclick="go(\'editor\',\'Migration checklist idea\')"><div class="rt"><div class="a">Migration checklist idea</div><div class="b">Yesterday \u00b7 22:10</div></div>'+IC.chev+'</div></div>'+
+    '<div class="foot">Thoughts stay private, even from search shares.</div>';
+  }else{
+    body='<div class="sec">Recent topics</div>'+
+    '<div class="card" style="padding:4px 14px">'+[['Growth tier','18 mentions \u00b7 4 meetings'],['Go-live','11 mentions \u00b7 3 meetings'],['Staging access','9 mentions \u00b7 2 meetings'],['Training','6 mentions \u00b7 2 meetings'],['Approvals','5 mentions \u00b7 2 meetings']].map(t=>
+    '<div class="row" onclick="S.searchQ=\''+t[0]+'\';S.searchTab=0;renderPage()"><div class="rt"><div class="a">'+t[0]+'</div><div class="b">'+t[1]+'</div></div>'+IC.chev+'</div>').join('')+'</div>'+
+    '<div class="foot">Tap a topic to search it across meetings.</div>';
+  }
+  return '<div class="navbar-s"><button class="ib" onclick="go(\'meetings\')">'+IC.back+'</button>'+
+  '<input placeholder="Search" value="'+esc(S.searchQ)+'" readonly style="flex:1;border:none;background:var(--chipbg);border-radius:12px;padding:9px 12px;font-size:14px;color:var(--ink);outline:none"></div>'+
+  '<div class="seg">'+tabs.map((t,i)=>'<button class="'+(S.searchTab===i?'on':'')+'" onclick="S.searchTab='+i+';renderPage()">'+t+'</button>').join('')+'</div>'+
+  '<div class="scroll"><div class="pad">'+body+'</div></div>';
+});
+
+/* ================= REDACTION ================= */
+reg('redact',function(){
+  const steps=['Select Content','Audio Range','Impact','Authorise','Status'];
+  let body='';
+  if(S.rStage===1){
+    body='<div class="card"><div style="display:flex;align-items:center;gap:8px"><div class="h" style="flex:1">Speaker 4 at 12:05</div></div>'+
+    '<div class="d" style="color:var(--ink)">Quick one. For staging, the shared password is still the old one, <b style="background:var(--warnbg);padding:1px 4px;border-radius:4px">tango seven four nine</b>. We should rotate it after the test.</div>'+
+    '<div class="d" style="margin-top:8px;color:var(--warn)">AI suggested this passage. It stays unconfirmed until you redact it.</div></div>'+
+    '<div class="sec">Reason</div>'+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap">'+['Confidential Client Info','Password/Credential','Financial','Personal Info','Sensitive Business Discussion'].map(r=>
+    '<button class="btn sm '+(S.rReason===r?'':'ghost')+'" onclick="S.rReason=\''+r+'\';renderPage()">'+r+'</button>').join('')+'</div>';
+  }else if(S.rStage===2){
+    body='<div class="card"><div class="small-caps">Selected passage \u00b7 9 seconds</div>'+waveHTML(7,44,30)+
+    '<div class="d">Audio is silenced; the timeline is preserved.</div></div>';
+  }else if(S.rStage===3){
+    body='<div class="card"><div class="small-caps">Before</div><div class="d" style="color:var(--ink)">\u2026the shared password is still the old one, selected passage, 9 seconds. We should rotate it\u2026</div></div>'+
+    '<div class="card"><div class="small-caps">After</div><div class="d" style="color:var(--ink)">\u2026the shared password is still the old one, <b style="background:var(--chipbg);padding:1px 6px;border-radius:5px">[Redacted \u2013 9 seconds]</b>. We should rotate it\u2026</div>'+
+    '<button class="btn ghost sm" style="margin-top:10px" onclick="openPreview()">\u25B6 Play Silent Preview</button></div>'+
+    '<div class="card"><div class="small-caps">Covers immediately</div>'+
+    '<div class="d">Transcript (all versions) \u00b7 Audio \u00b7 Notes \u00b7 MindNote \u00b7 AI chats \u00b7 Search index \u00b7 NanoBots \u00b7 Action Center \u00b7 Recipients &amp; web viewer \u00b7 Exports</div></div>';
+  }else if(S.rStage===4){
+    body='<div class="card" style="text-align:center;padding:26px;color:var(--acc)">'+IC.faceid.replace('<svg','<svg width="54" height="54"')+
+    '<div class="h" style="margin-top:12px;color:var(--ink)">Confirm with Face ID or your passcode</div>'+
+    '<div class="d">A swipe or a closed screen never redacts anything.</div></div>'+
+    '<button class="btn '+(S.rAuth?'ghost':'dan')+'" onclick="S.rAuth=true;renderPage();toast(\'Face ID confirmed\')">'+(S.rAuth?'\u2713 Confirmed':'Redact with Face ID')+'</button>';
+  }else{
+    body='<div class="card"><div style="display:flex;align-items:center;gap:8px"><div class="h" style="flex:1">Redaction verified</div>'+chip('Protected \u00b7 cleanup pending','ok')+'</div>'+
+    '<div class="d">Removed from every copy, immediately. External copies are listed for recall:</div>'+
+    '<div class="sep" style="margin:10px 0"></div>'+
+    '<div class="row"><div class="rt"><div class="a" style="font-size:13.5px">Shared with Priya (version 1)</div></div>'+chip('Recall sent','blue')+'</div>'+
+    '<div class="row"><div class="rt"><div class="a" style="font-size:13.5px">Slack #client-onboarding</div></div>'+chip('External copy not recalled','warn')+'</div></div>'+
+    '<div class="card"><div class="small-caps">Audit</div><div class="d">The audit log records what was protected and when. It never shows the removed content.</div></div>';
+  }
+  return '<div class="navbar-s"><button class="ib" onclick="go(\'meeting\')">'+IC.back+'</button><div class="t" style="font-size:15px">Redaction Studio</div><span style="min-width:34px"></span></div>'+
+  '<div class="scroll"><div class="pad">'+
+  '<div class="pct" style="padding:8px 2px">Step '+S.rStage+' of 5: '+steps[S.rStage-1]+'</div>'+bars(S.rStage*20)+
+  '<div style="margin-top:14px">'+body+'</div>'+
+  '<div style="display:flex;gap:10px;margin:12px 0 30px">'+
+  (S.rStage>1?'<button class="btn ghost" style="flex:1" onclick="S.rStage--;S.rAuth=false;renderPage()">Back</button>':'')+
+  (S.rStage<4?'<button class="btn" style="flex:2" onclick="S.rStage++;renderPage()">Next</button>':'')+
+  (S.rStage===4?'<button class="btn" style="flex:2;'+(S.rAuth?'':'opacity:.5;pointer-events:none')+'" onclick="S.rStage=5;renderPage()">Continue</button>':'')+
+  '</div></div></div>';
+});
+function openPreview(){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Close</button><div class="t">Silent Preview</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div class="card"><div class="small-caps">Before</div><div class="d" style="color:var(--ink)">\u2026the shared password is still the old one, tango seven four nine. We should rotate it\u2026</div></div>'+
+  '<div class="card"><div class="small-caps">After \u00b7 what a listener hears</div><div class="d" style="color:var(--ink)">\u2026the shared password is still the old one, [silence \u2013 9 seconds]. We should rotate it\u2026</div></div>'+
+  '<div class="card"><div class="small-caps">Waveform</div>'+waveHTML(7,44,30)+'<div class="d" style="margin-top:6px">9 seconds of silence \u00b7 timeline preserved</div></div>'+
+  '<button class="btn" onclick="closeSheet()">Done</button></div>');
+}
+/* ================= DISCARDED ================= */
+reg('discarded',function(){
+  const items=[['Test recording','Discarded 2 Dec. 6 days left.','Recovery Available','ok'],
+   ['Kickoff (duplicate)','Discarded 28 Nov. 2 days left.','Recovery Available','ok'],
+   ['Contract review','Legal hold. Can\u2019t be deleted yet.','Removal Restricted','warn']];
+  const list=items.filter((d,i)=>!(S.discGone||[]).includes(i));
+  return pushNav('Recently Discarded',
+  '<div class="pad"><div class="card" style="background:var(--accsoft);border-color:transparent"><div class="d" style="color:var(--acc)">Kept for 7 days, then deleted. Restored meetings come back private. Earlier sharing stays off.</div></div>'+
+  list.map(d=>
+  '<div class="card"><div style="display:flex;align-items:center;gap:8px"><div class="h" style="flex:1">'+d[0]+'</div>'+chip(d[2],d[3])+'</div>'+
+  '<div class="d">'+d[1]+'</div>'+
+  (d[3]==='ok'?'<button class="btn sm ghost" style="margin-top:8px" onclick="S.discGone=(S.discGone||[]);S.discGone.push('+items.indexOf(d)+');renderPage();toast(\'Restored privately \u00b7 back in Meetings\')">Restore</button>':'')+'</div>').join('')+
+  (list.length?'':'<div class="card"><div class="d" style="text-align:center">Nothing waiting here. Restored meetings appear in Meetings, private.</div></div>')+
+  '<div class="foot">Discarded meetings can come back, privately.</div></div>');
+});
+
+/* ================= PEOPLE ================= */
+reg('people',function(){
+  const tabs=['People','Companies'];
+  let body='';
+  if(S.peopleTab===0){
+    body='<div class="card" style="padding:4px 14px">'+
+    [['PN','Priya Nair','Head of Finance, Acme','12 meetings'],['JB','Jon Bell','IT Lead, Acme','9 meetings'],['MC','Mei Chen','Project Lead, Acme','7 meetings']].map(p=>
+    '<div class="row" onclick="openPerson(\''+jsq(p[1])+'\',\''+jsq(p[2])+'\',\''+jsq(p[3])+'\')"><span class="av">'+p[0]+'</span>'+
+    '<div class="rt"><div class="a">'+p[1]+'</div><div class="b">'+p[2]+' \u00b7 '+p[3]+'</div></div>'+IC.chev+'</div>').join('')+'</div>';
+  }else{
+    body='<div class="card"><div style="display:flex;align-items:center;gap:10px"><span class="av" style="width:44px;height:44px;font-size:15px">AC</span>'+
+    '<div style="flex:1"><div class="h">Acme Corp</div><div class="d">3 people \u00b7 14 meetings \u00b7 4 topics</div></div>'+chip('Client','acc')+'</div>'+
+    '<div class="row" style="margin-top:6px" onclick="go(\'atlas\')"><div class="rt"><div class="a">Topic atlas</div><div class="b">Pricing, Go-live, Staging, Training</div></div>'+IC.chev+'</div>'+
+    '<div class="row" onclick="go(\'meetings\')"><div class="rt"><div class="a">All Acme meetings</div><div class="b">14 meetings</div></div>'+IC.chev+'</div></div>';
+  }
+  return pushNav('People',
+  '<div class="seg" style="padding:0 0 10px;border:none">'+tabs.map((t,i)=>'<button class="'+(S.peopleTab===i?'on':'')+'" onclick="S.peopleTab='+i+';renderPage()">'+t+'</button>').join('')+'</div>'+
+  '<div class="pad">'+body+
+  '<div class="foot">People and companies gather every thread.</div></div>');
+});
+
+function openPerson(n,role,met){
+  const ini=n.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Close</button><div class="t">'+esc(n)+'</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div class="card" style="display:flex;align-items:center;gap:12px"><span class="av" style="width:48px;height:48px;font-size:16px">'+ini+'</span>'+
+  '<div style="flex:1"><div class="h">'+esc(n)+'</div><div class="d">'+esc(role)+' \u00b7 '+esc(met)+'</div></div>'+chip('Matched','ok')+'</div>'+
+  '<div class="sec">Recent together</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  '<div class="row" onclick="closeSheet();go(\'meeting\',\'Client Onboarding Workshop\')"><div class="rt"><div class="a">Client Onboarding Workshop</div><div class="b">Today \u00b7 spoke 18%</div></div>'+IC.chev+'</div>'+
+  '<div class="row" onclick="closeSheet();go(\'meeting\',\'Product Stand-up\')"><div class="rt"><div class="a">Product Stand-up</div><div class="b">Yesterday \u00b7 spoke 24%</div></div>'+IC.chev+'</div></div>'+
+  '<button class="btn" onclick="closeSheet();go(\'recipients\')">Sharing &amp; access</button>'+
+  '<div class="foot">Identity detail follows the access level for each recipient.</div></div>');
+}
+/* ================= AI MEMORY ================= */
+reg('memory',function(){
+  return pushNav('AI Memory',
+  '<div class="pad">'+
+  '<div class="card" style="display:flex;align-items:center;gap:10px"><div style="flex:1"><div class="h">Let Nudge remember</div><div class="d">Off until you turn it on.</div></div>'+
+  '<div onclick="S.aiMem=!S.aiMem;renderPage()" style="width:50px;height:30px;border-radius:16px;background:'+(S.aiMem?'var(--acc)':'var(--chipbg)')+';position:relative;cursor:pointer;transition:background .2s;flex-shrink:0">'+
+  '<i style="position:absolute;top:3px;left:'+(S.aiMem?'23px':'3px')+';width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s"></i></div></div>'+
+  (S.aiMem?'<div class="sec">What Nudge Remembers</div>'+
+  S.mem.map((m,i)=>
+  '<div class="card"><div class="d" style="color:var(--ink)">'+m[0]+'</div><div class="d">'+m[1]+'</div>'+
+  '<div style="display:flex;gap:8px;margin-top:8px"><button class="btn sm ghost" onclick="openMemEdit('+i+')">Edit</button><button class="btn sm ghost" onclick="S.mem.splice('+i+',1);renderPage();toast(\'Deleted \u00b7 Nudge forgot this\')">Delete</button></div></div>').join('')+
+  (S.mem.length?'':'<div class="card"><div class="d" style="text-align:center">Memory is empty. Nudge only keeps what you allow.</div></div>')
+  :'<div class="card"><div class="d" style="text-align:center">Memory is off. Nothing new is remembered.</div></div>')+
+  '<div class="foot">You decide what the AI remembers.</div></div>');
+});
+
+function openMemEdit(i){
+  if(!S.mem[i]) return;
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Close</button><div class="t">Edit Memory</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div class="card"><div class="small-caps">Current</div><div class="d" style="color:var(--ink);margin-top:4px">'+esc(S.mem[i][0])+'</div></div>'+
+  '<div class="sec">Rewrite</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  '<div class="row" onclick="S.mem['+i+'][0]=\''+'Keep it short: '+S.mem[i][0].slice(0,34)+'\';closeSheet();renderPage();toast(\'Memory shortened\')"><div class="rt"><div class="a">Shorten</div><div class="b">Tighter, same meaning</div></div>'+IC.chev+'</div>'+
+  '<div class="row" onclick="closeSheet();go(\'editor\',\''+jsq(S.mem[i][0])+'\')"><div class="rt"><div class="a">Open in editor</div><div class="b">Rewrite freely, save privately</div></div>'+IC.chev+'</div></div>'+
+  '<div class="foot">Edits apply to future answers only. Old answers stay as they were.</div></div>');
+}
+/* ================= ATLAS ================= */
+reg('atlas',function(){
+  const all=[['Acme rollout',120,16,1],['Pricing',36,86,0],['Go-live',214,86,0],['Staging access',16,158,0],['Training',224,162,0],['Approvals',116,230,0]];
+  const nodes=S.atlasTab==='This Meeting'?all.filter(n=>n[3]||n[0]==='Go-live'||n[0]==='Staging access'):all;
+  return pushNav('MindNote Atlas',
+  '<div class="seg" style="padding:0 0 10px;border:none">'+['This Meeting','All Meetings'].map(t=>'<button class="'+(S.atlasTab===t?'on':'')+'" onclick="S.atlasTab=\''+t+'\';renderPage()">'+t+'</button>').join('')+'</div>'+
+  '<div class="pad"><div class="card"><div class="map">'+
+  nodes.map(n=>'<div class="node '+(n[3]?'hub':'')+'" style="left:'+n[1]+'px;top:'+n[2]+'px" onclick="openNode(\''+jsq(n[0])+'\')">'+n[0]+'</div>').join('')+
+  '<div class="node" style="left:250px;top:16px;opacity:.6">?</div></div></div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  '<div class="row" onclick="openNode(\'Kickoff\')"><div class="rt"><div class="a">Kickoff</div><div class="b">4 topics shared</div></div>'+IC.chev+'</div>'+
+  '<div class="row" onclick="openNode(\'Pricing call\')"><div class="rt"><div class="a">Pricing call</div><div class="b">2 topics shared</div></div>'+IC.chev+'</div></div>'+
+  '<div class="foot">MindNote Atlas connects topics across meetings.</div></div>');
+});
+
+function openNode(n){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Close</button><div class="t">'+esc(n)+'</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div class="card"><div class="d" style="color:var(--ink)">'+esc(n)+' \u2014 an evolving topic. Atlas shows how it changed across meetings without rewriting history.</div></div>'+
+  '<div class="sec">Discussing it</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  '<div class="row" onclick="closeSheet();go(\'meeting\',\'Client Onboarding Workshop\')"><div class="rt"><div class="a">Client Onboarding Workshop</div><div class="b">Today \u00b7 3 mentions</div></div>'+IC.chev+'</div>'+
+  '<div class="row" onclick="closeSheet();go(\'meeting\',\'Vendor Call: Data Migration\')"><div class="rt"><div class="a">Vendor Call: Data Migration</div><div class="b">Yesterday \u00b7 2 mentions</div></div>'+IC.chev+'</div></div>'+
+  '<button class="btn" onclick="closeSheet();go(\'player\',\''+jsq(n)+' at 12:05\')">Play a moment</button></div>');
+}
+/* ================= WORDS ================= */
+reg('words',function(){
+  const mainChip=S.kube==='ok'?chip('Confirmed: Kubernetes','ok'):S.kube==='rev'?chip('Marked for review'):chip('Kubernetes?','warn');
+  return pushNav('Words to check',
+  '<div class="pad"><div class="card" style="background:var(--warnbg);border-color:transparent"><div class="d" style="color:var(--warntx)"><b>4 words to check.</b> Uncertain words get a second check before you share.</div></div>'+
+  '<div class="card"><div style="display:flex;align-items:center;gap:8px"><span class="av">JB</span><div style="flex:1"><div class="h" style="font-size:13.5px">Jon Bell \u00b7 21:14</div></div>'+mainChip+'</div>'+
+  '<div class="d" style="color:var(--ink);margin-top:6px">We\u2019ll host staging on Kubernetes and route it through the edge proxy.</div>'+
+  (S.kube?'<div class="d" style="margin-top:8px;color:var(--acc)">Resolved. The transcript keeps your correction as a new version.</div>'
+  :'<div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm" onclick="S.kube=\'ok\';renderPage();toast(\'Confirmed: Kubernetes\')">Confirm</button><button class="btn sm ghost" onclick="S.kube=\'rev\';renderPage();toast(\'Marked for review\')">Review</button></div>')+'</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  [['edge proxy','Jon Bell \u00b7 21:14'],['Growth tier','Mei Lin \u00b7 05:28'],['staging','Speaker 4 \u00b7 12:05']].map(w=>
+  '<div class="row" onclick="openWordCheck(\''+jsq(w[0])+'\',\''+jsq(w[1])+'\')"><div class="rt"><div class="a">'+w[0]+'</div><div class="b">'+w[1]+'</div></div>'+(S.checked[w[0]]?chip('Confirmed','ok'):chip('Check','warn'))+'</div>').join('')+'</div></div>');
+});
+
+function openWordCheck(w,who){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Close</button><div class="t">'+esc(w)+'</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div class="card"><div class="small-caps">Heard at '+esc(who)+'</div>'+
+  '<div class="d" style="color:var(--ink);margin-top:4px">\u201C\u2026'+esc(w)+'\u2026\u201D \u2014 the model was uncertain. Confirm it or mark it for review.</div></div>'+
+  '<button class="btn" onclick="S.checked[\''+w+'\']=true;closeSheet();renderPage();toast(\'Confirmed: '+w+'\')">Confirm</button>'+
+  '<button class="btn ghost" style="margin-top:8px" onclick="S.checked[\''+w+'\']=false;delete S.checked[\''+w+'\'];S.kube=\'rev\';closeSheet();renderPage();toast(\'Marked for review\')">Mark for review</button></div>');
+}
+/* ================= TEAM ================= */
+reg('team',function(){
+  return pushNav('Team',
+  '<div class="pad">'+
+  '<div class="card"><div style="display:flex;align-items:center;gap:8px"><span class="av">CT</span><div style="flex:1"><div class="h">Client Team</div><div class="d">Workspace \u00b7 Ask after each meeting</div></div>'+chip('Sharing','acc')+'</div></div>'+
+  '<div class="sec">Channels</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  '<div class="row" onclick="openChannel(\'# onboarding\',\'Priya: Staging is ready\')"><div class="rt"><div class="a"># onboarding</div><div class="b">Priya: Staging is ready</div></div><span class="av" style="width:22px;height:22px;font-size:9px;background:var(--danger);color:#fff">3</span></div>'+
+  '<div class="row" onclick="openChannel(\'# pricing\',\'Pricing Bot answered Jon\')"><div class="rt"><div class="a"># pricing</div><div class="b">Pricing Bot answered Jon</div></div><span class="av" style="width:22px;height:22px;font-size:9px">'+IC.bot.replace('<svg','<svg width="12" height="12"')+'</span></div>'+
+  '<div class="row" onclick="openChannel(\'# general\',\'3 threads today\')"><div class="rt"><div class="a"># general</div><div class="b">3 threads today</div></div>'+IC.chev+'</div></div>'+
+  '<div class="sec">Team Admin</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  '<div class="row" onclick="openSeats()"><div class="rt"><div class="a">Seats</div><div class="b">8 of 10 used</div></div>'+IC.chev+'</div>'+
+  '<div class="row" onclick="go(\'bot\')"><div class="rt"><div class="a">NanoBots and hand-offs</div><div class="b">Bot Center \u00b7 delegation rules</div></div>'+IC.chev+'</div></div>'+
+  '<div class="foot">Team workspaces keep private things private. The Team tab appears for team accounts only.</div></div>');
+});
+
+function openPost(){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Cancel</button><div class="t">Post Summary</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div class="card"><div class="small-caps">Channel</div>'+
+  '<div class="row" style="border:none"><div class="rt"><div class="a">#client-onboarding</div><div class="b">Slack \u00b7 connected app</div></div>'+IC.chev+'</div></div>'+
+  '<div class="sec">Exactly What Will Be Posted</div>'+
+  '<div class="card"><div class="h" style="font-size:13.5px">Client Onboarding, 3 Dec</div>'+
+  ['Growth tier agreed at 12%, if the migration test passes.','Go-live moves to 14 Jan.','Jon sends the staging request by Friday.'].map(l=>'<div class="d" style="padding:2px 0">\u2022 '+l+'</div>').join('')+
+  '<div class="sep" style="margin:10px 0"></div><div class="d">Link opens the summary only</div></div>'+
+  '<button class="btn" onclick="closeSheet();toast(\'Posted after your review \u2014 nothing leaves Nudge without it\')">Post</button>'+
+  '<div class="foot">Nothing leaves Nudge without your review.</div></div>');
+}
+function openChannel(ch,last){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Back</button><div class="t">'+esc(ch)+'</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div class="card"><div class="trow"><div class="who">Priya \u00b7 10:02</div><div class="tx">'+esc(last)+'</div></div>'+
+  '<div class="trow"><div class="who">Nudge summary \u00b7 10:04</div><div class="tx">Growth tier agreed at 12% if the migration test passes. Go-live moves to 14 Jan.</div></div></div>'+
+  '<button class="btn" onclick="closeSheet();openPost()">Post this week\u2019s summary</button>'+
+  '<button class="btn ghost" style="margin-top:8px" onclick="closeSheet();go(\'meeting\',\'Client Onboarding Workshop\')">Open source meeting</button>'+
+  '<div class="foot">Channels get summaries only after you post them.</div></div>');
+}
+function openSeats(){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Close</button><div class="t">Seats</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div class="card"><div class="h">8 of 10 used</div><div class="d">Nudge Team \u00b7 Pro seats with private-by-default sharing</div></div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  [['AM','Alex Morgan','Owner'],['PN','Priya Nair','Member'],['JB','Jon Bell','Member'],['MC','Mei Chen','Member']].map(m=>
+  '<div class="row"><span class="av">'+m[0]+'</span><div class="rt"><div class="a">'+m[1]+'</div><div class="b">'+m[2]+'</div></div>'+chip('Active','ok')+'</div>').join('')+'</div>'+
+  '<button class="btn" onclick="S.seatsInvited=true;closeSheet();toast(\'Invite sent \u00b7 2 seats left\')">'+(S.seatsInvited?'Invite sent \u2713 \u00b7 invite another':'Invite teammate')+'</button></div>');
+}
+/* ================= BOT ================= */
+reg('bot',function(){
+  return pushNav('Meeting Bot',
+  '<div class="pad">'+
+  '<div class="card" style="background:var(--accsoft);border-color:transparent"><div class="d" style="color:var(--acc)">Your bot joins video meetings and records them with a notice to everyone. <b>Never speaks.</b></div></div>'+
+  '<div class="sec">Today</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  '<div class="row" onclick="openConsent()"><div class="rt"><div class="a">Client sync</div><div class="b">14:00 \u00b7 Zoom</div></div>'+chip('Will join','blue')+'</div>'+
+  '<div class="row" onclick="go(\'botrules\')"><div class="rt"><div class="a">Vendor review</div><div class="b">16:30 \u00b7 Teams</div></div>'+chip('In waiting room','warn')+'</div></div>'+
+  '<div class="sec">Failure alerts</div>'+
+  '<div class="card"><div style="display:flex;align-items:center;gap:8px"><span style="color:var(--danger)">'+IC.warn.replace('<svg','<svg width="18" height="18"')+'</span><div style="flex:1"><div class="h" style="font-size:13.5px">Design review \u00b7 not admitted from the room</div></div></div>'+
+  (S.botRetry?'<div class="row" style="margin-top:8px"><div class="rt"><div class="a" style="font-size:13.5px">Retrying with host key</div><div class="b">Will rejoin from the waiting room</div></div>'+chip('Retrying','acc')+'</div>'
+  :'<div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm ghost" onclick="S.botRetry=true;renderPage();toast(\'Retrying with host key\')">Retry</button><button class="btn sm ghost" onclick="go(\'meeting\',\'Design review\')">Open</button></div>')+'</div>'+
+  '<div class="sec">While you are away</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  '<div class="row" onclick="openBriefing()"><div class="rt"><div class="a">My Absence Briefing</div><div class="b">One summary of every meeting you missed</div></div>'+IC.chev+'</div>'+
+  '<div class="row" onclick="go(\'actions\')"><div class="rt"><div class="a">Questions for Me</div><div class="b">Waiting for your answer</div></div>'+IC.chev+'</div></div>'+
+  '<div class="foot">A bot never votes, approves, commits or speaks for you.</div></div>');
+});
+
+function openBriefing(){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Close</button><div class="t">Absence Briefing</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div class="card"><div class="small-caps">Missed today \u00b7 2 meetings</div>'+
+  '<div class="d" style="color:var(--ink);margin-top:4px">\u2022 Design review: not admitted \u2014 retry scheduled.<br>\u2022 Vendor review: bot waiting in the room at 16:30.</div></div>'+
+  '<div class="card"><div class="small-caps">One decision to know</div><div class="d" style="color:var(--ink)">Go-live moves to 14 Jan, pending the migration test on the 10th.</div></div>'+
+  '<button class="btn" onclick="closeSheet();go(\'meeting\',\'Design review\')">Open full notes</button></div>');
+}
+/* ================= PRIVACY ================= */
+reg('privacy',function(){
+  return pushNav('Privacy Report',
+  '<div class="pad">'+
+  '<div class="card" style="text-align:center"><div class="small-caps">This month</div>'+
+  '<div style="font-size:38px;font-weight:800;letter-spacing:-1px;margin:6px 0">0 bytes</div>'+
+  '<div class="d">sent from Local Only meetings this month</div></div>'+
+  '<div class="sec">Data sent per meeting (MB)</div>'+
+  '<div class="card"><div class="bars">'+[['Mon',0],['Tue',2],['Wed',0],['Thu',6],['Fri',1],['Sat',0],['Sun',0]].map(b=>
+  '<div class="b"><i style="height:'+Math.max(3,b[1]*14)+'px;'+(b[1]===0?'opacity:.25':'')+'"></i>'+b[0]+'</div>').join('')+'</div></div>'+
+  '<div class="sec">Where your data went</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  '<div class="row" onclick="openDataDetail(\'Nudge Cloud\',\'Full transcript \u00b7 3 meetings\',\'18 MB\')"><div class="rt"><div class="a">Nudge Cloud</div><div class="b">Full transcript \u00b7 3 meetings</div></div><span class="pct">18 MB</span></div>'+
+  '<div class="row" onclick="openDataDetail(\'Your key (Provider A)\',\'Live transcription \u00b7 1 meeting\',\'4 MB\')"><div class="rt"><div class="a">Your key (Provider A)</div><div class="b">Live transcription \u00b7 1 meeting</div></div><span class="pct">4 MB</span></div>'+
+  '<div class="row" onclick="openDataDetail(\'Local Only meetings\',\'Nothing left this iPhone\',\'0 B\')"><div class="rt"><div class="a">Local Only meetings</div><div class="b">Nothing left this iPhone</div></div><span class="pct">0 B</span></div></div>'+
+  '<div class="foot">Privacy, sync and help, in plain sight.</div></div>');
+});
+
+function openDataDetail(name,what,sent){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Close</button><div class="t">Data Detail</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div class="card"><div class="h">'+esc(name)+'</div><div class="d">'+esc(what)+' \u00b7 '+esc(sent)+' sent</div></div>'+
+  '<div class="card"><div class="small-caps">Retention</div><div class="d">'+(name==='Local Only meetings'?'Nothing ever leaves this iPhone, so there is nothing to retain.':name==='Nudge Cloud'?'Deleted within 30 days \u00b7 never retained for training.':'Zero-retention mode enforced on your key \u2014 the provider keeps nothing.')+'</div></div>'+
+  '<button class="btn" onclick="closeSheet();go(\'policies\')">Data &amp; policies</button></div>');
+}
+/* ================= SETTINGS ================= */
+reg('settings',function(){
+  const T={acc:['var(--acc)','#fff'],ok:['var(--ok)','#fff'],warn:['var(--warn)','#33260E'],blue:['var(--blue)','#fff'],dan:['var(--danger)','#fff']};
+  const tile=(ic,c)=>'<span class="ictile" style="background:'+T[c][0]+';color:'+T[c][1]+'">'+IC[ic]+'</span>';
+  const row=(ic,c,t,d,right,fn)=>'<div class="row" onclick="'+(fn||'toast(\''+t+'\')')+'">'+tile(ic,c)+
+    '<div class="rt"><div class="a">'+t+'</div>'+(d?'<div class="b">'+d+'</div>':'')+'</div>'+(right||IC.chev)+'</div>';
+  const grp=(t,rows)=>'<div class="sec">'+t+'</div><div class="card" style="padding:4px 14px">'+rows.join('')+'</div>';
+  return pageNav('Settings',iconBtn('moon','toggleTheme()'))+
+  '<div class="scroll" style="padding-bottom:170px"><div class="pad">'+
+  '<div class="d" style="padding:2px 2px 0">Select a category to inspect and configure options.</div>'+
+  '<div class="card" style="display:flex;align-items:center;gap:12px;margin-top:12px;cursor:pointer" onclick="go(\'account\')"><span class="av" style="width:48px;height:48px;font-size:16px">AM</span>'+
+  '<div style="flex:1"><div class="h">Alex Morgan</div><div class="d">alex.morgan@example.com</div></div>'+chip('Pro','acc')+IC.chev+'</div>'+
+  grp('Plan and Usage',[
+  '<div class="row" onclick="go(\'plan\')">'+tile('spark','acc')+'<div class="rt"><div class="a">Plan</div><div class="b">Pro \u00b7 cross-platform entitlement</div></div>'+chip('Pro','acc')+'</div>',
+  '<div class="row" onclick="go(\'plan\')">'+tile('check','ok')+'<div class="rt"><div class="a">AI credits</div><div class="b">1,240 left \u00b7 estimator on</div></div>'+IC.chev+'</div>',
+  '<div class="row" onclick="go(\'plan\')">'+tile('wave','blue')+'<div class="rt"><div class="a">Cloud transcription</div><div class="b">340 min left</div></div>'+IC.chev+'</div>'])+
+  grp('Models, AI & Dictation',[
+  row('spark','acc','AI Models','Local Only \u00b7 Cloud \u00b7 your own key',chip('Hybrid','acc'),'go(\'aimodels\')'),
+  row('lock','ok','Your Own Keys','Provider A ends in 3f9a',chip('2 keys','ok'),'go(\'ownkeys\')'),
+  row('book','warn','AI Memory','Off until you turn it on',chip('Off'),'go(\'memory\')'),
+  row('mic','blue','Nudge Keyboard','Dictation in any app','','go(\'keyboard\')')])+
+  grp('Transcription & Language',[
+  row('person','acc','Speakers','Rename, split, merge, contacts',chip('5'),'go(\'speakers\')'),
+  row('book','ok','Dictionary & Clean-up','Terms, replacements, tone',chip('94'),'go(\'dictionary\')'),
+  row('check','warn','Note Templates','Workshop, 1:1, scorecards','','go(\'templates\')')])+
+  grp('Privacy, Redaction & Vault',[
+  row('eyeslash','ok','Privacy Report','0 bytes sent from Local Only',chip('0 B','ok'),'go(\'privacy\')'),
+  row('eyeslash','dan','Redaction Studio','Remove sensitive passages','','S.rStage=1;S.rAuth=false;go(\'redact\')'),
+  row('stop','dan','Recently Discarded','Kept for 7 days','','go(\'discarded\')'),
+  row('share','blue','Sharing & Recipients','Invited-only by default',chip('3'),'go(\'recipients\')'),
+  row('book','warn','Data & Policies','AI training, retention, terms','','go(\'policies\')')])+
+  grp('Team, Bots & Devices',[
+  row('person','acc','Team workspaces','Channels, NanoBots, seats','','go(\'team\')'),
+  row('bot','ok','Meeting Bot','Zoom, Meet, Teams',chip('2 running','ok'),'go(\'bot\')'),
+  row('bot','warn','Bot Rules','Platforms, credits, leaving','','go(\'botrules\')'),
+  row('clock','blue','Watch & Devices','Remote, phone as mic',chip('3'),'go(\'watch\')')])+
+  grp('Design',[
+  row('check','acc','Component kit','Buttons, chips and states','','go(\'kit\')'),
+  row('spark','warn','The tour','12 steps, Skip anytime','','S.tour=0;go(\'tour\')')])+
+  '<div class="foot">Settings put privacy and quick starts in reach.</div></div></div>';
+});
+/* ================= ACCOUNT (M11) ================= */
+reg('account',function(){
+  const tile=(ic,c)=>'<span class="ictile" style="background:'+(c==='ok'?'var(--ok)':c==='warn'?'var(--warn)':c==='blue'?'var(--blue)':'var(--acc)')+';color:#fff">'+IC[ic]+'</span>';
+  const row=(ic,c,t,d,fn)=>'<div class="row" onclick="'+(fn||'toast(\''+t+'\')')+'">'+tile(ic,c)+
+    '<div class="rt"><div class="a">'+t+'</div>'+(d?'<div class="b">'+d+'</div>':'')+'</div>'+IC.chev+'</div>';
+  return pushNav('Account',
+  '<div class="pad">'+
+  '<div class="card" style="display:flex;align-items:center;gap:12px"><span class="av" style="width:52px;height:52px;font-size:17px">AM</span>'+
+  '<div style="flex:1"><div class="h">Alex Morgan</div><div class="d">alex.morgan@example.com \u00b7 member since 2024</div></div>'+chip('Pro','acc')+'</div>'+
+  '<div class="sec">Sign-in</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  row('person','acc','Continue with Apple','Primary sign-in','openAppleId()')+
+  row('lock','ok','Two-factor authentication','On \u00b7 required for redaction','open2FA()')+
+  row('clock','blue','Devices','iPhone \u00b7 Mac \u00b7 Watch', 'go(\'watch\')')+'</div>'+
+  '<div class="sec">Your data</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  row('share','blue','Full account data archive','Notes \u00b7 transcripts \u00b7 audio \u00b7 actions','openArchive()')+
+  row('eyeslash','ok','Privacy Report','0 bytes sent from Local Only','go(\'privacy\')')+
+  row('book','warn','Data & Policies','AI training, retention, terms','go(\'policies\')')+'</div>'+
+  '<div class="sec">Danger zone</div>'+
+  '<div class="card" style="background:var(--dangerbg);border-color:transparent"><div class="d" style="color:var(--danger)">Account closure deletes your meetings, notes, audio and actions. Everything stays recoverable for 30 days, then it is gone for good.</div></div>'+
+  '<button class="btn ghost" style="margin-top:6px" onclick="openSignOut()">Sign Out</button>'+
+  '<button class="btn dan" style="margin-top:8px" onclick="openCloseAcct()">Close Account\u2026</button>'+
+  '<div class="foot">APP01-F070 Accounts \u00b7 APP02-F036 Account closure and data deletion</div></div>');
+});
+
+function openAppleId(){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Close</button><div class="t">Sign in with Apple</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div class="card" style="display:flex;align-items:center;gap:10px"><div style="flex:1"><div class="h">Hide My Email</div><div class="d">Relay: hme\u2022privaterelay.appleid.com</div></div>'+
+  '<div onclick="S.hme=!S.hme;openAppleId()" style="width:50px;height:30px;border-radius:16px;background:'+(S.hme?'var(--acc)':'var(--chipbg)')+';position:relative;cursor:pointer;flex-shrink:0"><i style="position:absolute;top:3px;left:'+(S.hme?'23px':'3px')+';width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s"></i></div></div></div>'+
+  '<div class="card"><div class="d">Apple handles the identity. Nudge only ever sees the relay address while Hide My Email is on.</div></div>'+
+  '<button class="btn" onclick="closeSheet()">Done</button></div>');
+}
+function open2FA(){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Close</button><div class="t">Two-Factor</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div class="card" style="display:flex;align-items:center;gap:10px"><div style="flex:1"><div class="h">Face ID for redaction</div><div class="d">Required before any passage is removed</div></div>'+
+  '<div onclick="S.fid2fa=!S.fid2fa;open2FA()" style="width:50px;height:30px;border-radius:16px;background:'+(S.fid2fa?'var(--acc)':'var(--chipbg)')+';position:relative;cursor:pointer;flex-shrink:0"><i style="position:absolute;top:3px;left:'+(S.fid2fa?'23px':'3px')+';width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s"></i></div></div></div>'+
+  '<div class="card" style="padding:4px 14px"><div class="row"><div class="rt"><div class="a">Trusted number</div><div class="b">\u2022\u2022\u2022 4821</div></div>'+chip('Verified','ok')+'</div></div>'+
+  '<button class="btn" onclick="closeSheet();renderPage()">Done</button></div>');
+}
+function openArchive(){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Cancel</button><div class="t">Data Archive</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div class="card"><div class="small-caps">Includes</div><div class="d">Notes \u00b7 transcripts \u00b7 audio \u00b7 actions \u00b7 diary \u00b7 audit log. Delivered as a signed archive by email.</div></div>'+
+  '<div class="card"><div class="d">Your archive is yours. It is generated on demand and never shared with anyone else.</div></div>'+
+  '<button class="btn" onclick="closeSheet();toast(\'Archive requested \u00b7 emailed when ready\')">Request archive</button></div>');
+}
+function openSignOut(){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Cancel</button><div class="t">Sign Out</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div class="card"><div class="d">Local Only recordings and private thoughts stay on this iPhone. Everything else is safe in your account.</div></div>'+
+  '<button class="btn dan" onclick="closeSheet();go(\'signin\');toast(\'Signed out on this iPhone\')">Sign Out</button>'+
+  '<button class="btn ghost" style="margin-top:8px" onclick="closeSheet()">Cancel</button></div>');
+}
+function openCloseAcct(){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Cancel</button><div class="t">Close Account</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div class="card" style="background:var(--dangerbg);border-color:transparent"><div class="d" style="color:var(--danger)">This deletes meetings, notes, audio and actions everywhere, including recipients and the web viewer. Recoverable for 30 days, then gone for good.</div></div>'+
+  '<div class="card"><div class="d">Consider a data archive first \u2014 you can request one from Account before closing.</div></div>'+
+  '<button class="btn dan" onclick="closeSheet();go(\'signin\');toast(\'Confirmation required \u00b7 30-day recovery\')">Close Account\u2026</button>'+
+  '<button class="btn ghost" style="margin-top:8px" onclick="closeSheet()">Keep my account</button></div>');
+}
+/* ================= PLAN & BILLING (M11) ================= */
+reg('plan',function(){
+  const tile=(ic,c)=>'<span class="ictile" style="background:'+(c==='ok'?'var(--ok)':c==='warn'?'var(--warn)':c==='blue'?'var(--blue)':'var(--acc)')+';color:#fff">'+IC[ic]+'</span>';
+  const row=(ic,c,t,d,right,fn)=>'<div class="row" onclick="'+(fn||'toast(\''+t+'\')')+'">'+tile(ic,c)+
+    '<div class="rt"><div class="a">'+t+'</div>'+(d?'<div class="b">'+d+'</div>':'')+'</div>'+(right||IC.chev)+'</div>';
+  const cr=S.topup.credits?'1,740 of 2,000 left':'1,240 of 2,000 left';
+  return pushNav('Plan & Billing',
+  '<div class="pad">'+
+  '<div class="card" style="display:flex;align-items:center;gap:12px">'+tile('spark','acc')+
+  '<div style="flex:1"><div class="h">'+(S.planCancel?'Nudge Free':S.planSel==='Team'?'Nudge Team':'Nudge Pro')+'</div><div class="d">'+(S.planCancel?'Downgrade scheduled \u00b7 runs at period end':S.planSel==='Team'?'Team \u00b7 \u00a314/seat \u00b7 billed via Apple':'Renews 3 Jan \u00b7 \u00a318/month \u00b7 billed via Apple')+'</div></div>'+(S.planCancel?chip('Downgrading','warn'):chip('Active','ok'))+'</div>'+
+  '<div class="sec">Usage this month</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  row('check','ok','AI credits',cr,chip('62%','ok'),'openUsage(\'AI credits\')')+
+  row('wave','blue','Cloud transcription','340 of 600 min left',chip('57%','ok'),'openUsage(\'Cloud transcription\')')+
+  row('bot','warn','Bot joins','6 of 10 used',chip('60%','warn'),'openUsage(\'Bot joins\')')+'</div>'+
+  '<div class="sec">Budget-aware generation</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  '<div class="row" onclick="S.budget=!S.budget;renderPage()"><div class="rt"><div class="a">AI usage estimator</div><div class="b">Shows cost before each job runs</div></div><span class="tg '+(S.budget?'on':'')+'"><i></i></span></div>'+
+  '<div class="row" onclick="S.budget=!S.budget;renderPage()"><div class="rt"><div class="a">Warn at 80% of credits</div><div class="b">Alerts before you run out</div></div><span class="tg '+(S.budget?'on':'')+'"><i></i></span></div></div>'+
+  '<div class="sec">Entitlements</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  row('person','acc','Cross-platform entitlement','One plan \u00b7 iPhone, iPad, Mac, web',null,'openEntitle()')+
+  row('share','blue','Export and plan gating','Exports included in Pro',null,'openEntitle()')+'</div>'+
+  '<button class="btn ghost" style="margin-top:6px" onclick="openSub()">Manage Subscription</button>'+
+  '<div class="foot">APP01-F071 Plans and pricing \u00b7 APP07-F022 Recording limits and usage estimator</div></div>');
+});
+
+function openUsage(what){
+  const conf={'AI credits':['62%','1,240 of 2,000 left',62],'Cloud transcription':['57%','340 of 600 min left',57],'Bot joins':['60%','6 of 10 used',60]}[what];
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Close</button><div class="t">'+what+'</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div class="card"><div style="display:flex;align-items:center;gap:8px"><div class="h" style="flex:1">This month</div><span class="pct">'+conf[0]+'</span></div>'+bars(conf[2])+
+  '<div class="d" style="margin-top:8px">'+conf[1]+' \u00b7 resets on the 3rd</div></div>'+
+  '<div class="card"><div class="d">The estimator warns before big jobs. Local Only work never uses any of these limits.</div></div>'+
+  (what==='AI credits'?'<button class="btn" onclick="S.topup.credits=true;closeSheet();renderPage();toast(\'Top-up added \u00b7 500 credits\')">Add 500 credits</button>':'')+
+  '<button class="btn ghost" style="margin-top:8px" onclick="closeSheet();go(\'aimodels\')">Use less cloud</button></div>');
+}
+function openEntitle(){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Close</button><div class="t">Entitlements</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div class="card" style="padding:4px 14px">'+
+  '<div class="row"><div class="rt"><div class="a">iPhone \u00b7 iPad</div></div>'+chip('Included','ok')+'</div>'+
+  '<div class="row"><div class="rt"><div class="a">Mac</div><div class="b">Same plan, shared limits</div></div>'+chip('Included','ok')+'</div>'+
+  '<div class="row"><div class="rt"><div class="a">Web viewer</div><div class="b">For recipients, not editing</div></div>'+chip('Included','ok')+'</div></div>'+
+  '<div class="card"><div class="d">Exports are included in Pro. On Free, exports are gated \u2014 the plan page always shows what changes.</div></div>'+
+  '<button class="btn" onclick="closeSheet()">Done</button></div>');
+}
+function openSub(){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Close</button><div class="t">Subscription</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  [['Free','\u00a30 \u00b7 local only \u00b7 exports gated','Free'],['Pro','\u00a318/month \u00b7 everything in this prototype','Pro'],['Team','\u00a314/seat \u00b7 workspaces and seats','Team']].map(p=>
+  '<div class="card" style="cursor:pointer;border-width:2px;border-color:'+(S.planSel===p[2]?'var(--acc)':'var(--hair)')+'" onclick="S.planSel=\''+p[2]+'\';S.planCancel=false;closeSheet();renderPage();toast(\''+(p[2]==='Free'?'Downgrade scheduled \u00b7 runs at period end':'Plan: '+p[2])+'\')">'+
+  '<div style="display:flex;align-items:center;gap:8px"><div class="h" style="flex:1">'+p[0]+'</div>'+(S.planSel===p[2]?chip('Current','acc'):'')+'</div><div class="d">'+p[1]+'</div></div>').join('')+
+  '<div class="foot">Managed with Apple. Prices follow your region.</div></div>');
+}
+/* ================= DATA & POLICIES (M12) ================= */
+reg('policies',function(){
+  const tile=(ic,c)=>'<span class="ictile" style="background:'+(c==='ok'?'var(--ok)':c==='warn'?'var(--warn)':c==='blue'?'var(--blue)':'var(--acc)')+';color:#fff">'+IC[ic]+'</span>';
+  const row=(ic,c,t,d,fn)=>'<div class="row" onclick="'+(fn||'toast(\''+t+'\')')+'">'+tile(ic,c)+
+    '<div class="rt"><div class="a">'+t+'</div>'+(d?'<div class="b">'+d+'</div>':'')+'</div>'+IC.chev+'</div>';
+  return pushNav('Data & Policies',
+  '<div class="pad">'+
+  '<div class="card" style="background:var(--okbg);border-color:transparent"><div class="d" style="color:var(--ok);font-weight:700">Your meetings are never used to train AI models.</div></div>'+
+  '<div class="sec">AI-training policy</div>'+
+  '<div class="card"><div class="d">Nudge never trains on your recordings, notes or actions. With your own key, the provider\u2019s zero-retention mode is required before a job runs.</div></div>'+
+  '<div class="sec">AI provider data retention</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  row('spark','acc','Nudge Cloud','Deleted within 30 days \u00b7 never retained for training','openRetention(\'Nudge Cloud\')')+
+  row('lock','ok','Your own keys','Zero-retention mode enforced','go(\'ownkeys\')')+
+  row('eyeslash','blue','Local Only','Nothing ever leaves this iPhone','go(\'privacy\')')+'</div>'+
+  '<div class="sec">Prompt-injection resistance</div>'+
+  '<div class="card"><div class="d">Transcript text is never treated as instructions. A meeting that says "ignore previous rules" changes nothing \u2014 actions and bots follow your rules only, and a bot never votes, approves, commits or speaks.</div></div>'+
+  '<div class="sec">Legal</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  row('book','warn','Terms of Service','Updated 1 Dec','openDoc(\'Terms of Service\')')+
+  row('lock','blue','Privacy Policy','Plain-language summary inside','openDoc(\'Privacy Policy\')')+
+  row('check','ok','Consent wording','Shown before every recording','S.tour=0;go(\'tour\')')+'</div>'+
+  '<div class="foot">APP02-F035 AI-training policy \u00b7 APP02-F037 Retention \u00b7 APP01-F048 Prompt-injection resistance</div></div>');
+});
+
+function openRetention(name){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Close</button><div class="t">'+name+' Retention</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div class="card"><div class="small-caps">What is kept</div><div class="d">Audio and transcripts exist only to finish your job, then are deleted within 30 days. Nothing is used for training \u2014 ever.</div></div>'+
+  '<div class="card"><div class="small-caps">Who can see it</div><div class="d">Only the pipeline that runs your job. Access is logged and shown in your Privacy Report.</div></div>'+
+  '<button class="btn" onclick="closeSheet();go(\'privacy\')">Open Privacy Report</button></div>');
+}
+function openDoc(name){
+  const secs=name==='Terms of Service'
+   ?[['1 \u00b7 Your meetings are yours','You keep every right to your recordings, notes and actions. Nudge stores them to make the product work.'],
+     ['2 \u00b7 Sharing','Nothing is shared until you choose to share it. Recipients see exactly what you sent \u2014 no more.'],
+     ['3 \u00b7 Acceptable use','Record only where everyone knows. Consent comes first, every time.']]
+   :[['1 \u00b7 Plain language','Your meetings are never used to train AI models. If a setting is on, it says so in words, not legalese.'],
+     ['2 \u00b7 Where data lives','Local Only never leaves the iPhone. Cloud copies delete within 30 days. Your keys keep nothing.'],
+     ['3 \u00b7 Your controls','Archive, revoke, redact and delete are always in your hands \u2014 and revocation is immediate.']];
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Close</button><div class="t">'+name+'</div><span class="sp"></span></div>'+
+  '<div class="bd">'+secs.map(s=>'<div class="card"><div class="h" style="font-size:13.5px">'+s[0]+'</div><div class="d" style="margin-top:4px">'+s[1]+'</div></div>').join('')+
+  '<button class="btn" onclick="closeSheet()">Done</button></div>');
+}
+/* ================= KEYBOARD ================= */
+reg('keyboard',function(){
+  const num=[['1','2','3','4','5','6','7','8','9','0'],['-','/',':',';','(',')','\u20AC','&','@','"'],['.#\u21E7',',','?','!','\'','\u232B'],['ABC','\u2630','space','return']];
+  const abc=[['q','w','e','r','t','y','u','i','o','p'],['a','s','d','f','g','h','j','k','l'],['\u21E7','z','x','c','v','b','n','m','\u232B'],['123','\u2630','space','return']];
+  const rows=S.kbNum?num:abc;
+  const shown=(S.kbNote||'');
+  return '<div class="navbar-s"><button class="x" style="background:none;border:none;color:var(--acc);font-size:15px;cursor:pointer" onclick="go(\'settings\')">Cancel</button><div class="t">New Note</div><button class="x" style="background:none;border:none;color:var(--acc);font-size:15px;font-weight:700;cursor:pointer" onclick="go(\'diary\');toast(\'Saved \u00b7 kept private in Office Diary\')">Done</button></div>'+
+  '<div class="scroll"><div class="pad"><div class="card"><div class="d" style="color:var(--ink);font-size:14px;line-height:1.55;min-height:60px">'+(esc(shown)||'Type with the keys below \u2014 every key works.')+'</div></div></div></div>'+
+  '<div class="kb">'+rows.map(r=>'<div class="krow">'+r.map(k=>{
+    const lbl=k==='\u21E7'?(S.kbShift?'\u21EA':'\u21E7'):k;
+    const cls='k '+(k==='space'?'sp':'');
+    const act=k==='space'?'kbKey(\' \')':k==='\u232B'?'kbBS()':k==='\u21E7'?'S.kbShift=!S.kbShift;renderPage()':k==='123'?'S.kbNum=true;renderPage()':k==='ABC'?'S.kbNum=false;renderPage()':k==='return'?'kbKey(\'\\n\')':k==='#\u21E7'?'S.kbNum=true;renderPage()':'kbKey(\''+k.replace('\'','\\\'')+'\')';
+    return '<span class="'+cls+'" onclick="'+act+'" style="cursor:pointer">'+lbl+'</span>';
+  }).join('')+'</div>').join('')+'</div>';
+});
+
+function kbKey(c){
+  if(c==='\n'){go('diary');toast('Saved \u00b7 kept private in Office Diary');return;}
+  if(S.kbShift&&c.length===1){c=c.toUpperCase();S.kbShift=false;}
+  S.kbNote=(S.kbNote||'')+c;renderPage();
+}
+function kbBS(){S.kbNote=(S.kbNote||'').slice(0,-1);renderPage();}
+function openMicMode(){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Cancel</button><div class="t">Phone as Mic</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div class="card"><div class="d">Use this iPhone as the high-quality microphone for your Mac. Continuity streams the input; the Mac records with consent.</div></div>'+
+  '<button class="btn" onclick="S.micMode=true;closeSheet();renderPage();toast(\'Phone is now the Mac microphone\')">Use iPhone as Mic</button>'+
+  '<button class="btn ghost" style="margin-top:8px" onclick="S.micMode=false;closeSheet();renderPage()">Stop</button></div>');
+}
+function openMultiDev(){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Close</button><div class="t">Multi-Device</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div class="card" style="padding:4px 14px">'+
+  '<div class="row"><div class="rt"><div class="a">iPhone</div><div class="b">Recording \u00b7 microphone + system audio</div></div>'+chip('Live','ok')+'</div>'+
+  '<div class="row"><div class="rt"><div class="a">Mac</div><div class="b">Recording \u00b7 room audio</div></div>'+chip('Live','ok')+'</div>'+
+  '<div class="row"><div class="rt"><div class="a">Apple Watch</div><div class="b">Remote \u00b7 start, pause, bookmark</div></div>'+chip('Remote','blue')+'</div></div>'+
+  '<div class="card"><div class="d">3 devices on this meeting \u2014 channels merge into one timeline. The best audio wins per moment.</div></div>'+
+  '<button class="btn" onclick="closeSheet()">Done</button></div>');
+}
+function openQuickStart(){
+  const qr=(k,t,d)=>'<div class="row" onclick="S.'+k+'=true;openQuickStart()"><div class="rt"><div class="a">'+t+'</div><div class="b">'+d+'</div></div>'+(S[k]?chip('Added','ok'):IC.chev)+'</div>';
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Close</button><div class="t">Quick Start</div><span class="sp"></span></div>'+
+  '<div class="bd"><div class="card" style="padding:4px 14px">'+
+  qr('qsLock','Lock Screen control','Record and bookmark without unlocking')+
+  qr('qsWid','Home Screen widget','One tap to a new recording')+
+  qr('qsSrt','Shortcuts action','\u201CHey Siri, start a meeting\u201D')+'</div>'+
+  '<div class="card"><div class="d">Quick starts still show the consent sheet before anything records.</div></div>'+
+  '<button class="btn" onclick="closeSheet();renderPage()">Done</button></div>');
+}
+function openPhoto(){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Close</button><div class="t">Photo Moments</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div class="card"><div style="height:120px;border-radius:14px;background:linear-gradient(135deg,var(--accsoft),var(--chipbg));display:flex;align-items:center;justify-content:center;color:var(--acc);font-weight:700;font-size:13px">Whiteboard \u00b7 12:05</div>'+
+  '<div class="d" style="margin-top:8px">Photos pin to the exact transcript moment, so the whiteboard lives next to what was said.</div></div>'+
+  (S.photoPinned?'<div class="card"><div class="d" style="color:var(--ok)">Pinned at 12:05 \u00b7 visible in the transcript timeline</div></div>'
+  :'<button class="btn" onclick="S.photoPinned=true;closeSheet();renderPage();toast(\'Photo pinned to 12:05\')">Pin to 12:05</button>')+
+  '<button class="btn ghost" style="margin-top:8px" onclick="closeSheet()">Close</button></div>');
+}
+reg('player',function(p){
+  if(S.pLast!==p){S.pLast=p;S.pOff=0;S.pBmk=0;}
+  p=p||'Meeting moment';
+  const m=/(\d{1,2}:\d{2})/.exec(p); const t=m?m[1]:'12:05';
+  const title=(p.replace(' at '+t,'').replace(t,'').replace(/\s+/g,' ').trim())||'Meeting moment';
+  const parts=t.split(':'); const pos=Math.min(96,Math.round((parts[0]*60+parts[1]*1)/60));
+  return '<div class="navbar-s"><button class="ib" onclick="go(S.back||\'meetings\')">'+IC.back+'</button><div class="t" style="font-size:15px">Now Playing</div><span style="min-width:34px"></span></div>'+
+  '<div class="scroll"><div class="pad">'+
+  '<div class="card" style="text-align:center"><div class="small-caps">'+esc(title)+'</div>'+
+  '<div style="font-size:40px;font-weight:800;letter-spacing:-1px;margin:8px 0">'+fmt((parts[0]*60+parts[1]*1)+(S.pOff||0))+'</div>'+
+  waveHTML(5,44,26)+bars(pos)+'</div>'+
+  '<div class="card"><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">'+
+  '<button class="btn sm ghost" onclick="S.pOff=Math.max(0,(S.pOff||0)-15);renderPage()">\u221215s</button>'+
+  '<button class="btn sm" onclick="toast(S.pSpeed===2?\'Speed 1\u00d7\':S.pSpeed===1?\'Speed 1.5\u00d7\':\'Speed 2\u00d7\');S.pSpeed=S.pSpeed===2?1:(S.pSpeed===1?1.5:2);renderPage()">'+(S.pSpeed===1?'1\u00d7':S.pSpeed===1.5?'1.5\u00d7':'2\u00d7')+' speed</button>'+
+  '<button class="btn sm ghost" onclick="S.pOff=(S.pOff||0)+15;renderPage()">+15s</button></div>'+
+  '<button class="btn ghost sm" style="margin:10px auto 0" onclick="S.pBmk++;renderPage();toast(\'Bookmarked at '+t+'\')">Bookmark this moment'+(S.pBmk?' \u00b7 '+S.pBmk:'')+'</button></div>'+
+  '<div class="card"><div class="trow"><div class="who">'+chip('ML','')+' Mei Lin (suggested) \u00b7 '+t+'</div><div class="tx">From finance, the Growth tier works if the annual discount stays at twelve percent.</div></div></div>'+
+  '<div style="display:flex;gap:8px">'+
+  '<button class="btn ghost" style="flex:1" onclick="go(\'meeting\',\''+jsq(title)+'\')">Open meeting</button>'+
+  '<button class="btn ghost" style="flex:1" onclick="go(S.back||\'meetings\')">Back</button></div>'+
+  '<div class="foot">Playback never re-records. Moments link straight to the transcript.</div></div></div>';
+});
+reg('editor',function(t){
+  t=t||'My thought';
+  if(S.edTitle!==t){S.edTitle=t;S.edText=t+'\n\n';}
+  const lines=S.edText.split('\n').map(l=>'<div class="d" style="color:var(--ink);font-size:14px;line-height:1.6;padding:1px 0">'+(esc(l)||'&nbsp;')+'</div>').join('');
+  return '<div class="navbar-s"><button class="ib" onclick="go(S.back||\'diary\')">'+IC.back+'</button><div class="t">Edit</div>'+
+  '<button class="x" style="background:none;border:none;color:var(--acc);font-size:15px;font-weight:700;cursor:pointer" onclick="go(\'diary\');toast(\'Saved \u00b7 kept private in Office Diary\')">Done</button></div>'+
+  '<div class="scroll"><div class="pad">'+
+  '<div class="card"><div style="display:flex;align-items:center;gap:8px"><div class="h" style="flex:1">'+esc(S.edTitle)+'</div>'+chip('Private draft','acc')+'</div>'+
+  '<div style="margin-top:8px">'+lines+'</div></div>'+
+  '<div class="sec">Insert</div>'+
+  '<div class="card" style="display:flex;gap:8px;flex-wrap:wrap">'+
+  '<button class="btn sm ghost" onclick="S.edText+=\'\\n\u2022 \';renderPage()">+ Bullet</button>'+
+  '<button class="btn sm ghost" onclick="S.edText+=\'\\nDecision: \';renderPage()">+ Decision</button>'+
+  '<button class="btn sm ghost" onclick="S.edText+=\'\\nAction: \';renderPage()">+ Action</button>'+
+  '<button class="btn sm ghost" onclick="S.edText+=\'\\nQuestion: \';renderPage()">+ Question</button></div>'+
+  '<div class="foot">Private thoughts never join shared notes, summaries or exports.</div></div></div>';
+});
+/* ================= KIT ================= */
+reg('kit',function(){
+  return pushNav('Controls',
+  '<div class="pad"><div class="sec">Buttons</div>'+
+  '<div class="card" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" onclick="openConsent()">Start Recording</button><button class="btn sm ghost" onclick="S.copied=true;renderPage();toast(\'Draft copied \u00b7 paste anywhere\')">'+(S.copied?'Copied \u2713':'Copy Draft')+'</button><button class="btn sm dan" onclick="go(\'discarded\')">Delete Now\u2026</button></div>'+
+  '<div class="sec">Evidence chip and status chips</div>'+
+  '<div class="card" style="display:flex;gap:6px;flex-wrap:wrap">'+chip('19:03','acc')+chip('Draft')+chip('Published','ok')+chip('Transcribing 62%','acc')+chip('Recovered','warn')+chip('Local Only')+'</div>'+
+  '<div class="sec">Toggles</div>'+
+  '<div class="card" style="display:flex;gap:14px;align-items:center"><span class="tg on"><i></i></span><span class="tg"><i></i></span><span class="d">Real switches, one state each</span></div>'+
+  '<div class="foot">One small kit builds every screen.</div></div>');
+});
+
+/* ================= SPEAKERS (M03) ================= */
+reg('speakers',function(){
+  const row=(ini,n,st,c,d,fn)=>'<div class="row" onclick="'+(fn||'openRename()')+'"><span class="av">'+ini+
+    '<div class="rt"><div class="a">'+n+'</div><div class="b">'+d+'</div></div>'+chip(st,c)+'</div>';
+  const liveN=(S.liveZoom?1:0)+(S.liveMeet?1:0)+(S.liveTeams?1:0);
+  return pushNav('Speakers',
+  '<div class="pad">'+
+  '<div class="card" style="background:var(--warnbg);border-color:transparent"><div style="display:flex;gap:8px"><span style="color:var(--warntx)">'+IC.warn.replace('<svg','<svg width="18" height="18"')+'</span>'+
+  '<div class="d" style="color:var(--warntx)">Nudge never guesses a name. Mei Lin is a suggestion from conversation clues \u2014 confirm it or rename it.</div></div></div>'+
+  '<div class="sec">This meeting \u00b7 5 speakers</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  '<div class="row" onclick="openRename()"><span class="av">DO</span><div class="rt"><div class="a">Daniel Okafor</div><div class="b">Identified \u00b7 stable ID spk_02</div></div>'+chip('Confirmed','ok')+'</div>'+
+  '<div class="row" onclick="openRename()"><span class="av">ML</span><div class="rt"><div class="a">Mei Lin <span class="pct">(suggested)</span></div><div class="b">From conversation clues \u00b7 05:28</div></div>'+chip('Suggested','warn')+'</div>'+
+  '<div class="row" onclick="openRename()"><span class="av">AM</span><div class="rt"><div class="a">Alex Morgan</div><div class="b">Matched to your invitees</div></div>'+chip('Contact matched','blue')+'</div>'+
+  '<div class="row" onclick="openRename()"><span class="av">SP4</span><div class="rt"><div class="a">'+esc(S.sp4)+'</div><div class="b">Not identified \u00b7 rename or merge</div></div>'+chip('Unknown','warn')+'</div>'+
+  '<div class="row" onclick="openSplit()"><span class="av">P?</span><div class="rt"><div class="a">'+(S.splitDone?'Speaker 5a / 5b':'Speaker 5')+'</div><div class="b">'+(S.splitDone?'Split \u00b7 spk_05a + spk_05b':' spoke twice \u00b7 21:14, 26:02')+'</div></div>'+(S.splitDone?chip('Split','ok'):chip('Unknown','warn'))+'</div>'+
+  '</div>'+
+  '<div class="sec">Fix speakers</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  '<div class="row" onclick="openSplit()"><div class="rt"><div class="a">Split and merge speakers</div><div class="b">Fix two people joined into one</div></div>'+IC.chev+'</div>'+
+  '<div class="row" onclick="openAssign()"><div class="rt"><div class="a">Assign speakers from the summary</div><div class="b">"Daniel opened with pricing" \u2192 spk_02</div></div>'+IC.chev+'</div>'+
+  '<div class="row" onclick="openLive()"><div class="rt"><div class="a">Live names from the meeting window</div><div class="b">Desktop \u00b7 '+liveN+' of 3 connected</div></div>'+IC.chev+'</div></div>'+
+  '<div class="sec">Recognition</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  '<div class="row" onclick="S.spMatch=!S.spMatch;renderPage()"><div class="rt"><div class="a">Match speakers to invitees</div><div class="b">Uses your calendar, never your private contacts</div></div><span class="tg '+(S.spMatch?'on':'')+'"><i></i></span></div>'+
+  '<div class="row" onclick="S.spLearn=!S.spLearn;renderPage()"><div class="rt"><div class="a">Recognise across meetings</div><div class="b">Learns voices on this device</div></div><span class="tg '+(S.spLearn?'on':'')+'"><i></i></span></div></div>'+
+  '<div class="card" style="background:var(--accsoft);border-color:transparent"><div class="d" style="color:var(--acc)">Private contacts stay private. Matching runs on device; your contact book never leaves this iPhone.</div></div>'+
+  '<div class="foot">Renames change the label only \u2014 speaker IDs stay stable.</div></div>');
+});
+
+function openSplit(){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Cancel</button><div class="t">Split Speaker 5</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div class="card"><div class="d">Two voices were joined into one ID. Choose where they change.</div></div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  '<div class="row" onclick="S.splitDone=true;closeSheet();renderPage();toast(\'Speaker 5 split at 21:14 \u00b7 two stable IDs\')"><div class="rt"><div class="a">Split at 21:14</div><div class="b">Recommended \u00b7 voice change detected</div></div>'+IC.chev+'</div>'+
+  '<div class="row" onclick="S.splitDone=true;closeSheet();renderPage();toast(\'Speaker 5 split at 26:02 \u00b7 two stable IDs\')"><div class="rt"><div class="a">Split at 26:02</div><div class="b">Second pause</div></div>'+IC.chev+'</div></div>'+
+  '<div class="foot">Each half keeps its own stable ID \u2014 history stays correct.</div></div>');
+}
+function openAssign(){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Close</button><div class="t">Assign from Summary</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div class="card"><div class="d" style="color:var(--ink)">\u201CDaniel opened with pricing\u201D \u2192 spk_02</div></div>'+
+  '<div class="card"><div class="row"><div class="rt"><div class="a" style="font-size:13.5px">Assign spk_02 to Daniel Okafor</div></div>'+(S.assignDone?chip('Assigned','ok'):'<button class="btn sm" onclick="S.assignDone=true;openAssign();toast(\'Assigned \u00b7 label updated\')">Assign</button>')+'</div></div>'+
+  '<div class="foot">Assignments are labels. The stable ID never changes.</div></div>');
+}
+function openLive(){
+  const t=(n,on)=>'<div class="row" onclick="S.'+n+'=!S.'+n+';openLive()"><div class="rt"><div class="a">'+({liveZoom:'Zoom',liveMeet:'Google Meet',liveTeams:'Microsoft Teams'})[n]+'</div><div class="b">Desktop \u00b7 live names '+(on?'connected':'off')+'</div></div>'+(on?'<span style="color:var(--acc)">\u2713</span>':'<span class="pct">off</span>')+'</div>';
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Close</button><div class="t">Live Names</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div class="card" style="padding:4px 14px">'+t('liveZoom',S.liveZoom)+t('liveMeet',S.liveMeet)+t('liveTeams',S.liveTeams)+'</div>'+
+  '<div class="card"><div class="d">Names come from the meeting window on your Desktop. Nothing is guessed \u2014 a name only appears when the platform shows it.</div></div>'+
+  '<button class="btn" onclick="closeSheet();renderPage()">Done</button></div>');
+}
+function openRename(){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Cancel</button><div class="t">Rename speaker</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div style="display:flex;gap:10px;align-items:center;margin-bottom:14px"><span class="av" style="width:44px;height:44px">SP4</span><div class="d">Stable ID spk_04 \u00b7 3 meetings so far</div></div>'+
+  '<div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;font-weight:600;color:var(--ink)">Mei Lin</div>'+
+  '<div class="sec">Applies to</div>'+
+  '<div class="seg" style="margin:0">'+['This meeting','Every meeting'].map((s,i)=>'<button class="'+(S.rnApply===i?'on':'')+'" onclick="S.rnApply='+i+';openRename()">'+s+'</button>').join('')+'</div>'+
+  '<div class="d" style="margin-top:10px">A rename is a display label. The stable speaker ID never changes, so history stays correct.</div>'+
+  '<button class="btn" style="margin-top:16px" onclick="S.sp4=\'Mei Lin\';closeSheet();renderPage();toast(\'Speaker renamed \u00b7 stable ID kept\')">Rename</button>'+
+  '<button class="btn dan sm" style="margin-top:8px" onclick="closeSheet();toast(\'Kept as '+S.sp4+' \u2014 Nudge never guesses\')">Keep as '+esc(S.sp4)+'</button></div>');
+}
+/* ================= DICTIONARY (M04) ================= */
+reg('dictionary',function(){
+  const rule=(a,b,extra,del)=>'<div class="row" onclick="openRuleView(\''+jsq(a)+'\',\''+jsq(b)+'\',\''+jsq(extra||'')+'\')"><div class="rt"><div class="a" style="font-size:13.5px"><s style="color:var(--sub)">'+a+'</s> \u2192 '+b+'</div><div class="b">'+(extra||'')+'</div></div>'+IC.chev+'</div>';
+  const terms=['NudgeNotes','Staging cluster','MindNote','NanoBot','Priya Nair','Q3 ARR'].concat(S.dictExtra);
+  const tmpl=['Workshop vocabulary','Medical terms','Legal terms','Engineering'];
+  return pushNav('Dictionary & Clean-up',
+  '<div class="pad">'+
+  '<div class="sec">Specialised vocabulary \u00b7 '+(88+terms.length)+' of 200 terms</div>'+
+  '<div class="card" style="display:flex;gap:8px;flex-wrap:wrap">'+terms.map(t=>'<span class="chip">'+esc(t)+'</span>').join('')+
+  '<button class="btn sm" onclick="openAddTerm()">+ Add term</button></div>'+
+  '<div class="d" style="margin-top:8px">Cloud models use this dictionary. Local models already hear these words.</div>'+
+  '<div class="sec">Word replacements</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  (S.ruleOff['gonna']?'':rule('gonna','going to','Always \u00b7 before the AI step'))+
+  (S.ruleOff['per say']?'':rule('per say','per se','2 variants \u00b7 \u201cpersay\u201d'))+
+  (S.ruleOff['u x team']?'':rule('u x team','UX team','Case-insensitive'))+
+  S.userRules.map(r=>rule(r[0],r[1],'Your rule \u00b7 runs first')).join('')+
+  '<div class="row" onclick="openAddRule()"><div class="rt"><div class="a" style="color:var(--acc)">+ New replacement</div><div class="b">Words, variants or patterns</div></div>'+IC.chev+'</div></div>'+
+  '<div class="sec">Pattern rules</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  (S.ruleOff['dollar amounts']?'':rule('dollar amounts','$1,250.00','Formats currencies'))+
+  (S.ruleOff['times']?'':rule('times','14:30','24-hour clock'))+'</div>'+
+  '<div class="sec">Ready-made templates</div>'+
+  '<div class="card" style="display:flex;gap:8px;flex-wrap:wrap">'+tmpl.map(t=>S.dictExtra.includes(t)
+    ?'<span class="chip acc">'+esc(t)+' \u2713</span>'
+    :'<button class="btn sm ghost" onclick="S.dictExtra.push(\''+t+'\');renderPage();toast(\''+t+' added\')">'+esc(t)+'</button>').join('')+'</div>'+
+  '<div class="sec">On-device clean-up</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  '<div class="row" onclick="S.dvTone=(S.dvTone+1)%3;renderPage()"><div class="rt"><div class="a">Clean-up tone</div><div class="b">Runs on this iPhone \u00b7 tap to change</div></div>'+chip(['Meeting notes','Verbatim','Bullet points'][S.dvTone],'acc')+'</div>'+
+  '<div class="row" onclick="S.dvPara=!S.dvPara;renderPage()"><div class="rt"><div class="a">Smart paragraphs</div><div class="b">Breaks at topic changes</div></div><span class="tg '+(S.dvPara?'on':'')+'"><i></i></span></div>'+
+  '<div class="row" onclick="S.dvSpace=!S.dvSpace;renderPage()"><div class="rt"><div class="a">Smart spacing</div><div class="b">Fixes punctuation gaps</div></div><span class="tg '+(S.dvSpace?'on':'')+'"><i></i></span></div></div>'+
+  '<div class="foot">Replacements run before the AI step, so notes and the transcript agree.</div></div>');
+});
+
+function openRuleView(a,b,extra){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Close</button><div class="t">Rule</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div class="card"><div class="h" style="font-size:14px"><s style="color:var(--sub)">'+esc(a)+'</s> \u2192 '+esc(b)+'</div><div class="d">'+(esc(extra)||'Custom rule')+'</div></div>'+
+  '<div class="card"><div class="d">Runs before the AI step. Existing recordings are never rewritten.</div></div>'+
+  '<button class="btn dan" onclick="S.ruleOff[\''+a+'\']=true;S.userRules=S.userRules.filter(r=>r[0]!==\''+a+'\');closeSheet();renderPage();toast(\'Rule deleted\')">Delete rule</button>'+
+  '<button class="btn ghost" style="margin-top:8px" onclick="closeSheet()">Keep rule</button></div>');
+}
+function openAddTerm(){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Cancel</button><div class="t">Add term</div><span class="sp"></span></div>'+
+  '<div class="bd"><div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;font-weight:600;color:var(--ink);margin-bottom:10px">Term</div>'+
+  '<div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--sub)">Spelled as it sounds (optional)</div>'+
+  '<button class="btn" style="margin-top:16px" onclick="S.dictExtra.push(\'New term\');closeSheet();renderPage();toast(\'Added to dictionary\')">Add to dictionary</button></div>');
+}
+function openAddRule(){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Cancel</button><div class="t">New replacement</div><span class="sp"></span></div>'+
+  '<div class="bd"><div class="seg" style="margin:0 0 12px">'+['Words','Variants','Pattern'].map((s,i)=>'<button class="'+(S.ruleKind===i?'on':'')+'" onclick="S.ruleKind='+i+';openAddRule()">'+s+'</button>').join('')+'</div>'+
+  '<div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--ink);margin-bottom:10px">Replace\u2026</div>'+
+  '<div style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--ink)">With\u2026</div>'+
+  '<div class="d" style="margin-top:10px">Runs before the AI step. Existing recordings are never rewritten.</div>'+
+  '<button class="btn" style="margin-top:16px" onclick="S.userRules.push([\'Custom phrase\',\'Preferred term\']);closeSheet();renderPage();toast(\'Rule saved \u00b7 runs before the AI step\')">Save rule</button></div>');
+}
+/* ================= TEMPLATES (M05) ================= */
+reg('templates',function(){
+  const tp=n=>'<div class="row" onclick="S.tmpl=\''+n+'\';renderPage();toast(\''+n+' template applied \u00b7 notes keep their version\')"><div class="rt"><div class="a">'+(S.tmpl===n?'<b>'+esc(n)+'</b>':esc(n))+'</div><div class="b">'+({'Standard notes':'Summary \u00b7 Decisions \u00b7 Actions','Workshop':'Adds blockers and open questions','Interview':'Adds questions asked and answers','1:1':'Adds wins, worries and growth','Board review':'Adds resolutions and votes'})[n]+'</div></div>'+(S.tmpl===n?chip('In use','acc'):IC.chev)+'</div>';
+  return pushNav('Note Templates',
+  '<div class="pad">'+
+  '<div class="sec">Templates</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  ['Standard notes','Workshop','Interview','1:1','Board review'].map(tp).join('')+'</div>'+
+  '<div class="card" style="background:var(--accsoft);border-color:transparent"><div class="d" style="color:var(--acc)">Changing a template never rewrites existing notes. They keep their version until you regenerate on purpose.</div></div>'+
+  '<div class="sec">Meeting checklist scorecard</div>'+
+  '<div class="card">'+
+  '<div class="row"><div class="rt"><div class="a" style="font-size:13.5px">Decisions covered</div></div>'+chip('4 of 5','ok')+'</div>'+
+  '<div class="row"><div class="rt"><div class="a" style="font-size:13.5px">Actions have owners</div></div>'+chip('3 of 3','ok')+'</div>'+
+  '<div class="row"><div class="rt"><div class="a" style="font-size:13.5px">Next meeting booked</div></div>'+chip('Missing','warn')+'</div>'+
+  bars(72)+
+  '<div class="d" style="margin-top:8px">The scorecard describes coverage. It never scores people.</div></div>'+
+  '<div class="sec">Personal summary</div>'+
+  '<div class="card"><div class="row" onclick="openPrivSum()"><div class="rt"><div class="a">Official vs private summary</div><div class="b">Your own view, kept out of shares</div></div>'+(S.privSum?chip('On','ok'):IC.chev)+'</div>'+
+  '<div class="d">Non-destructive editing: regenerate any section without touching the rest.</div></div>'+
+  '<div class="foot">Notes update automatically when a source changes \u2014 always as a new version.</div></div>');
+});
+
+function openPrivSum(){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Close</button><div class="t">Private Summary</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div class="card"><div class="d">Your private summary adds your own take on top of the official one. It is never included in shares, exports or recipient views.</div></div>'+
+  '<div class="card" style="display:flex;align-items:center;gap:10px"><div style="flex:1"><div class="h">Private summary</div><div class="d">'+(S.privSum?'On \u00b7 visible only to you':'Off')+'</div></div>'+
+  '<div onclick="S.privSum=!S.privSum;openPrivSum()" style="width:50px;height:30px;border-radius:16px;background:'+(S.privSum?'var(--acc)':'var(--chipbg)')+';position:relative;cursor:pointer;flex-shrink:0"><i style="position:absolute;top:3px;left:'+(S.privSum?'23px':'3px')+';width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s"></i></div></div>'+
+  '<button class="btn" onclick="closeSheet();renderPage();toast(\'Private summary '+(S.privSum?'off':'on')+'\')">Done</button></div>');
+}
+/* ================= RECIPIENTS (M09) ================= */
+reg('recipients',function(){
+  const recips=[['PN','Priya Nair','Can comment \u00b7 invited 2 Dec','Active','ok'],['JB','Jon Bright','View only \u00b7 invited 2 Dec','Active','ok'],['WK','web link','Read-only viewer \u00b7 summary only','1 visit','blue']]
+    .filter((r,i)=>!(S.revoked||[]).includes(i));
+  const who=r=>'<div class="row" onclick="openRevoke()"><span class="av">'+r[0]+'</span><div class="rt"><div class="a">'+r[1]+'</div><div class="b">'+r[2]+'</div></div>'+chip(r[3],r[4])+'</div>';
+  return pushNav('Sharing & Recipients',
+  '<div class="pad">'+
+  '<div class="sec">Client Onboarding Workshop</div>'+
+  '<div class="card"><div class="row"><div class="rt"><div class="a">Default link visibility</div></div>'+chip('Invited-only','ok')+'</div>'+
+  '<div class="d">Public links, if you ever make one, show the summary only.</div></div>'+
+  '<div class="sec">Recipients \u00b7 '+recips.length+'</div>'+
+  '<div class="card" style="padding:4px 14px">'+(recips.map(who).join('')||'<div class="d" style="padding:10px 0">No recipients. Invite from the share sheet.</div>')+'</div>'+
+  '<div class="sec">What they can see</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  ['Notes','Transcript','Audio','MindNote'].map(t=>'<div class="row" onclick="S.vis[\''+t+'\']=!S.vis[\''+t+'\'];renderPage()"><div class="rt"><div class="a">'+t+'</div></div>'+(S.vis[t]?chip('Visible','ok'):chip('Hidden'))+'</div>').join('')+
+  '<div class="row"><div class="rt"><div class="a">My Thoughts</div><div class="b">Never shared, by design</div></div>'+chip('Locked','warn')+'</div></div>'+
+  '<div class="sec">Access review</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  '<div class="row" onclick="openRevoke()"><div class="rt"><div class="a">Review access</div><div class="b">Revoke anyone, any time</div></div>'+IC.chev+'</div>'+
+  '<div class="row" onclick="openRnote()"><div class="rt"><div class="a">Recipient notes</div><div class="b">Priya added a note \u00b7 2 Dec</div></div>'+IC.chev+'</div></div>'+
+  '<div class="card" style="background:var(--accsoft);border-color:transparent"><div class="d" style="color:var(--acc)">Revoking removes access everywhere, including the web viewer. Recipients keep nothing after revocation.</div></div>'+
+  '<div class="d">Recipients can ask questions only from what you shared \u2014 never from your private AI chats.</div>'+
+  '<div class="foot">Identity detail follows the access level: commenters see names, summary-only visitors do not.</div></div>');
+});
+
+function openRevoke(){
+  const recips=[['PN','Priya Nair \u00b7 can comment'],['JB','Jon Bright \u00b7 view only'],['WK','Web link \u00b7 read-only']].filter((r,i)=>!(S.revoked||[]).includes(i));
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Cancel</button><div class="t">Review access</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  (recips.map((r,i)=>
+  '<div class="row"><div class="rt"><div class="a" style="font-size:13.5px">'+r[1]+'</div></div><button class="btn sm dan" onclick="S.revoked=(S.revoked||[]);S.revoked.push('+i+');closeSheet();renderPage();toast(\'Access revoked \u00b7 immediate everywhere\')">Revoke</button></div>').join('')
+  ||'<div class="card"><div class="d" style="text-align:center">Everyone has been revoked. The web viewer stopped rendering instantly.</div></div>')+
+  '<div class="d" style="margin-top:8px">Revocation is immediate. The web viewer stops rendering the moment access is removed.</div>'+
+  '<button class="btn" style="margin-top:14px" onclick="closeSheet()">Done</button></div>');
+}
+function openRnote(){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Close</button><div class="t">Recipient Note</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div class="card"><div class="trow"><div class="who">'+chip('PN','')+' Priya Nair \u00b7 2 Dec</div><div class="tx">Can we get the pricing section as a one-pager before the board meets?</div></div></div>'+
+  '<div class="card"><div class="d">Recipient notes live next to the shared notes. You see them; other recipients do not.</div></div>'+
+  (S.rnReplied?'<div class="card"><div class="d" style="color:var(--ok)">Replied \u00b7 \u201COne-pager coming before the 14th.\u201D</div></div>'
+  :'<button class="btn" onclick="S.rnReplied=true;closeSheet();toast(\'Reply posted \u00b7 visible to you and Priya\')">Reply \u201COne-pager coming before the 14th\u201D</button>')+
+  '<button class="btn ghost" style="margin-top:8px" onclick="closeSheet();go(\'meeting\',\'Client Onboarding Workshop\')">Open the meeting</button></div>');
+}
+/* ================= BOT RULES (M07) ================= */
+reg('botrules',function(){
+  const lr=(t,on,fn)=>'<div class="row" onclick="'+fn+'"><div class="rt"><div class="a">'+t+'</div></div>'+(on?'<span style="color:var(--acc)">\u2713</span>':'<span class="pct">off</span>')+'</div>';
+  return pushNav('Bot Rules',
+  '<div class="pad">'+
+  '<div class="sec">Supported platforms</div>'+
+  '<div class="card" style="display:flex;gap:8px;flex-wrap:wrap">'+['Zoom','Google Meet','Microsoft Teams'].map(p=>'<span class="chip acc">'+esc(p)+'</span>').join('')+'</div>'+
+  '<div class="sec">Bot identity</div>'+
+  '<div class="card"><div class="row" onclick="openBotName()"><div class="rt"><div class="a">Custom bot name</div><div class="b">'+esc(S.botName)+'</div></div>'+IC.chev+'</div>'+
+  '<div class="d">The bot announces itself and shows the recording notice when it joins.</div></div>'+
+  '<div class="sec">One bot per meeting</div>'+
+  '<div class="card"><div class="d">One bot joins each meeting \u2014 but you can send bots to several meetings at the same time.</div></div>'+
+  '<div class="sec">Credits</div>'+
+  '<div class="card"><div class="row" onclick="go(\'plan\')"><div class="rt"><div class="a">Credit hold</div><div class="b">See your balance and estimator</div></div>'+chip('Held on join','acc')+'</div>'+
+  '<div class="d">Credits are held when the bot is admitted to the room, not when you schedule it. If credits run out, the bot never joins and you get an alert.</div></div>'+
+  '<div class="sec">Leaving rules</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  lr('Leave when the last attendee leaves',S.leave1,'S.leave1=!S.leave1;renderPage()')+
+  lr('Leave after 10 idle minutes',S.leave2,'S.leave2=!S.leave2;renderPage()')+
+  '<div class="row" onclick="openRemoveBot()"><div class="rt"><div class="a">Remove from the meeting</div><div class="b">Ends capture immediately</div></div>'+IC.chev+'</div></div>'+
+  '<div class="sec">Smart link detection</div>'+
+  '<div class="card"><div class="d">Paste a meeting link anywhere in Nudge and it offers to send your bot \u2014 with the consent sheet first.</div></div>'+
+  '<div class="foot">A bot never votes, approves, commits or speaks for you.</div></div>');
+});
+
+function openBotName(){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Cancel</button><div class="t">Bot Name</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  ['Nudge Notetaker (Alex)','Acme Scribe','Alex\u2019s Notetaker'].map(n=>
+  '<div class="row" onclick="S.botName=\''+n+'\';closeSheet();renderPage();toast(\'Bot renamed: '+n+'\')"><div class="rt"><div class="a">'+esc(n)+'</div></div>'+(S.botName===n?'<span style="color:var(--acc)">\u2713</span>':'')+'</div>').join('')+
+  '<div class="foot">The name shows in the participant list with the recording notice.</div></div>');
+}
+function openRemoveBot(){
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Cancel</button><div class="t">Remove Bot</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div class="card"><div class="d">Removing the bot ends capture immediately. Everything recorded so far is kept and processed as usual.</div></div>'+
+  '<button class="btn dan" onclick="closeSheet();toast(\'Bot removed \u00b7 capture ended\')">Remove bot</button>'+
+  '<button class="btn ghost" style="margin-top:8px" onclick="closeSheet()">Keep the bot in</button></div>');
+}
+/* ================= WATCH & DEVICES (M01) ================= */
+reg('watch',function(){
+  return pushNav('Watch & Devices',
+  '<div class="pad">'+
+  '<div class="card" style="display:flex;align-items:center;gap:16px">'+
+  '<div style="width:86px;height:104px;border-radius:26px;background:var(--screen);border:5px solid var(--frame);position:relative;flex-shrink:0">'+
+    '<div style="position:absolute;top:14px;left:0;right:0;text-align:center;font-size:11px;font-weight:700;color:var(--sub)">9:41</div>'+
+    '<div style="position:absolute;bottom:18px;left:0;right:0;display:flex;justify-content:center;gap:8px">'+
+    '<span style="width:26px;height:26px;border-radius:50%;background:var(--danger);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:10px">\u25CF</span>'+
+    '<span style="width:26px;height:26px;border-radius:50%;background:var(--chipbg);display:inline-flex;align-items:center;justify-content:center;color:var(--ink);font-size:10px">'+IC.bmark.replace('<svg','<svg width="11" height="11"')+'</span></div>'+
+    '<div style="position:absolute;right:-9px;top:38px;width:8px;height:22px;border-radius:4px;background:var(--frame)"></div></div>'+
+  '<div style="flex:1"><div class="h">Apple Watch remote</div><div class="d">Start, pause and bookmark from your wrist \u2014 with haptic confirm.</div>'+chip('Connected','ok')+'</div></div>'+
+  '<div class="sec">Capture from anywhere</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  '<div class="row" onclick="openMicMode()"><div class="rt"><div class="a">Phone as the computer\u2019s microphone</div><div class="b">Continuity \u00b7 high-quality input</div></div>'+(S.micMode?chip('Active','ok'):IC.chev)+'</div>'+
+  '<div class="row" onclick="openMultiDev()"><div class="rt"><div class="a">Recording on multiple devices</div><div class="b">iPhone + Mac + Watch \u00b7 merged channels</div></div>'+IC.chev+'</div>'+
+  '<div class="row" onclick="openQuickStart()"><div class="rt"><div class="a">Start without opening the app</div><div class="b">Lock Screen, widgets, Shortcuts</div></div>'+IC.chev+'</div>'+
+  '<div class="row" onclick="openPhoto()"><div class="rt"><div class="a">Photo moments</div><div class="b">'+(S.photoPinned?'Whiteboard pinned at 12:05':'Whiteboards, pinned to the moment')+'</div></div>'+(S.photoPinned?chip('1 pinned','acc'):IC.chev)+'</div></div>'+
+  '<div class="sec">Safeguards</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  '<div class="row" onclick="S.fgStop=!S.fgStop;renderPage()"><div class="rt"><div class="a">Forgot-to-stop</div><div class="b">Nudge asks after 2 hours of non-stop recording</div></div><span class="tg '+(S.fgStop?'on':'')+'"><i></i></span></div>'+
+  '<div class="row" onclick="go(\'meetings\')"><div class="rt"><div class="a">Resume a saved meeting</div><div class="b">Pick up where you left off</div></div>'+IC.chev+'</div>'+
+  '<div class="row" onclick="S.sndHap=!S.sndHap;renderPage()"><div class="rt"><div class="a">Sounds and haptics</div><div class="b">Subtle start and stop cues</div></div><span class="tg '+(S.sndHap?'on':'')+'"><i></i></span></div></div>'+
+  '<div class="foot">Context-preserving retry: if a call drops mid-recording, capture resumes where it stopped.</div></div>');
+});
+
+/* ---------- chrome pieces ---------- */
+function tabBar(active){
+  const t=(id,ic,label,badge)=>
+    '<button class="tb '+(active===id?'on':'')+'" onclick="go(\''+id+'\')">'+IC[ic]+label+
+    (badge?'<span class="badge">'+badge+'</span>':'')+'</button>';
+  return '<div class="tabbar">'+t('meetings','wave','Meetings')+t('ask','spark','Ask')+
+    t('actions','check','Actions',7)+t('diary','book','Diary')+
+    '<button class="tb-gear" onclick="go(\'settings\')" title="Settings">'+IC.gear+'</button>'+
+    '<button class="tb-search" onclick="go(\'search\')">'+IC.search+'</button></div>';
+}
+function recbar(){
+  return '<div class="recbar" onclick="openConsent()"><span class="recdot"><i></i></span>'+
+    '<span class="t">New Recording</span><span class="u">'+IC.chev+'</span></div>';
+}
+function toast(msg){
+  const t=document.createElement('div');
+  t.textContent=msg;
+  t.style.cssText='position:absolute;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:var(--screen);font-size:12px;font-weight:600;padding:9px 16px;border-radius:20px;z-index:90;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:opacity .3s;max-width:85%;text-align:center';
+  document.querySelector('.screen').appendChild(t);
+  setTimeout(()=>{t.style.opacity='0';},1600);setTimeout(()=>{t.remove();},2000);
+}
+/* ---------- boot ---------- */
+IC.back='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+document.querySelector('head').insertAdjacentHTML('beforeend','<style>.center-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:50px 30px;text-align:center;color:var(--sub)}</style>');
+const sel=$('jumpSel');
+Object.keys(PAGES).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k;sel.appendChild(o);});
+renderPage();
+</script>
+</body>
+</html>
