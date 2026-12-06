@@ -53,8 +53,10 @@ exactly. Slides render lazily; click any phone frame to zoom it 1.7×.
 
 `ios/prototype/wireframe-app.html` is the interactive prototype rebuilt from
 that deck: the same Aurora palette, tab structure (Meetings · Ask · Actions ·
-Diary plus a circular Search tab), the New Recording accessory bar and the
-deck's exact copy, as a working app — 27 screens including onboarding,
+Diary plus a circular Search and Settings tab), the New Recording accessory
+bar and the deck's exact copy, as a working app — 36 screens including a
+complete Settings tree (Account with closure, Plan & Billing with usage
+estimator, Data & Policies with AI-training and retention), onboarding,
 sign-in, the 12-step tour, meetings, recording with consent, live transcript,
 processing states, Ask with playable sources, Actions, Diary, Search, the
 5-step Redaction Studio with Face ID authorisation, Bot Center and Settings.

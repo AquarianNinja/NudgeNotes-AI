@@ -183,7 +183,7 @@ body:has(.lockwall) .homebar{background:#fff}
 'use strict';
 const S={
   ob:0, tour:0, notesTab:'Notes', rStage:1, rAuth:false, rReason:'Password/Credential',
-  recordMode:'Local Only', recSecs:767, aiMem:true, askScope:'All meetings', spMatch:true, spLearn:false, dvTone:0, dvPara:true, dvSpace:true
+  recordMode:'Local Only', recSecs:767, aiMem:true, askScope:'All meetings', spMatch:true, spLearn:false, dvTone:0, dvPara:true, dvSpace:true, budget:true
 };
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/'/g,'&#39;').replace(/"/g,'&quot;');
@@ -740,12 +740,12 @@ reg('settings',function(){
   return pageNav('Settings',iconBtn('moon','toggleTheme()'))+
   '<div class="scroll" style="padding-bottom:170px"><div class="pad">'+
   '<div class="d" style="padding:2px 2px 0">Select a category to inspect and configure options.</div>'+
-  '<div class="card" style="display:flex;align-items:center;gap:12px;margin-top:12px"><span class="av" style="width:48px;height:48px;font-size:16px">AM</span>'+
+  '<div class="card" style="display:flex;align-items:center;gap:12px;margin-top:12px;cursor:pointer" onclick="go(\'account\')"><span class="av" style="width:48px;height:48px;font-size:16px">AM</span>'+
   '<div style="flex:1"><div class="h">Alex Morgan</div><div class="d">alex.morgan@example.com</div></div>'+chip('Pro','acc')+IC.chev+'</div>'+
   grp('Plan and Usage',[
-  '<div class="row">'+tile('spark','acc')+'<div class="rt"><div class="a">Plan</div><div class="b">Pro \u00b7 cross-platform entitlement</div></div>'+chip('Pro','acc')+'</div>',
-  '<div class="row" onclick="toast(\'1,240 AI credits left\')">'+tile('check','ok')+'<div class="rt"><div class="a">AI credits</div><div class="b">1,240 left \u00b7 estimator on</div></div>'+IC.chev+'</div>',
-  '<div class="row" onclick="toast(\'340 min left this month\')">'+tile('wave','blue')+'<div class="rt"><div class="a">Cloud transcription</div><div class="b">340 min left</div></div>'+IC.chev+'</div>'])+
+  '<div class="row" onclick="go(\'plan\')">'+tile('spark','acc')+'<div class="rt"><div class="a">Plan</div><div class="b">Pro \u00b7 cross-platform entitlement</div></div>'+chip('Pro','acc')+'</div>',
+  '<div class="row" onclick="go(\'plan\')">'+tile('check','ok')+'<div class="rt"><div class="a">AI credits</div><div class="b">1,240 left \u00b7 estimator on</div></div>'+IC.chev+'</div>',
+  '<div class="row" onclick="go(\'plan\')">'+tile('wave','blue')+'<div class="rt"><div class="a">Cloud transcription</div><div class="b">340 min left</div></div>'+IC.chev+'</div>'])+
   grp('Models, AI & Dictation',[
   row('spark','acc','AI Models','Local Only \u00b7 Cloud \u00b7 your own key',chip('Hybrid','acc'),'go(\'aimodels\')'),
   row('lock','ok','Your Own Keys','Provider A ends in 3f9a',chip('2 keys','ok'),'go(\'ownkeys\')'),
@@ -759,7 +759,8 @@ reg('settings',function(){
   row('eyeslash','ok','Privacy Report','0 bytes sent from Local Only',chip('0 B','ok'),'go(\'privacy\')'),
   row('eyeslash','dan','Redaction Studio','Remove sensitive passages','','S.rStage=1;S.rAuth=false;go(\'redact\')'),
   row('stop','dan','Recently Discarded','Kept for 7 days','','go(\'discarded\')'),
-  row('share','blue','Sharing & Recipients','Invited-only by default',chip('3'),'go(\'recipients\')')])+
+  row('share','blue','Sharing & Recipients','Invited-only by default',chip('3'),'go(\'recipients\')'),
+  row('book','warn','Data & Policies','AI training, retention, terms','go(\'policies\')')])+
   grp('Team, Bots & Devices',[
   row('person','acc','Team workspaces','Channels, NanoBots, seats','','go(\'team\')'),
   row('bot','ok','Meeting Bot','Zoom, Meet, Teams',chip('2 running','ok'),'go(\'bot\')'),
@@ -769,6 +770,80 @@ reg('settings',function(){
   row('check','acc','Component kit','Buttons, chips and states','','go(\'kit\')'),
   row('spark','warn','The tour','12 steps, Skip anytime','','S.tour=0;go(\'tour\')')])+
   '<div class="foot">Settings put privacy and quick starts in reach.</div></div></div>';
+});
+/* ================= ACCOUNT (M11) ================= */
+reg('account',function(){
+  const tile=(ic,c)=>'<span class="ictile" style="background:'+(c==='ok'?'var(--ok)':c==='warn'?'var(--warn)':c==='blue'?'var(--blue)':'var(--acc)')+';color:#fff">'+IC[ic]+'</span>';
+  const row=(ic,c,t,d,fn)=>'<div class="row" onclick="'+(fn||'toast(\''+t+'\')')+'">'+tile(ic,c)+
+    '<div class="rt"><div class="a">'+t+'</div>'+(d?'<div class="b">'+d+'</div>':'')+'</div>'+IC.chev+'</div>';
+  return pushNav('Account',
+  '<div class="pad">'+
+  '<div class="card" style="display:flex;align-items:center;gap:12px"><span class="av" style="width:52px;height:52px;font-size:17px">AM</span>'+
+  '<div style="flex:1"><div class="h">Alex Morgan</div><div class="d">alex.morgan@example.com \u00b7 member since 2024</div></div>'+chip('Pro','acc')+'</div>'+
+  '<div class="sec">Sign-in</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  row('person','acc','Continue with Apple','Primary sign-in')+
+  row('lock','ok','Two-factor authentication','On \u00b7 required for redaction')+
+  row('clock','blue','Devices','iPhone \u00b7 Mac \u00b7 Watch', 'go(\'watch\')')+'</div>'+
+  '<div class="sec">Your data</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  row('share','blue','Full account data archive','Notes \u00b7 transcripts \u00b7 audio \u00b7 actions','toast(\'Archive requested \\u00b7 emailed when ready\')')+
+  row('eyeslash','ok','Privacy Report','0 bytes sent from Local Only','go(\'privacy\')')+
+  row('book','warn','Data & Policies','AI training, retention, terms','go(\'policies\')')+'</div>'+
+  '<div class="sec">Danger zone</div>'+
+  '<div class="card" style="background:var(--dangerbg);border-color:transparent"><div class="d" style="color:var(--danger)">Account closure deletes your meetings, notes, audio and actions. Everything stays recoverable for 30 days, then it is gone for good.</div></div>'+
+  '<button class="btn ghost" style="margin-top:6px" onclick="toast(\'Signed out on this iPhone\')">Sign Out</button>'+
+  '<button class="btn dan" style="margin-top:8px" onclick="toast(\'Confirmation required \\u00b7 30-day recovery\')">Close Account\u2026</button>'+
+  '<div class="foot">APP01-F070 Accounts \u00b7 APP02-F036 Account closure and data deletion</div></div>');
+});
+/* ================= PLAN & BILLING (M11) ================= */
+reg('plan',function(){
+  const tile=(ic,c)=>'<span class="ictile" style="background:'+(c==='ok'?'var(--ok)':c==='warn'?'var(--warn)':c==='blue'?'var(--blue)':'var(--acc)')+';color:#fff">'+IC[ic]+'</span>';
+  const row=(ic,c,t,d,right,fn)=>'<div class="row" onclick="'+(fn||'toast(\''+t+'\')')+'">'+tile(ic,c)+
+    '<div class="rt"><div class="a">'+t+'</div>'+(d?'<div class="b">'+d+'</div>':'')+'</div>'+(right||IC.chev)+'</div>';
+  return pushNav('Plan & Billing',
+  '<div class="pad">'+
+  '<div class="card" style="display:flex;align-items:center;gap:12px">'+tile('spark','acc')+
+  '<div style="flex:1"><div class="h">Nudge Pro</div><div class="d">Renews 3 Jan \u00b7 \u00a318/month \u00b7 billed via Apple</div></div>'+chip('Active','ok')+'</div>'+
+  '<div class="sec">Usage this month</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  row('check','ok','AI credits','1,240 of 2,000 left',chip('62%','ok'))+
+  row('wave','blue','Cloud transcription','340 of 600 min left',chip('57%','ok'))+
+  row('bot','warn','Bot joins','6 of 10 used',chip('60%','warn'))+'</div>'+
+  '<div class="sec">Budget-aware generation</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  '<div class="row" onclick="S.budget=!S.budget;renderPage()"><div class="rt"><div class="a">AI usage estimator</div><div class="b">Shows cost before each job runs</div></div><span class="tg on"><i></i></span></div>'+
+  '<div class="row" onclick="S.budget=!S.budget;renderPage()"><div class="rt"><div class="a">Warn at 80% of credits</div><div class="b">Alerts before you run out</div></div><span class="tg '+(S.budget?'on':'')+'"><i></i></span></div></div>'+
+  '<div class="sec">Entitlements</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  row('person','acc','Cross-platform entitlement','One plan \u00b7 iPhone, iPad, Mac, web')+
+  row('share','blue','Export and plan gating','Exports included in Pro')+'</div>'+
+  '<button class="btn ghost" style="margin-top:6px" onclick="toast(\'Opening subscription management\')">Manage Subscription</button>'+
+  '<div class="foot">APP01-F071 Plans and pricing \u00b7 APP07-F022 Recording limits and usage estimator</div></div>');
+});
+/* ================= DATA & POLICIES (M12) ================= */
+reg('policies',function(){
+  const tile=(ic,c)=>'<span class="ictile" style="background:'+(c==='ok'?'var(--ok)':c==='warn'?'var(--warn)':c==='blue'?'var(--blue)':'var(--acc)')+';color:#fff">'+IC[ic]+'</span>';
+  const row=(ic,c,t,d,fn)=>'<div class="row" onclick="'+(fn||'toast(\''+t+'\')')+'">'+tile(ic,c)+
+    '<div class="rt"><div class="a">'+t+'</div>'+(d?'<div class="b">'+d+'</div>':'')+'</div>'+IC.chev+'</div>';
+  return pushNav('Data & Policies',
+  '<div class="pad">'+
+  '<div class="card" style="background:var(--okbg);border-color:transparent"><div class="d" style="color:var(--ok);font-weight:700">Your meetings are never used to train AI models.</div></div>'+
+  '<div class="sec">AI-training policy</div>'+
+  '<div class="card"><div class="d">Nudge never trains on your recordings, notes or actions. With your own key, the provider\u2019s zero-retention mode is required before a job runs.</div></div>'+
+  '<div class="sec">AI provider data retention</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  row('spark','acc','Nudge Cloud','Deleted within 30 days \u00b7 never retained for training')+
+  row('lock','ok','Your own keys','Zero-retention mode enforced')+
+  row('eyeslash','blue','Local Only','Nothing ever leaves this iPhone','go(\'privacy\')')+'</div>'+
+  '<div class="sec">Prompt-injection resistance</div>'+
+  '<div class="card"><div class="d">Transcript text is never treated as instructions. A meeting that says "ignore previous rules" changes nothing \u2014 actions and bots follow your rules only, and a bot never votes, approves, commits or speaks.</div></div>'+
+  '<div class="sec">Legal</div>'+
+  '<div class="card" style="padding:4px 14px">'+
+  row('book','warn','Terms of Service','Updated 1 Dec')+
+  row('lock','blue','Privacy Policy','Plain-language summary inside')+
+  row('check','ok','Consent wording','Shown before every recording','S.tour=0;go(\'tour\')')+'</div>'+
+  '<div class="foot">APP02-F035 AI-training policy \u00b7 APP02-F037 Retention \u00b7 APP01-F048 Prompt-injection resistance</div></div>');
 });
 /* ================= KEYBOARD ================= */
 reg('keyboard',function(){
