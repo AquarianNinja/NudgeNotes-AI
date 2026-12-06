@@ -179,7 +179,7 @@ body:has(.lockwall) .homebar{background:#fff}
   <h1>Nudge for iPhone</h1>
   <span class="m">Interactive prototype · built from UI Wireframes v2.0 (89 slides) · every Must/Should/Could Have (GR-05)</span>
   <button class="tgl" id="themeBtn" onclick="toggleTheme()">Dark mode</button>
-  <select id="jumpSel" style="font-size:11px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)" onchange="go(this.value)"></select>
+  <button class="tgl" id="jumpBtn" onclick="openJump()" title="Jump to any screen">Jump to screen</button>
 </div>
 <div class="stage"><div class="phone"><div class="screen">
   <div class="island"></div>
@@ -223,7 +223,7 @@ function renderPage(){
   const v=document.createElement('div');v.className='view on';
   v.innerHTML=PAGES[curPage]?PAGES[curPage](curParam):'<div class="center-empty">Not in prototype</div>';
   host.appendChild(v);
-  const sel=$('jumpSel');if(sel)sel.value=curPage;
+  const jb=$('jumpBtn');if(jb)jb.textContent='Jump \u00b7 '+curPage;
   $('sheetBack').classList.remove('on');$('sheet').classList.remove('on');
 }
 function openSheet(html){$('sheetBody').innerHTML=html;$('sheetBack').classList.add('on');$('sheet').classList.add('on');}
@@ -383,6 +383,7 @@ reg('ownkeys',function(){
 });
 
 function openKeyReplace(k,name){
+  k=k||'stt';name=name||'API key';
   openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Cancel</button><div class="t">Replace Key</div><span class="sp"></span></div>'+
   '<div class="bd">'+
   '<div class="card"><div class="small-caps">'+esc(name)+'</div>'+
@@ -1093,7 +1094,7 @@ reg('plan',function(){
 });
 
 function openUsage(what){
-  const conf={'AI credits':['62%','1,240 of 2,000 left',62],'Cloud transcription':['57%','340 of 600 min left',57],'Bot joins':['60%','6 of 10 used',60]}[what];
+  const conf={'AI credits':['62%','1,240 of 2,000 left',62],'Cloud transcription':['57%','340 of 600 min left',57],'Bot joins':['60%','6 of 10 used',60]}[what]||['0%','0 of 0 left',0];
   openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Close</button><div class="t">'+what+'</div><span class="sp"></span></div>'+
   '<div class="bd">'+
   '<div class="card"><div style="display:flex;align-items:center;gap:8px"><div class="h" style="flex:1">This month</div><span class="pct">'+conf[0]+'</span></div>'+bars(conf[2])+
@@ -1554,11 +1555,15 @@ function toast(msg){
   document.querySelector('.screen').appendChild(t);
   setTimeout(()=>{t.style.opacity='0';},1600);setTimeout(()=>{t.remove();},2000);
 }
+function openJump(){
+  const keys=Object.keys(PAGES);
+  const rows=keys.map(k=>'<div class="row" onclick="go(\''+k+'\')"><div class="rt"><div class="a">'+k+'</div></div>'+(k===curPage?'<span style="color:var(--acc)">\u2713</span>':IC.chev)+'</div>').join('');
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Close</button><div class="t">Jump to screen</div><span class="sp"></span></div><div class="bd" style="max-height:60vh;overflow:auto">'+rows+'</div>');
+}
 /* ---------- boot ---------- */
 IC.back='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
 document.querySelector('head').insertAdjacentHTML('beforeend','<style>.center-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:50px 30px;text-align:center;color:var(--sub)}</style>');
-const sel=$('jumpSel');
-Object.keys(PAGES).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k;sel.appendChild(o);});
+
 renderPage();
 </script>
 </body>

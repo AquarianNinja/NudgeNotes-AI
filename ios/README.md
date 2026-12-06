@@ -66,9 +66,10 @@ Diary, Search, the 5-step Redaction Studio with Face ID authorisation, Bot
 Center and Settings. Every button on every screen is wired — 291 handlers,
 all verified by automated tap simulation (491/491 taps execute cleanly, all
 38 pages reachable by tapping from onboarding).
-It is a single self-contained file; use the top-bar select to jump between
-screens and the theme toggle for the deck's light and dark twins. A copy is
-also mirrored at the repository root as `nudge-iphone-prototype.html`.
+It is a single self-contained file; use the top-bar **Jump** button to open
+the glass jump sheet and jump between screens, and the theme toggle for the
+deck's light and dark twins. A copy is also mirrored at the repository root
+as `nudge-iphone-prototype.html`.
 
 ## Browser prototype
 
