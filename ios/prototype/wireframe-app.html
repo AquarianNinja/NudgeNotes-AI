@@ -53,6 +53,10 @@ body.dark{background:#08070D}
 .tb svg{width:20px;height:20px}
 .tb .badge{position:absolute;top:2px;right:14px;min-width:15px;height:15px;border-radius:8px;background:var(--danger);color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px}
 .tb-search{width:48px;height:48px;border-radius:50%;background:var(--card);border:1px solid var(--hair);display:flex;align-items:center;justify-content:center;cursor:pointer;margin-left:4px;color:var(--sub)}
+.tb-gear{width:48px;height:48px;border-radius:50%;background:var(--card);border:1px solid var(--hair);display:flex;align-items:center;justify-content:center;cursor:pointer;margin-left:4px;color:var(--sub)}
+.tb-search svg,.tb-gear svg{width:20px;height:20px}
+.ictile{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ictile svg{width:15px;height:15px}
 .recbar{position:absolute;left:14px;right:14px;bottom:100px;height:46px;background:var(--glass);backdrop-filter:blur(24px) saturate(1.6);border:1px solid var(--hair);border-radius:18px;display:flex;align-items:center;gap:10px;padding:0 8px 0 12px;z-index:40;cursor:pointer;box-shadow:0 8px 24px rgba(22,20,31,.12)}
 .recdot{width:26px;height:26px;border-radius:50%;background:var(--acc);display:flex;align-items:center;justify-content:center}
 .recdot i{width:9px;height:9px;border-radius:50%;background:#fff;display:block}
@@ -215,7 +219,8 @@ const IC={
   warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4M12 17.5v.1"/></svg>',
   eyeslash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.5-7 10-7c2 0 3.8.6 5.3 1.5M22 12s-3.5 7-10 7c-2 0-3.8-.6-5.3-1.5"/><path d="M4 4l16 16"/></svg>',
   moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>',
-  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>'
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
+  gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.09a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.09a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1Z"/></svg>'
 };
 function chip(t,c){return '<span class="chip '+(c||'')+'">'+esc(t)+'</span>';}
 function bars(p){return '<div class="track"><i style="width:'+p+'%"></i></div>';}
@@ -721,26 +726,42 @@ reg('privacy',function(){
 });
 /* ================= SETTINGS ================= */
 reg('settings',function(){
-  const l=(t,d,fn)=>'<div class="row" onclick="'+(fn||'toast(\''+t+'\')')+'"><div class="rt"><div class="a">'+t+'</div>'+(d?'<div class="b">'+d+'</div>':'')+'</div>'+IC.chev+'</div>';
+  const T={acc:['var(--acc)','#fff'],ok:['var(--ok)','#fff'],warn:['var(--warn)','#33260E'],blue:['var(--blue)','#fff'],dan:['var(--danger)','#fff']};
+  const tile=(ic,c)=>'<span class="ictile" style="background:'+T[c][0]+';color:'+T[c][1]+'">'+IC[ic]+'</span>';
+  const row=(ic,c,t,d,right,fn)=>'<div class="row" onclick="'+(fn||'toast(\''+t+'\')')+'">'+tile(ic,c)+
+    '<div class="rt"><div class="a">'+t+'</div>'+(d?'<div class="b">'+d+'</div>':'')+'</div>'+(right||IC.chev)+'</div>';
+  const grp=(t,rows)=>'<div class="sec">'+t+'</div><div class="card" style="padding:4px 14px">'+rows.join('')+'</div>';
   return pageNav('Settings',iconBtn('moon','toggleTheme()'))+
-  '<div class="scroll" style="padding-bottom:40px"><div class="pad">'+
-  '<div class="card" style="display:flex;align-items:center;gap:12px"><span class="av" style="width:48px;height:48px;font-size:16px">AM</span>'+
-  '<div style="flex:1"><div class="h">Alex Morgan</div><div class="d">alex.morgan@example.com</div></div>'+IC.chev+'</div>'+
-  '<div class="sec">Plan and Usage</div>'+
-  '<div class="card" style="padding:4px 14px">'+
-  '<div class="row"><div class="rt"><div class="a">Plan</div></div>'+chip('Pro','acc')+'</div>'+
-  '<div class="row"><div class="rt"><div class="a">AI credits</div><div class="b">1,240 left</div></div>'+IC.chev+'</div>'+
-  '<div class="row"><div class="rt"><div class="a">Cloud transcription</div><div class="b">340 min left</div></div>'+IC.chev+'</div></div>'+
-  '<div class="sec">Transcription</div>'+
-  '<div class="card" style="padding:4px 14px">'+l('Speakers','Rename, split, merge, contacts','go(\'speakers\')')+l('Dictionary & clean-up','Terms, replacements, tone','go(\'dictionary\')')+l('Note templates','Workshop, 1:1, scorecards','go(\'templates\')')+'</div>'+
-  '<div class="sec">AI</div>'+
-  '<div class="card" style="padding:4px 14px">'+l('AI Models','Local Only, Cloud or your key','go(\'aimodels\')')+l('Your Own Keys','Provider A ends in 3f9a','go(\'ownkeys\')')+l('AI Memory','Off until you turn it on','go(\'memory\')')+'</div>'+
-  '<div class="sec">Privacy</div>'+
-  '<div class="card" style="padding:4px 14px">'+l('Privacy Report','0 bytes sent from Local Only','go(\'privacy\')')+l('Redaction Studio','Remove sensitive passages','S.rStage=1;S.rAuth=false;go(\'redact\')')+l('Recently Discarded','Kept for 7 days','go(\'discarded\')')+'</div>'+
-  '<div class="sec">Team and devices</div>'+
-  '<div class="card" style="padding:4px 14px">'+l('Team workspaces','Channels, NanoBots, seats','go(\'team\')')+l('Meeting Bot','Zoom, Meet, Teams','go(\'bot\')')+l('Bot Rules','Platforms, credits, leaving','go(\'botrules\')')+l('Watch & Devices','Remote, phone as mic','go(\'watch\')')+l('Nudge Keyboard','Dictation in any app','go(\'keyboard\')')+'</div>'+
-  '<div class="sec">Design</div>'+
-  '<div class="card" style="padding:4px 14px">'+l('Component kit','Buttons, chips and states','go(\'kit\')')+l('The tour','12 steps, Skip anytime','S.tour=0;go(\'tour\')')+'</div>'+
+  '<div class="scroll" style="padding-bottom:170px"><div class="pad">'+
+  '<div class="d" style="padding:2px 2px 0">Select a category to inspect and configure options.</div>'+
+  '<div class="card" style="display:flex;align-items:center;gap:12px;margin-top:12px"><span class="av" style="width:48px;height:48px;font-size:16px">AM</span>'+
+  '<div style="flex:1"><div class="h">Alex Morgan</div><div class="d">alex.morgan@example.com</div></div>'+chip('Pro','acc')+IC.chev+'</div>'+
+  grp('Plan and Usage',[
+  '<div class="row">'+tile('spark','acc')+'<div class="rt"><div class="a">Plan</div><div class="b">Pro \u00b7 cross-platform entitlement</div></div>'+chip('Pro','acc')+'</div>',
+  '<div class="row" onclick="toast(\'1,240 AI credits left\')">'+tile('check','ok')+'<div class="rt"><div class="a">AI credits</div><div class="b">1,240 left \u00b7 estimator on</div></div>'+IC.chev+'</div>',
+  '<div class="row" onclick="toast(\'340 min left this month\')">'+tile('wave','blue')+'<div class="rt"><div class="a">Cloud transcription</div><div class="b">340 min left</div></div>'+IC.chev+'</div>'])+
+  grp('Models, AI & Dictation',[
+  row('spark','acc','AI Models','Local Only \u00b7 Cloud \u00b7 your own key',chip('Hybrid','acc'),'go(\'aimodels\')'),
+  row('lock','ok','Your Own Keys','Provider A ends in 3f9a',chip('2 keys','ok'),'go(\'ownkeys\')'),
+  row('book','warn','AI Memory','Off until you turn it on',chip('Off'),'go(\'memory\')'),
+  row('mic','blue','Nudge Keyboard','Dictation in any app','','go(\'keyboard\')')])+
+  grp('Transcription & Language',[
+  row('person','acc','Speakers','Rename, split, merge, contacts',chip('5'),'go(\'speakers\')'),
+  row('book','ok','Dictionary & Clean-up','Terms, replacements, tone',chip('94'),'go(\'dictionary\')'),
+  row('check','warn','Note Templates','Workshop, 1:1, scorecards','','go(\'templates\')')])+
+  grp('Privacy, Redaction & Vault',[
+  row('eyeslash','ok','Privacy Report','0 bytes sent from Local Only',chip('0 B','ok'),'go(\'privacy\')'),
+  row('eyeslash','dan','Redaction Studio','Remove sensitive passages','','S.rStage=1;S.rAuth=false;go(\'redact\')'),
+  row('stop','dan','Recently Discarded','Kept for 7 days','','go(\'discarded\')'),
+  row('share','blue','Sharing & Recipients','Invited-only by default',chip('3'),'go(\'recipients\')')])+
+  grp('Team, Bots & Devices',[
+  row('person','acc','Team workspaces','Channels, NanoBots, seats','','go(\'team\')'),
+  row('bot','ok','Meeting Bot','Zoom, Meet, Teams',chip('2 running','ok'),'go(\'bot\')'),
+  row('bot','warn','Bot Rules','Platforms, credits, leaving','','go(\'botrules\')'),
+  row('clock','blue','Watch & Devices','Remote, phone as mic',chip('3'),'go(\'watch\')')])+
+  grp('Design',[
+  row('check','acc','Component kit','Buttons, chips and states','','go(\'kit\')'),
+  row('spark','warn','The tour','12 steps, Skip anytime','','S.tour=0;go(\'tour\')')])+
   '<div class="foot">Settings put privacy and quick starts in reach.</div></div></div>';
 });
 /* ================= KEYBOARD ================= */
@@ -953,6 +974,7 @@ function tabBar(active){
     (badge?'<span class="badge">'+badge+'</span>':'')+'</button>';
   return '<div class="tabbar">'+t('meetings','wave','Meetings')+t('ask','spark','Ask')+
     t('actions','check','Actions',7)+t('diary','book','Diary')+
+    '<button class="tb-gear" onclick="go(\'settings\')" title="Settings">'+IC.gear+'</button>'+
     '<button class="tb-search" onclick="go(\'search\')">'+IC.search+'</button></div>';
 }
 function recbar(){
