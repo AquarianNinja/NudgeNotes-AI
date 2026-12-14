@@ -28,7 +28,7 @@ body.dark{
   --blob1:rgba(110,84,255,.20);--blob2:rgba(255,92,157,.10);--blob3:rgba(76,220,166,.08);
 }
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-body{font-family:Arial,Helvetica,sans-serif;background:radial-gradient(80% 60% at 15% 10%,rgba(91,61,245,.10),transparent 60%),radial-gradient(70% 55% at 90% 20%,rgba(255,92,157,.08),transparent 55%),radial-gradient(80% 60% at 50% 100%,rgba(11,125,93,.08),transparent 60%),#ECEBF2;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:26px 12px 60px;transition:background .25s,color .25s}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Inter,Roboto,'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'kern','liga';background:radial-gradient(80% 60% at 15% 10%,rgba(91,61,245,.10),transparent 60%),radial-gradient(70% 55% at 90% 20%,rgba(255,92,157,.08),transparent 55%),radial-gradient(80% 60% at 50% 100%,rgba(11,125,93,.08),transparent 60%),#ECEBF2;color:var(--ink);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:26px 12px 60px;transition:background .25s,color .25s}
 body.dark{background:radial-gradient(80% 60% at 15% 10%,rgba(110,84,255,.16),transparent 60%),radial-gradient(70% 55% at 90% 20%,rgba(255,92,157,.10),transparent 55%),radial-gradient(80% 60% at 50% 100%,rgba(76,220,166,.08),transparent 60%),#08070D}
 .top{display:flex;gap:14px;align-items:center;margin-bottom:18px;flex-wrap:wrap;justify-content:center}
 .top h1{font-size:15px}
@@ -51,7 +51,7 @@ body.dark{background:radial-gradient(80% 60% at 15% 10%,rgba(110,84,255,.16),tra
 .scroll::-webkit-scrollbar{display:none}
 .pad{padding:0 18px}
 .nav{padding:64px 18px 6px;display:flex;align-items:center;gap:10px}
-.nav .ttl{font-size:30px;font-weight:800;letter-spacing:-.5px;flex:1}
+.nav .ttl{font-size:28px;font-weight:800;letter-spacing:-.7px;flex:1;line-height:1.08}
 .nav .sub{font-size:12px;color:var(--sub)}
 .ib{width:34px;height:34px;border-radius:50%;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--hair);display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;color:var(--ink);flex-shrink:0;padding:0}
 .ib svg{width:16px;height:16px}
@@ -75,7 +75,8 @@ body.dark{background:radial-gradient(80% 60% at 15% 10%,rgba(110,84,255,.16),tra
 .recbar .t{flex:1;font-size:14px;font-weight:700}
 .recbar .u{font-size:16px;color:var(--sub)}
 .recbar .u svg{width:14px;height:14px}
-.sec{font-size:12px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.4px;margin:20px 0 8px}
+.sec{font-size:11px;font-weight:800;color:var(--sub);text-transform:uppercase;letter-spacing:.8px;margin:22px 0 8px;display:flex;align-items:center;gap:7px}
+.sec::before{content:"";width:3px;height:11px;border-radius:2px;background:var(--accgrad)}
 .card{background:var(--glass);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1px solid var(--hair);border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:0 1px 0 var(--glassbd) inset,0 8px 24px rgba(22,20,31,.06)}
 .card .h{font-size:15px;font-weight:700}
 .card .d{font-size:12.5px;color:var(--sub);margin-top:3px;line-height:1.45}
@@ -92,7 +93,7 @@ body.dark{background:radial-gradient(80% 60% at 15% 10%,rgba(110,84,255,.16),tra
 .chip.acc{background:var(--accsoft);color:var(--acc)}
 .chip.dan{background:var(--dangerbg);color:var(--danger)}
 .chip.blue{background:var(--bluebg);color:var(--blue)}
-.btn{display:block;width:100%;padding:14px;border-radius:14px;border:none;background:var(--accgrad);color:#fff;font-size:15px;font-weight:700;cursor:pointer;text-align:center;box-shadow:var(--glow);transition:transform .15s ease,box-shadow .2s ease,opacity .2s}
+.btn{display:block;width:100%;padding:14px;border-radius:14px;border:none;background:var(--accgrad);color:#fff;font-size:15px;font-weight:650;letter-spacing:-.1px;cursor:pointer;text-align:center;box-shadow:var(--glow);transition:transform .15s ease,box-shadow .2s ease,opacity .2s}
 .btn.ghost{background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);border:1px solid var(--hair);box-shadow:none}
 .btn.line{background:none;border:1.5px solid var(--acc);color:var(--acc)}
 .btn.dan{background:linear-gradient(135deg,#D61F69,#FF5C9D);box-shadow:0 10px 30px rgba(214,31,105,.30)}
@@ -171,7 +172,66 @@ body.dark{background:radial-gradient(80% 60% at 15% 10%,rgba(110,84,255,.16),tra
 body:has(.lockwall) .statusbar{color:#fff}
 body:has(.lockwall) .homebar{background:#fff}
 
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+button:focus-visible,.row:focus-visible,.tb:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---- STT research evidence components (App Research Intelligence v-1.0) ---- */
+.mcard{position:relative;border-radius:18px}
+.mcard.sel{border-color:var(--acc);box-shadow:0 0 0 1.5px var(--acc),0 12px 30px rgba(110,84,255,.16)}
+.mc-top{display:flex;align-items:center;gap:8px}
+.mc-name{flex:1;font-size:15px;font-weight:700;letter-spacing:-.2px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
+.mc-sub{font-size:11.5px;color:var(--sub);margin-top:2px}
+.bandline{display:flex;align-items:center;gap:7px;margin:11px 0 2px;flex-wrap:wrap}
+.band{font-size:9.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:3px 8px;border-radius:7px;white-space:nowrap}
+.band.top{background:var(--accgrad);color:#fff;box-shadow:0 3px 10px rgba(110,84,255,.28)}
+.band.mid{background:var(--accsoft);color:var(--acc)}
+.band.low{background:var(--chipbg);color:var(--sub)}
+.bandboard{font-size:11px;color:var(--sub);min-width:0}
+.evline{display:flex;gap:8px;align-items:flex-start;margin-top:9px}
+.tier{width:20px;height:20px;border-radius:6px;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tier.t-a{background:var(--okbg);color:var(--ok)}
+.tier.t-b{background:var(--bluebg);color:var(--blue)}
+.tier.t-c{background:var(--warnbg);color:var(--warntx)}
+.tier.t-x{background:var(--chipbg);color:var(--sub)}
+.evtxt{font-size:11.5px;color:var(--sub);line-height:1.45;min-width:0}
+.confrow{display:flex;align-items:center;gap:9px;margin-top:9px}
+.conf{display:flex;gap:4px;align-items:center}
+.conf i{width:15px;height:5px;border-radius:3px;background:var(--chipbg)}
+.conf i.on{background:var(--accgrad)}
+.conf em{font-style:normal;font-size:10.5px;color:var(--sub);font-weight:700;margin-left:3px}
+.kvset{margin-top:10px}
+.kv{display:flex;gap:12px;padding:7.5px 0;border-bottom:1px solid var(--hair);font-size:12.5px;align-items:flex-start}
+.kv:last-child{border-bottom:none;padding-bottom:2px}
+.kv span{width:76px;flex-shrink:0;font-size:9.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--sub);font-weight:800;padding-top:2px}
+.kv b{flex:1;font-weight:600;line-height:1.45;min-width:0}
+.kv.priv-ok b{color:var(--ok)}
+.kv.priv-cloud b{color:var(--warntx)}
+.mc-watch{margin-top:10px;background:var(--warnbg);border-radius:11px;padding:9px 11px}
+.mc-acts{display:flex;gap:8px;margin-top:12px}
+.mc-acts .btn{flex:1;width:auto}
+.qwrap{padding:4px 14px 4px}
+.qrow{display:flex;gap:11px;align-items:flex-start;padding:12px 2px;border-bottom:1px solid var(--hair);cursor:pointer;border-radius:10px;transition:background .15s}
+.qrow:active{background:var(--sel)}
+.qrow:last-child{border-bottom:none}
+.qrow .qa{font-size:14px;font-weight:650}
+.qrow .d{margin-top:2px}
+.radio{width:19px;height:19px;border-radius:50%;border:2px solid var(--chipbg);flex-shrink:0;margin-top:2px;position:relative;transition:border-color .15s,background .15s}
+.qrow.on .radio{border-color:var(--acc);background:var(--acc)}
+.qrow.on .radio::after{content:"";position:absolute;inset:4px;border-radius:50%;background:#fff}
+.notice{display:flex;gap:10px;align-items:flex-start;background:var(--warnbg);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.notice.info{background:var(--accsoft)}
+.notice svg{flex-shrink:0;margin-top:1px}
+.notice .d{margin-top:0;line-height:1.5}
+.asof{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;color:var(--sub);font-weight:800;text-transform:uppercase;letter-spacing:.6px;background:var(--chipbg);border-radius:8px;padding:4px 9px;white-space:nowrap}
+.preset-chips{display:flex;gap:7px;flex-wrap:wrap;padding:12px 14px}
+.preset-chips .tb{flex:0 1 auto;background:var(--chipbg);color:var(--ink);font-size:12px;font-weight:650;padding:8px 13px;border-radius:15px;border:1px solid transparent;transition:transform .15s}
+.preset-chips .tb:active{transform:scale(.95)}
+.preset-chips .tb.on{background:var(--accgrad);color:#fff;box-shadow:0 4px 14px rgba(110,84,255,.30)}
+.legend-card{background:var(--accsoft);border-color:transparent}
+.legend-row{display:flex;gap:9px;align-items:flex-start;padding:4px 0}
+.legend-row .d{margin-top:1px;flex:1}
+.sechead{margin:20px 0 8px}
 </style>
 </head>
 <body>
@@ -1656,48 +1716,90 @@ const STT_PRESETS=[
  {id:'fit',t:'Recommended for My Device',lane:'local',board:'device class + disk gate',cards:['moon-base','moon-tiny'],note:'Gates on device class and disk, marks the rest \u201cunverified fit\u201d, confirms with an on-device self-test.'}
 ];
 S.privQ=S.privQ||'cloud'; S.liveQ=S.liveQ||'recorded'; S.preset=S.preset||'overall';
+const STT_LANE_KEY={cloud:'batch',live:'live',local:'local',diar:'diar'};
+const STT_ALL=()=>STT.batch.concat(STT.live,STT.local,STT.liveLocal,STT.diar);
+function confMeter(c){
+  const n=c==='High'?3:c==='Medium'?2:1;
+  let h='<span class="conf">';
+  for(let i=0;i<3;i++)h+='<i class="'+(i<n?'on':'')+'"></i>';
+  return h+'<em>'+c+'</em></span>';
+}
+function tierTile(t){
+  const c=(t||'x').toLowerCase();
+  return '<span class="tier t-'+c+'">'+(t||'\u00b7')+'</span>';
+}
+function bandBadge(band){
+  const cls=band.indexOf('Top')===0?'band top':band.indexOf('Upper')===0?'band mid':'band low';
+  return '<span class="'+cls+'">'+esc(band)+'</span>';
+}
+function kvRow(k,v,cls){
+  return '<div class="kv'+(cls?' '+cls:'')+'"><span>'+k+'</span><b>'+v+'</b></div>';
+}
 function sttCard(m,ctx){
-  return '<div class="card" style="cursor:pointer" onclick="openModelCard(\''+m.id+'\')">'+
-  '<div style="display:flex;align-items:center;gap:8px"><div class="h" style="flex:1">'+m.name+'</div>'+chip(m.life==='GA'?'GA':m.life,m.life==='GA'?'ok':'warn')+'</div>'+
-  '<div class="d">'+m.dev+' \u00b7 '+m.lic+'</div>'+
-  '<div class="sep" style="margin:8px 0"></div>'+
-  '<div class="d" style="color:var(--ink)"><b>'+m.band+'</b> on '+m.board+'</div>'+
-  '<div class="d">Evidence: '+m.ev+(m.conf==='Low'?' \u00b7 single-source, flagged':'')+'</div>'+
-  '<div class="d">Speakers: '+m.spk+'</div>'+
-  '<div class="d">Languages: '+m.lang+' \u00b7 code-switching '+m.code+'</div>'+
-  '<div class="d">Needs: '+m.need+'</div>'+
-  '<div class="d">Cost: '+m.cost+'</div>'+
-  '<div class="d" style="color:var(--' + (m.priv.indexOf('On device')===0?'ok':'warn') + ')">Privacy: '+m.priv+'</div>'+
-  '<div class="d" style="color:var(--warntx)">Watch: '+m.watch+'</div>'+
-  '<div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm" onclick="event.stopPropagation();openModelCard(\''+m.id+'\')">Why this?</button>'+
-  '<button class="btn sm ghost" onclick="event.stopPropagation();S.msel.'+(ctx||'batch')+'=\''+m.id+'\';closeSheet();renderPage();toast(\''+m.name+' selected \u00b7 evidence carried with every job\')">Use</button></div></div>';
+  const sel=S.msel&&S.msel[ctx]===m.id;
+  const tm=m.ev.match(/Tier ([ABC])/);
+  const privCls=m.priv.indexOf('On device')===0?'priv-ok':'priv-cloud';
+  return '<div class="card mcard'+(sel?' sel':'')+'" onclick="openModelCard(\''+m.id+'\')">'+
+  '<div class="mc-top"><div class="mc-name">'+esc(m.name)+(sel?' <span class="chip acc">'+(IC.check||'').replace('<svg','<svg width="11" height="11"')+' Selected</span>':'')+'</div>'+chip(m.life==='GA'?'GA':m.life,m.life==='GA'?'ok':'warn')+'</div>'+
+  '<div class="mc-sub">'+esc(m.dev)+' \u00b7 '+esc(m.lic)+'</div>'+
+  '<div class="bandline">'+bandBadge(m.band)+'<span class="bandboard">on '+esc(m.board)+'</span></div>'+
+  '<div class="evline">'+tierTile(tm?tm[1]:'')+'<span class="evtxt">'+esc(m.ev)+'</span></div>'+
+  '<div class="confrow"><span class="small-caps">Confidence</span>'+confMeter(m.conf)+'</div>'+
+  '<div class="kvset">'+
+  kvRow('Speakers',esc(m.spk))+
+  kvRow('Languages',esc(m.lang)+' \u00b7 code-switching '+m.code)+
+  kvRow('Runs on',esc(m.need))+
+  kvRow('Cost',esc(m.cost))+
+  kvRow('Privacy',esc(m.priv),privCls)+
+  '</div>'+
+  '<div class="mc-watch"><span class="small-caps">Watch</span><div class="d" style="margin-top:2px;color:var(--warntx)">'+esc(m.watch)+'</div></div>'+
+  '<div class="mc-acts"><button class="btn sm" onclick="event.stopPropagation();openModelCard(\''+m.id+'\')">Why this?</button>'+
+  '<button class="btn sm ghost" onclick="event.stopPropagation();S.msel.'+ctx+'=\''+m.id+'\';closeSheet();renderPage();toast(\''+jsq(m.name)+' selected \u00b7 evidence carried with every job\')">Use</button></div></div>';
 }
 reg('models',function(){
-  const lane=S.privQ==='device'?'local':S.privQ==='byok'?(S.liveQ==='live'?'live':'cloud'):(S.liveQ==='live'?'live':'cloud');
-  const presets=STT_PRESETS.filter(p=>S.privQ==='both'?true:(S.privQ==='device'?p.lane==='local':p.lane!=='local'));
-  const pv=STT_PRESETS.find(p=>p.id===S.preset)||presets[0];
+  const presets=STT_PRESETS.filter(p=>S.privQ==='device'?p.lane==='local':true);
+  const pv=STT_PRESETS.find(p=>p.id===S.preset&&presets.indexOf(p)>=0)||presets[0];
+  const laneKey=STT_LANE_KEY[pv.lane]||'batch';
   const pool=pv.lane==='live'?STT.live:pv.lane==='diar'?STT.diar:pv.lane==='local'?(S.liveQ==='live'?STT.liveLocal:STT.local):STT.batch;
-  const cards=pool.filter(m=>pv.cards.includes(m.id)).slice(0,3);
+  const cards=pool.filter(m=>pv.cards.indexOf(m.id)>=0).slice(0,3);
+  const cur=S.msel[laneKey];
+  const curM=STT_ALL().find(m=>m.id===cur);
   const chipBtn=(id,t)=>'<button class="tb '+(S.preset===id?'on':'')+'" onclick="S.preset=\''+id+'\';renderPage()">'+t+'</button>';
-  const privSeg=(id,t)=>'<button class="seg b" style="'+(S.privQ===id?'background:var(--acc);color:#fff':'')+'" onclick="S.privQ=\''+id+'\';S.preset=\''+(id==='device'?'offline':'overall')+'\';renderPage()">'+t+'</button>';
-  return pageNav('Model Picker',iconBtn('person','go(\'aimodels\')'),'Pick an engine with the evidence in view \u2014 App Research Intelligence v-1.0 (2026-12-14).')+
+  const privQ=(id,t,d)=>'<div class="qrow'+(S.privQ===id?' on':'')+'" onclick="S.privQ=\''+id+'\';S.preset=\''+(id==='device'?'offline':'overall')+'\';renderPage()"><span class="radio"></span><div class="rt"><div class="qa">'+t+'</div><div class="d">'+d+'</div></div></div>';
+  const timeQ=(v,t,d)=>'<div class="qrow'+(S.liveQ===v?' on':'')+'" onclick="S.liveQ=\''+v+'\';renderPage()"><span class="radio"></span><div class="rt"><div class="qa">'+t+'</div><div class="d">'+d+'</div></div></div>';
+  const wIc=IC.warn.replace('<svg','<svg width="16" height="16"');
+  const lIc=IC.lock.replace('<svg','<svg width="16" height="16"');
+  const prov=(curM?curM.name:'AssemblyAI');
+  const consent=S.privQ==='device'?'':
+    '<div class="notice"><span style="color:var(--acc)">'+lIc+'</span><div class="d"><b>Consent step added.</b> When this meeting starts, the consent sheet names <b>'+esc(prov)+'</b> before any audio leaves this iPhone.'+(S.privQ==='byok'?' Your account\u2019s training defaults apply; zero-retention stays enforced on your key.':' You choose the route again for every meeting.')+'</div></div>';
+  return pageNav('Model Picker',iconBtn('person','go(\'aimodels\')'),'Pick an engine with the evidence in view.')+
   '<div class="scroll"><div class="pad">'+
-  '<div class="sec">Where may audio go?</div>'+
-  '<div class="seg" style="display:flex;gap:6px">'+privSeg('device','Only this device')+privSeg('byok','My cloud account')+privSeg('both','Decide per meeting')+'</div>'+
-  '<div class="sec">'+(S.privQ==='device'?'Live or recorded?':'Live or recorded?')+'</div>'+
-  '<div class="seg" style="display:flex;gap:6px">'+
-   '<button class="seg b" style="'+(S.liveQ==='live'?'background:var(--acc);color:#fff':'')+'" onclick="S.liveQ=\'live\';renderPage()">Live</button>'+
-   '<button class="seg b" style="'+(S.liveQ==='recorded'?'background:var(--acc);color:#fff':'')+'" onclick="S.liveQ=\'recorded\';renderPage()">Recorded</button></div>'+
-  (S.privQ!=='device'?'<div class="sec">Presets</div><div class="card" style="display:flex;gap:6px;flex-wrap:wrap">'+presets.map(p=>chipBtn(p.id,p.t)).join('')+'</div>':'')+
-  '<div class="sec">'+pv.t+' \u00b7 top group first</div>'+
+  '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 10px"><span class="asof">As of 14 Dec 2026</span><span class="asof">No-AA results only</span><span class="asof">2,888 sources</span></div>'+
+  '<div class="card qwrap"><div class="small-caps" style="padding:8px 2px 2px">Where may audio go?</div>'+
+  privQ('device','Only this device','Audio and text never leave this iPhone \u00b7 no account, no keys')+
+  privQ('byok','My cloud account (BYOK)','Your provider, your key \u00b7 training defaults apply')+
+  privQ('both','Decide per meeting','Nudge asks on the consent sheet, every time')+'</div>'+
+  consent+
+  '<div class="card qwrap"><div class="small-caps" style="padding:8px 2px 2px">Live or recorded?</div>'+
+  timeQ('live','Live','Captions during the meeting \u00b7 streaming engine')+
+  timeQ('recorded','Recorded','Full transcript and notes after you stop')+'</div>'+
+  (S.privQ!=='device'?'<div class="sec">Presets</div><div class="card preset-chips">'+presets.map(p=>chipBtn(p.id,p.t)).join('')+'</div>':
+   '<div class="sec">Presets</div><div class="card preset-chips">'+presets.map(p=>chipBtn(p.id,p.t)).join('')+'</div>')+
+  '<div class="sechead"><div class="sec" style="margin:0">'+pv.t+' \u00b7 top group first</div></div>'+
   '<div class="d" style="padding:0 2px 8px">'+pv.note+'</div>'+
-  cards.map(m=>sttCard(m,pv.lane)).join('')+
-  '<div class="card" style="background:var(--warnbg);border-color:transparent"><div class="d" style="color:var(--warntx)">'+STT.warning.rule+'</div>'+
-  '<div class="d" style="color:var(--warntx)">'+STT.warning.note+'</div></div>'+
-  '<button class="btn ghost" style="margin-top:8px" onclick="openBrowseAll()">Browse all ranked models</button>'+
+  (curM?'<div class="d" style="padding:0 2px 10px;color:var(--ink)">Current default \u00b7 '+esc(curM.name)+'. Change any time \u2014 even per meeting.</div>':'')+
+  cards.map(m=>sttCard(m,laneKey)).join('')+
+  '<div class="notice"><span style="color:var(--warntx)">'+wIc+'</span><div class="d"><b>Lifecycle rule.</b> '+STT.warning.rule+' '+STT.warning.note+'</div></div>'+
+  '<button class="btn ghost" style="margin-top:2px" onclick="openBrowseAll()">Browse all ranked models</button>'+
   '<div class="sec">How to read the cards</div>'+
-  '<div class="card"><div class="d">Position bands (Top group \u00b7 Upper half \u00b7 Lower half) replace rank numbers: leader ranges overlap, so ties are the normal case. Every claim carries its evidence tier and who ran the test. \u201cNot measured\u201d is a state, never a zero. Presets and indicators use no-AA results only.</div></div>'+
-  '<div class="foot">Research: 358 catalog records \u00b7 6,580 benchmark rows \u00b7 2,888 sources \u00b7 no-AA variant \u00b7 as of 2026-12-14. Highest confidence any item can reach today is Medium \u2014 nothing has been measured on your meeting audio yet. Use \u201cTest on my audio\u201d before trusting a default.</div></div></div>';
+  '<div class="card legend-card"><div class="legend-row"><span class="band top">Top group</span><span class="d">leaders \u2014 ranges overlap, so ties are normal</span></div>'+
+  '<div class="legend-row"><span class="band mid">Upper half</span><span class="d">strong but not separated from the pack</span></div>'+
+  '<div class="legend-row"><span class="tier t-a">A</span><span class="d">independent + vendor evidence, 3+ evaluator families</span></div>'+
+  '<div class="legend-row"><span class="tier t-b">B</span><span class="d">one study family or vendor-run benchmarks</span></div>'+
+  '<div class="legend-row"><span class="tier t-c">C</span><span class="d">single evaluator family or competitor harness</span></div>'+
+  '<div class="sep" style="margin:10px 0"></div>'+
+  '<div class="d">\u201cNot measured\u201d is a state, never a zero. Confidence dots show how much independent evidence exists \u2014 nothing reaches High until suites S1 and S2 run on meeting audio. Presets use no-AA results only; AA data stays internal.</div></div>'+
+  '<div class="foot">Source: App Research Intelligence v-1.0 \u00b7 358 catalog records \u00b7 6,580 benchmark rows \u00b7 2,888 sources \u00b7 as of 2026-12-14. Highest confidence any item reaches today is Medium \u2014 use \u201cTest on my audio\u201d before trusting a default.</div></div></div>';
 });
 function openModelCard(id){
   let m=null,ctx='batch';
@@ -1707,32 +1809,42 @@ function openModelCard(id){
   STT.liveLocal.forEach(x=>{if(x.id===id){m=x;ctx='local';}});
   STT.diar.forEach(x=>{if(x.id===id){m=x;ctx='diar';}});
   if(!m)return;
-  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Close</button><div class="t">'+m.name+'</div><span class="sp"></span></div>'+
+  const tm=m.ev.match(/Tier ([ABC])/);
+  const privCls=m.priv.indexOf('On device')===0?'priv-ok':'priv-cloud';
+  const sel=S.msel&&S.msel[ctx]===m.id;
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Close</button><div class="t">'+esc(m.name)+'</div><span class="sp"></span></div>'+
   '<div class="bd">'+
-  '<div class="card"><div class="small-caps">Evidence sheet</div>'+
-  '<div class="d" style="color:var(--ink);margin-top:4px">'+m.band+' on '+m.board+'</div>'+
-  '<div class="d">'+m.ev+'</div>'+
-  '<div class="d">Evidence confidence: '+m.conf+' \u2014 no independent, reproducible measurement on meeting-room audio exists for any candidate yet.</div></div>'+
-  '<div class="card"><div class="small-caps">Privacy</div><div class="d" style="color:var(--ink);margin-top:4px">'+m.priv+'</div>'+
-  '<div class="d">Moving audio off the device is always a consent event naming the provider.</div></div>'+
-  '<div class="card"><div class="small-caps">Lifecycle</div><div class="d" style="color:var(--ink);margin-top:4px">'+m.life+' \u00b7 as-of 2026-12-14 \u00b7 '+m.lic+'</div>'+
-  '<div class="d">'+STT.warning.note+'</div></div>'+
-  '<div class="card"><div class="small-caps">Watch</div><div class="d" style="color:var(--warntx);margin-top:4px">'+m.watch+'</div>'+
-  '<div class="d">'+m.use+'</div></div>'+
-  '<button class="btn" onclick="S.msel.'+ctx+'=\''+m.id+'\';closeSheet();renderPage();toast(\''+m.name+' selected\')">Use this model</button>'+
+  '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px"><span class="asof">'+esc(m.life)+' \u00b7 as of 14 Dec 2026</span>'+(sel?'<span class="asof" style="background:var(--accsoft);color:var(--acc)">Current pick</span>':'')+'</div>'+
+  '<div class="card"><div class="bandline" style="margin-top:0">'+bandBadge(m.band)+'<span class="bandboard">'+esc(m.board)+'</span></div>'+
+  '<div class="evline">'+tierTile(tm?tm[1]:'')+'<span class="evtxt">'+esc(m.ev)+'</span></div>'+
+  '<div class="confrow"><span class="small-caps">Confidence</span>'+confMeter(m.conf)+'</div></div>'+
+  '<div class="card"><div class="kvset">'+
+  kvRow('Speakers',esc(m.spk))+
+  kvRow('Languages',esc(m.lang)+' \u00b7 code-switching '+m.code)+
+  kvRow('Runs on',esc(m.need))+
+  kvRow('Cost',esc(m.cost))+
+  kvRow('Licence',esc(m.lic))+
+  kvRow('Privacy',esc(m.priv),privCls)+
+  '</div></div>'+
+  '<div class="notice'+(m.priv.indexOf('On device')===0?' info':'')+'"><span style="color:'+(m.priv.indexOf('On device')===0?'var(--acc)':'var(--warntx)')+'">'+(m.priv.indexOf('On device')===0?IC.lock.replace('<svg','<svg width="16" height="16"'):IC.warn.replace('<svg','<svg width="16" height="16"'))+'</span><div class="d"><b>'+(m.priv.indexOf('On device')===0?'Stays on this iPhone.':'Leaves this iPhone.')+'</b> '+(m.priv.indexOf('On device')===0?'Audio and text never leave the device \u2014 no provider, no keys, no account.':'Moving audio off the device is a consent event: the sheet names '+esc(m.dev)+' before capture continues.')+'</div></div>'+
+  '<div class="card"><div class="small-caps">Watch</div><div class="d" style="color:var(--warntx);margin-top:4px">'+esc(m.watch)+'</div>'+
+  '<div class="sep" style="margin:8px 0"></div><div class="d"><b>Why this card exists:</b> '+esc(m.use)+'</div></div>'+
+  '<div class="card"><div class="d">'+STT.warning.note+'</div></div>'+
+  '<button class="btn" onclick="S.msel.'+ctx+'=\''+m.id+'\';closeSheet();renderPage();toast(\''+jsq(m.name)+' selected \u00b7 evidence carried with every job\')">'+(sel?'Re-confirm this model':'Use this model')+'</button>'+
   '<button class="btn ghost" style="margin-top:8px" onclick="closeSheet();toast(\'Self-test queued \u00b7 runs 90 s of your audio through this model on-device\')">Test on my audio</button></div>');
 }
 function openBrowseAll(){
-  const grp=(t,ms)=>'<div class="sec">'+t+'</div><div class="card" style="padding:4px 14px">'+ms.map(m=>'<div class="row" onclick="openModelCard(\''+m.id+'\')"><div class="rt"><div class="a">'+m.name+'</div><div class="b">'+m.band+' \u00b7 '+m.lang+'</div></div>'+(m.life==='GA'?chip('GA','ok'):chip(m.life,'warn'))+'</div>').join('')+'</div>';
+  const grp=(t,ms)=>'<div class="sec">'+t+'</div><div class="card" style="padding:4px 14px">'+ms.map(m=>'<div class="row" onclick="openModelCard(\''+m.id+'\')"><div class="rt"><div class="a">'+esc(m.name)+'</div><div class="b">'+bandBadge(m.band)+' '+esc(m.lang)+'</div></div>'+(m.life==='GA'?chip('GA','ok'):chip(m.life,'warn'))+'</div>').join('')+'</div>';
   openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Close</button><div class="t">Browse models</div><span class="sp"></span></div>'+
   '<div class="bd">'+
+  '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px"><span class="asof">92 of 291 ranked \u00b7 no-AA</span><span class="asof">As of 14 Dec 2026</span></div>'+
   grp('Cloud batch \u00b7 runs on your provider',STT.batch)+
   grp('Cloud real-time',STT.live)+
   grp('On device \u00b7 batch',STT.local)+
   grp('On device \u00b7 live',STT.liveLocal)+
   grp('Diarizers (pair with any ASR)',STT.diar)+
-  '<div class="card" style="background:var(--warnbg);border-color:transparent"><div class="d" style="color:var(--warntx)">Unranked models (199 of 291) are shown separately with a stated reason \u2014 never sorted as worst. Deprecated models are never pickable.</div></div>'+
-  '<div class="d" style="margin-top:8px">92 of 291 speech-to-text models rank once AA rows are removed. The card is the underlying model; hosts are a sub-selector because a host changes the result.</div></div>');
+  '<div class="notice"><span style="color:var(--warntx)">'+IC.warn.replace('<svg','<svg width="16" height="16"')+'</span><div class="d"><b>Unranked models (199 of 291)</b> are shown separately with a stated reason \u2014 never sorted as worst. Deprecated models are never pickable.</div></div>'+
+  '<div class="d" style="margin-top:8px">The card is the underlying model; hosts are a sub-selector because a host changes the result \u2014 same weights, different accuracy.</div></div>');
 }
 
 /* ---------- boot ---------- */
