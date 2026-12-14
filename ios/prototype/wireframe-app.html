@@ -208,7 +208,8 @@ const S={
   procRetry:false, kbNote:'', kbShift:false, kbNum:false, pSpeed:1, pBmk:0, pOff:0, pLast:'', copied:false, srcFilter:'All Sources', back:'meetings',
   micMode:false, qsLock:false, qsWid:false, qsSrt:false, photoPinned:false, v2pub:false, pubLink:false, invited:false,
   hme:true, fid2fa:true, planSel:'Pro', planCancel:false, topup:{}, revoked:[], seatsInvited:false, rnReplied:false,
-  edTitle:'', edText:''
+  edTitle:'', edText:'',
+  msel:{batch:'aai',live:'aai-rt',local:'moon-base',diar:'nem3'},
 };
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/'/g,'&#39;').replace(/"/g,'&quot;');
@@ -354,13 +355,14 @@ reg('aimodels',function(){
   '</div></div>'+
   '<div class="sec">Jobs</div>'+
   '<div class="card">'+
-   '<div class="row" onclick="openConsent()"><div class="rt"><div class="a">Live transcription</div><div class="b">Local Only \u00b7 nothing leaves this iPhone</div></div>'+IC.chev+'</div>'+
-   '<div class="row"><div class="rt"><div class="a">Full transcript</div><div class="b">Nudge Cloud \u00b7 best accuracy</div></div>'+IC.chev+'</div>'+
-   '<div class="row"><div class="rt"><div class="a">Ask AI and Copilot</div><div class="b">Your key \u00b7 Provider B</div></div>'+IC.chev+'</div>'+
+   '<div class="row" onclick="go(\'models\')"><div class="rt"><div class="a">Choose transcription models</div><div class="b">Research-backed picker \u00b7 evidence chips \u00b7 10 presets</div></div>'+IC.chev+'</div>'+
+   '<div class="row" onclick="openConsent()"><div class="rt"><div class="a">Live transcription</div><div class="b">Local Only \u00b7 Moonshine \u00b7 nothing leaves this iPhone</div></div>'+IC.chev+'</div>'+
+   '<div class="row" onclick="openModelCard(\'aai\')"><div class="rt"><div class="a">Full transcript</div><div class="b">Nudge Cloud \u00b7 AssemblyAI-STT-3.7 \u00b7 diarization built in</div></div>'+IC.chev+'</div>'+
+   '<div class="row" onclick="go(\'ownkeys\')"><div class="rt"><div class="a">Ask AI and Copilot</div><div class="b">Your key \u00b7 Provider B</div></div>'+IC.chev+'</div>'+
   '</div>'+
   '<button class="btn ghost" style="margin-top:6px" onclick="go(\'ownkeys\')">Your own keys and on-device models</button>'+
   '<button class="btn" style="margin-top:10px" onclick="go(\'meetings\')">Go to Meetings</button>'+
-  '<div class="foot">On-device models keep audio and text on this iPhone. Cloud jobs use up to 30 cloud minutes.</div></div></div>';
+  '<div class="foot">On-device models keep audio and text on this iPhone. Cloud jobs use up to 30 cloud minutes. Evidence tiers and position bands follow App Research Intelligence v-1.0 (2026-12-14) \u2014 highest confidence today is Medium; test on your own audio before trusting a default.</div></div></div>';
 });
 reg('ownkeys',function(){
   const stc=k=>S.keys[k]===2?chip('Removed','dan'):S.keys[k]===1?chip('Updated','ok'):chip('Working','ok');
@@ -373,11 +375,13 @@ reg('ownkeys',function(){
    :'<div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm ghost" onclick="openKeyReplace(\''+k+'\',\''+jsq(name)+'\')">Replace</button><button class="btn sm ghost" onclick="S.keys.'+k+'=2;renderPage();toast(\'Key removed \u00b7 jobs using it pause\')">Remove</button></div>')+'</div>';
   const dl=S.dl===0?'<button class="btn ghost" onclick="S.dl=1;renderPage()">Use an on-device model</button>'
     :S.dl===1?'<div class="card"><div class="row"><div class="rt"><div class="a">On-device model</div><div class="b">Downloading \u00b7 62% \u00b7 Wi-Fi only</div></div>'+chip('Downloading','acc')+'</div>'+bars(62)+'<button class="btn sm ghost" style="margin-top:10px" onclick="S.dl=2;renderPage();toast(\'On-device model ready\')">Simulate finish</button></div>'
-    :'<div class="card" style="padding:4px 14px"><div class="row"><div class="rt"><div class="a">On-device model</div><div class="b">Runs without any network</div></div>'+chip('Ready','ok')+'</div></div>';
+    :'<div class="card" style="padding:4px 14px"><div class="row"><div class="rt"><div class="a">Moonshine Base \u00b7 246 MB</div><div class="b">Runs without any network \u00b7 MIT \u00b7 English</div></div>'+chip('Ready','ok')+'</div></div>';
   return pushNav('Your Own Keys',
    '<div class="pad"><div class="card"><div class="d">Use your own provider accounts. Your provider bills you directly.</div></div>'+
-   key('stt','Speech-to-text key','Provider A','3f9a','Live transcription','214')+
+   key('stt','Speech-to-text key','Provider A','3f9a','Live transcription \u00b7 AssemblyAI Realtime (BYOK)','214')+
    key('llm','Language model key','Provider B','77c2','Ask AI and Copilot','96')+
+   '<div class="card"><div class="h">Budget route</div><div class="d">Whisper large-v3-turbo via Cloudflare Workers AI \u00b7 $0.0308 per hour \u00b7 MIT weights \u00b7 no diarization \u2014 pair it with one.</div>'+
+   '<button class="btn sm ghost" style="margin-top:10px" onclick="go(\'models\')">Open the Model Picker</button></div>'+
    dl+
    '<div class="foot">Keys are stored in the iPhone Keychain and never sent to Nudge.</div></div>');
 });
@@ -534,6 +538,10 @@ reg('record',function(){
   '<div class="card">'+waveHTML(3,40,14)+
   '<div class="trow"><div class="who">You \u00b7 12:47</div><div class="tx">Good. Mei is running the migration test on the 10th.</div></div>'+
   '<div class="trow"><div class="who">Mei Lin (suggested) \u00b7 12:58</div><div class="tx">Staging is still the main risk for the go-live.</div></div></div>'+
+  '<div class="card"><div class="sec" style="margin-top:0">Capture \u00b7 research-backed</div>'+
+  '<div class="d">Raw audio is the default \u2014 denoising worsened word accuracy in 40 of 40 research tests.</div>'+
+  '<div class="row" style="margin-top:6px" onclick="openMicMode()"><div class="rt"><div class="a">Mic mode</div><div class="b">'+(S.micMode?'Voice Isolation \u00b7 Active':'Standard \u00b7 meeting-safe')+'</div></div>'+IC.chev+'</div>'+
+  '<div class="d" style="color:var(--warntx)">Voice Isolation may suppress the loudspeaker voice \u2014 meeting-unsafe. Keep Standard for calls and speakers.</div></div>'+
   '<div class="card" style="background:var(--accsoft);border-color:transparent">'+
   '<div style="display:flex;align-items:center;gap:8px"><div class="h" style="color:var(--acc)">Copilot</div>'+chip('Only you can see this','acc')+'</div>'+
   '<div class="sec" style="margin-top:10px">Live summary (provisional)</div>'+
@@ -566,6 +574,7 @@ reg('processing',function(){
   '<div class="card"><div style="display:flex;align-items:center;gap:8px"><div class="h" style="flex:1">Strategy Workshop</div><span class="pct">62%</span></div>'+
   bars(62)+'<div class="d" style="margin-top:8px">Transcribing on this iPhone. About 4 min left.</div>'+
   '<button class="btn sm ghost" style="margin-top:10px" onclick="go(\'meeting\',\'Strategy Workshop\')">Open transcript so far</button></div>'+
+  '<div class="card" style="background:var(--warnbg);border-color:transparent"><div class="d" style="color:var(--warntx)">VAD-gated chunking is on \u2014 long silences are never sent to the model alone (61.9% hallucination on silence in the research).</div></div>'+
   '<div class="card"><div style="display:flex;align-items:center;gap:8px"><div class="h" style="flex:1">client-demo-r\u2026</div>'+chip('Calculating Estimate','blue')+'</div>'+
   '<div class="d">Imported file, 1.8 GB.</div>'+
   '<div class="row" style="margin-top:6px" onclick="go(\'plan\')"><div class="rt"><div class="a" style="font-size:13.5px">Estimate before it runs</div><div class="b">Open your usage and estimator</div></div>'+IC.chev+'</div></div>'+
@@ -951,6 +960,7 @@ reg('privacy',function(){
   '<div class="row" onclick="openDataDetail(\'Nudge Cloud\',\'Full transcript \u00b7 3 meetings\',\'18 MB\')"><div class="rt"><div class="a">Nudge Cloud</div><div class="b">Full transcript \u00b7 3 meetings</div></div><span class="pct">18 MB</span></div>'+
   '<div class="row" onclick="openDataDetail(\'Your key (Provider A)\',\'Live transcription \u00b7 1 meeting\',\'4 MB\')"><div class="rt"><div class="a">Your key (Provider A)</div><div class="b">Live transcription \u00b7 1 meeting</div></div><span class="pct">4 MB</span></div>'+
   '<div class="row" onclick="openDataDetail(\'Local Only meetings\',\'Nothing left this iPhone\',\'0 B\')"><div class="rt"><div class="a">Local Only meetings</div><div class="b">Nothing left this iPhone</div></div><span class="pct">0 B</span></div></div>'+
+  '<div class="card" style="background:var(--warnbg);border-color:transparent"><div class="d" style="color:var(--warntx)">BYOK note: AssemblyAI trains on customer audio by default on the US endpoint \u2014 zero-retention mode stays enforced on your key before every job.</div></div>'+
   '<div class="foot">Privacy, sync and help, in plain sight.</div></div>');
 });
 
@@ -1176,7 +1186,7 @@ reg('keyboard',function(){
   '<div class="kb">'+rows.map(r=>'<div class="krow">'+r.map(k=>{
     const lbl=k==='\u21E7'?(S.kbShift?'\u21EA':'\u21E7'):k;
     const cls='k '+(k==='space'?'sp':'');
-    const act=k==='space'?'kbKey(\' \')':k==='\u232B'?'kbBS()':k==='\u21E7'?'S.kbShift=!S.kbShift;renderPage()':k==='123'?'S.kbNum=true;renderPage()':k==='ABC'?'S.kbNum=false;renderPage()':k==='return'?'kbKey(\'\\n\')':k==='#\u21E7'?'S.kbNum=true;renderPage()':'kbKey(\''+k.replace('\'','\\\'')+'\')';
+    const act=k==='space'?'kbKey(\' \')':k==='\u232B'?'kbBS()':k==='\u21E7'?'S.kbShift=!S.kbShift;renderPage()':k==='123'?'S.kbNum=true;renderPage()':k==='ABC'?'S.kbNum=false;renderPage()':k==='return'?'kbKey(\'\\n\')':k==='#\u21E7'?'S.kbNum=true;renderPage()':'kbKey(\''+k.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/\\/g,'\\\\').replace(/'/g,"\\'")+'\')';
     return '<span class="'+cls+'" onclick="'+act+'" style="cursor:pointer">'+lbl+'</span>';
   }).join('')+'</div>').join('')+'</div>';
 });
@@ -1301,7 +1311,7 @@ reg('speakers',function(){
   '<div class="row" onclick="S.spMatch=!S.spMatch;renderPage()"><div class="rt"><div class="a">Match speakers to invitees</div><div class="b">Uses your calendar, never your private contacts</div></div><span class="tg '+(S.spMatch?'on':'')+'"><i></i></span></div>'+
   '<div class="row" onclick="S.spLearn=!S.spLearn;renderPage()"><div class="rt"><div class="a">Recognise across meetings</div><div class="b">Learns voices on this device</div></div><span class="tg '+(S.spLearn?'on':'')+'"><i></i></span></div></div>'+
   '<div class="card" style="background:var(--accsoft);border-color:transparent"><div class="d" style="color:var(--acc)">Private contacts stay private. Matching runs on device; your contact book never leaves this iPhone.</div></div>'+
-  '<div class="foot">Renames change the label only \u2014 speaker IDs stay stable.</div></div>');
+  '<div class="foot">Renames change the label only \u2014 speaker IDs stay stable. Built-in speaker labels: cap 30 (AssemblyAI) \u00b7 32 (Scribe v2) \u00b7 live cap 10 \u00b7 local diarizers cap 8 (Nemotron 3).</div></div>');
 });
 
 function openSplit(){
@@ -1560,6 +1570,171 @@ function openJump(){
   const rows=keys.map(k=>'<div class="row" onclick="go(\''+k+'\')"><div class="rt"><div class="a">'+k+'</div></div>'+(k===curPage?'<span style="color:var(--acc)">\u2713</span>':IC.chev)+'</div>').join('');
   openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Close</button><div class="t">Jump to screen</div><span class="sp"></span></div><div class="bd" style="max-height:60vh;overflow:auto">'+rows+'</div>');
 }
+/* ================= STT INTELLIGENCE (App Research Intelligence v-1.0) =================
+   Source: App Research Intelligence v-1.0/Speech-to-Text-intelligence (2026-12-14).
+   Presets, bands and evidence chips run on the no-AA results only (AA data is internal-use).
+   Bands are groups, never rank numbers (doc 10 C5). Deprecated models are never pickable (C1.1 #7). */
+const STT={ // hand-copied from data/model-catalog.json + 11-integration-roadmap.md (no-AA variant)
+ batch:[
+  {id:'aai',name:'AssemblyAI-STT-3.7',dev:'AssemblyAI',lic:'Proprietary \u00b7 commercial ok',life:'GA',band:'Top group',board:'Cloud batch (no-AA)',
+   ev:'Tier C \u00b7 run by a competitor harness \u00b7 one evaluator family',conf:'Medium',
+   spk:'built in \u00b7 cap 30 speakers',lang:'32 \u00b7 auto-detect',code:'documented',
+   need:'cloud only',cost:'$0.23 per audio hour \u00b7 list price as of 2026-12-14',
+   priv:'Cloud \u00b7 training on customer audio ON by default on the US endpoint \u00b7 BYOK: controls sit in your account',
+   watch:'No zero-retention option for pre-recorded audio',use:'Default managed batch engine \u00b7 word timestamps + language detection in one request'},
+  {id:'scribe2',name:'Scribe v2',dev:'ElevenLabs',lic:'Proprietary \u00b7 commercial ok',life:'GA',band:'Top group',board:'Cloud batch (no-AA)',
+   ev:'Tier C \u00b7 run by a competitor harness \u00b7 one evaluator family',conf:'Medium',
+   spk:'built in \u00b7 cap 32 speakers',lang:'90+ \u00b7 multilingual lane leader',code:'documented',
+   need:'cloud only',cost:'$0.20 per audio hour \u00b7 list price as of 2026-12-14',
+   priv:'Cloud \u00b7 self-serve defaults allow training on audio \u00b7 BYOK supported',
+   watch:'Succeeded by Scribe v3 \u2014 stays available, no shutdown date',use:'Resilience vendor \u00b7 best above 10 speakers'},
+  {id:'whisper-turbo',name:'Whisper large-v3-turbo',dev:'OpenAI (open weights)',lic:'MIT',life:'GA',band:'Upper half',board:'Cloud batch (no-AA)',
+   ev:'Tier A \u00b7 independent leaderboard + vendor harness \u00b7 3 evaluator families',conf:'Medium',
+   spk:'none \u2014 pair with a diarizer',lang:'99 tags',code:'unknown',
+   need:'cloud route or on-device (1,618 MB)',cost:'$0.0308 per audio hour \u00b7 Cloudflare Workers AI, as of 2026-12-14',
+   priv:'Route-dependent \u00b7 same weights run locally \u2014 one harness serves both lanes',
+   watch:'Accuracy depends on the host; budget route',use:'Cheapest verified route \u00b7 G1 value rank 1 in every weight draw'}],
+ live:[
+  {id:'aai-rt',name:'AssemblyAI-STT-3.7-Realtime',dev:'AssemblyAI',lic:'Proprietary \u00b7 commercial ok',life:'GA',band:'Top group',board:'Cloud real-time (no-AA)',
+   ev:'Tier C \u00b7 single evaluator family',conf:'Medium',
+   spk:'live labels \u00b7 cap 10 speakers',lang:'32 \u00b7 one stream, auto-detect',code:'documented',
+   need:'cloud only',cost:'streaming \u00b7 usage-based',priv:'Cloud \u00b7 same training defaults as batch',
+   watch:'Most real-time leaders cannot label speakers live \u2014 this one can',use:'The Integrate-now cloud live row (11 \u00a74)'}],
+ local:[
+  {id:'moon-base',name:'Moonshine Base',dev:'Moonshine AI',lic:'MIT',life:'GA',band:'Top group',board:'Local overall + phone (no-AA)',
+   ev:'Tier B \u00b7 one simulated-quantisation study \u00b7 one comparison group',conf:'Low',
+   spk:'none \u2014 pair with a diarizer',lang:'English only',code:'unknown',
+   need:'246 MB \u00b7 phone-low \u2192 apple-silicon',cost:'no usage fee \u00b7 offline inference documented',
+   priv:'On device \u00b7 audio and text never leave this iPhone \u00b7 no account or API keys',
+   watch:'Ships as selectable until suites S1 and S2 run on meeting audio',use:'Local batch leader for phones and laptops'},
+  {id:'moon-tiny',name:'Moonshine Tiny',dev:'Moonshine AI',lic:'MIT',life:'GA',band:'Top group',board:'Local overall + phone (no-AA)',
+   ev:'Tier B \u00b7 one simulated-quantisation study \u00b7 one comparison group',conf:'Low',
+   spk:'none \u2014 pair with a diarizer',lang:'English only',code:'unknown',
+   need:'108 MB \u00b7 phone-low \u2192 apple-silicon',cost:'no usage fee \u00b7 offline inference documented',
+   priv:'On device \u00b7 nothing leaves the device',
+   watch:'8-bit ONNX export is 50 MB \u2014 smaller footprints trade accuracy',use:'Smallest credible on-device engine'},
+  {id:'parakeet-v3',name:'Parakeet TDT 0.6B v3',dev:'NVIDIA (open weights)',lic:'CC-BY-4.0',life:'GA',band:'Upper half',board:'Desktop / server local (no-AA)',
+   ev:'Tier B \u00b7 vendor + independent runs',conf:'Medium',
+   spk:'none \u2014 pair with a diarizer',lang:'25 European languages',code:'unknown',
+   need:'2,508 MB \u00b7 phone-flagship \u2192 server',cost:'no usage fee',
+   priv:'On device \u00b7 Core ML builds exist for Apple silicon',
+   watch:'Next-release on phones until device evidence lands',use:'Multilingual local batch for Apple silicon and desktop'}],
+ liveLocal:[
+  {id:'moon-stream',name:'Moonshine Streaming',dev:'Moonshine AI',lic:'MIT',life:'GA',band:'Top group',board:'Local real-time C2 (no-AA)',
+   ev:'Tier C \u00b7 single vendor-run benchmark',conf:'Low',
+   spk:'none \u2014 no local live speaker labels exist',lang:'English (es/de/ja variants 2026-08)',code:'unknown',
+   need:'Tiny 178 MB \u00b7 Small 562 MB \u00b7 Medium 1,065 MB',cost:'no usage fee',
+   priv:'On device \u00b7 disable default-on telemetry flags for no-egress builds',
+   watch:'The local live row \u2014 English only until evidence widens',use:'Only ranked local streaming family (7 ranked, 3 short of target)'}],
+ diar:[
+  {id:'nem3',name:'Nemotron 3 Diarization',dev:'NVIDIA',lic:'OpenMDW-1.1',life:'GA',band:'Top group',board:'Diarization (no-AA) \u00b7 rank 1 under every weight set',
+   ev:'Tier B/C \u00b7 runs by NVIDIA and Argmax',conf:'Medium',
+   spk:'diarizer \u00b7 cap 8 speakers \u00b7 overlap documented, never measured',lang:'language-agnostic',
+   need:'desktop + apple-silicon (Core ML ports)',cost:'no usage fee',
+   priv:'On device',
+   watch:'Every ASR+diarizer pairing is a proposed architecture until gate V5 runs',use:'Diarization leader \u2014 selectable, not yet \u201crecommended\u201d'},
+  {id:'pyannote',name:'pyannote community-1',dev:'pyannote',lic:'CC-BY-4.0',life:'GA',band:'Upper half',board:'Diarization (no-AA)',
+   ev:'Tier B \u00b7 challenge baselines + vendor runs',conf:'Medium',
+   spk:'diarizer \u00b7 no documented speaker cap',lang:'language-agnostic \u00b7 en/zh benchmarked',
+   need:'laptop \u2192 server',cost:'no usage fee',
+   priv:'On device',
+   watch:'Commercial Precision-3 tier held for terms review',use:'Second selectable diarizer for resilience'}],
+ warning:{id:'owarn',name:'OpenAI whisper-1 / gpt-4o-transcribe family',life:'Deprecated',
+  note:'Shut down 2027-02-26 \u2014 replacement: keep Whisper weights via open routes. Soniox v5 was removed 2026-12-15.',
+  rule:'Deprecated and preview models are never picked \u2014 they stay visible with a date and a replacement.'}
+};
+const STT_PRESETS=[
+ {id:'overall',t:'Best Overall',lane:'cloud',board:'O \u00b7 overall production (no-AA)',cards:['aai','scribe2','whisper-turbo'],note:'Top group of 6 on the no-AA overall board \u2014 shown as a group, never as ranks.'},
+ {id:'accuracy',t:'Maximum Accuracy',lane:'cloud',board:'accuracy-heavy composite',cards:['aai','scribe2'],note:'Accuracy sub-scores are not comparable across test sets; this preset uses the accuracy-heavy composite and says so.'},
+ {id:'cost',t:'Lowest Cost',lane:'cloud',board:'G1 \u00b7 cloud value (no-AA)',cards:['whisper-turbo','scribe2','aai'],note:'G1 rank 1 in every weight draw at $0.0308/h \u2014 no diarization; pair with one.'},
+ {id:'live',t:'Best for Live Meetings',lane:'live',board:'C1 \u00b7 cloud real-time (no-AA)',cards:['aai-rt'],note:'The live leaders form a cluster, not an order; most cannot label speakers live. This one can (cap 10).'},
+ {id:'noisy',t:'Best for Noisy Audio',lane:'cloud',board:'E \u00b7 noisy meetings',cards:['aai','scribe2'],note:'One simulated far-field condition \u2014 shipped with a caveat, as the research requires.'},
+ {id:'langs',t:'Best Multiple Languages',lane:'cloud',board:'F \u00b7 multilingual (no-AA)',cards:['scribe2','aai'],note:'Scribe v2 is F rank 1 with and without AA. 13 of 20 ranked models rest on one vendor harness.'},
+ {id:'diar',t:'Best Speaker Diarization',lane:'diar',board:'D \u00b7 diarization (no-AA)',cards:['nem3','pyannote'],note:'Nemotron 3 is rank 1 under every weight set. Live speaker labels stay weak \u2014 pair ASR with a diarizer.'},
+ {id:'offline',t:'Fully Offline',lane:'local',board:'B \u00b7 local overall (no-AA)',cards:['moon-base','moon-tiny','parakeet-v3'],note:'Nothing leaves the device. Audio and text stay on this iPhone.'},
+ {id:'fast',t:'Fastest on this device',lane:'local',board:'speed exists on-device only',cards:['moon-tiny','moon-base'],note:'Cloud speed cannot be answered without AA \u2014 this preset is on-device only.'},
+ {id:'fit',t:'Recommended for My Device',lane:'local',board:'device class + disk gate',cards:['moon-base','moon-tiny'],note:'Gates on device class and disk, marks the rest \u201cunverified fit\u201d, confirms with an on-device self-test.'}
+];
+S.privQ=S.privQ||'cloud'; S.liveQ=S.liveQ||'recorded'; S.preset=S.preset||'overall';
+function sttCard(m,ctx){
+  return '<div class="card" style="cursor:pointer" onclick="openModelCard(\''+m.id+'\')">'+
+  '<div style="display:flex;align-items:center;gap:8px"><div class="h" style="flex:1">'+m.name+'</div>'+chip(m.life==='GA'?'GA':m.life,m.life==='GA'?'ok':'warn')+'</div>'+
+  '<div class="d">'+m.dev+' \u00b7 '+m.lic+'</div>'+
+  '<div class="sep" style="margin:8px 0"></div>'+
+  '<div class="d" style="color:var(--ink)"><b>'+m.band+'</b> on '+m.board+'</div>'+
+  '<div class="d">Evidence: '+m.ev+(m.conf==='Low'?' \u00b7 single-source, flagged':'')+'</div>'+
+  '<div class="d">Speakers: '+m.spk+'</div>'+
+  '<div class="d">Languages: '+m.lang+' \u00b7 code-switching '+m.code+'</div>'+
+  '<div class="d">Needs: '+m.need+'</div>'+
+  '<div class="d">Cost: '+m.cost+'</div>'+
+  '<div class="d" style="color:var(--' + (m.priv.indexOf('On device')===0?'ok':'warn') + ')">Privacy: '+m.priv+'</div>'+
+  '<div class="d" style="color:var(--warntx)">Watch: '+m.watch+'</div>'+
+  '<div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm" onclick="event.stopPropagation();openModelCard(\''+m.id+'\')">Why this?</button>'+
+  '<button class="btn sm ghost" onclick="event.stopPropagation();S.msel.'+(ctx||'batch')+'=\''+m.id+'\';closeSheet();renderPage();toast(\''+m.name+' selected \u00b7 evidence carried with every job\')">Use</button></div></div>';
+}
+reg('models',function(){
+  const lane=S.privQ==='device'?'local':S.privQ==='byok'?(S.liveQ==='live'?'live':'cloud'):(S.liveQ==='live'?'live':'cloud');
+  const presets=STT_PRESETS.filter(p=>S.privQ==='both'?true:(S.privQ==='device'?p.lane==='local':p.lane!=='local'));
+  const pv=STT_PRESETS.find(p=>p.id===S.preset)||presets[0];
+  const pool=pv.lane==='live'?STT.live:pv.lane==='diar'?STT.diar:pv.lane==='local'?(S.liveQ==='live'?STT.liveLocal:STT.local):STT.batch;
+  const cards=pool.filter(m=>pv.cards.includes(m.id)).slice(0,3);
+  const chipBtn=(id,t)=>'<button class="tb '+(S.preset===id?'on':'')+'" onclick="S.preset=\''+id+'\';renderPage()">'+t+'</button>';
+  const privSeg=(id,t)=>'<button class="seg b" style="'+(S.privQ===id?'background:var(--acc);color:#fff':'')+'" onclick="S.privQ=\''+id+'\';S.preset=\''+(id==='device'?'offline':'overall')+'\';renderPage()">'+t+'</button>';
+  return pageNav('Model Picker',iconBtn('person','go(\'aimodels\')'),'Pick an engine with the evidence in view \u2014 App Research Intelligence v-1.0 (2026-12-14).')+
+  '<div class="scroll"><div class="pad">'+
+  '<div class="sec">Where may audio go?</div>'+
+  '<div class="seg" style="display:flex;gap:6px">'+privSeg('device','Only this device')+privSeg('byok','My cloud account')+privSeg('both','Decide per meeting')+'</div>'+
+  '<div class="sec">'+(S.privQ==='device'?'Live or recorded?':'Live or recorded?')+'</div>'+
+  '<div class="seg" style="display:flex;gap:6px">'+
+   '<button class="seg b" style="'+(S.liveQ==='live'?'background:var(--acc);color:#fff':'')+'" onclick="S.liveQ=\'live\';renderPage()">Live</button>'+
+   '<button class="seg b" style="'+(S.liveQ==='recorded'?'background:var(--acc);color:#fff':'')+'" onclick="S.liveQ=\'recorded\';renderPage()">Recorded</button></div>'+
+  (S.privQ!=='device'?'<div class="sec">Presets</div><div class="card" style="display:flex;gap:6px;flex-wrap:wrap">'+presets.map(p=>chipBtn(p.id,p.t)).join('')+'</div>':'')+
+  '<div class="sec">'+pv.t+' \u00b7 top group first</div>'+
+  '<div class="d" style="padding:0 2px 8px">'+pv.note+'</div>'+
+  cards.map(m=>sttCard(m,pv.lane)).join('')+
+  '<div class="card" style="background:var(--warnbg);border-color:transparent"><div class="d" style="color:var(--warntx)">'+STT.warning.rule+'</div>'+
+  '<div class="d" style="color:var(--warntx)">'+STT.warning.note+'</div></div>'+
+  '<button class="btn ghost" style="margin-top:8px" onclick="openBrowseAll()">Browse all ranked models</button>'+
+  '<div class="sec">How to read the cards</div>'+
+  '<div class="card"><div class="d">Position bands (Top group \u00b7 Upper half \u00b7 Lower half) replace rank numbers: leader ranges overlap, so ties are the normal case. Every claim carries its evidence tier and who ran the test. \u201cNot measured\u201d is a state, never a zero. Presets and indicators use no-AA results only.</div></div>'+
+  '<div class="foot">Research: 358 catalog records \u00b7 6,580 benchmark rows \u00b7 2,888 sources \u00b7 no-AA variant \u00b7 as of 2026-12-14. Highest confidence any item can reach today is Medium \u2014 nothing has been measured on your meeting audio yet. Use \u201cTest on my audio\u201d before trusting a default.</div></div></div>';
+});
+function openModelCard(id){
+  let m=null,ctx='batch';
+  STT.batch.forEach(x=>{if(x.id===id){m=x;ctx='batch';}});
+  STT.live.forEach(x=>{if(x.id===id){m=x;ctx='live';}});
+  STT.local.forEach(x=>{if(x.id===id){m=x;ctx='local';}});
+  STT.liveLocal.forEach(x=>{if(x.id===id){m=x;ctx='local';}});
+  STT.diar.forEach(x=>{if(x.id===id){m=x;ctx='diar';}});
+  if(!m)return;
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Close</button><div class="t">'+m.name+'</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  '<div class="card"><div class="small-caps">Evidence sheet</div>'+
+  '<div class="d" style="color:var(--ink);margin-top:4px">'+m.band+' on '+m.board+'</div>'+
+  '<div class="d">'+m.ev+'</div>'+
+  '<div class="d">Evidence confidence: '+m.conf+' \u2014 no independent, reproducible measurement on meeting-room audio exists for any candidate yet.</div></div>'+
+  '<div class="card"><div class="small-caps">Privacy</div><div class="d" style="color:var(--ink);margin-top:4px">'+m.priv+'</div>'+
+  '<div class="d">Moving audio off the device is always a consent event naming the provider.</div></div>'+
+  '<div class="card"><div class="small-caps">Lifecycle</div><div class="d" style="color:var(--ink);margin-top:4px">'+m.life+' \u00b7 as-of 2026-12-14 \u00b7 '+m.lic+'</div>'+
+  '<div class="d">'+STT.warning.note+'</div></div>'+
+  '<div class="card"><div class="small-caps">Watch</div><div class="d" style="color:var(--warntx);margin-top:4px">'+m.watch+'</div>'+
+  '<div class="d">'+m.use+'</div></div>'+
+  '<button class="btn" onclick="S.msel.'+ctx+'=\''+m.id+'\';closeSheet();renderPage();toast(\''+m.name+' selected\')">Use this model</button>'+
+  '<button class="btn ghost" style="margin-top:8px" onclick="closeSheet();toast(\'Self-test queued \u00b7 runs 90 s of your audio through this model on-device\')">Test on my audio</button></div>');
+}
+function openBrowseAll(){
+  const grp=(t,ms)=>'<div class="sec">'+t+'</div><div class="card" style="padding:4px 14px">'+ms.map(m=>'<div class="row" onclick="openModelCard(\''+m.id+'\')"><div class="rt"><div class="a">'+m.name+'</div><div class="b">'+m.band+' \u00b7 '+m.lang+'</div></div>'+(m.life==='GA'?chip('GA','ok'):chip(m.life,'warn'))+'</div>').join('')+'</div>';
+  openSheet('<div class="sh"><button class="x" onclick="closeSheet()">Close</button><div class="t">Browse models</div><span class="sp"></span></div>'+
+  '<div class="bd">'+
+  grp('Cloud batch \u00b7 runs on your provider',STT.batch)+
+  grp('Cloud real-time',STT.live)+
+  grp('On device \u00b7 batch',STT.local)+
+  grp('On device \u00b7 live',STT.liveLocal)+
+  grp('Diarizers (pair with any ASR)',STT.diar)+
+  '<div class="card" style="background:var(--warnbg);border-color:transparent"><div class="d" style="color:var(--warntx)">Unranked models (199 of 291) are shown separately with a stated reason \u2014 never sorted as worst. Deprecated models are never pickable.</div></div>'+
+  '<div class="d" style="margin-top:8px">92 of 291 speech-to-text models rank once AA rows are removed. The card is the underlying model; hosts are a sub-selector because a host changes the result.</div></div>');
+}
+
 /* ---------- boot ---------- */
 IC.back='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
 document.querySelector('head').insertAdjacentHTML('beforeend','<style>.center-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:50px 30px;text-align:center;color:var(--sub)}</style>');

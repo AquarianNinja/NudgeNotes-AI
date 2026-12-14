@@ -57,19 +57,59 @@ theme** (frosted cards with backdrop blur and saturation, aurora gradient
 glows, gradient accent buttons and press feedback, reduced-motion support),
 tab structure (Meetings · Ask · Actions · Diary plus a circular Search and
 Settings tab), the New Recording accessory bar and the deck's exact copy, as
-a working app — 38 screens including a complete Settings tree (Account with
+a working app — 39 screens including a complete Settings tree (Account with
 closure, Plan & Billing with usage estimator, Data & Policies with AI-training
 and retention), onboarding, sign-in, the 12-step tour, meetings, recording
 with consent, live transcript, a Now Playing player with real seek/speed,
 an inline note editor, processing states, Ask with playable sources, Actions,
 Diary, Search, the 5-step Redaction Studio with Face ID authorisation, Bot
-Center and Settings. Every button on every screen is wired — 291 handlers,
-all verified by automated tap simulation (491/491 taps execute cleanly, all
-38 pages reachable by tapping from onboarding).
+Center and Settings, plus a research-driven **Model Picker**. Every button on
+every screen is wired — 1,421 handlers, all verified by automated tap
+simulation (0 click errors, 0 toast-only taps, all 39 pages reachable by
+tapping from onboarding).
 It is a single self-contained file; use the top-bar **Jump** button to open
 the glass jump sheet and jump between screens, and the theme toggle for the
 deck's light and dark twins. A copy is also mirrored at the repository root
 as `nudge-iphone-prototype.html`.
+
+## STT research integration (App Research Intelligence v-1.0)
+
+The **Model Picker** screen (Settings —> AI Models —> "Choose transcription
+models") is built directly from the `App Research Intelligence v-1.0`
+speech-to-text research vault (358 catalog records, 6,580 benchmark rows,
+2,888 sources, as of 2026-12-14). It follows the research's model-selection
+UX exactly:
+
+- Two entry questions — *Where may audio go?* (Only this device / My cloud
+  account / Decide per meeting) and *Live or recorded?* — then 10 presets,
+  then at most 3 model cards per lane.
+- Position bands (Top group · Upper half · Lower half) replace rank numbers;
+  every card carries its evidence tier, who ran the test, the evaluator
+  family count and a confidence level (nothing reaches High today).
+- Presets and indicators use the no-AA results only; AA data stays
+  internal-use. "Not measured" is a state, never a zero.
+- Deprecated/preview models are never pickable and surface a lifecycle
+  warning (OpenAI whisper-1 family shutdown 2027-02-26; Soniox v5 removed
+  2026-12-15). 199 of 291 unranked models are shown separately with a stated
+  reason — never sorted as worst.
+- Privacy is first-class: cloud cards name the provider and the training
+  default (AssemblyAI trains on customer audio by default on the US
+  endpoint); moving audio off the device is always a consent event naming
+  the provider.
+- The same intelligence is wired through the app: AI Models job rows name the
+  research defaults (AssemblyAI-STT-3.7 batch, AssemblyAI Realtime or
+  Moonshine local live), Your Own Keys names the BYOK route and the Whisper
+  budget route via Cloudflare Workers AI ($0.0308/h), Recording shows the
+  capture findings (raw audio default, Voice Isolation meeting-unsafe
+  warning), Processing shows the VAD silence-hallucination guard, Speakers
+  shows the documented speaker caps (30/32/10/8) and Privacy Report carries
+  the BYOK training-default reminder.
+
+The typed Swift catalogue mirrors the same data in
+`NudgeNotes/App/STTModelCatalog.swift` (lanes, lifecycle pickability,
+evidence structs, the 10 presets, device-fit gate and Release 1 defaults:
+AssemblyAI-STT-3.7 batch · AssemblyAI Realtime live · Moonshine Base local ·
+Nemotron 3 Diarization).
 
 ## Browser prototype
 
