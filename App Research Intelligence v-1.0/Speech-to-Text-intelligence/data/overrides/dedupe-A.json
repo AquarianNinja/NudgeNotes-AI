@@ -1,0 +1,435 @@
+{
+ "reson8/resonant-1": {
+  "alias_of": null,
+  "routes": [
+   {
+    "provider": "Reson8",
+    "model_identifier": "resonant-1",
+    "free_tier": "Build plan EUR 0/month: 420 credits/month (~12 h prerecorded or ~8 h realtime/turns), 1 concurrent connection, no card",
+    "rate_limits": "Concurrent connections per plan: Build 1, Launch 20, Scale 100, Enterprise custom (429 when exceeded; each open WebSocket or in-flight prerecorded request counts); free-plan credit limit returns 402",
+    "regions_residency": "EU by default: api.reson8.dev is processed on Reson8-owned GPUs in the Netherlands; US and India host some functionality; other regions for Enterprise on request; audio and transcripts stay in the region (zero subprocessors in the default region)",
+    "data_retention": "'Zero audio retention' (audio processed and not retained); site FAQ: 'Reson8 retains zero data ... this also applies to files and transcripts'; ZDR included at no extra cost",
+    "training_use": "Never used to train models ('your audio and transcripts are never used to train models')",
+    "byok": "yes",
+    "auth": "Authorization: ApiKey <api_key> or Bearer <access_token> (short-lived token from POST auth/token); browsers may pass the token via Sec-WebSocket-Protocol",
+    "sdks": "No first-party SDK documented; documented integrations: LiveKit Agents, Vapi, Telnyx, Opper",
+    "verified_on": "2026-12-13",
+    "endpoint": "POST https://api.reson8.dev/v1/speech-to-text/prerecorded?model=resonant-1",
+    "api_types": [
+     "REST"
+    ],
+    "streaming": "none",
+    "price_batch_usd_per_hour": null,
+    "price_stream_usd_per_hour": null,
+    "price_notes": "No Resonant-1 rate on the official pricing page (it lists Rumble-2 and Rumble-2-Flash only). Artificial Analysis lists $22.33/1,000 min ($1.34/h), but AA's own footnote describes an older 'Pro plan (EUR 20/mo, 6,000 credits) ... EUR 3.33/1k min' - both unverified",
+    "max_file_size": "1 GB (413 beyond)",
+    "max_duration": "12 h (413 audio_too_long beyond)",
+    "formats": "encoding=auto (container sniffing) or m4a, m4v, mp4, mov, 3gp, 3g2, pcm_s16le, mulaw, alaw; WAV used in docs examples; 1-10 channels; body sent as application/octet-stream; synchronous response with the full transcript",
+    "source_ids": [
+     "S-WS11CLOUD4-013",
+     "S-WS11CLOUD4-015",
+     "S-WS11CLOUD4-017",
+     "S-WS11CLOUD4-020",
+     "S-WS11CLOUD4-021",
+     "S-WS11CLOUD4-022",
+     "S-WS11CLOUD4-023",
+     "S-WS11CLOUD4-024",
+     "S-WS11CLOUD4-034"
+    ]
+   },
+   {
+    "provider": "Reson8",
+    "model_identifier": "resonant-1",
+    "free_tier": "Build plan EUR 0/month: 420 credits/month (~12 h prerecorded or ~8 h realtime/turns), 1 concurrent connection, no card",
+    "rate_limits": "Concurrent connections per plan: Build 1, Launch 20, Scale 100, Enterprise custom (429 when exceeded; each open WebSocket or in-flight prerecorded request counts); free-plan credit limit returns 402",
+    "regions_residency": "EU by default: api.reson8.dev is processed on Reson8-owned GPUs in the Netherlands; US and India host some functionality; other regions for Enterprise on request; audio and transcripts stay in the region (zero subprocessors in the default region)",
+    "data_retention": "'Zero audio retention' (audio processed and not retained); site FAQ: 'Reson8 retains zero data ... this also applies to files and transcripts'; ZDR included at no extra cost",
+    "training_use": "Never used to train models ('your audio and transcripts are never used to train models')",
+    "byok": "yes",
+    "auth": "Authorization: ApiKey <api_key> or Bearer <access_token> (short-lived token from POST auth/token); browsers may pass the token via Sec-WebSocket-Protocol",
+    "sdks": "No first-party SDK documented; documented integrations: LiveKit Agents, Vapi, Telnyx, Opper",
+    "verified_on": "2026-12-13",
+    "endpoint": "wss://api.reson8.dev/v1/speech-to-text/realtime?model=resonant-1",
+    "api_types": [
+     "WebSocket"
+    ],
+    "streaming": "native",
+    "price_batch_usd_per_hour": null,
+    "price_stream_usd_per_hour": null,
+    "price_notes": "No Resonant-1 rate on the official pricing page (it lists Rumble-2 and Rumble-2-Flash only). Artificial Analysis lists $22.33/1,000 min ($1.34/h), but AA's own footnote describes an older 'Pro plan (EUR 20/mo, 6,000 credits) ... EUR 3.33/1k min' - both unverified",
+    "max_file_size": null,
+    "max_duration": "No hard session limit; connections longer than 12 h not guaranteed",
+    "formats": "encoding auto, pcm_s16le, mulaw or alaw; sample_rate default 16000; 1-10 channels; finals only unless include_interim=true; flush_request forces finalisation",
+    "source_ids": [
+     "S-WS11CLOUD4-015",
+     "S-WS11CLOUD4-016",
+     "S-WS11CLOUD4-019",
+     "S-WS11CLOUD4-021",
+     "S-WS11CLOUD4-022",
+     "S-WS11CLOUD4-023",
+     "S-WS11CLOUD4-024",
+     "S-WS11CLOUD4-028",
+     "S-WS11CLOUD4-034"
+    ]
+   },
+   {
+    "provider": "Reson8",
+    "model_identifier": "resonant-1",
+    "free_tier": "Build plan EUR 0/month: 420 credits/month (~12 h prerecorded or ~8 h realtime/turns), 1 concurrent connection, no card",
+    "rate_limits": "Concurrent connections per plan: Build 1, Launch 20, Scale 100, Enterprise custom (429 when exceeded; each open WebSocket or in-flight prerecorded request counts); free-plan credit limit returns 402",
+    "regions_residency": "EU by default: api.reson8.dev is processed on Reson8-owned GPUs in the Netherlands; US and India host some functionality; other regions for Enterprise on request; audio and transcripts stay in the region (zero subprocessors in the default region)",
+    "data_retention": "'Zero audio retention' (audio processed and not retained); site FAQ: 'Reson8 retains zero data ... this also applies to files and transcripts'; ZDR included at no extra cost",
+    "training_use": "Never used to train models ('your audio and transcripts are never used to train models')",
+    "byok": "yes",
+    "auth": "Authorization: ApiKey <api_key> or Bearer <access_token> (short-lived token from POST auth/token); browsers may pass the token via Sec-WebSocket-Protocol",
+    "sdks": "No first-party SDK documented; documented integrations: LiveKit Agents, Vapi, Telnyx, Opper",
+    "verified_on": "2026-12-13",
+    "endpoint": "wss://api.reson8.dev/v1/speech-to-text/turns?model=resonant-1",
+    "api_types": [
+     "WebSocket"
+    ],
+    "streaming": "native",
+    "price_batch_usd_per_hour": null,
+    "price_stream_usd_per_hour": null,
+    "price_notes": "No Resonant-1 rate on the official pricing page (it lists Rumble-2 and Rumble-2-Flash only). Artificial Analysis lists $22.33/1,000 min ($1.34/h), but AA's own footnote describes an older 'Pro plan (EUR 20/mo, 6,000 credits) ... EUR 3.33/1k min' - both unverified; Turns billed at the Realtime rate",
+    "max_file_size": null,
+    "max_duration": "No hard session limit; connections longer than 12 h not guaranteed",
+    "formats": "Voice-agent endpoint with model-side turn detection and barge-in (turn_end_candidate events); diarization not available on Turns",
+    "source_ids": [
+     "S-WS11CLOUD4-015",
+     "S-WS11CLOUD4-018",
+     "S-WS11CLOUD4-019",
+     "S-WS11CLOUD4-021",
+     "S-WS11CLOUD4-024",
+     "S-WS11CLOUD4-034"
+    ]
+   }
+  ]
+ },
+ "nvidia/nemotron-speech-streaming-en-0.6b": {
+  "count_as_distinct_model": null,
+  "alias_of": null,
+  "merge_hint": null
+ },
+ "deepgram/nova-3": {
+  "routes": [
+   {
+    "provider": "Deepgram",
+    "model_identifier": "nova-3",
+    "endpoint": "https://api.deepgram.com/v1/listen (pre-recorded POST; streaming WebSocket)",
+    "api_types": [
+     "REST",
+     "WebSocket",
+     "SDK"
+    ],
+    "streaming": "native",
+    "price_batch_usd_per_hour": null,
+    "price_stream_usd_per_hour": null,
+    "price_notes": "Not Independently Verified: deepgram.com/pricing returned a local network content-filter \"Access Denied\" page (HTTP 503) on 2026-12-12/13; the developer docs were reachable. [WS10 2026-12-13]",
+    "free_tier": null,
+    "max_file_size": null,
+    "max_duration": null,
+    "formats": null,
+    "rate_limits": null,
+    "regions_residency": null,
+    "data_retention": "Opted-out requests: \"retained only for the duration necessary to process the request\"; otherwise Not Independently Verified. [WS10 2026-12-13]",
+    "training_use": "Model Improvement Partnership Program: requests are included unless mip_opt_out=true is set on the request (the page calls participation voluntary; \"Deepgram stores fractional increments of data for the continued improvement of our voice AI models\"; only data contractually included through the Program is used in future training). Under BYOK the app can set mip_opt_out=true on every request. The API reference says \"Refer to our Docs for pricing impacts before setting this to true\" (mip_opt_out, default false; S-WS01A-120), so opting out appears to affect price; the amount is Not Independently Verified. [WS10 pass B 2026-12-13] [WS10 2026-12-13]",
+    "byok": "yes",
+    "auth": "API key (Authorization: Token ...)",
+    "sdks": "Official deepgram-python-sdk (v7 current; Python 3.10+); self-hosted mode shown in README",
+    "source_ids": [
+     "S-WS01A-074",
+     "S-WS01A-035",
+     "S-WS01A-092",
+     "S-WS01A-093",
+     "S-WS01A-095",
+     "S-WS01A-120",
+     "S-WS01A-119"
+    ],
+    "verified_on": "2026-12-12"
+   },
+   {
+    "provider": "Cloudflare Workers AI (partner)",
+    "model_identifier": "@cf/deepgram/nova-3",
+    "endpoint": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/@cf/deepgram/nova-3 (HTTP and WebSocket)",
+    "api_types": [
+     "REST",
+     "WebSocket"
+    ],
+    "streaming": "native",
+    "price_batch_usd_per_hour": 0.312,
+    "price_stream_usd_per_hour": 0.552,
+    "price_notes": "$0.0052/audio-min HTTP; $0.0092/audio-min WebSocket Comparators from AA (S-WS01C-077/079): Deepgram direct batch $0.258/h, Telnyx $0.30/h, Deepgram direct streaming $0.462/h. Cloudflare's WebSocket price ($0.552/h) is ~19% above Deepgram direct streaming; HTTP ($0.312/h) ~21% above Deepgram direct batch (B-WS01C-201..209). Deepgram direct prices are AA figures (Tier B), not first-party verified (deepgram.com unreachable); Deepgram plan tiers and any MIP opt-out pricing impact could change the markup.",
+    "free_tier": "10,000 neurons/day shared allocation",
+    "max_file_size": null,
+    "max_duration": null,
+    "formats": "encoding enum: linear16, flac, mulaw, amr-nb, amr-wb, opus, speex, g729",
+    "rate_limits": "720 RPM (ASR task)",
+    "regions_residency": null,
+    "data_retention": "Cloudflare marks Zero data retention: Yes",
+    "training_use": "Cloudflare: no training on Customer Content (S-WS01C-013). The partner route exposes mip_opt_out ('Opts out requests from the Deepgram Model Improvement Program. Refer to our Docs for pricing impacts before setting this to true'; default not shown), so requests appear to enter Deepgram's Model Improvement Program unless opted out, and opting out may change the price (S-WS01C-010, S-WS01C-121).",
+    "byok": "yes",
+    "auth": "Cloudflare API token. BYOK (WS10 COM-012): Cloudflare Self-Serve Subscription Agreement s2.3 contemplates third-party account access via API token 'at your sole risk' (S-WS01C-126); use scoped tokens. Not legal advice",
+    "sdks": "Workers AI binding; REST",
+    "source_ids": [
+     "S-WS01C-006",
+     "S-WS01C-010",
+     "S-WS01C-013",
+     "S-WS01C-077",
+     "S-WS01C-079",
+     "S-WS01C-121"
+    ],
+    "verified_on": "2026-12-13"
+   },
+   {
+    "provider": "Together AI (dedicated only)",
+    "model_identifier": "deepgram/nova-3-en",
+    "endpoint": "Together dedicated endpoint",
+    "api_types": [
+     "REST"
+    ],
+    "streaming": null,
+    "price_batch_usd_per_hour": null,
+    "price_stream_usd_per_hour": null,
+    "price_notes": "Dedicated only, not serverless; pricing via dedicated catalog (not captured)",
+    "free_tier": null,
+    "max_file_size": null,
+    "max_duration": null,
+    "formats": null,
+    "rate_limits": null,
+    "regions_residency": "Serving region not stated per model. Together's US-only option (us-api.together.ai, select serverless models) covers only where requests are processed, not where data is stored, logged or routed (S-WS01C-080).",
+    "data_retention": "Together: new organizations start with zero data retention (prompt storage off by default; if switched on, prompts/responses are stored and may be used for product improvement); batch-job files kept 7 days (S-WS01C-080, S-WS01C-081).",
+    "training_use": "Opt-in only; organization 'Model training' toggle is off by default (S-WS01C-080).",
+    "byok": "yes",
+    "auth": "API key. BYOK (WS10 COM-012): technically feasible; no API-key sharing clause found in Together's ToS, which bars transferring or reselling the Services (S-WS01C-106). Not legal advice",
+    "sdks": null,
+    "source_ids": [
+     "S-WS01C-015",
+     "S-WS01C-080"
+    ],
+    "verified_on": "2026-12-12"
+   },
+   {
+    "provider": "Telnyx (partner host)",
+    "model_identifier": "deepgram/nova-3",
+    "endpoint": "Telnyx STT REST API (exact URL not captured); Telnyx docs list deepgram/nova-3 and nova-3-medical (S-WS01C-116)",
+    "api_types": [],
+    "streaming": null,
+    "price_batch_usd_per_hour": 0.3,
+    "price_stream_usd_per_hour": null,
+    "price_notes": "AA lists $5 per 1,000 min = $0.30/h (Telnyx's own price not re-checked). Telnyx passes diarization and word timestamps through model_config (per WS10 verifier). AA-WER Index 4.82% vs 5.18% on Deepgram direct; speed 355.6x vs 641.8x (B-WS01C-201..206).",
+    "free_tier": null,
+    "max_file_size": null,
+    "max_duration": null,
+    "formats": null,
+    "rate_limits": null,
+    "regions_residency": null,
+    "data_retention": null,
+    "training_use": null,
+    "byok": "unknown",
+    "auth": "Telnyx API key (presumed). BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+    "sdks": null,
+    "source_ids": [
+     "S-WS01C-077",
+     "S-WS01C-116"
+    ],
+    "verified_on": "2026-12-13"
+   },
+   {
+    "provider": "Deepgram",
+    "model_identifier": "nova-3 + diarize_model",
+    "endpoint": "https://api.deepgram.com/v1/listen",
+    "api_types": [
+     "REST",
+     "WebSocket",
+     "SDK"
+    ],
+    "streaming": "native",
+    "price_batch_usd_per_hour": null,
+    "price_stream_usd_per_hour": null,
+    "price_notes": "Pricing: see WS01A",
+    "free_tier": null,
+    "max_file_size": null,
+    "max_duration": null,
+    "formats": null,
+    "rate_limits": null,
+    "regions_residency": null,
+    "data_retention": null,
+    "training_use": null,
+    "byok": "unknown",
+    "auth": "API key",
+    "sdks": null,
+    "source_ids": [
+     "S-WS05-040"
+    ],
+    "verified_on": "2026-12-12"
+   }
+  ]
+ },
+ "deepgram/nova-3-multi": {
+  "routes": [
+   {
+    "provider": "Deepgram",
+    "model_identifier": "nova-3 with language=multi",
+    "endpoint": "Pre-recorded: POST https://api.deepgram.com/v1/listen?model=nova-3&language=multi[&language_hint=..] ; Streaming: wss://api.deepgram.com/v1/listen?model=nova-3&language=multi",
+    "api_types": [
+     "REST",
+     "WebSocket",
+     "SDK"
+    ],
+    "streaming": "native",
+    "price_batch_usd_per_hour": null,
+    "price_stream_usd_per_hour": null,
+    "price_notes": "Not Independently Verified. deepgram.com/pricing returned HTTP 503 (local content filter) and was not circumvented. Whether the multilingual mode is priced differently from monolingual Nova-3 could not be checked on a Deepgram page.",
+    "free_tier": null,
+    "max_file_size": null,
+    "max_duration": null,
+    "formats": null,
+    "rate_limits": null,
+    "regions_residency": null,
+    "data_retention": "Per the Model Improvement Program page as read by WS10 (S-WS01A-095), opted-out requests are retained only for the duration necessary to process them. Not re-read this session.",
+    "training_use": "Enrolled in the Deepgram Model Improvement Program unless mip_opt_out=true per request (the spec warns of 'pricing impacts'). The app can set it on every BYOK request.",
+    "byok": "yes",
+    "auth": "API key (Authorization: Token <key>)",
+    "sdks": "Official Deepgram SDKs (language is a free-form parameter)",
+    "source_ids": [
+     "S-WS11CLOUD3A-026",
+     "S-WS11CLOUD3A-027",
+     "S-WS11CLOUD3A-029",
+     "S-WS11CLOUD3A-030",
+     "S-WS11CLOUD3A-036",
+     "S-WS11CLOUD3A-037"
+    ],
+    "verified_on": "2026-12-13"
+   },
+   {
+    "provider": "Telnyx (partner host)",
+    "model_identifier": "deepgram/nova-3 with language multi (top-level or inside model_config)",
+    "endpoint": "POST https://api.telnyx.com/v2/ai/audio/transcriptions",
+    "api_types": [
+     "REST"
+    ],
+    "streaming": "none",
+    "price_batch_usd_per_hour": 0.3,
+    "price_stream_usd_per_hour": null,
+    "price_notes": "Telnyx lists 'Deepgram Nova 3 STT | $0.005 per minute' (= $0.30/h). No separate multilingual rate is shown, so this is assumed to cover language=multi (not stated).",
+    "free_tier": null,
+    "max_file_size": "100 MB",
+    "max_duration": null,
+    "formats": null,
+    "rate_limits": null,
+    "regions_residency": null,
+    "data_retention": null,
+    "training_use": null,
+    "byok": "unknown",
+    "auth": "Telnyx API key",
+    "sdks": null,
+    "source_ids": [
+     "S-WS11CLOUD3A-028",
+     "S-WS11CLOUD3A-038",
+     "S-WS11CLOUD3A-039"
+    ],
+    "verified_on": "2026-12-13"
+   },
+   {
+    "provider": "Together AI (dedicated only)",
+    "model_identifier": "deepgram/nova-3-multi",
+    "endpoint": "Together dedicated endpoint",
+    "api_types": [
+     "REST"
+    ],
+    "streaming": null,
+    "price_batch_usd_per_hour": null,
+    "price_stream_usd_per_hour": null,
+    "price_notes": "Dedicated only, not serverless; pricing via dedicated catalog (not captured)",
+    "free_tier": null,
+    "max_file_size": null,
+    "max_duration": null,
+    "formats": null,
+    "rate_limits": null,
+    "regions_residency": "Serving region not stated per model. Together's US-only option (us-api.together.ai, select serverless models) covers only where requests are processed, not where data is stored, logged or routed (S-WS01C-080).",
+    "data_retention": "Together: new organizations start with zero data retention (prompt storage off by default; if switched on, prompts/responses are stored and may be used for product improvement); batch-job files kept 7 days (S-WS01C-080, S-WS01C-081).",
+    "training_use": "Opt-in only; organization 'Model training' toggle is off by default (S-WS01C-080).",
+    "byok": "yes",
+    "auth": "API key. BYOK (WS10 COM-012): technically feasible; no API-key sharing clause found in Together's ToS, which bars transferring or reselling the Services (S-WS01C-106). Not legal advice",
+    "sdks": null,
+    "source_ids": [
+     "S-WS01C-015",
+     "S-WS01C-080"
+    ],
+    "verified_on": "2026-12-12"
+   }
+  ]
+ },
+ "spacexai/grok-voice-transcribe-2.0": {
+  "notes": "model_id kept as the orphan id so benchmark rows join. The brief's section 3 convention would equally support xai/grok-voice-transcribe-2.0: the API host is x.ai, Artificial Analysis uses host slug 'xai' (display 'SpaceXAI'), Coval uses provider key 'xai', and the docs brand is 'SpaceXSI'. Identity, pricing and features were verified on the HTML pages of docs.grok.com and grok.com on 2026-12-13. The .md doc variants are blocked by the corporate filter and were not used. Lifecycle 'GA' is inferred: the STT API was declared GA on 2026-04-15, 2.0 is the documented default, and it carries no preview label. No page explicitly says 'GA' for 2.0. CONTRADICTIONS. (1) Default-switch date: the 2026-09-17 release note says 'the default is grok-voice-transcribe-2.0', while the 2026-09-18 announcement says 2.0 'will soon be the default' and advises pinning 1.0 during the transition. Both are resolved no later than 1.0's end of life on 2026-10-02. (2) Release date: 2026-09-17 in the release notes vs 2026-09-18 in the announcement and AA releaseDate. (3) The grok.com/product/api sample curl uses /v1/audio/transcriptions, but the API reference documents only POST /v1/stt; treat /v1/stt as authoritative. (4) Languages: 25 at the April 2026 GA (1.0 era) vs 38+ in the 2.0 docs. BENCHMARK-ROW MAPPING (recommendation). The 11 Coval rows filed under spacexai/grok-stt (S-WS03-026) measure this model and should be re-mapped here, high confidence. Coval's runner sends no model parameter (open code, all 9 commits), the documented default is 2.0, and the measurements (2026-11-19 to 2026-12-13) postdate 1.0's end of life. AssemblyAI's streaming Table 25 entry 'Grok Voice Transcribe 2.0' (runs 2026-10-17 to 2026-10-18) also belongs here if extracted. AssemblyAI's batch 'Grok STT' rows are version-ambiguous; see spacexai/grok-stt. Vendor internal 2.0 vs 1.0 WERs (S-WS11CLOUD1-014) are Tier C on undisclosed internal sets and were not written as benchmark rows, since this batch has no benchmarks file. SKEPTIC PASS 2026-12-13: every docs.grok.com and grok.com page returned HTTP 503, so S-WS11CLOUD1-001 to -017 were not re-opened. The id, streaming, streaming diarization and the $0.20/h streaming price were re-confirmed on xAI's official GitHub (S-WS11CLOUD1-025 to -027), and the batch price ($1.67 per 1,000 min) on Artificial Analysis. verification_status was kept because it rests on vendor sources, not on a leaderboard. MERGED (WS12 dedupe-A, 2026-12-14): xai/grok-voice-transcribe-2.0 (WS01A record) is now an alias of this id, and the 11 Coval rows under spacexai/grok-stt are re-keyed here. Notes carried over from the WS01A record: Added by WS10 fixer 2026-12-13 (finding WS01A-ID-001). The 503 seen during research was a local network content filter on the .md variant of the docs page; the HTML docs load normally. Caveat (WS10 fixer pass A, 2026-12-13): the WS10 verifier and the earlier fixer run both read docs.grok.com (S-WS01A-078..081) on 2026-12-13; the re-reviewer and fixer pass A got HTTP 503 on every docs.grok.com URL, so prices, diarization, languages, release date and GA status were not re-read in a third pass. The model's existence and live API are independently confirmed by the Pipecat primary README (S-WS01A-098, Tier B). Re-check docs.grok.com before relying on these details. Pass B (2026-12-13): docs.grok.com still returned HTTP 503. xAI's official GitHub was reachable and independently confirms the model id grok-voice-transcribe-2.0 (SDK known ids also list grok-voice-transcribe-1.0), REST POST /stt with diarize, keyterm, multichannel and redact parameters, and the streaming endpoint wss://api.x.ai/v1/stt with diarize=true and interim results; per the cookbook, interim results carry no speaker labels (S-WS01A-116..118). Prices, 38+ languages, release date and GA status still rest on the two 2026-12-13 docs reads. [WS10 pass B 2026-12-13] Precision note [WS10 final re-review 2026-12-13]: the verifier read only S-WS01A-078 (STT page) and S-WS01A-079 (models page), which support prices, languages and diarize. S-WS01A-080 (pricing) and S-WS01A-081 (release notes), which carry the GA status and the 2026-09-17 date, were read only by the earlier fixer run, so the release date and GA status rest on one read. The verifier had proposed \"GA unverified, release date not found\".",
+  "routes": [
+   {
+    "provider": "SpaceXSI (xAI API, first-party)",
+    "model_identifier": "grok-voice-transcribe-2.0",
+    "endpoint": "REST: POST https://api.x.ai/v1/stt (multipart/form-data) ; WebSocket: wss://api.x.ai/v1/stt (config via query parameters). The model parameter (REST form field / WebSocket query parameter) is optional and defaults to grok-voice-transcribe-2.0.",
+    "api_types": [
+     "REST",
+     "WebSocket",
+     "SDK"
+    ],
+    "streaming": "native",
+    "price_batch_usd_per_hour": 0.1,
+    "price_stream_usd_per_hour": 0.2,
+    "price_notes": "$0.10/h REST (batch) and $0.20/h streaming, from the pricing page, Models page Voice card and STT model page. That is $1.67 and $3.33 per 1,000 min (/60 x 1000). The catalog payload stores perAudioSecond 277778 and perAudioSecondStreaming 555556, consistent with these rates at 1e-10 USD per unit (derived). The 2.0 announcement says diarization, word timestamps and key terms are included at no extra cost. Redaction adds $0.05/h. Price is identical to grok-voice-transcribe-1.0. Billing is prepaid credits or monthly invoice. The payload's price unit is per audio second; billing granularity and minimums are not stated.",
+    "free_tier": "None stated (prepaid credits or monthly invoice). The console Playground is available to every account.",
+    "max_file_size": "500 MB (REST)",
+    "max_duration": "Not stated",
+    "formats": "REST, container formats auto-detected: WAV, MP3, OGG, Opus, FLAC, AAC, MP4, M4A, MKV (MP3/AAC/FLAC codecs), WebM, AVI, MOV. Raw PCM s16le, mu-law and A-law need audio_format + sample_rate (8000/16000/22050/24000/44100/48000 Hz). WebSocket: pcm (default 16 kHz, the model's native rate), mulaw, alaw, or opus (one raw packet per frame, mono only). Multichannel 2-8 channels (not with Opus).",
+    "rate_limits": "STT model page: 10 RPS (REST), 10 RPS (streaming), 100 concurrent streaming sessions per team. Rate-limits page, tiers 0-4 (cumulative spend $0/$50/$250/$1,000/$5,000; tiers never downgrade): RPS 10/10/20/30/40, concurrent sessions 100/200/200/300/500; Enterprise on request; HTTP 429 when exceeded. The model-catalog payload also lists tier 5 (50 RPS, 3,000 RPM, 500 sessions) for us-east-1, and an eu-west-1 cluster capped at 10 RPS, 600 RPM and 10 concurrent sessions at every tier.",
+    "regions_residency": "STT model page: region/cluster us-east-1. The model-catalog payload lists both us-east-1 and eu-west-1 clusters for grok-voice-transcribe-2.0, but no documented way to pin an STT request to eu-west-1 was found. The global endpoint api.x.ai may route between regions, so processing location is not guaranteed. The US regional endpoint (us.api.x.ai) serves only grok-4.7 and grok-4.6, not STT. The product page advertises 'a DPA with EU data residency' for business customers; its scope for STT is not stated.",
+    "data_retention": "General API policy, not STT-specific. Security FAQ (updated 2026-12-07): all API requests and responses are stored encrypted at rest for 30 days for abuse/misuse auditing, then deleted automatically. Enterprise ToS (updated 2026-10-27): User Content deleted no later than 30 days after the session unless otherwise agreed or required. Zero Data Retention (ZDR) is team-wide and self-serve where available. Under ZDR, content is deleted within 1 hour of completion or at delivery, with no logs or backups. ZDR disables request logging, stateful Responses, Files, Collections, Batch API and deferred completions. Enterprise ToS: the customer warrants it will not submit Personal Data except through the ZDR-enabled API.",
+    "training_use": "Security FAQ: 'never trains on your API inputs or outputs without your explicit permission'; the 30-day audit copy is not used for training. Enterprise ToS: will not use User Content to train AI systems or develop new products, 'subject to disclosures to Customer and Customer-controlled user settings'. It may create and use irreversibly de-identified aggregate data, except under ZDR.",
+    "byok": "yes",
+    "auth": "API key (Authorization: Bearer <key>). The STT guide says never to expose the key in client-side code and to proxy STT WebSockets through a backend. Ephemeral tokens are documented only for Speech to Speech, not for STT.",
+    "sdks": "Official TypeScript SDK @grok/sdk (repo xai-org/xai-sdk-ts; client.voice.transcribe, REST POST /stt; the SDK wraps batch only, and the official cookbook opens the WebSocket directly). Docs give raw REST/WebSocket examples in Python, JavaScript and curl. Voice overview names Voximplant as an STT real-world example. Pipecat has an xAI STT integration (third-party; used by the Pipecat benchmark per WS03). STT support in the Python SDK is not evident: the xai-org/xai-sdk-python repo tree (last pushed 2026-10-30) has no file path containing stt, speech, transcri, voice or audio (S-WS11CLOUD1-028).",
+    "source_ids": [
+     "S-WS11CLOUD1-001",
+     "S-WS11CLOUD1-002",
+     "S-WS11CLOUD1-003",
+     "S-WS11CLOUD1-004",
+     "S-WS11CLOUD1-005",
+     "S-WS11CLOUD1-006",
+     "S-WS11CLOUD1-007",
+     "S-WS11CLOUD1-008",
+     "S-WS11CLOUD1-009",
+     "S-WS11CLOUD1-010",
+     "S-WS11CLOUD1-011",
+     "S-WS11CLOUD1-012",
+     "S-WS11CLOUD1-013",
+     "S-WS11CLOUD1-016",
+     "S-WS11CLOUD1-017",
+     "S-WS11CLOUD1-014",
+     "S-WS11CLOUD1-025",
+     "S-WS11CLOUD1-026",
+     "S-WS11CLOUD1-027",
+     "S-WS11CLOUD1-028"
+    ],
+    "verified_on": "2026-12-13"
+   }
+  ],
+  "developer": "SpaceXSI (SpaceX Super Intelligence LLC, per the grok.com footer). The API is still called the xAI API (api.x.ai, XAI_API_KEY); x.ai and docs.x.ai redirect to grok.com and docs.grok.com",
+  "confidence": "high",
+  "version": "grok-voice-transcribe-2.0. It is the only speech-to-text id in the official model catalog, whose version field reads '1.0' (meaning undocumented). No dated snapshot or -latest alias is documented for STT.",
+  "deprecation_notes": "No deprecation of 2.0 announced (release notes to 2026-12-08). Predecessor grok-voice-transcribe-1.0 was deprecated and reached end of life on 2026-10-02. Requests to the 1.0 slug are now routed to 2.0 at the same price. Skeptic pass 2026-12-13: the release notes returned HTTP 503 and could not be re-opened. The official TypeScript SDK's generated model-id list (xai-sdk-ts main, pushed 2026-12-10, built from the docs' Model Selection table) still holds only grok-voice-transcribe-2.0 plus 1.0, which it keeps as a legacy id 'the docs no longer list but the API still accepts'. No newer STT id appears (S-WS11CLOUD1-026).",
+  "languages": "38+ languages. The docs table lists 38: Arabic, Bosnian, Bulgarian, Cantonese, Catalan, Chinese (Mandarin), Croatian, Czech, Danish, Dutch, English, Filipino, Finnish, French, German, Greek, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Macedonian, Malay, Norwegian (Bokmal), Persian, Polish, Portuguese, Romanian, Russian, Slovak, Spanish, Swedish, Thai, Turkish, Ukrainian, Urdu, Vietnamese. Regional codes: es-MX/es-ES, pt-BR/pt-PT, ar-EG/ar-AE/ar-SA. Text formatting (ITN, format=true) works only in ar, de, en, es, fr, ja, pt, ru, sv, vi, zh. Redaction is tuned for en, es, fr, de, pt. The 2.0 announcement's per-language chart also shows Hebrew, which is not in the docs table. The April 2026 GA note said 25 languages (1.0 era).",
+  "diarization_notes": "diarize=true works on REST and WebSocket streaming. Each word carries an integer speaker index (0-based per the API schema). It is included in the base price ('at no additional cost', 2.0 announcement). Max speakers and speaker-count hints are not documented. Alternative: multichannel=true transcribes 2-8 channels independently. Streaming caveat from the official xAI cookbook (S-WS11CLOUD1-027): interim results carry no speaker labels, and labels arrive only with final results, so live speaker attribution lags partials.",
+  "keyword_prompting": "keyterm: up to 100 terms, each up to 50 characters (REST form field or repeated WebSocket query parameter)",
+  "long_form": "REST accepts a file up to 500 MB (HTTP 413 above) or a server-side url; no maximum audio duration is documented. REST is a synchronous request/response. STT is not listed among the asynchronous Batch API endpoints, which cover chat, image and video. No streaming session-length limit is documented. endpointing 0-5000 ms (default 400); Smart Turn end-of-turn model; client 'finalize' message for push-to-talk.",
+  "weaknesses": [
+   "Architecture, parameter count and training data are undisclosed. Cloud-only: no on-prem or offline option.",
+   "Residency: the global endpoint does not guarantee processing location, STT is not served on the US regional endpoint, and the eu-west-1 cluster in the catalog is capped at 10 concurrent sessions (the STT model page lists only us-east-1).",
+   "Enterprise ToS makes the customer warrant it will not submit Personal Data except through the ZDR-enabled API. Meeting audio normally contains personal data, so a compliant deployment probably needs team-wide ZDR, which also disables Files, Batch, stateful Responses and request logging.",
+   "Latency evidence diverges sharply by evaluator (contradiction preserved). Coval: time-to-final p50 118 ms, mean 140 ms (30 days to 2026-12-13, endpointing=200, Coval label grok-stt). AA: mean time-to-final 490 ms. Pipecat: TTFS p50/p95/p99 1,126/1,608/1,948 ms (WS03). Likely root causes: endpointing setting (Coval 200 ms vs default 400 ms), metric anchor definitions, client region. AssemblyAI's Table 23 quotes the Pipecat README (read 2026-11-20) at TTFS median 1,322 ms and p95 1,895 ms, which differs from WS03's 2026-11-23..26 snapshot. Pipecat README rows are upserted, so the read date probably explains that gap.",
+   "Undocumented: max speakers and max audio duration. Per-word confidence is contradictory. The 2.0 announcement claims it, and the official TypeScript SDK types declare an optional 'confidence?: number' on TranscriptionWord (S-WS11CLOUD1-025). However, the REST response schema as read by the producer has no confidence field (S-WS11CLOUD1-004; not re-opened in the skeptic pass, HTTP 503). Treat it as optional and undocumented. No STT ephemeral-token flow, so browser and mobile streaming must be proxied through a backend."
+  ]
+ },
+ "pyannote/speaker-diarization": {
+  "notes": "Original pyannote 2.x pipeline record. WS12 dedupe-A (2026-12-14): the four Picovoice rows this record was created to anchor (B-WS05-781, -782, -784, -786) are re-keyed to pyannote/speaker-diarization-3.1, because the Picovoice harness engine.py loads checkpoint_path='pyannote/speaker-diarization-3.1' and requirements.txt pins pyannote.audio==3.1.1 (S-WS05-030 repository, read 2026-12-14). The record now has no benchmark rows. WS10 (WS05-ID-014, COM-06): licence verified MIT; lifecycle changed from 'deprecated' to GA-superseded; 562,638 downloads (HF API 2026-12-13)."
+ }
+}

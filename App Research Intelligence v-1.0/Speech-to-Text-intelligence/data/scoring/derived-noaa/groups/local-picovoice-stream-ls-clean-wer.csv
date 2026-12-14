@@ -1,0 +1,10 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+local-picovoice-stream-ls-clean-wer,picovoice/cheetah,True,3.3,3.3,10.0,10.0,1,B-WS03-1959,streaming engine 'Picovoice Cheetah',C,B-WS03-1959
+local-picovoice-stream-ls-clean-wer,nvidia/nemotron-3.5-asr-streaming-0.6b,True,3.4,3.3,9.7059,8.75,1,B-WS03-1919,streaming engine 'Nemotron 3.5 ASR Streaming',C,B-WS03-1919
+local-picovoice-stream-ls-clean-wer,alphacephei/vosk-model-en-us,True,5.4,3.3,6.1111,7.5,1,B-WS03-1939,streaming engine 'Vosk Large',C,B-WS03-1939
+local-picovoice-stream-ls-clean-wer,moonshine-ai/moonshine-streaming-medium,True,5.9,3.3,5.5932,6.25,1,B-WS03-1954,streaming engine 'Moonshine Medium',C,B-WS03-1954
+local-picovoice-stream-ls-clean-wer,moonshine-ai/moonshine-streaming-small,True,7.0,3.3,4.7143,5.0,1,B-WS03-1949,streaming engine 'Moonshine Small',C,B-WS03-1949
+local-picovoice-stream-ls-clean-wer,alphacephei/vosk-model-small-en-us-0.15,True,9.9,3.3,3.3333,3.75,1,B-WS03-1934,streaming engine 'Vosk Small',C,B-WS03-1934
+local-picovoice-stream-ls-clean-wer,moonshine-ai/moonshine-streaming-tiny,True,11.8,3.3,2.7966,2.5,1,B-WS03-1944,streaming engine 'Moonshine Tiny',C,B-WS03-1944
+local-picovoice-stream-ls-clean-wer,openai/whisper-base,True,11.9,3.3,2.7731,1.25,1,B-WS03-1929,streaming engine 'Whisper.cpp Streaming Base',C,B-WS03-1929
+local-picovoice-stream-ls-clean-wer,openai/whisper-tiny,True,12.7,3.3,2.5984,0.0,1,B-WS03-1924,streaming engine 'Whisper.cpp Streaming Tiny',C,B-WS03-1924

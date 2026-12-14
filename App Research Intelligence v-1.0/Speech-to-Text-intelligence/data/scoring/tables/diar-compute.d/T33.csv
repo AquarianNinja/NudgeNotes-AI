@@ -1,0 +1,4 @@
+model_id,value,tier,evidence,note
+bytedance/seed-asr-2.0,1,C,S-WS01B-057;S-WS01B-064,Cloud-only: diarization runs only inside the BytePlus (file mode) or Volcengine (file and streaming) APIs; no downloadable weights or local runtime (catalogue weights_available false).
+google/speech-to-text,1,C,S-WS11CLOUD2B-017;S-WS11CLOUD2B-025,Cloud-only Google Cloud Speech-to-Text V1 configuration; no weights or local build.
+lokutor/conv-2.0,1,C,S-WS11CLOUD6-004;S-WS11CLOUD6-007,"Cloud-only: speaker labels run inside Lokutor's API on a CPU service (pyannote speaker-diarization-community-1), about 10 minutes per audio hour; Conv 2.0 has no self-serve weights or local build (on-premise is scoped case by case). The pyannote pipeline itself is a separate open-weight record."

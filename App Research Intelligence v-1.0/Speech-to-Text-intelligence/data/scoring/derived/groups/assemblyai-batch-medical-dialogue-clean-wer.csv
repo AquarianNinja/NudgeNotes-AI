@@ -1,0 +1,14 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+assemblyai-batch-medical-dialogue-clean-wer,elevenlabs/scribe_v2,True,0.8,0.8,10.0,10.0,1,B-WS03-3902,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3902
+assemblyai-batch-medical-dialogue-clean-wer,assemblyai/assemblyai-stt-3-7,True,0.9,0.8,8.8889,9.1667,1,B-WS03-3847,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3847
+assemblyai-batch-medical-dialogue-clean-wer,google/gemini-3.5-transcribe,True,0.9,0.8,8.8889,8.3333,1,B-WS03-3913,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3913
+assemblyai-batch-medical-dialogue-clean-wer,assemblyai/universal-3-5-pro,True,1.0,0.8,8.0,7.5,1,B-WS03-3825,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3825
+assemblyai-batch-medical-dialogue-clean-wer,openai/gpt-4o-transcribe,True,1.0,0.8,8.0,6.6667,1,B-WS03-3869,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3869
+assemblyai-batch-medical-dialogue-clean-wer,soniox/stt-async-v5,True,1.0,0.8,8.0,5.8333,1,B-WS03-3891,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3891
+assemblyai-batch-medical-dialogue-clean-wer,speechmatics/enhanced,True,1.0,0.8,8.0,5.0,1,B-WS03-3880,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3880
+assemblyai-batch-medical-dialogue-clean-wer,amazon/transcribe,True,1.4,0.8,5.7143,4.1667,1,B-WS03-3924,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3924
+assemblyai-batch-medical-dialogue-clean-wer,gladia/solaria-1,True,1.4,0.8,5.7143,3.3333,1,B-WS03-3968,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3968
+assemblyai-batch-medical-dialogue-clean-wer,microsoft/azure-transcribe,True,1.7,0.8,4.7059,2.5,1,B-WS03-3957,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3957
+assemblyai-batch-medical-dialogue-clean-wer,coherelabs/cohere-transcribe-03-2026,True,1.8,0.8,4.4444,1.6667,1,B-WS03-3836,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3836
+assemblyai-batch-medical-dialogue-clean-wer,mistralai/voxtral-mini-2602,True,1.9,0.8,4.2105,0.8333,1,B-WS03-3858,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3858
+assemblyai-batch-medical-dialogue-clean-wer,nvidia/parakeet-tdt-0.6b-v3,True,4.5,0.8,1.7778,0.0,1,B-WS03-3935,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3935

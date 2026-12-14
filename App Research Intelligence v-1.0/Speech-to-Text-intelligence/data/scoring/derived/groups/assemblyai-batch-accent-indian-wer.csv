@@ -1,0 +1,14 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+assemblyai-batch-accent-indian-wer,assemblyai/assemblyai-stt-3-7,True,5.3,5.3,10.0,10.0,1,B-WS03-4258,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4258
+assemblyai-batch-accent-indian-wer,assemblyai/universal-3-5-pro,True,5.3,5.3,10.0,9.1667,1,B-WS03-4263,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4263
+assemblyai-batch-accent-indian-wer,elevenlabs/scribe_v2,True,5.8,5.3,9.1379,8.3333,1,B-WS03-4253,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4253
+assemblyai-batch-accent-indian-wer,amazon/transcribe,True,5.9,5.3,8.9831,7.5,1,B-WS03-4293,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4293
+assemblyai-batch-accent-indian-wer,coherelabs/cohere-transcribe-03-2026,True,6.4,5.3,8.2812,6.6667,1,B-WS03-4288,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4288
+assemblyai-batch-accent-indian-wer,google/gemini-3.5-transcribe,True,6.5,5.3,8.1538,5.8333,1,B-WS03-4273,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4273
+assemblyai-batch-accent-indian-wer,mistralai/voxtral-mini-2602,True,6.5,5.3,8.1538,5.0,1,B-WS03-4268,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4268
+assemblyai-batch-accent-indian-wer,nvidia/parakeet-tdt-0.6b-v3,True,6.9,5.3,7.6812,4.1667,1,B-WS03-4303,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4303
+assemblyai-batch-accent-indian-wer,speechmatics/enhanced,True,8.2,5.3,6.4634,3.3333,1,B-WS03-4322,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4322
+assemblyai-batch-accent-indian-wer,microsoft/azure-transcribe,True,10.7,5.3,4.9533,2.5,1,B-WS03-4283,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4283
+assemblyai-batch-accent-indian-wer,gladia/solaria-1,True,11.3,5.3,4.6903,1.6667,1,B-WS03-4313,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4313
+assemblyai-batch-accent-indian-wer,openai/gpt-4o-transcribe,True,16.8,5.3,3.1548,0.8333,1,B-WS03-4298,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4298
+assemblyai-batch-accent-indian-wer,soniox/stt-async-v5,True,17.4,5.3,3.046,0.0,1,B-WS03-4308,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4308

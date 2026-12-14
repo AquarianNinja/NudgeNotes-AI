@@ -1,0 +1,2 @@
+model_id,value,tier,evidence,note
+sprag/rhythm,1,C,S-WS12ORPHA-003;S-WS12ORPHA-006;S-WS13TABT35-001,"Cloud-only: diarization runs only inside Sprag's REST API (speaker_labels=true). No public weights or local runtime; Sprag mentions private deployment 'on your own GPUs' only by contact, with no published requirements."

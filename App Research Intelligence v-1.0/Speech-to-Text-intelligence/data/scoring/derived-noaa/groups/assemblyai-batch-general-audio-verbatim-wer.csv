@@ -1,0 +1,14 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+assemblyai-batch-general-audio-verbatim-wer,assemblyai/assemblyai-stt-3-7,True,4.8,4.8,10.0,10.0,1,B-WS03-3994,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3994
+assemblyai-batch-general-audio-verbatim-wer,assemblyai/universal-3-5-pro,True,5.4,4.8,8.8889,9.1667,1,B-WS03-4030,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4030
+assemblyai-batch-general-audio-verbatim-wer,elevenlabs/scribe_v2,True,6.4,4.8,7.5,8.3333,1,B-WS03-4012,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4012
+assemblyai-batch-general-audio-verbatim-wer,speechmatics/enhanced,True,6.4,4.8,7.5,7.5,1,B-WS03-4209,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4209
+assemblyai-batch-general-audio-verbatim-wer,soniox/stt-async-v5,True,6.8,4.8,7.0588,6.6667,1,B-WS03-4066,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4066
+assemblyai-batch-general-audio-verbatim-wer,mistralai/voxtral-mini-2602,True,6.9,4.8,6.9565,5.8333,1,B-WS03-4120,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4120
+assemblyai-batch-general-audio-verbatim-wer,amazon/transcribe,True,7.4,4.8,6.4865,5.0,1,B-WS03-4048,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4048
+assemblyai-batch-general-audio-verbatim-wer,coherelabs/cohere-transcribe-03-2026,True,7.5,4.8,6.4,4.1667,1,B-WS03-4156,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4156
+assemblyai-batch-general-audio-verbatim-wer,microsoft/azure-transcribe,True,8.2,4.8,5.8537,3.3333,1,B-WS03-4102,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4102
+assemblyai-batch-general-audio-verbatim-wer,openai/gpt-4o-transcribe,True,8.3,4.8,5.7831,2.5,1,B-WS03-4192,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4192
+assemblyai-batch-general-audio-verbatim-wer,nvidia/parakeet-tdt-0.6b-v3,True,8.5,4.8,5.6471,1.6667,1,B-WS03-4084,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4084
+assemblyai-batch-general-audio-verbatim-wer,google/gemini-3.5-transcribe,True,8.6,4.8,5.5814,0.8333,1,B-WS03-4226,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4226
+assemblyai-batch-general-audio-verbatim-wer,gladia/solaria-1,True,9.1,4.8,5.2747,0.0,1,B-WS03-4174,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4174

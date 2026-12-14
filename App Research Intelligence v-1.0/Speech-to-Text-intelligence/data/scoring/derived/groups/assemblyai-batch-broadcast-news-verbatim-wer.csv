@@ -1,0 +1,14 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+assemblyai-batch-broadcast-news-verbatim-wer,assemblyai/assemblyai-stt-3-7,True,2.9,2.9,10.0,10.0,1,B-WS03-3993,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3993
+assemblyai-batch-broadcast-news-verbatim-wer,assemblyai/universal-3-5-pro,True,3.5,2.9,8.2857,9.1667,1,B-WS03-4029,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4029
+assemblyai-batch-broadcast-news-verbatim-wer,elevenlabs/scribe_v2,True,3.5,2.9,8.2857,8.3333,1,B-WS03-4011,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4011
+assemblyai-batch-broadcast-news-verbatim-wer,google/gemini-3.5-transcribe,True,3.8,2.9,7.6316,7.5,1,B-WS03-4225,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4225
+assemblyai-batch-broadcast-news-verbatim-wer,soniox/stt-async-v5,True,4.2,2.9,6.9048,6.6667,1,B-WS03-4065,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4065
+assemblyai-batch-broadcast-news-verbatim-wer,speechmatics/enhanced,True,4.2,2.9,6.9048,5.8333,1,B-WS03-4208,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4208
+assemblyai-batch-broadcast-news-verbatim-wer,microsoft/azure-transcribe,True,4.7,2.9,6.1702,5.0,1,B-WS03-4101,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4101
+assemblyai-batch-broadcast-news-verbatim-wer,amazon/transcribe,True,4.8,2.9,6.0417,4.1667,1,B-WS03-4047,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4047
+assemblyai-batch-broadcast-news-verbatim-wer,coherelabs/cohere-transcribe-03-2026,True,4.8,2.9,6.0417,3.3333,1,B-WS03-4155,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4155
+assemblyai-batch-broadcast-news-verbatim-wer,mistralai/voxtral-mini-2602,True,4.8,2.9,6.0417,2.5,1,B-WS03-4119,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4119
+assemblyai-batch-broadcast-news-verbatim-wer,openai/gpt-4o-transcribe,True,5.1,2.9,5.6863,1.6667,1,B-WS03-4191,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4191
+assemblyai-batch-broadcast-news-verbatim-wer,gladia/solaria-1,True,5.3,2.9,5.4717,0.8333,1,B-WS03-4173,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4173
+assemblyai-batch-broadcast-news-verbatim-wer,nvidia/parakeet-tdt-0.6b-v3,True,7.6,2.9,3.8158,0.0,1,B-WS03-4083,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4083

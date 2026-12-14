@@ -1,0 +1,31 @@
+board,criterion,model_id,score,tier,source,s,weight,value,best,evidence,condition_or_note
+overall-production-local,robustness,coherelabs/cohere-transcribe-03-2026,7.2323,C,assemblyai-batch-noisy-speech-clean-wer,10.0,0.36,10.6,10.6,B-WS03-3837,"vendor-run batch API, default settings, language auto-detect unless noted"
+overall-production-local,robustness,coherelabs/cohere-transcribe-03-2026,7.2323,C,assemblyai-batch-coraal-wer,5.6911,0.36,12.3,7.0,B-WS03-4147,"vendor-run batch API, default settings, language auto-detect unless noted"
+overall-production-local,robustness,coherelabs/cohere-transcribe-03-2026,7.2323,C,assemblyai-batch-accent-british-wer,6.5789,0.36,7.6,5.0,B-WS03-4286,"vendor-run batch API, default settings, language auto-detect unless noted"
+overall-production-local,robustness,coherelabs/cohere-transcribe-03-2026,7.2323,C,assemblyai-batch-accent-indian-wer,8.2812,0.36,6.4,5.3,B-WS03-4288,"vendor-run batch API, default settings, language auto-detect unless noted"
+overall-production-local,robustness,coherelabs/cohere-transcribe-03-2026,7.2323,C,assemblyai-batch-accent-french-wer,6.25,0.36,12.8,8.0,B-WS03-4287,"vendor-run batch API, default settings, language auto-detect unless noted"
+overall-production-local,robustness,coherelabs/cohere-transcribe-03-2026,7.2323,C,assemblyai-batch-accent-spanish-wer,6.5926,0.36,13.5,8.9,B-WS03-4289,"vendor-run batch API, default settings, language auto-detect unless noted"
+overall-production-local,robustness,distil-whisper/distil-large-v3.5,9.7652,C,multi-afrispeech-dialog-wer,9.7652,0.36,11.5,11.23,B-WS07-097,"long-form simulated medical + general conversations, African-accented English"
+overall-production-local,robustness,mistralai/voxtral-mini-3b-2507,5.8651,C,multi-afrispeech200-afri-wer,5.8651,0.36,20.17,11.83,B-WS07-112,"read African-accented English, 120 accents"
+overall-production-local,robustness,nvidia/parakeet-tdt-0.6b-v2,6.9586,C,multi-afrispeech-dialog-wer,10.0,0.36,11.23,11.23,B-WS07-096,"long-form simulated medical + general conversations, African-accented English"
+overall-production-local,robustness,nvidia/parakeet-tdt-0.6b-v2,6.9586,C,multi-afrispeech200-afri-wer,3.9172,0.36,30.2,11.83,B-WS07-117,"read African-accented English, 120 accents"
+overall-production-local,robustness,nvidia/parakeet-tdt-0.6b-v3,6.3708,C,assemblyai-batch-noisy-speech-clean-wer,6.9737,0.36,15.2,10.6,B-WS03-3936,"vendor-run batch API, default settings, language auto-detect unless noted"
+overall-production-local,robustness,nvidia/parakeet-tdt-0.6b-v3,6.3708,C,assemblyai-batch-coraal-wer,8.4337,0.36,8.3,7.0,B-WS03-4075,"vendor-run batch API, default settings, language auto-detect unless noted"
+overall-production-local,robustness,nvidia/parakeet-tdt-0.6b-v3,6.3708,C,assemblyai-batch-accent-british-wer,6.4935,0.36,7.7,5.0,B-WS03-4301,"vendor-run batch API, default settings, language auto-detect unless noted"
+overall-production-local,robustness,nvidia/parakeet-tdt-0.6b-v3,6.3708,C,assemblyai-batch-accent-indian-wer,7.6812,0.36,6.9,5.3,B-WS03-4303,"vendor-run batch API, default settings, language auto-detect unless noted"
+overall-production-local,robustness,nvidia/parakeet-tdt-0.6b-v3,6.3708,C,assemblyai-batch-accent-french-wer,4.4444,0.36,18.0,8.0,B-WS03-4302,"vendor-run batch API, default settings, language auto-detect unless noted"
+overall-production-local,robustness,nvidia/parakeet-tdt-0.6b-v3,6.3708,C,assemblyai-batch-accent-spanish-wer,4.1981,0.36,21.2,8.9,B-WS03-4304,"vendor-run batch API, default settings, language auto-detect unless noted"
+overall-production-local,robustness,nvidia/stt_en_conformer_ctc_large,4.9315,B,multi-svarah-wer,4.9315,0.51,14.6,7.2,B-WS07-092,"Indian-accented English, read + extempore + use-case"
+overall-production-local,robustness,openai/whisper-base,1.4302,B,multi-srb-audioproc-nwerd,1.4302,0.51,88.8,12.7,B-WS06-013,resampling/gain/low-pass/high-pass
+overall-production-local,robustness,openai/whisper-large,10.0,B,multi-svarah-wer,10.0,0.51,7.2,7.2,B-WS07-090,"Indian-accented English, read + extempore + use-case"
+overall-production-local,robustness,openai/whisper-large-v2,10.0,B,multi-srb-envnoise-nwerd,10.0,0.51,3.1,3.1,B-WS06-010,multiple noise corpora
+overall-production-local,robustness,openai/whisper-large-v2,10.0,B,multi-srb-spatial-nwerd,10.0,0.51,4.5,4.5,B-WS06-011,echo + simulated RIR + real RIR
+overall-production-local,robustness,openai/whisper-large-v2,10.0,B,multi-srb-audioproc-nwerd,10.0,0.51,12.7,12.7,B-WS06-014,resampling/gain/low-pass/high-pass
+overall-production-local,robustness,openai/whisper-large-v3,6.3953,C,multi-afrispeech-dialog-wer,8.3247,0.36,13.49,11.23,B-WS07-102,"long-form simulated medical + general conversations, African-accented English"
+overall-production-local,robustness,openai/whisper-large-v3,6.3953,C,multi-afrispeech200-afri-wer,4.4658,0.36,26.49,11.83,B-WS07-114,"read African-accented English, 120 accents"
+overall-production-local,robustness,openai/whisper-medium,8.6747,B,multi-svarah-wer,8.6747,0.51,8.3,7.2,B-WS07-091,"Indian-accented English, read + extempore + use-case"
+overall-production-local,robustness,qwen/qwen3-asr-1.7b,4.2161,A,coval-wildasr-clipping-wer,3.4146,0.6,4.1,1.4,B-WS03-2815,"streaming, quality sweep; host Baseten"
+overall-production-local,robustness,qwen/qwen3-asr-1.7b,4.2161,A,coval-wildasr-farfield-wer,4.2857,0.6,2.8,1.2,B-WS03-2848,"streaming, quality sweep; host Baseten"
+overall-production-local,robustness,qwen/qwen3-asr-1.7b,4.2161,A,coval-wildasr-noisegap-wer,5.7692,0.6,2.6,1.5,B-WS03-2882,"streaming, quality sweep; host Baseten"
+overall-production-local,robustness,qwen/qwen3-asr-1.7b,4.2161,A,coval-wildasr-phonecodec-wer,3.6111,0.6,3.6,1.3,B-WS03-2927,"streaming, quality sweep; host Baseten"
+overall-production-local,robustness,qwen/qwen3-asr-1.7b,4.2161,A,coval-wildasr-accent-wer,4.0,0.6,3.0,1.2,B-WS03-2749,"streaming, quality sweep; host Baseten"

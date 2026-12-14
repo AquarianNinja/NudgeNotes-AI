@@ -1,0 +1,14 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+assemblyai-batch-noisy-speech-clean-wer,coherelabs/cohere-transcribe-03-2026,True,10.6,10.6,10.0,10.0,1,B-WS03-3837,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3837
+assemblyai-batch-noisy-speech-clean-wer,assemblyai/universal-3-5-pro,True,10.9,10.6,9.7248,9.1667,1,B-WS03-3826,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3826
+assemblyai-batch-noisy-speech-clean-wer,mistralai/voxtral-mini-2602,True,11.1,10.6,9.5495,8.3333,1,B-WS03-3859,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3859
+assemblyai-batch-noisy-speech-clean-wer,soniox/stt-async-v5,True,11.4,10.6,9.2982,7.5,1,B-WS03-3892,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3892
+assemblyai-batch-noisy-speech-clean-wer,speechmatics/enhanced,True,11.9,10.6,8.9076,6.6667,1,B-WS03-3881,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3881
+assemblyai-batch-noisy-speech-clean-wer,assemblyai/assemblyai-stt-3-7,True,12.7,10.6,8.3465,5.8333,1,B-WS03-3848,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3848
+assemblyai-batch-noisy-speech-clean-wer,openai/gpt-4o-transcribe,True,12.8,10.6,8.2812,5.0,1,B-WS03-3870,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3870
+assemblyai-batch-noisy-speech-clean-wer,elevenlabs/scribe_v2,True,14.3,10.6,7.4126,4.1667,1,B-WS03-3903,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3903
+assemblyai-batch-noisy-speech-clean-wer,microsoft/azure-transcribe,True,14.5,10.6,7.3103,3.3333,1,B-WS03-3958,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3958
+assemblyai-batch-noisy-speech-clean-wer,nvidia/parakeet-tdt-0.6b-v3,True,15.2,10.6,6.9737,2.5,1,B-WS03-3936,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3936
+assemblyai-batch-noisy-speech-clean-wer,google/gemini-3.5-transcribe,True,18.3,10.6,5.7923,1.6667,1,B-WS03-3914,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3914
+assemblyai-batch-noisy-speech-clean-wer,amazon/transcribe,True,24.0,10.6,4.4167,0.8333,1,B-WS03-3925,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3925
+assemblyai-batch-noisy-speech-clean-wer,gladia/solaria-1,True,40.0,10.6,2.65,0.0,1,B-WS03-3969,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3969

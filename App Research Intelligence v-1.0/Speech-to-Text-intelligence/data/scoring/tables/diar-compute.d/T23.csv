@@ -1,0 +1,3 @@
+model_id,value,tier,evidence,note
+reson8/rumble-2,3,C,S-WS11CLOUD4-029;S-WS11CLOUD4-013,"Cloud API (Reson8 GPUs in the Netherlands), plus Enterprise on-prem/VPC self-hosting for Rumble-2 on a Kubernetes cluster with NVIDIA GPU nodes, where diarization can be enabled as a separate component (re-read 2026-12-14). No CPU, consumer-GPU or device option and no sizing figures are published. Rubric 3 (server GPU)."
+reson8/resonant-1,1,C,S-WS11CLOUD4-015;S-WS11CLOUD4-029;S-WS11CLOUD4-013,"Documented only as a cloud API (Prerecorded and Realtime). Reson8 offers on-prem/VPC deployment 'For Rumble-2' on the Enterprise plan, and the self-hosting page names no models, so no self-hosted option for this deprecated model is documented. Rubric 1 (cloud-only)."

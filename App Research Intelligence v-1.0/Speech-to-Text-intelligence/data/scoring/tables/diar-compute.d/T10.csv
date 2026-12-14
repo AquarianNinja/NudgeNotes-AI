@@ -1,0 +1,3 @@
+model_id,value,tier,evidence,note
+google/chirp_3,1,C,S-WS05-047;S-WS13TABT10-007,Cloud-only: Chirp 3 'is exclusively available within the Speech-to-Text API V2' on regional endpoints; no on-device or self-hosted option documented.
+google/diarizationlm-8b-fisher-v2,5,C,S-WS13TABT10-017;S-WS05-036,"Model card usage: 'On a machine with GPU and CUDA'; 8.03B parameters in BF16 (~16 GB weights, HF API) with official q4_k_m/q8_0 GGUF files (4.9 GB total GGUF size reported). Classed as needing a consumer GPU; no CPU or real-time throughput figure is published. Text-only post-corrector: the ASR and acoustic diarizer it needs add their own compute."

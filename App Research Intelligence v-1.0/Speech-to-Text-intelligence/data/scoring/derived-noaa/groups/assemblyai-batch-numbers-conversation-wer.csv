@@ -1,0 +1,14 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+assemblyai-batch-numbers-conversation-wer,assemblyai/assemblyai-stt-3-7,True,4.1,4.1,10.0,10.0,1,B-WS03-3996,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3996
+assemblyai-batch-numbers-conversation-wer,soniox/stt-async-v5,True,4.1,4.1,10.0,9.1667,1,B-WS03-4068,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4068
+assemblyai-batch-numbers-conversation-wer,assemblyai/universal-3-5-pro,True,4.3,4.1,9.5349,8.3333,1,B-WS03-4032,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4032
+assemblyai-batch-numbers-conversation-wer,openai/gpt-4o-transcribe,True,4.4,4.1,9.3182,7.5,1,B-WS03-4194,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4194
+assemblyai-batch-numbers-conversation-wer,coherelabs/cohere-transcribe-03-2026,True,4.8,4.1,8.5417,6.6667,1,B-WS03-4158,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4158
+assemblyai-batch-numbers-conversation-wer,mistralai/voxtral-mini-2602,True,4.8,4.1,8.5417,5.8333,1,B-WS03-4122,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4122
+assemblyai-batch-numbers-conversation-wer,google/gemini-3.5-transcribe,True,5.1,4.1,8.0392,5.0,1,B-WS03-4228,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4228
+assemblyai-batch-numbers-conversation-wer,gladia/solaria-1,True,5.9,4.1,6.9492,4.1667,1,B-WS03-4176,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4176
+assemblyai-batch-numbers-conversation-wer,elevenlabs/scribe_v2,True,6.0,4.1,6.8333,3.3333,1,B-WS03-4014,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4014
+assemblyai-batch-numbers-conversation-wer,speechmatics/enhanced,True,6.0,4.1,6.8333,2.5,1,B-WS03-4211,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4211
+assemblyai-batch-numbers-conversation-wer,nvidia/parakeet-tdt-0.6b-v3,True,6.4,4.1,6.4062,1.6667,1,B-WS03-4086,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4086
+assemblyai-batch-numbers-conversation-wer,amazon/transcribe,True,6.5,4.1,6.3077,0.8333,1,B-WS03-4050,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4050
+assemblyai-batch-numbers-conversation-wer,microsoft/azure-transcribe,True,6.9,4.1,5.942,0.0,1,B-WS03-4104,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4104

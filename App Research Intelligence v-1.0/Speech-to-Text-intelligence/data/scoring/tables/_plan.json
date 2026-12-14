@@ -1,0 +1,3674 @@
+{
+ "generated_from": "data/model-catalog.json + boards.json + groups/_board-criteria.json",
+ "tables": {
+  "integration-cloud": {
+   "type": "checklist",
+   "boards": [
+    "cloud-batch",
+    "cloud-realtime",
+    "overall-production",
+    "value-cloud"
+   ]
+  },
+  "integration-diarization": {
+   "type": "checklist",
+   "boards": [
+    "diarization"
+   ]
+  },
+  "integration-local": {
+   "type": "checklist",
+   "boards": [
+    "local-desktop",
+    "local-mobile",
+    "local-realtime",
+    "local-server",
+    "overall-production-local",
+    "value-local"
+   ]
+  },
+  "attribution-stream": {
+   "type": "table",
+   "boards": [
+    "cloud-realtime",
+    "local-realtime"
+   ]
+  },
+  "diar-compute": {
+   "type": "table",
+   "boards": [
+    "diarization"
+   ]
+  },
+  "diar-overlap": {
+   "type": "table",
+   "boards": [
+    "diarization"
+   ]
+  },
+  "language-coverage": {
+   "type": "table",
+   "boards": [
+    "multilingual"
+   ]
+  },
+  "licence-openness": {
+   "type": "table",
+   "boards": []
+  },
+  "price-cloud-batch": {
+   "type": "table",
+   "boards": [
+    "cloud-batch",
+    "overall-production",
+    "value-cloud"
+   ]
+  },
+  "price-cloud-stream": {
+   "type": "table",
+   "boards": [
+    "cloud-realtime"
+   ]
+  }
+ },
+ "shards": [
+  {
+   "key": "T01",
+   "weight": 60,
+   "developers": [
+    "alibaba cloud"
+   ],
+   "models": [
+    {
+     "id": "alibaba/fun-asr",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "alibaba/fun-asr-realtime-2026-02-28",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "alibaba/paraformer-v2",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "alibaba/qwen-audio-3.0-asr-flash",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "alibaba/qwen-audio-3.1-asr-flash",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "alibaba/qwen3-asr-flash",
+     "tables": [
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T02",
+   "weight": 60,
+   "developers": [
+    "meta ai"
+   ],
+   "models": [
+    {
+     "id": "facebook/data2vec-audio-base-960h",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "facebook/data2vec-audio-large-960h",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "facebook/hubert-large-ls960-ft",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "facebook/hubert-xlarge-ls960-ft",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "facebook/mms-1b-all",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "facebook/mms-1b-fl102",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "facebook/seamless-m4t-v2-large",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "facebook/wav2vec2-base-960h",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "facebook/wav2vec2-conformer-rel-pos-large-960h-ft",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "facebook/wav2vec2-conformer-rope-large-960h-ft",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "facebook/wav2vec2-large",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "facebook/wav2vec2-large-960h",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T03",
+   "weight": 60,
+   "developers": [
+    "openai"
+   ],
+   "models": [
+    {
+     "id": "openai/gpt-4o-mini-transcribe",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "openai/gpt-4o-transcribe",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "openai/gpt-4o-transcribe-diarize",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "openai/gpt-live-transcribe",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "openai/gpt-realtime-whisper",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "openai/gpt-transcribe",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "openai/whisper",
+     "tables": [
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "openai/whisper-base",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T04",
+   "weight": 60,
+   "developers": [
+    "speechmatics"
+   ],
+   "models": [
+    {
+     "id": "speechmatics/enhanced",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "speechmatics/linden-1",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "speechmatics/melia-1",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "speechmatics/oak-1",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "speechmatics/standard",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T05",
+   "weight": 60,
+   "developers": [
+    "microsoft",
+    "university of science and technology of china / national engineering research center of speech and language information processing"
+   ],
+   "models": [
+    {
+     "id": "libricss/hybrid-asr-baseline-2020",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "microsoft/azure-llm-speech",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "microsoft/azure-transcribe",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "microsoft/mai-transcribe-1.5",
+     "tables": [
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "microsoft/mai-transcribe-2",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "microsoft/mai-transcribe-2-streaming",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "microsoft/mai-transcribe-2.5",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "ustc-nercslip/chime9-mcorec-system",
+     "tables": [
+      "language-coverage"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T06",
+   "weight": 59,
+   "developers": [
+    "openai"
+   ],
+   "models": [
+    {
+     "id": "openai/whisper-base.en",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "openai/whisper-large",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "openai/whisper-large-v2",
+     "tables": [
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "openai/whisper-large-v3",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "openai/whisper-large-v3-turbo",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "openai/whisper-medium",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T07",
+   "weight": 58,
+   "developers": [
+    "nvidia"
+   ],
+   "models": [
+    {
+     "id": "nvidia/audio-flamingo-3",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "nvidia/canary-180m-flash",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "nvidia/canary-1b-flash",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "nvidia/canary-1b-v2",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "nvidia/canary-qwen-2.5b",
+     "tables": [
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "nvidia/diar_sortformer_4spk-v1",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "nvidia/diar_streaming_sortformer_4spk-v2",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "nvidia/diar_streaming_sortformer_4spk-v2.1",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "nvidia/multitalker-parakeet-streaming-0.6b-v1",
+     "tables": [
+      "attribution-stream",
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "nvidia/nemo-clustering-msdd",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T08",
+   "weight": 57,
+   "developers": [
+    "nvidia"
+   ],
+   "models": [
+    {
+     "id": "nvidia/parakeet-ctc-1.1b-asr",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "nvidia/parakeet-rnnt-0.6b",
+     "tables": [
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "nvidia/parakeet-tdt-0.6b-v2",
+     "tables": [
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "nvidia/parakeet-tdt-0.6b-v3",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "nvidia/parakeet-tdt-1.1b",
+     "tables": [
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "nvidia/parakeet-tdt_ctc-110m",
+     "tables": [
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T09",
+   "weight": 56,
+   "developers": [
+    "nvidia"
+   ],
+   "models": [
+    {
+     "id": "nvidia/nemotron-3-diarization",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "nvidia/nemotron-3.5-asr-streaming-0.6b",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "nvidia/nemotron-speech-streaming-en-0.6b",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "nvidia/parakeet-ctc-0.6b",
+     "tables": [
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "nvidia/parakeet-ctc-1.1b",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T10",
+   "weight": 60,
+   "developers": [
+    "google",
+    "amazon"
+   ],
+   "models": [
+    {
+     "id": "google/android-speechrecognizer",
+     "tables": [
+      "attribution-stream",
+      "integration-local",
+      "language-coverage"
+     ]
+    },
+    {
+     "id": "google/chirp",
+     "tables": [
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "google/chirp_2",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "google/chirp_3",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "google/diarizationlm-8b-fisher-v2",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "google/gemini-2.5-flash-lite",
+     "tables": [
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "google/gemini-3-flash-preview",
+     "tables": [
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "google/gemini-3.1-flash-lite",
+     "tables": [
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "google/gemini-3.1-pro-preview",
+     "tables": [
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "amazon/nova-2-pro",
+     "tables": [
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T11",
+   "weight": 60,
+   "developers": [
+    "assemblyai",
+    "banafo"
+   ],
+   "models": [
+    {
+     "id": "assemblyai/assemblyai-stt-3-7",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "assemblyai/assemblyai-stt-3-7-realtime",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "assemblyai/assemblyai-stt-3-7-realtime-agent",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "assemblyai/universal-2",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "assemblyai/universal-3-5-pro",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "banafo/kroko-asr",
+     "tables": [
+      "attribution-stream",
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T12",
+   "weight": 59,
+   "developers": [
+    "google",
+    "aircaps ai"
+   ],
+   "models": [
+    {
+     "id": "google/gemini-3.5-transcribe",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "google/gemini-3.6",
+     "tables": [
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "google/gemini-transcribe-1",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "google/gemini-transcribe-live-1",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "google/latest-long",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "google/lstm-rnnt-400kh-(internal)",
+     "tables": [
+      "language-coverage"
+     ]
+    },
+    {
+     "id": "google/mlkit-genai-speech-recognition",
+     "tables": [
+      "attribution-stream",
+      "integration-local",
+      "language-coverage"
+     ]
+    },
+    {
+     "id": "aircaps/aircaps-live-1",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T13",
+   "weight": 59,
+   "developers": [
+    "mistral ai",
+    "alebex ai corp."
+   ],
+   "models": [
+    {
+     "id": "mistralai/voxtral-mini-2602",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "mistralai/voxtral-mini-3b-2507",
+     "tables": [
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "mistralai/voxtral-mini-4b-realtime-2602",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "mistralai/voxtral-mini-transcribe-3-0",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "mistralai/voxtral-mini-transcribe-realtime-3-0",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "alebex/alebex-stt-realtime",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T14",
+   "weight": 60,
+   "developers": [
+    "deepgram",
+    "apple"
+   ],
+   "models": [
+    {
+     "id": "deepgram/flux-general-en",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "deepgram/flux-general-multi",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "deepgram/nova-2",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "deepgram/nova-3",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "deepgram/nova-3-multi",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "apple/dictationtranscriber",
+     "tables": [
+      "attribution-stream",
+      "integration-local",
+      "language-coverage"
+     ]
+    },
+    {
+     "id": "apple/speechtranscriber",
+     "tables": [
+      "attribution-stream",
+      "integration-local",
+      "language-coverage"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T15",
+   "weight": 60,
+   "developers": [
+    "ibm",
+    "boson ai"
+   ],
+   "models": [
+    {
+     "id": "ibm-granite/granite-4.0-1b-speech",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "ibm-granite/granite-speech-3.3-2b",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "ibm-granite/granite-speech-3.3-8b",
+     "tables": [
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "ibm-granite/granite-speech-4.1-2b",
+     "tables": [
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "ibm-granite/granite-speech-5.0-2b",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "ibm-granite/granite-speech-5.0-470m-turboctc",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "ibm/watson-speech-to-text",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "bosonai/higgs-audio-v3-8b-stt",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "bosonai/higgs-audio-v3-8b-stt-v2",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T16",
+   "weight": 60,
+   "developers": [
+    "zoom",
+    "advanced media, inc."
+   ],
+   "models": [
+    {
+     "id": "zoom/zoom-scribe-en",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "zoom/zoom-scribe-en-pro",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "zoom/zoom-scribe-en-pro-v2.1",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "zoom/zoom-scribe-multilingual",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "advanced-media/amivoice-api",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T17",
+   "weight": 59,
+   "developers": [
+    "soniox",
+    "edge0"
+   ],
+   "models": [
+    {
+     "id": "soniox/stt-async-v5",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "soniox/stt-async-v6",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "soniox/stt-rt-v5",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "soniox/stt-rt-v6",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "edge0/ark-asr-0.6b",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "edge0/ark-asr-3b",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "edge0/audio8-asr-0.1b",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T18",
+   "weight": 60,
+   "developers": [
+    "elevenlabs",
+    "cartesia"
+   ],
+   "models": [
+    {
+     "id": "elevenlabs/scribe_v2",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "elevenlabs/scribe_v2_realtime",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "elevenlabs/scribe_v3",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "elevenlabs/scribe_v3_live",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "cartesia/ink-2",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "cartesia/ink-preview",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "cartesia/ink-whisper",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T19",
+   "weight": 60,
+   "developers": [
+    "nvidia",
+    "rev"
+   ],
+   "models": [
+    {
+     "id": "nvidia/parakeet-unified-en-0.6b",
+     "tables": [
+      "attribution-stream",
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "nvidia/parakeet_realtime_eou_120m-v1",
+     "tables": [
+      "attribution-stream",
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "nvidia/stt_en_conformer_ctc_large",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "nvidia/stt_en_conformer_ctc_small",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "nvidia/stt_en_fastconformer_ctc_large",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "nvidia/stt_en_fastconformer_transducer_large",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "unknown/conformer-large-120m",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "rev/fusion",
+     "tables": [
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "rev/reverb",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "revai/reverb-diarization-v2",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization",
+      "licence-openness"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T20",
+   "weight": 60,
+   "developers": [
+    "openai",
+    "cntxt ai"
+   ],
+   "models": [
+    {
+     "id": "openai/whisper-medium.en",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "openai/whisper-small",
+     "tables": [
+      "attribution-stream",
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "openai/whisper-small.en",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "openai/whisper-tiny",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "cntxt/munsit",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "cntxt/munsit-en-ar",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T21",
+   "weight": 60,
+   "developers": [
+    "assemblyai",
+    "hugging face"
+   ],
+   "models": [
+    {
+     "id": "assemblyai/universal-3-6-pro",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "assemblyai/universal-3-pro",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "assemblyai/universal-streaming-english",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "assemblyai/unnamed-2024-system",
+     "tables": [
+      "language-coverage"
+     ]
+    },
+    {
+     "id": "distil-whisper/distil-large-v2",
+     "tables": [
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "distil-whisper/distil-large-v3",
+     "tables": [
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "distil-whisper/distil-large-v3.5",
+     "tables": [
+      "attribution-stream",
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "distil-whisper/distil-small.en",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T22",
+   "weight": 60,
+   "developers": [
+    "meta ai",
+    "moonshine ai"
+   ],
+   "models": [
+    {
+     "id": "facebook/wav2vec2-large-960h-lv60-self",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "facebook/wav2vec2-large-robust-ft-libri-960h",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "hf-audio/omniasr-ctc-300m-v2",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "hf-audio/omniasr-ctc-7b-v2",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "hf-audio/omniasr-llm-7b-v2",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "meta/omniasr_llm_7b",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "moonshine-ai/moonshine-base",
+     "tables": [
+      "attribution-stream",
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "moonshine-ai/moonshine-streaming-medium",
+     "tables": [
+      "attribution-stream",
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "moonshine-ai/moonshine-streaming-small",
+     "tables": [
+      "attribution-stream",
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "moonshine-ai/moonshine-streaming-tiny",
+     "tables": [
+      "attribution-stream",
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "moonshine-ai/moonshine-tiny",
+     "tables": [
+      "attribution-stream",
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T23",
+   "weight": 58,
+   "developers": [
+    "cohere labs",
+    "reson8"
+   ],
+   "models": [
+    {
+     "id": "coherelabs/cohere-transcribe-03-2026",
+     "tables": [
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "coherelabs/cohere-transcribe-2.0",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "coherelabs/cohere-transcribe-2.0-nano",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "reson8/resonant-1",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "reson8/rumble-2",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "reson8/rumble-2-flash",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T24",
+   "weight": 60,
+   "developers": [
+    "microsoft research",
+    "gnani.ai",
+    "chime-8 dasr organisers / nvidia nemo team"
+   ],
+   "models": [
+    {
+     "id": "microsoft/vibevoice-asr",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization",
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "microsoft/vibevoice-asr-bitnet",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "microsoft/vibevoice-asr-streaming-7b",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization",
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "gnani/prisma-v2.5",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "gnani/prisma-v3.0",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "chime8/nemo-dasr-baseline",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization",
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T25",
+   "weight": 60,
+   "developers": [
+    "microsoft",
+    "returnzero inc.",
+    "sberdevices"
+   ],
+   "models": [
+    {
+     "id": "microsoft/notsofar1-baseline",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization",
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "microsoft/phi-4-multimodal-instruct",
+     "tables": [
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "microsoft/windows-media-speechrecognition",
+     "tables": [
+      "attribution-stream",
+      "integration-local",
+      "language-coverage"
+     ]
+    },
+    {
+     "id": "rtzr/sommers",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "rtzr/whisper",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "ai-sage/gigaam-multilingual-v2",
+     "tables": [
+      "attribution-stream",
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "ai-sage/gigaam-v4",
+     "tables": [
+      "attribution-stream",
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T26",
+   "weight": 59,
+   "developers": [
+    "brno university of technology",
+    "bytedance",
+    "moondream"
+   ],
+   "models": [
+    {
+     "id": "but-fit/diarizen-wavlm-large-s80-md-v2",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "but-fit/dicow_v3_3_large",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "but-jhu/notsofar1-system",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization",
+      "language-coverage"
+     ]
+    },
+    {
+     "id": "but/chime9-mcorec-system",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "bytedance/doubao",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "bytedance/doubao-asr",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "moondream/parakeet-redux",
+     "tables": [
+      "attribution-stream",
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "moondream/parakeet-ultra",
+     "tables": [
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T27",
+   "weight": 59,
+   "developers": [
+    "gladia",
+    "modulate",
+    "alibaba cloud - qwen team"
+   ],
+   "models": [
+    {
+     "id": "gladia/solaria-1",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "gladia/solaria-3",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "modulate/velma-2-stt-batch-english-vfast",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "modulate/velma-2-stt-streaming-english-v2",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "qwen/qwen2-audio-7b",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "qwen/qwen2.5-omni-7b",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "qwen/qwen3-omni-30b-a3b",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T28",
+   "weight": 58,
+   "developers": [
+    "alibaba qwen",
+    "voicegain",
+    "inworld ai"
+   ],
+   "models": [
+    {
+     "id": "qwen/qwen3-asr-0.6b",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "qwen/qwen3-asr-1.7b",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "voicegain/kappa",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "voicegain/omega",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "inworld/inworld-stt-1",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "inworld/inworld-stt-1.5",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T29",
+   "weight": 60,
+   "developers": [
+    "pyannoteai",
+    "applied brain research",
+    "krisp"
+   ],
+   "models": [
+    {
+     "id": "pyannote/speaker-diarization-community-1",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "pyannoteai/live-1",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization"
+     ]
+    },
+    {
+     "id": "pyannoteai/precision-2",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization"
+     ]
+    },
+    {
+     "id": "pyannoteai/precision-3",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization"
+     ]
+    },
+    {
+     "id": "abr-ai/niagara-19m-batch.en",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "abr-ai/niagara-38m-batch.en",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "abr-ai/niagara-84m-batch.en",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "abr-ai/niagara-9m-batch.en",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "krisp/krisp-realtime-stt-agents-v1",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "krisp/krisp-realtime-stt-humans-v1",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T30",
+   "weight": 58,
+   "developers": [
+    "liquid ai",
+    "mistral ai",
+    "tencent"
+   ],
+   "models": [
+    {
+     "id": "liquidai/lfm3-audio-2b",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "liquidai/lfm3-omni-2b",
+     "tables": [
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "mistralai/voxtral-small-24b-2507",
+     "tables": [
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "mistralai/voxtral-small-transcribe-3-0",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "tencent/16k_multi_lang",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "tencent/16k_zh_large",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T31",
+   "weight": 58,
+   "developers": [
+    "alibaba tongyi lab",
+    "sarvam ai",
+    "smallest ai",
+    "gradium"
+   ],
+   "models": [
+    {
+     "id": "funaudiollm/fun-asr-nano-2512",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "funaudiollm/sensevoicesmall",
+     "tables": [
+      "attribution-stream",
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "modelscope/3d-speaker-diarization",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "sarvam/saaras-v3",
+     "tables": [
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "sarvam/saaras-v4",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "smallest/pulse",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "smallest/pulse-pro",
+     "tables": [
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "gradium/default",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T32",
+   "weight": 60,
+   "developers": [
+    "openmoss / mosi.ai",
+    "alibaba cloud",
+    "amazon web services",
+    "but speech@fit",
+    "espnet / cmu wavlab"
+   ],
+   "models": [
+    {
+     "id": "openmoss-team/moss-transcribe-diarize",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "alibaba/qwen3-asr-flash-realtime",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "alibaba/qwen3.5-omni-flash",
+     "tables": [
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "amazon/transcribe",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "but-fit/diarizen-wavlm-base-s80-md",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "but-fit/diarizen-wavlm-large-s80-md",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "espnet/owsm_ctc_v3.1_1b",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "espnet/owsm_ctc_v4_1b",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T33",
+   "weight": 60,
+   "developers": [
+    "bytedance seed",
+    "google",
+    "ibm",
+    "kyutai",
+    "lokutor"
+   ],
+   "models": [
+    {
+     "id": "bytedance/seed-asr-2.0",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "google/speech-to-text",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "ibm/watson-stt-lsm",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "kyutai/stt-1b-en_fr",
+     "tables": [
+      "attribution-stream",
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "kyutai/stt-2.6b-en",
+     "tables": [
+      "attribution-stream",
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "lokutor/conv-2.0",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T34",
+   "weight": 60,
+   "developers": [
+    "meta",
+    "naver cloud",
+    "picovoice",
+    "pyannote",
+    "spacexsi"
+   ],
+   "models": [
+    {
+     "id": "meta/muse-voice-transcribe-1.0",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "naver/clova-speech",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "picovoice/cheetah",
+     "tables": [
+      "language-coverage"
+     ]
+    },
+    {
+     "id": "picovoice/falcon",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization"
+     ]
+    },
+    {
+     "id": "picovoice/leopard",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization",
+      "language-coverage"
+     ]
+    },
+    {
+     "id": "pyannote/speaker-diarization",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "pyannote/speaker-diarization-3.1",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "spacexai/grok-voice-transcribe-2.0",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T35",
+   "weight": 58,
+   "developers": [
+    "sprag",
+    "stepfun",
+    "voxnexus",
+    "alpha cephei",
+    "speechbrain"
+   ],
+   "models": [
+    {
+     "id": "sprag/rhythm",
+     "tables": [
+      "attribution-stream",
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "stepfun/stepaudio-2.5-asr",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "stepfun/stepaudio-3-asr-max",
+     "tables": [
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "voxnexusai/voxnexus-asr-en-24m-v1",
+     "tables": [
+      "attribution-stream",
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "voxnexusai/voxnexus-asr-zh-28m-v1",
+     "tables": [
+      "attribution-stream",
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "alphacephei/vosk-model-en-us",
+     "tables": [
+      "attribution-stream",
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "alphacephei/vosk-model-small-en-us-0.15",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "speechbrain/asr-conformer-loquacious",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "speechbrain/ecapa-sc-ami",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization",
+      "licence-openness"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T36",
+   "weight": 58,
+   "developers": [
+    "trelis",
+    "google deepmind",
+    "max bain et al.",
+    "minimax",
+    "moonshot ai",
+    "guava"
+   ],
+   "models": [
+    {
+     "id": "trelis/streaming-transcription-1",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "integration-local",
+      "language-coverage",
+      "licence-openness",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "google/gemma-3n",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "google/gemma-4-e4b-it",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "m-bain/whisperx",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization",
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "minimax/asr-1.0",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "moonshotai/kimi-audio-7b",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "moonshotai/kimi-audio-7b-instruct",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "guava/daytona-stt",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T37",
+   "weight": 58,
+   "developers": [
+    "mosi.ai",
+    "soundsgood ai",
+    "z.ai",
+    "iflytek",
+    "lelapa ai",
+    "nari labs",
+    "polyai"
+   ],
+   "models": [
+    {
+     "id": "openmoss/moss-transcribe-diarize-pro",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-cloud",
+      "integration-diarization",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "soundsgoodai/zipformer-cr-ctc-transducer-xl-290m",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "soundsgoodai/zipformer-transducer-xl-290m",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "zai-org/glm-asr-nano-2512",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "zai/glm-asr-2512",
+     "tables": [
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "iflytek/rtasr",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "lelapa/vulavula-transcribe",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "nari/qwen3-asr-fast",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "polyai/dialog-owl-1.0",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T38",
+   "weight": 58,
+   "developers": [
+    "reverie language technologies",
+    "rime labs",
+    "saidwire llc",
+    "yoob",
+    "diarizers-community",
+    "westlake university",
+    "universite paris-saclay / cnrs",
+    "k2-fsa",
+    "mlc-slm challenge organisers"
+   ],
+   "models": [
+    {
+     "id": "reverie/stt",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "rime/stt",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "saidwire/saidwire-en-2026-10-30",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "yoob/yoob-asr-turbo-v1",
+     "tables": [
+      "attribution-stream",
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch",
+      "price-cloud-stream"
+     ]
+    },
+    {
+     "id": "diarizers-community/diarizationlm-gemma-4-e4b-v2",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "fluidinference/ls-eend-coreml",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "juanmc2005/diart",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "k2-fsa/sherpa-onnx-speaker-diarization",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "mlc-slm/baseline-2026",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization",
+      "language-coverage"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T39",
+   "weight": 60,
+   "developers": [
+    "cake by vpbank",
+    "ntt human informatics laboratories",
+    "team 'moss transcribe diarize'",
+    "team roysun2006",
+    "transsion speech team",
+    "senko maintainers",
+    "ntt",
+    "pfluo",
+    "stcon team",
+    "thestage ai"
+   ],
+   "models": [
+    {
+     "id": "mlc-slm2/cake-vpbank",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization",
+      "language-coverage"
+     ]
+    },
+    {
+     "id": "mlc-slm2/hintt",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization",
+      "language-coverage"
+     ]
+    },
+    {
+     "id": "mlc-slm2/moss-transcribe-diarize-system",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization",
+      "language-coverage"
+     ]
+    },
+    {
+     "id": "mlc-slm2/roysun2006",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization",
+      "language-coverage"
+     ]
+    },
+    {
+     "id": "mlc-slm2/trasr",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization",
+      "language-coverage"
+     ]
+    },
+    {
+     "id": "narcotic-sh/senko",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "ntt/notsofar1-system",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization",
+      "language-coverage"
+     ]
+    },
+    {
+     "id": "pfluo/k2fsa-zipformer-chinese-english-mixed",
+     "tables": [
+      "attribution-stream",
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "stcon/notsofar1-system",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization",
+      "language-coverage"
+     ]
+    },
+    {
+     "id": "thestageai/thewhisper-large-v3-turbo",
+     "tables": [
+      "attribution-stream",
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T40",
+   "weight": 56,
+   "developers": [
+    "ustc-nercslip team",
+    "cactus compute",
+    "dataocean ai / tsinghua university",
+    "university of arizona + carnegie mellon university",
+    "fano labs",
+    "fermion research",
+    "fireredteam",
+    "funasr team, alibaba",
+    "alibaba damo academy speech lab",
+    "intron health",
+    "intron"
+   ],
+   "models": [
+    {
+     "id": "ustc-nercslip/notsofar1-system",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization",
+      "language-coverage"
+     ]
+    },
+    {
+     "id": "cactus-compute/whistle",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "dataoceanai/dolphin-small",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "espnet/speechlm-diarization",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization"
+     ]
+    },
+    {
+     "id": "fano/eend-ta",
+     "tables": [
+      "diar-compute",
+      "diar-overlap",
+      "integration-diarization"
+     ]
+    },
+    {
+     "id": "fermionresearch/phonon-2",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "fireredteam/fireredasr2-aed",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "funasr/paraformer-zh",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "iic/speech_paraformer_asr_nat-zh-cn-16k-common-vocab8358-tensorflow1",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "intron/sahara-v2",
+     "tables": [
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "intron/sahara-v2.5",
+     "tables": [
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "T41",
+   "weight": 50,
+   "developers": [
+    "ishiki labs inc.",
+    "kotoba technologies",
+    "musci-research",
+    "nvidia + suno.ai",
+    "nyra health",
+    "openmoss team",
+    "reazon holdings",
+    "speechbrain project",
+    "w3c web speech api",
+    "zoom communications, inc."
+   ],
+   "models": [
+    {
+     "id": "ishiki-labs/ishiki-asr-1.0",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "kotoba-tech/kotoba-whisper-v2.2",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "musci-research/musci-asr-qwen-1019-hf",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "nvidia/parakeet-rnnt-1.1b",
+     "tables": [
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    },
+    {
+     "id": "nyralabs/crisperwhisper",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "openmoss-team/moss-transcribe-preview-2b",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "reazon-research/reazonspeech-k2-v2",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "speechbrain/asr-wav2vec2-librispeech",
+     "tables": [
+      "integration-local",
+      "language-coverage",
+      "licence-openness"
+     ]
+    },
+    {
+     "id": "w3c/web-speech-api-processlocally",
+     "tables": [
+      "attribution-stream",
+      "integration-local",
+      "language-coverage"
+     ]
+    },
+    {
+     "id": "zoom/scribe_v1",
+     "tables": [
+      "integration-cloud",
+      "language-coverage",
+      "price-cloud-batch"
+     ]
+    }
+   ]
+  }
+ ]
+}

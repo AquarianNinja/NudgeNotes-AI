@@ -1,0 +1,71 @@
+board,criterion,model_id,score,tier,source,s,weight,value,best,evidence,condition_or_note
+local-mobile,accuracy,fermionresearch/phonon-2,8.1001,C,local-fluidaudio-m5pro-ls-clean-wer,8.6235,0.18,2.47,2.13,B-WS08-064,runtime=FluidAudio Core ML (ANE)
+local-mobile,accuracy,fermionresearch/phonon-2,8.1001,C,local-fluidaudio-m5pro-ls-other-wer,8.2468,0.18,4.62,3.81,B-WS08-065,runtime=FluidAudio Core ML (ANE)
+local-mobile,accuracy,fermionresearch/phonon-2,8.1001,C,local-fluidaudio-m5pro-earnings22-1h-wer,7.8488,0.48,17.2,13.5,B-WS08-069,runtime=FluidAudio Core ML (ANE); long-form
+local-mobile,accuracy,ibm-granite/granite-speech-5.0-470m-turboctc,7.9617,C,oal-v1180-relay-ami-cleaned-wer,7.9248,0.48,7.71,6.11,B-WS02-127,short-form
+local-mobile,accuracy,ibm-granite/granite-speech-5.0-470m-turboctc,7.9617,C,oal-v1180-relay-private-conversational-wer,7.9986,0.48,14.69,11.75,B-WS02-128,short-form
+local-mobile,accuracy,moonshine-ai/moonshine-base,8.4836,B,local-feng-oal7-w8a8-wer,8.4836,0.1785,10.09,8.56,B-WS08-308,"simulated integer PTQ; w8-a8 RTN; per-group weights, per-tensor activations"
+local-mobile,accuracy,moonshine-ai/moonshine-tiny,6.5594,B,local-feng-oal7-w8a8-wer,6.5594,0.1785,13.05,8.56,B-WS08-303,"simulated integer PTQ; w8-a8 RTN; per-group weights, per-tensor activations"
+local-mobile,accuracy,nvidia/parakeet-tdt-0.6b-v2,8.1529,B,oal-ce-ami-esb-wer,7.2849,0.68,11.16,8.13,B-WS03-2516,"short-form (<=30 s segments), batch"
+local-mobile,accuracy,nvidia/parakeet-tdt-0.6b-v2,8.1529,B,oal-ce-earnings22-esb-wer,9.1121,0.68,11.15,10.16,B-WS03-2517,"short-form (<=30 s segments), batch"
+local-mobile,accuracy,nvidia/parakeet-tdt-0.6b-v2,8.1529,B,oal-ce-gigaspeech-wer,8.9733,0.255,9.74,8.74,B-WS03-2518,"short-form (<=30 s segments), batch"
+local-mobile,accuracy,nvidia/parakeet-tdt-0.6b-v2,8.1529,B,oal-ce-librispeech-clean-wer,7.3964,0.255,1.69,1.25,B-WS03-2519,"short-form (<=30 s segments), batch"
+local-mobile,accuracy,nvidia/parakeet-tdt-0.6b-v2,8.1529,B,oal-ce-librispeech-other-wer,7.4295,0.255,3.19,2.37,B-WS03-2520,"short-form (<=30 s segments), batch"
+local-mobile,accuracy,nvidia/parakeet-tdt-0.6b-v2,8.1529,B,oal-ce-spgispeech-wer,8.9862,0.255,2.17,1.95,B-WS03-2523,"short-form (<=30 s segments), batch"
+local-mobile,accuracy,nvidia/parakeet-tdt-0.6b-v2,8.1529,B,oal-ce-tedlium3-wer,6.7456,0.255,3.38,2.28,B-WS03-2524,"short-form (<=30 s segments), batch"
+local-mobile,accuracy,nvidia/parakeet-tdt-0.6b-v2,8.1529,B,oal-ce-voxpopuli-wer,9.1429,0.255,5.95,5.44,B-WS03-2525,"short-form (<=30 s segments), batch"
+local-mobile,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,assemblyai-batch-ami-ihm-wer,7.7358,0.48,10.6,8.2,B-WS03-4074,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-mobile,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,assemblyai-batch-earnings21-wer,6.6327,0.48,9.8,6.5,B-WS03-4077,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-mobile,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,assemblyai-batch-earnings22-wer,4.2857,0.48,11.9,5.1,B-WS03-4078,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-mobile,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,assemblyai-batch-webinars-clean-wer,5.0862,0.48,11.6,5.9,B-WS03-3938,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-mobile,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,assemblyai-batch-primock57-wer,6.124,0.24,12.9,7.9,B-WS03-4080,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-mobile,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,assemblyai-batch-respiratory-consult-wer,7.0,0.24,10.0,7.0,B-WS03-4087,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-mobile,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,assemblyai-batch-numbers-conversation-wer,6.4062,0.24,6.4,4.1,B-WS03-4086,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-mobile,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,assemblyai-batch-commonvoice-clean-wer,5.3425,0.36,7.3,3.9,B-WS03-3929,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-mobile,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,assemblyai-batch-general-audio-clean-wer,6.8033,0.36,12.2,8.3,B-WS03-3934,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-mobile,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,assemblyai-batch-librispeech-clean-wer,6.8421,0.18,1.9,1.3,B-WS03-3930,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-mobile,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,assemblyai-batch-librispeech-other-wer,6.6667,0.18,3.6,2.4,B-WS03-3931,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-mobile,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,assemblyai-batch-broadcast-news-clean-wer,4.433,0.18,9.7,4.3,B-WS03-3933,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-mobile,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,assemblyai-batch-meanwhile-wer,5.9184,0.18,4.9,2.9,B-WS03-3932,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-mobile,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,assemblyai-batch-entity-names,6.5318,0.18,17.3,11.3,B-WS03-4468,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-mobile,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,assemblyai-batch-entity-organizations,5.2282,0.18,24.1,12.6,B-WS03-4469,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-mobile,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,assemblyai-batch-entity-locations,6.7708,0.18,9.6,6.5,B-WS03-4470,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-mobile,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,assemblyai-batch-entity-medical-terms,4.0278,0.18,21.6,8.7,B-WS03-4472,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-mobile,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,local-fluidaudio-m5pro-ls-clean-wer,9.3833,0.18,2.27,2.13,B-WS08-050,runtime=FluidAudio Core ML (ANE)
+local-mobile,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,local-fluidaudio-m5pro-ls-other-wer,9.2476,0.18,4.12,3.81,B-WS08-051,runtime=FluidAudio Core ML (ANE)
+local-mobile,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,local-fluidaudio-m5pro-earnings22-1h-wer,8.1818,0.48,16.5,13.5,B-WS08-055,runtime=FluidAudio Core ML (ANE); long-form
+local-mobile,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,oal-arxiv-v4-shortform-avg-wer,8.6551,0.3,6.32,5.47,B-WS03-1720,paper Table 3 entry 'NVIDIA Parakeet TDT 0.6B v3'
+local-mobile,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,oal-arxiv-v4-longform-avg-wer,6.8411,0.8,10.7,7.32,B-WS03-1839,"paper Table 5 entry 'NVIDIA Parakeet TDT 0.6B v3'; full recordings, model-specific chunking"
+local-mobile,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,oal-v1180-relay-ami-cleaned-wer,6.7814,0.48,9.01,6.11,B-WS02-119,short-form
+local-mobile,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,oal-v1180-relay-private-conversational-wer,8.7687,0.48,13.4,11.75,B-WS02-120,short-form
+local-mobile,accuracy,openai/whisper-base,6.6653,C,local-picovoice-batch-ls-clean-wer,7.6744,0.18,4.3,3.3,B-WS03-1889,batch engine 'Whisper Base'
+local-mobile,accuracy,openai/whisper-base,6.6653,C,local-picovoice-batch-ls-other-wer,5.1923,0.18,10.4,5.4,B-WS03-1890,batch engine 'Whisper Base'
+local-mobile,accuracy,openai/whisper-base,6.6653,C,local-picovoice-batch-tedlium-wer,8.5185,0.18,5.4,4.6,B-WS03-1891,batch engine 'Whisper Base'
+local-mobile,accuracy,openai/whisper-base,6.6653,C,local-picovoice-batch-cv-en-wer,5.0279,0.36,17.9,9.0,B-WS03-1892,batch engine 'Whisper Base'
+local-mobile,accuracy,openai/whisper-base,6.6653,C,local-feng-oal7-w8a8-wer,8.1446,0.1785,10.51,8.56,B-WS08-293,"simulated integer PTQ; w8-a8 RTN; per-group weights, per-tensor activations"
+local-mobile,accuracy,openai/whisper-base,6.6653,C,local-suhler-ls-clean-quanto-int8-wer,6.6863,0.1275,5.1,3.41,B-WS08-234,runtime=Transformers + Quanto dynamic int8
+local-mobile,accuracy,openai/whisper-base,6.6653,C,local-suhler-ls-other-quanto-int8-wer,7.2351,0.1275,14.72,10.65,B-WS08-235,runtime=Transformers + Quanto dynamic int8
+local-mobile,accuracy,openai/whisper-large-v3-turbo,6.7449,A,oal-arxiv-v4-shortform-avg-wer,6.986,0.3,7.83,5.47,B-WS03-1739,paper Table 3 entry 'OpenAI Whisper Large v3 Turbo'
+local-mobile,accuracy,openai/whisper-large-v3-turbo,6.7449,A,oal-arxiv-v4-longform-avg-wer,6.6545,0.8,11.0,7.32,B-WS03-1841,"paper Table 5 entry 'OpenAI Whisper Large v3 Turbo'; full recordings, model-specific chunking"
+local-mobile,accuracy,openai/whisper-medium,9.2713,C,local-picovoice-batch-ls-clean-wer,10.0,0.18,3.3,3.3,B-WS03-1879,batch engine 'Whisper Medium'
+local-mobile,accuracy,openai/whisper-medium,9.2713,C,local-picovoice-batch-ls-other-wer,8.7097,0.18,6.2,5.4,B-WS03-1880,batch engine 'Whisper Medium'
+local-mobile,accuracy,openai/whisper-medium,9.2713,C,local-picovoice-batch-tedlium-wer,10.0,0.18,4.6,4.6,B-WS03-1881,batch engine 'Whisper Medium'
+local-mobile,accuracy,openai/whisper-medium,9.2713,C,local-picovoice-batch-cv-en-wer,8.8235,0.36,10.2,9.0,B-WS03-1882,batch engine 'Whisper Medium'
+local-mobile,accuracy,openai/whisper-small,8.8198,C,local-picovoice-batch-ls-clean-wer,10.0,0.18,3.3,3.3,B-WS03-1884,batch engine 'Whisper Small'
+local-mobile,accuracy,openai/whisper-small,8.8198,C,local-picovoice-batch-ls-other-wer,7.5,0.18,7.2,5.4,B-WS03-1885,batch engine 'Whisper Small'
+local-mobile,accuracy,openai/whisper-small,8.8198,C,local-picovoice-batch-tedlium-wer,9.5833,0.18,4.8,4.6,B-WS03-1886,batch engine 'Whisper Small'
+local-mobile,accuracy,openai/whisper-small,8.8198,C,local-picovoice-batch-cv-en-wer,7.0866,0.36,12.7,9.0,B-WS03-1887,batch engine 'Whisper Small'
+local-mobile,accuracy,openai/whisper-small,8.8198,C,local-feng-oal7-w8a8-wer,10.0,0.1785,8.56,8.56,B-WS08-298,"simulated integer PTQ; w8-a8 RTN; per-group weights, per-tensor activations"
+local-mobile,accuracy,openai/whisper-small,8.8198,C,local-suhler-ls-clean-quanto-int8-wer,10.0,0.1275,3.41,3.41,B-WS08-223,runtime=Transformers + Quanto dynamic int8
+local-mobile,accuracy,openai/whisper-small,8.8198,C,local-suhler-ls-other-quanto-int8-wer,10.0,0.1275,10.65,10.65,B-WS08-224,runtime=Transformers + Quanto dynamic int8
+local-mobile,accuracy,openai/whisper-tiny,4.9155,C,local-picovoice-batch-ls-clean-wer,5.5932,0.18,5.9,3.3,B-WS03-1894,batch engine 'Whisper Tiny'
+local-mobile,accuracy,openai/whisper-tiny,4.9155,C,local-picovoice-batch-ls-other-wer,3.913,0.18,13.8,5.4,B-WS03-1895,batch engine 'Whisper Tiny'
+local-mobile,accuracy,openai/whisper-tiny,4.9155,C,local-picovoice-batch-tedlium-wer,6.9697,0.18,6.6,4.6,B-WS03-1896,batch engine 'Whisper Tiny'
+local-mobile,accuracy,openai/whisper-tiny,4.9155,C,local-picovoice-batch-cv-en-wer,3.6885,0.36,24.4,9.0,B-WS03-1897,batch engine 'Whisper Tiny'
+local-mobile,accuracy,openai/whisper-tiny,4.9155,C,local-feng-oal7-w8a8-wer,6.3928,0.1785,13.39,8.56,B-WS08-288,"simulated integer PTQ; w8-a8 RTN; per-group weights, per-tensor activations"
+local-mobile,accuracy,openai/whisper-tiny,4.9155,C,local-suhler-ls-clean-quanto-int8-wer,4.4634,0.1275,7.64,3.41,B-WS08-240,runtime=Transformers + Quanto dynamic int8
+local-mobile,accuracy,openai/whisper-tiny,4.9155,C,local-suhler-ls-other-quanto-int8-wer,4.3222,0.1275,24.64,10.65,B-WS08-241,runtime=Transformers + Quanto dynamic int8
+local-mobile,accuracy,qwen/qwen3-asr-0.6b,7.6359,C,oal-v1180-relay-ami-cleaned-wer,6.5488,0.48,9.33,6.11,B-WS02-123,short-form
+local-mobile,accuracy,qwen/qwen3-asr-0.6b,7.6359,C,oal-v1180-relay-private-conversational-wer,8.7231,0.48,13.47,11.75,B-WS02-124,short-form
+local-mobile,accuracy,thestageai/thewhisper-large-v3-turbo,9.1306,C,oal-v1180-relay-ami-cleaned-wer,8.7161,0.48,7.01,6.11,B-WS02-107,short-form
+local-mobile,accuracy,thestageai/thewhisper-large-v3-turbo,9.1306,C,oal-v1180-relay-private-conversational-wer,9.5451,0.48,12.31,11.75,B-WS02-108,short-form

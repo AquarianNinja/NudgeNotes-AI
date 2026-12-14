@@ -1,0 +1,88 @@
+{
+ "batch": "open4",
+ "kind": "open",
+ "items": [
+  {
+   "orphan_id": "hf-audio/omniasr-ctc-7b-v2",
+   "klass": "open-weight",
+   "vendor": "Meta AI (HF conversion by Hugging Face)",
+   "suggested_name": "Omnilingual ASR CTC 7B v2 (Transformers)",
+   "note": "Different size from catalog hf-audio/omniasr-ctc-300m-v2."
+  },
+  {
+   "orphan_id": "meta/omniasr_llm_7b",
+   "klass": "open-weight",
+   "vendor": "Meta AI",
+   "suggested_name": "Omnilingual ASR LLM 7B (v1)",
+   "note": "Open ASR Leaderboard snapshot 2026-03-27; id has no _v2 suffix, so v1 assumed (HF facebook/omniASR-LLM-7B, created 2025-11-27). The leaderboard paper reports v1 and v2 separately; catalog has v2 only."
+  },
+  {
+   "orphan_id": "facebook/omniasr_llm_7b",
+   "klass": "open-weight",
+   "vendor": "Meta AI",
+   "suggested_name": "Omnilingual ASR LLM 7B (v1 or v2 not stated)",
+   "note": "AfriSwitch (2026-08) cites fairseq2 card omniASR_LLM_7B; v1 vs v2 not stated, so not aliased to v2."
+  },
+  {
+   "orphan_id": "facebook/seamless-m4t-v2-large",
+   "klass": "open-weight",
+   "vendor": "Meta AI",
+   "suggested_name": "SeamlessM4T v2 Large",
+   "note": "Multitask speech translation/recognition model."
+  },
+  {
+   "orphan_id": "moondream/parakeet-redux",
+   "klass": "open-weight",
+   "vendor": "Moondream",
+   "suggested_name": "Parakeet Redux (1.58-bit)",
+   "note": "Ternary 1.58-bit version of parakeet-tdt-0.6b-v3; a different model from catalog moondream/parakeet-ultra and nvidia/parakeet-tdt-0.6b-v3."
+  },
+  {
+   "orphan_id": "openmoss-team/moss-transcribe-preview-2b",
+   "klass": "open-weight",
+   "vendor": "OpenMOSS",
+   "suggested_name": "MOSS-Transcribe Preview 2B",
+   "note": "HF OpenMOSS-Team/MOSS-Transcribe-preview-2B; different model from catalog moss-transcribe-diarize (0.9B)."
+  },
+  {
+   "orphan_id": "soundsgoodai/zipformer-transducer-xl-290m",
+   "klass": "open-weight",
+   "vendor": "SoundsGood AI",
+   "suggested_name": "Zipformer Transducer XL 290M"
+  },
+  {
+   "orphan_id": "soundsgoodai/zipformer-cr-ctc-transducer-xl-290m",
+   "klass": "open-weight",
+   "vendor": "SoundsGood AI",
+   "suggested_name": "Zipformer CR-CTC Transducer XL 290M"
+  },
+  {
+   "orphan_id": "k2-fsa/zipformer-streaming-(qualcomm/zipformer)",
+   "klass": "open-weight",
+   "vendor": "k2-fsa (Qualcomm AI Hub build)",
+   "suggested_name": "Streaming Zipformer (Qualcomm AI Hub)",
+   "note": "Suggested id qualcomm/zipformer (HF repo exists); upstream k2-fsa checkpoint not checked."
+  },
+  {
+   "orphan_id": "fluidinference/paraformer-large-zh-coreml",
+   "klass": "open-weight",
+   "vendor": "Alibaba FunASR (CoreML by FluidInference)",
+   "suggested_name": "Paraformer-large zh (CoreML)",
+   "note": "Conversion of ModelScope iic/speech_paraformer-large_asr_nat-zh-cn-16k-common-vocab8404-pytorch (WS08 audit); no catalog record for the upstream."
+  },
+  {
+   "orphan_id": "fluidinference/phonon-2-coreml",
+   "klass": "open-weight",
+   "vendor": "Fermion Research (CoreML by FluidInference)",
+   "suggested_name": "Phonon-2 (CoreML)",
+   "note": "Base model FermionResearch/Phonon-2 (itself from parakeet-tdt-0.6b-v3); suggest a record under fermionresearch/phonon-2."
+  },
+  {
+   "orphan_id": "fluidinference/parakeet-realtime-eou-120m-coreml",
+   "klass": "open-weight",
+   "vendor": "NVIDIA (CoreML by FluidInference)",
+   "suggested_name": "Parakeet Realtime EOU 120M v1 (CoreML)",
+   "note": "Base model nvidia/parakeet_realtime_eou_120m-v1; suggest a record under the upstream id."
+  }
+ ]
+}

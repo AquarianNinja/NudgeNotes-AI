@@ -1,0 +1,4 @@
+model_id,value,tier,evidence,note
+google/chirp_2,0,C,S-WS01A-101;S-WS05-046,Chirp 2 page (updated 2026-12-10): Diarization 'Not supported'. The V2 diarization page (updated 2026-12-10): 'The V2 StreamingRecognize method doesn't support speaker diarization and returns an INVALID_ARGUMENT error if you set diarization_config.'
+google/chirp_3,0,C,S-WS05-047;S-WS05-046,Chirp 3 page (updated 2026-12-03): diarization in Recognize and BatchRecognize 'but not in StreamingRecognize'. V2 diarization page: StreamingRecognize returns INVALID_ARGUMENT if diarization_config is set. No streaming speaker labels.
+google/android-speechrecognizer,0,C,S-WS02-070;S-WS13TABT10-016,"No speaker labels: results carry text, confidence scores, alternatives and RecognitionPart items (raw/formatted text, timestamp, confidence) with no speaker field (API references updated 2026-12-04)."

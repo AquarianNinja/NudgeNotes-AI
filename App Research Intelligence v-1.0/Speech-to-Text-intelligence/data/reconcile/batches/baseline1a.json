@@ -1,0 +1,94 @@
+{
+ "batch": "baseline1a",
+ "kind": "baseline",
+ "items": [
+  {
+   "orphan_id": "facebook/wav2vec2-large-960h-lv60-self",
+   "klass": "academic-baseline",
+   "vendor": "Meta AI (FAIR)",
+   "suggested_name": "wav2vec 2.0 Large LV-60 self-training, 960h fine-tune"
+  },
+  {
+   "orphan_id": "facebook/data2vec-audio-base-960h",
+   "klass": "academic-baseline",
+   "vendor": "Meta AI (FAIR)",
+   "suggested_name": "data2vec Audio Base 960h"
+  },
+  {
+   "orphan_id": "facebook/data2vec-audio-large-960h",
+   "klass": "academic-baseline",
+   "vendor": "Meta AI (FAIR)",
+   "suggested_name": "data2vec Audio Large 960h"
+  },
+  {
+   "orphan_id": "facebook/hubert-large-ls960-ft",
+   "klass": "academic-baseline",
+   "vendor": "Meta AI (FAIR)",
+   "suggested_name": "HuBERT Large LS-960 fine-tune"
+  },
+  {
+   "orphan_id": "facebook/hubert-xlarge-ls960-ft",
+   "klass": "academic-baseline",
+   "vendor": "Meta AI (FAIR)",
+   "suggested_name": "HuBERT XLarge LS-960 fine-tune"
+  },
+  {
+   "orphan_id": "facebook/wav2vec2-base-960h",
+   "klass": "academic-baseline",
+   "vendor": "Meta AI (FAIR)",
+   "suggested_name": "wav2vec 2.0 Base 960h"
+  },
+  {
+   "orphan_id": "facebook/wav2vec2-conformer-rel-pos-large-960h-ft",
+   "klass": "academic-baseline",
+   "vendor": "Meta AI (FAIR)",
+   "suggested_name": "wav2vec 2.0 Conformer (rel-pos) Large 960h"
+  },
+  {
+   "orphan_id": "facebook/wav2vec2-conformer-rope-large-960h-ft",
+   "klass": "academic-baseline",
+   "vendor": "Meta AI (FAIR)",
+   "suggested_name": "wav2vec 2.0 Conformer (RoPE) Large 960h"
+  },
+  {
+   "orphan_id": "facebook/wav2vec2-large-960h",
+   "klass": "academic-baseline",
+   "vendor": "Meta AI (FAIR)",
+   "suggested_name": "wav2vec 2.0 Large 960h"
+  },
+  {
+   "orphan_id": "facebook/wav2vec2-large-robust-ft-libri-960h",
+   "klass": "academic-baseline",
+   "vendor": "Meta AI (FAIR)",
+   "suggested_name": "wav2vec 2.0 Large Robust, LibriSpeech 960h fine-tune"
+  },
+  {
+   "orphan_id": "facebook/mms-1b-fl102",
+   "klass": "academic-baseline",
+   "vendor": "Meta AI (FAIR)",
+   "suggested_name": "MMS-1B FLEURS-102 fine-tune",
+   "note": "wav2vec2-based MMS fine-tune on FLEURS-102 (CC-BY-NC-4.0); a different fine-tune from catalog facebook/mms-1b-all."
+  },
+  {
+   "orphan_id": "facebook/wav2vec2",
+   "klass": "academic-baseline",
+   "vendor": "Meta AI (FAIR)",
+   "suggested_name": "wav2vec 2.0 (checkpoint not stated)",
+   "note": "Family label (EdAcc paper)."
+  },
+  {
+   "orphan_id": "facebook/wav2vec2-(variant-per-paper)",
+   "klass": "academic-baseline",
+   "vendor": "Meta AI (FAIR)",
+   "suggested_name": "wav2vec 2.0 (variant not stated)",
+   "note": "Family label (Huo et al.)."
+  },
+  {
+   "orphan_id": "facebook/wav2vec2-large",
+   "klass": "academic-baseline",
+   "vendor": "Meta AI (FAIR)",
+   "suggested_name": "wav2vec 2.0 Large (fine-tune not stated)",
+   "note": "Svarah paper (AI4Bharat, 2023)."
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+multi-qwen-fa-raw-en-aas,qwen/qwen3-forcedaligner-0.6b,True,37.5,37.5,10.0,10.0,1,B-WS06-355,ground-truth text,C,B-WS06-355
+multi-qwen-fa-raw-en-aas,m-bain/whisperx,True,92.1,37.5,4.0717,5.0,1,B-WS06-356,ground-truth text,C,B-WS06-356
+multi-qwen-fa-raw-en-aas,nvidia/nemo-forced-aligner,True,107.5,37.5,3.4884,0.0,1,B-WS06-357,ground-truth text,C,B-WS06-357

@@ -1,0 +1,42 @@
+label,model_id,group,"Mean final latency after end of speech, ms (log)","Streaming AA-WER (%, log) — lower is better",pareto_optimal,benchmark_ids
+Zoom Scribe V2.1 Pro Live,zoom/zoom-scribe-en-pro-v2.1,proprietary API,660.1,2.44,yes,B-WS03-534;B-WS03-542
+MAI-Transcribe-2-Streaming,microsoft/mai-transcribe-2-streaming,proprietary API,127.6,2.514,yes,B-WS03-552;B-WS03-560
+Gemini Transcribe Live 1,google/gemini-transcribe-live-1,proprietary API,329.6,2.579,dominated,B-WS03-570;B-WS03-578
+ElevenLabs Scribe v3 Live,elevenlabs/scribe_v3_live,proprietary API,81.2,2.862,yes,B-WS03-606;B-WS03-614
+"Rumble-2 Realtime, Reson8",reson8/rumble-2,proprietary API,131.1,2.891,dominated,B-WS03-624;B-WS03-632
+Muse Voice Transcribe,meta/muse-voice-transcribe-1.0,proprietary API,163.1,3.062,dominated,B-WS03-642;B-WS03-650
+Cartesia Ink Preview (semantic endpoints),cartesia/ink-preview,proprietary API,426.6,3.213,dominated,B-WS03-696;B-WS03-704
+AssemblyAI-STT-3.7-Realtime-Agent,assemblyai/assemblyai-stt-3-7-realtime-agent,proprietary API,101.3,3.221,dominated,B-WS03-732;B-WS03-740
+"Resonant-1 Realtime, Reson8",reson8/resonant-1,proprietary API,278.2,3.221,dominated,B-WS03-714;B-WS03-722
+Cartesia Ink-2 (semantic endpoints),cartesia/ink-2,proprietary API,430.6,3.361,dominated,B-WS03-768;B-WS03-776
+Voxtral Mini Transcribe Realtime 3 480ms,mistralai/voxtral-mini-transcribe-realtime-3-0,proprietary API,754.6,3.569,dominated,B-WS03-804;B-WS03-812
+ElevenLabs Scribe v2 Realtime,elevenlabs/scribe_v2_realtime,proprietary API,141.2,3.595,dominated,B-WS03-840;B-WS03-848
+Qwen3 ASR Flash Realtime,alibaba/qwen3-asr-flash-realtime,proprietary API,402.6,3.758,dominated,B-WS03-858;B-WS03-866
+Zoom Scribe Live,zoom/zoom-scribe-en,proprietary API,205.1,3.797,dominated,B-WS03-876;B-WS03-884
+Universal-3.6 Pro Realtime - Max Accuracy,assemblyai/universal-3-6-pro,proprietary API,197.0,3.853,dominated,B-WS03-894;B-WS03-902
+"GPT Live Transcribe, OpenAI",openai/gpt-live-transcribe,proprietary API,812.2,3.918,dominated,B-WS03-912;B-WS03-920
+Alebex STT,alebex/alebex-stt-realtime,proprietary API,742.0,3.963,dominated,B-WS03-930;B-WS03-938
+Gemini 3.5 Transcribe Live,google/gemini-3.5-transcribe,proprietary API,395.3,3.998,dominated,B-WS03-948;B-WS03-956
+AssemblyAI U3.5 Realtime Pro - Max Accuracy,assemblyai/universal-3-5-pro,proprietary API,201.8,4.03,dominated,B-WS03-984;B-WS03-992
+AssemblyAI U3 Realtime Pro,assemblyai/u3-rt-pro,proprietary API,453.1,4.131,dominated,B-WS03-1002;B-WS03-1010
+Speechmatics Agent STT Linden 1,speechmatics/linden-1,proprietary API,156.6,4.422,dominated,B-WS03-1038;B-WS03-1046
+Voxtral Mini Transcribe Realtime,mistralai/voxtral-mini-4b-realtime-2602,open-weight (hosted),671.2,4.482,dominated,B-WS03-1056;B-WS03-1064
+Soniox v4 Real-Time,soniox/stt-rt-v4,proprietary API,62.0,4.491,yes,B-WS03-1074;B-WS03-1082
+Soniox v5 Real-Time,soniox/stt-rt-v5,proprietary API,54.0,4.497,yes,B-WS03-1092;B-WS03-1100
+Soniox v6 Real-Time,soniox/stt-rt-v6,proprietary API,79.9,4.568,dominated,B-WS03-1110;B-WS03-1118
+Yoob ASR Turbo v1 Streaming,yoob/yoob-asr-turbo-v1,proprietary API,360.8,4.648,dominated,B-WS03-1128;B-WS03-1136
+Modulate STT Streaming English,modulate/velma-2-stt-streaming-english-v2,proprietary API,621.2,4.772,dominated,B-WS03-1146;B-WS03-1154
+"Chirp 3 Streaming, Google",google/chirp_3,proprietary API,1275.6,4.8,dominated,B-WS03-1164;B-WS03-1172
+OpenAI GPT Realtime Whisper,openai/gpt-realtime-whisper,proprietary API,687.8,4.885,dominated,B-WS03-1182;B-WS03-1190
+Smallest Pulse realtime,smallest/pulse,proprietary API,132.2,4.978,dominated,B-WS03-1200;B-WS03-1208
+Amazon Transcribe Streaming,amazon/transcribe,proprietary API,488.1,5.102,dominated,B-WS03-1218;B-WS03-1226
+Azure STT Real-time Transcription,microsoft/azure-transcribe,proprietary API,624.9,5.248,dominated,B-WS03-1236;B-WS03-1244
+"StepAudio 2.5 ASR Stream, StepFun",stepfun/stepaudio-2.5-asr,proprietary API,285.3,6.337,dominated,B-WS03-1308;B-WS03-1316
+Gradium STT Realtime,gradium/default,proprietary API,299.9,7.506,dominated,B-WS03-1362;B-WS03-1370
+Gladia Solaria 1 Realtime,gladia/solaria-1,proprietary API,1522.9,7.821,dominated,B-WS03-1398;B-WS03-1406
+Conv 2.0 Streaming,lokutor/conv-2.0,proprietary API,563.5,8.014,dominated,B-WS03-1416;B-WS03-1424
+Speechmatics Realtime Enhanced,speechmatics/enhanced,proprietary API,317.0,8.049,dominated,B-WS03-1434;B-WS03-1442
+Universal Streaming English,assemblyai/universal-streaming-english,proprietary API,34.1,8.178,yes,B-WS03-1452;B-WS03-1460
+Nemotron 3 ASR 80ms,nvidia/nemotron-speech-streaming-en-0.6b,open-weight (hosted),73.0,8.38,dominated,B-WS03-1470;B-WS03-1478
+RevAI Streaming,rev/reverb,proprietary API,697.4,10.136,dominated,B-WS03-1488;B-WS03-1496
+Rhythm Realtime,sprag/rhythm,proprietary API,76.8,13.051,dominated,B-WS03-1506;B-WS03-1514

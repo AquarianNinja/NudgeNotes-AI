@@ -1,0 +1,48 @@
+{
+ "batch": "cloud3b",
+ "kind": "cloud",
+ "items": [
+  {
+   "orphan_id": "zoom/zoom-scribe-en-pro",
+   "klass": "cloud-api",
+   "vendor": "Zoom",
+   "suggested_name": "Zoom Scribe Pro (English)",
+   "note": "AA hostApiId=zoom-scribe-en-pro (AA display 'Zoom Scribe V2 Pro') and Pipecat (2026-11); unversioned id, may not equal v2.1."
+  },
+  {
+   "orphan_id": "zoom/scribe-live",
+   "klass": "cloud-api",
+   "vendor": "Zoom",
+   "suggested_name": "Zoom Scribe Live (streaming)",
+   "note": "AA hostApiId=scribe-live; Live is Zoom Scribe's WebSocket mode; underlying model id not stated."
+  },
+  {
+   "orphan_id": "zoom/scribe",
+   "klass": "cloud-api",
+   "vendor": "Zoom",
+   "suggested_name": "Zoom Scribe (Coval streaming id)",
+   "note": "Coval id 'scribe' (streaming); version not shown."
+  },
+  {
+   "orphan_id": "zoom/zoom-scribe-en",
+   "klass": "cloud-api",
+   "vendor": "Zoom",
+   "suggested_name": "Zoom Scribe (English)",
+   "note": "Pipecat benchmark 2026-11; documented id zoom-scribe-en."
+  },
+  {
+   "orphan_id": "zoom/zoom-scribe-multilingual",
+   "klass": "cloud-api",
+   "vendor": "Zoom",
+   "suggested_name": "Zoom Scribe Multilingual",
+   "note": "Pipecat benchmark 2026-11; documented id zoom-scribe-multilingual."
+  },
+  {
+   "orphan_id": "zoom/scribe_v1",
+   "klass": "cloud-api",
+   "vendor": "Zoom",
+   "suggested_name": "Zoom Scribe v1",
+   "note": "HF Open ASR Leaderboard snapshot 2026-03-27 (superseded dataset mix)."
+  }
+ ]
+}

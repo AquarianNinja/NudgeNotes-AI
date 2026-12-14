@@ -1,0 +1,71 @@
+{
+ "run_id": "wf_12e87778-ca3",
+ "args": {
+  "root": "c:\\GitHub Repos\\NudgeNotes-AI\\research\\stt-intelligence",
+  "date": "2026-12-13",
+  "families": [
+   {
+    "key": "aa",
+    "evaluators": "^Artificial Analysis$",
+    "scope": "Artificial Analysis (independent leaderboard; batch, streaming and diarization indices, per-dataset rows, speed and price rows).",
+    "guidance": "Use per-dataset components (AA-AgentTalk, Earnings22-Cleaned-AA, VoxPopuli-Cleaned-AA) for batch WER (wer-batch), the streaming per-dataset final WER (wer-stream), partial WER (wer-partial, weight_multiplier 0.5), final and first-partial latency (latency-stream-cloud; two groups, the final-transcript one feeds the latency criterion — tag first-partial as chart-only unless the board-criteria file wires it), the 10-minute speed test (speed-cloud, direction higher), and the diarization sets (WDER / cpWER by speaker band and NOTSOFAR-1; diar-quality-batch; AA-Diarization proprietary held-out). Do NOT tag the composite indices (AA-WER Index, Streaming Index) for scoring — you may tag them chart-only. Price rows belong to tables, not groups (chart-only at most). Multiple hosts of the same open-weight model: route_policy median. AA batch rows with 'diarization on' are a different configuration from plain batch WER."
+   },
+   {
+    "key": "oal",
+    "evaluators": "Open ASR Leaderboard|hf-audio|HF Community Evals|^OAL|Hugging Face Open ASR|Hugging Face leaderboard|\\(card, citing OAL\\)|relayed|as cited by",
+    "scope": "Hugging Face Open ASR Leaderboard in all its variants (community-eval JSON, arXiv v4 snapshots, relays in model cards).",
+    "guidance": "One group per dataset (AMI, Earnings22, GigaSpeech, LibriSpeech clean/other, SPGISpeech, TED-LIUM, VoxPopuli) for WER with the leaderboard normaliser of one era (the English normaliser changed on 2026-06-24: keep pre- and post-change rows in separate groups, or exclude one era, and say which); RTFx rows are speed-local-gpu (check the hardware column — A100 vs other GPUs differ; one group per hardware class). Do not tag the 'mean WER' rows for scoring (components exist). Rows relayed in vendor cards are vendor-supplied: keep them out of independent groups unless the leaderboard itself published them; if you keep them, a separate group with tier C inheritance."
+   },
+   {
+    "key": "stress",
+    "evaluators": "Coval|WildASR|Pipecat|HALAS|Cekura|Lebryk|Chondhekar|Koenecke|Zolkepli|Aparin|Ginjala|Bain et al|Silero|Kyutai|FFASR|Mistral AI \\(vendor\\) Voxtral Realtime",
+    "scope": "Streaming/voice-agent benchmarks and robustness stress tests: Coval (stt-v3 spontaneous turns, WildASR perturbations, latency probes), WildASR authors, Pipecat stt-benchmark, HALAS and other hallucination studies, Silero VAD/noise evidence, Kyutai/Voxtral Realtime papers.",
+    "guidance": "Coval stt-v3 and Pipecat semantic WER are conversational turns (level 2, wer-stream if the products were streamed, else wer-batch — read the reports). WildASR clean/clipping/farfield/noisegap/phonecodec/accent → tags noise-robust/farfield/telephony/accent by what the perturbation is (the clean split is a control: tag chart-only). Latency groups: Coval/Pipecat final-latency p50 (and p95 as separate groups) → latency-stream-cloud; first-partial → chart-only. Hallucination/looping rates → hallucination (direction lower). robust-stream = stability of streaming accuracy under stress."
+   },
+   {
+    "key": "diar",
+    "evaluators": "DER|JER|WDER|cpWER|tcpWER|speaker|pyannoteAI|ETH Zurich|BUT|Fano|3D-Speaker|Senko|diarizers|FluidAudio|Westlake|Univ. Arizona|STCON|NTT|USTC|SpeechBrain \\(self|MLC-SLM|Challenge organisers|CHiME-8|Cornell|Indic DiarBench|Microsoft Research|Rev \\(self|Google \\(self|NVIDIA \\(developer-reported\\)|NVIDIA \\(third-party|Argmax OpenBench|OpenMOSS|MOSI|Narayanan",
+    "scope": "Speaker diarization and speaker-attributed ASR evidence from every evaluator EXCEPT Artificial Analysis and AssemblyAI* (those have their own curators): pyannoteAI, ETH Zurich, BUT, OpenBench, FluidAudio, NVIDIA, Microsoft, Picovoice DER/JER, MLC-SLM/CHiME challenges, Indic DiarBench, etc. Apply the evaluator regex to the rows' metrics (DER, JER, WDER, cpWER, tcpWER, tcpMER, cpCER, speaker-count metrics) — rows of those evaluators with plain WER belong to other curators and you must not select them (add a metric clause).",
+    "guidance": "Groups need identical dataset, collar (0 vs 0.25 s), overlap scoring (skip or include overlap regions), and streaming/offline mode. Offline DER → diar-quality-batch; streaming DER → diar-quality-stream; overlap-specific rows → diar-overlap; speaker-count accuracy/MAE → diar-speakercount. Self-reported vendor numbers on the vendor's own benchmark (tier C) only with same-harness peers. Meeting-like datasets (AMI SDM, NOTSOFAR, AliMeeting, AISHELL-4, CHiME-6) are level 1; telephone (CALLHOME, DIHARD phone) level 2."
+   },
+   {
+    "key": "assemblyai",
+    "evaluators": "AssemblyAI",
+    "scope": "All AssemblyAI evaluator labels: the research/vendor self-benchmark (batch + streaming WER/CER, cpWER/DER tables, entity error, non-speech hallucination) and competitor runs.",
+    "guidance": "This is a vendor-run harness (tier C): only group rows measured in the same table/run with the same normaliser; do not mix with independent evaluators. The rows contain run dates; models are re-run over months — keep tables from different runs in separate groups when conditions differ. Provide groups for batch WER by dataset family, streaming WER, entity error (technical vocabulary; tag wer-batch weight_multiplier 0.5 or accent as appropriate — or chart-only if no board criterion fits), non-speech hallucination (hallucination), DER/cpWER by speaker band (diar-quality-batch / diar-quality-stream). Check that a vendor's own product rows are not systematically the only 'best' in groups where peers are absent (min_models guards this)."
+   },
+   {
+    "key": "multi",
+    "evaluators": "Sarvam|AI4Bharat|Intron|AfriSpeech|AfriSwitch|HiKE|EdAcc|CS-Dialogue|CS-FLEURS|Qwen|StepFun|FunAudioLLM|Z\\.ai|FireRed|Svarah|Huo|CAFE|Perle|Okocha|Islam|CNTXT|Dataocean|Shah et al|Mishra|Yang et al|Dissen|Narayanan|Chen et al|Moondream|ai-sage|Alibaba Qwen|Model author|Zolkepli \\(Scicom\\)",
+    "scope": "Multilingual, accented and code-switching evidence (WS07 plus vendor language reports): Indic, African, Mandarin-English CS, Korean HiKE, Arabic, Russian etc.",
+    "guidance": "Group by (dataset, language/subset, metric WER vs CER vs MER, normaliser). A language-specific group needs ≥3 catalogued models; otherwise it cannot contribute (leave it, it will be reported as thin). Tags: multilingual (non-English or multi-language WER/CER), code-switching (MER/CER on code-switched sets), accent (accented English: Svarah, EdAcc, AfriSpeech). Vendor-run reports (Qwen, StepFun, FunAudio etc., tier C) only with same-report peers. Level 3 for these sets (level 1/2 if the set is a conversational meeting corpus)."
+   },
+   {
+    "key": "local",
+    "evaluators": "Picovoice|FluidInference|FluidAudio in|Banfic|SYSTRAN|ggml|istupakov|onnx-asr|Chakravarty|Qualcomm|Feng et al|Andreyev|hler et al|VoxNexus|k2-fsa|Alpha Cephei|Desh Raj|m-bain|Vaibhavs10|litert|Baseten|Groq|^Meta$|TEN-framework|Rong et al|Cohere Labs|Smallest|NVIDIA \\(card\\)|NVIDIA \\(vendor\\)|^NVIDIA$|NVIDIA \\(NeMo|NVIDIA \\(repo|Argmax \\(vendor|Microsoft$|Google DeepMind|Moonshine|OpenAI|Gladia|Together|Cloudflare|ElevenLabs|Mistral AI \\(card|Mistral AI \\(vendor\\)$|Kyutai \\(vendor|Dubey|Qwen \\(vendor\\)|Alibaba 3D|Lemonfox|fal\\.ai|OVHcloud|Azure",
+    "scope": "On-device / runtime / hardware evidence and vendor-card evidence for local models: speed (RTFx/RTF), latency, RAM/disk, energy, on-device WER of quantised builds, model-card WER relays.",
+    "guidance": "Speed: one group per hardware class (speed-local-gpu / speed-local-cpu / speed-local-apple / speed-local-mobile): convert RTF (lower better) and RTFx (higher better) to a single direction ONLY by keeping them in separate groups (do not invert numbers). Encoder-only latency and per-token latency are not end-to-end speed: use chart-only. wer-ondevice: WER of the quantised/runtime build measured by the same harness for ≥3 models (Picovoice, Argmax, FluidInference, Banfic...). Energy → energy-local. RAM/disk rows feed the footprint rubric from the catalogue, not groups (chart-only). Price rows (Groq, Together, Cloudflare, OVHcloud, Lemonfox, fal.ai, ElevenLabs/Azure price pages) are NOT groups — skip them. Vendor-card WER (tier C) only in groups where the same card publishes every compared model."
+   }
+  ],
+  "reviewSlices": [
+   {
+    "key": "A",
+    "files": [
+     "aa.json",
+     "oal.json",
+     "stress.json"
+    ]
+   },
+   {
+    "key": "B",
+    "files": [
+     "diar.json",
+     "assemblyai.json",
+     "multi.json",
+     "local.json",
+     "zz-coverage.json"
+    ]
+   }
+  ]
+ }
+}

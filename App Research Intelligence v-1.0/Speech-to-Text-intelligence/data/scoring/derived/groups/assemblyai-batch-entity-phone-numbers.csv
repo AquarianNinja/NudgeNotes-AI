@@ -1,0 +1,13 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+assemblyai-batch-entity-phone-numbers,google/gemini-3.5-transcribe,True,10.2,10.2,10.0,10.0,1,B-WS03-4331,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4331
+assemblyai-batch-entity-phone-numbers,openai/gpt-4o-transcribe,True,12.9,10.2,7.907,9.0909,1,B-WS03-4427,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4427
+assemblyai-batch-entity-phone-numbers,soniox/stt-async-v5,True,12.9,10.2,7.907,8.1818,1,B-WS03-4355,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4355
+assemblyai-batch-entity-phone-numbers,microsoft/azure-transcribe,True,13.1,10.2,7.7863,7.2727,1,B-WS03-4451,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4451
+assemblyai-batch-entity-phone-numbers,assemblyai/universal-3-5-pro,True,13.4,10.2,7.6119,6.3636,1,B-WS03-4343,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4343
+assemblyai-batch-entity-phone-numbers,mistralai/voxtral-mini-2602,True,14.0,10.2,7.2857,5.4545,1,B-WS03-4379,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4379
+assemblyai-batch-entity-phone-numbers,amazon/transcribe,True,14.4,10.2,7.0833,4.5455,1,B-WS03-4367,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4367
+assemblyai-batch-entity-phone-numbers,coherelabs/cohere-transcribe-03-2026,True,14.7,10.2,6.9388,3.6364,1,B-WS03-4391,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4391
+assemblyai-batch-entity-phone-numbers,gladia/solaria-1,True,17.3,10.2,5.896,2.7273,1,B-WS03-4403,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4403
+assemblyai-batch-entity-phone-numbers,speechmatics/enhanced,True,19.6,10.2,5.2041,1.8182,1,B-WS03-4439,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4439
+assemblyai-batch-entity-phone-numbers,nvidia/parakeet-tdt-0.6b-v3,True,20.6,10.2,4.9515,0.9091,1,B-WS03-4475,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4475
+assemblyai-batch-entity-phone-numbers,elevenlabs/scribe_v2,True,47.2,10.2,2.161,0.0,1,B-WS03-4463,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4463

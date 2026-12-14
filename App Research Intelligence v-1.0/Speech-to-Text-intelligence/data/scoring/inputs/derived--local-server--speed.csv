@@ -1,0 +1,30 @@
+board,model_id,criterion,score,tier,evidence,rationale
+local-server,coherelabs/cohere-transcribe-03-2026,speed,6.9701,B,B-WS03-1702;B-WS03-1838;B-WS03-1770;B-WS02-093,"log2 over 4 group(s): oal-arxiv-v4-shortform-rtfx-a100=525 (best 6400) s=6.39, oal-arxiv-v4-longform-rtfx-a100=418 (best 4383) s=6.61, oal-arxiv-v4-multilingual-rtfx-a100=491 (best 1720) s=8.19, oal-v1180-relay-rtfx-h200=924 (best 21435) s=5.46"
+local-server,distil-whisper/distil-large-v3.5,speed,5.1404,A,B-WS03-1734;B-WS03-1848,"log2 over 2 group(s): oal-arxiv-v4-shortform-rtfx-a100=202 (best 6400) s=5.01, oal-arxiv-v4-longform-rtfx-a100=156 (best 4383) s=5.19"
+local-server,hf-audio/omniasr-ctc-7b-v2,speed,6.5279,A,B-WS03-1832,log2 over 1 group(s): oal-arxiv-v4-multilingual-rtfx-a100=155 (best 1720) s=6.53
+local-server,hf-audio/omniasr-llm-7b-v2,speed,3.572,A,B-WS03-1742;B-WS03-1783,"log2 over 2 group(s): oal-arxiv-v4-shortform-rtfx-a100=66 (best 6400) s=3.40, oal-arxiv-v4-multilingual-rtfx-a100=21.2 (best 1720) s=3.66"
+local-server,ibm-granite/granite-4.0-1b-speech,speed,5.4854,A,B-WS03-1705,log2 over 1 group(s): oal-arxiv-v4-shortform-rtfx-a100=280 (best 6400) s=5.49
+local-server,ibm-granite/granite-speech-3.3-2b,speed,5.4383,A,B-WS03-1714,log2 over 1 group(s): oal-arxiv-v4-shortform-rtfx-a100=271 (best 6400) s=5.44
+local-server,ibm-granite/granite-speech-3.3-8b,speed,4.5361,A,B-WS03-1709,log2 over 1 group(s): oal-arxiv-v4-shortform-rtfx-a100=145 (best 6400) s=4.54
+local-server,ibm-granite/granite-speech-5.0-470m-turboctc,speed,10.0,C,B-WS02-129,log2 over 1 group(s): oal-v1180-relay-rtfx-h200=21435 (best 21435) s=10.00
+local-server,ishiki-labs/ishiki-asr-1.0,speed,3.7467,C,B-WS02-081,log2 over 1 group(s): oal-v1180-relay-rtfx-h200=281 (best 21435) s=3.75
+local-server,meta/omniasr_llm_7b,speed,3.6981,A,B-WS03-1804,log2 over 1 group(s): oal-arxiv-v4-multilingual-rtfx-a100=21.8 (best 1720) s=3.70
+local-server,microsoft/phi-4-multimodal-instruct,speed,5.2255,A,B-WS03-1716;B-WS03-1790,"log2 over 2 group(s): oal-arxiv-v4-shortform-rtfx-a100=151 (best 6400) s=4.59, oal-arxiv-v4-multilingual-rtfx-a100=78.2 (best 1720) s=5.54"
+local-server,mistralai/voxtral-small-24b-2507,speed,3.8234,B,B-WS03-1726;B-WS03-1763;B-WS02-097,"log2 over 3 group(s): oal-arxiv-v4-shortform-rtfx-a100=54.1 (best 6400) s=3.11, oal-arxiv-v4-multilingual-rtfx-a100=42 (best 1720) s=4.64, oal-v1180-relay-rtfx-h200=101 (best 21435) s=2.27"
+local-server,moondream/parakeet-ultra,speed,5.8387,C,B-WS02-113,log2 over 1 group(s): oal-v1180-relay-rtfx-h200=1198 (best 21435) s=5.84
+local-server,musci-research/musci-asr-qwen-1019-hf,speed,5.2104,C,B-WS02-174,log2 over 1 group(s): oal-v1180-relay-rtfx-h200=775 (best 21435) s=5.21
+local-server,nvidia/canary-1b-v2,speed,8.0084,A,B-WS03-1732;B-WS03-1797,"log2 over 2 group(s): oal-arxiv-v4-shortform-rtfx-a100=749 (best 6400) s=6.90, oal-arxiv-v4-multilingual-rtfx-a100=634 (best 1720) s=8.56"
+local-server,nvidia/canary-qwen-2.5b,speed,3.0437,A,B-WS03-1707;B-WS03-1844,"log2 over 2 group(s): oal-arxiv-v4-shortform-rtfx-a100=418 (best 6400) s=6.06, oal-arxiv-v4-longform-rtfx-a100=16.1 (best 4383) s=1.91"
+local-server,nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b,speed,4.498,C,B-WS02-085,log2 over 1 group(s): oal-v1180-relay-rtfx-h200=473 (best 21435) s=4.50
+local-server,nvidia/parakeet-ctc-0.6b,speed,10.0,B,B-WS01C-036;B-WS03-1853,"log2 over 2 group(s): local-nvidia-nim-h100-32streams-rtfx=3707.4 (best 3707.4) s=10.00, oal-arxiv-v4-longform-rtfx-a100=4383 (best 4383) s=10.00"
+local-server,nvidia/parakeet-ctc-1.1b,speed,9.1908,A,B-WS03-1736;B-WS03-1850,"log2 over 2 group(s): oal-arxiv-v4-shortform-rtfx-a100=2730 (best 6400) s=8.77, oal-arxiv-v4-longform-rtfx-a100=2790 (best 4383) s=9.35"
+local-server,nvidia/parakeet-tdt-0.6b-v2,speed,9.0832,A,B-WS03-1718,log2 over 1 group(s): oal-arxiv-v4-shortform-rtfx-a100=3390 (best 6400) s=9.08
+local-server,nvidia/parakeet-tdt-0.6b-v3,speed,8.8867,B,B-WS03-1721;B-WS03-1840;B-WS03-1818;B-WS02-121,"log2 over 4 group(s): oal-arxiv-v4-shortform-rtfx-a100=3330 (best 6400) s=9.06, oal-arxiv-v4-longform-rtfx-a100=1000 (best 4383) s=7.87, oal-arxiv-v4-multilingual-rtfx-a100=1720 (best 1720) s=10.00, oal-v1180-relay-rtfx-h200=14320 (best 21435) s=9.42"
+local-server,nvidia/stt_en_fastconformer_ctc_large,speed,10.0,A,B-WS03-1744,log2 over 1 group(s): oal-arxiv-v4-shortform-rtfx-a100=6400 (best 6400) s=10.00
+local-server,nyralabs/crisperwhisper,speed,3.7502,A,B-WS03-1728,log2 over 1 group(s): oal-arxiv-v4-shortform-rtfx-a100=84.1 (best 6400) s=3.75
+local-server,openai/whisper-large-v3,speed,4.9532,B,B-WS01C-032;B-WS03-1738;B-WS03-1846;B-WS03-1811;B-WS02-101,"log2 over 5 group(s): local-nvidia-nim-h100-32streams-rtfx=370 (best 3707.4) s=6.68, oal-arxiv-v4-shortform-rtfx-a100=146 (best 6400) s=4.55, oal-arxiv-v4-longform-rtfx-a100=68.6 (best 4383) s=4.00, oal-arxiv-v4-multilingual-rtfx-a100=111 (best 1720) s=6.05, oal-v1180-relay-rtfx-h200=471 (best 21435) s=4.49"
+local-server,openai/whisper-large-v3-turbo,speed,5.0813,A,B-WS03-1740;B-WS03-1842,"log2 over 2 group(s): oal-arxiv-v4-shortform-rtfx-a100=200 (best 6400) s=5.00, oal-arxiv-v4-longform-rtfx-a100=148 (best 4383) s=5.11"
+local-server,qwen/qwen3-asr-0.6b,speed,5.1631,C,B-WS02-125,log2 over 1 group(s): oal-v1180-relay-rtfx-h200=750 (best 21435) s=5.16
+local-server,qwen/qwen3-asr-1.7b,speed,5.5282,B,B-WS03-1711;B-WS03-1825;B-WS02-089,"log2 over 3 group(s): oal-arxiv-v4-shortform-rtfx-a100=148 (best 6400) s=4.57, oal-arxiv-v4-multilingual-rtfx-a100=113 (best 1720) s=6.07, oal-v1180-relay-rtfx-h200=836 (best 21435) s=5.32"
+local-server,reson8/rumble-2-flash,speed,8.2421,C,B-WS02-117,log2 over 1 group(s): oal-v1180-relay-rtfx-h200=6338 (best 21435) s=8.24
+local-server,thestageai/thewhisper-large-v3-turbo,speed,5.8543,C,B-WS02-109,log2 over 1 group(s): oal-v1180-relay-rtfx-h200=1211 (best 21435) s=5.85

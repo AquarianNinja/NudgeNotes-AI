@@ -1,0 +1,424 @@
+{
+ "_doc": "Family 'multi' (multilingual, accented and code-switching evidence; WS07 plus vendor language reports and the WS05/WS06 rows whose evaluator falls under the family filter). Curated 2026-12-13, attempt 1. Groups are per (evaluator, dataset/subset, metric, normaliser, configuration); deliberately excluded keys are listed in the curator summary.",
+ "groups": [
+  {
+   "group_id": "multi-hike-cs-mer",
+   "title": "HiKE authors (Paik et al.) — HiKE Korean-English code-switching, overall MER (zero-shot)",
+   "rationale": "One third-party paper (Tier B) scores every system zero-shot on the same 1,121 scripted Korean-English code-switched utterances with one MER definition (Korean characters + English words); the two normalisation strings are the same paper pipeline. Measures intra-sentential code-switching, a frequent pattern in Korean business meetings; read speech, so level 3. Audio-Flamingo-3 (B-WS07-006) is excluded: its card documents English-only ASR, so it is a different (English-only) configuration under brief rule 2.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "code-switching"
+   ],
+   "include": [
+    {
+     "evaluator": "^HiKE authors",
+     "dataset": "^HiKE \\(Korean-English CS\\)$",
+     "subset": "^overall \\(1,121 utt\\)$",
+     "metric": "^MER$"
+    }
+   ],
+   "exclude": [
+    {
+     "benchmark_ids": [
+      "B-WS07-006"
+     ]
+    }
+   ]
+  },
+  {
+   "group_id": "multi-hike-fleurs-ko-cer",
+   "title": "HiKE authors (Paik et al.) — FLEURS Korean test, CER (monolingual control)",
+   "rationale": "Monolingual Korean control run inside the HiKE paper: same evaluator, same FLEURS Korean test split, same CER pipeline for all three systems. Non-English read speech (FLEURS), so multilingual at level 3. Separate dataset from the HiKE code-switching group, so no double counting.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "multilingual"
+   ],
+   "include": [
+    {
+     "evaluator": "^HiKE authors",
+     "dataset": "^FLEURS$",
+     "subset": "^Korean test$",
+     "metric": "^CER$"
+    }
+   ]
+  },
+  {
+   "group_id": "multi-csdialogue-mer",
+   "title": "CS-Dialogue authors (Zhou et al.) — CS-Dialogue test, Mandarin-English MER (zero-shot)",
+   "rationale": "One academic evaluation (Tier B) of zero-shot systems on the CS-Dialogue test split (spontaneous two-person Mandarin-English dialogue recorded on phones) with one MER definition (Mandarin characters + English words; the longer normalisation string is the same definition). Code-switching evidence; a conversational but not a meeting corpus, so level 3 (consistent with EdAcc).",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "code-switching"
+   ],
+   "include": [
+    {
+     "evaluator": "^CS-Dialogue authors",
+     "dataset": "^CS-Dialogue$",
+     "subset": "^test$",
+     "metric": "^MER$"
+    }
+   ]
+  },
+  {
+   "group_id": "multi-perle-cs-4pair-wer",
+   "title": "Perle AI (Abdoli et al.) — ASR_Code_Switch, WER mean over 4 pairs (Egyptian Ar-En, Saudi Ar-En, Persian-En, German-En)",
+   "rationale": "One paper (Tier B) runs production APIs (May 2026) on the same 4 x 300 LLM-selected code-switched utterances with one normaliser (lowercase, punctuation removed, native script kept), no language hint for Scribe / gpt-4o-transcribe / Chirp 3. The 4-pair mean is used instead of the German-English-only rows because only one of the four components is published (using both would double count German-English). Level 3 (read/selected utterances).",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "code-switching"
+   ],
+   "include": [
+    {
+     "evaluator": "^Perle AI",
+     "dataset": "^Perle-ai/ASR_Code_Switch$",
+     "subset": "^mean over 4 pairs",
+     "metric": "^WER$"
+    }
+   ]
+  },
+  {
+   "group_id": "multi-okocha-enyo-cs-wer",
+   "title": "Okocha & Grant — AfriCodeSwitch validation (English-Yoruba CS) cap2000, WER (shared pipeline, multilingual models, language specified)",
+   "rationale": "Third-party paper (Tier B) scoring all systems on the same 2,000 English-Yoruba code-switched utterances through one shared scoring pipeline. One configuration only: the Whisper auto-LID row (B-WS07-023) is dropped (language specified kept), and the English-only models Parakeet-TDT-0.6B-v2 (B-WS07-018; paper: Yoruba token error 99.0, an English-span result) and Canary-Qwen-2.5B (B-WS07-021) are dropped under brief rule 2 (English-only vs multilingual model). Read/prompted code-switching, level 3.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "code-switching"
+   ],
+   "include": [
+    {
+     "evaluator": "^Okocha & Grant$",
+     "dataset": "^AfriCodeSwitch validation \\(English-Yoruba CS\\)$",
+     "subset": "^cap2000",
+     "metric": "^WER$"
+    }
+   ],
+   "exclude": [
+    {
+     "benchmark_ids": [
+      "B-WS07-023",
+      "B-WS07-018",
+      "B-WS07-021"
+     ]
+    }
+   ]
+  },
+  {
+   "group_id": "multi-afriswitch-cs-wer",
+   "title": "AfriSwitch authors (Intron Health, vendor-run) — AfriSwitch 12-language African-English CS average WER",
+   "rationale": "Vendor-authored benchmark (Tier C, COI: Intron runs its own Sahara models and competitors) on the same in-the-wild African-language x English code-switching corpus, one AfriSwitch normaliser, dominant language supplied to every system. Same harness for all rows. Currently no catalogued model, so it is reported as thin. Level 3.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "code-switching"
+   ],
+   "include": [
+    {
+     "evaluator": "^AfriSwitch authors",
+     "dataset": "^AfriSwitch$",
+     "subset": "^12-language average$",
+     "metric": "^WER$"
+    }
+   ]
+  },
+  {
+   "group_id": "multi-afrispeech-dialog-wer",
+   "title": "AfriSpeech-MultiBench (Intron Health, vendor-run) — AfriSpeech-Dialog Diag subset, WER (main table; long-form collapse rows excluded)",
+   "rationale": "Vendor-authored benchmark (Tier C, COI) running all systems through one MultiBench pipeline on the same long-form African-accented English conversations (simulated medical + general dialogues). Accent robustness on conversational audio; level 3 (accented conversational, not a meeting corpus; same level the brief gives EdAcc). Rows where speech-LLM/AED models collapse to 48-100% WER (Canary-1B-flash, Voxtral-Mini-3B, Phi-4-MM, Canary-Qwen-2.5B, Granite-3.3-2B) are excluded: WS07 C10 attributes them to long-form chunking/context-length failure of the evaluator pipeline, not to accent, so they would measure a harness setting rather than accent robustness.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "accent"
+   ],
+   "include": [
+    {
+     "evaluator": "^AfriSpeech-MultiBench authors",
+     "dataset": "^AfriSpeech-Dialog",
+     "subset": "^Diag subset$",
+     "metric": "^WER$"
+    }
+   ],
+   "exclude": [
+    {
+     "benchmark_ids": [
+      "B-WS07-106",
+      "B-WS07-107",
+      "B-WS07-108",
+      "B-WS07-109",
+      "B-WS07-110"
+     ]
+    }
+   ]
+  },
+  {
+   "group_id": "multi-afrispeech200-afri-wer",
+   "title": "AfriSpeech-MultiBench (Intron Health, vendor-run) — AfriSpeech-200 Afri subset (read, 120 accents), WER",
+   "rationale": "Same vendor-run MultiBench pipeline (Tier C, COI) for every system on the AfriSpeech-200 'Afri' subset: read clinical + general African-accented English across 120 accents. Accent robustness on read speech; level 3. Separate dataset from AfriSpeech-Dialog, so no double counting.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "accent"
+   ],
+   "include": [
+    {
+     "evaluator": "^AfriSpeech-MultiBench authors",
+     "dataset": "^AfriSpeech-200",
+     "subset": "^Afri subset",
+     "metric": "^WER$"
+    }
+   ]
+  },
+  {
+   "group_id": "multi-svarah-wer",
+   "title": "AI4Bharat (Javed et al.) — Svarah test (Indian-accented English, 9.6 h, 117 speakers), WER",
+   "rationale": "One academic evaluation (Tier B) of all systems on the Svarah test set with the Svarah paper normalisation: Indian-accented English, read + extempore + use-case speech. Accent robustness; level 3. Results are 2023-era systems (Whisper large v1/v2, 2023 cloud APIs).",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "accent"
+   ],
+   "include": [
+    {
+     "evaluator": "^AI4Bharat \\(Javed et al\\.\\)$",
+     "dataset": "^Svarah$",
+     "subset": "^test",
+     "metric": "^WER$"
+    }
+   ]
+  },
+  {
+   "group_id": "multi-edacc-wer",
+   "title": "EdAcc authors (Sanabria et al.) — EdAcc test (dyadic Zoom conversations, ~40 accents), WER",
+   "rationale": "One academic evaluation (Tier B) on the EdAcc test split with one normaliser (punctuation removed, ambiguous spellings and numbers normalised). Accented conversational English over video calls; level 3 per the scoring brief. Only one catalogued model (Whisper large), so the group is reported as thin.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "accent"
+   ],
+   "include": [
+    {
+     "evaluator": "^EdAcc authors",
+     "dataset": "^EdAcc$",
+     "subset": "^test$",
+     "metric": "^WER$"
+    }
+   ]
+  },
+  {
+   "group_id": "multi-qwen3asr-wenetspeech-meeting-cer",
+   "title": "Qwen team (vendor-run) Qwen3-ASR report — WenetSpeech test_meeting (Mandarin far-field meetings), CER",
+   "rationale": "One table of the Qwen3-ASR technical report (S-WS07-053, Tier C): the vendor ran its own models and competitors through one pipeline on WenetSpeech test_meeting, real Mandarin meeting recordings (far-field). Rows are restricted to that source so the duplicate copies of the Qwen numbers from the HF card / WS01B summary are not counted three times. Non-English meeting accuracy: multilingual, level 1 (meeting corpus). Not tagged farfield because the far-field effect cannot be separated from Mandarin ability.",
+   "direction": "lower",
+   "relevance_level": 1,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "multilingual"
+   ],
+   "include": [
+    {
+     "evaluator": "^Qwen team \\(vendor\\) Qwen3-ASR report",
+     "source_id": "^S-WS07-053$",
+     "dataset": "^WenetSpeech$",
+     "subset": "^test_meeting$",
+     "metric": "^CER$"
+    }
+   ]
+  },
+  {
+   "group_id": "multi-srb-envnoise-nwerd",
+   "title": "Shah et al. (Speech Robust Bench v3) — environmental-noise perturbations, NWERD",
+   "rationale": "One academic benchmark (Tier B) applies the same environmental-noise perturbations (ESC-50 / MS-SNSD / MUSAN / WHAM! at several SNRs) to all models and reports NWERD (WER degradation normalised by DNSMOS/PESQ difficulty; the 'as above' strings are that same normaliser). Additive-noise robustness; stress-condition set, level 3. The SRB 'all non-adversarial' average is not used (composite of these components).",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "normalized score",
+   "route_policy": "best",
+   "tags": [
+    "noise-robust"
+   ],
+   "include": [
+    {
+     "evaluator": "^Shah et al\\. \\(SRB\\)$",
+     "dataset": "^Speech Robust Bench$",
+     "subset": "^environmental noise$",
+     "metric": "^NWERD$"
+    }
+   ]
+  },
+  {
+   "group_id": "multi-srb-spatial-nwerd",
+   "title": "Shah et al. (Speech Robust Bench v3) — spatial-acoustics perturbations (echo, simulated + real RIR), NWERD",
+   "rationale": "Same SRB harness and NWERD normaliser for all models on the spatial-acoustics category (echo, simulated and real room impulse responses), i.e. reverberation robustness; tag noise-robust (the vocabulary puts reverberation there; simulated RIRs are not a real far-field meeting set). Level 3 stress condition; component of the unused SRB average.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "normalized score",
+   "route_policy": "best",
+   "tags": [
+    "noise-robust"
+   ],
+   "include": [
+    {
+     "evaluator": "^Shah et al\\. \\(SRB\\)$",
+     "dataset": "^Speech Robust Bench$",
+     "subset": "^spatial acoustics$",
+     "metric": "^NWERD$"
+    }
+   ]
+  },
+  {
+   "group_id": "multi-srb-audioproc-nwerd",
+   "title": "Shah et al. (Speech Robust Bench v3) — audio-processing perturbations (resampling, gain, low-/high-pass), NWERD",
+   "rationale": "Same SRB harness and NWERD normaliser on the audio-processing category (resampling, gain, low-/high-pass filtering). WS06 uses this category as its band-limited / telephone-like evidence, so it is tagged telephony; level 3 stress condition; component of the unused SRB average.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "normalized score",
+   "route_policy": "best",
+   "tags": [
+    "telephony"
+   ],
+   "include": [
+    {
+     "evaluator": "^Shah et al\\. \\(SRB\\)$",
+     "dataset": "^Speech Robust Bench$",
+     "subset": "^audio processing$",
+     "metric": "^NWERD$"
+    }
+   ]
+  },
+  {
+   "group_id": "multi-diarbench-der",
+   "title": "Indic DiarBench (Sarvam AI + AI4Bharat) — 22 Indian languages, DER (collar 0, overlap scored) — chart only",
+   "rationale": "Same harness for every system (collar 0 s, overlap scored, one single-channel mix, dual-script references), but each system's DER is a duration-weighted average over only the languages it supports, so the scored audio differs per system (WS07: 'aggregates cover different language subsets'). Brief rule 9 requires an identical scoring region, so this feeds no board (chart-only). The 'GPT-4o' row (B-WS05-843) is excluded: WS07/WS10 ID-06 says the system is gpt-4o-transcribe-diarize or a prompted GPT-4o, not gpt-4o-transcribe as keyed. Level 2 (multi-speaker near-field/far-field meetings + in-the-wild).",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^Sarvam AI \\+ AI4Bharat \\(vendor co-authored\\)$",
+     "dataset": "^Indic DiarBench$",
+     "metric": "^DER$"
+    }
+   ],
+   "exclude": [
+    {
+     "benchmark_ids": [
+      "B-WS05-843"
+     ]
+    }
+   ]
+  },
+  {
+   "group_id": "multi-diarbench-cpwer",
+   "title": "Indic DiarBench (Sarvam AI + AI4Bharat) — 22 Indian languages, cpWER (joint ASR + diarization) — chart only",
+   "rationale": "Same harness as the DER group; cpWER aggregates are averaged over each system's own supported-language subset, so values are not mutually comparable as a scored group (chart-only). GPT-4o row (B-WS05-844) excluded for the unresolved model identity (WS10 ID-06). The WS07 copies of these cpWER values (evaluator 'Indic DiarBench authors', B-WS07-045..053) are not selected here. Level 2.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^Sarvam AI \\+ AI4Bharat \\(vendor co-authored\\)$",
+     "dataset": "^Indic DiarBench$",
+     "metric": "^cpWER$"
+    }
+   ],
+   "exclude": [
+    {
+     "benchmark_ids": [
+      "B-WS05-844"
+     ]
+    }
+   ]
+  },
+  {
+   "group_id": "multi-firered-fleursvad-f1",
+   "title": "FireRedTeam (vendor-run) — FLEURS-VAD-102 (102 languages, manual labels), VAD frame F1 — chart only",
+   "rationale": "One vendor table (Tier C; FireRed runs its own VAD and competitors at 16 kHz on the same 9,443 files). VAD quality has no board criterion, so chart-only; F1 is used instead of its components (false-alarm and miss rates). Test set not yet public. Multilingual read speech, level 3.",
+   "direction": "higher",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^FireRedTeam \\(vendor\\)$",
+     "dataset": "^FLEURS-VAD-102$",
+     "metric": "^F1$"
+    }
+   ]
+  },
+  {
+   "group_id": "multi-qwen-fa-raw-en-aas",
+   "title": "Qwen (vendor-run) Qwen3-ForcedAligner card — MFA-labelled set, Raw English, accumulated average word-boundary shift — chart only",
+   "rationale": "Per-language English figures from one vendor table (S-WS06-328, Tier C) in which Qwen ran its aligner and competitors (NeMo Forced Aligner, WhisperX) on the same unnamed MFA-labelled English audio with ground-truth text. Multi-language averages are not used because they cover different language subsets per aligner. Alignment timing has no board criterion, so chart-only; unnamed short-form set, level 4.",
+   "direction": "lower",
+   "relevance_level": 4,
+   "expected_unit": "ms",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^Qwen \\(vendor",
+     "source_id": "^S-WS06-328$",
+     "subset": "^Raw, English$",
+     "metric": "^accumulated_average_shift$"
+    }
+   ]
+  },
+  {
+   "group_id": "multi-qwen-fa-concat300-en-aas",
+   "title": "Qwen (vendor-run) Qwen3-ForcedAligner card — MFA-labelled set, 300 s concatenated English, accumulated average word-boundary shift — chart only",
+   "rationale": "Same vendor table as the Raw English group, on 300 s concatenated long-form English recordings (long-audio timing drift). Same aligners and ground-truth text; chart-only (no board criterion for alignment); long-form stress construction, level 3.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "ms",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^Qwen \\(vendor",
+     "source_id": "^S-WS06-328$",
+     "subset": "^Concat-300s, English$",
+     "metric": "^accumulated_average_shift$"
+    }
+   ]
+  }
+ ]
+}

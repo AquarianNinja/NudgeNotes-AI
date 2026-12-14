@@ -1,0 +1,580 @@
+[
+ {
+  "model_id": "sprag/rhythm",
+  "name": "Sprag Rhythm",
+  "developer": "Sprag",
+  "category": "dedicated-asr",
+  "openness": "proprietary",
+  "version": "API model id 'rhythm' (unversioned; model page last updated 2026-12-10). Artificial Analysis lists it as hostApiId=rhythm, display 'Rhythm Realtime'.",
+  "release_date": null,
+  "architecture": "Not disclosed. GET /v1/models lists modality audio->text, tokenizer 'Qwen3', context_length 32768. The model page refers to an unnamed 'upstream' model ('upstream states coverage as 52 languages and dialects').",
+  "parameters": null,
+  "weights_available": false,
+  "weights_url": null,
+  "license_weights": null,
+  "license_code": null,
+  "commercial_use": "yes",
+  "lifecycle": "GA",
+  "deprecation_notes": null,
+  "deployment": [
+   "cloud-api"
+  ],
+  "languages": "30 languages plus 22 Chinese dialects (model page: Chinese, English, Cantonese, Arabic, German, French, Spanish, Portuguese, Indonesian, Italian, Korean, Russian, Thai, Vietnamese, Japanese, Turkish, Hindi, Malay, Dutch, Swedish, Danish, Finnish, Polish, Czech, Filipino, Persian, Greek, Hungarian, Macedonian, Romanian).",
+  "language_detection": "yes",
+  "code_switching": "unknown",
+  "punctuation_casing": "unknown",
+  "keyword_prompting": "None documented. Supported parameters are temperature, top_p, top_k, frequency/presence/repetition penalty, response_format and language.",
+  "timestamps": "word",
+  "streaming": "native",
+  "batch": true,
+  "long_form": "No maximum file size or duration found in the docs read. /v1/models lists context_length 32768 (unit semantics for audio not stated).",
+  "native_diarization": "yes",
+  "diarization_notes": "REST only: speaker_labels=true (requires verbose_json), optional num_speakers; each attributed word gets a 0-indexed integer 'speaker', numbered per request. The docs say word timings and speaker labels are available over REST, so not in realtime sessions. No diarization accuracy figures found.",
+  "max_speakers": null,
+  "hallucination_notes": "Vendor docs: with a declared language that differs from the spoken one, Rhythm writes the transcript in the declared language, 'usually as a translation of what was said' rather than returning an error.",
+  "routes": [
+   {
+    "provider": "Sprag",
+    "model_identifier": "rhythm",
+    "endpoint": "POST https://api.sprag.ai/v1/audio/transcriptions (OpenAI shape); realtime wss://api.sprag.ai/v1/audio/transcriptions or wss://api.sprag.ai/v1/realtime?intent=transcription",
+    "api_types": [
+     "REST",
+     "WebSocket"
+    ],
+    "streaming": "native",
+    "price_batch_usd_per_hour": 0.075,
+    "price_stream_usd_per_hour": 0.09375,
+    "price_notes": "Pricing page (last updated 2026-10-12): Rhythm $0.075 per hour of audio (batch). 'A realtime session over a WebSocket bills at 25% over the batch rates on Rhythm and Symphony', so $0.09375/h (computed from the stated +25%). No diarization surcharge listed. Plans: Starter $0 ($1 signup credit), Studio $5/month ($6 credit), Developer and Teams $15/month ($19 credit); usage beyond credit billed at these rates. CONTRADICTION: Artificial Analysis lists Rhythm streaming at $5.00 per 1,000 min, $0.30/h (B-WS03-1522/-1523, 7-day median to 2026-12-12); root cause not established (older rate, different meter or AA estimate).",
+    "free_tier": "Starter plan: $1 signup credit",
+    "max_file_size": null,
+    "max_duration": null,
+    "formats": "Realtime: linear PCM16 declared as audio/pcm with its rate (e.g. 16000). REST: multipart file (accepted containers not listed in the pages read).",
+    "rate_limits": "Not read (docs have a rate-limits page). Realtime close code 1013 = session cap reached.",
+    "regions_residency": null,
+    "data_retention": null,
+    "training_use": null,
+    "byok": "yes",
+    "auth": "Bearer API key (SPRAG_API_KEY)",
+    "sdks": "OpenAI-compatible clients; Pipecat SpragSTTService; LiveKit Agents via its OpenAI plugin; remote MCP server",
+    "source_ids": [
+     "S-WS12ORPHA-001",
+     "S-WS12ORPHA-002",
+     "S-WS12ORPHA-003",
+     "S-WS12ORPHA-004",
+     "S-WS12ORPHA-005"
+    ],
+    "verified_on": "2026-12-14"
+   }
+  ],
+  "strengths": [
+   "Low published list price: $0.075/h batch, about $0.094/h realtime (vendor pricing page).",
+   "Artificial Analysis streaming latency from end of speech to final transcript about 68-84 ms across its datasets (B-WS03-1514..1517).",
+   "Native streaming, REST diarization and word timestamps in one model; 30 languages plus 22 Chinese dialects with language detection."
+  ],
+  "weaknesses": [
+   "Artificial Analysis streaming WER is high on agent and earnings audio: index 13.05% (B-WS03-1506), AgentTalk 15.58% (B-WS03-1507), Earnings22 17.77% (B-WS03-1509), against 3.27% on VoxPopuli (B-WS03-1508).",
+   "Diarization and word timestamps are REST-only.",
+   "A wrong declared language yields a translation, not an error.",
+   "Underlying model and lineage undisclosed."
+  ],
+  "source_ids": [
+   "S-WS12ORPHA-001",
+   "S-WS12ORPHA-002",
+   "S-WS12ORPHA-003",
+   "S-WS12ORPHA-004",
+   "S-WS12ORPHA-005",
+   "S-WS12ORPHA-006"
+  ],
+  "confidence": "medium",
+  "notes": "Identity official-verified: Sprag's model page, STT docs and /v1/models all list model id 'rhythm' owned by Sprag; AA's hostApiId=rhythm matches. /v1/models 'created' = 2026-07-31 (not stated as a release date). POSSIBLE LINEAGE, UNCONFIRMED: Rhythm's language list (30 languages + 22 Chinese dialects, 52 per its 'upstream') and the Qwen3 tokenizer coincide with the coverage the catalog records for qwen/qwen3-asr-1.7b ('30 languages + 22 Chinese dialects (52)'), but Sprag never names the upstream model, so this stays a separate record; do not merge into a Qwen3-ASR record without a vendor statement. Sprag says its stack can also be self-hosted 'on your own GPUs, built on the open-source vLLM-Omni engine' (private deployment by contact); no public Rhythm weights were found. AA data: internal use only under AA terms (see B-WS03-* row notes). Data retention, training use and residency were not checked.",
+  "verification_status": "official-verified",
+  "alias_of": null,
+  "merge_hint": "Artificial Analysis rows B-WS03-1506..1523 keyed sprag/rhythm belong to this record."
+ },
+ {
+  "model_id": "yoob/yoob-asr-turbo-v1",
+  "name": "Yoob-ASR-Turbo v1",
+  "developer": "Yoob",
+  "category": "dedicated-asr",
+  "openness": "proprietary",
+  "version": "yoob-asr-turbo-v1 (default when no model is sent; legacy id yoob-asr-1 still accepted). Behaviour change 2026-11-18: an 'accurate finals' second pass re-checks every English final by default (files and streams; accuracy=standard turns it off).",
+  "release_date": null,
+  "architecture": "Not disclosed.",
+  "parameters": null,
+  "weights_available": false,
+  "weights_url": null,
+  "license_weights": null,
+  "license_code": null,
+  "commercial_use": "yes",
+  "lifecycle": "GA",
+  "deprecation_notes": null,
+  "deployment": [
+   "cloud-api"
+  ],
+  "languages": "28: 25 for files and live audio (bg, hr, cs, da, nl, en, et, fi, fr, de, el, hu, it, lv, lt, mt, pl, pt, ro, ru, sk, sl, es, sv, uk) plus Arabic, Hebrew and Persian for files only (docs language table read 2026-12-14). The sibling yoob-asr-pro-v1 covers more languages and is not this record.",
+  "language_detection": "unknown",
+  "code_switching": "not-supported",
+  "punctuation_casing": "yes",
+  "keyword_prompting": "vocabulary: up to 100 entries of up to 50 characters, files and realtime, applied to finals only, no extra charge",
+  "timestamps": "word",
+  "streaming": "native",
+  "batch": true,
+  "long_form": "Files up to 60 min and 100 MB per upload (https URL field up to 500 MB per llms.txt); a realtime session takes up to 60 min of audio, then a new session is needed. Utterances end after about 0.7 s of quiet or on an explicit end message.",
+  "native_diarization": "no",
+  "diarization_notes": "Not part of yoob-asr-turbo-v1 output. Yoob sells diarization as a separate endpoint (POST /v1/audio/diarization, model yoob-diarize-v1, min/max_speakers 1-32), not covered or evaluated here. Turbo's emotion mode returns a running voice profile for the session, not speaker turns.",
+  "max_speakers": null,
+  "hallucination_notes": "Vendor claim (unverified): vocabulary 'never insert[s] words that were not said'. Code-switching: the per-segment language mode (language=multi) is for yoob-asr-pro-v1 files only.",
+  "routes": [
+   {
+    "provider": "Yoob",
+    "model_identifier": "yoob-asr-turbo-v1",
+    "endpoint": "POST https://api.yoob.ai/v1/audio/transcriptions (OpenAI shape); realtime wss://api.yoob.ai/v1/audio/transcriptions/stream",
+    "api_types": [
+     "REST",
+     "WebSocket",
+     "SDK"
+    ],
+    "streaming": "native",
+    "price_batch_usd_per_hour": 0.15,
+    "price_stream_usd_per_hour": 0.4,
+    "price_notes": "Docs 'Limits and price' (read 2026-12-14): $0.15/h for files, $0.40/h live, accurate finals included, billed per second of audio. Emotion (feeling, sounds, voice profile) adds $0.72/h. Credits: 1 credit = $0.01; plans Free, Starter $29, Pro $99, Scale $499 per month, each adding credits worth its price. CONTRADICTION: Artificial Analysis lists the Turbo streaming price at $1.67 per 1,000 min, $0.10/h (B-WS03-1144/-1145); root cause not established.",
+    "free_tier": "Free plan: 10 credits once at sign-up and each month up to 10 minutes of transcription (three times the allowances in the first 30 days), 1 request at a time; personal, non-commercial use only",
+    "max_file_size": "100 MB per upload; https URL up to 500 MB",
+    "max_duration": "60 min per file; 60 min of audio per realtime session",
+    "formats": "Files: WAV, MP3, M4A, MP4, FLAC, Ogg, WebM. Realtime: raw 16 kHz 16-bit little-endian mono PCM in binary frames of at most 1 s.",
+    "rate_limits": "Shared capacity: HTTP 429 'busy' when full; plan sets concurrent requests",
+    "regions_residency": null,
+    "data_retention": null,
+    "training_use": null,
+    "byok": "yes",
+    "auth": "Bearer API key (yoob_live_...); short-lived temporary keys (yoob_tmp_...) for browsers and mobile",
+    "sdks": "OpenAI SDKs (change base URL); Yoob Web SDK, Android SDK, LiveKit agents (docs navigation)",
+    "source_ids": [
+     "S-WS12ORPHA-007",
+     "S-WS12ORPHA-008"
+    ],
+    "verified_on": "2026-12-14"
+   }
+  ],
+  "strengths": [
+   "Artificial Analysis streaming WER index 4.65% (B-WS03-1128); AgentTalk 4.99%, VoxPopuli 2.70%, Earnings22 5.92% (B-WS03-1129..1131).",
+   "Paralinguistic outputs (feeling, non-speech sounds, voice profile, per-utterance p_human) as a paid add-on (emotion=true).",
+   "Custom vocabulary on files and streams."
+  ],
+  "weaknesses": [
+   "Artificial Analysis latency from end of speech: first partial about 292 ms and final about 361 ms (all datasets, B-WS03-1140/-1136).",
+   "No diarization in this model; the detected language is not reported unless language is sent.",
+   "60-minute cap per file and per realtime session.",
+   "Output changed on 2026-11-18 (accurate finals on by default for English), so measurements before and after that date may differ."
+  ],
+  "source_ids": [
+   "S-WS12ORPHA-007",
+   "S-WS12ORPHA-008",
+   "S-WS12ORPHA-009",
+   "S-WS12ORPHA-010"
+  ],
+  "confidence": "medium",
+  "notes": "Identity official-verified: Yoob docs list model id yoob-asr-turbo-v1; AA's hostApiId=yoob-asr-turbo-v1 ('Yoob ASR Turbo v1 Streaming'). AA's 7-day medians to 2026-12-12 post-date the 2026-11-18 accurate-finals change, so they presumably include it (inference). language_detection=unknown because Turbo transcribes the spoken language but reports English unless language is sent, and Yoob advises always sending it. The sibling yoob-asr-pro-v1 (vendor claims 1st of 68 on the HF Open ASR Leaderboard, 2026-11-25) has no catalog record and is not covered by this record.",
+  "verification_status": "official-verified",
+  "alias_of": null,
+  "merge_hint": "Artificial Analysis rows B-WS03-1128..1145 keyed yoob/yoob-asr-turbo-v1 belong here. Do not merge with yoob-asr-pro-v1."
+ },
+ {
+  "model_id": "guava/daytona-stt",
+  "name": "Guava Daytona STT",
+  "developer": "Guava (goguava.ai)",
+  "category": "dedicated-asr",
+  "openness": "proprietary",
+  "version": "Coval runner model id 'daytona-stt' (Coval does not show a version). Guava publishes no STT model id or version.",
+  "release_date": null,
+  "architecture": "Not disclosed. Guava says it 'builds and operates every model in the stack itself, from speech recognition through to speech synthesis', with models 'trained on more than 10 billion minutes of live agent conversation' (vendor press release).",
+  "parameters": null,
+  "weights_available": false,
+  "weights_url": null,
+  "license_weights": null,
+  "license_code": null,
+  "commercial_use": "unknown",
+  "lifecycle": "unknown",
+  "deprecation_notes": null,
+  "deployment": [
+   "cloud-api"
+  ],
+  "languages": "Unknown (Coval tests English only).",
+  "language_detection": "unknown",
+  "code_switching": "unknown",
+  "punctuation_casing": "unknown",
+  "keyword_prompting": "unknown (the Coval adapter can send an optional 'domain' field in the start message)",
+  "timestamps": "unknown",
+  "streaming": "native",
+  "batch": null,
+  "long_form": null,
+  "native_diarization": "unknown",
+  "diarization_notes": null,
+  "max_speakers": null,
+  "hallucination_notes": null,
+  "routes": [
+   {
+    "provider": "Guava",
+    "model_identifier": "daytona-stt",
+    "endpoint": "WebSocket <guava_base_url>/audio/transcriptions. The base URL is not published; Coval reads it from a private setting, and Guava handed Coval credentials (coval-ai/benchmarks issue #712, 2026-09-30).",
+    "api_types": [
+     "WebSocket"
+    ],
+    "streaming": "native",
+    "price_batch_usd_per_hour": null,
+    "price_stream_usd_per_hour": null,
+    "price_notes": "No standalone STT price published. Guava's public pricing is per voice-agent minute for its whole stack (Starter $0/month with 500 min/year, $0.15/min overage; Growth $149/month with 1,500 min/year, $0.14/min; Pro $499/month with 7,000 min/year, $0.13/min; Enterprise custom), which is not an STT price.",
+    "free_tier": null,
+    "max_file_size": null,
+    "max_duration": null,
+    "formats": "Raw int16 little-endian PCM, mono, 16 kHz binary frames (Coval adapter)",
+    "rate_limits": null,
+    "regions_residency": null,
+    "data_retention": null,
+    "training_use": null,
+    "byok": "unknown",
+    "auth": "Bearer API key (Coval adapter)",
+    "sdks": null,
+    "source_ids": [
+     "S-WS12ORPHA-011",
+     "S-WS12ORPHA-012",
+     "S-WS12ORPHA-015"
+    ],
+    "verified_on": "2026-12-14"
+   }
+  ],
+  "strengths": [
+   "Coval WER: stt-v3 voice-agent turns 2.0% (B-WS03-2726), WildASR clean 3.3% (B-WS03-2795), pooled 4.92% (B-WS03-3152).",
+   "Coval final-transcript latency p50 349 ms (B-WS03-3118)."
+  ],
+  "weaknesses": [
+   "Very late partials on Coval: first-token latency mean 5,105 ms, p50 4,675 ms, p95 9,773 ms (B-WS03-3121..3123).",
+   "Weaker on degraded audio: WildASR clipping 12.9% and far-field 9.4% WER (B-WS03-2831, -2867).",
+   "No public STT documentation, price or standalone API; reachable only as part of Guava's agent platform or by arrangement."
+  ],
+  "source_ids": [
+   "S-WS12ORPHA-011",
+   "S-WS12ORPHA-012",
+   "S-WS12ORPHA-013",
+   "S-WS12ORPHA-014",
+   "S-WS12ORPHA-015",
+   "S-WS12ORPHA-016",
+   "S-WS12ORPHA-017"
+  ],
+  "confidence": "low",
+  "notes": "leaderboard-only: the id daytona-stt appears only in Coval's open runner (guava.py, default model 'daytona-stt') and leaderboard ('Guava Daytona STT'). Guava's homepage, docs, pricing, blog index, sitemap and Voice Index page never name a standalone STT product; Guava's docs describe speech-to-text as an internal part of its hosted 'Dialog System' that customers do not configure. 'Daytona' is the voice model Guava launched on 2026-09-24 (Business Wire release); whether this STT component dates from then is not stated. Guava's own Voice Index is vendor-operated and takes WER from Coval. A third-party site (voiceagent-tts.com) calls Daytona TTS 'open-weights'; unverified and not used. Lifecycle and commercial availability of the STT alone are unknown.",
+  "verification_status": "leaderboard-only",
+  "alias_of": null,
+  "merge_hint": "All 14 Coval rows keyed guava/daytona-stt (ids between B-WS03-2726 and B-WS03-3152, interleaved with other providers) belong here."
+ },
+ {
+  "model_id": "saidwire/saidwire-en-2026-10-30",
+  "name": "Saidwire Wire-1 (saidwire-en, build 2026-10-30)",
+  "developer": "Saidwire LLC (Kansas City, Missouri)",
+  "category": "dedicated-asr",
+  "openness": "proprietary",
+  "version": "API model saidwire-en, version 2026-10-30 (changelog 2026-10-30: 'Model saidwire-en version 2026-10-30. The version is reported in model_info in every response's metadata'). Per Coval's adapter, every stream runs the current saidwire-en build whatever model value is sent.",
+  "release_date": "2026-10-30",
+  "architecture": "Not disclosed.",
+  "parameters": null,
+  "weights_available": false,
+  "weights_url": null,
+  "license_weights": null,
+  "license_code": null,
+  "commercial_use": "yes",
+  "lifecycle": "GA",
+  "deprecation_notes": null,
+  "deployment": [
+   "cloud-api"
+  ],
+  "languages": "English only (US, UK and other English accents; language=en, en-US, en-GB).",
+  "language_detection": "no",
+  "code_switching": "not-supported",
+  "punctuation_casing": "unknown",
+  "keyword_prompting": "keyterm= custom words, up to 100",
+  "timestamps": "unknown",
+  "streaming": "native",
+  "batch": true,
+  "long_form": "Files up to 100 MB and 60 min per request; streams up to 4 h by default per key; one channel per stream.",
+  "native_diarization": "no",
+  "diarization_notes": "Vendor: 'It does not add speaker labels'; diarize and multichannel parameters are accepted and ignored with no error.",
+  "max_speakers": null,
+  "hallucination_notes": null,
+  "routes": [
+   {
+    "provider": "Saidwire",
+    "model_identifier": "saidwire-en",
+    "endpoint": "Streaming wss://api.saidwire.com/v1/listen (Coval used wss://us-east.api.saidwire.com/v1/listen); files POST https://api.saidwire.com/v1/listen; OpenAI-compatible POST https://api.saidwire.com/v1/audio/transcriptions",
+    "api_types": [
+     "WebSocket",
+     "REST",
+     "SDK"
+    ],
+    "streaming": "native",
+    "price_batch_usd_per_hour": 0.25,
+    "price_stream_usd_per_hour": 0.25,
+    "price_notes": "$0.25 per audio hour list price, billed per second of audio sent, same for streaming and files (pricing page). Voice platforms and teams with steady volume: $0.15/h by agreement. Prepaid options: Starter $25 for 100 h; Growth $99/month with 500 h and 20 concurrent streams. Startups that raised under $5M can apply for 1,000 free hours for 12 months.",
+    "free_tier": "120 audio hours, no card, no deadline, up to 4 concurrent streams",
+    "max_file_size": "100 MB",
+    "max_duration": "60 min per file; 4 h per stream (default)",
+    "formats": "linear16 (default 16 kHz), mulaw/alaw 8 kHz, linear32, opus, flac, mp3, webm, ogg (or a WAV/Ogg/WebM/FLAC/MP3 stream); sample_rate 8000-48000",
+    "rate_limits": "Free trial 4 concurrent streams; HTTP 429 with Retry-After",
+    "regions_residency": "United States (US East, two servers with failover)",
+    "data_retention": "Audio processed in memory and never stored; transcripts not logged (vendor statement)",
+    "training_use": "No training on customer data (vendor statement)",
+    "byok": "yes",
+    "auth": "Authorization: Token <key> (or Bearer); WebSocket subprotocol ['token', key] for browsers",
+    "sdks": "pipecat-saidwire, livekit-plugins-saidwire, saidwire-mcp (PyPI); @saidwire/ai-sdk-provider, n8n-nodes-saidwire (npm); built into jambonz; Vapi custom transcriber; /v1/listen-compatible clients",
+    "source_ids": [
+     "S-WS12ORPHA-018",
+     "S-WS12ORPHA-019",
+     "S-WS12ORPHA-020",
+     "S-WS12ORPHA-021",
+     "S-WS12ORPHA-022"
+    ],
+    "verified_on": "2026-12-14"
+   }
+  ],
+  "strengths": [
+   "Coval latency probe: final transcript p50 18.5 ms, p95 22.2 ms after the forced finalize (B-WS03-3088/-3089).",
+   "Coval pooled WER 3.35% (B-WS03-3159); stt-v3 voice-agent turns 2.4% (B-WS03-2727).",
+   "Low list price ($0.25/h) and a large free allowance; telephony codecs accepted as is."
+  ],
+  "weaknesses": [
+   "English only, one channel, no speaker labels.",
+   "Coval first-token latency p50 about 280 ms (B-WS03-3091).",
+   "New vendor: API launched 2026-10-28; single US region."
+  ],
+  "source_ids": [
+   "S-WS12ORPHA-017",
+   "S-WS12ORPHA-018",
+   "S-WS12ORPHA-019",
+   "S-WS12ORPHA-020",
+   "S-WS12ORPHA-021",
+   "S-WS12ORPHA-022"
+  ],
+  "confidence": "medium",
+  "notes": "Identity official-verified: Saidwire's llms.txt and changelog name model saidwire-en, version 2026-10-30, and link Coval's page benchmarks.coval.ai/models/saidwire-en-2026-10-30; the Coval leaderboard shows it as 'Saidwire Wire-1'. The record is pinned to the 2026-10-30 build because Coval keys results by the version served; no later build was listed in the changelog (latest entry 2026-11-03). If Saidwire ships a new build, decide separately whether it is the same model. Vendor-quoted Coval figures differ by window (7 days to 2026-11-19: 13 ms p50 / 41 ms p95, WER 2.7%; 7 days to 2026-12-01: 20 ms p50 / 22 ms p95, WER 3.4%); these are rolling windows, not contradictions of the catalog rows. Coval sends Finalize at speech end (endpointing=false), so the ms-level finals depend on the client's own turn detection. punctuation_casing=unknown: a punctuate parameter exists but casing is not described.",
+  "verification_status": "official-verified",
+  "alias_of": null,
+  "merge_hint": "All 14 Coval rows keyed saidwire/saidwire-en-2026-10-30 (ids between B-WS03-2727 and B-WS03-3159, interleaved with other providers) belong here."
+ },
+ {
+  "model_id": "rime/stt",
+  "name": "Rime STT (Rime speech-to-text)",
+  "developer": "Rime Labs",
+  "category": "dedicated-asr",
+  "openness": "proprietary",
+  "version": "No model ids: the service selects the recognizer (Pipecat RimeSTTService: 'model: Must be None; Rime selects the recognizer'; Pipecat benchmark model label 'N/A'). Launched 2026-10-20 (English, Spanish); updated 2026-11-26 (13 languages, automatic language detection, tagged mode, sliding-window decoding).",
+  "release_date": "2026-10-20",
+  "architecture": "Not disclosed.",
+  "parameters": null,
+  "weights_available": false,
+  "weights_url": null,
+  "license_weights": null,
+  "license_code": null,
+  "commercial_use": "yes",
+  "lifecycle": "GA",
+  "deprecation_notes": null,
+  "deployment": [
+   "cloud-api"
+  ],
+  "languages": "13 since 2026-11-26: ar, nl, en, fr, de, hi, id, it, ja, ko, cmn, pt, es (Indonesian written mode only). English and Spanish only at the 2026-10-20 launch.",
+  "language_detection": "yes",
+  "code_switching": "unknown",
+  "punctuation_casing": "unknown",
+  "keyword_prompting": "context terms: unweighted hints for names and phrases (Pipecat: joined terms <= 1,024 UTF-8 bytes)",
+  "timestamps": "none",
+  "streaming": "native",
+  "batch": true,
+  "long_form": "One utterance per stream and each stream must finish within 120 s including recognition; Pipecat notes the model 'runs out of context after about 90 to 110 seconds of speech'. Whole-file Transcribe takes a WAV of up to 16 MiB and 524 s (split into 30-s pieces). Long meetings need client-side segmentation.",
+  "native_diarization": "no",
+  "diarization_notes": "Docs list speaker labels as not available.",
+  "max_speakers": null,
+  "hallucination_notes": null,
+  "routes": [
+   {
+    "provider": "Rime",
+    "model_identifier": "none (service selects the recognizer)",
+    "endpoint": "WebSocket wss://stt.api.rime.ai/ws; gRPC stt.api.rime.ai:443 (service rime.SpeechToText)",
+    "api_types": [
+     "WebSocket",
+     "gRPC",
+     "SDK"
+    ],
+    "streaming": "native",
+    "price_batch_usd_per_hour": null,
+    "price_stream_usd_per_hour": 0.12,
+    "price_notes": "Pricing page (read 2026-12-14): Rime STT $0.002 per minute on Flex (no monthly fee, 'billed by minute', monthly), i.e. $0.12/h taking the minute as audio minutes; $0.0016/min ($0.096/h) on Scale ($100/month including $100 of credit, rolls over up to $200). Free plan: $50 of usage every month shared with Rime's TTS and speech-to-speech models. The page notes STT was 'Free until Nov 19'. Only one STT rate is shown; whether whole-file Transcribe bills the same is not stated, so the batch price is left null.",
+    "free_tier": "Free plan: $50 of usage every month (shared across Rime models)",
+    "max_file_size": "16 MiB WAV (whole-file Transcribe)",
+    "max_duration": "120 s per stream; 524 s per whole file",
+    "formats": "Direct APIs: headerless PCM16, 16 kHz mono (not mu-law); SDK resamples 8/16/24/48 kHz; whole-file: WAV",
+    "rate_limits": null,
+    "regions_residency": null,
+    "data_retention": null,
+    "training_use": null,
+    "byok": "yes",
+    "auth": "Bearer API key (same key as Rime TTS)",
+    "sdks": "Rime SDK for Python, Node.js, Go and Rust (alpha); Pipecat RimeSTTService",
+    "source_ids": [
+     "S-WS12ORPHA-023",
+     "S-WS12ORPHA-024",
+     "S-WS12ORPHA-025",
+     "S-WS12ORPHA-026",
+     "S-WS12ORPHA-027"
+    ],
+    "verified_on": "2026-12-14"
+   }
+  ],
+  "strengths": [
+   "Pipecat stt-benchmark: time to final transcript p50 257 ms, p95 294 ms (B-WS03-3273/-3274); semantic WER 1.09% mean on 1,000 English turns (B-WS03-3271).",
+   "Low published price ($0.12/h Flex)."
+  ],
+  "weaknesses": [
+   "No word timestamps, confidence scores, speaker labels or end-of-speech detection; one utterance per stream with a 120-s limit.",
+   "Service-selected, unversioned recognizer: results can change without a model id change (13-language update 2026-11-26 overlaps the Pipecat run of 2026-11-23..26).",
+   "SDK packages are alpha."
+  ],
+  "source_ids": [
+   "S-WS12ORPHA-023",
+   "S-WS12ORPHA-024",
+   "S-WS12ORPHA-025",
+   "S-WS12ORPHA-026",
+   "S-WS12ORPHA-027",
+   "S-WS12ORPHA-028"
+  ],
+  "confidence": "medium",
+  "notes": "Identity official-verified as a product: Rime's docs, changelog and pricing page name 'Rime STT' / Rime speech-to-text; there is no model id to verify because the service picks the recognizer. The id rime/stt is a programme slug (vendor/product), as for the existing record reverie/stt. Rime's site-level llms.txt still describes the product as 'Not a general chatbot or speech-to-text product', which is out of date against the docs changelog; the docs and pricing page are taken as authoritative. Pipecat's run used language='en' with vendor-co-tuned defaults; its 2026-11-23..26 window straddles the 2026-11-26 service update, so which recognizer version was measured is not known.",
+  "verification_status": "official-verified",
+  "alias_of": null,
+  "merge_hint": "Pipecat rows B-WS03-3269..3275 keyed rime/stt belong here."
+ },
+ {
+  "model_id": "intron/sahara-v2.5",
+  "name": "Intron Sahara v2.5",
+  "developer": "Intron (Intron Health)",
+  "category": "dedicated-asr",
+  "openness": "proprietary",
+  "version": "Sahara v2.5 (product release name). The API model identifier was not verified: the API docs (docs.voice.intron.io) are JavaScript-rendered and could not be read with curl.",
+  "release_date": null,
+  "architecture": "Not disclosed. The vendor says v2.5 includes 12 bilingual language-mixing models (African language with English) and a first trilingual model (Kinyarwanda, English, French).",
+  "parameters": null,
+  "weights_available": false,
+  "weights_url": null,
+  "license_weights": null,
+  "license_code": null,
+  "commercial_use": "unknown",
+  "lifecycle": "GA",
+  "deprecation_notes": null,
+  "deployment": [
+   "cloud-api"
+  ],
+  "languages": "Vendor: 63 languages in total (56 existing + 7 added in v2.5); language mixing with English for 12 African languages (the page shows Afrikaans, Amharic, Hausa, Igbo, Kinyarwanda, Luganda, Oromo, Pidgin, Shona, Swahili, Wolof, Yoruba, Zulu without mapping them to the 12 models).",
+  "language_detection": "unknown",
+  "code_switching": "claimed",
+  "punctuation_casing": "unknown",
+  "keyword_prompting": "unknown",
+  "timestamps": "unknown",
+  "streaming": "unknown",
+  "batch": null,
+  "long_form": null,
+  "native_diarization": "unknown",
+  "diarization_notes": null,
+  "max_speakers": null,
+  "hallucination_notes": null,
+  "routes": [
+   {
+    "provider": "Intron",
+    "model_identifier": null,
+    "endpoint": "Intron Voice API (docs https://docs.voice.intron.io; console https://voice.intron.io). The docs introduction lists STT file upload, sync file upload, file status and STT streaming endpoints; their pages could not be read (404 or script-rendered), and no page read says which Sahara version they serve.",
+    "api_types": [],
+    "streaming": null,
+    "price_batch_usd_per_hour": null,
+    "price_stream_usd_per_hour": null,
+    "price_notes": "No public price found; the Voice API is credit-based (credits balance endpoint), rates not stated.",
+    "free_tier": null,
+    "max_file_size": null,
+    "max_duration": null,
+    "formats": null,
+    "rate_limits": null,
+    "regions_residency": null,
+    "data_retention": null,
+    "training_use": null,
+    "byok": "yes",
+    "auth": "API key from the voice.intron.io developers tab",
+    "sdks": "STT widget (web)",
+    "source_ids": [
+     "S-WS12ORPHA-029",
+     "S-WS12ORPHA-042"
+    ],
+    "verified_on": "2026-12-14"
+   }
+  ],
+  "strengths": [
+   "AfriSwitch (vendor-authored, Tier C): lowest average WER of five systems on in-the-wild African-English code-switched speech, 35.93% vs Omnilingual LLM 7B 51.46%, Gemini 3.6 55.05%, ElevenLabs 56.48% and Sahara V2 59.90%, best on 10 of 12 languages (B-WS07-013; row condition records zero-shot with the dominant language supplied)."
+  ],
+  "weaknesses": [
+   "Only vendor-authored benchmark evidence; no independent evaluation found.",
+   "API identifiers, prices, limits and data handling not publicly verifiable here."
+  ],
+  "source_ids": [
+   "S-WS12ORPHA-029",
+   "S-WS12ORPHA-030",
+   "S-WS12ORPHA-042"
+  ],
+  "confidence": "low",
+  "notes": "Identity: the product 'Sahara v2.5' is confirmed on Intron's official homepage, which promotes it as the current release ('Try Sahara v2.5'; no explicit GA or beta label); the API identifier string is not verified, so the id is a programme slug. Intron's Voice API docs offer STT streaming and file upload ('live transcription or async file processing'), and the homepage describes an offline medical-scribe deployment, but no page read ties either to Sahara v2.5, so streaming and on-prem deployment are left unknown. TTS in 13 languages is a separate capability. Distinct from Sahara V2: batch B (data/partials/WS12-orphansB-models.json) creates intron/sahara-v2 for its 3 rows.",
+  "verification_status": "official-verified",
+  "alias_of": null,
+  "merge_hint": "Row B-WS07-013 (AfriSwitch) belongs here. Do not merge with intron/sahara-v2."
+ },
+ {
+  "model_id": "mlc-slm2/moss-transcribe-diarize-system",
+  "name": "MLC-SLM 2 Task 1 system 'MOSS Transcribe Diarize' (team submission; Whisper-large-v3 encoder + Qwen3-8B)",
+  "developer": "Team 'MOSS Transcribe Diarize' (MLC-SLM 2 leaderboard name; organisational affiliation not verified)",
+  "category": "audio-llm",
+  "openness": null,
+  "version": "MLC-SLM 2 Task 1 submission (Eval tcpMER 14.93, rank 1)",
+  "release_date": null,
+  "architecture": "End-to-end: Whisper-large-v3 encoder + acoustic adaptor + Qwen3-8B; speaker identities and temporal positions as tokens in one output sequence; speaker tokens randomly remapped during training; three-stage training with speaker-attributed SFT and domain adaptation; external data: multilingual ASR, meeting and synthetic data (organiser summary, Table 1 and text).",
+  "parameters": "Not stated (Qwen3-8B LLM plus a Whisper-large-v3 encoder; no total given)",
+  "weights_available": false,
+  "weights_url": null,
+  "license_weights": null,
+  "license_code": null,
+  "commercial_use": "unknown",
+  "lifecycle": "research",
+  "deprecation_notes": "Challenge system; no team paper, code or weights located. Not the released 0.9B openmoss-team/moss-transcribe-diarize checkpoint (WS10 audit NUM-01 on row B-WS05-872).",
+  "deployment": [],
+  "languages": "14 languages / 21 variants (MLC-SLM 2 data)",
+  "language_detection": "unknown",
+  "code_switching": "unknown",
+  "punctuation_casing": "unknown",
+  "keyword_prompting": "unknown",
+  "timestamps": "segment",
+  "streaming": "none",
+  "batch": true,
+  "long_form": null,
+  "native_diarization": "yes",
+  "diarization_notes": "Joint speaker-token generation, no external diarization module; evaluated on 2-speaker conversations.",
+  "max_speakers": null,
+  "hallucination_notes": null,
+  "routes": [],
+  "strengths": [
+   "1st on the organiser-scored MLC-SLM 2 Task 1 Eval, tcpMER 14.93% (B-WS05-872)."
+  ],
+  "weaknesses": [
+   "No public system paper or release; details only via the organisers' summary.",
+   "Tuned on in-domain challenge data; not an off-the-shelf model, so exclude from product rankings."
+  ],
+  "source_ids": [
+   "S-WS12ORPHA-031"
+  ],
+  "confidence": "medium",
+  "notes": "leaderboard-only: named only in the MLC-SLM 2 organisers' paper (Table 1 and Section 5). Same pattern as catalog record mlc-slm2/cake-vpbank. The team name equals the OpenMOSS / MOSI.AI product name, but the paper does not state the affiliation, the parameter count or any link to a release, and the architecture (Qwen3-8B) differs from the released 0.9B model; relation to the MOSS API model openmoss/moss-transcribe-diarize-pro (architecture and size undisclosed) is unknown. openness=null: unreleased research system.",
+  "verification_status": "leaderboard-only",
+  "alias_of": null,
+  "merge_hint": "Row B-WS05-872 (S-WS05-067) belongs here. Orphan mlc-slm-2026/moss-transcribe-diarize-team (row B-WS07-054, S-WS07-016: same organiser paper, same Eval tcpMER 14.93, rank 1) is the same team system; batch B left it as an orphan because no record existed. Once this record is merged, alias mlc-slm-2026/moss-transcribe-diarize-team here and count B-WS07-054 / B-WS05-872 once. Do not merge into openmoss-team/moss-transcribe-diarize or openmoss/moss-transcribe-diarize-pro."
+ }
+]

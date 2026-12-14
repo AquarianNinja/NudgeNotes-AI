@@ -1,0 +1,13 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+assemblyai-batch-entity-monetary-amounts,amazon/transcribe,True,18.2,18.2,10.0,10.0,1,B-WS03-4366,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4366
+assemblyai-batch-entity-monetary-amounts,speechmatics/enhanced,True,20.2,18.2,9.0099,9.0909,1,B-WS03-4438,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4438
+assemblyai-batch-entity-monetary-amounts,google/gemini-3.5-transcribe,True,20.7,18.2,8.7923,8.1818,1,B-WS03-4330,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4330
+assemblyai-batch-entity-monetary-amounts,coherelabs/cohere-transcribe-03-2026,True,22.0,18.2,8.2727,7.2727,1,B-WS03-4390,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4390
+assemblyai-batch-entity-monetary-amounts,mistralai/voxtral-mini-2602,True,23.7,18.2,7.6793,6.3636,1,B-WS03-4378,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4378
+assemblyai-batch-entity-monetary-amounts,soniox/stt-async-v5,True,24.0,18.2,7.5833,5.4545,1,B-WS03-4354,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4354
+assemblyai-batch-entity-monetary-amounts,microsoft/azure-transcribe,True,24.5,18.2,7.4286,4.5455,1,B-WS03-4450,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4450
+assemblyai-batch-entity-monetary-amounts,gladia/solaria-1,True,24.6,18.2,7.3984,3.6364,1,B-WS03-4402,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4402
+assemblyai-batch-entity-monetary-amounts,openai/gpt-4o-transcribe,True,25.4,18.2,7.1654,2.7273,1,B-WS03-4426,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4426
+assemblyai-batch-entity-monetary-amounts,assemblyai/universal-3-5-pro,True,26.3,18.2,6.9202,1.8182,1,B-WS03-4342,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4342
+assemblyai-batch-entity-monetary-amounts,nvidia/parakeet-tdt-0.6b-v3,True,30.4,18.2,5.9868,0.9091,1,B-WS03-4474,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4474
+assemblyai-batch-entity-monetary-amounts,elevenlabs/scribe_v2,True,66.2,18.2,2.7492,0.0,1,B-WS03-4462,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4462

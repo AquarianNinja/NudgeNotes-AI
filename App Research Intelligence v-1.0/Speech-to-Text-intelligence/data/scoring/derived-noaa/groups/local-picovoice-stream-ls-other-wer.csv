@@ -1,0 +1,10 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+local-picovoice-stream-ls-other-wer,nvidia/nemotron-3.5-asr-streaming-0.6b,True,7.8,7.8,10.0,10.0,1,B-WS03-1920,streaming engine 'Nemotron 3.5 ASR Streaming',C,B-WS03-1920
+local-picovoice-stream-ls-other-wer,picovoice/cheetah,True,7.9,7.8,9.8734,8.75,1,B-WS03-1960,streaming engine 'Picovoice Cheetah',C,B-WS03-1960
+local-picovoice-stream-ls-other-wer,moonshine-ai/moonshine-streaming-medium,True,11.4,7.8,6.8421,7.5,1,B-WS03-1955,streaming engine 'Moonshine Medium',C,B-WS03-1955
+local-picovoice-stream-ls-other-wer,alphacephei/vosk-model-en-us,True,12.7,7.8,6.1417,6.25,1,B-WS03-1940,streaming engine 'Vosk Large',C,B-WS03-1940
+local-picovoice-stream-ls-other-wer,moonshine-ai/moonshine-streaming-small,True,15.0,7.8,5.2,5.0,1,B-WS03-1950,streaming engine 'Moonshine Small',C,B-WS03-1950
+local-picovoice-stream-ls-other-wer,openai/whisper-base,True,19.9,7.8,3.9196,3.75,1,B-WS03-1930,streaming engine 'Whisper.cpp Streaming Base',C,B-WS03-1930
+local-picovoice-stream-ls-other-wer,alphacephei/vosk-model-small-en-us-0.15,True,21.0,7.8,3.7143,2.5,1,B-WS03-1935,streaming engine 'Vosk Small',C,B-WS03-1935
+local-picovoice-stream-ls-other-wer,openai/whisper-tiny,True,23.3,7.8,3.3476,1.25,1,B-WS03-1925,streaming engine 'Whisper.cpp Streaming Tiny',C,B-WS03-1925
+local-picovoice-stream-ls-other-wer,moonshine-ai/moonshine-streaming-tiny,True,28.7,7.8,2.7178,0.0,1,B-WS03-1945,streaming engine 'Moonshine Tiny',C,B-WS03-1945

@@ -1,0 +1,11 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+oal-arxiv-v4-multilingual-rtfx-a100,nvidia/parakeet-tdt-0.6b-v3,True,1720.0,1720.0,10.0,10.0,1,B-WS03-1818,paper Table 4 entry 'NVIDIA Parakeet TDT 0.6B v3',A,B-WS03-1818
+oal-arxiv-v4-multilingual-rtfx-a100,nvidia/canary-1b-v2,True,634.0,1720.0,3.686,8.8889,1,B-WS03-1797,paper Table 4 entry 'NVIDIA Canary 1B v2',A,B-WS03-1797
+oal-arxiv-v4-multilingual-rtfx-a100,coherelabs/cohere-transcribe-03-2026,True,491.0,1720.0,2.8547,7.7778,1,B-WS03-1770,paper Table 4 entry 'Cohere Labs Transcribe',A,B-WS03-1770
+oal-arxiv-v4-multilingual-rtfx-a100,hf-audio/omniasr-ctc-7b-v2,True,155.0,1720.0,0.9012,6.6667,1,B-WS03-1832,paper Table 4 entry 'Meta Omnilingual ASR CTC 7B v2',A,B-WS03-1832
+oal-arxiv-v4-multilingual-rtfx-a100,qwen/qwen3-asr-1.7b,True,113.0,1720.0,0.657,5.5556,1,B-WS03-1825,paper Table 4 entry 'Qwen3 ASR 1.7B',A,B-WS03-1825
+oal-arxiv-v4-multilingual-rtfx-a100,openai/whisper-large-v3,True,111.0,1720.0,0.6453,4.4444,1,B-WS03-1811,paper Table 4 entry 'OpenAI Whisper Large v3',A,B-WS03-1811
+oal-arxiv-v4-multilingual-rtfx-a100,microsoft/phi-4-multimodal-instruct,True,78.2,1720.0,0.4547,3.3333,1,B-WS03-1790,paper Table 4 entry 'Microsoft Phi 4 Multimodal Instruct',A,B-WS03-1790
+oal-arxiv-v4-multilingual-rtfx-a100,mistralai/voxtral-small-24b-2507,True,42.0,1720.0,0.2442,2.2222,1,B-WS03-1763,paper Table 4 entry 'Mistral AI Voxtral Small 24B',A,B-WS03-1763
+oal-arxiv-v4-multilingual-rtfx-a100,meta/omniasr_llm_7b,True,21.8,1720.0,0.1267,1.1111,1,B-WS03-1804,paper Table 4 entry 'Meta Omnilingual ASR LLM 7B (v1)',A,B-WS03-1804
+oal-arxiv-v4-multilingual-rtfx-a100,hf-audio/omniasr-llm-7b-v2,True,21.2,1720.0,0.1233,0.0,1,B-WS03-1783,paper Table 4 entry 'Meta Omnilingual ASR LLM 7B v2',A,B-WS03-1783

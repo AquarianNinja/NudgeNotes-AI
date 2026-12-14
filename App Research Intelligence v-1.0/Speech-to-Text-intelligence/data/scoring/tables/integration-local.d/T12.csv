@@ -1,0 +1,13 @@
+model_id,item,status,tier,evidence,note
+google/mlkit-genai-speech-recognition,licence_commercial_clear,no,C,S-WS02-098,"No weights or code licence: Google APIs Terms plus ML Kit GenAI API Additional Terms (2025-05-14), which add field-of-use limits (users 18+ and no apps likely used by under-18s, no clinical or medical-advice use, no competing products, only the documented features)."
+google/mlkit-genai-speech-recognition,licence_redistribution,no,C,S-WS02-098;S-WS02-071,"The app ships only the SDK; the model is fetched on device through Android AICore, and the terms forbid extracting or replicating model weights, so it cannot be bundled or redistributed."
+google/mlkit-genai-speech-recognition,ungated_download,yes,C,S-WS02-071;S-WS13TABT12-010,SDK com.google.mlkit:genai-speech-recognition from Google Maven; the model download is started through the API with no registration or click-through. Availability is device-gated (Advanced: listed Pixel/Snapdragon/Dimensity/Exynos chipsets; Basic: API 31+; not on unlocked bootloaders).
+google/mlkit-genai-speech-recognition,offline_verified,unknown,C,S-WS02-071,"Inference is on-device (on-device Gemini model / traditional on-device model), but offline operation is not stated, and model download and AICore configuration need network."
+google/mlkit-genai-speech-recognition,no_default_telemetry,no,C,S-WS02-099,"ML Kit Android SDKs send device and app information, identifiers and performance metrics (genai-speech-recognition also configured languages) for diagnostics and usage analytics; no switch to disable it is documented."
+google/mlkit-genai-speech-recognition,cross_platform_runtime,no,C,S-WS02-071,Android only (minSdk 26).
+google/mlkit-genai-speech-recognition,quantised_artifacts,unknown,C,S-WS02-071,Model format and quantisation not documented.
+google/mlkit-genai-speech-recognition,active_maintenance,yes,C,S-WS13TABT12-010,genai-speech-recognition 1.0.0-beta1 released 2026-12-08 (Alpha to Beta).
+google/mlkit-genai-speech-recognition,long_form_support,unknown,C,S-WS02-071,Whole-file transcription via AudioSource.fromFile()/fromUri() is documented; no maximum length or long-form behaviour is stated.
+google/mlkit-genai-speech-recognition,word_timestamps,yes,C,S-WS02-071,enableWordTiming returns per-word millisecond offsets; streaming sources only (ONE_SHOT file sources throw IllegalArgumentException).
+google/mlkit-genai-speech-recognition,revision_pinning,unknown,C,S-WS02-071,"The SDK version can be pinned in Gradle, but the on-device model is managed by AICore and model-version pinning is not documented; Beta with no deprecation policy."
+google/mlkit-genai-speech-recognition,multiple_runtimes,no,C,S-WS02-071,Single runtime: ML Kit with AICore on Android.

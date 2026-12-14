@@ -1,0 +1,8 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+halas-hallucination-rate,nyralabs/crisperwhisper,True,21.4,21.4,10.0,10.0,1,B-WS03-2022,"utterance-level, human annotated",B,B-WS03-2022
+halas-hallucination-rate,openai/whisper-large-v3,True,23.8,21.4,8.9916,8.3333,1,B-WS03-2016,"utterance-level, human annotated",B,B-WS03-2016
+halas-hallucination-rate,openai/whisper-large-v3-turbo,True,29.4,21.4,7.2789,6.6667,1,B-WS03-2019,"utterance-level, human annotated",B,B-WS03-2019
+halas-hallucination-rate,nvidia/canary-1b-flash,True,30.4,21.4,7.0395,5.0,1,B-WS03-2028,"utterance-level, human annotated",B,B-WS03-2028
+halas-hallucination-rate,nvidia/canary-1b,True,33.6,21.4,6.369,3.3333,1,B-WS03-2025,"utterance-level, human annotated",B,B-WS03-2025
+halas-hallucination-rate,nvidia/parakeet-tdt-0.6b-v2,True,33.7,21.4,6.3501,1.6667,1,B-WS03-2031,"utterance-level, human annotated",B,B-WS03-2031
+halas-hallucination-rate,openai/whisper-large-v2,True,43.8,21.4,4.8858,0.0,1,B-WS03-2013,"utterance-level, human annotated",B,B-WS03-2013

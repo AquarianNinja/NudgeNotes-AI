@@ -1,0 +1,483 @@
+{
+  "workstream": "WS02",
+  "lens": "commercial-legal-privacy-platform",
+  "auditor": "WS10 independent audit (commercial/legal/privacy/platform lens)",
+  "audit_date": "2026-12-13",
+  "status": "complete",
+  "method_notes": "Primary sources fetched live on 2026-12-13: Hugging Face model API (https://huggingface.co/api/models/<repo>) for all 54 HF records plus 33 discovery-log/conversion repos; raw model cards (https://huggingface.co/<repo>/raw/main/README.md); licence texts (OpenMDW-1.1, NVIDIA Open Model License, FunASR MODEL_LICENSE, Gemma 4 licence page, CrisperWhisper 2.0 LICENSE.md, Kroko LICENSE); raw GitHub READMEs and GitHub REST API licence fields; Apple developer JSON docs; Android, ML Kit (guide, GenAI terms, data disclosure), Microsoft Learn and MDN (page + browser-compat data); Cohere and Mistral model/deprecation docs; Moondream Photon docs; vLLM, ONNX Runtime and huggingface_hub telemetry docs. WebSearch not used. Nothing was installed or run beyond curl/HTML-to-text extraction.",
+  "planned_claims": [
+    "L01 parakeet-tdt-0.6b-v3: CC-BY-4.0, ungated, commercial yes",
+    "L02 cohere-transcribe-2.0: Apache-2.0, ungated, released 2026-12-04, commercial yes",
+    "L03 cohere-transcribe-2.0-nano: Apache-2.0, ungated, commercial yes",
+    "L04 qwen3-asr-1.7b / 0.6b: Apache-2.0, ungated",
+    "L05 nemotron-3.5-transcribe-30b-a4b: OpenMDW-1.1, ungated, commercial yes*",
+    "L06 moss-transcribe-diarize: Apache-2.0, ungated",
+    "L07 whisper-large-v3-turbo: MIT, ungated",
+    "L08 nemotron-3.5-asr-streaming-0.6b: OpenMDW-1.1, ungated",
+    "L09 moonshine-streaming tiny/small/medium: MIT, ungated; library+models MIT; 'no account or API keys'",
+    "L10 granite-speech-5.0-470m-turboctc: Apache-2.0, ungated",
+    "L11 OpenMDW-1.1 licence text permits commercial use/redistribution (yes*)",
+    "L12 NVIDIA Open Model License permits commercial use (yes*) for nemotron-speech-streaming-en-0.6b / multitalker-parakeet",
+    "L13 nyralabs/CrisperWhisper CC-BY-NC-4.0 (no commercial); CrisperWhisper2.0 non-commercial research licence",
+    "L14 facebook/mms-1b-all CC-BY-NC-4.0 (no commercial)",
+    "L15 SenseVoiceSmall FunASR Model License v1.1 'reference and learning purposes only', commercial unknown; GGUF repo labelled Apache-2.0",
+    "L16 Banafo/Kroko-ASR community models CC-BY-SA (card) vs Hub license_name 'test'; commercial models sold separately",
+    "L17 TheStage thewhisper-large-v3-turbo CC-BY-4.0 repo; engines need token; paid offers",
+    "L18 cohere-transcribe-03-2026 gated=auto, Apache-2.0 (and JSON lifecycle 'deprecated')",
+    "L19 google/gemma-4-e4b-it Apache-2.0",
+    "L20 microsoft/vibevoice-asr (+bitnet, streaming-7b) MIT, commercial yes",
+    "L21 microsoft/phi-4-multimodal-instruct MIT",
+    "L22 mistral voxtral mini-3b / mini-4b-realtime / small-24b Apache-2.0",
+    "L23 kyutai stt CC-BY-4.0 weights; code MIT/Apache",
+    "L24 ibm-granite/granite-speech-5.0-470m-turboctc-nc licence (suffix suggests NC, not verified)",
+    "L25 moondream/parakeet-ultra CC-BY-4.0; Photon runtime terms",
+    "L26 cactus-compute/whistle Apache-2.0; engine downloads on first use",
+    "L27 remaining record licence tags (canary family, parakeet v2, nemotron-speech-streaming, multitalker, fun-asr-nano, gigaam, omniasr, fireredasr2, dolphin, glm-asr-nano, reazonspeech, rumble, kotoba, distil, whisper-large-v3/small)",
+    "L28 discovery-log licence/gating statements (ishiki, VoxNexus, MedASR, IndicConformer, Kroko XL, parakeet-unified, nemotron-labs-unified, parakeet-redux, Phonon, MiMo, Kimi-Audio, Step-Audio-2-mini, Qwen3-Omni, Confucius4, Voxtral-Arabic)",
+    "L29 Picovoice Leopard proprietary; AccessKey online validation; 'not downloadable weights'; commercial terms",
+    "L30 alphacephei vosk-model-small-en-us-0.15 Apache-2.0",
+    "P01 Apple SpeechTranscriber/SpeechAnalyzer 26.0+, assets downloaded from Apple servers (AssetInventory)",
+    "P02 Apple DictationTranscriber 26.0+; SFSpeechRecognizer on-device support flag",
+    "P03 Android SpeechRecognizer on-device methods 'Deprecated in API level 10000'; default impl may stream to servers; record lifecycle 'deprecated'",
+    "P04 ML Kit GenAI Speech Recognition beta, minSdk 26, device lists, Basic API 31+; commercial 'yes' under 'ML Kit terms'",
+    "P05 Windows.Media.SpeechRecognition topic constraints are web-service grammars",
+    "P06 Web Speech API processLocally semantics; support table not retrieved",
+    "N01 NeMo-Speech.cpp downloads default GGUF on first use",
+    "N02 WhisperKit auto-downloads models",
+    "N03 kotoba-whisper diarization needs gated pyannote models",
+    "N04 Qwen3-ASR-Flash API-only; Mistral Transcribe 3 API-only",
+    "N05 internet_dependencies 'Hub download on first run' as the complete offline caveat for most records (telemetry, revalidation calls)",
+    "N06 converted runtime artefacts (Core ML, sherpa-onnx, GGUF) keep upstream licences"
+  ],
+  "findings": [
+    {
+      "finding_id": "WS02-COM-F01",
+      "severity": "important",
+      "location": "WS02-models.json records microsoft/vibevoice-asr, microsoft/vibevoice-asr-streaming-7b, microsoft/vibevoice-asr-bitnet (commercial_use: yes); WS02-local-asr-models.md §3.2 rows, §3.5 server-local table, §3.8 per-tier picks ('Workstations / servers: Nemotron 3.5 Transcribe 30B or VibeVoice-ASR (diarized)')",
+      "claim": "VibeVoice-ASR family: MIT licence, commercial use yes (no caveat)",
+      "issue_type": "license",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "HF API: microsoft/VibeVoice-ASR license:mit, gated false (also -BitNet and -Streaming-7B: mit, ungated); GitHub API: microsoft/VibeVoice MIT, microsoft/VibeASR.cpp MIT. The HF card has no use restriction. But the official family repo README (microsoft/VibeVoice, which lists VibeVoice-ASR-7B, VibeVoice-ASR-Streaming and VibeVoice-ASR-BitNet in its model table) ends its 'Risks and Limitations' section with: 'We do not recommend using VibeVoice in commercial or real-world applications without further testing and development. This model is intended for research and development purposes only. Please use responsibly.' The same README records that Microsoft removed the VibeVoice-TTS code on 2025-09-05 after misuse ('Disabled' in the model table), so the vendor has withdrawn artefacts from this family before. The MIT licence has no field-of-use restriction, so the licence reading 'commercial yes' stands, but the developer's own intended-use statement is research/R&D only.",
+      "evidence_url": "https://github.com/microsoft/VibeVoice/blob/main/README.md",
+      "proposed_correction": "Keep license_weights MIT and commercial_use 'yes' (licence reading), and add to the three records' notes/weaknesses and to the §3.5/§3.8 text: 'Microsoft's VibeVoice repo states it does not recommend use in commercial or real-world applications without further testing and that the models are intended for research and development purposes only (README, Risks and Limitations). Not a licence term, but a vendor intended-use statement; the TTS sibling was withdrawn in 2025. Flag to WS09.'"
+    },
+    {
+      "finding_id": "WS02-COM-F02",
+      "severity": "important",
+      "location": "WS02-models.json record coherelabs/cohere-transcribe-03-2026 (lifecycle: deprecated; deprecation_notes: 'Superseded by cohere-transcribe-2.0 (2026-12-04) per 2.0 card'); weaknesses 'Superseded ...'",
+      "claim": "cohere-transcribe-03-2026 lifecycle is 'deprecated'",
+      "issue_type": "incorrect",
+      "verdict": "refuted",
+      "evidence": "Cohere's official models page (Audio section, accessed 2026-12-13) lists: 'cohere-transcribe-03-2026 | Live | Our first-generation open-weight model for multilingual speech transcription | 25MB | Audio Transcriptions', alongside cohere-transcribe-2.0 (Live), cohere-transcribe-2.0-nano (Live) and cohere-transcribe-arabic-07-2026 (Live, 'Fine-tune of cohere-transcribe-03-2026'). The page also says 'Cohere Transcribe (cohere-transcribe-03-2026) is available on Microsoft Foundry'. Cohere's Deprecations page lists no Transcribe deprecation (it defines Legacy/Deprecated states explicitly). The Cohere Transcribe 2.0 card only calls 03-2026 'the previous release'. HF API: repo still live, gated=auto, lastModified 2026-12-07. Superseded is not deprecated. (WS01C's record of the same model_id uses lifecycle GA, so the merged dataset currently disagrees with itself.)",
+      "evidence_url": "https://docs.cohere.com/docs/models",
+      "proposed_correction": "Set lifecycle to 'GA' and rewrite deprecation_notes: 'Superseded by Cohere Transcribe 2.0 (2026-12-04) but still listed as Live by Cohere (models page, 2026-12-13); no deprecation announced. Weights gated=auto on HF; an ungated Apache-2.0 GGUF mirror exists (handy-computer/cohere-transcribe-03-2026-gguf).' Keep the 'superseded' weakness."
+    },
+    {
+      "finding_id": "WS02-COM-F03",
+      "severity": "important",
+      "location": "WS02-models.json record google/mlkit-genai-speech-recognition (license_weights 'ML Kit terms', commercial_use 'yes', internet_dependencies); WS02-local-asr-models.md §3.9 ML Kit row",
+      "claim": "ML Kit GenAI Speech Recognition: commercially usable under 'ML Kit terms'; the only internet dependency is model download when status is DOWNLOADABLE",
+      "issue_type": "license",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "ML Kit GenAI API Additional Terms of Service (last modified May 14, 2025; page updated 2025-10-29): 'You must be 18 years of age or older to use the APIs. You also won't use the Services as part of a website, application, or other service ... that is directed towards or is likely to be accessed by individuals under the age of 18.' Also: production use allowed 'but Google may enforce rate limits'; Services labelled Preview/Experimental may not be used in production (Speech recognition is labelled Beta; the guide says 'not subject to any SLA or deprecation policy'); must comply with the Prohibited Use Policy; no use 'in clinical practice'; no reverse engineering/extracting model weights; developer is 'responsible for informing users ... about Google's processing of metrics data'. ML Kit Android data disclosure (updated 2026-07-15): ML Kit SDKs 'collect device information, app information, performance metrics, and other data for diagnostics and usage analytics', sent over HTTPS; 'For GenAI features: User, device or other identifiers'; for com.google.mlkit:genai-speech-recognition additionally 'Configured languages'. The guide's troubleshooting section says AICore must download 'latest configurations from server' after device setup (needs internet; 'a few minutes to a few hours'). None of these terms or data flows is recorded by WS02.",
+      "evidence_url": "https://developers.google.com/ml-kit/genai-terms",
+      "proposed_correction": "Change commercial_use to 'restricted' (or keep 'yes' with an explicit caveat) and add: 'ML Kit GenAI Additional Terms: users must be 18+ and the API may not be used in apps directed to or likely to be accessed by under-18s; Prohibited Use Policy applies; no clinical/medical use; Google may rate-limit; Beta, no SLA/deprecation policy. ML Kit sends diagnostics/usage analytics (device and app info, user/device identifiers for GenAI features, performance metrics, configured languages) to Google over HTTPS; app must disclose this (Play Data safety). AICore needs network for initial configuration and model download.' Cite https://developers.google.com/ml-kit/genai-terms and https://developers.google.com/ml-kit/android-data-disclosure. Not legal advice; flag to WS09."
+    },
+    {
+      "finding_id": "WS02-COM-F04",
+      "severity": "important",
+      "location": "WS02-local-asr-models.md §3.1 headline finding 5 ('Several \"offline\" paths still have internet dependencies' list); WS02-models.json local.internet_dependencies (most records: 'Hub download on first run')",
+      "claim": "The offline caveats are first-run weight downloads plus the listed vendor/OS dependencies (Apple assets, Android model download, Picovoice AccessKey, TheStage token, Cactus engine download, gated pyannote)",
+      "issue_type": "privacy",
+      "verdict": "corrected",
+      "evidence": "The list omits default-on telemetry and recurring network calls in runtimes WS02 recommends. (1) vLLM (serving path for Cohere 2.0/Nano, Qwen3-ASR, Nemotron 30B, MOSS, VibeVoice): 'vLLM collects anonymous usage data by default'; opt out with VLLM_NO_USAGE_STATS=1, DO_NOT_TRACK=1 or ~/.config/vllm/do_not_track (docs/usage/usage_stats.md). (2) ONNX Runtime (onnx-asr; sherpa-onnx/Moonshine builds that link official ORT binaries): 'Telemetry is turned ON by default in the official builds'; Linux, macOS, Android and iOS builds use 1DS to send trace events 'to Microsoft's telemetry backend over HTTPS'; 'Android and iOS retain the SDK's platform device IDs'; disable with ORT_DISABLE_TELEMETRY=1 before init or build with --no_telemetry; WebAssembly builds have no telemetry (docs/Privacy.md). (3) Hugging Face libraries (transformers path for most records): 'By default, some data is collected by HF libraries (transformers, datasets, gradio,..)'; disable with HF_HUB_DISABLE_TELEMETRY=1; and 'even if the latest version of a file is cached, calling hf_hub_download still triggers a HTTP request' unless HF_HUB_OFFLINE=1 - so 'first run only' understates network use. (4) Cactus (Whistle): 'Anonymous Python usage counts can be disabled with CACTUS_TELEMETRY=0' (on by default). (5) ML Kit diagnostics (see F03).",
+      "evidence_url": "https://github.com/vllm-project/vllm/blob/main/docs/usage/usage_stats.md",
+      "proposed_correction": "Add a bullet to §3.1 item 5 and to the affected records' internet_dependencies: 'Default-on telemetry: vLLM usage stats (VLLM_NO_USAGE_STATS=1 / DO_NOT_TRACK=1); ONNX Runtime official builds, incl. Android/iOS device IDs (ORT_DISABLE_TELEMETRY=1 or --no_telemetry build; check the ORT build bundled by onnx-asr / sherpa-onnx / Moonshine); Hugging Face libraries (HF_HUB_DISABLE_TELEMETRY=1) and HF revalidation calls on every load unless HF_HUB_OFFLINE=1; Cactus (CACTUS_TELEMETRY=0); ML Kit diagnostics. A guaranteed-offline mode must set these and pre-stage weights.' Sources: vLLM usage_stats.md, https://github.com/microsoft/onnxruntime/blob/main/docs/Privacy.md, https://github.com/huggingface/huggingface_hub/blob/main/docs/source/en/package_reference/environment_variables.md, https://github.com/cactus-compute/cactus/blob/main/README.md. Flag to WS08/WS09."
+    },
+    {
+      "finding_id": "WS02-COM-F05",
+      "severity": "minor",
+      "location": "WS02-models.json record google/android-speechrecognizer (lifecycle: deprecated; weaknesses 'Deprecation flag'); WS02-local-asr-models.md §3.9 Android row",
+      "claim": "Android SpeechRecognizer on-device engine lifecycle is 'deprecated'",
+      "issue_type": "platform",
+      "verdict": "corrected",
+      "evidence": "The Android reference page confirms the quoted text: 'The implementation of this API is likely to stream audio to remote servers ... not intended to be used for continuous recognition', and only two members, createOnDeviceSpeechRecognizer and isOnDeviceRecognitionAvailable, are marked 'Deprecated in API level 10000' (10000 is the in-development platform level; the page's API selector runs REL 10000, 37.2, 37.1 ...). No deprecation message or replacement is given, and the class itself, createSpeechRecognizer, checkRecognitionSupport and triggerModelDownload are not marked deprecated. WS02's deprecation_notes describe this correctly, but the record-level lifecycle 'deprecated' overstates it and will propagate into merged tables.",
+      "evidence_url": "https://developer.android.com/reference/android/speech/SpeechRecognizer",
+      "proposed_correction": "Set lifecycle to 'GA' and keep the deprecation_notes: 'createOnDeviceSpeechRecognizer and isOnDeviceRecognitionAvailable are flagged Deprecated in the in-development API level 10000 with no replacement stated; class not deprecated (page read 2026-12-13).' The main reason to avoid it for meetings is the documented 'not intended ... for continuous recognition'."
+    },
+    {
+      "finding_id": "WS02-COM-F06",
+      "severity": "minor",
+      "location": "WS02-local-asr-models.md §2.2 discovery log row 'ibm-granite/granite-speech-5.0-470m-turboctc-nc'",
+      "claim": "granite-speech-5.0-470m-turboctc-nc: 'Licence suffix suggests non-commercial. Not verified.'",
+      "issue_type": "license",
+      "verdict": "corrected",
+      "evidence": "HF API: license:cc-by-nc-sa-4.0, gated false, created 2026-08-17. Card: '> Disclaimer: This model is intended for research and non-commercial use-only. See Granite Speech 5.0 Turbo CTC if interested in commercial use.' 'released for research and noncommercial purposes only'; English-only; ~75,000 h training audio; 'Release Date: August 25, 2026'; 'License: CC-BY-NC-SA-4.0'. The shortlisted ibm-granite/granite-speech-5.0-470m-turboctc is a different repo (Apache-2.0, multilingual, release Oct 21, 2026, 'intended to be used in enterprise applications'); the OAL v1.18.0 relay row in the Cohere 2.0 card is labelled 'granite-5.0-470m-turboctc' (the Apache-2.0 repo). Side-by-side conversions of both variants exist, so the wrong one is easy to pull: handy-computer (the transcribe.cpp GGUF host) publishes granite-speech-5.0-470m-turboctc-gguf (apache-2.0) and granite-speech-5.0-470m-turboctc-nc-gguf (cc-by-nc-sa-4.0); iky1e publishes -mlx and -nc-mlx sets; superflow-hq and tryambientai publish -nc GGUFs (HF API search 'granite-speech-5.0', 2026-12-13).",
+      "evidence_url": "https://huggingface.co/api/models/ibm-granite/granite-speech-5.0-470m-turboctc-nc",
+      "proposed_correction": "Replace 'Not verified' with: 'CC-BY-NC-SA-4.0, research and non-commercial use only (card disclaimer); English-only sibling. Do not confuse with the shortlisted Apache-2.0 multilingual granite-speech-5.0-470m-turboctc.' When recommending transcribe.cpp/MLX artefacts, name the exact Apache-2.0 repos (e.g. handy-computer/granite-speech-5.0-470m-turboctc-gguf) and warn that '-nc' conversions inherit CC-BY-NC-SA-4.0."
+    },
+    {
+      "finding_id": "WS02-COM-F07",
+      "severity": "minor",
+      "location": "WS02-local-asr-models.md §2.2 discovery log row 'mistralai/Voxtral-Mini-4B-Realtime-Arabic' ('licence field missing in Hub metadata ... Licence unverified')",
+      "claim": "Voxtral-Mini-4B-Realtime-Arabic licence unverified",
+      "issue_type": "license",
+      "verdict": "corrected",
+      "evidence": "HF API confirms no license tag in metadata (created 2026-10-08, lastModified 2026-12-01, ungated), but the model card's '## License' section states: 'This model is licensed under the Apache 2.0 License.'",
+      "evidence_url": "https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-Arabic/raw/main/README.md",
+      "proposed_correction": "Change to: 'Hub metadata has no licence field, but the card text states Apache 2.0 (read 2026-12-13).'"
+    },
+    {
+      "finding_id": "WS02-COM-F08",
+      "severity": "minor",
+      "location": "WS02-models.json record moondream/parakeet-ultra (local.internet_dependencies 'Photon licensing/connectivity Not Independently Verified'; offline_inference_verified 'unknown'; weakness 'Runtime (Photon) terms not verified'); WS02-local-asr-models.md §2.1 note",
+      "claim": "Moondream Photon runtime terms and connectivity are not verified",
+      "issue_type": "missing-source",
+      "verdict": "corrected",
+      "evidence": "Photon page: 'Is it free? Yes. pip install moondream and run any supported model on your own hardware at no cost.' Moondream docs, Speech Transcription: 'Photon downloads the selected checkpoint from Hugging Face on first use and caches it locally ... Local Photon models do not require a Moondream API key.' Docs, Run Moondream Locally: Photon ASR runs 'on NVIDIA GPUs' (Ampere or newer; Linux x86_64/aarch64 or Windows AMD64); 'API key: Optional for base models ... required for finetuned models'. The Speech Transcription page lists four checkpoints (openai/whisper-large-v3-turbo, Qwen/Qwen3-ASR-0.6B, Qwen/Qwen3-ASR-1.7B, nvidia/parakeet-tdt-0.6b-v3) and does not list moondream/parakeet-ultra, although the parakeet-ultra card shows md.photon('moondream/parakeet-ultra'). The moondream PyPI package (2.6.1) declares no licence (license and license_expression null, no licence classifier), so the runtime licence remains unknown. Moondream's Terms (moondream.ai/terms, s.6.3) let M87 Labs 'generate or collect general performance and usage data about your use of the Service'; whether local Photon emits such usage data is not documented.",
+      "evidence_url": "https://docs.moondream.ai/transcription",
+      "proposed_correction": "Update internet_dependencies to: 'Photon is free for local use and needs no Moondream API key for local models; downloads the checkpoint from HF on first use; Photon ASR is NVIDIA-GPU-only (Ampere+). Runtime licence not declared on PyPI (moondream 2.6.1) - unknown.' Keep offline_inference_verified 'unknown' until the runtime licence and an offline run are documented; restrict deployment tiers to NVIDIA-GPU desktop/server."
+    },
+    {
+      "finding_id": "WS02-COM-F09",
+      "severity": "minor",
+      "location": "WS02-models.json record thestageai/thewhisper-large-v3-turbo (local.internet_dependencies: 'whether validation needs connectivity at runtime Not Independently Verified')",
+      "claim": "Whether TheStage token validation needs connectivity at runtime is not verified",
+      "issue_type": "missing-source",
+      "verdict": "corrected",
+      "evidence": "The TheStage card states for the Android SDK: 'Add the android.permission.INTERNET permission for token validation and engine downloads.' For the Apple SDK: 'Initial engine downloads require network access. Token validation and offline behavior depend on the SDK release and license; follow the pinned release's licensing documentation.' It also documents 'LicensingError: Paid session offer ..._RTX is not available' for an older elastic-models release, and that the root fine-tuned checkpoint 'runs with plain transformers ... Neither a TheStage AI access token nor a Hugging Face token is needed'. HF API: license cc-by-4.0, ungated.",
+      "evidence_url": "https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo/raw/main/README.md",
+      "proposed_correction": "Replace 'Not Independently Verified' with: 'Engine SDKs need network for token validation and engine downloads (Android: INTERNET permission required for token validation); offline behaviour after validation depends on SDK release/licence. The plain CC-BY-4.0 checkpoint needs no token.'"
+    },
+    {
+      "finding_id": "WS02-COM-F10",
+      "severity": "minor",
+      "location": "WS02-local-asr-models.md §4 item 9 and §3.3 SenseVoice row; WS02-models.json record funaudiollm/sensevoicesmall (license_weights, commercial_use 'unknown', weaknesses)",
+      "claim": "SenseVoiceSmall weights use the FunASR Model Licence v1.1 ('reference and learning purposes only', no commercial clause); the GGUF repo's Apache-2.0 label is a conversion relabelling",
+      "issue_type": "license",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "HF API: FunAudioLLM/SenseVoiceSmall license:other, license_name 'model-license', link to FunASR MODEL_LICENSE; FunAudioLLM/SenseVoiceSmall-GGUF license:apache-2.0 (created 2026-06-20). MODEL_LICENSE v1.1 text: §2.1 grant 'You are free to use, copy, modify, and share [FunASR Software]'; §2.2 attribution + 'retain relevant model names'; the phrase 'provided for reference and learning purposes only' sits in §3 Responsibility and Risk (a disclaimer), not in the grant; §4.2 non-disparagement: 'unjustified denigration, malicious smearing, or baseless insults against [FunASR Software]' -> 'automatic forfeiture of all licenses'; §6 revisions 'will take effect automatically' and continued use means acceptance; §7 governing law left as the placeholder '[Country/Region]'. The Apache-2.0 GGUF is published by the same FunAudioLLM organisation (the rights holder), not by a third party, so it may be the owner's own licensing choice for that artefact.",
+      "evidence_url": "https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE",
+      "proposed_correction": "Keep commercial_use 'unknown' (defensible), but reword: 'FunASR Model Licence v1.1: broad use/copy/modify/share grant with attribution and model-name retention; disclaimer says \"reference and learning purposes only\"; licence auto-terminates on \"denigration\" of the software (non-disparagement clause); unilateral revisions take effect automatically; governing law unspecified. The Apache-2.0 GGUF (FunAudioLLM/SenseVoiceSmall-GGUF) is published by the same org - WS09 to decide whether it validly relicenses the weights.'"
+    },
+    {
+      "finding_id": "WS02-COM-F11",
+      "severity": "minor",
+      "location": "WS02-models.json record banafo/kroko-asr (license_weights, commercial_use 'restricted', languages 'en,fr,de,es,it,pt'); WS02-local-asr-models.md §4 item 10, §3.3 Kroko row, §3.2 row",
+      "claim": "Kroko community models are CC-BY-SA per card; Hub license_name 'test' is a likely metadata error; commercial use 'restricted'",
+      "issue_type": "license",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "HF API: license:other, license_name 'test', license_link 'LICENSE', ungated. The repo's LICENSE file exists but is empty (0 bytes via /resolve/main/LICENSE, HTTP 200). Card: 'CC-BY-SA licensed community models' (no version number) - 'Perfect for hobby projects, research, or free tiers' - while 'Commercial & OEM Models' are 'Licensed for professional and production products'; 'Apache-2.0 engine. Models licensed separately'. CC-BY-SA as such permits commercial use subject to attribution and share-alike on adapted material, so 'restricted' reflects ambiguity and vendor positioning rather than an NC term. The repo ships 19 community model files covering DE, EN, ES, FR, IT, IW (Hebrew), NL, PT, SV and TR, more than the six languages WS02 lists.",
+      "evidence_url": "https://huggingface.co/Banafo/Kroko-ASR/raw/main/README.md",
+      "proposed_correction": "Note: 'LICENSE file is empty; CC-BY-SA version unstated. CC-BY-SA allows commercial use with attribution and share-alike for adaptations; vendor markets community models for hobby/research/free tiers and sells commercial/OEM models. Treat as restricted until WS09 confirms the version.' Update languages to the 10 shipped (de, en, es, fr, it, he/iw, nl, pt, sv, tr)."
+    },
+    {
+      "finding_id": "WS02-COM-F12",
+      "severity": "minor",
+      "location": "WS02-local-asr-models.md §3.9 Web Speech API row ('Browsers (support table not retrieved)'); WS02-models.json record w3c/web-speech-api-processlocally; §5 open question 'Chrome processLocally support'",
+      "claim": "processLocally browser support not retrieved",
+      "issue_type": "platform",
+      "verdict": "corrected",
+      "evidence": "MDN browser-compat data (api.SpeechRecognition.processLocally): Chrome 139 (2025-08-05), Edge 139, Opera 123, Firefox 160 (2026-11-10) desktop; NOT supported in Chrome for Android, Firefox for Android, Opera Android, Safari or Safari on iOS. MDN page (modified 2026-11-06) confirms semantics: true = must be done locally; false (default) = 'the user agent can choose whether to do the processing locally or remotely'.",
+      "evidence_url": "https://bcd.developer.mozilla.org/bcd/api/v0/current/api.SpeechRecognition.json",
+      "proposed_correction": "Replace 'support table not retrieved' with: 'Desktop only: Chrome/Edge 139+, Opera 123+, Firefox 160+; no support in Safari, iOS Safari or Android browsers (MDN BCD, 2026-12-13). Default false may send audio to remote servers.'"
+    },
+    {
+      "finding_id": "WS02-COM-F13",
+      "severity": "minor",
+      "location": "WS02-local-asr-models.md §3.2 table note '(yes*) marks custom licences ... licence field only, with no legal review'; records using NVIDIA Open Model License (nvidia/nemotron-speech-streaming-en-0.6b, nvidia/multitalker-parakeet-streaming-0.6b-v1; discovery nvidia/parakeet-unified-en-0.6b), OpenMDW-1.1 records, and CC-BY-4.0 records (Parakeet, Canary, Kyutai, TheStage, parakeet-ultra)",
+      "claim": "Custom/attribution licences recorded as 'yes*' / 'yes' without obligations",
+      "issue_type": "license",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "NVIDIA Open Model License (Last Modified October 24, 2025): 'Models are commercially usable.' - so 'yes*' is right - but: redistribution requires giving recipients a copy of the Agreement and a 'Notice' file with 'Licensed by NVIDIA Corporation under the NVIDIA Open Model License'; rights 'automatically terminate' if you bypass or reduce the efficacy of any Guardrail; use 'must be consistent with NVIDIA's Trustworthy AI terms'; patent/copyright litigation terminates the licence; 'NVIDIA may update this Agreement ... You agree to either comply with any updated license or cease Your copying, use, and distribution'. OpenMDW-1.1 is permissive: 'permission ... to deal in the Model Materials without restriction', retain the agreement and notices on distribution, patent/copyright litigation termination, and 'does not impose any restrictions ... with respect to ... outputs'. Nemotron 3.5 Transcribe card adds that some code it ships (vLLM fix, Qwen3-ASR repetition fix) is Apache-2.0 under THIRD_PARTY_NOTICES.md. CC-BY-4.0 requires attribution when weights are redistributed (e.g. bundled in a phone app).",
+      "evidence_url": "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/",
+      "proposed_correction": "Add an obligations line per licence (not legal advice): NVIDIA OML - ship a Notice file with the exact attribution, keep guardrails, Trustworthy AI terms apply, licence can change unilaterally; OpenMDW-1.1 - keep licence copy and notices, no output restrictions; CC-BY-4.0 - attribution in the app/about screen when bundling weights. Flag to WS09."
+    },
+    {
+      "finding_id": "WS02-COM-F14",
+      "severity": "minor",
+      "location": "WS02-models.json record picovoice/leopard (weights_available false; §2.1 'Not downloadable weights'); §3.9 Picovoice row",
+      "claim": "Picovoice Leopard has no downloadable weights; AccessKey online validation; restricted commercial terms",
+      "issue_type": "other",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "README confirms verbatim: 'You would need internet connectivity to validate your AccessKey with Picovoice license servers even though the voice recognition is running 100% offline' and 'AccessKey also verifies that your usage is within the limits of your account ... To continue using Picovoice after your trial or renew and adjust your usage limits, please reach out to our Enterprise Sales Team'; 8 languages; v3.0.0 (December 9th, 2025) added GPU/multi-core; v2.0.0 added speaker diarization; platforms Linux, macOS, Windows, Android, iOS, Chrome/Safari/Firefox/Edge, Raspberry Pi 3/4/5. Repo LICENSE is Apache-2.0. However, the default model parameter files are in the public repo (lib/common/leopard_params.pv 37.7 MB plus de/es/fr/it/ja/ko/pt files, 18-61 MB each), so 'no downloadable weights' is imprecise: the files are downloadable but run only in the proprietary engine with a validated AccessKey. picovoice.ai/pricing/ redirects to /contact (no public price list).",
+      "evidence_url": "https://github.com/Picovoice/leopard/blob/master/README.md",
+      "proposed_correction": "Reword to: 'Model files (.pv, 18-61 MB per language) are downloadable from the repo, but only usable with the proprietary engine and an AccessKey validated online; usage limits enforced per account; no public pricing (sales contact after trial).'"
+    },
+    {
+      "finding_id": "WS02-COM-F15",
+      "severity": "minor",
+      "location": "WS02-local-asr-models.md §5 'Runtime trust' bullet ('GigaAM, MOSS (vLLM), Phi-4-MM, Ishiki'); WS02-models.json openmoss-team/moss-transcribe-diarize local.runtimes",
+      "claim": "MOSS needs trust_remote_code only for the vLLM path",
+      "issue_type": "other",
+      "verdict": "corrected",
+      "evidence": "MOSS card: 'This Hugging Face repository includes the custom Transformers remote code required to load the model with trust_remote_code=True' and 'The model uses custom Transformers code, so load the model and processor with trust_remote_code=True'; the vLLM command is 'vllm serve OpenMOSS-Team/MOSS-Transcribe-Diarize --trust-remote-code'. So both the Transformers and vLLM paths execute repo code at load time.",
+      "evidence_url": "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize/raw/main/README.md",
+      "proposed_correction": "Change 'MOSS (vLLM)' to 'MOSS (Transformers and vLLM)'; recommend pinning the revision SHA (10304d926740) and reviewing the remote code before shipping (supply chain, WS09)."
+    },
+    {
+      "finding_id": "WS02-COM-F16",
+      "severity": "minor",
+      "location": "WS02-models.json license_code fields: zai-org/glm-asr-nano-2512 ('see zai-org/GLM-ASR (not verified)'), funaudiollm/fun-asr-nano-2512 ('see FunAudioLLM/Fun-ASR repo (not verified)'), cactus-compute/whistle ('see cactus-compute/cactus (not verified)')",
+      "claim": "Code licences for GLM-ASR, Fun-ASR and Cactus not verified",
+      "issue_type": "missing-source",
+      "verdict": "corrected",
+      "evidence": "GitHub REST API licence fields (2026-12-13): zai-org/GLM-ASR Apache-2.0 (weights on HF are MIT); FunAudioLLM/Fun-ASR returns 'Moved Permanently' to QwenAudio/Fun-ASR, Apache-2.0; cactus-compute/cactus Apache-2.0, README: 'Apache 2.0, including the prebuilt runtime binaries', 'The package downloads and caches the engine and requested model weights on first use', 'Anonymous Python usage counts can be disabled with CACTUS_TELEMETRY=0'.",
+      "evidence_url": "https://github.com/cactus-compute/cactus/blob/main/README.md",
+      "proposed_correction": "Set license_code: GLM-ASR 'Apache-2.0 (zai-org/GLM-ASR)'; Fun-ASR 'Apache-2.0 (repo moved to QwenAudio/Fun-ASR)'; Cactus 'Apache-2.0 incl. prebuilt binaries'. Add Cactus default telemetry to internet_dependencies (see F04)."
+    },
+    {
+      "finding_id": "WS02-COM-F17",
+      "severity": "minor",
+      "location": "WS02-models.json record mistralai/voxtral-mini-4b-realtime-2602 (lifecycle GA, routes []); WS02-local-asr-models.md §3.8 #8 alternatives and runners-up",
+      "claim": "Voxtral Mini 4B Realtime 2602 is GA (local record) with no lifecycle caveat",
+      "issue_type": "outdated",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "HF API: open weights live, Apache-2.0, ungated (lastModified 2026-03-11), so GA for the local artefact is right. Mistral's models page 'Deprecated & retired models' table lists the hosted twin 'Voxtral Mini Transcribe Realtime | 26.02 | voxtral-mini-transcribe-realtime-2602, voxtral-mini-realtime-latest | Deprecation Oct 31, 2026 | Retirement Apr 30, 2027 | Alternative Voxtral Mini Transcribe Realtime 3'; no open weights exist for the Transcribe 3 models on HF (mistralai org listing). WS01B records the same model_id as 'deprecated' (API route), so the merged record currently conflicts.",
+      "evidence_url": "https://docs.mistral.ai/getting-started/models/",
+      "proposed_correction": "Keep lifecycle GA for the weights but add deprecation_notes: 'Hosted API version deprecated 2026-10-31, retires 2027-04-30 (replacement Voxtral Mini Transcribe Realtime 3 is API-only). Open weights remain available.' Merge step: make lifecycle route-level for this model_id."
+    },
+    {
+      "finding_id": "WS02-COM-F18",
+      "severity": "important",
+      "location": "WS02-local-asr-models.md §3.3 Granite Speech 5.0 470M TurboCTC row ('No mobile runtime explicitly documented'); §3.1 headline finding 4 and §5 ('No candidate has a published phone RTF, RAM, battery or thermal figure from an independent source'); §3.8 #10 phone column 'Doc (vendor claim)'",
+      "claim": "Granite TurboCTC has no documented mobile runtime, and no candidate has any published non-vendor phone speed/thermal figure",
+      "issue_type": "platform",
+      "verdict": "refuted",
+      "evidence": "litert-community/granite-speech-5.0-470m-turboctc (HF, Apache-2.0, created 2026-09-01, lastModified 2026-11-16, base_model ibm-granite/granite-speech-5.0-470m-turboctc) is a LiteRT (.tflite) conversion whose card says: 'Verified on a Galaxy S26 (SM-S942Q) with real inputs'; int8 file 518 MB ('mobile + desktop'); Galaxy S26 CPU (LiteRT CompiledModel, litert 2.2.0, median of 20 warm runs, 'thermal NONE->NONE'): 30 s window 666.4 ms, load 2.6 s, '≈ 45× real-time'; the mobile GPU delegate fails to compile ('CPU model'). Its licence note: 'this conversion is of the Apache-2.0 release only'. The card credits community conversion scripts (github.com/john-rocky/hf-to-litertlm); this is third-party (Tier D) evidence, conversion parity checked on 20 LibriSpeech clips only, and it may predate the 2026-10-21 multilingual weights (revision not stated) - but it is a published third-party phone latency/thermal datapoint and a documented Android runtime.",
+      "evidence_url": "https://huggingface.co/litert-community/granite-speech-5.0-470m-turboctc",
+      "proposed_correction": "§3.3 TurboCTC row: runtime 'LiteRT int8 (community, 518 MB), mlx-audio, transcribe.cpp'; evidence 'Galaxy S26 CPU: 30 s window in 666 ms (~45x RT), load 2.6 s, thermal unchanged (Tier D, litert-community card)'; caveat 'revision vs 2026-10-21 multilingual update unclear; CPU only'. Amend §3.1 item 4 and §5 to 'only Tier D community phone figures exist (e.g. Granite TurboCTC LiteRT on Galaxy S26)'. §3.8 #10 phone column: 'Doc (vendor) + D-tier (LiteRT S26)'. Add a benchmarks row (latency_ms, Tier D)."
+    },
+    {
+      "finding_id": "WS02-COM-F19",
+      "severity": "minor",
+      "location": "WS02-local-asr-models.md §3.1 headline finding 5, first bullet ('First-run weight downloads, which every runtime does by default')",
+      "claim": "Every runtime downloads weights on first run by default",
+      "issue_type": "other",
+      "verdict": "corrected",
+      "evidence": "Not every runtime auto-downloads. whisper.cpp README: 'Then, download one of the Whisper models converted in ggml format. For example: sh ./models/download-ggml-model.sh base.en' - an explicit, separate step, with the model passed by path. sherpa-onnx distributes model packs as tarballs on GitHub releases (e.g. releases/download/asr-models/...tar.bz2) for manual download/bundling. NeMo-Speech.cpp downloads only when no local GGUF path is given. By contrast WhisperKit ('automatically downloads the recommended model for the device if not specified'), faster-whisper/transformers/qwen-asr/vLLM (by model name), Photon and Cactus fetch on first use. Bundling is therefore straightforward for whisper.cpp/sherpa-onnx and requires explicit local paths/offline flags elsewhere.",
+      "evidence_url": "https://github.com/ggml-org/whisper.cpp/blob/master/README.md",
+      "proposed_correction": "Reword to: 'Most Python/Swift runtimes (transformers, faster-whisper, qwen-asr, vLLM, WhisperKit, Photon, Cactus, NeMo-Speech.cpp without a path) fetch weights on first use unless given a local path/offline flag; whisper.cpp and sherpa-onnx take explicit model files (download scripts / GitHub-release tarballs), so they can be bundled with no runtime fetch.'"
+    }
+  ],
+  "confirmed": [
+    {
+      "claim": "nvidia/parakeet-tdt-0.6b-v3: license:cc-by-4.0, gated false, rev 541d1f99c6b0 (lastModified 2026-08-05); card 'ready for commercial/non-commercial use', governing terms CC-BY-4.0",
+      "evidence_url": "https://huggingface.co/api/models/nvidia/parakeet-tdt-0.6b-v3"
+    },
+    {
+      "claim": "CohereLabs/cohere-transcribe-2.0: license:apache-2.0, gated false, created 2026-12-04T16:26:20Z, rev e317dfd3fbb3; card table 'License: Apache 2.0' and 'This model is governed by an Apache 2.0 license'; card states 'No speaker diarization'",
+      "evidence_url": "https://huggingface.co/api/models/CohereLabs/cohere-transcribe-2.0"
+    },
+    {
+      "claim": "CohereLabs/cohere-transcribe-2.0-nano: license:apache-2.0, gated false, created 2026-12-04T16:26:26Z, rev bb5db01cc629; vLLM repos (-vllm) also Apache-2.0 ungated",
+      "evidence_url": "https://huggingface.co/api/models/CohereLabs/cohere-transcribe-2.0-nano"
+    },
+    {
+      "claim": "Qwen/Qwen3-ASR-1.7B and -0.6B: license:apache-2.0, gated false (revs 7278e1e70fe2 / 5eb144179a02); Qwen3-ForcedAligner-0.6B (word timestamps) also Apache-2.0; code repo QwenLM/Qwen3-ASR Apache-2.0",
+      "evidence_url": "https://huggingface.co/api/models/Qwen/Qwen3-ASR-1.7B"
+    },
+    {
+      "claim": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B: license other / openmdw-1.1, gated false, created 2026-10-07; card 'This model is ready for commercial or non-commercial use' and governed by OpenMDW-1.1",
+      "evidence_url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B"
+    },
+    {
+      "claim": "OpenMDW-1.1 is permissive: free permission to deal in the Model Materials without restriction; keep agreement copy and notices on distribution; patent/copyright litigation termination; no restrictions on outputs (so 'yes*' commercial is correct)",
+      "evidence_url": "https://openmdw.ai/license/1-1/"
+    },
+    {
+      "claim": "nvidia/nemotron-3.5-asr-streaming-0.6b: openmdw-1.1, gated false, created 2026-05-15; card 'This model is ready for commercial use'",
+      "evidence_url": "https://huggingface.co/api/models/nvidia/nemotron-3.5-asr-streaming-0.6b"
+    },
+    {
+      "claim": "NVIDIA Open Model License: 'Models are commercially usable'; nemotron-speech-streaming-en-0.6b and multitalker-parakeet-streaming-0.6b-v1 carry nvidia-open-model-license, ungated, cards 'ready for commercial/non-commercial use'",
+      "evidence_url": "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/"
+    },
+    {
+      "claim": "OpenMOSS-Team/MOSS-Transcribe-Diarize: license:apache-2.0, gated false, created 2026-05-19 (card news release 2026-07-09); card 'licensed under the Apache License 2.0'; GitHub OpenMOSS/MOSS-Transcribe-Diarize Apache-2.0",
+      "evidence_url": "https://huggingface.co/api/models/OpenMOSS-Team/MOSS-Transcribe-Diarize"
+    },
+    {
+      "claim": "openai/whisper-large-v3-turbo license:mit (ungated, rev 41f01f3fe87f); openai/whisper-large-v3 and whisper-small license:apache-2.0; whisper.cpp and faster-whisper MIT",
+      "evidence_url": "https://huggingface.co/api/models/openai/whisper-large-v3-turbo"
+    },
+    {
+      "claim": "Moonshine Streaming tiny/small/medium license:mit, ungated; README: library MIT and 'The models are MIT by default too, in every language and at every size' except legacy non-English non-streaming models (non-commercial Moonshine Community License); 'Everything runs on-device ... with no account or API keys'",
+      "evidence_url": "https://github.com/moonshine-ai/moonshine/blob/main/README.md"
+    },
+    {
+      "claim": "ibm-granite/granite-speech-5.0-470m-turboctc: license:apache-2.0, ungated; card 'License: Apache 2.0', multilingual update 'Release Date: October 21, 2026 (original English-only release: August 25, 2026)', 'intended to be used in enterprise applications'; OAL relay row in the Cohere card refers to this repo, not the -nc sibling",
+      "evidence_url": "https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc/raw/main/README.md"
+    },
+    {
+      "claim": "nyralabs/CrisperWhisper license:cc-by-nc-4.0 with card 'Deprecation notice' (superseded by 2.0, no longer actively maintained); CrisperWhisper2.0_large licence nyra-health-non-commercial-research: weights AND Outputs non-commercial, code MIT, commercial licence from nyra health on request",
+      "evidence_url": "https://huggingface.co/nyralabs/CrisperWhisper2.0_large/blob/main/LICENSE.md"
+    },
+    {
+      "claim": "facebook/mms-1b-all license:cc-by-nc-4.0 (non-commercial), ungated",
+      "evidence_url": "https://huggingface.co/api/models/facebook/mms-1b-all"
+    },
+    {
+      "claim": "google/gemma-4-E4B-it and gemma-4-E2B-it: license:apache-2.0, ungated; license_link https://ai.google.dev/gemma/docs/gemma_4_license is the Apache License 2.0 text",
+      "evidence_url": "https://ai.google.dev/gemma/docs/gemma_4_license"
+    },
+    {
+      "claim": "microsoft/VibeVoice-ASR, -BitNet, -Streaming-7B: license:mit, ungated; code microsoft/VibeVoice MIT, microsoft/VibeASR.cpp MIT (but see F01 intended-use caveat)",
+      "evidence_url": "https://huggingface.co/api/models/microsoft/VibeVoice-ASR"
+    },
+    {
+      "claim": "microsoft/Phi-4-multimodal-instruct license:mit, ungated",
+      "evidence_url": "https://huggingface.co/api/models/microsoft/Phi-4-multimodal-instruct"
+    },
+    {
+      "claim": "mistralai Voxtral-Mini-3B-2507, Voxtral-Mini-4B-Realtime-2602, Voxtral-Small-24B-2507: license:apache-2.0, ungated; no open-weight 'Transcribe 3' repos in the mistralai HF org while Mistral docs list Voxtral Mini/Small Transcribe 3 as API models",
+      "evidence_url": "https://huggingface.co/api/models?author=mistralai&sort=createdAt&direction=-1&limit=40"
+    },
+    {
+      "claim": "kyutai/stt-1b-en_fr and stt-2.6b-en: license:cc-by-4.0, ungated; DSM README: Python code MIT, Rust backend Apache, weights CC-BY 4.0; 1B 'tested to work fine on an iPhone 16 Pro'",
+      "evidence_url": "https://github.com/kyutai-labs/delayed-streams-modeling/blob/main/README.md"
+    },
+    {
+      "claim": "cohere-transcribe-03-2026 is gated=auto (README returns 401 without login), licence field apache-2.0",
+      "evidence_url": "https://huggingface.co/api/models/CohereLabs/cohere-transcribe-03-2026"
+    },
+    {
+      "claim": "SenseVoiceSmall licence contradiction exists: original repo license_name 'model-license' (FunASR MODEL_LICENSE) vs FunAudioLLM/SenseVoiceSmall-GGUF license:apache-2.0",
+      "evidence_url": "https://huggingface.co/api/models/FunAudioLLM/SenseVoiceSmall-GGUF"
+    },
+    {
+      "claim": "Banafo/Kroko-ASR Hub metadata license_name 'test' while card says CC-BY-SA community models and Apache-2.0 engine; commercial/OEM models sold separately; iOS 'coming soon'",
+      "evidence_url": "https://huggingface.co/api/models/Banafo/Kroko-ASR"
+    },
+    {
+      "claim": "TheStageAI/thewhisper-large-v3-turbo license:cc-by-4.0, ungated; engines need TheStage access token; plain checkpoint runs without any token; paid session offers exist for some GPUs",
+      "evidence_url": "https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo/raw/main/README.md"
+    },
+    {
+      "claim": "Cactus-Compute/whistle license:apache-2.0; card '16.9 MB speech model ...' and 'The package downloads and caches the engine and weights on first use'; repo contains whistle.cact plus safetensors checkpoints",
+      "evidence_url": "https://huggingface.co/Cactus-Compute/whistle/raw/main/README.md"
+    },
+    {
+      "claim": "moondream/parakeet-ultra license:cc-by-4.0, ungated; card 'License is CC-BY-4.0, same as the original'; all accuracy numbers are Photon on an NVIDIA GPU",
+      "evidence_url": "https://huggingface.co/moondream/parakeet-ultra/raw/main/README.md"
+    },
+    {
+      "claim": "Picovoice Leopard AccessKey must be validated online with Picovoice licence servers although recognition runs offline; usage limits enforced; 8 languages; v3.0.0 2025-12-09; speaker diarization since v2.0.0",
+      "evidence_url": "https://github.com/Picovoice/leopard/blob/master/README.md"
+    },
+    {
+      "claim": "Apple SpeechTranscriber and AssetInventory: iOS/iPadOS/Mac Catalyst/macOS/tvOS/visionOS 26.0+; assets are 'machine-learning models downloaded from Apple's servers and managed by the system', shared between apps, per-app locale reservations, 'The system may unsubscribe your app from assets that haven't been used in a while'; isAvailable/supportedLocales check with DictationTranscriber fallback",
+      "evidence_url": "https://developer.apple.com/documentation/speech/assetinventory"
+    },
+    {
+      "claim": "Apple DictationTranscriber 26.0+ (iOS, iPadOS, Mac Catalyst, macOS, visionOS) uses system-dictation/on-device SFSpeechRecognizer models and 'does not support languages or locales that SFSpeechRecognizer only supports via network access'; contextualStrings, SFSpeechLanguageModel custom vocabulary, farField hint; SFSpeechRecognizer.supportsOnDeviceRecognition iOS 13+/macOS 10.15+, false => 'requires a network'",
+      "evidence_url": "https://developer.apple.com/documentation/speech/sfspeechrecognizer/supportsondevicerecognition"
+    },
+    {
+      "claim": "Android SpeechRecognizer: 'likely to stream audio to remote servers ... not intended to be used for continuous recognition'; createOnDeviceSpeechRecognizer and isOnDeviceRecognitionAvailable 'Deprecated in API level 10000'; triggerModelDownload and checkRecognitionSupport exist",
+      "evidence_url": "https://developer.android.com/reference/android/speech/SpeechRecognizer"
+    },
+    {
+      "claim": "ML Kit GenAI Speech Recognition: Beta, 'not subject to any SLA or deprecation policy'; 1.0.0-beta1; minSdkVersion 26; Advanced mode on Pixel 10/11 and listed Snapdragon/Dimensity/Exynos (Galaxy S26 etc.); Basic mode API 31+; 21 Advanced / 15 Basic locales; download when DOWNLOADABLE",
+      "evidence_url": "https://developers.google.com/ml-kit/genai/speech-recognition/android"
+    },
+    {
+      "claim": "Windows.Media.SpeechRecognition.SpeechRecognizer: Windows 10 (10.0.10240.0)+; SupportedTopicLanguages are 'pre-defined, web-service grammars of the SpeechRecognitionTopicConstraint objects'",
+      "evidence_url": "https://learn.microsoft.com/en-us/uwp/api/windows.media.speechrecognition.speechrecognizer"
+    },
+    {
+      "claim": "Web Speech API processLocally: true = recognition must be done locally; false (default) = user agent may process locally or remotely",
+      "evidence_url": "https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition/processLocally"
+    },
+    {
+      "claim": "kotoba-whisper-v2.2 license:apache-2.0; diarization requires accepting terms for pyannote/segmentation-3.0 and pyannote/speaker-diarization-3.1 (both gated=auto, MIT) and an HF token",
+      "evidence_url": "https://huggingface.co/api/models/pyannote/speaker-diarization-3.1"
+    },
+    {
+      "claim": "NeMo-Speech.cpp (Apache-2.0): 'On first use, the CLI downloads the pinned default Nemotron 3.5 GGUF from Hugging Face and verifies its size and SHA-256'; local GGUF paths work without downloading",
+      "evidence_url": "https://github.com/NVIDIA/NeMo-Speech.cpp/blob/main/README.md"
+    },
+    {
+      "claim": "WhisperKit (argmax-oss-swift, MIT): large-v3-v20240930_626MB 'Recommended across iOS and macOS for maximum accuracy'; 'WhisperKit automatically downloads the recommended model for the device if not specified'; argmaxinc/whisperkit-coreml MIT",
+      "evidence_url": "https://github.com/argmaxinc/argmax-oss-swift/blob/main/README.md"
+    },
+    {
+      "claim": "Qwen/Qwen3-ASR-Flash: HF API returns 401 'Invalid username or password' (no public repo) - consistent with API-only",
+      "evidence_url": "https://huggingface.co/api/models/Qwen/Qwen3-ASR-Flash"
+    },
+    {
+      "claim": "Discovery-log licences/gating verified: VoxNexus gated=auto voxnexus-asr-community-1.0; google/medasr gated=auto health-ai-developer-foundations; IndicConformer gated=auto MIT; Kroko-ASR-XL-EN-Offline gated=auto kroko-community-model-license-2.1; parakeet-unified-en-0.6b NVIDIA OML (2026-04-07); nemotron-labs-unified-asr-0.6b OpenMDW-1.1 (2026-08-21); parakeet-redux CC-BY-4.0 (2026-09-18); Phonon-2/2.5 CC-BY-4.0; ishiki-asr-1.0 CC-BY-4.0; Audio8-ASR-Infinite Apache-2.0 (2026-09-21); Confucius4-R2T2 netease-model-use-license-agreement; fluid-speech-pro CC-BY-4.0; MiMo-V2.5-ASR MIT; Kimi-Audio-7B-Instruct MIT; Step-Audio-2-mini Apache-2.0; Qwen3-Omni-30B-A3B other/apache-2.0; FireRedASR2-LLM Apache-2.0; Fun-ASR-MLT-Nano Apache-2.0; paraformer-zh Apache-2.0; lite-whisper Apache-2.0; whisper-medusa MIT; parakeet-tdt_ctc-110m CC-BY-4.0",
+      "evidence_url": "https://huggingface.co/api/models/voxnexusai/VoxNexus-ASR-en-24M-v1"
+    },
+    {
+      "claim": "Remaining record licence tags match WS02: canary-1b-v2, canary-qwen-2.5b, canary-180m-flash, parakeet-tdt-0.6b-v2 CC-BY-4.0; distil-large-v3.5 MIT; fun-asr-nano-2512, fireredasr2-aed, dolphin-small, reazonspeech-k2-v2, rumble-2-flash, omniasr v2 (ctc-300m, llm-7b) Apache-2.0; glm-asr-nano-2512, gigaam-v4, gigaam-multilingual-v2 MIT; all ungated",
+      "evidence_url": "https://huggingface.co/api/models/nvidia/canary-qwen-2.5b"
+    },
+    {
+      "claim": "Omnilingual ASR upstream README: 'Omnilingual ASR code and models are released under the Apache 2.0' (matches hf-audio v2 conversions)",
+      "evidence_url": "https://github.com/facebookresearch/omnilingual-asr/blob/main/README.md"
+    },
+    {
+      "claim": "Converted runtime artefacts keep upstream licences: FluidInference/parakeet-tdt-0.6b-v3-coreml CC-BY-4.0; csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8 CC-BY-4.0; handy-computer/cohere-transcribe-2.0(-nano)-gguf Apache-2.0; ibm-granite/granite-speech-5.0-2b-GGUF/-ONNX Apache-2.0",
+      "evidence_url": "https://huggingface.co/api/models?author=FluidInference&search=parakeet"
+    },
+    {
+      "claim": "Runtime/code licences: sherpa-onnx Apache-2.0, FluidAudio Apache-2.0, parakeet-mlx Apache-2.0, onnx-asr MIT, transcribe.cpp MIT, vosk-api Apache-2.0, GigaAM (salute-developers) MIT, FireRedASR2S Apache-2.0, Dolphin Apache-2.0, ReazonSpeech Apache-2.0",
+      "evidence_url": "https://api.github.com/repos/k2-fsa/sherpa-onnx"
+    },
+    {
+      "claim": "WS02 hedges licence readings: 'commercial_use is a licence-field reading, not legal advice. Custom licences are deferred to WS09' (§6); no consent/recording-law statements are made in WS02",
+      "evidence_url": "c:/GitHub Repos/NudgeNotes-AI/research/stt-intelligence/workstreams/WS02-local-asr-models.md (section 6)"
+    },
+    {
+      "claim": "Code licences (WS02 'not re-verified'): openai/whisper MIT; modelscope/FunASR toolkit MIT; SenseVoice code MIT (repo moved to QwenAudio/SenseVoice); huggingface/distil-whisper MIT",
+      "evidence_url": "https://api.github.com/repos/modelscope/FunASR"
+    },
+    {
+      "claim": "alphacephei vosk-model-small-en-us-0.15: 40M, WER 9.85 LibriSpeech test-clean / 10.38 TED-LIUM, 'Lightweight wideband model for Android and RPi', Apache 2.0",
+      "evidence_url": "https://alphacephei.com/vosk/models"
+    },
+    {
+      "claim": "litert-community/granite-speech-5.0-2b (LiteRT-LM, 2.8 GB) is Apache-2.0 and the Granite 5.0 2B card says it was 'tested on Android and macOS'",
+      "evidence_url": "https://huggingface.co/ibm-granite/granite-speech-5.0-2b/raw/main/README.md"
+    }
+  ],
+  "unverifiable": [
+    {
+      "claim": "Card content of CohereLabs/cohere-transcribe-03-2026 (gated=auto)",
+      "tried": "Raw README returns HTTP 401 'Access to model ... is restricted' without login; HF API metadata (licence apache-2.0, gated auto, 14 languages) read instead. Did not log in or accept terms."
+    },
+    {
+      "claim": "Moondream Photon runtime licence",
+      "tried": "moondream.ai/photon, docs.moondream.ai/running-locally and /transcription, moondream.ai/terms, PyPI JSON for moondream 2.6.1 (no licence declared). No Photon-specific licence text found."
+    },
+    {
+      "claim": "Whether sherpa-onnx / Moonshine Voice bundle ONNX Runtime builds with telemetry enabled",
+      "tried": "Read ONNX Runtime docs/Privacy.md (official builds ON by default; WASM none). Did not inspect sherpa-onnx or Moonshine binary build flags."
+    },
+    {
+      "claim": "Picovoice Leopard commercial pricing / free-tier terms",
+      "tried": "picovoice.ai/pricing/ redirects to /contact (Cloudflare JS redirect); README says contact Enterprise Sales after trial. No public price list."
+    },
+    {
+      "claim": "Kroko community-model-license-2.1 text (Banafo/Kroko-ASR-XL-EN-Offline) and VoxNexus ASR Community License 1.0 text",
+      "tried": "Both repos gated=auto; licence files behind login. Only licence names from HF API metadata verified."
+    },
+    {
+      "claim": "TheStage engine/SDK licence terms",
+      "tried": "Card read in full for token/paid-offer statements; terms live behind app.thestage.ai account; not fetched."
+    }
+  ],
+  "counts": {
+    "claims_checked_approx": 167,
+    "breakdown": "54 record-level licence/gating fields (HF API; Vosk page); 30 discovery-log/related repos (HF API); 8 licence/terms texts (OpenMDW-1.1, NVIDIA OML, FunASR MODEL_LICENSE, Gemma 4 licence, CrisperWhisper 2.0 LICENSE.md, Kroko LICENSE, ML Kit GenAI terms, Moondream terms); 18 card commercial/intended-use statements; 12 platform-doc statements (Apple x5, Android, ML Kit x3, Windows, MDN page + BCD); 12 runtime/offline/telemetry statements; 6 lifecycle statements; 21 code-licence claims (GitHub API/READMEs); 6 converted-artefact licences",
+    "findings": 19,
+    "findings_by_severity": {
+      "critical": 0,
+      "important": 5,
+      "minor": 14
+    },
+    "confirmed_recorded": 45
+  },
+  "notes": "No critical issues in this lens: every top-10 shortlisted model's weights licence, gating and commercial-use reading was confirmed against the live HF API and model card (Parakeet v3 CC-BY-4.0; Cohere 2.0/Nano, Qwen3-ASR, MOSS, Granite TurboCTC Apache-2.0; Whisper turbo and Moonshine MIT; Nemotron 3.5 30B and ASR Streaming OpenMDW-1.1, which is permissive). Main corrections: VibeVoice family has a vendor 'research and development purposes only / not recommended for commercial use' statement (F01); Cohere 03-2026 is Live per Cohere, not deprecated (F02); ML Kit GenAI terms add an 18+ / not-for-minors restriction and Google metrics collection (F03); default-on telemetry in vLLM, ONNX Runtime, HF libraries and Cactus is missing from the offline-dependency list (F04); a community LiteRT build of Granite TurboCTC has Galaxy S26 latency, refuting 'no mobile runtime documented' (F18). Cross-workstream merge notes: WS01C records cohere-transcribe-03-2026 as GA while WS02 says deprecated; WS01B records voxtral-mini-4b-realtime-2602 as deprecated (API route) while WS02 says GA (weights) - lifecycle should be route-level. Discovery gap noticed (outside lens): CohereLabs/cohere-transcribe-arabic-07-2026 (Apache-2.0, gated=auto, created 2026-06-18) is not in WS02's discovery log. Identity-lens observations passed on: DataoceanAI/dolphin-small HF repo createdAt 2026-05-13 vs WS02 release_date 2025-03 (not checked further); Granite TurboCTC card gives original release Aug 25, 2026 vs WS02 2026-08-04 (repo creation). WS02 makes no consent/recording-law statements; its licence readings are hedged as 'not legal advice'. Nothing in this audit is legal advice."
+}

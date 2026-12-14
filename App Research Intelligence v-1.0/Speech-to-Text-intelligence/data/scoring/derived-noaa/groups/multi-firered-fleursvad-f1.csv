@@ -1,0 +1,6 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+multi-firered-fleursvad-f1,fireredteam/fireredvad,True,97.57,97.57,10.0,10.0,1,B-WS06-310,16 kHz,C,B-WS06-310
+multi-firered-fleursvad-f1,snakers4/silero-vad,True,95.95,97.57,9.834,7.5,1,B-WS06-311,16 kHz,C,B-WS06-311
+multi-firered-fleursvad-f1,ten-framework/ten-vad,True,95.19,97.57,9.7561,5.0,1,B-WS06-312,16 kHz,C,B-WS06-312
+multi-firered-fleursvad-f1,funasr/fsmn-vad,True,90.91,97.57,9.3174,2.5,1,B-WS06-313,16 kHz,C,B-WS06-313
+multi-firered-fleursvad-f1,webrtc/webrtc-vad,True,52.3,97.57,5.3603,0.0,1,B-WS06-314,16 kHz,C,B-WS06-314

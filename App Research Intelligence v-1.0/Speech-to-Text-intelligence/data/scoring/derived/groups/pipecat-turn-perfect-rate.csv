@@ -1,0 +1,24 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+pipecat-turn-perfect-rate,google/gemini-transcribe-live-1,True,93.6,93.6,10.0,10.0,1,B-WS03-3347,streaming via Pipecat Google integration defaults (co-tuned with vendor); model 'Gemini Transcribe Live 1',B,B-WS03-3347
+pipecat-turn-perfect-rate,zoom/zoom-scribe-en-pro,True,93.4,93.6,9.9786,9.5455,1,B-WS03-3326,streaming via Pipecat Zoom integration defaults (co-tuned with vendor); model 'zoom-scribe-en-pro',B,B-WS03-3326
+pipecat-turn-perfect-rate,zoom/zoom-scribe-en,True,92.2,93.6,9.8504,9.0909,1,B-WS03-3319,streaming via Pipecat Zoom integration defaults (co-tuned with vendor); model 'zoom-scribe-en',B,B-WS03-3319
+pipecat-turn-perfect-rate,assemblyai/assemblyai-stt-3-7-realtime-agent,True,91.9,93.6,9.8184,8.6364,1,B-WS03-3165,streaming via Pipecat AssemblyAI integration defaults (co-tuned with vendor); model 'assemblyai-stt-3-7-realtime-agent',B,B-WS03-3165
+pipecat-turn-perfect-rate,assemblyai/universal-3-6-pro,True,90.5,93.6,9.6688,8.1818,1,B-WS03-3179,streaming via Pipecat AssemblyAI integration defaults (co-tuned with vendor); model 'universal-3-6-pro',B,B-WS03-3179
+pipecat-turn-perfect-rate,assemblyai/universal-3-5-pro,True,89.5,93.6,9.562,7.7273,1,B-WS03-3172,streaming via Pipecat AssemblyAI integration defaults (co-tuned with vendor); model 'universal-3-5-pro',B,B-WS03-3172
+pipecat-turn-perfect-rate,zoom/zoom-scribe-multilingual,True,88.9,93.6,9.4979,7.2727,1,B-WS03-3333,streaming via Pipecat Zoom integration defaults (co-tuned with vendor); model 'zoom-scribe-multilingual',B,B-WS03-3333
+pipecat-turn-perfect-rate,meta/muse-voice-transcribe-1.0,True,88.8,93.6,9.4872,6.8182,1,B-WS03-3242,streaming via Pipecat Meta integration defaults (co-tuned with vendor); model 'muse-voice-transcribe-1.0',B,B-WS03-3242
+pipecat-turn-perfect-rate,cartesia/ink-2,True,88.1,93.6,9.4124,6.3636,1,B-WS03-3200,streaming via Pipecat Cartesia integration defaults (co-tuned with vendor); model 'ink-2',B,B-WS03-3200
+pipecat-turn-perfect-rate,soniox/stt-rt-v6,True,87.9,93.6,9.391,5.9091,1,B-WS03-3284,streaming via Pipecat Soniox integration defaults (co-tuned with vendor); model 'stt-rt-v6',B,B-WS03-3284
+pipecat-turn-perfect-rate,elevenlabs/scribe_v2_realtime,True,86.2,93.6,9.2094,5.4545,1,B-WS03-3214,streaming via Pipecat ElevenLabs integration defaults (co-tuned with vendor); model 'scribe_v2_realtime',B,B-WS03-3214
+pipecat-turn-perfect-rate,speechmatics/linden-1,True,85.4,93.6,9.1239,5.0,1,B-WS03-3305,streaming via Pipecat Speechmatics integration defaults (co-tuned with vendor); model 'linden-1',B,B-WS03-3305
+pipecat-turn-perfect-rate,rime/stt,True,85.1,93.6,9.0919,4.5455,1,B-WS03-3270,streaming via Pipecat Rime integration defaults (co-tuned with vendor); model 'N/A',B,B-WS03-3270
+pipecat-turn-perfect-rate,google/gemini-3.5-transcribe,True,84.6,93.6,9.0385,4.0909,1,B-WS03-3221,streaming via Pipecat Google integration defaults (co-tuned with vendor); model 'gemini-3.5-transcribe-live',B,B-WS03-3221
+pipecat-turn-perfect-rate,soniox/stt-rt-v5,True,84.5,93.6,9.0278,3.6364,1,B-WS03-3298,streaming via Pipecat Soniox integration defaults (co-tuned with vendor); model 'stt-rt-v5',B,B-WS03-3298
+pipecat-turn-perfect-rate,microsoft/azure-transcribe,True,83.0,93.6,8.8675,3.1818,1,B-WS03-3193,streaming via Pipecat Azure integration defaults (co-tuned with vendor); model 'N/A',B,B-WS03-3193
+pipecat-turn-perfect-rate,openai/gpt-4o-transcribe,True,82.4,93.6,8.8034,2.7273,1,B-WS03-3256,streaming via Pipecat OpenAI integration defaults (co-tuned with vendor); model 'gpt-4o-transcribe',B,B-WS03-3256
+pipecat-turn-perfect-rate,openai/gpt-realtime-whisper,True,81.5,93.6,8.7073,2.2727,1,B-WS03-3263,streaming via Pipecat OpenAI integration defaults (co-tuned with vendor); model 'gpt-realtime-whisper',B,B-WS03-3263
+pipecat-turn-perfect-rate,amazon/transcribe,True,79.9,93.6,8.5363,1.8182,1,B-WS03-3186,streaming via Pipecat AWS integration defaults (co-tuned with vendor); model 'N/A',B,B-WS03-3186
+pipecat-turn-perfect-rate,smallest/pulse,True,79.0,93.6,8.4402,1.3636,1,B-WS03-3277,streaming via Pipecat Smallest AI integration defaults (co-tuned with vendor); model 'pulse',B,B-WS03-3277
+pipecat-turn-perfect-rate,mistralai/voxtral-mini-4b-realtime-2602,True,76.1,93.6,8.1303,0.9091,1,B-WS03-3249,streaming via Pipecat Mistral integration defaults (co-tuned with vendor); model 'voxtral-mini-transcribe-realtime-2602',B,B-WS03-3249
+pipecat-turn-perfect-rate,gradium/default,True,71.7,93.6,7.6603,0.4545,1,B-WS03-3235,streaming via Pipecat Gradium integration defaults (co-tuned with vendor); model 'default',B,B-WS03-3235
+pipecat-turn-perfect-rate,google/latest-long,True,69.0,93.6,7.3718,0.0,1,B-WS03-3228,streaming via Pipecat Google integration defaults (co-tuned with vendor); model 'latest-long',B,B-WS03-3228

@@ -1,0 +1,13 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+assemblyai-batch-ami-ihm-wer,assemblyai/assemblyai-stt-3-7,True,8.2,8.2,10.0,10.0,1,B-WS03-3984,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3984
+assemblyai-batch-ami-ihm-wer,coherelabs/cohere-transcribe-03-2026,True,9.0,8.2,9.1111,9.0909,1,B-WS03-4146,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4146
+assemblyai-batch-ami-ihm-wer,amazon/transcribe,True,10.0,8.2,8.2,8.1818,1,B-WS03-4038,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4038
+assemblyai-batch-ami-ihm-wer,elevenlabs/scribe_v2,True,10.1,8.2,8.1188,7.2727,1,B-WS03-4002,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4002
+assemblyai-batch-ami-ihm-wer,nvidia/parakeet-tdt-0.6b-v3,True,10.6,8.2,7.7358,6.3636,1,B-WS03-4074,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4074
+assemblyai-batch-ami-ihm-wer,google/gemini-3.5-transcribe,True,11.6,8.2,7.069,5.4545,1,B-WS03-4217,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4217
+assemblyai-batch-ami-ihm-wer,assemblyai/universal-3-5-pro,True,12.8,8.2,6.4062,4.5455,1,B-WS03-4020,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4020
+assemblyai-batch-ami-ihm-wer,mistralai/voxtral-mini-2602,True,13.7,8.2,5.9854,3.6364,1,B-WS03-4110,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4110
+assemblyai-batch-ami-ihm-wer,microsoft/azure-transcribe,True,16.1,8.2,5.0932,2.7273,1,B-WS03-4092,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4092
+assemblyai-batch-ami-ihm-wer,gladia/solaria-1,True,18.4,8.2,4.4565,1.8182,1,B-WS03-4164,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4164
+assemblyai-batch-ami-ihm-wer,soniox/stt-async-v5,True,22.5,8.2,3.6444,0.9091,1,B-WS03-4056,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4056
+assemblyai-batch-ami-ihm-wer,openai/gpt-4o-transcribe,True,36.9,8.2,2.2222,0.0,1,B-WS03-4182,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4182

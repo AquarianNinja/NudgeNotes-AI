@@ -1,0 +1,7 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+local-picovoice-voxconverse-der,pyannote/speaker-diarization-3.1,True,9.0,9.0,10.0,10.0,1,B-WS05-781,VoxConverse English test subset; collar not stated; pyannote revision = pyannote/speaker-diarization (unspecified),C,B-WS05-781
+local-picovoice-voxconverse-der,picovoice/falcon,True,10.3,9.0,8.7379,7.5,1,B-WS05-779,VoxConverse English test subset; collar not stated; pyannote revision = pyannote/speaker-diarization (unspecified),C,B-WS05-779
+local-picovoice-voxconverse-der,amazon/transcribe,True,11.1,9.0,8.1081,5.0,1,B-WS05-771,VoxConverse English test subset; collar not stated; pyannote revision = pyannote/speaker-diarization (unspecified),C,B-WS05-771
+local-picovoice-voxconverse-der,microsoft/azure-speech,False,15.7,9.0,5.7325,,1,B-WS05-773,VoxConverse English test subset; collar not stated; pyannote revision = pyannote/speaker-diarization (unspecified),C,B-WS05-773
+local-picovoice-voxconverse-der,google/latest-long,True,24.0,9.0,3.75,2.5,1,B-WS05-777,VoxConverse English test subset; collar not stated; pyannote revision = pyannote/speaker-diarization (unspecified),C,B-WS05-777
+local-picovoice-voxconverse-der,google/speech-to-text,True,50.2,9.0,1.7928,0.0,1,B-WS05-775,VoxConverse English test subset; collar not stated; pyannote revision = pyannote/speaker-diarization (unspecified),C,B-WS05-775

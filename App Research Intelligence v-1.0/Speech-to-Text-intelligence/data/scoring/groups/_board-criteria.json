@@ -1,0 +1,941 @@
+{
+ "_doc": "Board criterion sources (authored by the coordinator; see data/scoring/SCORING-DESIGN.md). Comparison groups live in the other files of this directory and are selected here by tag.",
+ "relevance_weights": {
+  "1": 1.0,
+  "2": 0.8,
+  "3": 0.6,
+  "4": 0.3
+ },
+ "min_models": 3,
+ "min_items": 5,
+ "tag_vocabulary": [
+  "wer-batch",
+  "wer-ondevice",
+  "wer-stream",
+  "wer-partial",
+  "farfield",
+  "noise-robust",
+  "accent",
+  "telephony",
+  "multilingual",
+  "code-switching",
+  "longform",
+  "hallucination",
+  "diar-quality-batch",
+  "diar-quality-stream",
+  "diar-overlap",
+  "diar-speakercount",
+  "speed-cloud",
+  "speed-local-gpu",
+  "speed-local-cpu",
+  "speed-local-apple",
+  "speed-local-mobile",
+  "latency-stream-cloud",
+  "latency-stream-local",
+  "robust-stream",
+  "energy-local",
+  "chart-only"
+ ],
+ "groups": [],
+ "board_criteria": {
+  "cloud-batch": {
+   "accuracy": {
+    "sources": [
+     {
+      "type": "groups",
+      "tags": [
+       "wer-batch"
+      ],
+      "transform": "ratio"
+     }
+    ]
+   },
+   "attribution": {
+    "combine": "sum",
+    "sources": [
+     {
+      "type": "catalog-rubric",
+      "rubric": "attribution"
+     },
+     {
+      "type": "groups",
+      "tags": [
+       "diar-quality-batch"
+      ],
+      "transform": "pct",
+      "scale": 0.4
+     }
+    ]
+   },
+   "speed": {
+    "sources": [
+     {
+      "type": "groups",
+      "tags": [
+       "speed-cloud"
+      ],
+      "transform": "log2",
+      "k": 1
+     }
+    ]
+   },
+   "robustness": {
+    "sources": [
+     {
+      "type": "groups",
+      "tags": [
+       "farfield",
+       "noise-robust",
+       "accent",
+       "telephony"
+      ],
+      "transform": "ratio"
+     }
+    ]
+   },
+   "cost": {
+    "sources": [
+     {
+      "type": "table",
+      "table": "price-cloud-batch",
+      "transform": "log2",
+      "k": 2,
+      "direction": "lower"
+     }
+    ]
+   },
+   "integration": {
+    "sources": [
+     {
+      "type": "checklist",
+      "table": "integration-cloud"
+     }
+    ]
+   }
+  },
+  "cloud-realtime": {
+   "accuracy": {
+    "sources": [
+     {
+      "type": "groups",
+      "tags": [
+       "wer-stream",
+       "wer-partial"
+      ],
+      "transform": "ratio"
+     }
+    ]
+   },
+   "attribution": {
+    "combine": "sum",
+    "sources": [
+     {
+      "type": "table",
+      "table": "attribution-stream",
+      "transform": "identity"
+     },
+     {
+      "type": "groups",
+      "tags": [
+       "diar-quality-stream"
+      ],
+      "transform": "pct",
+      "scale": 0.4
+     }
+    ]
+   },
+   "latency": {
+    "sources": [
+     {
+      "type": "groups",
+      "tags": [
+       "latency-stream-cloud"
+      ],
+      "transform": "log2",
+      "k": 2,
+      "_note": "W5 2026-12-14: relative within each evaluator group (latency definitions differ: Pipecat TTFS includes ~200 ms VAD stop time, AA reports a mean, Coval p50/p95), so absolute bands would penalise models measured by one evaluator only"
+     }
+    ]
+   },
+   "robustness": {
+    "sources": [
+     {
+      "type": "groups",
+      "tags": [
+       "robust-stream"
+      ],
+      "transform": "ratio"
+     },
+     {
+      "type": "groups",
+      "tags": [
+       "farfield",
+       "noise-robust",
+       "accent",
+       "telephony"
+      ],
+      "transform": "ratio",
+      "scale": 0.9
+     }
+    ]
+   },
+   "cost": {
+    "sources": [
+     {
+      "type": "table",
+      "table": "price-cloud-stream",
+      "transform": "log2",
+      "k": 2,
+      "direction": "lower"
+     }
+    ]
+   },
+   "integration": {
+    "sources": [
+     {
+      "type": "checklist",
+      "table": "integration-cloud"
+     }
+    ]
+   }
+  },
+  "local-realtime": {
+   "accuracy": {
+    "sources": [
+     {
+      "type": "groups",
+      "tags": [
+       "wer-stream",
+       "wer-partial"
+      ],
+      "transform": "ratio"
+     },
+     {
+      "type": "groups",
+      "tags": [
+       "wer-batch",
+       "wer-ondevice"
+      ],
+      "transform": "ratio",
+      "scale": 0.9
+     }
+    ]
+   },
+   "attribution": {
+    "combine": "sum",
+    "sources": [
+     {
+      "type": "table",
+      "table": "attribution-stream",
+      "transform": "identity"
+     },
+     {
+      "type": "groups",
+      "tags": [
+       "diar-quality-stream"
+      ],
+      "transform": "pct",
+      "scale": 0.4
+     }
+    ]
+   },
+   "latency": {
+    "sources": [
+     {
+      "type": "groups",
+      "tags": [
+       "latency-stream-local"
+      ],
+      "transform": "log2",
+      "k": 2,
+      "_note": "W5 2026-12-14: relative within each evaluator group (latency definitions differ: Pipecat TTFS includes ~200 ms VAD stop time, AA reports a mean, Coval p50/p95), so absolute bands would penalise models measured by one evaluator only"
+     }
+    ]
+   },
+   "robustness": {
+    "sources": [
+     {
+      "type": "groups",
+      "tags": [
+       "farfield",
+       "noise-robust",
+       "accent",
+       "telephony"
+      ],
+      "transform": "ratio"
+     }
+    ]
+   },
+   "footprint": {
+    "sources": [
+     {
+      "type": "catalog-rubric",
+      "rubric": "footprint"
+     }
+    ]
+   },
+   "integration": {
+    "sources": [
+     {
+      "type": "checklist",
+      "table": "integration-local"
+     }
+    ]
+   }
+  },
+  "local-mobile": {
+   "accuracy": {
+    "sources": [
+     {
+      "type": "groups",
+      "tags": [
+       "wer-batch",
+       "wer-ondevice"
+      ],
+      "transform": "ratio"
+     }
+    ]
+   },
+   "attribution": {
+    "combine": "sum",
+    "sources": [
+     {
+      "type": "catalog-rubric",
+      "rubric": "attribution"
+     },
+     {
+      "type": "groups",
+      "tags": [
+       "diar-quality-batch"
+      ],
+      "transform": "pct",
+      "scale": 0.4
+     }
+    ]
+   },
+   "speed": {
+    "sources": [
+     {
+      "type": "groups",
+      "tags": [
+       "speed-local-mobile",
+       "speed-local-apple"
+      ],
+      "transform": "log2",
+      "k": 1
+     }
+    ]
+   },
+   "robustness": {
+    "sources": [
+     {
+      "type": "groups",
+      "tags": [
+       "farfield",
+       "noise-robust",
+       "accent",
+       "telephony"
+      ],
+      "transform": "ratio"
+     }
+    ]
+   },
+   "footprint": {
+    "sources": [
+     {
+      "type": "catalog-rubric",
+      "rubric": "footprint"
+     }
+    ]
+   },
+   "integration": {
+    "sources": [
+     {
+      "type": "checklist",
+      "table": "integration-local"
+     }
+    ]
+   }
+  },
+  "local-desktop": {
+   "accuracy": {
+    "sources": [
+     {
+      "type": "groups",
+      "tags": [
+       "wer-batch",
+       "wer-ondevice"
+      ],
+      "transform": "ratio"
+     }
+    ]
+   },
+   "attribution": {
+    "combine": "sum",
+    "sources": [
+     {
+      "type": "catalog-rubric",
+      "rubric": "attribution"
+     },
+     {
+      "type": "groups",
+      "tags": [
+       "diar-quality-batch"
+      ],
+      "transform": "pct",
+      "scale": 0.4
+     }
+    ]
+   },
+   "speed": {
+    "sources": [
+     {
+      "type": "groups",
+      "tags": [
+       "speed-local-cpu",
+       "speed-local-apple"
+      ],
+      "transform": "log2",
+      "k": 1
+     }
+    ]
+   },
+   "robustness": {
+    "sources": [
+     {
+      "type": "groups",
+      "tags": [
+       "farfield",
+       "noise-robust",
+       "accent",
+       "telephony"
+      ],
+      "transform": "ratio"
+     }
+    ]
+   },
+   "footprint": {
+    "sources": [
+     {
+      "type": "catalog-rubric",
+      "rubric": "footprint"
+     }
+    ]
+   },
+   "integration": {
+    "sources": [
+     {
+      "type": "checklist",
+      "table": "integration-local"
+     }
+    ]
+   }
+  },
+  "local-server": {
+   "accuracy": {
+    "sources": [
+     {
+      "type": "groups",
+      "tags": [
+       "wer-batch",
+       "wer-ondevice"
+      ],
+      "transform": "ratio"
+     }
+    ]
+   },
+   "attribution": {
+    "combine": "sum",
+    "sources": [
+     {
+      "type": "catalog-rubric",
+      "rubric": "attribution"
+     },
+     {
+      "type": "groups",
+      "tags": [
+       "diar-quality-batch"
+      ],
+      "transform": "pct",
+      "scale": 0.4
+     }
+    ]
+   },
+   "speed": {
+    "sources": [
+     {
+      "type": "groups",
+      "tags": [
+       "speed-local-gpu"
+      ],
+      "transform": "log2",
+      "k": 1
+     }
+    ]
+   },
+   "robustness": {
+    "sources": [
+     {
+      "type": "groups",
+      "tags": [
+       "farfield",
+       "noise-robust",
+       "accent",
+       "telephony"
+      ],
+      "transform": "ratio"
+     }
+    ]
+   },
+   "footprint": {
+    "sources": [
+     {
+      "type": "catalog-rubric",
+      "rubric": "footprint"
+     }
+    ]
+   },
+   "integration": {
+    "sources": [
+     {
+      "type": "checklist",
+      "table": "integration-local"
+     }
+    ]
+   }
+  },
+  "noisy-meetings": {
+   "farfield_accuracy": {
+    "sources": [
+     {
+      "type": "groups",
+      "tags": [
+       "farfield"
+      ],
+      "transform": "ratio"
+     }
+    ]
+   },
+   "attribution": {
+    "combine": "sum",
+    "sources": [
+     {
+      "type": "catalog-rubric",
+      "rubric": "attribution"
+     },
+     {
+      "type": "groups",
+      "tags": [
+       "diar-quality-batch"
+      ],
+      "transform": "pct",
+      "scale": 0.4
+     }
+    ]
+   },
+   "telephony_robustness": {
+    "sources": [
+     {
+      "type": "groups",
+      "tags": [
+       "telephony"
+      ],
+      "transform": "ratio"
+     }
+    ]
+   },
+   "longform_stability": {
+    "sources": [
+     {
+      "type": "groups",
+      "tags": [
+       "longform",
+       "hallucination"
+      ],
+      "transform": "ratio"
+     }
+    ]
+   }
+  },
+  "multilingual": {
+   "multilingual_accuracy": {
+    "sources": [
+     {
+      "type": "groups",
+      "tags": [
+       "multilingual"
+      ],
+      "transform": "ratio"
+     }
+    ]
+   },
+   "code_switching": {
+    "sources": [
+     {
+      "type": "groups",
+      "tags": [
+       "code-switching"
+      ],
+      "transform": "ratio"
+     },
+     {
+      "type": "catalog-rubric",
+      "rubric": "code_switching"
+     }
+    ]
+   },
+   "accent_robustness": {
+    "sources": [
+     {
+      "type": "groups",
+      "tags": [
+       "accent"
+      ],
+      "transform": "ratio"
+     }
+    ]
+   },
+   "coverage": {
+    "sources": [
+     {
+      "type": "table",
+      "table": "language-coverage",
+      "direction": "higher",
+      "transform": "bands",
+      "bands": [
+       [
+        100,
+        10
+       ],
+       [
+        60,
+        8
+       ],
+       [
+        30,
+        6
+       ],
+       [
+        10,
+        4
+       ],
+       [
+        3,
+        2
+       ]
+      ],
+      "else": 1
+     }
+    ]
+   }
+  },
+  "diarization": {
+   "meeting_der": {
+    "sources": [
+     {
+      "type": "groups",
+      "tags": [
+       "diar-quality-batch"
+      ],
+      "transform": "ratio"
+     }
+    ]
+   },
+   "overlap": {
+    "combine": "first",
+    "sources": [
+     {
+      "type": "table",
+      "table": "diar-overlap",
+      "transform": "identity"
+     }
+    ],
+    "_note": "[2026-12-14 wiring decision W13] No evaluator publishes overlap-region DER/WER for >=3 catalogued models (only B-WS05-865, one model, and 2020 LibriCSS baselines), so the former 'diar-overlap' group tag matched nothing. The criterion now scores documented overlapping-speech handling 0-6 from the diar-overlap table (_SCORING-BRIEF section 5); measured overlap evidence remains a reported shortfall."
+   },
+   "streaming": {
+    "combine": "sum",
+    "sources": [
+     {
+      "type": "catalog-rubric",
+      "rubric": "streaming_capability",
+      "scale": 0.6
+     },
+     {
+      "type": "groups",
+      "tags": [
+       "diar-quality-stream"
+      ],
+      "transform": "pct",
+      "scale": 0.4
+     }
+    ]
+   },
+   "consistency": {
+    "sources": [
+     {
+      "type": "groups",
+      "tags": [
+       "diar-speakercount"
+      ],
+      "transform": "ratio"
+     }
+    ]
+   },
+   "compute_offline": {
+    "sources": [
+     {
+      "type": "table",
+      "table": "diar-compute",
+      "transform": "identity"
+     }
+    ]
+   },
+   "integration": {
+    "sources": [
+     {
+      "type": "checklist",
+      "table": "integration-diarization"
+     }
+    ]
+   }
+  },
+  "value-cloud": {
+   "cost": {
+    "sources": [
+     {
+      "type": "table",
+      "table": "price-cloud-batch",
+      "transform": "log2",
+      "k": 2,
+      "direction": "lower"
+     }
+    ]
+   },
+   "accuracy": {
+    "sources": [
+     {
+      "type": "groups",
+      "tags": [
+       "wer-batch"
+      ],
+      "transform": "ratio"
+     }
+    ]
+   },
+   "integration": {
+    "sources": [
+     {
+      "type": "checklist",
+      "table": "integration-cloud"
+     }
+    ]
+   }
+  },
+  "value-local": {
+   "footprint": {
+    "sources": [
+     {
+      "type": "catalog-rubric",
+      "rubric": "footprint"
+     }
+    ]
+   },
+   "speed": {
+    "sources": [
+     {
+      "type": "groups",
+      "tags": [
+       "speed-local-gpu",
+       "speed-local-cpu",
+       "speed-local-apple",
+       "speed-local-mobile"
+      ],
+      "transform": "log2",
+      "k": 1
+     }
+    ]
+   },
+   "accuracy": {
+    "sources": [
+     {
+      "type": "groups",
+      "tags": [
+       "wer-batch",
+       "wer-ondevice"
+      ],
+      "transform": "ratio"
+     }
+    ]
+   },
+   "integration": {
+    "sources": [
+     {
+      "type": "checklist",
+      "table": "integration-local"
+     }
+    ]
+   }
+  },
+  "overall-production": {
+   "accuracy": {
+    "sources": [
+     {
+      "type": "groups",
+      "tags": [
+       "wer-batch"
+      ],
+      "transform": "ratio"
+     },
+     {
+      "type": "groups",
+      "tags": [
+       "wer-stream"
+      ],
+      "transform": "ratio"
+     }
+    ],
+    "combine": "mean",
+    "_note": "W6 2026-12-14: batch and streaming accuracy as separate sources averaged (mean), so the same audio scored in both modes (AA AgentTalk batch + stream) counts once per mode instead of being pooled"
+   },
+   "attribution": {
+    "combine": "sum",
+    "sources": [
+     {
+      "type": "catalog-rubric",
+      "rubric": "attribution"
+     },
+     {
+      "type": "groups",
+      "tags": [
+       "diar-quality-batch"
+      ],
+      "transform": "pct",
+      "scale": 0.4
+     }
+    ]
+   },
+   "latency": {
+    "sources": [
+     {
+      "type": "groups",
+      "tags": [
+       "latency-stream-cloud"
+      ],
+      "transform": "log2",
+      "k": 2,
+      "_note": "W5 2026-12-14: relative within each evaluator group (latency definitions differ: Pipecat TTFS includes ~200 ms VAD stop time, AA reports a mean, Coval p50/p95), so absolute bands would penalise models measured by one evaluator only"
+     }
+    ]
+   },
+   "robustness": {
+    "sources": [
+     {
+      "type": "groups",
+      "tags": [
+       "farfield",
+       "noise-robust",
+       "accent",
+       "telephony"
+      ],
+      "transform": "ratio"
+     }
+    ]
+   },
+   "cost": {
+    "sources": [
+     {
+      "type": "table",
+      "table": "price-cloud-batch",
+      "transform": "log2",
+      "k": 2,
+      "direction": "lower"
+     }
+    ]
+   },
+   "integration": {
+    "sources": [
+     {
+      "type": "checklist",
+      "table": "integration-cloud"
+     }
+    ]
+   }
+  },
+  "overall-production-local": {
+   "accuracy": {
+    "sources": [
+     {
+      "type": "groups",
+      "tags": [
+       "wer-batch",
+       "wer-ondevice"
+      ],
+      "transform": "ratio"
+     }
+    ]
+   },
+   "attribution": {
+    "combine": "sum",
+    "sources": [
+     {
+      "type": "catalog-rubric",
+      "rubric": "attribution"
+     },
+     {
+      "type": "groups",
+      "tags": [
+       "diar-quality-batch"
+      ],
+      "transform": "pct",
+      "scale": 0.4
+     }
+    ]
+   },
+   "speed": {
+    "sources": [
+     {
+      "type": "groups",
+      "tags": [
+       "speed-local-gpu",
+       "speed-local-cpu",
+       "speed-local-apple",
+       "speed-local-mobile"
+      ],
+      "transform": "log2",
+      "k": 1
+     }
+    ]
+   },
+   "robustness": {
+    "sources": [
+     {
+      "type": "groups",
+      "tags": [
+       "farfield",
+       "noise-robust",
+       "accent",
+       "telephony"
+      ],
+      "transform": "ratio"
+     }
+    ]
+   },
+   "footprint": {
+    "sources": [
+     {
+      "type": "catalog-rubric",
+      "rubric": "footprint"
+     }
+    ]
+   },
+   "integration": {
+    "sources": [
+     {
+      "type": "checklist",
+      "table": "integration-local"
+     }
+    ]
+   }
+  }
+ }
+}

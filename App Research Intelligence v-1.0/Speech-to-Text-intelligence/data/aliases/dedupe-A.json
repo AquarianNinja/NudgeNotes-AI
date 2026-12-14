@@ -1,0 +1,13 @@
+{
+ "aliases": {
+  "reson8/resonant-1-realtime": "reson8/resonant-1",
+  "reson8/reson8": "reson8/resonant-1",
+  "xai/grok-voice-transcribe-2.0": "spacexai/grok-voice-transcribe-2.0",
+  "facebook/omniasr-llm-7b": "meta/omniasr_llm_7b",
+  "nvidia/nemotron-asr-streaming": "nvidia/nemotron-speech-streaming-en-0.6b",
+  "azure/speech-to-text": "microsoft/azure-transcribe",
+  "openmoss-team/moss-transcribe-diarize-pro": "openmoss/moss-transcribe-diarize-pro",
+  "bytedance/doubao-asr-1.0": "bytedance/doubao-asr"
+ },
+ "_note": "WS12 dedupe batch A, 2026-12-14"
+}

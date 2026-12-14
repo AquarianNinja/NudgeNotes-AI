@@ -1,0 +1,780 @@
+{
+ "_doc": "Ranking boards. Weights are percentages (each set sums to 100). H0 = spec §09 hypothesis (where defined); R1 = revised weights adopted by this research (see 01-research-plan.md §8). Sub-scores are 0-10 (higher is better). Missing criteria are never treated as zero. Cloud and local overall suitability are separate boards because their accuracy evidence comes from incompatible comparison groups (spec §09: no misleading universal score).",
+ "tier_factor": {
+  "A": 1.0,
+  "B": 0.85,
+  "C": 0.6,
+  "D": 0.35,
+  "U": 0.0
+ },
+ "provisional_coverage_threshold": 0.7,
+ "confidence_bands": {
+  "High": 0.65,
+  "Medium": 0.4
+ },
+ "dirichlet_samples": 2000,
+ "dirichlet_concentration": 50,
+ "seed": 20261212,
+ "boards": {
+  "cloud-batch": {
+   "title": "Leaderboard A — Cloud batch transcription",
+   "criteria": [
+    "accuracy",
+    "attribution",
+    "speed",
+    "robustness",
+    "cost",
+    "integration"
+   ],
+   "weights": {
+    "H0": {
+     "accuracy": 35,
+     "attribution": 20,
+     "speed": 10,
+     "robustness": 15,
+     "cost": 10,
+     "integration": 10
+    },
+    "R1": {
+     "accuracy": 35,
+     "attribution": 15,
+     "speed": 5,
+     "robustness": 15,
+     "cost": 10,
+     "integration": 20
+    }
+   },
+   "stress": {
+    "accuracy-heavy": "accuracy",
+    "cost-heavy": "cost",
+    "privacy-heavy": "integration"
+   },
+   "eligibility": {
+    "any_of": [
+     {
+      "categories": [
+       "dedicated-asr",
+       "audio-llm",
+       "asr+diarization-service"
+      ],
+      "deployment_any": [
+       "cloud-api",
+       "cloud-hosted-open-weight"
+      ],
+      "field_not_in": {
+       "batch": [
+        false,
+        "false",
+        "no"
+       ]
+      }
+     }
+    ],
+    "exclude_lifecycle": [
+     "retired"
+    ],
+    "rank_verification": [
+     "official-verified"
+    ],
+    "provisional_verification": [
+     "leaderboard-only"
+    ]
+   },
+   "required": [
+    "accuracy"
+   ]
+  },
+  "cloud-realtime": {
+   "title": "Leaderboard C1 — Cloud real-time (streaming) transcription",
+   "criteria": [
+    "accuracy",
+    "attribution",
+    "latency",
+    "robustness",
+    "cost",
+    "integration"
+   ],
+   "weights": {
+    "H0": {
+     "accuracy": 25,
+     "attribution": 20,
+     "latency": 30,
+     "robustness": 10,
+     "cost": 5,
+     "integration": 10
+    },
+    "R1": {
+     "accuracy": 25,
+     "attribution": 10,
+     "latency": 30,
+     "robustness": 10,
+     "cost": 10,
+     "integration": 15
+    }
+   },
+   "stress": {
+    "accuracy-heavy": "accuracy",
+    "latency-heavy": "latency",
+    "cost-heavy": "cost"
+   },
+   "eligibility": {
+    "any_of": [
+     {
+      "categories": [
+       "dedicated-asr",
+       "audio-llm",
+       "asr+diarization-service"
+      ],
+      "deployment_any": [
+       "cloud-api",
+       "cloud-hosted-open-weight"
+      ],
+      "field_in": {
+       "streaming": [
+        "native"
+       ]
+      }
+     }
+    ],
+    "exclude_lifecycle": [
+     "retired"
+    ],
+    "rank_verification": [
+     "official-verified"
+    ],
+    "provisional_verification": [
+     "leaderboard-only"
+    ]
+   },
+   "required": [
+    "accuracy",
+    "latency"
+   ]
+  },
+  "local-realtime": {
+   "title": "Leaderboard C2 — Local real-time (on-device streaming) transcription",
+   "criteria": [
+    "accuracy",
+    "attribution",
+    "latency",
+    "robustness",
+    "footprint",
+    "integration"
+   ],
+   "weights": {
+    "R1": {
+     "accuracy": 25,
+     "attribution": 5,
+     "latency": 30,
+     "robustness": 10,
+     "footprint": 15,
+     "integration": 15
+    }
+   },
+   "stress": {
+    "accuracy-heavy": "accuracy",
+    "latency-heavy": "latency",
+    "footprint-heavy": "footprint"
+   },
+   "eligibility": {
+    "any_of": [
+     {
+      "categories": [
+       "dedicated-asr",
+       "audio-llm",
+       "asr+diarization-service",
+       "os-engine"
+      ],
+      "deployment_any": [
+       "local-mobile",
+       "local-desktop",
+       "local-server",
+       "browser"
+      ],
+      "requires_local_artifact": true,
+      "local_artifact_exempt_categories": [
+       "os-engine"
+      ],
+      "field_in": {
+       "streaming": [
+        "native",
+        "simulated"
+       ]
+      }
+     }
+    ],
+    "exclude_lifecycle": [
+     "retired"
+    ],
+    "rank_verification": [
+     "official-verified"
+    ],
+    "provisional_verification": [
+     "leaderboard-only"
+    ]
+   },
+   "required": [
+    "accuracy",
+    "latency"
+   ]
+  },
+  "local-mobile": {
+   "title": "Local — mobile (phone) transcription",
+   "criteria": [
+    "accuracy",
+    "attribution",
+    "speed",
+    "robustness",
+    "footprint",
+    "integration"
+   ],
+   "weights": {
+    "H0": {
+     "accuracy": 30,
+     "attribution": 20,
+     "speed": 15,
+     "robustness": 10,
+     "footprint": 15,
+     "integration": 10
+    },
+    "R1": {
+     "accuracy": 25,
+     "attribution": 5,
+     "speed": 20,
+     "robustness": 10,
+     "footprint": 25,
+     "integration": 15
+    }
+   },
+   "stress": {
+    "accuracy-heavy": "accuracy",
+    "footprint-heavy": "footprint",
+    "speed-heavy": "speed"
+   },
+   "eligibility": {
+    "any_of": [
+     {
+      "categories": [
+       "dedicated-asr",
+       "audio-llm",
+       "asr+diarization-service",
+       "os-engine"
+      ],
+      "deployment_any": [
+       "local-mobile"
+      ],
+      "requires_local_artifact": true,
+      "local_artifact_exempt_categories": [
+       "os-engine"
+      ]
+     }
+    ],
+    "exclude_lifecycle": [
+     "retired"
+    ],
+    "rank_verification": [
+     "official-verified"
+    ],
+    "provisional_verification": [
+     "leaderboard-only"
+    ]
+   },
+   "required": [
+    "accuracy"
+   ]
+  },
+  "local-desktop": {
+   "title": "Local — desktop / laptop transcription",
+   "criteria": [
+    "accuracy",
+    "attribution",
+    "speed",
+    "robustness",
+    "footprint",
+    "integration"
+   ],
+   "weights": {
+    "H0": {
+     "accuracy": 30,
+     "attribution": 20,
+     "speed": 15,
+     "robustness": 10,
+     "footprint": 15,
+     "integration": 10
+    },
+    "R1": {
+     "accuracy": 30,
+     "attribution": 10,
+     "speed": 15,
+     "robustness": 10,
+     "footprint": 20,
+     "integration": 15
+    }
+   },
+   "stress": {
+    "accuracy-heavy": "accuracy",
+    "footprint-heavy": "footprint",
+    "speed-heavy": "speed"
+   },
+   "eligibility": {
+    "any_of": [
+     {
+      "categories": [
+       "dedicated-asr",
+       "audio-llm",
+       "asr+diarization-service",
+       "os-engine"
+      ],
+      "deployment_any": [
+       "local-desktop"
+      ],
+      "requires_local_artifact": true,
+      "local_artifact_exempt_categories": [
+       "os-engine"
+      ]
+     }
+    ],
+    "exclude_lifecycle": [
+     "retired"
+    ],
+    "rank_verification": [
+     "official-verified"
+    ],
+    "provisional_verification": [
+     "leaderboard-only"
+    ]
+   },
+   "required": [
+    "accuracy"
+   ]
+  },
+  "local-server": {
+   "title": "Local — workstation / self-hosted server transcription",
+   "criteria": [
+    "accuracy",
+    "attribution",
+    "speed",
+    "robustness",
+    "footprint",
+    "integration"
+   ],
+   "weights": {
+    "H0": {
+     "accuracy": 30,
+     "attribution": 20,
+     "speed": 15,
+     "robustness": 10,
+     "footprint": 15,
+     "integration": 10
+    },
+    "R1": {
+     "accuracy": 35,
+     "attribution": 10,
+     "speed": 20,
+     "robustness": 15,
+     "footprint": 5,
+     "integration": 15
+    }
+   },
+   "stress": {
+    "accuracy-heavy": "accuracy",
+    "speed-heavy": "speed"
+   },
+   "eligibility": {
+    "any_of": [
+     {
+      "categories": [
+       "dedicated-asr",
+       "audio-llm",
+       "asr+diarization-service",
+       "os-engine"
+      ],
+      "deployment_any": [
+       "local-server"
+      ],
+      "requires_local_artifact": true,
+      "local_artifact_exempt_categories": [
+       "os-engine"
+      ]
+     }
+    ],
+    "exclude_lifecycle": [
+     "retired"
+    ],
+    "rank_verification": [
+     "official-verified"
+    ],
+    "provisional_verification": [
+     "leaderboard-only"
+    ]
+   },
+   "required": [
+    "accuracy"
+   ]
+  },
+  "noisy-meetings": {
+   "title": "Leaderboard E — Noisy multi-speaker meetings",
+   "criteria": [
+    "farfield_accuracy",
+    "attribution",
+    "telephony_robustness",
+    "longform_stability"
+   ],
+   "weights": {
+    "R1": {
+     "farfield_accuracy": 45,
+     "attribution": 20,
+     "telephony_robustness": 15,
+     "longform_stability": 20
+    }
+   },
+   "stress": {
+    "accuracy-heavy": "farfield_accuracy",
+    "stability-heavy": "longform_stability"
+   },
+   "eligibility": {
+    "any_of": [
+     {
+      "categories": [
+       "dedicated-asr",
+       "audio-llm",
+       "asr+diarization-service",
+       "os-engine"
+      ]
+     }
+    ],
+    "exclude_lifecycle": [
+     "retired"
+    ],
+    "rank_verification": [
+     "official-verified"
+    ],
+    "provisional_verification": [
+     "leaderboard-only"
+    ]
+   },
+   "required": [
+    "farfield_accuracy"
+   ]
+  },
+  "multilingual": {
+   "title": "Leaderboard F — Multilingual and code-switching",
+   "criteria": [
+    "multilingual_accuracy",
+    "code_switching",
+    "accent_robustness",
+    "coverage"
+   ],
+   "weights": {
+    "R1": {
+     "multilingual_accuracy": 35,
+     "code_switching": 25,
+     "accent_robustness": 20,
+     "coverage": 20
+    }
+   },
+   "stress": {
+    "code-switch-heavy": "code_switching",
+    "coverage-heavy": "coverage"
+   },
+   "eligibility": {
+    "any_of": [
+     {
+      "categories": [
+       "dedicated-asr",
+       "audio-llm",
+       "asr+diarization-service",
+       "os-engine"
+      ]
+     }
+    ],
+    "exclude_lifecycle": [
+     "retired"
+    ],
+    "rank_verification": [
+     "official-verified"
+    ],
+    "provisional_verification": [
+     "leaderboard-only"
+    ]
+   },
+   "required": [
+    "multilingual_accuracy"
+   ]
+  },
+  "diarization": {
+   "title": "Leaderboard D — Speaker diarization systems",
+   "criteria": [
+    "meeting_der",
+    "overlap",
+    "streaming",
+    "consistency",
+    "compute_offline",
+    "integration"
+   ],
+   "weights": {
+    "R1": {
+     "meeting_der": 40,
+     "overlap": 15,
+     "streaming": 10,
+     "consistency": 10,
+     "compute_offline": 10,
+     "integration": 15
+    }
+   },
+   "stress": {
+    "der-heavy": "meeting_der",
+    "streaming-heavy": "streaming",
+    "offline-heavy": "compute_offline"
+   },
+   "eligibility": {
+    "any_of": [
+     {
+      "categories": [
+       "diarization",
+       "asr+diarization-service"
+      ]
+     },
+     {
+      "categories": [
+       "dedicated-asr",
+       "audio-llm"
+      ],
+      "field_in": {
+       "native_diarization": [
+        "yes"
+       ]
+      }
+     }
+    ],
+    "exclude_lifecycle": [
+     "retired"
+    ],
+    "rank_verification": [
+     "official-verified"
+    ],
+    "provisional_verification": [
+     "leaderboard-only"
+    ]
+   },
+   "required": [
+    "meeting_der"
+   ]
+  },
+  "value-cloud": {
+   "title": "Leaderboard G1 — Best value cloud",
+   "criteria": [
+    "cost",
+    "accuracy",
+    "integration"
+   ],
+   "weights": {
+    "R1": {
+     "cost": 50,
+     "accuracy": 35,
+     "integration": 15
+    }
+   },
+   "stress": {
+    "accuracy-heavy": "accuracy"
+   },
+   "eligibility": {
+    "any_of": [
+     {
+      "categories": [
+       "dedicated-asr",
+       "audio-llm",
+       "asr+diarization-service"
+      ],
+      "deployment_any": [
+       "cloud-api",
+       "cloud-hosted-open-weight"
+      ]
+     }
+    ],
+    "exclude_lifecycle": [
+     "retired"
+    ],
+    "rank_verification": [
+     "official-verified"
+    ],
+    "provisional_verification": [
+     "leaderboard-only"
+    ]
+   },
+   "required": [
+    "cost",
+    "accuracy"
+   ]
+  },
+  "value-local": {
+   "title": "Leaderboard G2 — Best value local (computational efficiency)",
+   "criteria": [
+    "footprint",
+    "speed",
+    "accuracy",
+    "integration"
+   ],
+   "weights": {
+    "R1": {
+     "footprint": 30,
+     "speed": 20,
+     "accuracy": 35,
+     "integration": 15
+    }
+   },
+   "stress": {
+    "accuracy-heavy": "accuracy"
+   },
+   "eligibility": {
+    "any_of": [
+     {
+      "categories": [
+       "dedicated-asr",
+       "audio-llm",
+       "asr+diarization-service",
+       "os-engine"
+      ],
+      "deployment_any": [
+       "local-mobile",
+       "local-desktop",
+       "local-server",
+       "browser"
+      ],
+      "requires_local_artifact": true,
+      "local_artifact_exempt_categories": [
+       "os-engine"
+      ]
+     }
+    ],
+    "exclude_lifecycle": [
+     "retired"
+    ],
+    "rank_verification": [
+     "official-verified"
+    ],
+    "provisional_verification": [
+     "leaderboard-only"
+    ]
+   },
+   "required": [
+    "footprint",
+    "accuracy"
+   ]
+  },
+  "overall-production": {
+   "title": "Overall production suitability — cloud (ranking #10, cloud models)",
+   "criteria": [
+    "accuracy",
+    "attribution",
+    "latency",
+    "robustness",
+    "cost",
+    "integration"
+   ],
+   "weights": {
+    "R1": {
+     "accuracy": 25,
+     "attribution": 15,
+     "latency": 10,
+     "robustness": 15,
+     "cost": 10,
+     "integration": 25
+    }
+   },
+   "stress": {
+    "accuracy-heavy": "accuracy",
+    "privacy-heavy": "integration"
+   },
+   "eligibility": {
+    "any_of": [
+     {
+      "categories": [
+       "dedicated-asr",
+       "audio-llm",
+       "asr+diarization-service"
+      ],
+      "deployment_any": [
+       "cloud-api",
+       "cloud-hosted-open-weight"
+      ]
+     }
+    ],
+    "exclude_lifecycle": [
+     "retired"
+    ],
+    "rank_verification": [
+     "official-verified"
+    ],
+    "provisional_verification": [
+     "leaderboard-only"
+    ]
+   },
+   "required": [
+    "accuracy"
+   ]
+  },
+  "overall-production-local": {
+   "title": "Leaderboard B — Top local-only models (overall offline suitability; ranking #10, local models)",
+   "criteria": [
+    "accuracy",
+    "attribution",
+    "speed",
+    "robustness",
+    "footprint",
+    "integration"
+   ],
+   "weights": {
+    "R1": {
+     "accuracy": 30,
+     "attribution": 10,
+     "speed": 15,
+     "robustness": 10,
+     "footprint": 15,
+     "integration": 20
+    }
+   },
+   "stress": {
+    "accuracy-heavy": "accuracy",
+    "footprint-heavy": "footprint",
+    "privacy-heavy": "integration"
+   },
+   "eligibility": {
+    "any_of": [
+     {
+      "categories": [
+       "dedicated-asr",
+       "audio-llm",
+       "asr+diarization-service",
+       "os-engine"
+      ],
+      "deployment_any": [
+       "local-mobile",
+       "local-desktop",
+       "local-server",
+       "browser"
+      ],
+      "requires_local_artifact": true,
+      "local_artifact_exempt_categories": [
+       "os-engine"
+      ]
+     }
+    ],
+    "exclude_lifecycle": [
+     "retired"
+    ],
+    "rank_verification": [
+     "official-verified"
+    ],
+    "provisional_verification": [
+     "leaderboard-only"
+    ]
+   },
+   "required": [
+    "accuracy"
+   ]
+  }
+ },
+ "_doc_eligibility": "Board eligibility (enforced by scripts/score.py and scripts/derive_scores.py via scripts/common.py): a model must match one clause of any_of (category, deployment, field rules; local boards need downloadable weights except OS engines). Retired models are excluded; identities that are only leaderboard-attested are listed as provisional, never ranked.",
+ "_doc_required": "A model without evidence for a board's required criteria is listed as provisional, never ranked (scripts/score.py)."
+}

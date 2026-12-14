@@ -1,0 +1,4 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+local-fluidaudio-m5pro-earnings22-1h-rtfx,fermionresearch/phonon-2,True,480.0,480.0,10.0,10.0,1,B-WS08-068,runtime=FluidAudio Core ML (ANE); long-form,C,B-WS08-068
+local-fluidaudio-m5pro-earnings22-1h-rtfx,moondream/parakeet-ultra,True,457.0,480.0,9.5208,5.0,1,B-WS08-061,runtime=FluidAudio Core ML (ANE); long-form,C,B-WS08-061
+local-fluidaudio-m5pro-earnings22-1h-rtfx,nvidia/parakeet-tdt-0.6b-v3,True,335.0,480.0,6.9792,0.0,1,B-WS08-054,runtime=FluidAudio Core ML (ANE); long-form,C,B-WS08-054

@@ -1,0 +1,2 @@
+model_id,value,tier,evidence,note
+voicegain/omega,0.72,C,S-WS01A-113;S-WS13TABT28-028,"Cloud $0.00020 per second of audio with a 6-second minimum per request (developers page; voicegain.ai/pricing redirects there; re-read live 2026-12-14) = $0.72 per audio hour, one rate for 'Batch & streaming STT'. Diarization and word timestamps are request settings with no listed surcharge. Excludes the $50 sign-up credit and volume/term commits. The older GitHub price list (1.00 cents/min off-line, 2020) and the SDK README's 600-minute free tier are superseded."

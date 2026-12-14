@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 560" width="860" height="560" role="img" aria-label="Batch accuracy vs processing speed (Artificial Analysis)">
+
+<style>
+  svg { --surface:#ffffff; --ink:#191919; --ink2:#666666; --grid:#e7e7e7; --axis:#c2c2c2;
+        --s1:#257de0; --s2:#f47230; --s3:#00b894; --front:#191919; --seq0:#cce3fd; --seq1:#0e3d7e; }
+  @media not all {
+    svg { --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --grid:#303030; --axis:#474747;
+          --s1:#338ced; --s2:#e76624; --s3:#00a888; --front:#efefef; }
+  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); }
+  .t2 { fill: var(--ink2); font-size: 11px; }
+  .title { font-size: 15px; font-weight: 600; }
+  .sub { fill: var(--ink2); font-size: 11.5px; }
+  .grid { stroke: var(--grid); stroke-width: 1; }
+  .axis { stroke: var(--axis); stroke-width: 1; }
+  .lbl { font-size: 10.5px; }
+  .front { stroke: var(--front); stroke-width: 1.5; fill: none; stroke-dasharray: 4 3; opacity: .7; }
+  .ring { stroke: var(--surface); stroke-width: 2; }
+</style>
+
+<rect width="860" height="560" fill="var(--surface)"/>
+<text x="78" y="26" class="title">Batch accuracy vs processing speed (Artificial Analysis)</text>
+<text x="78" y="45" class="sub">AA-WER Index v2.2 vs speed factor (audio seconds processed per wall-clock second, 10-min file, network included)</text>
+<line x1="78" x2="830" y1="414.1" y2="414.1" class="grid"/>
+<text x="70" y="418.1" class="t2" text-anchor="end">2</text>
+<line x1="78" x2="830" y1="311.9" y2="311.9" class="grid"/>
+<text x="70" y="315.9" class="t2" text-anchor="end">5</text>
+<line x1="78" x2="830" y1="234.5" y2="234.5" class="grid"/>
+<text x="70" y="238.5" class="t2" text-anchor="end">10</text>
+<line x1="78" x2="830" y1="157.2" y2="157.2" class="grid"/>
+<text x="70" y="161.2" class="t2" text-anchor="end">20</text>
+<line x1="109.6" x2="109.6" y1="70" y2="468" class="grid"/>
+<text x="109.6" y="484" class="t2" text-anchor="middle">2</text>
+<line x1="225.1" x2="225.1" y1="70" y2="468" class="grid"/>
+<text x="225.1" y="484" class="t2" text-anchor="middle">5</text>
+<line x1="312.5" x2="312.5" y1="70" y2="468" class="grid"/>
+<text x="312.5" y="484" class="t2" text-anchor="middle">10</text>
+<line x1="399.9" x2="399.9" y1="70" y2="468" class="grid"/>
+<text x="399.9" y="484" class="t2" text-anchor="middle">20</text>
+<line x1="515.5" x2="515.5" y1="70" y2="468" class="grid"/>
+<text x="515.5" y="484" class="t2" text-anchor="middle">50</text>
+<line x1="602.9" x2="602.9" y1="70" y2="468" class="grid"/>
+<text x="602.9" y="484" class="t2" text-anchor="middle">100</text>
+<line x1="690.3" x2="690.3" y1="70" y2="468" class="grid"/>
+<text x="690.3" y="484" class="t2" text-anchor="middle">200</text>
+<line x1="805.9" x2="805.9" y1="70" y2="468" class="grid"/>
+<text x="805.9" y="484" class="t2" text-anchor="middle">500</text>
+<line x1="78" x2="830" y1="468" y2="468" class="axis"/>
+<line x1="78" x2="78" y1="70" y2="468" class="axis"/>
+<text x="454.0" y="506" class="t2" text-anchor="middle">Speed factor, × real time (log)</text>
+<text transform="translate(20 269.0) rotate(-90)" class="t2" text-anchor="middle">AA-WER (%, log) — lower is better</text>
+<path d="M403.8,430.5 L756.9,417.1 L762.0,411.9 L763.0,355.3 L787.6,320.7" class="front"><title>Pareto frontier (non-dominated models)</title></path>
+<circle cx="403.8" cy="430.5" r="5" fill="var(--s1)" class="ring"><title>Fun-Realtime-ASR-preview — Speed factor, × real time (log): 20.63; AA-WER (%, log) — lower is better: 1.728 · Pareto-optimal</title></circle>
+<circle cx="584.8" cy="200.9" r="5" fill="var(--s1)" class="ring"><title>Qwen3.5 Omni Flash — Speed factor, × real time (log): 86.63; AA-WER (%, log) — lower is better: 13.52</title></circle>
+<circle cx="422.3" cy="315.1" r="5" fill="var(--s1)" class="ring"><title>Nova 2 Pro — Speed factor, × real time (log): 23.88; AA-WER (%, log) — lower is better: 4.86</title></circle>
+<circle cx="470.3" cy="333.5" r="5" fill="var(--s1)" class="ring"><title>Amazon Transcribe — Speed factor, × real time (log): 34.93; AA-WER (%, log) — lower is better: 4.12</title></circle>
+<circle cx="625.8" cy="388.8" r="5" fill="var(--s1)" class="ring"><title>AssemblyAI-STT-3.7 — Speed factor, × real time (log): 119.87; AA-WER (%, log) — lower is better: 2.51</title></circle>
+<circle cx="589.7" cy="341.9" r="5" fill="var(--s1)" class="ring"><title>Universal, AssemblyAI — Speed factor, × real time (log): 90.04; AA-WER (%, log) — lower is better: 3.82</title></circle>
+<circle cx="596.3" cy="369.3" r="5" fill="var(--s1)" class="ring"><title>Universal-3.5 Pro — Speed factor, × real time (log): 94.88; AA-WER (%, log) — lower is better: 2.99</title></circle>
+<circle cx="604.7" cy="364.5" r="5" fill="var(--s1)" class="ring"><title>Universal-3 Pro — Speed factor, × real time (log): 101.43; AA-WER (%, log) — lower is better: 3.12</title></circle>
+<rect x="712.6" y="317.4" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>transcribe-03-2026 — Speed factor, × real time (log): 247.3; AA-WER (%, log) — lower is better: 4.57</title></rect>
+<rect x="712.6" y="317.4" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>cohere-transcribe-03-2026 — Speed factor, × real time (log): 247.3; AA-WER (%, log) — lower is better: 4.57</title></rect>
+<circle cx="585.8" cy="404.5" r="5" fill="var(--s1)" class="ring"><title>Scribe v2 — Speed factor, × real time (log): 87.32; AA-WER (%, log) — lower is better: 2.18</title></circle>
+<circle cx="574.7" cy="417.0" r="5" fill="var(--s1)" class="ring"><title>Scribe v3, ElevenLabs — Speed factor, × real time (log): 79.97; AA-WER (%, log) — lower is better: 1.95</title></circle>
+<circle cx="585.9" cy="334.9" r="5" fill="var(--s1)" class="ring"><title>Solaria-1, Gladia — Speed factor, × real time (log): 87.42; AA-WER (%, log) — lower is better: 4.07</title></circle>
+<circle cx="591.0" cy="360.7" r="5" fill="var(--s1)" class="ring"><title>Solaria-3, Gladia — Speed factor, × real time (log): 91.01; AA-WER (%, log) — lower is better: 3.23</title></circle>
+<circle cx="360.2" cy="107.5" r="5" fill="var(--s1)" class="ring"><title>Chirp — Speed factor, × real time (log): 14.59; AA-WER (%, log) — lower is better: 31.21</title></circle>
+<circle cx="455.8" cy="328.2" r="5" fill="var(--s1)" class="ring"><title>Chirp 3, Google — Speed factor, × real time (log): 31.14; AA-WER (%, log) — lower is better: 4.32</title></circle>
+<circle cx="607.4" cy="308.8" r="5" fill="var(--s1)" class="ring"><title>Gemini 2.5 Flash — Speed factor, × real time (log): 103.66; AA-WER (%, log) — lower is better: 5.14</title></circle>
+<circle cx="604.1" cy="308.2" r="5" fill="var(--s1)" class="ring"><title>Gemini 2.5 Flash Lite — Speed factor, × real time (log): 100.98; AA-WER (%, log) — lower is better: 5.17</title></circle>
+<circle cx="422.4" cy="374.2" r="5" fill="var(--s1)" class="ring"><title>Gemini 2.5 Pro — Speed factor, × real time (log): 23.89; AA-WER (%, log) — lower is better: 2.86</title></circle>
+<circle cx="428.5" cy="371.5" r="5" fill="var(--s1)" class="ring"><title>Gemini 3 Flash (High) — Speed factor, × real time (log): 25.09; AA-WER (%, log) — lower is better: 2.93</title></circle>
+<circle cx="605.7" cy="354.0" r="5" fill="var(--s1)" class="ring"><title>Gemini 3.1 Flash-Lite Preview (Minimal) — Speed factor, × real time (log): 102.23; AA-WER (%, log) — lower is better: 3.43</title></circle>
+<circle cx="524.0" cy="349.2" r="5" fill="var(--s1)" class="ring"><title>Gemini 3.1 Pro Preview (Low) — Speed factor, × real time (log): 53.49; AA-WER (%, log) — lower is better: 3.58</title></circle>
+<circle cx="622.6" cy="384.9" r="5" fill="var(--s1)" class="ring"><title>Gemini 3.5 Transcribe — Speed factor, × real time (log): 116.92; AA-WER (%, log) — lower is better: 2.6</title></circle>
+<circle cx="649.6" cy="404.3" r="5" fill="var(--s1)" class="ring"><title>Gemini Transcribe 1 — Speed factor, × real time (log): 144.84; AA-WER (%, log) — lower is better: 2.184</title></circle>
+<circle cx="205.8" cy="277.7" r="5" fill="var(--s1)" class="ring"><title>Gradium Speech-to-Text — Speed factor, × real time (log): 4.29; AA-WER (%, log) — lower is better: 6.79</title></circle>
+<rect x="552.4" y="329.3" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>WhisperX — Speed factor, × real time (log): 69.41; AA-WER (%, log) — lower is better: 4.11</title></rect>
+<circle cx="663.4" cy="382.7" r="5" fill="var(--s1)" class="ring"><title>Azure Speech 11-2026 — Speed factor, × real time (log): 161.51; AA-WER (%, log) — lower is better: 2.65</title></circle>
+<circle cx="575.5" cy="394.7" r="5" fill="var(--s1)" class="ring"><title>MAI-Transcribe-1.5 — Speed factor, × real time (log): 80.44; AA-WER (%, log) — lower is better: 2.38</title></circle>
+<circle cx="762.0" cy="411.9" r="5" fill="var(--s1)" class="ring"><title>MAI-Transcribe-2 — Speed factor, × real time (log): 353.17; AA-WER (%, log) — lower is better: 2.04 · Pareto-optimal</title></circle>
+<circle cx="756.9" cy="417.1" r="5" fill="var(--s1)" class="ring"><title>MAI-Transcribe-2.5 — Speed factor, × real time (log): 339.07; AA-WER (%, log) — lower is better: 1.948 · Pareto-optimal</title></circle>
+<circle cx="608.4" cy="348.9" r="5" fill="var(--s1)" class="ring"><title>Voxtral Mini Transcribe 2 — Speed factor, × real time (log): 104.49; AA-WER (%, log) — lower is better: 3.59</title></circle>
+<rect x="512.0" y="336.9" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>Voxtral Mini — Speed factor, × real time (log): 50.42; AA-WER (%, log) — lower is better: 3.84</title></rect>
+<rect x="512.0" y="336.9" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>voxtral-mini-3b-2507 — Speed factor, × real time (log): 50.42; AA-WER (%, log) — lower is better: 3.84</title></rect>
+<circle cx="584.5" cy="402.5" r="5" fill="var(--s1)" class="ring"><title>Voxtral Mini Transcribe 3 — Speed factor, × real time (log): 86.4; AA-WER (%, log) — lower is better: 2.22</title></circle>
+<rect x="536.8" y="373.3" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>Voxtral Small — Speed factor, × real time (log): 61.38; AA-WER (%, log) — lower is better: 2.77</title></rect>
+<rect x="358.0" y="348.8" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>Voxtral Small — Speed factor, × real time (log): 14.86; AA-WER (%, log) — lower is better: 3.45</title></rect>
+<circle cx="558.4" cy="409.2" r="5" fill="var(--s1)" class="ring"><title>Voxtral Small Transcribe 3 — Speed factor, × real time (log): 70.25; AA-WER (%, log) — lower is better: 2.09</title></circle>
+<circle cx="467.5" cy="330.6" r="5" fill="var(--s1)" class="ring"><title>Modulate STT Batch English VFast — Speed factor, × real time (log): 34.18; AA-WER (%, log) — lower is better: 4.23</title></circle>
+<rect x="238.7" y="325.0" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>Canary Qwen 2.5B, NVIDIA — Speed factor, × real time (log): 5.77; AA-WER (%, log) — lower is better: 4.27</title></rect>
+<rect x="238.7" y="325.0" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>canary-qwen-2.5b — Speed factor, × real time (log): 5.77; AA-WER (%, log) — lower is better: 4.27</title></rect>
+<rect x="617.3" y="349.8" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>Nemotron 3.5 Transcribe — Speed factor, × real time (log): 116.16; AA-WER (%, log) — lower is better: 3.42</title></rect>
+<rect x="617.3" y="349.8" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>nvidia-nemotron-3.5-transcribe-30b-a4b — Speed factor, × real time (log): 116.16; AA-WER (%, log) — lower is better: 3.42</title></rect>
+<rect x="652.3" y="279.3" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>Parakeet TDT 0.6B V2, NVIDIA — Speed factor, × real time (log): 153.28; AA-WER (%, log) — lower is better: 6.43</title></rect>
+<rect x="652.3" y="279.3" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>parakeet-tdt-0.6b-v2 — Speed factor, × real time (log): 153.28; AA-WER (%, log) — lower is better: 6.43</title></rect>
+<circle cx="553.2" cy="324.4" r="5" fill="var(--s1)" class="ring"><title>GPT-4o Mini Transcribe — Speed factor, × real time (log): 67.43; AA-WER (%, log) — lower is better: 4.47</title></circle>
+<circle cx="495.2" cy="337.9" r="5" fill="var(--s1)" class="ring"><title>GPT-4o Transcribe — Speed factor, × real time (log): 42.56; AA-WER (%, log) — lower is better: 3.96</title></circle>
+<circle cx="525.6" cy="357.9" r="5" fill="var(--s1)" class="ring"><title>GPT Transcribe, OpenAI — Speed factor, × real time (log): 54.16; AA-WER (%, log) — lower is better: 3.31</title></circle>
+<rect x="454.3" y="330.6" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>Whisper Large v2 — Speed factor, × real time (log): 31.9; AA-WER (%, log) — lower is better: 4.06</title></rect>
+<rect x="115.9" y="327.9" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>Whisper Large v2 — Speed factor, × real time (log): 2.18; AA-WER (%, log) — lower is better: 4.16</title></rect>
+<rect x="476.5" y="314.5" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>Wizper Large v3 — Speed factor, × real time (log): 38.03; AA-WER (%, log) — lower is better: 4.69</title></rect>
+<rect x="741.0" y="319.4" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>Whisper Large v3 — Speed factor, × real time (log): 309.88; AA-WER (%, log) — lower is better: 4.49</title></rect>
+<rect x="150.2" y="229.4" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>Whisper Large v3 — Speed factor, × real time (log): 2.86; AA-WER (%, log) — lower is better: 10.06</title></rect>
+<rect x="660.8" y="279.7" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>Whisper Large v3 — Speed factor, × real time (log): 164.05; AA-WER (%, log) — lower is better: 6.41</title></rect>
+<rect x="783.1" y="316.2" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>Whisper Large v3 Turbo — Speed factor, × real time (log): 432.48; AA-WER (%, log) — lower is better: 4.62 · Pareto-optimal</title></rect>
+<rect x="455.6" y="296.2" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>Whisper Large v3 Turbo, Telnyx — Speed factor, × real time (log): 32.22; AA-WER (%, log) — lower is better: 5.53</title></rect>
+<circle cx="763.0" cy="355.3" r="5" fill="var(--s1)" class="ring"><title>Resonant-1 — Speed factor, × real time (log): 355.93; AA-WER (%, log) — lower is better: 3.39 · Pareto-optimal</title></circle>
+<circle cx="742.4" cy="381.5" r="5" fill="var(--s1)" class="ring"><title>Rumble-2 — Speed factor, × real time (log): 302.39; AA-WER (%, log) — lower is better: 2.68</title></circle>
+<circle cx="274.9" cy="293.0" r="5" fill="var(--s1)" class="ring"><title>Rev AI — Speed factor, × real time (log): 7.42; AA-WER (%, log) — lower is better: 5.92</title></circle>
+<circle cx="691.8" cy="357.3" r="5" fill="var(--s1)" class="ring"><title>Smallest AI Pulse — Speed factor, × real time (log): 202.42; AA-WER (%, log) — lower is better: 3.33</title></circle>
+<circle cx="743.5" cy="354.6" r="5" fill="var(--s1)" class="ring"><title>Smallest AI Pulse Pro — Speed factor, × real time (log): 304.84; AA-WER (%, log) — lower is better: 3.41</title></circle>
+<circle cx="562.9" cy="342.2" r="5" fill="var(--s1)" class="ring"><title>Soniox v5 Async — Speed factor, × real time (log): 72.81; AA-WER (%, log) — lower is better: 3.81</title></circle>
+<circle cx="476.8" cy="335.4" r="5" fill="var(--s1)" class="ring"><title>Speechmatics Enhanced — Speed factor, × real time (log): 36.79; AA-WER (%, log) — lower is better: 4.05</title></circle>
+<circle cx="651.5" cy="314.8" r="5" fill="var(--s1)" class="ring"><title>Speechmatics Melia — Speed factor, × real time (log): 147.03; AA-WER (%, log) — lower is better: 4.87</title></circle>
+<circle cx="586.1" cy="309.2" r="5" fill="var(--s1)" class="ring"><title>Speechmatics Standard — Speed factor, × real time (log): 87.51; AA-WER (%, log) — lower is better: 5.12</title></circle>
+<circle cx="636.1" cy="319.5" r="5" fill="var(--s1)" class="ring"><title>StepAudio 2.5 ASR, StepFun — Speed factor, × real time (log): 130.09; AA-WER (%, log) — lower is better: 4.67</title></circle>
+<circle cx="578.5" cy="389.2" r="5" fill="var(--s1)" class="ring"><title>StepAudio 3 ASR, StepFun — Speed factor, × real time (log): 82.42; AA-WER (%, log) — lower is better: 2.5</title></circle>
+<circle cx="640.3" cy="378.6" r="5" fill="var(--s1)" class="ring"><title>Zoom Scribe V2 Pro — Speed factor, × real time (log): 134.49; AA-WER (%, log) — lower is better: 2.75</title></circle>
+<circle cx="685.1" cy="410.8" r="5" fill="var(--s1)" class="ring"><title>Zoom Scribe V2.1 Pro — Speed factor, × real time (log): 191.92; AA-WER (%, log) — lower is better: 2.06</title></circle>
+<text x="411.8" y="422.5" class="lbl" text-anchor="start">Fun-Realtime-ASR-preview</text>
+<text x="748.9" y="409.1" class="lbl" text-anchor="end">MAI-Transcribe-2.5</text>
+<text x="754.0" y="424.9" class="lbl" text-anchor="end">MAI-Transcribe-2</text>
+<text x="755.0" y="347.3" class="lbl" text-anchor="end">Resonant-1</text>
+<text x="779.6" y="312.7" class="lbl" text-anchor="end">Whisper Large v3 Turbo</text>
+<circle cx="83" cy="522" r="5" fill="var(--s1)"/>
+<text x="94" y="526" class="t2">proprietary API</text>
+<rect x="207" y="517" width="9" height="9" rx="1.5" fill="var(--s2)"/>
+<text x="223" y="526" class="t2">open-weight (hosted)</text>
+<path d="M375,522 L401,522" class="front"/><text x="407" y="526" class="t2">Pareto frontier</text>
+<text x="78" y="548" class="t2">Batch throughput, NOT live latency. Source: artificialanalysis.ai, snapshot 2026-12-12.</text>
+</svg>

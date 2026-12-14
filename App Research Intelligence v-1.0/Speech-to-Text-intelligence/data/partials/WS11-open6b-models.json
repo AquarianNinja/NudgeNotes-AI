@@ -1,0 +1,368 @@
+[
+ {
+  "model_id": "ishiki-labs/ishiki-asr-1.0",
+  "name": "Ishiki ASR 1.0",
+  "developer": "Ishiki Labs Inc.",
+  "category": "dedicated-asr",
+  "openness": "open-weight",
+  "version": "1.0; HF repo ishiki-labs/ishiki-asr-1.0 @ 902d5c85ad (2026-11-22, commit 'Upgrade IshikiAcousticPathwayGate to strictly per-utterance routing (batch-invariant, 3.75% 10-set WER)')",
+  "release_date": "2026-11-22",
+  "architecture": "Ensemble packaged as one checkpoint ('Cortical Multi-Stream ASR via Weight-Space Programming'): seven ASR streams adapted with LoRA + WiSE-FT weight interpolation from public checkpoints - Qwen3-Omni audio encoder + Qwen3-1.7B decoder (2.73B), two Qwen3-ASR-1.7B-derived streams (2.35B each, one noise/far-field), Granite Speech 3.3 2B (2.31B), Cohere Transcribe 03-2026 Conformer encoder-decoder (2.07B), Whisper large-v3-turbo (0.88B), Parakeet TDT 0.6B v3 (0.63B) - plus an 808K-parameter per-utterance IshikiAcousticPathwayGate router with Minimum-Bayes-Risk fusion; custom transformers code (IshikiASRForConditionalGeneration, trust_remote_code)",
+  "parameters": "13.31B (card: 13,310,305,997 active BF16 parameters; HF safetensors metadata: 13,310,602,189 BF16)",
+  "weights_available": true,
+  "weights_url": "https://huggingface.co/ishiki-labs/ishiki-asr-1.0",
+  "license_weights": "CC-BY-4.0",
+  "license_code": "Apache-2.0 / MIT (card: 'code components Apache-2.0 / MIT'; per-file split not stated)",
+  "commercial_use": "yes",
+  "lifecycle": "GA",
+  "deprecation_notes": null,
+  "deployment": [
+   "local-server"
+  ],
+  "languages": "1 (English only, per card title text 'English Automatic Speech Recognition (ASR) model'; config.json sub-streams keep upstream multilingual token tables, e.g. the Whisper stream's ~100-language lang_to_id and the dorsal stream's 14 supported_languages, but only English is claimed or evaluated)",
+  "language_detection": "no",
+  "code_switching": "unknown",
+  "punctuation_casing": "unknown",
+  "keyword_prompting": "none (card: 'zero dataset-specific prompts or mode switches are required'; no prompting or custom-vocabulary interface documented)",
+  "timestamps": "unknown",
+  "streaming": "none",
+  "batch": true,
+  "long_form": "Not documented. The card reports only short-form Open ASR Leaderboard sets (Earnings22 in the pre-chunked AA variant); no chunking or long-form path is described, so meeting-length audio would need external segmentation. config.json shows only per-stream internals (the Cohere-derived dorsal stream sets max_audio_clip_s 35 and overlap_chunk_second 5); how the fused model handles inputs longer than that is not documented.",
+  "native_diarization": "no",
+  "diarization_notes": null,
+  "max_speakers": null,
+  "hallucination_notes": "Several streams are autoregressive LLM-style decoders (Qwen3-based, Granite, Whisper); the card describes MBR fusion and per-utterance gating but publishes no hallucination measurement.",
+  "routes": [],
+  "local": {
+   "runtimes": [
+    "Hugging Face transformers with trust_remote_code=True (custom IshikiASRForConditionalGeneration; config.json transformers_version 5.24.0.dev0)"
+   ],
+   "disk_size_mb": 26622,
+   "ram_gb": null,
+   "vram_gb": 24.8,
+   "quantizations": "BF16 only (single model.safetensors, 26,622,141,554 bytes = 24.79 GiB); no int8/GGUF build found",
+   "devices": "gpu-workstation, server",
+   "offline_inference_verified": "documented",
+   "internet_dependencies": "Weights and custom code from the Hugging Face Hub on first use; card states zero external repositories are loaded at runtime and the model is 'HF_HUB_OFFLINE=1 compatible'."
+  },
+  "strengths": [
+   "Vendor-reported 3.75% average WER over the 10 public Open ASR Leaderboard sets and 4.35% over the 8 main short-form sets (AMI-Cleaned 6.12, LibriSpeech clean 0.89) on 1x H100 (Tier C)",
+   "OAL v1.18.0 relay (Cohere Transcribe 2.0 card): 9-set average 5.02 incl. private conversational 11.75, RTFx 281 pooled on 1x H200",
+   "Single self-contained checkpoint; card claims batch-invariant per-utterance routing and offline loading",
+   "Permissive CC-BY-4.0 weights; all listed upstream components Apache-2.0, MIT or CC-BY-4.0 per THIRD_PARTY_NOTICES"
+  ],
+  "weaknesses": [
+   "Ensemble of seven existing ASR models, flagged on the Open ASR Leaderboard with the ensemble badge and hidden unless 'Show ensemble models' is enabled",
+   "Very heavy for its accuracy class: 13.31B params, 24.8 GiB resident VRAM, GPU-only in practice",
+   "English only; no streaming, timestamps, diarization or long-form handling documented",
+   "Requires remote custom code (trust_remote_code) and a dev build of transformers per config.json",
+   "Brand-new single-author upload (all four commits by one account on 2026-11-22); test-set-overlap claim ('0% overlap' via transcript hash blacklisting) is self-reported and not independently verified"
+  ],
+  "source_ids": [
+   "S-WS11OPEN6B-001",
+   "S-WS11OPEN6B-002",
+   "S-WS11OPEN6B-003",
+   "S-WS11OPEN6B-020"
+  ],
+  "confidence": "high",
+  "notes": "Identity verified on the official HF card and Hub API (id ishiki-labs/ishiki-asr-1.0, created 2026-11-22, gated=false, licence tag cc-by-4.0, pipeline automatic-speech-recognition, inferenceProviderMapping empty, 2026-12-13); the orphan id equals the HF repo id. Open ASR Leaderboard changelog entry 25-11-2026 (v1.16.3) adds ishiki-labs/ishiki-asr-1.0 and introduces the 'Show ensemble models' toggle and ensemble badge for it; utils_display.py ENSEMBLE_MODELS = {ishiki-labs/ishiki-asr-1.0, Banafo/KrokoMusci}. Existing benchmark rows (B-WS02-078..081, source S-WS02-032) relay OAL v1.18.0 values via the Cohere Transcribe 2.0 card: AMI-Cleaned 6.11 there vs 6.12 on the Ishiki card (rounding or re-run; same set), and RTFx 281 (pooled 7-set, 1x H200) vs the card's 302.3x corpus RTFx over 10 sets on 1x H100 - different hardware and set pools, not a contradiction. The parameter count differs by 296,192 between the card and safetensors metadata (likely non-parameter buffers; not verified). Upstream checkpoints per card: Qwen/Qwen3-ASR-1.7B, Musci-research/Musci-ASR-qwen-1019-hf, oruk/orukqwen-asr-1.7b, CohereLabs/cohere-transcribe-03-2026, openai/whisper-large-v3-turbo, nvidia/parakeet-tdt-0.6b-v3, ibm-granite/granite-speech-3.3-2b, Qwen/Qwen3-1.7B, Qwen/Qwen3-Omni-30B-A3B audio encoder; HF licence tags re-checked 2026-12-13: Musci-research/Musci-ASR-qwen-1019-hf, oruk/orukqwen-asr-1.7b, ibm-granite/granite-speech-3.3-2b and Qwen/Qwen3-ASR-1.7B apache-2.0; Qwen/Qwen3-Omni-30B-A3B-Instruct license 'other' with license_name apache-2.0; the repo name 'Qwen/Qwen3-Omni-30B-A3B' given in the card does not resolve (401), so the exact encoder source checkpoint is unclear; catalog coherelabs/cohere-transcribe-03-2026 is Apache-2.0. A predecessor ishiki-labs/ishiki-asr-0.5 (34.05B params, licence tag 'other', created 2026-11-16) is a different model with no catalog record. Commercial use 'yes' reflects the CC-BY-4.0 attribution licence; the OAL results dataset (hf-audio/open-asr-leaderboard-results) returned 401 so the live leaderboard row was not read directly.",
+  "verification_status": "official-verified",
+  "alias_of": null,
+  "merge_hint": null
+ },
+ {
+  "model_id": "google/gemma-3n",
+  "name": "Gemma 3n E4B (HiKE 'Gemma-3n 8B'; pretrained vs instruction-tuned not stated)",
+  "developer": "Google DeepMind",
+  "category": "audio-llm",
+  "openness": "open-weight",
+  "version": "Gemma 3n E4B (inferred from the paper's '8B'); HF google/gemma-3n-E4B @ af70430f84 and google/gemma-3n-E4B-it @ c1221e9c62, both last modified 2025-07-14; the HiKE paper does not say which checkpoint or revision it ran",
+  "release_date": "2025-06-26",
+  "architecture": "MatFormer decoder LLM with Per-Layer Embeddings (PLE), LAuReL, AltUp and KV-cache sharing; USM-based audio encoder emitting one token per 160 ms (6.25 tokens/s, single channel); MobileNet-V5 vision encoder; text output",
+  "parameters": "E4B: 8B raw (7,849,978,192 BF16 per HF safetensors metadata for both E4B and E4B-it), ~4B effective ('4B active memory footprint'); E2B sibling 5B raw (5,439,438,272)",
+  "weights_available": true,
+  "weights_url": "https://huggingface.co/google/gemma-3n-E4B-it",
+  "license_weights": "Gemma Terms of Use (page last modified 2026-04-01; Gemma 3n listed in its Appendix) + Gemma Prohibited Use Policy; HF licence tag 'gemma'",
+  "license_code": null,
+  "commercial_use": "restricted",
+  "lifecycle": "GA",
+  "deprecation_notes": "Not deprecated: still listed under 'Variants' in the Gemma docs and in the Vertex AI Gemma model table (Gemma 3n E4B/E2B, pretrained and instruction-tuned, with a 'Serve Gemma 3n' notebook; re-read 2026-12-13 via the 301 target docs.cloud.google.com, where no last-updated date was visible). No Gemma entry on the Gemini API deprecations page. Superseded as Google's on-device audio Gemma by Gemma 4 E2B/E4B (released 2026-03-31 per the gemma.ai releases page, Apache-2.0). The gemma.ai Gemini API deployment page says the Gemini API hosts only gemma-4-31b-it and gemma-4-26b-a4b-it ('The smaller sizes are not hosted'), so no Google-hosted Gemma 3n API route is documented there. Contradiction preserved: the Google DeepMind Gemma 3n page (2026-12-13) still links an ai.google.dev 'Gemma on Gemini API' guide (gemma_on_gemini_api), which returned HTTP 503 and could not be read, so whether a gemma-3n API id was formally retired is Not Independently Verified.",
+  "deployment": [
+   "local-mobile",
+   "local-desktop",
+   "local-server"
+  ],
+  "languages": "Model card: trained with data in over 140 spoken languages; launch blog: multimodal understanding of 35 languages, strongest speech translation between English and Spanish, French, Italian and Portuguese. No per-language ASR list or WER table published.",
+  "language_detection": "unknown",
+  "code_switching": "unknown",
+  "punctuation_casing": "unknown",
+  "keyword_prompting": "LLM prompt (free-text instruction, e.g. 'Transcribe the following speech segment in {LANGUAGE}')",
+  "timestamps": "none",
+  "streaming": "none",
+  "batch": true,
+  "long_form": "Audio clips up to 30 s per input (launch blog; Gemma audio guide: 'Audio supports a maximum length of 30 seconds'); 32K-token total context. The blog says the encoder is streaming-capable but that needs further long-form training, so meeting audio needs external VAD chunking.",
+  "native_diarization": "no",
+  "diarization_notes": null,
+  "max_speakers": null,
+  "hallucination_notes": "General LLM decoder; no ASR hallucination measurement found. HiKE notes that LLM-based Gemma-3n and Audio-Flamingo-3 both exceed 54 MER and PIER on Korean-English code-switching.",
+  "routes": [],
+  "local": {
+   "runtimes": [
+    "Hugging Face Transformers (gemma3n)",
+    "llama.cpp",
+    "Ollama",
+    "MLX",
+    "Google AI Edge / LiteRT-LM",
+    "transformers.js",
+    "vLLM",
+    "SGLang",
+    "LM Studio"
+   ],
+   "disk_size_mb": 15744,
+   "ram_gb": 3,
+   "vram_gb": null,
+   "quantizations": "BF16 safetensors (E4B-it repo 15.74 GB in four shards); vendor says PLE lets only ~4B core weights sit in accelerator memory and E4B runs in as little as 3 GB; quantised community builds (GGUF, MLX) exist but were not checked",
+   "devices": "phone-flagship, laptop-cpu, apple-silicon, gpu-workstation",
+   "offline_inference_verified": "documented",
+   "internet_dependencies": "Gated Hugging Face repos (gated=manual: log in and accept the Gemma licence) or Kaggle for the first download; offline once cached (DeepMind page: 'Privacy-first, offline-ready'). huggingface_hub telemetry and cache revalidation apply unless HF_HUB_OFFLINE=1 / HF_HUB_DISABLE_TELEMETRY=1."
+  },
+  "strengths": [
+   "One on-device model for ASR, speech translation and downstream text tasks",
+   "Small memory footprint for its size (vendor: 3 GB for E4B with PLE) and broad runtime support (llama.cpp, Ollama, MLX, LiteRT-LM, transformers.js)"
+  ],
+  "weaknesses": [
+   "HiKE (Korean-English code-switching, 1,121 utt, zero-shot): overall MER 76.6 / PIER 54.8, far behind Whisper-Large (26.1 / 36.0) and GPT-4o-transcribe (21.8 / 28.8) (Tier B)",
+   "30 s audio limit per clip; no timestamps, diarization or streaming",
+   "Gemma Terms of Use with use restrictions that flow downstream (not OSI); gated download",
+   "Superseded by Apache-2.0 Gemma 4 E2B/E4B for on-device audio",
+   "No official ASR WER figures on the model card"
+  ],
+  "source_ids": [
+   "S-WS11OPEN6B-004",
+   "S-WS11OPEN6B-005",
+   "S-WS11OPEN6B-006",
+   "S-WS11OPEN6B-007",
+   "S-WS11OPEN6B-008",
+   "S-WS11OPEN6B-009",
+   "S-WS11OPEN6B-010"
+  ],
+  "confidence": "medium",
+  "notes": "The orphan id google/gemma-3n is a family-level id, not an HF repo (https://huggingface.co/api/models/google/gemma-3n returns 401 = no such public repo, 2026-12-13); kept as model_id so benchmark B-WS07-005 joins. The HiKE paper (arXiv 2509.24613v4, Table 2) lists 'Gemma-3n, Gemma Team (2025), 8B' and cites https://ai.google.dev/gemma/docs/gemma-3n; the HiKE GitHub repo ships only Whisper and GPT evaluators, so the exact checkpoint is not recoverable. '8B' matches only E4B (official raw count 8B; E2B is 5B); pretrained vs instruction-tuned is unstated (a transcription prompt suggests -it, but that is an inference). This record therefore describes Gemma 3n E4B; it is NOT the same model as the catalog record google/gemma-4-e4b-it (different generation and licence). If separate records google/gemma-3n-e4b / google/gemma-3n-e4b-it are later created, keep B-WS07-005 here (or re-key it to -it only if the HiKE authors confirm the checkpoint). ai.google.dev returned HTTP 503 for about an hour of this session, then resolved: on retry https://ai.google.dev/gemma/docs/gemma-3n redirects to https://gemma.ai/models/gemma-3n/ and https://ai.google.dev/gemma/terms to https://gemma.ai/resources/terms/, which confirms gemma.ai as Google's official Gemma docs host. Facts were also read on the Google Developers Blog, the Google DeepMind model page, the HF Hub API and Google Cloud Vertex AI docs. The Gemini API deprecations page (now aistudio.google.com/docs/deprecations) has no Gemma entries. The HF READMEs are gated and were not read. Skeptic pass 2026-12-13: the ai.google.dev -> gemma.ai redirect could not be reproduced (ai.google.dev/gemma/docs/gemma-3n, /gemma/terms and /gemma/docs/core/gemma_on_gemini_api all returned HTTP 503), and the WS10 audit also marks that redirect Not Independently Verified; gemma.ai carries Google Gemma branding and the footer 'Copyright (c) 2026 Google DeepMind', while the DeepMind model page and the google-deepmind/gemma README still link ai.google.dev, not gemma.ai. Identity, size, licence tag, release date, 30 s audio limit and runtimes are independently confirmed on Google-controlled hosts (HF google org, Google Developers Blog, deepmind.google, Google Cloud docs), so official-verified stands; facts read only on gemma.ai (Terms 'Last modified' date, Gemini API hosting list, audio-guide wording) rest on that site's Google DeepMind attribution.",
+  "verification_status": "official-verified",
+  "alias_of": null,
+  "merge_hint": "Family-level orphan id. Benchmark B-WS07-005 (HiKE MER 76.6, PIER 54.8) belongs to this record; do not re-key it to google/gemma-4-e4b-it."
+ },
+ {
+  "model_id": "alphacephei/vosk-model-en-us",
+  "name": "Vosk en-us 0.22 (large)",
+  "developer": "Alpha Cephei",
+  "category": "dedicated-asr",
+  "openness": "open-source",
+  "version": "vosk-model-en-us-0.22 (model-list.json version '0.22', type 'big', obsolete=false; zip md5 228741ed058893e403dce60bdd659f42, Last-Modified 2021-12-24)",
+  "release_date": "2021-12",
+  "architecture": "Kaldi hybrid ASR (Vosk training docs: nnet3 chain TDNN acoustic model with i-vectors) + static n-gram decoding graph; Vosk model-structure docs describe optional CARPA/RNNLM rescoring for big models (contents of the 0.22 archive not inspected)",
+  "parameters": null,
+  "weights_available": true,
+  "weights_url": "https://alphacephei.com/vosk/models/vosk-model-en-us-0.22.zip",
+  "license_weights": "Apache-2.0 (Vosk model list: 'Apache 2.0')",
+  "license_code": "Apache-2.0 (alphacep/vosk-api)",
+  "commercial_use": "yes",
+  "lifecycle": "GA",
+  "deprecation_notes": "Not marked obsolete in the official model-list.json (2026-12-13), but the archive dates from 2021-12-24 and the Vosk API's last tagged release is v0.3.50 (2024-04-22); a newer big English model vosk-model-en-us-0.42-gigaspeech is listed alongside it.",
+  "deployment": [
+   "local-desktop",
+   "local-server"
+  ],
+  "languages": "1 (US English; 'Accurate generic US English model')",
+  "language_detection": "no",
+  "code_switching": "not-supported",
+  "punctuation_casing": "no",
+  "keyword_prompting": "none (vendor: 'Big models are static the vocabulary can not be modified in runtime'; the separate vosk-model-en-us-0.22-lgraph variant has a dynamic graph)",
+  "timestamps": "word",
+  "streaming": "native",
+  "batch": true,
+  "long_form": "Streaming recogniser processes audio of any length chunk by chunk; no fixed clip limit documented.",
+  "native_diarization": "no",
+  "diarization_notes": "Vosk offers a separate speaker-identification x-vector model (vosk-model-spk-0.4) for speaker embeddings, not diarization.",
+  "max_speakers": null,
+  "hallucination_notes": "Hybrid HMM/WFST decoder constrained to a fixed lexicon; no generative hallucination mode, but out-of-vocabulary words cannot be produced.",
+  "routes": [],
+  "local": {
+   "runtimes": [
+    "Vosk API (Kaldi) - Python (pip vosk), Java, Node.js, C#, C++, Rust, Go bindings",
+    "vosk-server (WebSocket/gRPC)"
+   ],
+   "disk_size_mb": 1913,
+   "ram_gb": 7.2,
+   "vram_gb": null,
+   "quantizations": "Single build; zip download 1,913,365,522 bytes (1.8 GiB); Picovoice benchmark reports 2,733 MB model size on disk (unzipped acoustic + language model)",
+   "devices": "laptop-cpu, server",
+   "offline_inference_verified": "documented",
+   "internet_dependencies": "None at inference. Model(lang=...) or Model(model_name=...) in the Python package fetches https://alphacephei.com/vosk/models/model-list.json and the zip on first use; Model(model_path=...) with a local copy needs no network."
+  },
+  "strengths": [
+   "Fully offline, Apache-2.0 model and code, CPU-only streaming with word timestamps",
+   "Vendor WER 5.69 LibriSpeech test-clean, 6.05 TED-LIUM (Tier C)"
+  ],
+  "weaknesses": [
+   "Vendor WER 29.78 on call-centre audio; Picovoice benchmark (vendor-run, Tier C) average WER 11.5 over LibriSpeech/TED-LIUM/CommonVoice with CommonVoice 21.4, well behind current neural models",
+   "Heavy for its accuracy: Picovoice measured 7.2 GB peak RAM, 2 s mean word-emission latency and 33.6 core-hours per 100 h audio; vendor says big models need up to 16 GB RAM",
+   "No punctuation or casing (separate 1.6 GB recasepunc model), static vocabulary, English only",
+   "Archive dates from 2021; Vosk API last release 2024-04-22"
+  ],
+  "source_ids": [
+   "S-WS11OPEN6B-011",
+   "S-WS11OPEN6B-012",
+   "S-WS11OPEN6B-013",
+   "S-WS11OPEN6B-014"
+  ],
+  "confidence": "high",
+  "notes": "The orphan id alphacephei/vosk-model-en-us is not versioned and is not a Hugging Face repo (Alpha Cephei's HF org 'alphacep' hosts only Russian, Tajik, Uzbek and Bengali Vosk models; English models are distributed from alphacephei.com). It is kept as model_id so benchmark rows join, but the underlying model is exactly vosk-model-en-us-0.22: the Picovoice speech-to-text-benchmark engine.py (VoskStreamingLargeEngine, Languages.EN -> 'vosk-model-en-us-0.22', vosk==0.3.45 in requirements.txt) is the source of all rows keyed to this id (B-WS03-1939..1943, -1971, -1988, -1989, -2008). The versioned id alphacephei/vosk-model-en-us-0.22 would match the catalog convention used for alphacephei/vosk-model-small-en-us-0.15. Contradiction preserved: vendor LibriSpeech test-clean WER 5.69 vs Picovoice 5.4 and TED-LIUM 6.05 vs 6.6 (different normalisers and evaluation code; Picovoice runs it as a streaming engine). Disk size: vendor zip 1.8 GiB vs Picovoice 2,733 MB (unzipped). RAM: Picovoice peak RSS 7,200 MB vs vendor 'up to 16Gb' for big models.",
+  "verification_status": "official-verified",
+  "alias_of": null,
+  "merge_hint": "If the catalog prefers versioned Vosk ids, rename this record to alphacephei/vosk-model-en-us-0.22 and re-key B-WS03-1939, -1940, -1941, -1942, -1943, -1971, -1988, -1989 and -2008 (Picovoice 'Vosk Large', English) to it. Do not merge with vosk-model-en-us-0.22-lgraph or vosk-model-en-us-0.42-gigaspeech (different models)."
+ },
+ {
+  "model_id": "alphacephei/vosk-model-small",
+  "name": "Vosk small models (family; language and version not specified)",
+  "developer": "Alpha Cephei",
+  "category": "dedicated-asr",
+  "openness": "open-source",
+  "version": "Family, not one checkpoint: 50 models of type 'small' in the official model-list.json (2026-12-13), 32 not marked obsolete (one per language or locale), e.g. vosk-model-small-en-us-0.15",
+  "release_date": null,
+  "architecture": "Kaldi hybrid ASR (Vosk training docs: nnet3 chain TDNN model with i-vectors; 'For smaller mobile models watch the number of parameters'); small graphs, most allowing runtime vocabulary reconfiguration",
+  "parameters": null,
+  "weights_available": true,
+  "weights_url": "https://alphacephei.com/vosk/models",
+  "license_weights": "Varies per model: most Apache-2.0; vosk-model-small-en-us-zamia-0.5 and -de-zamia-0.3 LGPL-3.0; vosk-model-small-fr-pguyot-0.3 CC-BY-NC-SA 4.0; Rhasspy repackages (sv, cs) MIT",
+  "license_code": "Apache-2.0 (alphacep/vosk-api)",
+  "commercial_use": "restricted",
+  "lifecycle": "GA",
+  "deprecation_notes": "18 of the 50 small models are flagged obsolete in model-list.json; Vosk API last tagged release v0.3.50 (2024-04-22).",
+  "deployment": [
+   "local-mobile",
+   "local-desktop",
+   "local-server"
+  ],
+  "languages": "32 language/locale codes among the 32 non-obsolete small models (ar, ar-tn, ca, cn, cs, de, en-gb, en-in, en-us, eo, es, fa, fr, gu, hi, it, ja, ka, ko, ky, kz, nl, pl, pt, ru, sv, te, tg, tr, ua, uz, vn); one language per model",
+  "language_detection": "no",
+  "code_switching": "not-supported",
+  "punctuation_casing": "no",
+  "keyword_prompting": "runtime vocabulary/grammar reconfiguration (vendor: 'Most small model allow dynamic vocabulary reconfiguration')",
+  "timestamps": "word",
+  "streaming": "native",
+  "batch": true,
+  "long_form": "Streaming recogniser, no fixed clip limit documented.",
+  "native_diarization": "no",
+  "diarization_notes": "Separate speaker-identification model vosk-model-spk-0.4 (embeddings only).",
+  "max_speakers": null,
+  "hallucination_notes": null,
+  "routes": [],
+  "local": {
+   "runtimes": [
+    "Vosk API (Kaldi) - Python, Java/Android, iOS, Node.js, C#, C++, Rust, Go bindings"
+   ],
+   "disk_size_mb": 50,
+   "ram_gb": 0.3,
+   "vram_gb": null,
+   "quantizations": "None; vendor: 'Small model typically is around 50Mb in size and requires about 300Mb of memory in runtime'. Non-obsolete small zips in model-list.json range 32-304 MB (median 46 MB).",
+   "devices": "phone-low, phone-mid, laptop-cpu",
+   "offline_inference_verified": "documented",
+   "internet_dependencies": "Model download from alphacephei.com (or Model(lang=...) auto-download via model-list.json); none at inference."
+  },
+  "strengths": [
+   "Very small footprint (about 50 MB disk, about 300 MB RAM per vendor) across ~32 languages; runs on Raspberry Pi and phones",
+   "Native streaming with runtime vocabulary reconfiguration"
+  ],
+  "weaknesses": [
+   "Not a single model: accuracy, licence and size depend on which language/version is meant",
+   "Kaldi-era accuracy (e.g. vosk-model-small-en-us-0.15 vendor WER 9.85 LibriSpeech test-clean); no punctuation or casing",
+   "Some members carry LGPL-3.0 or non-commercial CC-BY-NC-SA licences"
+  ],
+  "source_ids": [
+   "S-WS11OPEN6B-011",
+   "S-WS11OPEN6B-012",
+   "S-WS11OPEN6B-013"
+  ],
+  "confidence": "medium",
+  "notes": "Family-level orphan id with no single underlying model, so it is not an alias of alphacephei/vosk-model-small-en-us-0.15. It came from the vosk-api README claim 'Vosk models are small (50 Mb)' (S-WS08-037), which names no language or version; the official models page repeats it ('Small model typically is around 50Mb ... about 300Mb of memory'). The WS08 disk_mb row once keyed here was re-keyed by the WS10 audit to alphacephei/vosk-model-small-en-us-0.15 (B-WS08-195, 50 -> 40 MB, source S-WS08-063). model-benchmarks.csv (modified 2026-12-13 19:09) and the WS08 partial no longer have any row under this id; only reconcile/orphans.csv (generated 08:17) still lists it. Family facts were verified on alphacephei.com/vosk/models and model-list.json.",
+  "verification_status": "official-verified",
+  "alias_of": null,
+  "merge_hint": "Umbrella/family record: do not count it as a distinct model in leaderboards. No benchmark rows are currently keyed to this id; the single historical row is already B-WS08-195 under alphacephei/vosk-model-small-en-us-0.15. Picovoice 'Vosk Small' (English) rows belong to alphacephei/vosk-model-small-en-us-0.15 (engine.py pin), not here.",
+  "count_as_distinct_model": false
+ },
+ {
+  "model_id": "picovoice/cheetah",
+  "name": "Picovoice Cheetah Streaming Speech-to-Text (proprietary on-device SDK)",
+  "developer": "Picovoice",
+  "category": "dedicated-asr",
+  "openness": "proprietary",
+  "version": "v4.3 (GitHub release 2026-11-05 'Added language support for Mandarin'; PyPI pvcheetah 4.3.0 uploaded 2026-11-03); default English model lib/common/cheetah_params.pv (35,741,508 bytes)",
+  "release_date": "2022-01-25",
+  "architecture": "Not disclosed (proprietary model run by Picovoice's own inference runtime; FAQ: 'Picovoice models and inference engines are proprietary')",
+  "parameters": null,
+  "weights_available": false,
+  "weights_url": null,
+  "license_weights": "Proprietary (Picovoice account / AccessKey terms; usage metered per second of audio processed)",
+  "license_code": "Apache-2.0 (SDK wrappers and demos in Picovoice/cheetah; engine binaries and .pv models proprietary per FAQ)",
+  "commercial_use": "restricted",
+  "lifecycle": "GA",
+  "deprecation_notes": "Actively maintained (v4.0 2026-03-19, v4.1 2026-06-24, v4.2 2026-10-02, v4.3 2026-11-05; repo pushed 2026-12-11). 'Cheetah Fast' low-latency models added in v2.3.0 (2025-08-29) are referenced only by leftover iOS demo schemes; no *_fast.pv file is in lib/common (2026-12-13).",
+  "deployment": [
+   "local-mobile",
+   "local-desktop",
+   "browser"
+  ],
+  "languages": "9 per official docs (English, French, German, Italian, Japanese, Korean, Spanish, Portuguese, Mandarin; one model file per language); the GitHub README Language Support section still lists only 6 (stale). Other languages for Enterprise customers.",
+  "language_detection": "no",
+  "code_switching": "unknown",
+  "punctuation_casing": "yes",
+  "keyword_prompting": "custom vocabulary (with optional IPA pronunciations) and keyword boosting via Picovoice Console or pvcheetah.train_model_from_words(new_words, boost_words), producing a custom model file",
+  "timestamps": "word",
+  "streaming": "native",
+  "batch": false,
+  "long_form": "Frame-by-frame streaming with configurable endpoint detection (endpoint_duration_sec, default 1.0 s in the Python class) and flush(); no length limit documented. Files can be transcribed by streaming their frames (the Picovoice benchmark does this); batch file transcription is the separate Leopard product.",
+  "native_diarization": "no",
+  "diarization_notes": "No speaker labels in Cheetah; diarization is offered by Leopard (batch) and the separate Falcon engine.",
+  "max_speakers": null,
+  "hallucination_notes": null,
+  "routes": [],
+  "local": {
+   "runtimes": [
+    "Cheetah SDK: Python (pvcheetah), Node.js, Android, iOS, Java, .NET, React, Flutter, React Native, C, Web (WASM)"
+   ],
+   "disk_size_mb": 34,
+   "ram_gb": 0.26,
+   "vram_gb": null,
+   "quantizations": "Single proprietary .pv model per language (27.95-35.74 MB in lib/common); CPU (configurable threads) or GPU via device argument since v3.0",
+   "devices": "phone-mid, phone-flagship, laptop-cpu, apple-silicon (vendor also lists Raspberry Pi 3/4/5 and 'no minimum hardware requirements')",
+   "offline_inference_verified": "documented",
+   "internet_dependencies": "README: 'You would need internet connectivity to validate your AccessKey with Picovoice license servers even though the voice recognition is running 100% offline'; AccessKey also enforces account usage limits (audio processed per second, 30-day reset)."
+  },
+  "strengths": [
+   "Small on-device streaming model (34 MB English) with automatic punctuation, true-casing, endpointing, word timestamps and confidences (v4.1+)",
+   "Picovoice benchmark (vendor-run, Tier C): English WER 3.3 LibriSpeech clean / 7.9 other / 5.1 TED-LIUM / 14.4 CommonVoice (avg 7.7), 560 ms mean word-emission latency, 8.7 core-hours per 100 h, 260 MB peak RAM",
+   "Runs on Linux, macOS, Windows, Android, iOS, major browsers and Raspberry Pi 3/4/5; custom vocabulary and keyword boosting"
+  ],
+  "weaknesses": [
+   "Proprietary engine and model; requires an online-validated AccessKey and usage limits even though recognition is offline",
+   "No public pricing (picovoice.ai/pricing redirects to /contact); one-time free trial; 'no dedicated free or paid plans for personal or non-commercial use'",
+   "All accuracy evidence is vendor-run on read/lecture speech (LibriSpeech, TED-LIUM, CommonVoice); no meeting or far-field results",
+   "Not the most accurate or lowest-latency engine even in Picovoice's own English streaming chart: Amazon Streaming 5.3% and Azure Real-time 5.9% WER vs Cheetah 7.7%; word-emission latency Amazon 290 ms, Nemotron 3.5 450 ms, Azure 520 ms vs Cheetah 560 ms (vendor-run, Tier C; product page read 2026-12-13)",
+   "No diarization or language detection"
+  ],
+  "source_ids": [
+   "S-WS11OPEN6B-014",
+   "S-WS11OPEN6B-015",
+   "S-WS11OPEN6B-016",
+   "S-WS11OPEN6B-017",
+   "S-WS11OPEN6B-018",
+   "S-WS11OPEN6B-019"
+  ],
+  "confidence": "high",
+  "notes": "Orphan id picovoice/cheetah matches the official product name (Cheetah Streaming Speech-to-Text, GitHub Picovoice/cheetah, PyPI pvcheetah); it is not a Hugging Face repo. The batch klass 'open-weight' reflects downloadable on-device deployment only: the .pv model files are public in the repo but run only inside the proprietary engine with a valid AccessKey, so weights_available=false (same treatment as catalog picovoice/leopard). Separate product from picovoice/leopard (batch STT with diarization); do not merge. Benchmark rows B-WS03-1959..1963, -1975, -2002, -2003, -2012 come from Picovoice's own benchmark (engine PICOVOICE_CHEETAH, default English model, enable_automatic_punctuation default False, device 'cpu:1'). Revision ambiguity: requirements.txt pins pvcheetah==4.2.0, while the latest engine.py commit is 'Cheetah v4.3 Release (#31)' (2026-11-05, 'add cheetah v4.3 and ram usage plots'), so the published tables are probably v4.3 but this is not stated. The official product page repeats the same numbers (7.7% English WER, 560 ms, 34 MB, 0.087x core-hour ratio). No per-hour price exists to convert.",
+  "verification_status": "official-verified",
+  "alias_of": null,
+  "merge_hint": null
+ }
+]

@@ -1,0 +1,751 @@
+{
+ "_doc": "Artificial Analysis (AA) comparison groups, curated 2026-12-13 (family 'aa', attempt 1). Only WS03 rows (S-WS03-008 batch + diarization, S-WS03-009 streaming) are used; the WS01C rows (S-WS01C-077/079) are a second capture of the same AA leaderboard entries (source-registry aliases S-WS01C-079=S-WS03-009, S-WS01C-132=S-WS03-008; values equal to rounding or a later 7-day median) and are excluded as duplicates. Composite indices are chart-only (components are scored). Streaming config rule (applied identically to every streaming group so accuracy and latency come from the same configuration): drop AA's semantic/turn-detection endpoint variants (not the harness's forced endpointing), and where a model has several customer-selectable delay/preset configurations keep the one with the best AA-WER Streaming Index (AssemblyAI U3.5/U3.6 Pro min-latency, Cartesia plain ids, Voxtral Mini Transcribe Realtime 3 960 ms, Nemotron Speech Streaming 1120 ms). AA data is internal-use only (WS10 COM-05).",
+ "tag_vocabulary": [],
+ "groups": [
+  {
+   "group_id": "aa-agenttalk-wer-batch",
+   "title": "Artificial Analysis — AA-AgentTalk (proprietary held-out, 469 clips), batch WER",
+   "rationale": "One AA harness (AA-WER v2.2 normaliser, non-streaming API, network included), one held-out set of spontaneous voice-agent-style English turns; all rows share dataset, subset, metric and normaliser. Agent-style conversational speech = relevance 2. Several hosts of one open-weight model (Whisper large-v3 x7, v3-turbo, Voxtral Small, Nova-3 via Telnyx/Deepgram) -> median. Gemini 3.1 Pro Preview keeps only its (High) config, the better AA-WER config, consistently with the speed group. Replicate 'WhisperX' (victor-upmeet/whisperx, B-WS03-301..305) is excluded in every AA batch group: it is the WhisperX pipeline with an unstated checkpoint, not a Whisper large-v3 host (WS03 C2 / WS10 N-15 re-keyed it to m-bain/whisperx; the merged CSV still carries openai/whisper-large-v3).",
+   "direction": "lower",
+   "relevance_level": 2,
+   "weight_multiplier": 1.0,
+   "expected_unit": "%",
+   "route_policy": "median",
+   "tags": [
+    "wer-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^Artificial Analysis$",
+     "source_id": "^S-WS03-008$",
+     "dataset": "^AA-AgentTalk$",
+     "metric": "^WER$",
+     "condition": "^non-streaming batch API"
+    }
+   ],
+   "exclude": [
+    {
+     "model_revision": "victor-upmeet/whisperx"
+    },
+    {
+     "condition": "diarization on"
+    },
+    {
+     "condition": "Gemini 3\\.1 Pro Preview \\(Low\\)"
+    }
+   ]
+  },
+  {
+   "group_id": "aa-earnings22-wer-batch",
+   "title": "Artificial Analysis — Earnings22-Cleaned-AA (6 full calls, ~115 min), batch WER",
+   "rationale": "Same AA batch harness and AA-WER v2.2 normaliser; 6 full-length earnings calls (14-22 min) with AA-cleaned references, chunked by AA only where an API requires it (chunking recorded in the condition). Earnings calls = relevance 2. Hosts of one open-weight model -> median (this also damps the Replicate openai/whisper long-file failure, 29.2%).",
+   "direction": "lower",
+   "relevance_level": 2,
+   "weight_multiplier": 1.0,
+   "expected_unit": "%",
+   "route_policy": "median",
+   "tags": [
+    "wer-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^Artificial Analysis$",
+     "source_id": "^S-WS03-008$",
+     "dataset": "^Earnings22-Cleaned-AA$",
+     "metric": "^WER$",
+     "condition": "^non-streaming batch API"
+    }
+   ],
+   "exclude": [
+    {
+     "model_revision": "victor-upmeet/whisperx"
+    },
+    {
+     "condition": "diarization on"
+    },
+    {
+     "condition": "Gemini 3\\.1 Pro Preview \\(Low\\)"
+    }
+   ]
+  },
+  {
+   "group_id": "aa-voxpopuli-wer-batch",
+   "title": "Artificial Analysis — VoxPopuli-Cleaned-AA (English, 628 clips), batch WER",
+   "rationale": "Same AA batch harness and normaliser; European Parliament speech with AA-cleaned references. Parliamentary/broadcast-style speech = relevance 4. Hosts of one open-weight model -> median. Google Chirp's 99.5% (B-WS03-528; peers 1.2-5.4%) implies near-empty output, an integration failure whose cause is not established, so it is left out.",
+   "direction": "lower",
+   "relevance_level": 4,
+   "weight_multiplier": 1.0,
+   "expected_unit": "%",
+   "route_policy": "median",
+   "tags": [
+    "wer-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^Artificial Analysis$",
+     "source_id": "^S-WS03-008$",
+     "dataset": "^VoxPopuli-Cleaned-AA$",
+     "metric": "^WER$",
+     "condition": "^non-streaming batch API"
+    }
+   ],
+   "exclude": [
+    {
+     "model_revision": "victor-upmeet/whisperx"
+    },
+    {
+     "condition": "diarization on"
+    },
+    {
+     "condition": "Gemini 3\\.1 Pro Preview \\(Low\\)"
+    },
+    {
+     "benchmark_ids": [
+      "B-WS03-528"
+     ]
+    }
+   ]
+  },
+  {
+   "group_id": "aa-wer-index-batch",
+   "title": "Artificial Analysis — AA-WER Index v2.2 (50% AgentTalk + 25% VoxPopuli + 25% Earnings22), batch",
+   "rationale": "AA's headline batch composite. Chart-only: its three components are scored separately (aa-agenttalk/earnings22/voxpopuli-wer-batch), so tagging it would double count.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "median",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^Artificial Analysis$",
+     "source_id": "^S-WS03-008$",
+     "dataset": "^AA-WER Index \\(AA-AgentTalk 50%",
+     "metric": "^WER$",
+     "condition": "^non-streaming batch API"
+    }
+   ],
+   "exclude": [
+    {
+     "model_revision": "victor-upmeet/whisperx"
+    },
+    {
+     "condition": "diarization on"
+    },
+    {
+     "condition": "Gemini 3\\.1 Pro Preview \\(Low\\)"
+    }
+   ]
+  },
+  {
+   "group_id": "aa-speed-10min-cloud",
+   "title": "Artificial Analysis — speed factor on the AA speed-test audio file (batch API wall-clock, 7-day median; file length not confirmed by WS03 audit)",
+   "rationale": "One AA measurement: audio duration / API response time incl. network and queueing, 7-day median, same 10-min file for every route; one hardware class (vendor cloud API). Higher is better. Hosts of one open-weight model -> median (Replicate WhisperX excluded as not a Whisper large-v3 host, see aa-agenttalk-wer-batch). Gemini 2.5 Pro / 2.5 Flash speed rows (B-WS03-139, B-WS03-448) are excluded: their 7-day medians end after the 2026-12-01 shutdown and measure the auto-routed replacement (WS10 ID-01/ID-02). [2026-12-14 wiring decision W1: route_policy best: hosts differ by hardware, not model; the user can pick the fastest host, and the median of two hosts is a meaningless mean] [2026-12-14: WS03 audit fix relabelled the dataset to \"AA speed test (audio file length not confirmed; see notes)\"; include regex widened to both labels, same rows and source.]",
+   "direction": "higher",
+   "relevance_level": 2,
+   "weight_multiplier": 1.0,
+   "expected_unit": "x real time",
+   "route_policy": "best",
+   "tags": [
+    "speed-cloud"
+   ],
+   "include": [
+    {
+     "evaluator": "^Artificial Analysis$",
+     "source_id": "^S-WS03-008$",
+     "dataset": "^AA speed test \\(",
+     "metric": "^speed_factor$"
+    }
+   ],
+   "exclude": [
+    {
+     "model_revision": "victor-upmeet/whisperx"
+    },
+    {
+     "benchmark_ids": [
+      "B-WS03-139",
+      "B-WS03-448"
+     ]
+    },
+    {
+     "condition": "Gemini 3\\.1 Pro Preview \\(Low\\)"
+    }
+   ]
+  },
+  {
+   "group_id": "aa-agenttalk-wer-stream",
+   "title": "Artificial Analysis — AA-AgentTalk, streaming final-transcript WER",
+   "rationale": "One AA streaming harness (real-time 20 ms chunks, forced endpointing on SileroVAD end-of-speech, AA-WER v2.2 normaliser), final transcripts on the held-out voice-agent set. Relevance 2. One configuration per model (see file _doc); u3-rt-pro (auto-routed to universal-3-6-pro) and soniox stt-rt-v4 (alias of stt-rt-v5) are excluded as measurements of another model.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "weight_multiplier": 1.0,
+   "expected_unit": "%",
+   "route_policy": "median",
+   "tags": [
+    "wer-stream"
+   ],
+   "include": [
+    {
+     "evaluator": "^Artificial Analysis$",
+     "source_id": "^S-WS03-009$",
+     "dataset": "^AA-AgentTalk$",
+     "metric": "^WER$",
+     "condition": "^streaming API"
+    }
+   ],
+   "exclude": [
+    {
+     "model_id": "^assemblyai/u3-rt-pro$"
+    },
+    {
+     "model_id": "^soniox/stt-rt-v4$"
+    },
+    {
+     "model_revision": "universal-3-5-pro-max-accuracy|universal-3-6-pro-max-accuracy"
+    },
+    {
+     "model_revision": "turn-detection-end_turn"
+    },
+    {
+     "model_revision": "realtime_3_480ms"
+    },
+    {
+     "model_revision": "asr-streaming-(80|160|560)ms|asr-streaming-0\\.6b-80ms"
+    }
+   ]
+  },
+  {
+   "group_id": "aa-earnings22-wer-stream",
+   "title": "Artificial Analysis — Earnings22-Cleaned-AA, streaming final-transcript WER (~30 s chunks)",
+   "rationale": "Same AA streaming harness and normaliser; earnings calls streamed mostly as ~30 s chunks and aggregated to the parent call. Relevance 2. Same configuration and exclusion rules as aa-agenttalk-wer-stream.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "weight_multiplier": 1.0,
+   "expected_unit": "%",
+   "route_policy": "median",
+   "tags": [
+    "wer-stream"
+   ],
+   "include": [
+    {
+     "evaluator": "^Artificial Analysis$",
+     "source_id": "^S-WS03-009$",
+     "dataset": "^Earnings22-Cleaned-AA$",
+     "metric": "^WER$",
+     "condition": "^streaming API"
+    }
+   ],
+   "exclude": [
+    {
+     "model_id": "^assemblyai/u3-rt-pro$"
+    },
+    {
+     "model_id": "^soniox/stt-rt-v4$"
+    },
+    {
+     "model_revision": "universal-3-5-pro-max-accuracy|universal-3-6-pro-max-accuracy"
+    },
+    {
+     "model_revision": "turn-detection-end_turn"
+    },
+    {
+     "model_revision": "realtime_3_480ms"
+    },
+    {
+     "model_revision": "asr-streaming-(80|160|560)ms|asr-streaming-0\\.6b-80ms"
+    }
+   ]
+  },
+  {
+   "group_id": "aa-voxpopuli-wer-stream",
+   "title": "Artificial Analysis — VoxPopuli-Cleaned-AA, streaming final-transcript WER",
+   "rationale": "Same AA streaming harness and normaliser; parliamentary speech = relevance 4. Same configuration and exclusion rules as aa-agenttalk-wer-stream.",
+   "direction": "lower",
+   "relevance_level": 4,
+   "weight_multiplier": 1.0,
+   "expected_unit": "%",
+   "route_policy": "median",
+   "tags": [
+    "wer-stream"
+   ],
+   "include": [
+    {
+     "evaluator": "^Artificial Analysis$",
+     "source_id": "^S-WS03-009$",
+     "dataset": "^VoxPopuli-Cleaned-AA$",
+     "metric": "^WER$",
+     "condition": "^streaming API"
+    }
+   ],
+   "exclude": [
+    {
+     "model_id": "^assemblyai/u3-rt-pro$"
+    },
+    {
+     "model_id": "^soniox/stt-rt-v4$"
+    },
+    {
+     "model_revision": "universal-3-5-pro-max-accuracy|universal-3-6-pro-max-accuracy"
+    },
+    {
+     "model_revision": "turn-detection-end_turn"
+    },
+    {
+     "model_revision": "realtime_3_480ms"
+    },
+    {
+     "model_revision": "asr-streaming-(80|160|560)ms|asr-streaming-0\\.6b-80ms"
+    }
+   ]
+  },
+  {
+   "group_id": "aa-agenttalk-wer-partial",
+   "title": "Artificial Analysis — AA-AgentTalk, first-partial-after-end-of-speech WER (streaming)",
+   "rationale": "Same AA streaming harness; WER computed on the first partial emitted after end of speech instead of the final (how good live captions are before rewrite). Secondary evidence, weight 0.5. Relevance 2. Same configuration and exclusion rules as the final-WER groups.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "weight_multiplier": 0.5,
+   "expected_unit": "%",
+   "route_policy": "median",
+   "tags": [
+    "wer-partial"
+   ],
+   "include": [
+    {
+     "evaluator": "^Artificial Analysis$",
+     "source_id": "^S-WS03-009$",
+     "dataset": "^AA-AgentTalk$",
+     "metric": "^WER_partial$",
+     "condition": "^streaming API"
+    }
+   ],
+   "exclude": [
+    {
+     "model_id": "^assemblyai/u3-rt-pro$"
+    },
+    {
+     "model_id": "^soniox/stt-rt-v4$"
+    },
+    {
+     "model_revision": "universal-3-5-pro-max-accuracy|universal-3-6-pro-max-accuracy"
+    },
+    {
+     "model_revision": "turn-detection-end_turn"
+    },
+    {
+     "model_revision": "realtime_3_480ms"
+    },
+    {
+     "model_revision": "asr-streaming-(80|160|560)ms|asr-streaming-0\\.6b-80ms"
+    }
+   ]
+  },
+  {
+   "group_id": "aa-earnings22-wer-partial",
+   "title": "Artificial Analysis — Earnings22-Cleaned-AA, first-partial-after-end-of-speech WER (streaming)",
+   "rationale": "Same AA streaming harness; first post-endpoint partial on earnings calls. Secondary evidence, weight 0.5. Relevance 2. Same configuration and exclusion rules as the final-WER groups.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "weight_multiplier": 0.5,
+   "expected_unit": "%",
+   "route_policy": "median",
+   "tags": [
+    "wer-partial"
+   ],
+   "include": [
+    {
+     "evaluator": "^Artificial Analysis$",
+     "source_id": "^S-WS03-009$",
+     "dataset": "^Earnings22-Cleaned-AA$",
+     "metric": "^WER_partial$",
+     "condition": "^streaming API"
+    }
+   ],
+   "exclude": [
+    {
+     "model_id": "^assemblyai/u3-rt-pro$"
+    },
+    {
+     "model_id": "^soniox/stt-rt-v4$"
+    },
+    {
+     "model_revision": "universal-3-5-pro-max-accuracy|universal-3-6-pro-max-accuracy"
+    },
+    {
+     "model_revision": "turn-detection-end_turn"
+    },
+    {
+     "model_revision": "realtime_3_480ms"
+    },
+    {
+     "model_revision": "asr-streaming-(80|160|560)ms|asr-streaming-0\\.6b-80ms"
+    }
+   ]
+  },
+  {
+   "group_id": "aa-voxpopuli-wer-partial",
+   "title": "Artificial Analysis — VoxPopuli-Cleaned-AA, first-partial-after-end-of-speech WER (streaming)",
+   "rationale": "Same AA streaming harness; first post-endpoint partial on parliamentary speech (relevance 4). Secondary evidence, weight 0.5. Same configuration and exclusion rules as the final-WER groups.",
+   "direction": "lower",
+   "relevance_level": 4,
+   "weight_multiplier": 0.5,
+   "expected_unit": "%",
+   "route_policy": "median",
+   "tags": [
+    "wer-partial"
+   ],
+   "include": [
+    {
+     "evaluator": "^Artificial Analysis$",
+     "source_id": "^S-WS03-009$",
+     "dataset": "^VoxPopuli-Cleaned-AA$",
+     "metric": "^WER_partial$",
+     "condition": "^streaming API"
+    }
+   ],
+   "exclude": [
+    {
+     "model_id": "^assemblyai/u3-rt-pro$"
+    },
+    {
+     "model_id": "^soniox/stt-rt-v4$"
+    },
+    {
+     "model_revision": "universal-3-5-pro-max-accuracy|universal-3-6-pro-max-accuracy"
+    },
+    {
+     "model_revision": "turn-detection-end_turn"
+    },
+    {
+     "model_revision": "realtime_3_480ms"
+    },
+    {
+     "model_revision": "asr-streaming-(80|160|560)ms|asr-streaming-0\\.6b-80ms"
+    }
+   ]
+  },
+  {
+   "group_id": "aa-wer-index-stream",
+   "title": "Artificial Analysis — AA-WER Streaming Index (AgentTalk 50 / VoxPopuli 25 / Earnings22 25), final transcripts",
+   "rationale": "AA's headline streaming composite. Chart-only: its three components are scored in the aa-*-wer-stream groups.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "median",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^Artificial Analysis$",
+     "source_id": "^S-WS03-009$",
+     "dataset": "^AA-WER Streaming Index \\(AgentTalk 50",
+     "metric": "^WER$",
+     "condition": "^streaming API"
+    }
+   ],
+   "exclude": [
+    {
+     "model_id": "^assemblyai/u3-rt-pro$"
+    },
+    {
+     "model_id": "^soniox/stt-rt-v4$"
+    },
+    {
+     "model_revision": "universal-3-5-pro-max-accuracy|universal-3-6-pro-max-accuracy"
+    },
+    {
+     "model_revision": "turn-detection-end_turn"
+    },
+    {
+     "model_revision": "realtime_3_480ms"
+    },
+    {
+     "model_revision": "asr-streaming-(80|160|560)ms|asr-streaming-0\\.6b-80ms"
+    }
+   ]
+  },
+  {
+   "group_id": "aa-wer-index-stream-partial",
+   "title": "Artificial Analysis — AA-WER Streaming Index, first-partial WER",
+   "rationale": "Composite of the three first-partial WERs. Chart-only: components are scored in the aa-*-wer-partial groups.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "median",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^Artificial Analysis$",
+     "source_id": "^S-WS03-009$",
+     "dataset": "^AA-WER Streaming Index$",
+     "metric": "^WER_partial$",
+     "condition": "^streaming API"
+    }
+   ],
+   "exclude": [
+    {
+     "model_id": "^assemblyai/u3-rt-pro$"
+    },
+    {
+     "model_id": "^soniox/stt-rt-v4$"
+    },
+    {
+     "model_revision": "universal-3-5-pro-max-accuracy|universal-3-6-pro-max-accuracy"
+    },
+    {
+     "model_revision": "turn-detection-end_turn"
+    },
+    {
+     "model_revision": "realtime_3_480ms"
+    },
+    {
+     "model_revision": "asr-streaming-(80|160|560)ms|asr-streaming-0\\.6b-80ms"
+    }
+   ]
+  },
+  {
+   "group_id": "aa-latency-final-stream",
+   "title": "Artificial Analysis — time to final transcript after end of speech (all AA streaming datasets, mean)",
+   "rationale": "One AA measurement for every route: ms from SileroVAD end-of-speech / force-endpoint signal to the final transcript, network included, sample-weighted mean over AgentTalk + VoxPopuli + Earnings22 (no p50/p95 published). This is final-transcript latency from end of speech, as the latency criterion requires. The all-datasets aggregate is used instead of the three per-dataset latency rows so latency is counted once. Relevance 2 (mostly conversational audio). Same configuration and exclusion rules as the streaming WER groups (stt-rt-v4 latency is served by stt-rt-v5; u3-rt-pro by universal-3-6-pro).",
+   "direction": "lower",
+   "relevance_level": 2,
+   "weight_multiplier": 1.0,
+   "expected_unit": "ms",
+   "route_policy": "median",
+   "tags": [
+    "latency-stream-cloud"
+   ],
+   "include": [
+    {
+     "evaluator": "^Artificial Analysis$",
+     "source_id": "^S-WS03-009$",
+     "dataset": "^AA streaming \\(all datasets\\)$",
+     "metric": "^latency_final_ms$",
+     "condition": "^streaming API"
+    }
+   ],
+   "exclude": [
+    {
+     "model_id": "^assemblyai/u3-rt-pro$"
+    },
+    {
+     "model_id": "^soniox/stt-rt-v4$"
+    },
+    {
+     "model_revision": "universal-3-5-pro-max-accuracy|universal-3-6-pro-max-accuracy"
+    },
+    {
+     "model_revision": "turn-detection-end_turn"
+    },
+    {
+     "model_revision": "realtime_3_480ms"
+    },
+    {
+     "model_revision": "asr-streaming-(80|160|560)ms|asr-streaming-0\\.6b-80ms"
+    }
+   ]
+  },
+  {
+   "group_id": "aa-latency-first-partial-stream",
+   "title": "Artificial Analysis — time to first partial after end of speech (all AA streaming datasets, mean)",
+   "rationale": "Same AA latency harness, first partial instead of final. Chart-only: the board criteria wire only final-transcript latency (latency-stream-cloud), and tagging both would count latency twice.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "ms",
+   "route_policy": "median",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^Artificial Analysis$",
+     "source_id": "^S-WS03-009$",
+     "dataset": "^AA streaming \\(all datasets\\)$",
+     "metric": "^latency_first_partial_ms$",
+     "condition": "^streaming API"
+    }
+   ],
+   "exclude": [
+    {
+     "model_id": "^assemblyai/u3-rt-pro$"
+    },
+    {
+     "model_id": "^soniox/stt-rt-v4$"
+    },
+    {
+     "model_revision": "universal-3-5-pro-max-accuracy|universal-3-6-pro-max-accuracy"
+    },
+    {
+     "model_revision": "turn-detection-end_turn"
+    },
+    {
+     "model_revision": "realtime_3_480ms"
+    },
+    {
+     "model_revision": "asr-streaming-(80|160|560)ms|asr-streaming-0\\.6b-80ms"
+    }
+   ]
+  },
+  {
+   "group_id": "aa-diar-notsofar1-wder",
+   "title": "Artificial Analysis Diarization Index v1.1 — NOTSOFAR-1 (real meetings, single shared mic, ~126 min), WDER",
+   "rationale": "One AA diarization harness (batch API with diarization on, English, no prompt, speaker count not given; AA WER normaliser + money/unit/time equivalences). Real far-field meetings = relevance 1. With aa-diar-proprietary-wder this is a disjoint split of the 97-conversation index set, so each conversation is scored once in diar-quality-batch.",
+   "direction": "lower",
+   "relevance_level": 1,
+   "weight_multiplier": 1.0,
+   "expected_unit": "%",
+   "route_policy": "median",
+   "tags": [
+    "diar-quality-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^Artificial Analysis$",
+     "source_id": "^S-WS03-008$",
+     "dataset": "^NOTSOFAR-1 \\(meetings",
+     "subset": "^pooled$",
+     "metric": "^WDER$",
+     "condition": "diarization on"
+    }
+   ]
+  },
+  {
+   "group_id": "aa-diar-proprietary-wder",
+   "title": "Artificial Analysis Diarization Index v1.1 — AA-Diarization (proprietary held-out, real+synthetic), WDER",
+   "rationale": "Same AA diarization harness and normaliser; AA's held-out multi-party conversation set (2-8 speakers), a meeting-like proprietary set = relevance 1. Disjoint from the NOTSOFAR-1 slice of the index set.",
+   "direction": "lower",
+   "relevance_level": 1,
+   "weight_multiplier": 1.0,
+   "expected_unit": "%",
+   "route_policy": "median",
+   "tags": [
+    "diar-quality-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^Artificial Analysis$",
+     "source_id": "^S-WS03-008$",
+     "dataset": "^AA-Diarization \\(proprietary held-out",
+     "subset": "^pooled$",
+     "metric": "^WDER$",
+     "condition": "diarization on"
+    }
+   ]
+  },
+  {
+   "group_id": "aa-diar-cpwer",
+   "title": "Artificial Analysis Diarization Index v1.1 — cpWER (AA variant, 5 s collar), equal mean of speaker bands",
+   "rationale": "Same harness; joint transcription + speaker-attribution error (AA variant: a wrong-speaker word counts once; not ranked by AA). Band components are not published, so the mean is used. Same audio as the two WDER groups but a different metric; down-weighted 0.5 because it partly repeats transcription accuracy. Relevance 1.",
+   "direction": "lower",
+   "relevance_level": 1,
+   "weight_multiplier": 0.5,
+   "expected_unit": "%",
+   "route_policy": "median",
+   "tags": [
+    "diar-quality-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^Artificial Analysis$",
+     "source_id": "^S-WS03-008$",
+     "dataset": "^AA Diarization Index set$",
+     "subset": "^equal mean of speaker bands$",
+     "metric": "^cpWER$",
+     "condition": "diarization on"
+    }
+   ]
+  },
+  {
+   "group_id": "aa-diar-5-8spk-wder",
+   "title": "Artificial Analysis Diarization Index v1.1 — 5-8 speaker band, WDER",
+   "rationale": "Same harness; the high-speaker-count slice of the index set (speaker count not given to the API), i.e. whether attribution holds up as meetings get larger. Feeds speaker-count consistency only (not diar-quality-batch, whose source split already covers this audio). Relevance 1.",
+   "direction": "lower",
+   "relevance_level": 1,
+   "weight_multiplier": 1.0,
+   "expected_unit": "%",
+   "route_policy": "median",
+   "tags": [
+    "diar-speakercount"
+   ],
+   "include": [
+    {
+     "evaluator": "^Artificial Analysis$",
+     "source_id": "^S-WS03-008$",
+     "dataset": "^AA Diarization Index set$",
+     "subset": "^5-8 speakers$",
+     "metric": "^WDER$",
+     "condition": "diarization on"
+    }
+   ]
+  },
+  {
+   "group_id": "aa-diar-3-4spk-wder",
+   "title": "Artificial Analysis Diarization Index v1.1 — 3-4 speaker band, WDER",
+   "rationale": "Same harness; 3-4 speaker slice of the index set. Chart-only: the same conversations are already scored through the NOTSOFAR-1 / AA-Diarization split.",
+   "direction": "lower",
+   "relevance_level": 1,
+   "expected_unit": "%",
+   "route_policy": "median",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^Artificial Analysis$",
+     "source_id": "^S-WS03-008$",
+     "dataset": "^AA Diarization Index set$",
+     "subset": "^3-4 speakers$",
+     "metric": "^WDER$",
+     "condition": "diarization on"
+    }
+   ]
+  },
+  {
+   "group_id": "aa-diar-2spk-wder",
+   "title": "Artificial Analysis Diarization Index v1.1 — 2 speaker band, WDER",
+   "rationale": "Same harness; 2-speaker slice of the index set. Chart-only: the same conversations are already scored through the NOTSOFAR-1 / AA-Diarization split.",
+   "direction": "lower",
+   "relevance_level": 1,
+   "expected_unit": "%",
+   "route_policy": "median",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^Artificial Analysis$",
+     "source_id": "^S-WS03-008$",
+     "dataset": "^AA Diarization Index set$",
+     "subset": "^2 speakers$",
+     "metric": "^WDER$",
+     "condition": "diarization on"
+    }
+   ]
+  },
+  {
+   "group_id": "aa-diar-index-wder",
+   "title": "Artificial Analysis Diarization Index v1.1 — WDER index (equal mean of 2 / 3-4 / 5-8 speaker bands, 97 conversations)",
+   "rationale": "AA's headline diarization composite. Chart-only: the conversations it averages are scored through the NOTSOFAR-1 / AA-Diarization groups.",
+   "direction": "lower",
+   "relevance_level": 1,
+   "expected_unit": "%",
+   "route_policy": "median",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^Artificial Analysis$",
+     "source_id": "^S-WS03-008$",
+     "dataset": "^AA Diarization Index \\(97 conversations",
+     "metric": "^WDER$",
+     "condition": "diarization on"
+    }
+   ]
+  }
+ ]
+}

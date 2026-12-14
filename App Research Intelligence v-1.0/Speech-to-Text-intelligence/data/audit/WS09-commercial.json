@@ -1,0 +1,611 @@
+{
+  "workstream": "WS09",
+  "lens": "commercial-legal-privacy-platform",
+  "auditor": "WS10 independent audit (commercial/legal/privacy/platform lens)",
+  "audit_date": "2026-12-13",
+  "status": "complete",
+  "method_notes": "Each claim re-checked against live primary pages on 2026-12-13 (curl of raw pages / HF API / raw GitHub files; WebFetch only where pages are JS-rendered). Nothing accepted because WS09 wrote it; WebSearch not used for confirmation.",
+  "planned_claims": [
+    "P01 OpenAI your-data guide: no training unless opt-in; abuse logs up to 30 d; /v1/audio/transcriptions abuse monitoring None + app state None; /v1/realtime 30 d; ZDR by prior approval (S-WS09-300)",
+    "P02 OpenAI Services Agreement s.3.3(g) API-key transfer ban, s.3.1 credential sharing, s.2.2 Customer Applications, s.3.3(e) competing models; effective 2026-01-01 (S-WS09-301)",
+    "P03 OpenAI Realtime client_secrets endpoint; 'TTL not stated' (S-WS09-302)",
+    "P04 Gemini API Additional Terms: unpaid used for improvement + human review; paid not used; EEA/CH/UK paid-only; dated 2026-03-23 (S-WS09-303)",
+    "P05 Gemini ZDR page: approved ZDR exception; grounding 30 d; Files API; implicit cache 12 h claim (S-WS09-307)",
+    "P06 Gemini Live ephemeral tokens: 1 min / 30 min / 1 use defaults (S-WS09-306)",
+    "P07 Google Cloud STT: no logging by default; opt-in data logging for discount (S-WS09-326)",
+    "P08 AWS AI services opt-out: content may be stored/used incl. training, possibly another Region; opt-out deletes copies (S-WS09-324/325)",
+    "P09 Azure Speech privacy: real-time no data at rest; fast transcription; batch timeToLive; diarization voice signals discarded; customer biometric responsibility (S-WS09-322)",
+    "P10 Azure STS issueToken 10 min (S-WS09-323)",
+    "P11 Deepgram MIP mip_opt_out=true; opted-out data retained only as needed (S-WS09-304)",
+    "P12 Deepgram /v1/auth/grant JWT 30 s TTL (S-WS09-305)",
+    "P13 AssemblyAI ToS s.2.1, s.2.4(d)/(f)/(i), s.4.3 training licence, s.4.6 de-identified data (S-WS09-308)",
+    "P14 AssemblyAI security: uploads 24-48 h, transcripts 30 d default, TTL 1 h, EU never trained, BAA opt-out (S-WS09-310)",
+    "P15 AssemblyAI temporary tokens: 1-600 s, max_session_duration >=60 (S-WS09-309)",
+    "P16 Speechmatics temp keys mp.speechmatics.com/v1/jwts 60-86400 s; retention/training 'Unknown' (S-WS09-311/312)",
+    "P17 ElevenLabs ZRM enterprise-only, enable_logging=false; ToS s.1(c), s.3, s.4 opt-out, s.5(b); single-use token 15 min (S-WS09-313/314/315)",
+    "P18 Soniox: never used for training; async auto-deleted after 30 d; temporary API key (S-WS09-316/330)",
+    "P19 Gladia: may train, opt-out, 2 years training retention, audio 30 d, transcripts 90 d (S-WS09-317)",
+    "P20 Rev.ai: 'never use your content to train external AI models' (S-WS09-318)",
+    "P21 Groq: not retained by default; up to 30 d logs; self-serve ZDR; GCP US (S-WS09-319)",
+    "P22 Mistral help: Free may train; PAYG opt-out wording; Enterprise opted out (S-WS09-320)",
+    "P23 Together ToS: privacy setting 'No' enables ZDR (S-WS09-321)",
+    "P24 Fireworks: Unknown (503) - re-try (gap)",
+    "P25 Alibaba Model Studio: 'will never use your data for model training' (S-WS09-329)",
+    "P26 Sarvam ToS v2.0 s.3.2 (S-WS09-328)",
+    "P27 Picovoice Terms effective 2026-03-30; usage data pushed when online; AccessKey (S-WS09-021/022)",
+    "P28 GDPR Art. 9(1) biometric wording (S-WS09-400)",
+    "P29 EU AI Act Art. 5(1)(f) emotion inference in workplace; applies from 2 Feb 2025 (S-WS09-401)",
+    "P30 BIPA: voiceprint; 3-year destruction; written release; US$1,000/5,000; single-violation rule (S-WS09-402..404)",
+    "P31 Texas CUBI s.503.001: voiceprint; consent; 1-year destruction; US$25,000 AG penalty (S-WS09-405)",
+    "P32 AndroidX security-crypto: all APIs deprecated 1.1.0-alpha07 (2025-04-09); 1.1.0 stable 2025-07-30 (S-WS09-406)",
+    "P33 Apple Keychain ThisDeviceOnly / kSecAttrSynchronizable / kSecUseDataProtectionKeychain 'highly recommended' (S-WS09-407..410)",
+    "P34 DPAPI CryptProtectData: LOCAL_MACHINE flag; prompt-struct deprecated, removal April 2027 (S-WS09-411)",
+    "P35 Electron safeStorage: Linux basic_text fallback; getSelectedStorageBackend (S-WS09-413)",
+    "P36 OWASP HTML5 cheat sheet localStorage XSS quote (S-WS09-412)",
+    "P37 pyannote.audio 4.x telemetry ON by default (config.yaml metrics_enabled: true; otel.pyannote.ai); README 'optional'; CHANGELOG 4.0.0 2025-09-29, 4.2.0 2026-12-02 (S-WS09-008..011)",
+    "P38 huggingface_hub env vars HF_HUB_OFFLINE / DISABLE_TELEMETRY / DO_NOT_TRACK / DISABLE_IMPLICIT_TOKEN (S-WS09-013)",
+    "P39 pyannote core/model.py loads checkpoints weights_only=False (S-WS09-416)",
+    "P40 NVIDIA Open Model License: commercial + distribution, Notice text, guardrail termination, date 2025-10-24 (S-WS09-001)",
+    "P41 OpenMDW-1.1 text: 'deal in the Model Materials without restriction', notices, no output restrictions (S-WS09-002)",
+    "P42 Moonshine LICENSE: MIT for code/streaming/English; Community License <US$1M revenue + registration (S-WS09-003)",
+    "P43 FunASR MODEL_LICENSE v1.1 clauses (S-WS09-004)",
+    "P44 HF licence/gating re-reads for likely-integrated models: whisper (v3/turbo), parakeet v2/v3, canary-1b-v2/1b/qwen, sortformer v1/v2/v2.1, nemotron streaming/diarization/transcribe, pyannote seg-3.0/3.1/community-1, diarizen, moonshine, kyutai, voxtral, granite, qwen3-asr, sensevoice, cohere-transcribe, silero",
+    "P45 Code licences: WhisperX BSD-2, whisper.cpp MIT, faster-whisper MIT, sherpa-onnx Apache-2.0, WhisperKit MIT, FluidAudio Apache-2.0, pyannote.audio MIT, NeMo Apache-2.0, silero-vad MIT",
+    "P46 LFM Open License US$10M threshold; Qwen Research License (Qwen2.5-Omni-3B); Gemma 4 licence page; Argmax LICENSE_NOTICE; HAI-DEF terms date",
+    "P47 Report-level hedging: 'not legal advice' banner present and BYOK/biometric guidance hedged"
+  ],
+  "claims_checked": 89,
+  "confirmed_count": 72,
+  "findings": [
+    {
+      "finding_id": "WS09-COM-01",
+      "severity": "minor",
+      "location": "WS09 report s3.8 'Short-lived client credentials' table, OpenAI Realtime row ('TTL not stated on the page') and s5 gap 'the TTL of client_secrets'; S-WS09-302 notes",
+      "claim": "OpenAI Realtime ephemeral client secret (POST /v1/realtime/client_secrets): TTL not stated",
+      "issue_type": "missing-source",
+      "verdict": "corrected",
+      "evidence": "The OpenAI API reference for client_secrets create documents expires_after.seconds: 'optional integer (default: 600) ... Select a value between 10 and 7200 (2 hours). This default to 600 seconds (10 minutes) if not specified.' The WebRTC guide itself still does not state it, so the WS09 statement is literally true of that page but the gap is closable.",
+      "evidence_url": "https://developers.openai.com/api/reference/resources/realtime/subresources/client_secrets/methods/create",
+      "proposed_correction": "Lifetime column for OpenAI Realtime: 'Default 600 s (10 min); configurable 10-7200 s via expires_after (API reference)'. Add the API-reference URL as a new source and remove 'TTL of client_secrets' from the s5 gap list."
+    },
+    {
+      "finding_id": "WS09-COM-02",
+      "severity": "minor",
+      "location": "WS09 report s3.8 short-lived credentials table, Deepgram row (Lifetime '30 s (connection must start within the TTL)'); S-WS09-305 notes",
+      "claim": "Deepgram POST /v1/auth/grant returns a JWT with a 30 s TTL",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "The Deepgram token guide says tokens have a 30-second TTL by default but the FAQ adds: 'pass ttl_seconds : your_ttl in the request body. The max TTL supported is 3600 seconds (1 hour).' It also confirms the WebSocket only needs the token valid at connection time ('The websocket connection will then stay open ... until you close it').",
+      "evidence_url": "https://developers.deepgram.com/guides/fundamentals/token-based-authentication",
+      "proposed_correction": "Lifetime: '30 s default; configurable via ttl_seconds up to 3600 s; token only needs to be valid when the WebSocket opens'."
+    },
+    {
+      "finding_id": "WS09-COM-03",
+      "severity": "minor",
+      "location": "WS09 report s3.7 cloud terms table, Azure Speech row (Training 'No training statement captured'; Residency 'Not captured')",
+      "claim": "Azure Speech residency: Not captured",
+      "issue_type": "missing-source",
+      "verdict": "corrected",
+      "evidence": "The same cited Azure page (S-WS09-322, ms.date 2026-11-20) states for fast transcription: 'Processing stays in the Speech resource's region or data zone' and that the no-data-trace policy 'applies to every model that the Fast transcription API calls, including standard models, LLM Speech with enhancedMode, and MAI-Transcribe models.' It contains no training statement (WS09's 'No training statement captured' is accurate).",
+      "evidence_url": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/speech-service/speech-to-text/data-privacy-security",
+      "proposed_correction": "Azure Residency cell: 'Fast transcription processed in the Speech resource's region or data zone (S-WS09-322); batch storage location chosen by the customer.' Keep 'no training statement on this page'."
+    },
+    {
+      "finding_id": "WS09-COM-04",
+      "severity": "minor",
+      "location": "WS09 report s3.8 BYOK clause table, AssemblyAI row ('s.2.4(f): no competitive products'); S-WS09-308 notes ('s.2.4(f) no competitive products'); WS09-sources.csv published_or_updated blank",
+      "claim": "AssemblyAI ToS s.2.4(f) prohibits only developing competitive products",
+      "issue_type": "other",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Live s.2.4(f) reads: 'use or access the Services to develop a product or service that is competitive with any AssemblyAI product or service, or engage in competitive analysis or benchmarking'. The omitted benchmarking ban is relevant to this programme's practical benchmark protocol (spec s11) and to any vendor-comparison feature. The ToS page is dated 'Effective December 8, 2026', which WS09 did not record.",
+      "evidence_url": "https://www.assemblyai.com/legal/terms-of-service",
+      "proposed_correction": "Rewrite as 's.2.4(f): no developing competitive products and no competitive analysis or benchmarking (relevant to any head-to-head benchmark of AssemblyAI; ask counsel / obtain written permission)'. Set S-WS09-308 published_or_updated to 2026-12-08."
+    },
+    {
+      "finding_id": "WS09-COM-05",
+      "severity": "minor",
+      "location": "WS09 report s3.7 cloud terms table, Speechmatics row (Training 'Not stated', Retention/No-retention/Deletion 'Unknown'); s5 'Speechmatics retention and training policy (no page found)'",
+      "claim": "Speechmatics retention and deletion: Unknown; training: not stated",
+      "issue_type": "missing-source",
+      "verdict": "corrected",
+      "evidence": "Speechmatics Batch limits doc: 'Audio files, transcripts, and configuration data are stored in the Speechmatics Batch SaaS for 7 days. Any request ... more than 7 days after it was processed will receive an HTTP 404 ... You can delete audio or transcripts in advance of this 7 day period' (DELETE job API). Speechmatics Privacy Policy s.7: Speechmatics acts as a GDPR processor and processes Customer Data 'solely on behalf of, and as directed by, our customers'; separately-supplied 'Partner Data' is used for R&D. No explicit training opt-out statement for standard customers was found.",
+      "evidence_url": "https://docs.speechmatics.com/speech-to-text/batch/limits.md",
+      "proposed_correction": "Speechmatics row: Retention 'Batch SaaS: audio, transcripts and config kept 7 days, then expired'; Deletion 'DELETE /v2/jobs/{id} before 7 days'; Training 'Privacy Policy: Customer Data processed solely on customers' instructions as processor (no explicit training statement); Partner Data used for R&D'. Add sources https://docs.speechmatics.com/speech-to-text/batch/limits.md and https://www.speechmatics.com/legal/privacy-policy; drop the s5 gap."
+    },
+    {
+      "finding_id": "WS09-COM-06",
+      "severity": "minor",
+      "location": "WS09 report s3.8 BYOK clause table, ElevenLabs row ('s.5(b): bundling or sublicensing under OEM Terms'); S-WS09-315 notes",
+      "claim": "ElevenLabs ToS s.5(b) governs bundling/sublicensing under OEM Terms",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "In the live ToS (Last Updated 09 October 2026) the OEM Terms are named in the introductory Supplemental Terms list: 'Our OEM Terms, which apply to your bundling, making available and sublicensing of certain Services (ex. incorporating the ElevenLabs Services in your own solution)'. Section 5(b) is the 'Limited License' clause (limited, non-exclusive, non-transferable, non-sublicensable, revocable). Substance is right; clause reference is wrong.",
+      "evidence_url": "https://elevenlabs.io/terms-of-use",
+      "proposed_correction": "Cite 'ToS preamble (Supplemental Terms list): OEM Terms govern bundling/incorporating ElevenLabs Services in your own solution; s.5(b) licence is non-sublicensable'. Note that an app embedding Scribe under a vendor key falls under the OEM Terms (not read)."
+    },
+    {
+      "finding_id": "WS09-COM-07",
+      "severity": "minor",
+      "location": "WS09 report s3.7 Mistral row ('Enterprise is opted out'; 'ZDR article exists (not read)') and contradiction C-11; S-WS09-320",
+      "claim": "Mistral: Enterprise is opted out of training by default; ZDR article not read",
+      "issue_type": "outdated",
+      "verdict": "corrected",
+      "evidence": "Mistral help articles were 'Updated this week'. The training article now states the Enterprise opt-out only for 'Vibe (Enterprise)'; its Mistral Studio section lists only Free mode (may train, opt-out) and Pay-as-you-go ('right to opt out at any time'). The opt-out article tells API users to disable the 'Anonymous improvement data' toggle in Admin > Privacy and says Vibe and API toggles are separate. The ZDR article: 'ZDR is available only with pay-as-you-go and only for stateless API calls', covers /v1/audio/transcriptions, excludes /v1/files and batch, and must be requested with justification and approved at Mistral's discretion. C-11's 'default Unknown' remains fair, but the toggle wording implies sharing is on unless disabled.",
+      "evidence_url": "https://help.mistral.ai/en/articles/347612-can-i-activate-zero-data-retention-zdr",
+      "proposed_correction": "Mistral row: 'Free: may train (opt-out). PAYG: default not stated; disable Admin > Privacy > Anonymous improvement data (separate from Vibe toggle). Enterprise opt-out documented for Vibe only. ZDR: PAYG only, stateless endpoints incl. /v1/audio/transcriptions, by approved request; /v1/files and batch excluded.' Add https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training and the ZDR article as sources."
+    },
+    {
+      "finding_id": "WS09-COM-08",
+      "severity": "minor",
+      "location": "WS09 report s3.7 Alibaba Model Studio row (Retention 'Not stated'; Certifications 'Not checked'); S-WS09-329 notes",
+      "claim": "Alibaba Model Studio retention: not stated",
+      "issue_type": "other",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "The cited page says 'will never use your data for model training' but also 'Alibaba Cloud Model Studio stores data generated from model and application calls' (duration deferred to the Related agreements), and states SOC 2 compliance. Leaving 'Not stated' without the storage sentence understates that call data is retained.",
+      "evidence_url": "https://www.alibabacloud.com/help/en/model-studio/privacy-notice",
+      "proposed_correction": "Retention cell: 'Stores data generated from model/application calls; period per Related agreements (not read)'. Certifications: 'SOC 2 (as stated)'."
+    },
+    {
+      "finding_id": "WS09-COM-09",
+      "severity": "minor",
+      "location": "WS09 report s3.8 BYOK clause table, Sarvam row; s3.7 Sarvam residency 'India-incorporated'",
+      "claim": "Sarvam: s.3.2 credential confidentiality is the BYOK-relevant clause; residency only 'India-incorporated'",
+      "issue_type": "other",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Sarvam ToS v2.0 s.10.5(d) also bars providing access to the APIs/models to third parties or making 'any business-to-business-to-business (B2B2B) or business-to-business-to-consumer (B2B2C) use of the Offerings or their Output available to your end users on terms less restrictive or more permissive than these Terms'. s.8.2: 'We process and store information in India and may transfer it to other countries where we and our service providers operate'.",
+      "evidence_url": "https://www.sarvam.ai/terms-of-service",
+      "proposed_correction": "Add to the Sarvam BYOK row: 's.10.5(d): a vendor-key (B2B2C) deployment must flow down terms at least as restrictive as Sarvam's; BYOK keeps the user as the customer.' Residency cell: 'Processes and stores in India; may transfer abroad (s.8.2)'."
+    },
+    {
+      "finding_id": "WS09-COM-10",
+      "severity": "minor",
+      "location": "WS09 report s3.7 Soniox row (Residency 'Not checked')",
+      "claim": "Soniox residency: not checked",
+      "issue_type": "missing-source",
+      "verdict": "corrected",
+      "evidence": "Soniox data-residency doc: 'Keep audio and transcripts in the United States, the European Union, Japan, or India, and use the matching regional API domains' - region chosen per project, and requests are 'handled fully within the selected region' for processing and storage.",
+      "evidence_url": "https://docs.soniox.com/data-residency",
+      "proposed_correction": "Soniox Residency cell: 'Per-project region: US, EU, Japan or India (regional API domains)'. Add the URL as a source."
+    },
+    {
+      "finding_id": "WS09-COM-11",
+      "severity": "important",
+      "location": "WS09 report rows 89-90 (google/gemma-4-e4b-it, google/gemma-4-e2b-it: 'Cleared-with-conditions ... linked Gemma 4 licence page not readable (HTTP 503)'); s3.1 table (Gemma 4 under Cleared-with-conditions 'licence page unread'); C-08; s5 'Unreachable sources'; WS09-licenses.csv rows for gemma-4-e2b-it / e4b-it",
+      "claim": "Gemma 4 E2B/E4B: Apache-2.0 per card, but licence page unreadable, so Cleared-with-conditions",
+      "issue_type": "wrong-tier",
+      "verdict": "corrected",
+      "evidence": "The card's license_link https://ai.google.dev/gemma/docs/gemma_4_license now resolves (redirect to https://gemma.ai/resources/apache-2/) and the page body is the unmodified 'Apache License Version 2.0, January 2004' text with no added terms. HF API: both repos license:apache-2.0, gated=False (sha 4ecc2ba63b / 4adf15748d, lastModified 2026-11-03). The separate Gemma Terms of Use / Prohibited Use pages are not referenced by the Gemma 4 licence page.",
+      "evidence_url": "https://gemma.ai/resources/apache-2/",
+      "proposed_correction": "Change both rows to weights_license 'Apache-2.0 (Gemma 4 licence page = Apache License 2.0 text, read 2026-12-13)', verdict 'Cleared' (code licence still NIV). Move Gemma 4 E2B/E4B into the 'Cleared' column of the s3.1 function table; resolve C-08 ('Gemma 4 relicensed to plain Apache-2.0; Gemma 3n stays on Gemma Terms'); remove the Gemma 4 page from s5 unreachable list; update verdict counts (Cleared +2, Cleared-with-conditions -2)."
+    },
+    {
+      "finding_id": "WS09-COM-12",
+      "severity": "minor",
+      "location": "WS09 report s1.5 'Unreachable pages', s2.1 channel table ('Fireworks was not retrievable'), s3.7 Fireworks row, s5 'Unreachable sources' (Fireworks 'HTTP 503 / connection failures'; Gemma 4 licence page and llama.com '503')",
+      "claim": "Fireworks AI data/retention/ToS pages, the Gemma 4 licence page and llama.com returned HTTP 503 (provider-side unavailability)",
+      "issue_type": "misleading-comparison",
+      "verdict": "corrected",
+      "evidence": "Re-fetching the Fireworks pages from this environment on 2026-12-13 again returned HTTP 503, but the body is a local corporate web-filter 'Access Denied' page (category 'AI-platform-service'), not a Fireworks error; the Wayback Machine copy is blocked the same way, and WebFetch also receives 503. The Gemma 4 licence page and the Llama 3 licence (now at https://dev.meta.ai/llama/llama3/license) loaded normally on 2026-12-13. The 'unreachable' entries therefore reflect this environment's network filter, not the providers.",
+      "evidence_url": "https://docs.fireworks.ai/guides/security_compliance/data_handling",
+      "proposed_correction": "Reword s1.5/s5: 'Fireworks pages were blocked by the research environment's web filter (HTTP 503 block page), so Fireworks terms are Unknown - re-check from an unfiltered network before relying on Fireworks.' Remove Gemma 4 and llama.com from the unreachable list (both readable 2026-12-13). Keep the Fireworks row as Unknown."
+    },
+    {
+      "finding_id": "WS09-COM-13",
+      "severity": "minor",
+      "location": "WS09 report s5 'Base-LLM dependencies not traced' (Canary-Qwen-2.5B base_model Qwen/Qwen3-1.7B, 'ships a LICENSES file ... None of these third-party texts were read'); licences CSV row nvidia/canary-qwen-2.5b notes ('check Qwen3 terms')",
+      "claim": "Canary-Qwen-2.5B base-LLM (Qwen3-1.7B) licence not traced",
+      "issue_type": "missing-source",
+      "verdict": "corrected",
+      "evidence": "The repo's LICENSES file contains two sections: '# Copyright NVIDIA \"Canary-1B-Flash\" - CC-BY-4.0 License' and '# Copyright Alibaba Cloud - \"Qwen3-1.7B\" - Apache 2.0 License' with the Apache-2.0 notice. Both are commercial-friendly, so the Cleared-with-conditions verdict (CC BY attribution) stands without an open base-LLM question.",
+      "evidence_url": "https://huggingface.co/nvidia/canary-qwen-2.5b/raw/main/LICENSES",
+      "proposed_correction": "Row note: 'LICENSES file = CC-BY-4.0 (Canary-1B-Flash) + Apache-2.0 (Qwen3-1.7B); ship both notices.' Remove Canary-Qwen from the s5 untraced base-LLM list."
+    },
+    {
+      "finding_id": "WS09-COM-14",
+      "severity": "important",
+      "location": "WS09 report s3.9 biometric table, Texas CUBI row, and the 'Open question' on whether transient diarization embeddings are CUBI voiceprints; s5 'Biometric law not researched'; source S-WS09-405",
+      "claim": "Texas CUBI (Bus. & Com. Code s.503.001): voiceprint captured for a commercial purpose requires notice + consent; destroy within a reasonable time, no later than the first anniversary of the purpose expiring; AG penalty up to US$25,000 per violation (stated without any AI-related exemption)",
+      "issue_type": "outdated",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "The cited texas.public.law copy is marked 'Verified: May 26, 2025' and lists amendments only to 2017. The enrolled Texas HB 149 (89th Leg., Texas Responsible Artificial Intelligence Governance Act) SECTION 2 amends s.503.001 by adding (b-1) (public images/media are not consent unless the individual made them public) and (e)(2): the section 'does not apply to ... the training, processing, or storage of biometric identifiers involved in developing, training, evaluating, disseminating, or otherwise offering artificial intelligence models or systems, unless a system is used or deployed for the purpose of uniquely identifying a specific individual', plus (e)(3) security/fraud exemptions and (f); SECTION 10: 'This Act takes effect January 1, 2026.' The core obligations and US$25,000 penalty WS09 states are unchanged, but the 2026 text bears directly on WS09's open question: anonymous diarization may fall within the AI exemption, while enrolment/identification ('uniquely identifying a specific individual') does not.",
+      "evidence_url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/HB00149F.htm",
+      "proposed_correction": "Add to the Texas row: 'As amended by HB 149 (TRAIGA), eff. 2026-01-01: (e)(2) exempts AI training/processing/storage of biometric identifiers unless the system is used to uniquely identify a specific individual; (b-1) public media is not consent.' Re-frame the open question: 'Texas: diarization-only processing may fall within (e)(2); speaker identification/enrolment does not (ask counsel).' Cite HB 149 enrolled text as primary and note texas.public.law is a pre-amendment reproduction (verified 2025-05-26). Keep the not-legal-advice framing."
+    },
+    {
+      "finding_id": "WS09-COM-15",
+      "severity": "minor",
+      "location": "WS09 report s3.7 OpenAI row (Residency 'Separate data-residency guide (not read)'); s5 'The OpenAI data-residency guide'",
+      "claim": "OpenAI residency: separate guide not read",
+      "issue_type": "missing-source",
+      "verdict": "corrected",
+      "evidence": "OpenAI data-residency guide: eligible organisations (via sales) select a region per project; 'Data residency endpoints are charged a 10% uplift for models released on or after March 5, 2026'. /v1/audio/transcriptions, /v1/audio/translations and /v1/audio/speech have storage + regional processing in the US (us.api.openai.com) and Europe (EEA + Switzerland, eu.api.openai.com); Australia, Canada, Japan, India and Singapore list storage only for the audio endpoints. Residency does not cover system data, and where a region lacks regional processing OpenAI 'may also process and temporarily store Customer Content outside of the Region'.",
+      "evidence_url": "https://developers.openai.com/api/docs/guides/data-residency",
+      "proposed_correction": "OpenAI Residency cell: 'Per-project data residency (sales-gated; +10% for models released on/after 2026-03-05). Audio transcription: storage + processing in US and EU (EEA+CH); storage-only in AU/CA/JP/IN/SG. System data excluded.' Add the guide as a source and drop it from s5."
+    },
+    {
+      "finding_id": "WS09-COM-16",
+      "severity": "minor",
+      "location": "WS09 report s3.6 row 128 (fluidinference/speaker-diarization-coreml: 'scoped-cc-by-4.0 (NOTICE.md)'; CSV note 'scope defined in NOTICE.md (not read)') and rows 113-115 (but-fit/diarizen-wavlm-large-s80-md, -large-s80-md-v2, -base-s80-md: weights 'CC-BY-NC-4.0', Not permitted)",
+      "claim": "FluidInference speaker-diarization-coreml licence scope is defined in a NOTICE.md that WS09 did not read; the DiariZen WavLM repos are CC-BY-NC-4.0 as a whole",
+      "issue_type": "license",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "NOTICE.md (HTTP 200, 4,247 bytes) calls the repo 'a mixed-license-scope repository': CC-BY-4.0 covers only the Community-1-derived Segmentation/FBank/Embedding/PLDA/PldaRho .mlmodelc plus plda-parameters.json and xvector-transform.json. The legacy pyannote_segmentation.mlmodelc is MIT (pyannote/segmentation-3.0 @ e66f3d3b, Copyright (c) 2023 CNRS), and wespeaker / wespeaker_v2 / wespeaker_int8 are CC-BY-4.0 (pyannote/wespeaker-voxceleb-resnet34-LM @ 837717dd). Attribution 'should identify pyannote, WeSpeaker, BUT Speech@FIT, and Fluid Inference, retain the citations in README.md, link CC-BY-4.0, and indicate that the files are modified Core ML conversions'; the segmentation model's MIT notice must be reproduced. The PLDA parameters come from BUT Speech@FIT. All three DiariZen WavLM repos (large-s80-md sha 6285693ddd, large-s80-md-v2 027b3e221b, base-s80-md e73cd10d8e) ship plda/LICENSE (https://huggingface.co/BUT-FIT/diarizen-wavlm-large-s80-md/resolve/main/plda/LICENSE, HTTP 200 for all three). It states that plda.npz and xvec_transform.npz are CC BY 4.0, usable 'for any purpose, including commercial use'. The card licence, covering the WavLM diarization weights, stays cc-by-nc-4.0.",
+      "evidence_url": "https://huggingface.co/FluidInference/speaker-diarization-coreml/resolve/main/NOTICE.md",
+      "proposed_correction": "Row 128 notes: replace '(not read)' with the NOTICE scope above and its attribution list (pyannote, WeSpeaker, BUT Speech@FIT and Fluid Inference; a CC-BY-4.0 link; 'modified Core ML conversion'; reproduce the CNRS MIT notice for pyannote_segmentation.mlmodelc). Verdict stays Cleared-with-conditions. Rows 113-115 notes: add 'plda/plda.npz and plda/xvec_transform.npz are separately CC BY 4.0 including commercial use (BUT Speech@FIT plda/LICENSE); the WavLM diarization weights remain CC-BY-NC-4.0'. Verdict stays Not permitted. Optionally list the BUT PLDA files as a commercially usable component, since Community-1 and the FluidInference conversion depend on them."
+    },
+    {
+      "finding_id": "WS09-COM-17",
+      "severity": "important",
+      "location": "WS09 report s3.6 rows 109-110 (pyannote/speaker-diarization-precision and pyannote/speaker-diarization-community-1-cloud: verdict Unknown, CSV note 'pyannoteAI ToS not retrieved (404) - service terms unknown'); s1.5 and s2.1 ('pyannoteAI ToS returned 404'); s3.8 BYOK table (pyannoteAI absent); s5 gap 'pyannoteAI terms of service (404 at the URL tried)'",
+      "claim": "The pyannoteAI terms of service could not be retrieved (404), so the service terms, retention and training use are unknown",
+      "issue_type": "missing-source",
+      "verdict": "corrected",
+      "evidence": "The pyannoteAI General Terms and Conditions are live at https://www.pyannote.ai/terms-of-use (HTTP 200). The page says 'Last updated: October 22nd, 2026', which is before WS09's 2026-12-12 retrieval, so the URL WS09 tried was wrong; the docs link to pyannote.ai/terms-of-use. Key terms: s.9.1 grants a 'personal, limited and non-exclusive License'. The Customer shall not use results 'to train a similar or identical software program allowing speaker diarization'. It shall not 'Proceed with any form of commercial exploitation of its personal account on the Solution with third parties'. It shall not 'Transfer, provide, lend, rent the Solution, grant sub-licenses'. It must make reasonable efforts to prevent '(a) sale, resale, leasing, or any equivalent transfer of the Services to a third party' and '(c) attempting to create a substituting or similar service'. The Customer must 'maintain the confidentiality of passwords and account'. s.16: pyannote 'undertakes not to use any audio files or outputs ... for the purpose of training, improving, or developing the Company's own algorithms, software, or artificial intelligence models, unless explicit consent has been given'. Voiceprint Add-on: the Customer 'is informed that the Voiceprint Add-on processes biometric data'. The Customer is solely responsible for user consents (including 'voice and voice prints') and, under DPA s.3.4, for the legal basis. Whether a use counts as a high-risk or remote-biometric-identification system under the AI Act 'depends on the Customer's own conditions of use'. Appendix 1 is the DPA: pyannote acts as processor, and data is deleted or returned within 15 working days of termination on written request. Appendix 2 covers billing telemetry for on-premises deployments. docs.pyannote.ai/data-retention.md says: 'We never use your audio data, outputs produced by jobs or streams, or any other customer data to train our AI models'. URL inputs are not retained; Media API uploads are deleted within 48 h; stream audio is never stored; job outputs are kept 24 h, with delete endpoints. Core services are hosted in the EEA; job workers may run in any region unless the 'EU' processing region is selected; streaming always runs in the EEA. Privacy policy (last updated 2026-10-22): connection logs kept 1 year; 'Job input data, job metadata and voiceprint usage counts' kept '18 months rolling after contract end'.",
+      "evidence_url": "https://www.pyannote.ai/terms-of-use",
+      "proposed_correction": "Replace 'pyannoteAI ToS not retrieved (404) - service terms unknown' with the facts above. Add three new sources: https://www.pyannote.ai/terms-of-use, https://docs.pyannote.ai/data-retention and https://www.pyannote.ai/privacy-policy. Re-assess rows 109-110. Proposed verdict: Restricted. This follows WS09's own s1.4 scale ('a paid or proprietary licence') and matches the Restricted rows for Argmax Pro and Picovoice. Its conditions are: a paid licence; no resale, no sub-licensing and no 'commercial exploitation of its personal account ... with third parties'; no training of competing diarization on outputs; the voiceprint add-on processes biometric data, so consent and legal basis sit with the customer. Add a pyannoteAI row to the s3.8 BYOK table: one vendor key serving many end users may conflict with the resale and account-exploitation clauses, so confirm with pyannoteAI or use an Enterprise quotation (open question for counsel, not legal advice). Add to s3.7: no training on customer data; 48 h upload and 24 h output retention; EU processing-region option. Flag for counsel whether the privacy policy's 18-month 'job input data' retention covers audio, since the retention doc says uploads are deleted within 48 h. Remove the s5 gap. If the proposed verdict is adopted, the counts change: Unknown 9 -> 7 and Restricted 11 -> 13."
+    }
+  ],
+  "confirmed": [
+    {
+      "claim": "OpenAI API data not used for training since 2023-03-01 unless opt-in; abuse-monitoring logs up to 30 days by default; /v1/audio/transcriptions and /v1/audio/translations: training No, abuse monitoring None, application state None, ZDR-eligible; /v1/realtime: 30-day abuse monitoring, ZDR-eligible; ZDR/Modified Abuse Monitoring require prior approval (WS09 s3.7, S-WS09-300)",
+      "evidence_url": "https://developers.openai.com/api/docs/guides/your-data",
+      "note": "Live table rows: '/v1/audio/transcriptions | No | None | None | Yes'; '/v1/realtime | No | 30 days | None | Yes'. 'these controls are subject to prior approval by OpenAI'."
+    },
+    {
+      "claim": "OpenAI Services Agreement (Updated 2025-12-01, Effective 2026-01-01): s.2.2 Customer Applications for End Users allowed; s.3.1 no sharing of credentials between multiple users; s.3.3(g) may not 'buy, sell, or transfer API keys from, to, or with a third party'; s.3.3(e) no using Output to develop competing models (except Permitted Exception); s.4.2 no use of Customer Content to develop/improve services unless explicit agreement (WS09 s3.8, S-WS09-301)",
+      "evidence_url": "https://openai.com/policies/services-agreement/",
+      "note": "All quoted clause numbers and wording match the live text. WS09 correctly frames server-side key vaulting vs s.3.3(g) as an open question for counsel."
+    },
+    {
+      "claim": "Gemini API Additional Terms (effective 2026-03-23): Unpaid Services content used to improve products and human reviewers may read API input/output; Paid Services prompts/responses not used to improve products, logged for a limited period for abuse/legal; 'You may use only Paid Services when making API Clients available to users in the European Economic Area, Switzerland, or the United Kingdom'; 18+; no developing competing models (WS09 s3.7/s3.8, S-WS09-303)",
+      "evidence_url": "https://aistudio.google.com/docs/terms",
+      "note": "Read via WebFetch (JS-rendered page). WS09's product recommendation (require/warn paid-tier keys for EEA/UK/CH) follows directly from the clause."
+    },
+    {
+      "claim": "Gemini Developer API ZDR page: approved ZDR exception opts projects out of durable storage; guaranteed ZDR -> Vertex AI; Grounding with Google Search/Maps stores 30 days and cannot be disabled; Files API stored until deleted/expired; Live API session resumption up to 24 h; Gemini 4 evicted cache prefixes may be stored on SSD up to 12 h (S-WS09-307)",
+      "evidence_url": "https://aistudio.google.com/docs/zdr",
+      "note": "All sub-claims in the source notes match, including the 'Gemini 4 ... SSD for up to 12 hours' detail."
+    },
+    {
+      "claim": "Gemini Live API ephemeral tokens: Live API only, v1beta; defaults newSessionExpireTime 1 min, expireTime 30 min, uses 1; can be locked to model/config via liveConnectConstraints (WS09 s3.8, S-WS09-306)",
+      "evidence_url": "https://aistudio.google.com/docs/live-api/ephemeral-tokens",
+      "note": "Page also warns tokens can be extracted from client apps - consistent with WS09 note."
+    },
+    {
+      "claim": "Google Cloud Speech-to-Text: by default does not log customer audio or transcripts; opt-in data logging program gives discounted pricing (WS09 s3.7, S-WS09-326)",
+      "evidence_url": "https://docs.cloud.google.com/speech-to-text/docs/v1/data-logging",
+      "note": "Cited URL now redirects to the V1 docs path. Extra caveat on the page: 'Your logged data is not deleted when you delete your project.'"
+    },
+    {
+      "claim": "AWS AI services (incl. Transcribe) may use and store customer content for service improvement including model training, possibly in another AWS Region; opt out with an AWS Organizations AI services opt-out policy, which deletes stored historical improvement copies; Transcribe offers Delete APIs for job data (WS09 s3.7, S-WS09-324/325)",
+      "evidence_url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out.html",
+      "note": "Transcribe FAQ (https://aws.amazon.com/transcribe/faqs/) states 'Amazon Transcribe may store and use voice inputs ... to improve and develop the quality of Amazon Transcribe and other Amazon ML/AI technologies' and points to the Organizations opt-out policy."
+    },
+    {
+      "claim": "Azure Speech STT privacy (doc dated 2026-11-20): real-time audio processed in server memory only, no data at rest; fast transcription no-data-trace; batch output in customer or Microsoft storage, deletable via API or timeToLive; diarization voice-characteristic signals discarded after the job; speaker separation does not support identity enrolment; customer responsible for biometric-data notice, consent and deletion (WS09 s3.7/s3.9, S-WS09-322)",
+      "evidence_url": "https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/speech-service/speech-to-text/data-privacy-security",
+      "note": "Redirects to /azure/foundry/... path; ms.date 2026-11-20 matches."
+    },
+    {
+      "claim": "Azure STS issueToken exchanges the resource key for an access token valid for 10 minutes; Entra ID alternative (WS09 s3.8, S-WS09-323)",
+      "evidence_url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/rest-speech-to-text-short",
+      "note": "'you exchange your resource key for an access token that's valid for 10 minutes.'"
+    },
+    {
+      "claim": "Deepgram Model Improvement Partnership Program: only data contractually included via MIP is stored and used for future training; per-request opt-out mip_opt_out=true; 'Data from opted-out requests is retained only for the duration necessary to process the request.' (WS09 s3.7, S-WS09-304)",
+      "evidence_url": "https://developers.deepgram.com/docs/the-deepgram-model-improvement-partnership-program",
+      "note": "Verbatim match."
+    },
+    {
+      "claim": "AssemblyAI ToS (live version effective 2026-12-08): s.2.1 licence 'for the internal business purposes of Customer'; s.2.4(d) no use for the benefit of / making Services available to a third party; s.2.4(i) no using Services/Output to train STT/TTS/speech-LLM models; s.4.3 licence to use Customer Data incl. 'to train AssemblyAI's artificial intelligence and machine learning models', opt-out 'to the extent applicable to Customer's pricing plan'; s.4.6 de-identified data usable for any purpose (WS09 s3.7/s3.8, S-WS09-308)",
+      "evidence_url": "https://www.assemblyai.com/legal/terms-of-service",
+      "note": "Clause numbers and substance match. WS09 recorded no date for this source; the live page shows 'Effective December 8, 2026'."
+    },
+    {
+      "claim": "AssemblyAI security page: pre-recorded uploads deleted within 24-48 h and transcripts after 30 days by default; TTL as low as 1 h or delete on demand; paid accounts opt out of training in Data Controls; signed BAA opts out automatically; data sent to EU servers never used for training; SOC 2 Type 2 (WS09 s3.7, S-WS09-310)",
+      "evidence_url": "https://www.assemblyai.com/security",
+      "note": "Also states 'Pre-recorded transcription doesn't offer zero retention' and streaming keeps no audio/transcripts once opted out."
+    },
+    {
+      "claim": "AssemblyAI temporary tokens: POST https://token.assemblyai.com/v1/token (token.us / token.eu data-zone hosts); expires_in_seconds 1-600; max_session_duration_seconds at least 60; a token can open more than one session within its window (WS09 s3.8, S-WS09-309)",
+      "evidence_url": "https://assemblyai.com/docs/temporary-tokens.md",
+      "note": "Verbatim parameter table match."
+    },
+    {
+      "claim": "Speechmatics temporary keys: POST https://mp.speechmatics.com/v1/jwts?type=rt|batch replaces deprecated /v1/api_keys; ttl 60-86400 s; batch keys valid in one region (eu default, usa, au); client_ref must be set when batch keys are exposed to end users (WS09 s3.8, S-WS09-311)",
+      "evidence_url": "https://docs.speechmatics.com/get-started/authentication",
+      "note": "Verbatim parameter table match. Page also says global.rt.speechmatics.com 'may route a connection to any region' - use eu/us/au regional endpoints for residency."
+    },
+    {
+      "claim": "Speechmatics security page lists ISO/IEC 27001:2022, SOC 2 Type II, HIPAA, GDPR (WS09 s3.7, S-WS09-312)",
+      "evidence_url": "https://www.speechmatics.com/security",
+      "note": "Match; page itself has no retention/training statement (as WS09 says)."
+    },
+    {
+      "claim": "ElevenLabs ToS (Last Updated 2026-10-09): s.1(c) Free Users may only use the Services for non-commercial purposes; s.3 'You may not share or permit others to use your individual account credentials'; s.4(d) licence to use Content to improve Services/develop products; s.4(i) training opt-out via 'Data use' menu, not retroactive (WS09 s3.7/s3.8, S-WS09-315)",
+      "evidence_url": "https://elevenlabs.io/terms-of-use",
+      "note": "All match except the OEM-terms clause location (see finding WS09-COM-06)."
+    },
+    {
+      "claim": "ElevenLabs Zero Retention Mode: available to select enterprise customers only; enabled per request with enable_logging=false; all /v1/speech-to-text/ endpoints covered; history preservation on by default (WS09 s3.7, S-WS09-313)",
+      "evidence_url": "https://elevenlabs.io/docs/eleven-api/resources/zero-retention-mode",
+      "note": "Cited URL now redirects to /docs/eleven-api/resources/zero-retention-mode."
+    },
+    {
+      "claim": "ElevenLabs POST /v1/single-use-token/{realtime_scribe|batch_scribe|tts_websocket}: 'A time bound single use token that expires after 15 minutes. Will be consumed on use.' (WS09 s3.8, S-WS09-314)",
+      "evidence_url": "https://elevenlabs.io/docs/api-reference/tokens/create",
+      "note": "Allowed token_type values match."
+    },
+    {
+      "claim": "Soniox: audio and transcripts never used to improve models; nothing stored unless Async API used; Async data automatically deleted after 30 days; delete via Console/API; SOC 2 Type 2, ISO/IEC 27001:2022, GDPR, HIPAA (WS09 s3.7, S-WS09-316)",
+      "evidence_url": "https://docs.soniox.com/security-and-privacy",
+      "note": "Verbatim match."
+    },
+    {
+      "claim": "Soniox temporary API key: POST https://api.soniox.com/v1/auth/temporary-api-key with usage_type transcribe_websocket, short expires_in_seconds (example 60), optional client_reference_id (WS09 s3.8, S-WS09-330)",
+      "evidence_url": "https://docs.soniox.com/stt/guides/direct-stream",
+      "note": "Cited URL redirects to https://docs.soniox.com/guides/direct-stream."
+    },
+    {
+      "claim": "Gladia Privacy Notice (last updated 06/12/2026): may use content to train models; individual accounts opt out under Settings > Data retention; MSA customers only if elected; training content kept 2 years from collection; processor defaults audio/video 30 days, transcriptions/history 90 days, billing 400 days; Zero Data Retention option by agreement; sub-processors at trust.gladia.io (WS09 s3.7, S-WS09-317)",
+      "evidence_url": "https://www.gladia.io/privacy-notice",
+      "note": "Cited /privacy-policy redirects to /privacy-notice."
+    },
+    {
+      "claim": "Rev.ai security: 'We never use your content to train external AI models'; SOC 2 Type II + SOC 3, HIPAA (enterprise tier), PCI, CJIS, GDPR DPA; internal training not addressed (WS09 s3.7 and C-12, S-WS09-318)",
+      "evidence_url": "https://www.rev.ai/security",
+      "note": "Also 'never training external LLMs on your data'. WS09's 'internal use not addressed' reading holds."
+    },
+    {
+      "claim": "Groq: inference (incl. /openai/v1/audio/transcriptions) not retained by default; may log up to 30 days for reliability/abuse; any customer can enable ZDR in Data Controls; customer data retained in GCP buckets in the United States; SCCs for transfers (WS09 s3.7, S-WS09-319)",
+      "evidence_url": "https://console.groq.com/docs/your-data",
+      "note": "Batch files kept 30 days unless deleted (not WS09's claim, consistent)."
+    },
+    {
+      "claim": "Together AI ToS s.3: choosing 'No' in Privacy & Security settings enables ZDR (data not stored, retained or used for training beyond processing); s.2 Third-Party Models carry their own terms, which govern on conflict (WS09 s3.7/s3.8, S-WS09-321)",
+      "evidence_url": "https://www.together.ai/terms-of-service",
+      "note": "Verbatim match."
+    },
+    {
+      "claim": "Alibaba Cloud Model Studio security/privacy page (Last Updated 2026-10-11): 'will never use your data for model training' (WS09 s3.7, S-WS09-329)",
+      "evidence_url": "https://www.alibabacloud.com/help/en/model-studio/privacy-notice",
+      "note": "Match; see finding WS09-COM-08 for the omitted storage statement."
+    },
+    {
+      "claim": "Sarvam AI ToS v2.0 (effective 2026-07-29), s.3.2: credentials confidential, must not be disclosed to third parties, no account sharing; s.17.5 usage data used to debug/benchmark/improve and training on Inputs/Outputs per Privacy Policy and (where required) consent; prohibition on using outputs to train ML systems or build competing products; Indian company (WS09 s3.7/s3.8, S-WS09-328)",
+      "evidence_url": "https://www.sarvam.ai/terms-of-service",
+      "note": "Match; see finding WS09-COM-09 for an omitted B2B2C clause."
+    },
+    {
+      "claim": "HF licence + gating for likely-integrated NVIDIA ASR: parakeet-tdt-0.6b-v2/v3, canary-1b-v2, canary-1b-flash, canary-qwen-2.5b = CC-BY-4.0, ungated, card 'GOVERNING TERMS ... CC-BY-4.0', 'ready for commercial/non-commercial use'; canary-1b = CC-BY-NC-4.0 (Not permitted) (WS09 matrix rows 12-20, 22)",
+      "evidence_url": "https://huggingface.co/api/models/nvidia/parakeet-tdt-0.6b-v3",
+      "note": "Checked HF API (gated=False) and raw README licence sections for v2 (sha c00e38779b, modified 2026-11-19), v3 (541d1f99c6), canary-1b-v2 (d455706339), canary-qwen-2.5b (b1469e1bba)."
+    },
+    {
+      "claim": "Sortformer licences: diar_sortformer_4spk-v1 CC-BY-NC-4.0 (Not permitted); diar_streaming_sortformer_4spk-v2 CC-BY-4.0; v2.1 NVIDIA Open Model License; Nemotron-3-Diarization OpenMDW-1.1 'ready for commercial or non-commercial use'; all ungated (WS09 rows 21, 23, 24, 32; C-03)",
+      "evidence_url": "https://huggingface.co/nvidia/diar_streaming_sortformer_4spk-v2.1",
+      "note": "Card bodies (all edited 2026-09-23) still state the same licences."
+    },
+    {
+      "claim": "NVIDIA streaming/Nemotron licences: nemotron-speech-streaming-en-0.6b, multitalker-parakeet-streaming-0.6b-v1, parakeet-unified-en-0.6b, parakeet_realtime_eou_120m-v1 = NVIDIA Open Model License; nemotron-3.5-asr-streaming-0.6b ('Governing Terms ... OpenMDW-1.1', 'ready for commercial use'), nemotron-labs-unified-asr-0.6b and NVIDIA-Nemotron-3.5-Transcribe-30B-A4B = OpenMDW-1.1; Transcribe-30B ships THIRD_PARTY_NOTICES.md + Qwen3-ASR and vLLM licence files; all ungated (WS09 rows 25-31)",
+      "evidence_url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+      "note": "HF API license_name values match exactly."
+    },
+    {
+      "claim": "NVIDIA Open Model License (Last Modified / Version Release Date 2025-10-24): models commercially usable; distribution 'in any medium'; recipients get a copy of the Agreement + Notice 'Licensed by NVIDIA Corporation under the NVIDIA Open Model License'; automatic termination on Guardrail circumvention; patent/copyright-suit termination; Trustworthy AI terms; revocable grant; Delaware law (WS09 s3.2, S-WS09-001)",
+      "evidence_url": "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/",
+      "note": "Also: 'NVIDIA may update this Agreement to comply with legal and regulatory requirements at any time and You agree to either comply ... or cease' - worth adding to the gotchas column."
+    },
+    {
+      "claim": "OpenMDW-1.1 (402 words): permission 'to deal in the Model Materials without restriction' incl. copyright, patent, database and trade-secret rights; on distribution include a copy of the agreement and notices of origin; patent/copyright-suit termination; no restrictions on outputs; openmdw.ai index makes no OSI-approval statement (WS09 s3.2, S-WS09-002/007)",
+      "evidence_url": "https://raw.githubusercontent.com/OpenMDW/OpenMDW/refs/heads/main/1.1/LICENSE.OpenMDW-1.1",
+      "note": "Word count 402 matches the WS09 source note."
+    },
+    {
+      "claim": "Moonshine LICENSE: code and all streaming + English models MIT; only legacy non-streaming non-English models (Arabic, Japanese, Korean, Mandarin Base/Tiny; Spanish Base; Ukrainian, Vietnamese Base/Tiny) under the Moonshine AI Community License (Last Updated 2025-06-15): commercial use only below US$1,000,000 annual revenue with registration; 'Powered by Moonshine AI' display (WS09 rows 33-41, s3.2, C-04, S-WS09-003)",
+      "evidence_url": "https://raw.githubusercontent.com/moonshine-ai/moonshine/main/LICENSE",
+      "note": "New since WS09's text: TTS/G2P models and data carry their own licences (out of ASR scope)."
+    },
+    {
+      "claim": "FunASR Model Open Source License Agreement v1.1: free to use/copy/modify/share; must attribute source/author and retain model names; 'provided for reference and learning purposes only' (responsibility clause); denigration causes automatic forfeiture; revisions take effect automatically; governing law placeholder '[Country/Region]' (WS09 s3.2, S-WS09-004)",
+      "evidence_url": "https://raw.githubusercontent.com/modelscope/FunASR/main/MODEL_LICENSE",
+      "note": "Verbatim match."
+    },
+    {
+      "claim": "pyannote.audio 4.x telemetry ON by default: telemetry/config.yaml 'metrics_enabled: true', 'otlp_endpoint: https://otel.pyannote.ai/v1/traces'; metrics.py sets PYANNOTE_METRICS_ENABLED from config if unset; sends origin, pipeline class, per-file duration, num/min/max speakers and a random uuid4 session_id; set_telemetry_metrics(enabled, save_choice_as_default); README calls it 'optional ... you can choose'; CHANGELOG 4.0.0 (2025-09-29), 4.0.5 (2026-06-22) 'reduce number of sent packages', latest 4.2.0 (2026-12-02); OpenTelemetry exporter is a hard dependency (WS09 s3.12, C-09, S-WS09-008..012)",
+      "evidence_url": "https://raw.githubusercontent.com/pyannote/pyannote-audio/main/src/pyannote/audio/telemetry/config.yaml",
+      "note": "Read source on main branch 2026-12-13; C-09 verdict (treat as on by default) confirmed."
+    },
+    {
+      "claim": "pyannote.audio core/model.py loads checkpoints via lightning pl_load(..., weights_only=False), i.e. full unpickling (WS09 s3.14, S-WS09-416)",
+      "evidence_url": "https://raw.githubusercontent.com/pyannote/pyannote-audio/main/src/pyannote/audio/core/model.py",
+      "note": "Three weights_only=False call sites (lines ~602, 624, 643)."
+    },
+    {
+      "claim": "Gemma 3n E4B: HF gated=manual, license 'gemma'; Gemma Terms of Use (last modified 2026-04-01) s.3.1 require passing the s.3.2 use restrictions as an enforceable provision and a Notice file; s.3.2 incorporates the Prohibited Use Policy; Google may restrict usage remotely -> 'Restricted' verdict is supported (WS09 row 91, s3.4)",
+      "evidence_url": "https://gemma.ai/resources/terms/",
+      "note": "ai.google.dev/gemma/terms now redirects to gemma.ai/resources/terms/. WS09 marked this verdict provisional because the text was unread; it can now be marked verified."
+    },
+    {
+      "claim": "pyannote gated models: segmentation-3.0 (MIT) and speaker-diarization-3.1 (MIT) gated=auto asking Company/university + Website; speaker-diarization-community-1 (CC-BY-4.0) gated=auto asking Company/university + Use case and agreement that pyannote 'may email you occasionally with ... invitations to try premium pipelines'; wespeaker-voxceleb-resnet34-LM CC-BY-4.0 ungated; brouhaha OpenRAIL gated (WS09 s3.4, rows 106-112)",
+      "evidence_url": "https://huggingface.co/api/models/pyannote/speaker-diarization-community-1",
+      "note": "Caveat for the fixer: the 3.1 and segmentation-3.0 gate prompts also say pyannote 'will occasionally email you about premium models and paid services' - the marketing-email point is not unique to community-1."
+    },
+    {
+      "claim": "DiariZen: code MIT; pre-trained weights CC BY-NC 4.0 'ensures compliance with the most restrictive training datasets (e.g., RAMC, MSDWild, and DIHARD-3)'; 'research and academic purposes only'; diarizen-wavlm-large-s80-md HF tag cc-by-nc-4.0; diarizen-meeting-base tagged MIT but not covered by README (WS09 rows 113-116, C-05, S-WS09-023)",
+      "evidence_url": "https://raw.githubusercontent.com/BUTSpeechFIT/DiariZen/main/README.md",
+      "note": "README additionally notes CC BY-SA training data (AISHELL-4, AliMeeting) and says NC applies regardless."
+    },
+    {
+      "claim": "Kyutai stt-2.6b-en and stt-1b-en_fr CC-BY-4.0, ungated; code repo kyutai-labs/delayed-streams-modeling ships LICENSE-MIT and LICENSE-APACHE (WS09 rows 42-43)",
+      "evidence_url": "https://huggingface.co/api/models/kyutai/stt-2.6b-en",
+      "note": "Both LICENSE files fetched (MIT 'Permission is hereby granted'; Apache License)."
+    },
+    {
+      "claim": "Voxtral Mini 3B 2507, Small 24B 2507 and Mini 4B Realtime 2602: Apache-2.0, ungated (WS09 rows 44-46)",
+      "evidence_url": "https://huggingface.co/api/models/mistralai/Voxtral-Mini-4B-Realtime-2602",
+      "note": "HF API tags license:apache-2.0, gated False."
+    },
+    {
+      "claim": "Granite Speech 3.3-2b/8b, 4.0-1b, 4.1-2b, 5.0-2b, 5.0-470m-turboctc: Apache-2.0 ungated; granite-speech-5.0-470m-turboctc-nc: CC-BY-NC-SA-4.0 (Not permitted) (WS09 rows 48-54)",
+      "evidence_url": "https://huggingface.co/api/models/ibm-granite/granite-speech-5.0-470m-turboctc-nc",
+      "note": "All seven tags match."
+    },
+    {
+      "claim": "Qwen3-ASR-1.7B, Qwen3-ASR-0.6B, Qwen3-ForcedAligner-0.6B: Apache-2.0, ungated (WS09 rows 58-60)",
+      "evidence_url": "https://huggingface.co/api/models/Qwen/Qwen3-ASR-1.7B",
+      "note": "Match."
+    },
+    {
+      "claim": "SenseVoiceSmall: HF license 'other', license_name 'model-license', license_link to FunASR MODEL_LICENSE; ungated (WS09 row 65, C-02)",
+      "evidence_url": "https://huggingface.co/api/models/FunAudioLLM/SenseVoiceSmall",
+      "note": "Supports WS09's 'treat as FunASR Model License' verdict."
+    },
+    {
+      "claim": "Cohere Transcribe: cohere-transcribe-03-2026 Apache-2.0, gated=auto (no extra gate fields); cohere-transcribe-2.0 and 2.0-nano Apache-2.0, ungated; 2.0 card licence table 'Apache 2.0' with no additional use policy (WS09 rows 99-101, s3.4)",
+      "evidence_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+      "note": "2.0 / 2.0-nano repos modified 2026-12-11."
+    },
+    {
+      "claim": "Silero VAD: onnx-community/silero-vad MIT ungated; snakers4/silero-vad LICENSE MIT (WS09 rows 125, 153)",
+      "evidence_url": "https://raw.githubusercontent.com/snakers4/silero-vad/master/LICENSE",
+      "note": "Match."
+    },
+    {
+      "claim": "Runtime/library code licences: WhisperX BSD-2-Clause; whisper.cpp MIT; faster-whisper MIT; CTranslate2 MIT; openai/whisper MIT; sherpa-onnx Apache-2.0; WhisperKit MIT; argmax-oss-swift MIT; FluidAudio Apache-2.0; pyannote.audio MIT; NeMo Apache-2.0; DiariZen MIT (WS09 rows 133-147)",
+      "evidence_url": "https://raw.githubusercontent.com/m-bain/whisperX/main/LICENSE",
+      "note": "All 12 LICENSE files fetched from raw.githubusercontent.com on 2026-12-13 and identified by header text."
+    },
+    {
+      "claim": "GDPR Art. 9(1) prohibits processing 'biometric data for the purpose of uniquely identifying a natural person' unless an Art. 9(2) exception applies, e.g. (a) explicit consent for one or more specified purposes (WS09 s3.9, S-WS09-400)",
+      "evidence_url": "https://gdpr-info.eu/art-9-gdpr/",
+      "note": "Secondary reproduction as WS09 states; wording matches."
+    },
+    {
+      "claim": "EU AI Act Art. 5(1)(f) prohibits AI systems 'to infer emotions of a natural person in the areas of workplace and education institutions' except for medical or safety reasons; Article 5 applies from 2 February 2025 (WS09 s3.9, S-WS09-401)",
+      "evidence_url": "https://artificialintelligenceact.eu/article/5/",
+      "note": "Page: 'Comes into force 2 February 2025, according to Article 113(a)'."
+    },
+    {
+      "claim": "Illinois BIPA (FindLaw text current as of 2025-01-01): 'biometric identifier' includes voiceprint; 'written release' includes electronic signature; s.15(a) public written retention policy, destroy when purpose satisfied or 'within 3 years of the individual's last interaction ... whichever occurs first'; s.15(b) written notice of collection, purpose and term plus written release before collection; s.15(c) no selling/leasing/trading/profiting; s.20 US$1,000 negligent / US$5,000 intentional or reckless or actual damages; repeated collection from the same person by the same method is a single violation (WS09 s3.9, S-WS09-402..404)",
+      "evidence_url": "https://codes.findlaw.com/il/chapter-740-civil-liabilities/il-st-sect-740-14-20/",
+      "note": "Read via WebFetch (curl gets 403; ilga.gov refuses connections). s.20(c) adds the same single-violation rule for repeated disclosure under s.15(d), which WS09 could add."
+    },
+    {
+      "claim": "AndroidX security-crypto: 1.1.0-alpha07 (2025-04-09) and 1.1.0-beta01 (2025-06-04) 'Deprecated all APIs in favour of existing platform APIs and direct use of Android Keystore'; 1.1.0 stable released 2025-07-30 (deprecated); do not build new code on EncryptedSharedPreferences (WS09 s3.11, S-WS09-406)",
+      "evidence_url": "https://developer.android.com/jetpack/androidx/releases/security",
+      "note": "Page 'last updated on: December 02, 2026' matches the WS09 source date."
+    },
+    {
+      "claim": "Apple Keychain: kSecAttrAccessibleWhenUnlockedThisDeviceOnly (foreground; items do not migrate to a new device) and kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly (background; no migration); kSecAttrSynchronizable not set => items not synced via iCloud; kSecUseDataProtectionKeychain 'highly recommended' to set true for all keychain operations on macOS (WS09 s3.11, S-WS09-407..410)",
+      "evidence_url": "https://developer.apple.com/documentation/security/ksecusedataprotectionkeychain",
+      "note": "Read via https://developer.apple.com/tutorials/data/documentation/security/<key>.json."
+    },
+    {
+      "claim": "DPAPI CryptProtectData: typically only the same logon credential can decrypt, usually on the same computer (roaming profiles excepted); CRYPTPROTECT_LOCAL_MACHINE lets any user on the computer decrypt; adds a MAC; 'The prompt-based flow ... is deprecated and will be removed in April 2027' (WS09 s3.11, S-WS09-411)",
+      "evidence_url": "https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptprotectdata",
+      "note": "Trivial date nuance: page displays 'Last updated on 2026-05-15' (ms.date 2025-11-13); WS09 recorded the updated_at meta 2026-11-02."
+    },
+    {
+      "claim": "Electron safeStorage: Windows via DPAPI, protected from other users but not other apps in the same userspace; macOS Keychain, code signing required; Linux secret store varies and without one data is 'encrypted via hardcoded plaintext password', detectable when getSelectedStorageBackend() returns 'basic_text' (WS09 s3.11, S-WS09-413)",
+      "evidence_url": "https://github.com/electron/electron/blob/main/docs/api/safe-storage.md",
+      "note": "Verbatim match (raw docs/api/safe-storage.md on main)."
+    },
+    {
+      "claim": "OWASP HTML5 Security Cheat Sheet: 'A single Cross Site Scripting can be used to steal all the data in these objects, so again it's recommended not to store sensitive information in local storage' (WS09 s3.11, S-WS09-412)",
+      "evidence_url": "https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html",
+      "note": "Verified on the raw markdown in OWASP/CheatSheetSeries; the IndexedDB section also says to avoid storing credentials there."
+    },
+    {
+      "claim": "huggingface_hub env vars: HF_HUB_OFFLINE=1 makes no HTTP calls (cached files only; even cached hf_hub_download otherwise triggers a version check); HF_HUB_DISABLE_TELEMETRY=1 also disables hf_xet transfer reports; DO_NOT_TRACK equivalent; HF_HUB_DISABLE_IMPLICIT_TOKEN=1 stops sending the logged-in token on read calls; HF_HUB_DISABLE_UPDATE_CHECK for the hf CLI daily PyPI check (WS09 s3.12/s3.13, S-WS09-013)",
+      "evidence_url": "https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables",
+      "note": "Read from huggingface_hub main docs source."
+    },
+    {
+      "claim": "Picovoice Terms of Use (last updated 2026-03-18, effective 2026-03-30): revocable licence conditioned on payment; no competing products, no training ML models without written consent; customer is sole data controller; 'Services may automatically store usage data on the device ... If and when the device is connected to the Internet, the usage data will be pushed to a Picovoice server' (WS09 s3.2/s3.12/C-13, S-WS09-021)",
+      "evidence_url": "https://picovoice.ai/docs/terms-of-use/",
+      "note": "Verbatim match; supports C-13 (offline-capable but not zero-network)."
+    },
+    {
+      "claim": "LFM Open License v1.0: Commercial Use licensed only while licensee/legal entity does not exceed the Threshold = annual revenue of US$10,000,000 or more; above it Commercial Use 'is not licensed under this Agreement' (WS09 s3.2, rows 93-94, S-WS09-028)",
+      "evidence_url": "https://huggingface.co/LiquidAI/LFM2-Audio-1.5B/blob/main/LICENSE",
+      "note": "Match."
+    },
+    {
+      "claim": "Qwen2.5-Omni-3B: Qwen RESEARCH LICENSE AGREEMENT (release date 2024-09-19): Non-Commercial = research or evaluation only; commercial use requires requesting a licence; Notice file + 'Built with Qwen' (WS09 row 63, C-07, S-WS09-029)",
+      "evidence_url": "https://huggingface.co/Qwen/Qwen2.5-Omni-3B/blob/main/LICENSE",
+      "note": "Match."
+    },
+    {
+      "claim": "argmaxinc/whisperkit-pro LICENSE_NOTICE: 'Argmax proprietary and confidential. Under NDA.' unauthorized copying/use/distribution/commercialization prohibited; contact Argmax (WS09 rows 130-131, S-WS09-025)",
+      "evidence_url": "https://huggingface.co/argmaxinc/whisperkit-pro/blob/main/LICENSE_NOTICE.txt",
+      "note": "Verbatim match."
+    },
+    {
+      "claim": "Meta Llama 3 Community License: separate licence needed if >700M MAU on the Llama 3 release date; distribute with Agreement copy and display 'Built with Meta Llama 3'; Acceptable Use Policy incorporated; California law (WS09 s3.2, row 162, S-WS09-081)",
+      "evidence_url": "https://www.llama.com/llama3/license/",
+      "note": "llama.com now redirects to https://dev.meta.ai/llama/llama3/license and loads (WS09 logged it as 503)."
+    },
+    {
+      "claim": "Health AI Developer Foundations Terms (last modified 2024-11-15): redistribution must include s.3.2 use restrictions as an enforceable provision + Notice file; Health Regulatory Authorization where applicable (WS09 s3.2, row 92, S-WS09-026)",
+      "evidence_url": "https://developers.google.com/health-ai-developer-foundations/terms",
+      "note": "Match."
+    },
+    {
+      "claim": "PyTorch torch.load defaults to weights_only=True when no pickle_module is passed (outside fbcode); TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD can override only when the call site did not set weights_only; NeMo restores .nemo weights with torch's default handling 'so TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD is honored'; openai/whisper README: 'Whisper's code and model weights are released under the MIT License' (WS09 s3.14, C-01, S-WS09-083/415/417)",
+      "evidence_url": "https://raw.githubusercontent.com/pytorch/pytorch/main/torch/serialization.py",
+      "note": "Read torch/serialization.py (_default_to_weights_only), NeMo save_restore_connector.py line ~837, Whisper README line 160."
+    },
+    {
+      "claim": "Report-level hedging (P47): line 3 carries a '**Not legal advice.**' banner; the s3.8 BYOK table column reads 'Implication for a BYOK app (not legal advice)'; the s3.9 architecture block is titled 'design input, not legal advice'; the OpenAI server-vault key question is marked an 'open question for counsel'; s5 asks counsel about CC BY s.2(a)(5)(B) and DRM. Legal statements checked in this audit match their primary texts, apart from the dated Texas copy (WS09-COM-14).",
+      "evidence_url": "workstreams/WS09-licensing-security-privacy.md (lines 3, 481, 526, 732)",
+      "note": "Hedging is adequate; the proposed new pyannoteAI BYOK row should keep the same 'not legal advice' framing."
+    },
+    {
+      "claim": "CC BY 4.0 s.2(a)(5)(B) 'No downstream restrictions': you may not 'offer or impose any additional or different terms or conditions on, or apply any Effective Technological Measures to, the Licensed Material if doing so restricts exercise of the Licensed Rights by any recipient' (WS09 s3.4 licence-class table, S-WS09-020; CSV notes on CC-BY rows)",
+      "evidence_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "note": "Verbatim match."
+    },
+    {
+      "claim": "WhisperX runtime network behaviour (WS09 s3.13, S-WS09-014/015): alignment calls nltk.download('punkt_tab', quiet=True) when tokenizers/punkt_tab is missing; DiarizationPipeline defaults to model_name 'pyannote/speaker-diarization-community-1' (a gated HF repo that needs a token)",
+      "evidence_url": "https://raw.githubusercontent.com/m-bain/whisperX/main/whisperx/alignment.py",
+      "note": "Also https://raw.githubusercontent.com/m-bain/whisperX/main/whisperx/diarize.py (line 101). The VAD-model detail was not re-checked."
+    },
+    {
+      "claim": "faster-whisper download_model() calls huggingface_hub.snapshot_download(repo_id, **kwargs) and exposes local_files_only ('avoid downloading the file and return the path to the local cached file') and revision parameters (WS09 s3.13, S-WS09-019)",
+      "evidence_url": "https://raw.githubusercontent.com/SYSTRAN/faster-whisper/master/faster_whisper/utils.py",
+      "note": "Matches WS09's mitigation: pass a local dir or local_files_only=True and pin a revision."
+    },
+    {
+      "claim": "openai-whisper downloads .pt checkpoints from openaipublic.azureedge.net, takes the expected SHA256 from the URL path, verifies hashlib.sha256 before and after download, and loads with weights_only=True on torch >= 1.13 (WS09 s3.13/s3.14, S-WS09-017/018)",
+      "evidence_url": "https://raw.githubusercontent.com/openai/whisper/main/whisper/__init__.py",
+      "note": "Lines 18-25, 57, 66, 90 and 150 of the live file."
+    },
+    {
+      "claim": "pyannote/speaker-diarization-precision README: 'runs Precision speaker diarization on pyannoteAI cloud'; it is 'a stripped down version of pyannoteAI SDK' that adds 'speaker voiceprinting and identification'; 'A self-hosted version of Precision is also available for enterprise customers'; the API key is created on the pyannoteAI dashboard '(free credits included)'. HF API shows no licence tag and gated=False (WS09 row 109 notes, S-WS09-208)",
+      "evidence_url": "https://huggingface.co/pyannote/speaker-diarization-precision",
+      "note": "pyannote/speaker-diarization-precision-2 resolves to the same repo and sha."
+    },
+    {
+      "claim": "C-06: mistralai/Voxtral-Mini-4B-Realtime-Arabic has no YAML licence tag, but its README '## License' section says 'This model is licensed under the Apache 2.0 License' (WS09 row 47 Cleared-with-conditions, S-WS09-165)",
+      "evidence_url": "https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-Arabic",
+      "note": "WS09's handling (treat as a metadata omission, confirm with Mistral) is appropriately cautious."
+    },
+    {
+      "claim": "csukuangfj/sherpa-onnx-pyannote-segmentation-3-0 is ungated and ships an MIT LICENSE ('Copyright (c) 2022 CNRS'), so mirroring the gated upstream is lawful under MIT if the notice is kept (WS09 row 129/CSV line 130, S-WS09-115)",
+      "evidence_url": "https://huggingface.co/csukuangfj/sherpa-onnx-pyannote-segmentation-3-0",
+      "note": "Consistent with the MIT text: no field-of-use or redistribution limits beyond keeping the notice. HF gate fields are access conditions on the upstream repo, not licence terms; WS09's reading stands (not legal advice)."
+    },
+    {
+      "claim": "WS09 s3.4 licence-class table (line 213): proprietary pyannoteAI is commercially usable 'Under a paid agreement', redistribution 'Only as the contract allows'. The pyannoteAI T&Cs (last updated 2026-10-22) s.9.1 grant a 'personal, limited and non-exclusive License', and 'The rights to use the Solution are granted to the Customer subject to the effective and integral payment of the price'. The privacy policy confirms pyannote acts as data processor for customers under the DPA in the T&Cs.",
+      "evidence_url": "https://www.pyannote.ai/terms-of-use",
+      "note": "Privacy policy: https://www.pyannote.ai/privacy-policy. Retention and BYOK details are in WS09-COM-17."
+    },
+    {
+      "claim": "WS09 s3.1 verdict counts (Cleared 73, Cleared-with-conditions 57, Restricted 11, Not permitted 13, Unknown 9; total 163) match a recount of the verdict column in data/partials/WS09-licenses.csv",
+      "evidence_url": "data/partials/WS09-licenses.csv",
+      "note": "Internal consistency check (csv.DictReader recount). Adopting WS09-COM-11 and WS09-COM-17 would move the counts to 75 / 55 / 13 / 13 / 7."
+    }
+  ],
+  "notes": "Scope: about 90 WS09 claims re-checked on 2026-12-13 against live primary pages (curl of raw pages, the HF Hub API with cardData gate fields, raw GitHub/HF files, and WebFetch for JS-rendered pages). Result: 72 confirmed and 17 findings. Of the findings, 12 are corrected and 5 confirmed-with-caveat; none refuted and none critical. Three are important: COM-11 (Gemma 4 E2B/E4B licence page is plain Apache-2.0, so Cleared), COM-14 (Texas CUBI amended by HB 149/TRAIGA effective 2026-01-01, which adds an AI-training exemption unless the system is used to uniquely identify an individual) and COM-17 (the pyannoteAI T&Cs are live at pyannote.ai/terms-of-use, last updated 2026-10-22; they show no training on customer data, retention of 48 h for uploads and 24 h for outputs, and bans on resale, sub-licensing and account exploitation; proposed verdict Restricted for rows 109-110). Adopting COM-11 and COM-17 would move the s3.1 counts from 73/57/11/13/9 to 75/55/13/13/7. All licence tags and gating for likely-integrated models matched WS09. So did pyannote 4.x telemetry (ON by default, OTLP to otel.pyannote.ai), OpenAI s.3.3(g) API-key transfer ban, Gemini EEA/UK/CH paid-only rule, AndroidX security-crypto deprecation, DPAPI prompt-struct removal (April 2027), BIPA voiceprint, damages and single-violation text, GDPR Art. 9 and AI Act Art. 5(1)(f). Unverifiable: (1) Fireworks terms and ZDR: every fireworks.ai page and a Wayback copy returned HTTP 503 from a local corporate web-filter block page (category 'AI-platform-service'), so the row stays Unknown and should be re-checked from an unfiltered network (COM-12). (2) BIPA amendment Public Act number: ilga.gov refused connections and LegiScan returned 403, but FindLaw text current to 2025-01-01 contains the single-violation rule, which WS09 already lists as a gap. (3) Mistral PAYG default training status is not stated on the help pages read (COM-07). Not re-checked: the WhisperX VAD-model detail, and BYOK clauses for providers that WS09 itself lists as a gap (Deepgram, Speechmatics, Soniox, Gladia, Rev.ai, Groq, Azure, AWS, GCP, Alibaba). Hedging: the 'Not legal advice' banner and the s3.8 and s3.9 framing are present and adequate. No WS09 workstream files were edited, and no user or project details were sent to external services."
+}

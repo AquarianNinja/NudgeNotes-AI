@@ -1,0 +1,762 @@
+{
+  "workstream": "WS06",
+  "lens": "numerical-claims-and-benchmark-traceability",
+  "auditor": "WS10 audit agent (numbers lens)",
+  "audit_date": "2026-12-13",
+  "status": "COMPLETE",
+  "method": "Claims listed first, then each traced to the cited primary source via WebFetch / arXiv API / HF API. Random sample of 30 CSV rows drawn with Python random.seed(20261213).",
+  "claims_planned": [
+    "H01 Whisper large-v2 AMI IHM 16.9 / SDM1 36.4 / CHiME-6 25.5 / CallHome 17.6 / SWB 13.8 / LS-clean 2.7 (Whisper Table 2)",
+    "H02 wav2vec2 Large LS-clean 2.7 / CHiME-6 65.8 / AMI IHM 37.0 / SDM1 67.6 / CallHome 34.8 / SWB 28.3; 55.2% fewer errors",
+    "H03 Whisper long-form avg 11.0 greedy -> 10.0 with heuristics (Table 7)",
+    "H04 Whisper beats all 14 LibriSpeech models below 10 dB SNR pub noise",
+    "H05 NOTSOFAR-1 eval tcpWER best SC 22.2 / MC 10.8, baselines 41.4 / 28.3; ~51% relative",
+    "H06 USTC dev ablation 16.57 -> 9.87; Dev-set-2 14.265 MC / 22.989 SC",
+    "H07 CHiME-7/8 review: tcpWER-JER Pearson 0.93 / Spearman 0.89; summary PCC -0.51 / -0.50; best CHiME-6 tcpWER above 30%",
+    "H08 LibriCSS anechoic 4.9 vs replay 11.8 (0S); 0L 5.1/11.7; overlap 18.8/27.2/35.6/43.3; MVDR 8.4/21.7; 1ch mask 12.7/35.6; continuous 15.4/17.6/36.1/21.9/40.5",
+    "H09 Google mask-scalar paper: re-recorded 0 dB 60.7 -> 19.1 -> 17.5; babble 61.3 -> 31.9/28.5; AEC 58.0 -> 12.0; alpha 1.0 11.1 vs 10.6",
+    "H10 Parakeet-TDT-0.6B-v2 card: MUSAN avg 6.05 -> 11.88 (0 dB); AMI 11.16 / 14.38 / 25.43; LS-clean 1.69 -> 4.40; mu-law avg 6.32 (+4.1% rel), AMI 11.98",
+    "H11 Parakeet-TDT-0.6B-v3 card: 24 min full attention A100 80GB / 3 h local attention; MUSAN avg 6.34 / 11.66 / 19.88",
+    "H12 SRB Table 1: clean WER 5.9/6.0/8.0; NWERD env 4.2/4.4/3.1; spatial 11.8/15.3/4.5; avg 15.0/17.5/13.0; audio processing whisper-base 88.8 / large-v2 12.7 / canary 18.2; Canary Spanish 3.2 vs accented NWERD 699.9 (WERD 205%)",
+    "H13 Dissen packet loss FLEURS-fr large-v2 7.2/8.5/10.3/16.0/48.3; adaptation 15.5 at 50%, 7.6 at 0%; base 24.7 -> 48.6; PLC blind 15.4 vs 16.2; base 24.0 -> 20.4",
+    "H14 Chondhekar MetricGAN+: 40/40 configs; mean +7.83 pp; max +46.57; median +3.32; Whisper large-v3 8.82 -> 25.83; Parakeet 10.86 -> 16.79; Gemini 7.34 -> 12.32; Gaussian 16.19 -> 51.11; Gemini 11.2 -> 57.77; clean worsened 1.3-3.2 pp",
+    "H15 Huo polar projection: Whisper 6.44 / 5.57 / 6.46; wav2vec2 17.13 -> 10.20",
+    "H16 SAM-Audio: large-v3 Bengali 65.83 -> 77.35; base English 10.53 -> 21.66; PSNR 32.28 -> 35.99",
+    "H17 Open ASR Leaderboard paper: Canary-Qwen 5.63 / 11.2; Whisper large-v3 7.44 / 11.2; Parakeet-CTC-1.1B 7.40 / 12.9; ElevenLabs Scribe v2 long-form 7.32; 86 systems 12 datasets",
+    "H18 FireRedVAD FLEURS-VAD-102 F1 97.57/95.95/95.19/90.91/52.30; FA 2.69/9.41/15.47/44.03; WebRTC miss 64.15",
+    "H19 Silero wiki ROC-AUC 0.97/0.96/0.73/0.93/0.94; AliMeeting 0.96; AISHELL-4 acc 0.85; ESC-50 0.87; private noise WebRTC 0.15",
+    "H20 Hallucination: Zolkepli 61.9% of 42 clips / 2.4%; Aparin 86.88 -> 27.33, small 72.63 -> 14.11; Careless Whisper ~1% / 38%; Ginjala 4.64x; CAST 6.99 -> 5.36, -11% deletions; Calm-Whisper >80%; projection 31.31 -> 2.44",
+    "H21 WhisperX paper: AMI precision/recall 84.1/60.3 vs 78.9/52.1; SWB 93.2/65.4; TED-LIUM 10.5 vs 9.7; Kincaid46 5-dup 131 -> 75; IER 2.2 vs 3.2; VAD ablation 10.52/9.70/9.72",
+    "H22 Qwen3-ForcedAligner card AAS 42.9/129.8/133.2/161.1; Concat-300s 52.9/246.7/2708.4; human-labeled 32.4/101.2/141.3; noisy 41.8/89.5/53.3",
+    "H23 CHiME-9 MCoRec USTC dev 32.44 (ROVER 31.40); BUT dev 33.7, 16.2 abs better than baseline",
+    "H24 Krisp 46% / 70% WER reduction claims",
+    "H25 AssemblyAI 90% less ambient-noise transcription / 30% fewer hallucinations",
+    "H26 DNS-2022 personalized WAcc 2% worse than noisy",
+    "H27 Speaker reinforcement 23%/25%; Drude Opus 37.5% bitrate / 5.1% rel WER",
+    "H28 CAFE Whisper 0.538; German medical 29 models best <3%; MFA 36.5 ms vs 16.0 ms",
+    "H29 CHiME-8 NeMo baseline dev tcpWER CHiME-6 56.532 / NOTSOFAR 61.031 / DiPCo 75.79 / Mixer6 24.89 / macro 54.56",
+    "H30 Tool numbers: Silero <1 ms per chunk, v6 16%/11%; MarbleNet 91.5K params, ROC-AUC 96.25/92.27/97.11/94.44; GTCRN 48.2K, PESQ 2.87, DNSMOS SIG 3.20->3.00; TEN RTF 0.0086/0.0127; Denoiser RTF 1.2; SepFormer 13.7/12.7, 13.8 vs 14.3; GSS 1.3 h vs 20 h; Cobra RTF 0.037",
+    "H31 Platform numbers: Android 15 dataSync/mediaProcessing 6 h per 24 h; Windows process loopback build 20348; macOS 14.2 process taps; iOS 18.2 setPrefersEchoCancelledInput; Chrome intensive throttling 5 min / 30 s / once per minute; Apple call recording unavailable in EU + ~18 countries; Google Meet Media API shut down 2027-01-15; ~11 all-party US states"
+  ],
+  "random_sample_rows": [
+    "B-WS06-003",
+    "B-WS06-008",
+    "B-WS06-019",
+    "B-WS06-022",
+    "B-WS06-023",
+    "B-WS06-031",
+    "B-WS06-037",
+    "B-WS06-038",
+    "B-WS06-039",
+    "B-WS06-040",
+    "B-WS06-056",
+    "B-WS06-068",
+    "B-WS06-070",
+    "B-WS06-081",
+    "B-WS06-084",
+    "B-WS06-092",
+    "B-WS06-096",
+    "B-WS06-302",
+    "B-WS06-305",
+    "B-WS06-309",
+    "B-WS06-312",
+    "B-WS06-314",
+    "B-WS06-315",
+    "B-WS06-317",
+    "B-WS06-318",
+    "B-WS06-326",
+    "B-WS06-328",
+    "B-WS06-329",
+    "B-WS06-330",
+    "B-WS06-333"
+  ],
+  "results": [
+    {
+      "id": "R01",
+      "claim": "Whisper large-v2 AMI IHM 16.9, AMI SDM1 36.4, CHiME-6 25.5, CallHome 17.6, Switchboard 13.8, LibriSpeech test-clean 2.7 (B-WS06-028/030/032/034/036/038)",
+      "status": "confirmed-with-caveat",
+      "evidence": "Whisper paper Table 2 (and identical greedy-decoding Table 8 row for large-v2). Caveat: Table 2 values are greedy decoding; with beam search + temperature fallback (Table 9) large-v2 scores LS-clean 2.5, CallHome 16.4, SWB 13.6, CHiME6 24.9, AMI-IHM 17.4, AMI-SDM1 39.9. CHiME-6 uses the participants' binaural recordings (*_P??.wav), not far-field arrays.",
+      "url": "https://ar5iv.labs.arxiv.org/html/2212.04356",
+      "numbers_checked": 6,
+      "numbers_confirmed": 5,
+      "count_note": "25.5 condition mislabelled (F02); greedy decoding not stated (F12)"
+    },
+    {
+      "id": "R02",
+      "claim": "wav2vec 2.0 Large (no LM): LS-clean 2.7, CHiME-6 65.8, AMI IHM 37.0, AMI SDM1 67.6, CallHome 34.8, SWB 28.3; Whisper makes 55.2% fewer errors on average",
+      "status": "values confirmed; model_id wrong",
+      "evidence": "Table 2 values and 55.2% confirmed. Table 8 maps exactly this row (2.7/6.2/10.5/7.7/34.8/28.3/29.9/24.5/35.6/65.8/37.0/67.6/17.9/14.6) to wav2vec2-large-960h, NOT wav2vec2-large-960h-lv60-self (which scores LS-clean 1.8, CHiME6 56.3, AMI-IHM 30.8, AMI-SDM1 57.0).",
+      "url": "https://ar5iv.labs.arxiv.org/html/2212.04356",
+      "numbers_checked": 7,
+      "numbers_confirmed": 1,
+      "count_note": "six values carry the wrong model_id (F01); 55.2% confirmed"
+    },
+    {
+      "id": "R03",
+      "claim": "Whisper long-form average 11.0 greedy -> 10.0 with heuristics (B-WS06-039/040)",
+      "status": "confirmed",
+      "evidence": "Table 7: 'Greedy decoding only ... Average 11.0'; '+ Initial timestamp constraint ... 10.0' (10.0 already reached at '+ Previous text conditioning').",
+      "url": "https://ar5iv.labs.arxiv.org/html/2212.04356",
+      "numbers_checked": 2,
+      "numbers_confirmed": 2
+    },
+    {
+      "id": "R04",
+      "claim": "Whisper beats all 14 LibriSpeech-trained models below 10 dB SNR pub noise",
+      "status": "confirmed-with-caveat",
+      "evidence": "Sec 3.7: 14 models, 'twelve are pre-trained and/or fine-tuned on LibriSpeech, and the other two are NVIDIA STT models trained on a mixture dataset'; 'performing worse than the Whisper model under additive pub noise of SNR below 10 dB'. Measured on LibriSpeech test-clean with added noise.",
+      "url": "https://ar5iv.labs.arxiv.org/html/2212.04356",
+      "numbers_checked": 2,
+      "numbers_confirmed": 2
+    },
+    {
+      "id": "R05",
+      "claim": "Whisper failure modes 'repeat loops' and 'complete hallucination'",
+      "status": "confirmed",
+      "evidence": "Sec 6 text quotes both phrases.",
+      "url": "https://ar5iv.labs.arxiv.org/html/2212.04356",
+      "numbers_checked": 0,
+      "numbers_confirmed": 0,
+      "count_note": "phrases only"
+    },
+    {
+      "id": "R06",
+      "claim": "All 48 cited arXiv identifiers exist and match title/authors",
+      "status": "confirmed (one title mismatch)",
+      "evidence": "arXiv API id_list queries returned all IDs incl. 2609.32560, 2611.31055, 2606.07473, 2609.04561, 2607.11157, 2603.04710, 2610.17782. S-WS06-025 title in sources CSV differs from arXiv title.",
+      "url": "https://export.arxiv.org/api/query?id_list=2609.32560,2611.31055,2106.07994",
+      "numbers_checked": 0,
+      "numbers_confirmed": 0,
+      "count_note": "identity check of 48 arXiv IDs, not numeric"
+    },
+    {
+      "id": "R07",
+      "claim": "NOTSOFAR-1 eval tcpWER: best SC 22.2, best MC 10.8 (USTC); baselines SC 41.4, MC 28.3; MC ~51% relative better (B-WS06-052..055)",
+      "status": "confirmed",
+      "evidence": "Summary paper Tables 2 and 3; text: 'relative improvement of 51% in terms of ... tcpWER'. Table 6 SC/MC label swap also confirmed (C5).",
+      "url": "https://arxiv.org/html/2501.17304v2",
+      "numbers_checked": 5,
+      "numbers_confirmed": 5
+    },
+    {
+      "id": "R08",
+      "claim": "NOTSOFAR-1: 'Transient noise and laughter have the most significant impact'; 315 meetings / 30 rooms; eval 170 meetings",
+      "status": "confirmed",
+      "evidence": "Quoted verbatim in Sec 7.1; Table 1 lists 110/35/170 meetings.",
+      "url": "https://arxiv.org/html/2501.17304v2",
+      "numbers_checked": 3,
+      "numbers_confirmed": 3
+    },
+    {
+      "id": "R09",
+      "claim": "USTC ASR adaptation ablation 16.57 -> 9.87 tcpWER (~40% relative) on NOTSOFAR dev (B-WS06-056/057)",
+      "status": "confirmed-with-caveat",
+      "evidence": "USTC paper Table 8: 'TcpWER comparisons of Whisper large v3 models with different training data sets on Dev-set-2 (Oracle GSS using RTTM label)'; anomalous session MTG-30522 removed. Values are oracle-diarization ablations, not system tcpWER; CSV omits the oracle condition.",
+      "url": "https://arxiv.org/html/2409.02041v2",
+      "numbers_checked": 3,
+      "numbers_confirmed": 0,
+      "count_note": "oracle-GSS condition missing (F05)"
+    },
+    {
+      "id": "R10",
+      "claim": "USTC Dev-set-2 tcpWER 14.265% MC / 22.989% SC (B-WS06-069)",
+      "status": "confirmed",
+      "evidence": "Abstract quoted verbatim.",
+      "url": "https://arxiv.org/abs/2409.02041v2",
+      "numbers_checked": 2,
+      "numbers_confirmed": 2
+    },
+    {
+      "id": "R11",
+      "claim": "CHiME-7/8 review: tcpWER vs JER PCC 0.93 / SRC 0.89; G-Eval overall vs tcpWER PCC -0.51 / SRC -0.5; CHiME-6 tcpWER 'remains above 30%'; Mixer 6 ~10 dB gap; CHiME-6 DER varies >10% between mics; NTT small RTF 2.46; systems optimized for CHiME-6 worse on Mixer 6",
+      "status": "confirmed-with-caveat",
+      "evidence": "All phrases/values found. Caveat for B-WS06-058: correlation is over the top system per team, macro-averaged across the C7DASR core scenarios (CHiME-6, DiPCo, Mixer 6), not 'all scenarios'.",
+      "url": "https://arxiv.org/html/2507.18161v2",
+      "numbers_checked": 8,
+      "numbers_confirmed": 6,
+      "count_note": "0.93/0.89 scope imprecise (F17)"
+    },
+    {
+      "id": "R12",
+      "claim": "LibriCSS utterance-wise WER: anechoic 4.9 (0S)/5.1 (0L); replay no-sep 11.8/11.7/18.8/27.2/35.6/43.3; 1-ch mask 12.7 (0S), 35.6 (40%); 7-ch MVDR 8.4 (0S), 21.7 (40%); continuous no-sep 15.4 (0S), 40.5 (40%); 7-ch CSS 21.9 (40%); 1-ch CSS 17.6 (0S), 36.1 (40%); 33-409 cm (B-WS06-071..080)",
+      "status": "confirmed",
+      "evidence": "Tables 1, 2 and 3 of LibriCSS paper; ASR is a Kaldi/PyKaldi2 BLSTM hybrid trained on LibriSpeech 960 h. 2.4x (11.8/4.9) and 3.7x (43.3/11.8) arithmetic correct.",
+      "url": "https://ar5iv.labs.arxiv.org/html/2001.11482",
+      "numbers_checked": 19,
+      "numbers_confirmed": 19
+    },
+    {
+      "id": "R13",
+      "claim": "Google mask-scalar paper: Rerecorded v1 0 dB 60.7 -> Cleanformer 19.1 -> MSP 17.5; Rerecorded v2 babble 61.3 -> 31.9 / 28.5; AEC SER 0 dB 58.0 -> 12.0; alpha=1.0 11.1 vs 10.6 at alpha 0.5/0.75 (B-WS06-095..099)",
+      "status": "values confirmed; condition mislabelled",
+      "evidence": "Tables 1-3 values match. But Rerecorded v1 = 'recording speech and noise separately in a room using a 3-mic array, and mixed at 0 dB and 6 dB SNR; we use pink noise'. The 60.7 is driven by 0 dB pink noise; the no-added-noise re-recorded condition (Rerecorded v2 Reverb) scores only 6.4 WER for the same model.",
+      "url": "https://ar5iv.labs.arxiv.org/html/2204.12092",
+      "numbers_checked": 12,
+      "numbers_confirmed": 9,
+      "count_note": "60.7/19.1/17.5 condition (F04)"
+    },
+    {
+      "id": "R14",
+      "claim": "Parakeet-TDT-0.6B-v2 card: MUSAN avg 6.05 -> 6.95 (10 dB) -> 11.88 (0 dB); AMI 11.16 -> 14.38 -> 25.43; LS-clean 1.69 -> 4.40; mu-law 8 kHz avg 6.32, AMI 11.98, relative change -4.10% (B-WS06-088..092)",
+      "status": "confirmed-with-caveat",
+      "evidence": "Card tables match. Caveat: card states relative change -4.10% but (6.32-6.05)/6.05 = +4.5% from the printed averages; derived pp/relative figures in report (+14.3 pp/+128%, +2.7 pp/+160%, +5.8 pp/+96%) recompute correctly.",
+      "url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2/raw/main/README.md",
+      "numbers_checked": 11,
+      "numbers_confirmed": 10,
+      "count_note": "+4.1% rel slip (F11)"
+    },
+    {
+      "id": "R15",
+      "claim": "Parakeet-TDT-0.6B-v3: up to 24 min full attention (A100 80GB) or 3 h local attention; MUSAN avg 6.34 / 11.66 (0 dB) / 19.88 (-5 dB) (B-WS06-093/094)",
+      "status": "confirmed",
+      "evidence": "Card lines: 'up to 24 minutes long with full attention (on A100 80GB) or up to 3 hours with local attention'; SNR table.",
+      "url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3/raw/main/README.md",
+      "numbers_checked": 5,
+      "numbers_confirmed": 5
+    },
+    {
+      "id": "R16",
+      "claim": "SRB Table 1: clean WER prkt-rnnt-1.1b 5.9, cnry-1b 6.0, wsp-lg 8.0; NWERD env 4.2/4.4/3.1; spatial 11.8/15.3/4.5; AVG 15.0/17.5/13.0; audio proc wsp-bs 88.8, wsp-lg 12.7, cnry 18.2; ES cnry-1b clean 3.2, accent 699.9 (WERD 205) (B-WS06-001..016)",
+      "status": "confirmed",
+      "evidence": "Table 1 row values match; Table 5 maps wsp-lg to whisper-large-v2 and cnry-1b to canary-1b; text 'NWERD of 700% (WERD=205%)'.",
+      "url": "https://arxiv.org/html/2403.07937v3",
+      "numbers_checked": 18,
+      "numbers_confirmed": 18
+    },
+    {
+      "id": "R17",
+      "claim": "Dissen packet loss (FLEURS-fr): large-v2 7.2/8.5/10.3/16.0/48.3 at 0/10/20/30/50%; adapted 7.6 (0%) and 15.5 (50%); base 24.7 -> 48.6 (20%); PLC blind set large-v2 15.4 vs tPLCnet 16.2; base 24.0 -> 20.4 (B-WS06-041..051)",
+      "status": "confirmed",
+      "evidence": "Tables 1 and 2; frame zeroing method confirmed in Sec 3.1. +18%/+43% relative arithmetic correct.",
+      "url": "https://arxiv.org/html/2406.18928v1",
+      "numbers_checked": 13,
+      "numbers_confirmed": 13
+    },
+    {
+      "id": "R18",
+      "claim": "Chondhekar MetricGAN+: 40/40 configs worse; mean +7.83, median +3.32, max +46.57, min +1.11; Whisper large-v3 8.82 -> 25.83; Parakeet-TDT-1.1B 10.86 -> 16.79; Gemini 7.34 -> 12.32; Gaussian 0.017 Whisper 16.19 -> 51.11, Gemini 11.2 -> 57.77; clean penalty 1.32-3.19 (B-WS06-017..026)",
+      "status": "confirmed-with-caveat",
+      "evidence": "Table 1 and Sec 4.3 text match; models confirmed (HF whisper-large-v3, nvidia/parakeet-tdt-1.1b, Gemini Flash 2.0). Caveat: authors are all EkaCare (Orbi Health) staff, the dataset is mock consultations by EkaCare employees and the paper promotes EkaCare's Parrotlet-a; it is a non-peer-reviewed vendor technical report.",
+      "url": "https://arxiv.org/html/2512.17562v1",
+      "numbers_checked": 16,
+      "numbers_confirmed": 16,
+      "count_note": "values confirmed; source caveat F10"
+    },
+    {
+      "id": "R19",
+      "claim": "H15 Huo et al. polar projection: Whisper 6.44 / 5.57 / 6.46; wav2vec2 17.13 -> 10.20 (FRCRN enhancer)",
+      "status": "confirmed",
+      "numbers_checked": 5,
+      "numbers_confirmed": 5,
+      "evidence": "Values in arXiv abstract match.",
+      "url": "https://arxiv.org/abs/2607.11157"
+    },
+    {
+      "id": "R20",
+      "claim": "H16 SAM-Audio separation: large-v3 Bengali 65.83 -> 77.35; whisper-base English 10.53 -> 21.66; PSNR 32.28 -> 35.99 (B-WS06-068)",
+      "status": "confirmed",
+      "numbers_checked": 6,
+      "numbers_confirmed": 6,
+      "evidence": "Values in abstract match; B-WS06-068 (random sample) confirmed.",
+      "url": "https://arxiv.org/abs/2603.04710"
+    },
+    {
+      "id": "R21",
+      "claim": "H17 Open ASR Leaderboard v4: Canary-Qwen 5.63 short / 11.2 long; Whisper large-v3 7.44 / 11.2; Parakeet-CTC-1.1B 7.40 / 12.9; ElevenLabs Scribe v2 long-form 7.32; 86 systems, 12 datasets; plus the rank claim 'best short-form model'",
+      "status": "confirmed-with-caveat",
+      "numbers_checked": 10,
+      "numbers_confirmed": 9,
+      "evidence": "All values in Tables 3 and 5 match. Rank claim wrong: Table 3 has Cohere Labs Transcribe 5.42, Zoom Scribe v1 5.47 and IBM Granite Speech 4.0 1B 5.52 ahead of Canary-Qwen 5.63 (see F03).",
+      "url": "https://arxiv.org/html/2510.06961v4"
+    },
+    {
+      "id": "R22",
+      "claim": "H18 FireRedVAD README FLEURS-VAD-102: F1 97.57/95.95/95.19/90.91/52.30; FA 2.69/9.41/15.47/44.03/2.83; miss 3.62/3.95/2.95/0.42/64.15; AUC 99.60/97.99/97.81; 9,443 files; 588,417/567,937/588,931 params, 2.2 MB",
+      "status": "confirmed",
+      "numbers_checked": 23,
+      "numbers_confirmed": 23,
+      "evidence": "All values match the README tables (vendor self-evaluation; tier C correctly assigned). Random rows B-WS06-312/314/315/317/318 confirmed.",
+      "url": "https://raw.githubusercontent.com/FireRedTeam/FireRedVAD/main/README.md"
+    },
+    {
+      "id": "R23",
+      "claim": "H19 Silero Quality-Metrics wiki values B-WS06-300..309 (ROC-AUC 0.97/0.96/0.73/0.93/0.94; AliMeeting 0.96; AISHELL-4 0.85; ESC-50 0.87; private-noise WebRTC 0.15)",
+      "status": "confirmed",
+      "numbers_checked": 10,
+      "numbers_confirmed": 10,
+      "evidence": "Wiki page (edited 26 Mar 2026) matches every row; random rows B-WS06-302/305/309 confirmed.",
+      "url": "https://github.com/snakers4/silero-vad/wiki/Quality-Metrics"
+    },
+    {
+      "id": "R24",
+      "claim": "H20 hallucination numbers: Zolkepli 61.9% of 42 clips -> 2.4%; Aparin 86.88 -> 27.33, small 72.63 -> 14.11; Careless Whisper ~1% / 38%; Ginjala 4.64x; CAST 6.99 -> 5.36, -11% deletions; Calm-Whisper 3/20 heads, >75%, >80%, <0.1% WER; projection 31.31 -> 2.44 / 3.74",
+      "status": "confirmed-with-caveat",
+      "numbers_checked": 20,
+      "numbers_confirmed": 17,
+      "evidence": "All values match abstracts (Zolkepli arXiv 2609.32560; Aparin 2606.07473; Careless Whisper 2402.08021; Ginjala 2604.21276; Calm-Whisper 2505.12969; Abbasihafshejani 2609.04561; CAST 2611.31055). CAST dataset mislabelled and gain attributed to VAD alone (F09).",
+      "url": "https://arxiv.org/abs/2611.31055"
+    },
+    {
+      "id": "R25",
+      "claim": "H21 WhisperX paper: AMI precision/recall 84.1/60.3 vs 78.9/52.1; SWB 93.2/65.4; TED-LIUM 10.5 vs 9.7; Kincaid46 5-gram dups 131 -> 75; IER 2.2 vs 3.2; VAD ablation 10.52/9.70/9.72",
+      "status": "confirmed",
+      "numbers_checked": 15,
+      "numbers_confirmed": 15,
+      "evidence": "Tables 1-3 match B-WS06-326..332; random rows 326/328/329/330 confirmed.",
+      "url": "https://arxiv.org/html/2303.00747v2"
+    },
+    {
+      "id": "R26",
+      "claim": "H22 Qwen3-ForcedAligner card AAS: raw 42.9 vs NFA 129.8 / WhisperX 133.2 / Monotonic 161.1 (zh); Concat-300s 52.9 / 246.7 / 2708.4; human-labelled 32.4 / 101.2 / 141.3; noisy 41.8 / 89.5 / 53.3; 0.9B params; 11 languages; 5 min",
+      "status": "confirmed-with-caveat",
+      "numbers_checked": 16,
+      "numbers_confirmed": 7,
+      "evidence": "Values match the card, but averages cover different language/subset sets per system (F08) and a third-party result in already-cited S-WS06-048 contradicts the long-form claim (F07). HF API: 917,728,896 params, created 2026-01-28, apache-2.0.",
+      "url": "https://huggingface.co/Qwen/Qwen3-ForcedAligner-0.6B"
+    },
+    {
+      "id": "R27",
+      "claim": "H23 CHiME-9 MCoRec: USTC dev 32.44 (ROVER 31.40); BUT dev 33.7, 16.2 absolute better than baseline",
+      "status": "confirmed",
+      "numbers_checked": 4,
+      "numbers_confirmed": 4,
+      "evidence": "USTC (arXiv 2603.01415) and BUT (arXiv 2604.27436) abstracts match.",
+      "url": "https://arxiv.org/abs/2603.01415"
+    },
+    {
+      "id": "R28",
+      "claim": "H24 Krisp: WER -46% on average, -70% under background speech; benchmark baseline/data undisclosed and page not rendered",
+      "status": "confirmed-with-caveat",
+      "numbers_checked": 3,
+      "numbers_confirmed": 2,
+      "evidence": "46% / 70% still on the developers page. The benchmark page now renders (Voice Isolation 2.5, last run September 2026; 265 recordings; 11 STT configurations; 23.2% -> 6.2%) and the dataset is public (F06).",
+      "url": "https://krisp.ai/benchmarks/voice-isolation-benchmark/"
+    },
+    {
+      "id": "R29",
+      "claim": "H25 AssemblyAI: 30% fewer hallucinations on speech, 90% less ambient-noise transcription vs Whisper",
+      "status": "confirmed-with-caveat",
+      "numbers_checked": 2,
+      "numbers_confirmed": 1,
+      "evidence": "Both figures in abstract; the system is the research version behind Universal-1 and the comparator is Whisper large-v3 (F14).",
+      "url": "https://arxiv.org/abs/2404.09841"
+    },
+    {
+      "id": "R30",
+      "claim": "H26 DNS-2022: 'no team actually improves SIG and WAcc is 2% worse than noisy' as evidence that personalized suppression removes legitimate speakers",
+      "status": "confirmed-with-caveat",
+      "numbers_checked": 1,
+      "numbers_confirmed": 0,
+      "evidence": "Quote verbatim; it measures target-speech distortion, not removal of other talkers (F18).",
+      "url": "https://arxiv.org/abs/2202.13288"
+    },
+    {
+      "id": "R31",
+      "claim": "H27 speaker reinforcement 23% / 25%; Drude Opus 37.5% bitrate or 5.1% relative WER (7 channels)",
+      "status": "confirmed",
+      "numbers_checked": 4,
+      "numbers_confirmed": 4,
+      "evidence": "Abstracts match; S-WS06-025 title wrong (F16).",
+      "url": "https://arxiv.org/abs/2106.07994"
+    },
+    {
+      "id": "R32",
+      "claim": "H28 CAFE Whisper WER 0.538; German medical 29 models, best <3%; MFA 36.5 ms vs 16.0 ms (landline)",
+      "status": "confirmed-with-caveat",
+      "numbers_checked": 5,
+      "numbers_confirmed": 4,
+      "evidence": "All values in abstracts; CAFE 0.538 is the improved pipeline result, not out-of-the-box Whisper (F15).",
+      "url": "https://arxiv.org/abs/2411.13424"
+    },
+    {
+      "id": "R33",
+      "claim": "H29 CHiME-8 NeMo baseline dev tcpWER: CHiME-6 56.532, NOTSOFAR 61.031, DiPCo 75.79, Mixer 6 24.89, macro 54.56",
+      "status": "confirmed",
+      "numbers_checked": 5,
+      "numbers_confirmed": 5,
+      "evidence": "CHiME-8 Task 1 baseline page: 0.56532 / 0.61031 / 0.757875 / 0.248878, macro 0.545596.",
+      "url": "https://www.chimechallenge.org/challenges/chime8/task1/baseline"
+    },
+    {
+      "id": "R34",
+      "claim": "H30 tool numbers: Silero <1 ms per 30+ ms chunk, ~2 MB JIT, v6 16%/11%; MarbleNet 91.5K params, 7 ROC-AUCs; GTCRN 48.2K (paper 23.7K), 33.0 MMACs/s, PESQ 2.87/2.81/2.29, DNSMOS SIG 3.20 -> 3.00, OVRL 2.70, RTF 0.07 (i5-12400); Denoiser RTF 1.2/0.8/0.6/1.0; TEN RTF 0.0086/0.0127 (Xeon Gold 6348); SepFormer 13.7/12.7, 13.8 vs 14.3, PESQ 2.20; GSS 1.3 h vs 20 h, ~160 s; Cobra RTF 0.037 / 0.0002",
+      "status": "confirmed",
+      "numbers_checked": 38,
+      "numbers_confirmed": 38,
+      "evidence": "Each value found in its README/model card. Hardware stated where the source states it; no RTF figure is presented as live latency.",
+      "url": "https://github.com/Xiaobin-Rong/gtcrn"
+    },
+    {
+      "id": "R35",
+      "claim": "H31 platform numbers: Android 15 dataSync/mediaProcessing 6 h per 24 h; Windows process loopback build 20348; NSAudioCaptureUsageDescription macOS 14.2; setPrefersEchoCancelledInput iOS 18.2; Chrome intensive throttling >5 min hidden / 30 s silent / once per minute; Apple call recording unavailable in EU + listed countries; Meet Media API endpoints shut down 2027-01-15; ~11 all-party US states",
+      "status": "confirmed",
+      "numbers_checked": 10,
+      "numbers_confirmed": 10,
+      "evidence": "All values on the official pages. Missing qualifiers: Android limit applies to apps targeting API 35; Chrome also requires chain count >= 5 (F20).",
+      "url": "https://developer.android.com/about/versions/15/behavior-changes-15"
+    },
+    {
+      "id": "R36",
+      "claim": "Versions and release dates in models.json / report: silero-vad 6.3 (2026-11-23); whisperx 3.8.6 (2026-05-25) + 3.8.7rc1; pyannote.audio 4.2.0 (2026-12-03); deepfilternet 0.5.6 (2023-08-31); ctc-forced-aligner 1.0.2 (2025-02-09); Qwen3-FA 0.9B params, 2026-01",
+      "status": "confirmed",
+      "numbers_checked": 13,
+      "numbers_confirmed": 13,
+      "evidence": "PyPI JSON API upload times match (whisperx 3.8.7rc1 uploaded 2026-06-26); HF API for Qwen.",
+      "url": "https://pypi.org/pypi/pyannote.audio/json"
+    },
+    {
+      "id": "R37",
+      "claim": "Report header counts (156 benchmark rows, 195 sources, 34 models) and referential integrity",
+      "status": "confirmed-with-caveat",
+      "numbers_checked": 5,
+      "numbers_confirmed": 4,
+      "evidence": "Counts match; every source_id and every S-/B- reference resolves; no duplicate IDs. One row-vs-source tier mismatch: B-WS06-341 tier C vs S-WS06-348 tier B (F19).",
+      "url": ""
+    },
+    {
+      "id": "R38",
+      "claim": "S-WS06-032 Open ASR private-data blog: ~8.8 h scripted + ~26.8 h conversational; private data excluded from default average; Rank delta in UI",
+      "status": "confirmed-with-caveat",
+      "numbers_checked": 4,
+      "numbers_confirmed": 2,
+      "evidence": "Default exclusion and 'Rank Δ' column confirmed; hour totals wrong (F13).",
+      "url": "https://huggingface.co/blog/open-asr-leaderboard-private-data"
+    },
+    {
+      "id": "R39",
+      "claim": "Random sample of 30 benchmark rows (seed 20261213): all 17 fields traced to the cited source",
+      "status": "confirmed-with-caveat",
+      "numbers_checked": 30,
+      "numbers_confirmed": 23,
+      "evidence": "All 30 values are at the cited source. Field-level problems on 7 rows: B-WS06-031 and 037 model_id (F01); 056 oracle-GSS condition missing (F05); 070 placeholder model_id (F14); 081 'best short-form' note (F03); 092 relative-change slip (F11); 096 pink-noise condition missing (F04). Confirmed clean: 003, 008, 019, 022, 023, 038, 039, 040, 068, 084, 302, 305, 309, 312, 314, 315, 317, 318, 326, 328, 329, 330, 333 (333 value correct; averaging caveat F08 applies). These rows overlap the headline groups, so they are not added again to the totals.",
+      "url": ""
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "WS06-N-01",
+      "severity": "critical",
+      "location": "data/partials/WS06-benchmarks.csv B-WS06-027, 029, 031, 033, 035, 037 (model_id, model_revision); report §3.1.2 'Whisper paper Table 2' row",
+      "claim": "The 'wav2vec 2.0 Large (no LM)' row of Whisper Table 2 (LS test-clean 2.7, CHiME-6 65.8, AMI IHM 37.0, AMI SDM1 67.6, CallHome 34.8, Switchboard 28.3) is facebook/wav2vec2-large-960h-lv60-self",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "Whisper paper Appendix D Table 8 (greedy) lists both checkpoints. The row 2.7 / 6.2 / 10.5 / 7.7 / 34.8 / 28.3 / 29.9 / 24.5 / 35.6 / 65.8 / 37.0 / 67.6 / 17.9 / 14.6 is 'wav2vec2-large-960h'. 'wav2vec2-large-960h-lv60-self' scores 1.8 LS-clean, 29.1 CallHome, 22.2 Switchboard, 56.3 CHiME-6, 30.8 AMI-IHM and 57.0 AMI-SDM1. The CSV marks the mapping 'Not Independently Verified'. The values are right; the model identity is wrong.",
+      "evidence_url": "https://ar5iv.labs.arxiv.org/html/2212.04356",
+      "proposed_correction": "Set model_id to facebook/wav2vec2-large-960h in the six rows. Set model_revision to 'HF checkpoint as of Sept 2022 (transformers 4.21.0); Whisper Table 2 = Table 8, greedy'. Keep the values."
+    },
+    {
+      "finding_id": "WS06-N-02",
+      "severity": "important",
+      "location": "CSV B-WS06-029/030 (condition 'far-field dinner party', subset 'eval (as used in Whisper paper)'); report §3.1.1 'Far-field / conference-room acoustics' row",
+      "claim": "Whisper CHiME-6 WER (large-v2 25.5, wav2vec2 65.8) is far-field evidence and sits beside the CHiME-7/8 'best CHiME-6 tcpWER above 30%'",
+      "issue_type": "misleading-comparison",
+      "verdict": "corrected",
+      "evidence": "Whisper Appendix A.1: 'We then used the binaural recordings (*_P??.wav) and the corresponding transcripts.' CHiME-6 Track 1 data page: binaural files are 'recordings made by the binaural microphones worn by each participant' (e.g. S02_P05.wav); the arrays are the *_U??.CH?.wav files. So these are worn near-field mics with cross-talk, not far-field. The paper names no split, and the challenge says eval-set binaural audio 'shall not be used for ... recognition', so 'eval' is unsupported. The CHiME-7/8 figure is array-based tcpWER with diarization, a different mic setup and metric.",
+      "evidence_url": "https://www.chimechallenge.org/challenges/chime6/track1_data",
+      "proposed_correction": "Set condition to 'worn binaural mics (near-field, cross-talk); oracle utterance segmentation; greedy decoding' and subset to 'split not stated'. Remove CHiME-6 25.5 from the far-field cell. Keep AMI IHM 16.9 vs SDM1 36.4 as the like-for-like far-field evidence."
+    },
+    {
+      "finding_id": "WS06-N-03",
+      "severity": "important",
+      "location": "report §3.1.2 'Open ASR Leaderboard paper (S-WS06-030)' row; §3.1.1 'Multi-hour recordings' row; CSV B-WS06-081 notes",
+      "claim": "The best short-form model (Canary-Qwen-2.5B, 5.63) ties Whisper large-v3 on long-form (11.2)",
+      "issue_type": "incorrect",
+      "verdict": "refuted",
+      "evidence": "Open ASR paper v4 Table 3 (short-form English): Cohere Labs Transcribe 5.42, Zoom Scribe v1 5.47, IBM Granite Speech 4.0 1B 5.52, then Canary Qwen 2.5B 5.63 (4th). Table 5 (long-form): ElevenLabs Scribe v2 7.32, AssemblyAI Universal 3 Pro 8.34, Speechmatics Enhanced 8.80, RevAI Fusion 9.54, Cohere Labs Transcribe 9.73 (best open), Parakeet TDT 0.6B v3 10.7, Whisper large-v3 turbo 11.0, Canary-Qwen 11.2, Whisper large-v3 11.2. The true short-form leader is also the best open long-form model, so the 'short-form rank does not predict long-form' point is weaker than stated. It still holds for Canary-Qwen and for ElevenLabs (5.83 short-form, 1st long-form). Values 5.63 / 11.2 / 7.44 / 7.40 / 12.9 / 7.32 are correct.",
+      "evidence_url": "https://arxiv.org/html/2510.06961v4",
+      "proposed_correction": "Reword to: 'Canary-Qwen-2.5B (4th on short-form, 5.63) ties Whisper large-v3 on long-form (11.2). The short-form leader, Cohere Labs Transcribe (5.42), is the best open long-form model (9.73) but trails four closed systems.' Fix the B-WS06-081 note. Add that the short-form and long-form averages use different datasets."
+    },
+    {
+      "finding_id": "WS06-N-04",
+      "severity": "important",
+      "location": "report §3.1.1 'Phone-speaker playback' row; §3.2.2 'Multi-channel spatial processing' row; C1; CSV B-WS06-095/096",
+      "claim": "Google re-recorded set at 0 dB: 60.7 WER without a front-end, used as evidence of loudspeaker-playback degradation (and 60.7 -> 19.1 as a playback enhancement gain)",
+      "issue_type": "misleading-comparison",
+      "verdict": "corrected",
+      "evidence": "Narayanan et al. §3: 'Rerecorded v1, constructed by recording speech and noise separately in a room using a 3-mic array, and mixed at 0 dB and 6 dB SNR; we use pink noise, which is different from the noise types seen in training.' Table 1 baseline: v1 pink 0 dB 60.7 and 6 dB 28.4. Rerecorded v2 'Reverb' (re-recorded, no added noise) scores 6.4, against 7.2 for simulated LibriSpeech reverb. So 60.7 measures 0 dB pink-noise mixing. Re-recording alone barely affected this model.",
+      "evidence_url": "https://ar5iv.labs.arxiv.org/html/2204.12092",
+      "proposed_correction": "Set the B-WS06-095/096 condition to 'speech and pink noise recorded separately on a 3-mic array, mixed at 0 dB SNR'. In the playback row, cite the v2 Reverb baseline (6.4 WER, re-recorded with no added noise) instead of 60.7. Move 60.7 -> 19.1 -> 17.5 to the noise / multichannel-front-end evidence."
+    },
+    {
+      "finding_id": "WS06-N-05",
+      "severity": "important",
+      "location": "report §3.2.5 accuracy evidence and §4 (no contradiction recorded); CSV B-WS06-333/334; models.json qwen/qwen3-forcedaligner-0.6b strengths ('Stable on 300 s audio (52.9 ms)') and weaknesses ('Vendor-only evaluation')",
+      "claim": "Qwen3-ForcedAligner is stable on 300 s audio (AAS 52.9 ms) and has only vendor evaluation",
+      "issue_type": "unsupported",
+      "verdict": "corrected",
+      "evidence": "The card values are correct. But the already-cited S-WS06-048 (Zolkepli et al., arXiv 2610.17782v3) says in its abstract: 'Qwen3-ForcedAligner, which also reads five minutes in one pass, scores 990.1 ms on the same recordings.' This is word-boundary error against human boundaries on five-minute recordings. The authors' own aligner scores 14.6 ms. The metric and test set differ from Qwen's AAS on MFA-labelled concatenations, and the authors build a rival aligner. It is still a third-party result about 19x worse than the vendor's 52.9 ms, and WS06 does not record it.",
+      "evidence_url": "https://arxiv.org/abs/2610.17782",
+      "proposed_correction": "Add a §4 contradiction: vendor AAS 52.9 ms (300 s MFA-labelled concatenations) vs third-party 990.1 ms word-boundary error (real five-minute recordings). Replace 'Vendor-only evaluation' with a note on this result. Qualify 'Stable on 300 s audio' as vendor-only. Until §3.6 tests it, align Qwen3-FA on shorter VAD segments, not full 5-minute calls."
+    },
+    {
+      "finding_id": "WS06-N-06",
+      "severity": "important",
+      "location": "CSV B-WS06-333/334/335; report §3.2.5 ('Qwen3-ForcedAligner 52.9 ms vs NFA 246.7 ms vs WhisperX 2708 ms on 300 s concatenations'); models.json m-bain/whisperx weakness ('Large drift on 300 s ... AAS 2708 ms') and qwen strength ('42.9 vs NFA 129.8 and WhisperX 133.2')",
+      "claim": "Like-for-like AAS averages: Raw 42.9 / 129.8 / 133.2; Concat-300s 52.9 / 246.7 / 2708.4; human-labelled 32.4 / 101.2 / 141.3",
+      "issue_type": "misleading-comparison",
+      "verdict": "corrected",
+      "evidence": "In the Qwen card each system is averaged over a different set. Concat-300s: Qwen 11 subsets (10 languages + Cross-lingual), NFA 7 languages, WhisperX 5 (en/fr/de/it/es). WhisperX's 2708.4 comes from Italian 5719.4, Spanish 4549.9, French 2052.2 and German 993.4. In English WhisperX scores 227.2 ms, the same as NFA (226.7); Qwen scores 58.6. Raw: NFA averages 7 languages, WhisperX 5. In English WhisperX (92.1) beats NFA (107.5), the reverse of the averaged order; Qwen scores 37.5. Human-labelled: Qwen's 32.4 includes Concat-Cross-lingual 42.5, while NFA and Monotonic average 4 subsets. Over those 4, Qwen scores 29.9.",
+      "evidence_url": "https://huggingface.co/Qwen/Qwen3-ForcedAligner-0.6B",
+      "proposed_correction": "Quote per-language figures, at least English: Concat-300s Qwen 58.6 / NFA 226.7 / WhisperX 227.2 ms; Raw Qwen 37.5 / WhisperX 92.1 / NFA 107.5 ms. Note in B-WS06-333/334/335 that the averages cover different subsets. Reword the WhisperX weakness to 'large drift on 300 s non-English audio (English 227 ms, about equal to NFA)'."
+    },
+    {
+      "finding_id": "WS06-N-07",
+      "severity": "important",
+      "location": "CSV B-WS06-348; S-WS06-364 note; report §2 coverage table (Krisp page 'not rendered'), §3.1.1 babble row, §3.2.1 tools table, §3.2.2 vendor-claims row, C2, §5 item 7; models.json krisp/voice-sdk weaknesses",
+      "claim": "Krisp's -46% WER (-70% under background speech) has no disclosed baseline, engines or data, and the benchmark page did not render",
+      "issue_type": "outdated",
+      "verdict": "corrected",
+      "evidence": "The benchmark page renders as text: 'Voice Isolation 2.5 · last run September 2026 ... Across 265 real recordings and 11 speech-to-text configurations, word error rate fell from 23.2% to 6.2%'. It also lists 3 scenarios and 'Fewer word errors where colleagues share the room, 31.8% to 6.3%'. The data is public on Hugging Face as Krisp-AI/VoiceIsolation-Benchmark-Dataset (created 2026-09-17, licence cc-by-nc-4.0). The dataset card says the 'secondary' window 'is the stress test: the correct transcript for that stretch is empty'; the 'Work' scenario is 'work-from-home and office-meeting situations'. The developers page still shows 46% / 70%. So the data, engine count and baseline are disclosed. Much of the WER gain comes from deleting a co-located second voice, which a meeting transcriber must keep.",
+      "evidence_url": "https://krisp.ai/benchmarks/voice-isolation-benchmark/",
+      "proposed_correction": "Update B-WS06-348: dataset Krisp VoiceIsolation-Benchmark-Dataset (265 real recordings, 3 scenarios, CC-BY-NC-4.0), model_revision Voice Isolation 2.5, eval_date 2026-09, pooled corpus WER 23.2 -> 6.2 (about 73% relative). Keep tier C. Change C2 to 'Explained: the benchmark counts a co-located second voice as errors, so the gains do not transfer to multi-party meeting transcription'. Update S-WS06-364 and the models.json weakness."
+    },
+    {
+      "finding_id": "WS06-N-08",
+      "severity": "minor",
+      "location": "CSV B-WS06-056/057 (subset 'dev', no oracle condition)",
+      "claim": "USTC NOTSOFAR-1 dev tcpWER 16.57 -> 9.87 before and after ASR adaptation",
+      "issue_type": "other",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "The values and the '40% relative' are correct (summary paper §8.2). USTC Table 8 caption: 'TcpWER (%) comparisons of Whisper large v3 models with different training data sets on Dev-set-2 (Oracle GSS using RTTM label). Note that we removed the anomalous session MTG-30522.' Without the oracle note, 9.87 reads as a system result. The USTC system on the same Dev-set-2 scores 14.265 MC (B-WS06-069).",
+      "evidence_url": "https://arxiv.org/html/2409.02041v2",
+      "proposed_correction": "Set subset to 'Dev-set-2 (MTG-30522 removed)'. Set condition to 'oracle GSS from reference RTTM; Whisper large-v3 back-end ablation'."
+    },
+    {
+      "finding_id": "WS06-N-09",
+      "severity": "minor",
+      "location": "CSV B-WS06-103 (dataset 'CAST public evaluation sets (entertainment TV)'); report §3.1.1 'Long silences' row ('Mitigations: VAD gating (WhisperX, CAST: 6.99 -> 5.36 WER)')",
+      "claim": "CAST cuts WER from 6.99 to 5.36 on public evaluation sets through VAD gating",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "CAST abstract: 'On 100 in-house assets spanning 60.46 hours, CAST reduces normalized WER from 6.99% to 5.36% ... against the WhisperX pipeline, and improves deletion rate by 11% on public datasets.' CAST adds segmentation, language ID, lyrics routing and hallucination detection and repair around frozen Whisper large-v3 on one NVIDIA L4. The gain is not VAD gating alone.",
+      "evidence_url": "https://arxiv.org/abs/2611.31055",
+      "proposed_correction": "Set dataset to '100 in-house entertainment-TV assets (60.46 h, not public)' and note that -11% deletions is on public datasets. Credit the gain to the full CAST cascade."
+    },
+    {
+      "finding_id": "WS06-N-10",
+      "severity": "minor",
+      "location": "S-WS06-002; CSV B-WS06-017..026; report §3.2.2 ('medical 0/40') and C1",
+      "claim": "Independent tier-B evidence that MetricGAN+ enhancement raised semWER in 40/40 configurations",
+      "issue_type": "wrong-tier",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "All numbers confirmed. But every author is affiliated with 'EkaCare (Orbi Health Private Limited)'. The study is motivated by deployments of their product EkaScribe. The 500 recordings 'were mock consultations by the employees of EkaCare', with noise added synthetically. It is an arXiv preprint with no peer review stated. None of this is flagged.",
+      "evidence_url": "https://arxiv.org/html/2512.17562v1",
+      "proposed_correction": "Add a vendor-authorship caveat (EkaCare; in-house mock data; synthetic noise). Keep tier B under the brief's arXiv rule, or move to C under the vendor rule, and say which."
+    },
+    {
+      "finding_id": "WS06-N-11",
+      "severity": "minor",
+      "location": "CSV B-WS06-092 notes; report §3.1.1 'Telephone band / µ-law' row",
+      "claim": "Parakeet-TDT-0.6B-v2 average 6.05 -> 6.32 under µ-law is '+4.1% rel'",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "The card prints 'Relative Change -4.10%' for µ-law 8 kHz. From the card's own averages, (6.32 - 6.05) / 6.05 = +4.5% (+4.4% from unrounded per-set means). WS06 flips the card's sign without saying so, and the card's figure does not match its table. The card also says the WERs use greedy decoding without an external LM.",
+      "evidence_url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2",
+      "proposed_correction": "Write '+4.5% relative (the card prints -4.10%)' and add 'greedy, no LM'."
+    },
+    {
+      "finding_id": "WS06-N-12",
+      "severity": "minor",
+      "location": "report §4 C4; CSV B-WS06-028 notes; B-WS06-027..038 condition",
+      "claim": "C4: the paper's 'best zero-shot' LS-clean 2.5 vs Table 2's 2.7 is a different model; 'partly explained'",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "Table 9 ('with beam search and temperature fallback') gives Whisper large-v2 2.5 on LS test-clean. Table 8 (greedy) and Table 2 give 2.7. It is the same model with different decoding. Beam search also moves the meeting numbers: AMI-IHM 16.9 -> 17.4, AMI-SDM1 36.4 -> 39.9, CHiME-6 25.5 -> 24.9, CallHome 17.6 -> 16.4, Switchboard 13.8 -> 13.6.",
+      "evidence_url": "https://ar5iv.labs.arxiv.org/html/2212.04356",
+      "proposed_correction": "Change C4 to 'Explained: greedy (Tables 2/8) vs beam 5 + temperature fallback (Table 9), same large-v2'. Add 'greedy decoding' to the condition of B-WS06-027..038."
+    },
+    {
+      "finding_id": "WS06-N-13",
+      "severity": "minor",
+      "location": "S-WS06-032 notes",
+      "claim": "Open ASR private splits are ~8.8 h scripted + ~26.8 h conversational",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "Blog table, scripted: Appen AU 1.42 + CA 1.53 + IN 1.02 + US 1.45 = 5.42 h, plus DataoceanAI US 2.43 + GB 2.43 = 4.86 h, so 10.28 h. Conversational: Appen IN 1.37 + US003 1.64 + US004 1.65 = 4.66 h, plus DataoceanAI US 8.82 + GB 5.96 = 14.78 h, so 19.44 h. Total 29.72 h. Correct in the note: the default average excludes private data, and the UI has a 'Rank Δ' column.",
+      "evidence_url": "https://huggingface.co/blog/open-asr-leaderboard-private-data",
+      "proposed_correction": "Write '~10.3 h scripted + ~19.4 h conversational (29.7 h total)'."
+    },
+    {
+      "finding_id": "WS06-N-14",
+      "severity": "minor",
+      "location": "CSV B-WS06-070 (model_id 'assemblyai/unnamed-2024-system'); S-WS06-026 note",
+      "claim": "AssemblyAI's unnamed 2024 system gives 90% less ambient-noise transcription than Whisper",
+      "issue_type": "other",
+      "verdict": "corrected",
+      "evidence": "Section 3 of the paper is titled 'Universal-1'. Footnote: the work 'served as a foundation for building Universal-1, AssemblyAI's commercial ASR system ... the models and inference code used in this paper are not exactly the same as those deployed in our production'. Table 6 compares Whisper large-v3 and Canary-1B on non-speech audio: 'our model produced a blank output around 90% of the time'. The 30% hallucination reduction is against Whisper large-v3 (22% against Canary-1B).",
+      "evidence_url": "https://arxiv.org/abs/2404.09841",
+      "proposed_correction": "Set model_id to 'assemblyai/universal-1' with revision 'research version, not identical to production'. Set condition to 'vs Whisper large-v3 and Canary-1B on non-speech audio (blank output ~90% of the time)'."
+    },
+    {
+      "finding_id": "WS06-N-15",
+      "severity": "minor",
+      "location": "CSV B-WS06-105; report §3.1.1 'Mixed language / accents' row",
+      "claim": "CAFE code-switching: Whisper WER 53.8% (out-of-the-box failure)",
+      "issue_type": "other",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "The CAFE abstract benchmarks 'Whisper large-v2,3 and PromptingWhisper' and shows 'how well-designed data processing pipelines and advanced decoding techniques can improve the ASR performance in terms of ... Word Error Rate (WER) of 0.538'. So 0.538 is the improved result, not raw Whisper. The model variant and the 'test' subset are not stated in the abstract.",
+      "evidence_url": "https://arxiv.org/abs/2411.13424",
+      "proposed_correction": "Set condition to 'best reported pipeline (data processing + advanced decoding) on Whisper large-v2/v3 / PromptingWhisper'. Set subset to 'not stated in abstract'."
+    },
+    {
+      "finding_id": "WS06-N-16",
+      "severity": "minor",
+      "location": "S-WS06-025 title",
+      "claim": "Title 'Improved Opus-based compression of microphone-array signals for far-field ASR (arXiv 2106.07994)'",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "The arXiv API title for 2106.07994 is 'Multi-channel Opus compression for far-field automatic speech recognition with a fixed bitrate budget' (Drude et al.). The numbers, 37.5% bitrate or 5.1% relative WER in a seven-channel setup, are correct.",
+      "evidence_url": "https://arxiv.org/abs/2106.07994",
+      "proposed_correction": "Replace the title with the arXiv title."
+    },
+    {
+      "finding_id": "WS06-N-17",
+      "severity": "minor",
+      "location": "CSV B-WS06-058 (subset 'all scenarios', condition 'system-level')",
+      "claim": "tcpWER-JER Pearson 0.93 / Spearman 0.89 across all CHiME-7/8 scenarios",
+      "issue_type": "other",
+      "verdict": "corrected",
+      "evidence": "Review Figure 7: 'tcpWER (%) vs. JER (%) for C7DASR and C8DASR systems (only top system for each team). Both are macro-averaged across C7DASR core scenario (CHiME-6, DiPCo, MX6) ... (PCC=0.93 and SRC=0.89)'.",
+      "evidence_url": "https://arxiv.org/html/2507.18161v2",
+      "proposed_correction": "Set subset to 'macro-average of C7DASR core scenarios (CHiME-6, DiPCo, Mixer 6)'. Set condition to 'top system per team'."
+    },
+    {
+      "finding_id": "WS06-N-18",
+      "severity": "minor",
+      "location": "report §3.2.2 'Personalized / target-speaker suppression' row; CSV B-WS06-100 notes",
+      "claim": "DNS-2022 'WAcc is 2% worse than noisy' is evidence that personalized suppression removes legitimate speakers",
+      "issue_type": "misleading-comparison",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "The quote is verbatim: 'no team actually improves SIG and WAcc is 2% worse than noisy'. It follows the personalized-track paragraph, but the paper does not say which track it covers. WAcc is scored on target speech, so a 2% drop shows distortion of the target talker, not removal of other talkers. The Krisp benchmark dataset (WS06-N-07) is direct evidence of that removal: the reference for the secondary voice is empty.",
+      "evidence_url": "https://arxiv.org/abs/2202.13288",
+      "proposed_correction": "Present the DNS figure as 'target-speech distortion (WAcc -2%)'. Support 'removes legitimate speakers' with the design of personalized DNS and the Krisp dataset's empty-reference secondary windows."
+    },
+    {
+      "finding_id": "WS06-N-19",
+      "severity": "minor",
+      "location": "CSV B-WS06-341 (tier C) vs S-WS06-348 (tier B)",
+      "claim": "GTCRN RTF 0.07 on i5-12400 is a tier-C row from a tier-B source",
+      "issue_type": "wrong-tier",
+      "verdict": "corrected",
+      "evidence": "The cross-reference check finds this as the only benchmark row whose tier differs from its source tier. The value, RTF 0.07 on an Intel i5-12400, is confirmed in the GTCRN README.",
+      "evidence_url": "https://github.com/Xiaobin-Rong/gtcrn",
+      "proposed_correction": "Align the row and source tiers. If the RTF figure appears only in the README and not in the paper, the README is a repository (tier C) and S-WS06-348 should be C."
+    },
+    {
+      "finding_id": "WS06-N-20",
+      "severity": "minor",
+      "location": "report §3.3.2 Android table ('15: dataSync and mediaProcessing FGS capped at 6 h per 24 h'); §3.3.5 'Background tabs' row",
+      "claim": "Android 15 caps dataSync/mediaProcessing at 6 h per 24 h; Chrome intensive throttling applies when hidden >5 min, silent >=30 s, no WebRTC",
+      "issue_type": "platform",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Android 15 behaviour-changes page: the timeout applies 'for apps targeting Android 15 (API level 35) or higher', and the timer resets when the user brings the app to the foreground. Chrome 88 post: intensive throttling also requires 'The chain count is 5 or greater'. The numbers are correct; these qualifiers are missing.",
+      "evidence_url": "https://developer.android.com/about/versions/15/behavior-changes-15",
+      "proposed_correction": "Add 'apps targeting API 35+; resets when the app returns to the foreground' and 'chained timers (chain count >= 5)'."
+    }
+  ],
+  "totals": {
+    "numbers_checked_excluding_random_overlap": 331,
+    "numbers_confirmed": 295,
+    "random_sample_rows_checked": 30,
+    "random_sample_rows_clean": 23
+  },
+  "confirmed_samples": [
+    {
+      "claim": "Whisper large-v2 (greedy, Table 2/8): AMI IHM 16.9, AMI SDM1 36.4, CallHome 17.6, Switchboard 13.8, LS test-clean 2.7",
+      "evidence_url": "https://ar5iv.labs.arxiv.org/html/2212.04356"
+    },
+    {
+      "claim": "Whisper long-form average 11.0 (greedy) -> 10.0 with beam, temperature fallback and other heuristics (Table 7)",
+      "evidence_url": "https://ar5iv.labs.arxiv.org/html/2212.04356"
+    },
+    {
+      "claim": "NOTSOFAR-1 eval best tcpWER: single-channel 22.2, multi-channel 10.8; baselines 41.4 and 28.3; 51% relative",
+      "evidence_url": "https://arxiv.org/html/2501.17304v2"
+    },
+    {
+      "claim": "USTC NOTSOFAR-1 Dev-set-2 system tcpWER 14.265% MC / 22.989% SC",
+      "evidence_url": "https://arxiv.org/abs/2409.02041v2"
+    },
+    {
+      "claim": "CHiME-7/8 review: G-Eval summary score vs tcpWER PCC -0.51 / SRC -0.5; best CHiME-6 tcpWER 'remains above 30%'",
+      "evidence_url": "https://arxiv.org/html/2507.18161v2"
+    },
+    {
+      "claim": "LibriCSS: anechoic 4.9 vs replayed 11.8 WER (0S); 7-ch MVDR 8.4 (0%) and 21.7 (40% overlap) vs 11.8 / 43.3 without separation",
+      "evidence_url": "https://ar5iv.labs.arxiv.org/html/2001.11482"
+    },
+    {
+      "claim": "Google neural AEC at SER 0 dB: 58.0 WER (no AEC) -> 12.5 (Mask-NAEC) -> 12.0 (MSP E2); over-suppression alpha 1.0 gives 11.1 vs 10.6",
+      "evidence_url": "https://ar5iv.labs.arxiv.org/html/2204.12092"
+    },
+    {
+      "claim": "Parakeet-TDT-0.6B-v2 MUSAN average 6.05 -> 6.95 (10 dB) -> 11.88 (0 dB); AMI 11.16 -> 14.38 -> 25.43",
+      "evidence_url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2"
+    },
+    {
+      "claim": "Parakeet-TDT-0.6B-v3: up to 24 min with full attention (A100 80GB) or 3 h with local attention",
+      "evidence_url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3"
+    },
+    {
+      "claim": "Speech Robust Bench Table 1 spatial NWERD: Whisper large-v2 4.5, Parakeet-RNNT-1.1B 11.8, Canary-1B 15.3; Canary Spanish accented NWERD 699.9",
+      "evidence_url": "https://arxiv.org/html/2403.07937v3"
+    },
+    {
+      "claim": "Dissen packet loss FLEURS-fr, Whisper large-v2: 7.2 / 8.5 / 10.3 / 16.0 / 48.3 WER at 0/10/20/30/50% loss",
+      "evidence_url": "https://arxiv.org/html/2406.18928v1"
+    },
+    {
+      "claim": "Chondhekar: MetricGAN+ raised semWER in 40/40 configurations; mean +7.83 pp; Whisper large-v3 8.82 -> 25.83",
+      "evidence_url": "https://arxiv.org/html/2512.17562v1"
+    },
+    {
+      "claim": "Open ASR v4 long-form: ElevenLabs Scribe v2 7.32; Canary-Qwen-2.5B 11.2; Whisper large-v3 11.2; Parakeet CTC 1.1B 12.9",
+      "evidence_url": "https://arxiv.org/html/2510.06961v4"
+    },
+    {
+      "claim": "FireRedVAD FLEURS-VAD-102 F1: FireRedVAD 97.57, Silero 95.95, TEN 95.19, FSMN 90.91, WebRTC 52.30 (vendor self-evaluation)",
+      "evidence_url": "https://raw.githubusercontent.com/FireRedTeam/FireRedVAD/main/README.md"
+    },
+    {
+      "claim": "Silero Quality-Metrics wiki: AliMeeting ROC-AUC 0.96; WebRTC private-noise accuracy 0.15",
+      "evidence_url": "https://github.com/snakers4/silero-vad/wiki/Quality-Metrics"
+    },
+    {
+      "claim": "WhisperX AMI word-segmentation precision/recall 84.1/60.3 vs 78.9/52.1; Kincaid46 repeated 5-grams 131 -> 75",
+      "evidence_url": "https://arxiv.org/html/2303.00747v2"
+    },
+    {
+      "claim": "whisper-large-v3 emits words on 61.9% of 42 room-tone clips; 2.4% after mitigation",
+      "evidence_url": "https://arxiv.org/abs/2609.32560"
+    },
+    {
+      "claim": "GTCRN 48.2K params and 33.0 MMACs/s (paper 23.7K / 39.6 MMACs)",
+      "evidence_url": "https://github.com/Xiaobin-Rong/gtcrn"
+    },
+    {
+      "claim": "CHiME-8 NeMo baseline dev tcpWER: CHiME-6 56.53, NOTSOFAR 61.03, DiPCo 75.79, Mixer 6 24.89, macro 54.56",
+      "evidence_url": "https://www.chimechallenge.org/challenges/chime8/task1/baseline"
+    },
+    {
+      "claim": "Android 15: dataSync and mediaProcessing FGS limited to 6 hours in 24 hours",
+      "evidence_url": "https://developer.android.com/about/versions/15/behavior-changes-15"
+    },
+    {
+      "claim": "Chrome 88 intensive throttling: hidden >5 min, silent >=30 s, no WebRTC -> timers checked once per minute",
+      "evidence_url": "https://developer.chrome.com/blog/timer-throttling-in-chrome-88"
+    },
+    {
+      "claim": "Google Meet Media API discontinued; endpoints shut down January 15, 2027",
+      "evidence_url": "https://developers.google.com/workspace/meet"
+    },
+    {
+      "claim": "pyannote.audio 4.2.0 uploaded 2026-12-03; silero-vad 6.3 2026-11-23; whisperx 3.8.6 2026-05-25",
+      "evidence_url": "https://pypi.org/pypi/pyannote.audio/json"
+    },
+    {
+      "claim": "Krisp developers page: WER drops 46% on average and 70% under background speech",
+      "evidence_url": "https://krisp.ai/developers/"
+    }
+  ],
+  "notes": "Scope: WS06 report, WS06-benchmarks.csv (156 rows), WS06-sources.csv (195), WS06-models.json (34). Method: claims listed first (H01-H31), then traced to primary pages via curl --ssl-no-revoke (arXiv API and HTML/ar5iv, HF raw cards and API, GitHub raw, PyPI JSON, vendor and platform pages). WebSearch not used. Totals count individual numeric values: 331 checked, 295 confirmed. The 30 random rows (seed 20261213) all overlap the headline groups and are reported in R39, not added again: 23 clean, 7 with field-level errors. No claim was left unverifiable: the Krisp benchmark page, which WS06 reports as unrendered, rendered as text. Workstream files not edited."
+}

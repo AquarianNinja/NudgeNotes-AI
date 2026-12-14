@@ -1,0 +1,5 @@
+model_id,value,tier,evidence,note
+but-jhu/notsofar1-system,1,B,S-WS11BASELINE1B-031;S-WS06-024,"English only. The system was built and evaluated for the English NOTSOFAR-1 meeting task (CHiME-8), and no other language is claimed."
+but/chime9-mcorec-system,1,B,S-WS06-041;S-WS02-012;S-WS13TABT26-011,"English only. The BUT system paper builds on NVIDIA Parakeet-tdt-0.6b-v2, whose card names English only, and trains and evaluates on LRS3, AVYT and the MCoRec dataset (HF dataset tag language:en). No other language is claimed."
+moondream/parakeet-redux,25,C,S-WS11OPEN4-013,"Model card language list (re-read 2026-12-14): en, de, fr, es, it, pt, ru, uk, hr, sl, lv, lt, et, fi, sv, da, nl, pl, cs, sk, hu, ro, bg, el, mt. This is the same 25-language set as parakeet-tdt-0.6b-v3, and the card evaluates the 25-language FLEURS set."
+moondream/parakeet-ultra,25,C,S-WS01C-031;S-WS13TABT26-021,"Model card and HF API language list (re-read 2026-12-14): en, de, fr, es, it, pt, ru, uk, hr, sl, lv, lt, et, fi, sv, da, nl, pl, cs, sk, hu, ro, bg, el, mt. This is the same 25 languages as parakeet-tdt-0.6b-v3, and the card evaluates the 25-language FLEURS set."

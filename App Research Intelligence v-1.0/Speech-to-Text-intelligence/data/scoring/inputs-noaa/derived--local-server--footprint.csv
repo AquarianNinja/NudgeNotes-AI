@@ -1,0 +1,123 @@
+board,model_id,criterion,score,tier,evidence,rationale
+local-server,abr-ai/niagara-19m-batch.en,footprint,8.0,C,S-WS11OPEN3-025;S-WS11OPEN3-028;S-WS11OPEN3-029;S-WS11OPEN3-030,rubric footprint: footprint bands: disk 265 MB
+local-server,abr-ai/niagara-38m-batch.en,footprint,8.0,C,S-WS11OPEN3-026;S-WS11OPEN3-028;S-WS11OPEN3-029;S-WS11OPEN3-030,rubric footprint: footprint bands: disk 438 MB
+local-server,abr-ai/niagara-84m-batch.en,footprint,6.0,C,S-WS11OPEN3-027;S-WS11OPEN3-028;S-WS11OPEN3-029;S-WS11OPEN3-030,rubric footprint: footprint bands: disk 872 MB
+local-server,abr-ai/niagara-9m-batch.en,footprint,10.0,C,S-WS11OPEN3-024;S-WS11OPEN3-028;S-WS11OPEN3-029;S-WS11OPEN3-030,rubric footprint: footprint bands: disk 140 MB
+local-server,ai-sage/gigaam-multilingual-v2,footprint,4.0,C,S-WS02-057;S-WS02-096,rubric footprint: footprint bands: disk 1580 MB
+local-server,ai-sage/gigaam-v4,footprint,8.0,C,S-WS02-056;S-WS02-024;S-WS02-096;S-WS02-095,rubric footprint: footprint bands: disk 492 MB
+local-server,alphacephei/vosk-model-en-us,footprint,4.0,C,S-WS11OPEN6B-011;S-WS11OPEN6B-012;S-WS11OPEN6B-013;S-WS11OPEN6B-014,"rubric footprint: footprint bands: RAM 7.2 GB, disk 1913 MB"
+local-server,bosonai/higgs-audio-v3-8b-stt,footprint,1.0,C,S-WS11OPEN6A-024;S-WS11OPEN6A-025;S-WS11OPEN6A-026;S-WS11OPEN6A-027,rubric footprint: footprint bands: disk 17812 MB
+local-server,bosonai/higgs-audio-v3-8b-stt-v2,footprint,1.0,C,S-WS11OPEN6A-025;S-WS11OPEN6A-026;S-WS11OPEN6A-027;S-WS11OPEN6A-028,rubric footprint: footprint bands: disk 17812 MB
+local-server,but/chime9-mcorec-system,footprint,1.0,C,S-WS11BASELINE1C-006;S-WS11BASELINE1C-007;S-WS11BASELINE1C-008;S-WS11BASELINE1C-009,rubric footprint: footprint bands: disk 4981 MB
+local-server,chime8/nemo-dasr-baseline,footprint,2.0,C,S-WS11BASELINE1C-001;S-WS11BASELINE1C-002;S-WS11BASELINE1C-003;S-WS11BASELINE1C-005,rubric footprint: footprint bands: disk 2718 MB
+local-server,coherelabs/cohere-transcribe-03-2026,footprint,1.0,C,S-WS01C-030;S-WS01C-077;S-WS01C-111;S-WS01C-112,rubric footprint: footprint bands: disk 4132 MB
+local-server,coherelabs/cohere-transcribe-2.0,footprint,1.0,C,S-WS01C-111;S-WS01C-112;S-WS01C-114;S-WS02-032,rubric footprint: footprint bands: disk 4295 MB
+local-server,coherelabs/cohere-transcribe-2.0-nano,footprint,6.0,C,S-WS01C-111;S-WS01C-112;S-WS01C-115;S-WS02-032,rubric footprint: footprint bands: disk 912 MB
+local-server,dataoceanai/dolphin-small,footprint,4.0,C,S-WS02-054;S-WS02-025;S-WS02-095,rubric footprint: footprint bands: disk 1491 MB
+local-server,distil-whisper/distil-large-v2,footprint,4.0,C,S-WS11OPEN5A-016;S-WS11OPEN5A-018;S-WS11OPEN5A-019;S-WS11OPEN5A-020,rubric footprint: footprint bands: disk 1512.5 MB
+local-server,distil-whisper/distil-large-v3.5,footprint,2.0,C,S-WS02-001;S-WS02-002;S-WS02-007;S-WS02-096,rubric footprint: footprint bands: disk 3026 MB
+local-server,distil-whisper/distil-small.en,footprint,8.0,C,S-WS11OPEN5A-017;S-WS11OPEN5A-018;S-WS11OPEN5A-019;S-WS11OPEN5A-020,rubric footprint: footprint bands: disk 332.3 MB
+local-server,edge0/ark-asr-0.6b,footprint,2.0,C,S-WS11OPEN2-031;S-WS11OPEN2-032;S-WS11OPEN2-037;S-WS11OPEN2-038,rubric footprint: footprint bands: disk 2599 MB
+local-server,edge0/ark-asr-3b,footprint,1.0,C,S-WS11OPEN2-033;S-WS11OPEN2-034;S-WS11OPEN2-038;S-WS11OPEN2-039,rubric footprint: footprint bands: disk 8127 MB
+local-server,edge0/audio8-asr-0.1b,footprint,6.0,C,S-WS11OPEN2-035;S-WS11OPEN2-036;S-WS11OPEN2-037;S-WS11OPEN2-039,rubric footprint: footprint bands: disk 648 MB
+local-server,espnet/owsm_ctc_v3.1_1b,footprint,2.0,C,S-WS11OPEN3-001;S-WS11OPEN3-003;S-WS11OPEN3-004;S-WS11OPEN3-031,rubric footprint: footprint bands: disk 4021 MB
+local-server,espnet/owsm_ctc_v4_1b,footprint,2.0,C,S-WS11OPEN3-002;S-WS11OPEN3-003;S-WS11OPEN3-004;S-WS11OPEN3-005,rubric footprint: footprint bands: disk 4046 MB
+local-server,facebook/data2vec-audio-base-960h,footprint,8.0,C,S-WS11BASELINE1A-003;S-WS11BASELINE1A-004;S-WS11BASELINE1A-013;S-WS11BASELINE1A-014,rubric footprint: footprint bands: disk 373 MB
+local-server,facebook/data2vec-audio-large-960h,footprint,4.0,C,S-WS11BASELINE1A-005;S-WS11BASELINE1A-006;S-WS11BASELINE1A-013;S-WS11BASELINE1A-014,rubric footprint: footprint bands: disk 1253 MB
+local-server,facebook/hubert-large-ls960-ft,footprint,4.0,C,S-WS11BASELINE1A-007;S-WS11BASELINE1A-008;S-WS11BASELINE1A-013;S-WS11BASELINE1A-014,rubric footprint: footprint bands: disk 1262 MB
+local-server,facebook/hubert-xlarge-ls960-ft,footprint,2.0,C,S-WS11BASELINE1A-009;S-WS11BASELINE1A-010;S-WS11BASELINE1A-013;S-WS11BASELINE1A-014,rubric footprint: footprint bands: disk 3850 MB
+local-server,facebook/mms-1b-all,footprint,2.0,C,S-WS02-059;S-WS02-096,rubric footprint: footprint bands: disk 3860 MB
+local-server,facebook/mms-1b-fl102,footprint,2.0,C,S-WS11BASELINE1A-037;S-WS11BASELINE1A-038;S-WS11BASELINE1A-039;S-WS11BASELINE1A-030,rubric footprint: footprint bands: disk 3859 MB
+local-server,facebook/seamless-m4t-v2-large,footprint,1.0,C,S-WS11OPEN4-009;S-WS11OPEN4-010;S-WS11OPEN4-011;S-WS11OPEN4-012,rubric footprint: footprint bands: disk 9237 MB
+local-server,facebook/wav2vec2-base-960h,footprint,8.0,C,S-WS11BASELINE1A-011;S-WS11BASELINE1A-012;S-WS11BASELINE1A-013;S-WS11BASELINE1A-014,rubric footprint: footprint bands: disk 378 MB
+local-server,facebook/wav2vec2-conformer-rel-pos-large-960h-ft,footprint,2.0,C,S-WS11BASELINE1A-024;S-WS11BASELINE1A-025;S-WS11BASELINE1A-026;S-WS11BASELINE1A-014,rubric footprint: footprint bands: disk 2475 MB
+local-server,facebook/wav2vec2-conformer-rope-large-960h-ft,footprint,2.0,C,S-WS11BASELINE1A-027;S-WS11BASELINE1A-028;S-WS11BASELINE1A-029;S-WS11BASELINE1A-014,rubric footprint: footprint bands: disk 2374 MB
+local-server,facebook/wav2vec2-large,footprint,4.0,C,S-WS11BASELINE1A-043;S-WS11BASELINE1A-042;S-WS11BASELINE1A-044;S-WS11BASELINE1A-001,rubric footprint: footprint bands: disk 1270 MB
+local-server,facebook/wav2vec2-large-960h,footprint,4.0,C,S-WS11BASELINE1A-031;S-WS11BASELINE1A-032;S-WS11BASELINE1A-033;S-WS11BASELINE1A-013,rubric footprint: footprint bands: disk 1262 MB
+local-server,facebook/wav2vec2-large-960h-lv60-self,footprint,4.0,C,S-WS11BASELINE1A-001;S-WS11BASELINE1A-002;S-WS11BASELINE1A-013;S-WS11BASELINE1A-014,rubric footprint: footprint bands: disk 1262 MB
+local-server,facebook/wav2vec2-large-robust-ft-libri-960h,footprint,4.0,C,S-WS11BASELINE1A-034;S-WS11BASELINE1A-035;S-WS11BASELINE1A-036;S-WS11BASELINE1A-013,rubric footprint: footprint bands: disk 1262 MB
+local-server,fermionresearch/phonon-2,footprint,10.0,C,S-WS11OPEN4-029;S-WS11OPEN4-028;S-WS11OPEN4-030;S-WS11OPEN4-018,rubric footprint: footprint bands: disk 164 MB
+local-server,fireredteam/fireredasr2-aed,footprint,1.0,C,S-WS02-053;S-WS02-096,rubric footprint: footprint bands: disk 4732 MB
+local-server,funasr/paraformer-zh,footprint,6.0,C,S-WS11OPEN4-026;S-WS11OPEN4-027;S-WS11OPEN4-025;S-WS11OPEN4-030,rubric footprint: footprint bands: disk 881 MB
+local-server,funaudiollm/fun-asr-nano-2512,footprint,4.0,C,S-WS02-052;S-WS02-002;S-WS02-107;S-WS02-094,rubric footprint: footprint bands: disk 1989 MB
+local-server,funaudiollm/sensevoicesmall,footprint,6.0,C,S-WS02-050;S-WS02-051;S-WS02-025;S-WS02-095,rubric footprint: footprint bands: disk 944 MB
+local-server,google/gemma-3n,footprint,3.5,C,S-WS11OPEN6B-004;S-WS11OPEN6B-005;S-WS11OPEN6B-006;S-WS11OPEN6B-007,"rubric footprint: footprint bands: RAM 3 GB, disk 15744 MB"
+local-server,google/gemma-4-e4b-it,footprint,1.0,C,S-WS02-002;S-WS02-045;S-WS02-089;S-WS02-096,rubric footprint: footprint bands: disk 16025 MB
+local-server,hf-audio/omniasr-ctc-300m-v2,footprint,4.0,C,S-WS02-058;S-WS02-096,rubric footprint: footprint bands: disk 1305 MB
+local-server,hf-audio/omniasr-ctc-7b-v2,footprint,1.0,C,S-WS11OPEN4-001;S-WS11OPEN4-002;S-WS11OPEN4-004;S-WS11OPEN4-005,rubric footprint: footprint bands: disk 26024 MB
+local-server,hf-audio/omniasr-llm-7b-v2,footprint,1.0,C,S-WS02-001;S-WS02-058;S-WS02-096,rubric footprint: footprint bands: disk 31249 MB
+local-server,ibm-granite/granite-4.0-1b-speech,footprint,1.0,C,S-WS02-001;S-WS02-038;S-WS02-109;S-WS02-096,rubric footprint: footprint bands: disk 4638 MB
+local-server,ibm-granite/granite-speech-3.3-2b,footprint,1.0,C,S-WS11OPEN5B-001;S-WS11OPEN5B-003;S-WS11OPEN5B-004;S-WS11OPEN5B-005,rubric footprint: footprint bands: disk 6092 MB
+local-server,ibm-granite/granite-speech-3.3-8b,footprint,1.0,C,S-WS11OPEN5B-002;S-WS11OPEN5B-003;S-WS11OPEN5B-004;S-WS11OPEN5B-005,rubric footprint: footprint bands: disk 17439 MB
+local-server,ibm-granite/granite-speech-5.0-2b,footprint,1.0,C,S-WS02-002;S-WS02-036;S-WS02-109;S-WS02-094,rubric footprint: footprint bands: disk 5051 MB
+local-server,ibm-granite/granite-speech-5.0-470m-turboctc,footprint,6.0,C,S-WS02-032;S-WS02-037;S-WS02-034;S-WS02-081,rubric footprint: footprint bands: disk 949 MB
+local-server,iic/speech_paraformer_asr_nat-zh-cn-16k-common-vocab8358-tensorflow1,footprint,10.0,C,S-WS11OPEN5A-004;S-WS11OPEN5A-010;S-WS11OPEN5A-012;S-WS11OPEN5A-013,rubric footprint: footprint bands: disk 81.8 MB
+local-server,ishiki-labs/ishiki-asr-1.0,footprint,1.0,C,S-WS11OPEN6B-001;S-WS11OPEN6B-002;S-WS11OPEN6B-003;S-WS11OPEN6B-020,rubric footprint: footprint bands: disk 26622 MB
+local-server,kotoba-tech/kotoba-whisper-v2.2,footprint,2.0,C,S-WS02-063;S-WS02-109;S-WS02-096,rubric footprint: footprint bands: disk 3032 MB
+local-server,kyutai/stt-1b-en_fr,footprint,2.0,C,S-WS02-048;S-WS02-049;S-WS02-096;S-WS02-110,rubric footprint: footprint bands: disk 2363 MB
+local-server,kyutai/stt-2.6b-en,footprint,1.0,C,S-WS02-048;S-WS02-049;S-WS02-079;S-WS02-096,rubric footprint: footprint bands: disk 5619 MB
+local-server,liquidai/lfm3-audio-2b,footprint,1.0,C,S-WS11OPEN5B-011;S-WS11OPEN5B-013;S-WS11OPEN5B-014;S-WS11OPEN5B-015,rubric footprint: footprint bands: disk 4152 MB
+local-server,liquidai/lfm3-omni-2b,footprint,1.0,C,S-WS11OPEN5B-012;S-WS11OPEN5B-013;S-WS11OPEN5B-014;S-WS11OPEN5B-015,rubric footprint: footprint bands: disk 4481 MB
+local-server,meta/omniasr_llm_7b,footprint,1.0,C,S-WS11OPEN4-002;S-WS11OPEN4-003;S-WS11OPEN4-004;S-WS11OPEN4-005,rubric footprint: footprint bands: disk 31205 MB
+local-server,microsoft/phi-4-multimodal-instruct,footprint,1.0,C,S-WS01C-060;S-WS01C-058;S-WS02-001;S-WS02-043,rubric footprint: footprint bands: disk 12879 MB
+local-server,microsoft/vibevoice-asr,footprint,1.0,C,S-WS02-039;S-WS02-040;S-WS02-041;S-WS02-044,rubric footprint: footprint bands: disk 17350 MB
+local-server,microsoft/vibevoice-asr-bitnet,footprint,4.0,C,S-WS02-041;S-WS02-109;S-WS02-093;S-WS02-096,rubric footprint: footprint bands: disk 1580 MB
+local-server,microsoft/vibevoice-asr-streaming-7b,footprint,1.0,C,S-WS02-042;S-WS02-109;S-WS02-093;S-WS02-096,rubric footprint: footprint bands: disk 17361 MB
+local-server,mistralai/voxtral-mini-3b-2507,footprint,1.0,C,S-WS01C-087;S-WS01C-077;S-WS01C-092;S-WS01C-095,rubric footprint: footprint bands: disk 9349 MB
+local-server,mistralai/voxtral-mini-4b-realtime-2602,footprint,1.0,C,S-WS01B-031;S-WS01B-035;S-WS01B-046;S-WS01B-047,rubric footprint: footprint bands: disk 8860 MB
+local-server,mistralai/voxtral-small-24b-2507,footprint,1.0,C,S-WS01B-032;S-WS01B-039;S-WS01B-042;S-WS01B-160,rubric footprint: footprint bands: disk 48520 MB
+local-server,moondream/parakeet-redux,footprint,10.0,C,S-WS11OPEN4-013;S-WS11OPEN4-014;S-WS11OPEN4-015;S-WS11OPEN4-016,rubric footprint: footprint bands: disk 179 MB
+local-server,moondream/parakeet-ultra,footprint,4.0,C,S-WS01C-031;S-WS02-074;S-WS02-022;S-WS02-032,rubric footprint: footprint bands: disk 1257 MB
+local-server,moonshine-ai/moonshine-base,footprint,10.0,C,S-WS11OPEN3-007;S-WS11OPEN3-009;S-WS11OPEN3-011;S-WS11OPEN3-014,rubric footprint: footprint bands: disk 246 MB
+local-server,moonshine-ai/moonshine-tiny,footprint,10.0,C,S-WS11OPEN3-008;S-WS11OPEN3-009;S-WS11OPEN3-011;S-WS11OPEN3-014,rubric footprint: footprint bands: disk 108 MB
+local-server,moonshotai/kimi-audio-7b,footprint,1.0,C,S-WS11OPEN5B-022;S-WS11OPEN5B-021;S-WS11OPEN5B-023;S-WS11OPEN5B-024,rubric footprint: footprint bands: disk 22627 MB
+local-server,moonshotai/kimi-audio-7b-instruct,footprint,1.0,C,S-WS11OPEN5B-021;S-WS11OPEN5B-022;S-WS11OPEN5B-023;S-WS11OPEN5B-024,rubric footprint: footprint bands: disk 22627 MB
+local-server,musci-research/musci-asr-qwen-1019-hf,footprint,2.0,C,S-WS02-076;S-WS12ORPHB-016;S-WS11OPEN6B-020;S-WS02-032,rubric footprint: footprint bands: disk 4088 MB
+local-server,nvidia/audio-flamingo-3,footprint,1.0,C,S-WS11OPEN2-017;S-WS11OPEN2-018;S-WS11OPEN2-019;S-WS11OPEN2-020,rubric footprint: footprint bands: disk 16535 MB
+local-server,nvidia/canary-180m-flash,footprint,6.0,C,S-WS02-018;S-WS02-096;S-WS02-110,rubric footprint: footprint bands: disk 737 MB
+local-server,nvidia/canary-1b-flash,footprint,2.0,C,S-WS11OPEN2-003;S-WS11OPEN2-004;S-WS11OPEN2-005;S-WS11OPEN2-021,rubric footprint: footprint bands: disk 3541 MB
+local-server,nvidia/canary-1b-v2,footprint,2.0,C,S-WS02-001;S-WS02-016;S-WS02-024;S-WS02-096,rubric footprint: footprint bands: disk 3916 MB
+local-server,nvidia/canary-qwen-2.5b,footprint,1.0,C,S-WS01C-087;S-WS01C-077;S-WS02-001;S-WS02-002,rubric footprint: footprint bands: disk 5119 MB
+local-server,nvidia/multitalker-parakeet-streaming-0.6b-v1,footprint,2.0,C,S-WS02-020;S-WS02-096;S-WS02-104;S-WS05-008,rubric footprint: footprint bands: disk 2490 MB
+local-server,nvidia/nemotron-3.5-asr-streaming-0.6b,footprint,2.0,C,S-WS01C-023;S-WS01C-096;S-WS01C-102;S-WS01C-104,rubric footprint: footprint bands: disk 2552 MB
+local-server,nvidia/nemotron-speech-streaming-en-0.6b,footprint,2.0,C,S-WS01C-024;S-WS01C-096;S-WS01C-103;S-WS01C-135,rubric footprint: footprint bands: disk 2472 MB
+local-server,nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b,footprint,1.0,C,S-WS01C-027;S-WS01C-026;S-WS01C-077;S-WS01C-057,rubric footprint: footprint bands: disk 67496 MB
+local-server,nvidia/parakeet-ctc-0.6b,footprint,2.0,C,S-WS11OPEN2-001;S-WS11OPEN2-002;S-WS11OPEN2-046;S-WS11OPEN2-021,rubric footprint: footprint bands: disk 2436 MB
+local-server,nvidia/parakeet-rnnt-0.6b,footprint,2.0,C,S-WS11OPEN2-008;S-WS11OPEN2-009;S-WS11OPEN2-048;S-WS11OPEN2-021,rubric footprint: footprint bands: disk 2467 MB
+local-server,nvidia/parakeet-tdt-0.6b-v2,footprint,5.0,C,S-WS01C-061;S-WS01C-055;S-WS01C-058;S-WS01C-089,"rubric footprint: footprint bands: RAM 2 GB, disk 2472 MB"
+local-server,nvidia/parakeet-tdt-0.6b-v3,footprint,5.0,C,S-WS01C-022;S-WS01C-026;S-WS01C-077;S-WS01C-089,"rubric footprint: footprint bands: RAM 2 GB, disk 2508 MB"
+local-server,nvidia/parakeet-tdt-1.1b,footprint,1.0,C,S-WS11OPEN2-006;S-WS11OPEN2-007;S-WS11OPEN2-047;S-WS11OPEN2-021,rubric footprint: footprint bands: disk 4283 MB
+local-server,nvidia/parakeet-tdt_ctc-110m,footprint,8.0,C,S-WS11OPEN2-010;S-WS11OPEN2-011;S-WS11OPEN2-049;S-WS11OPEN2-021,rubric footprint: footprint bands: disk 459 MB
+local-server,nvidia/parakeet-unified-en-0.6b,footprint,2.0,C,S-WS11OPEN2-012;S-WS11OPEN2-013;S-WS11OPEN2-014;S-WS11OPEN2-015,rubric footprint: footprint bands: disk 2474 MB
+local-server,nvidia/parakeet_realtime_eou_120m-v1,footprint,8.0,C,S-WS11OPEN4-032;S-WS11OPEN4-031;S-WS11OPEN4-030,rubric footprint: footprint bands: disk 460 MB
+local-server,nvidia/stt_en_conformer_ctc_large,footprint,8.0,C,S-WS11BASELINE1B-006;S-WS11BASELINE1B-007;S-WS11BASELINE1B-008;S-WS11BASELINE1B-018,rubric footprint: footprint bands: disk 451 MB
+local-server,nvidia/stt_en_conformer_ctc_small,footprint,10.0,C,S-WS11BASELINE1B-009;S-WS11BASELINE1B-010;S-WS11BASELINE1B-011;S-WS11BASELINE1B-018,rubric footprint: footprint bands: disk 49 MB
+local-server,nvidia/stt_en_fastconformer_ctc_large,footprint,8.0,C,S-WS11BASELINE1B-012;S-WS11BASELINE1B-013;S-WS11BASELINE1B-014;S-WS11BASELINE1B-018,rubric footprint: footprint bands: disk 463 MB
+local-server,nvidia/stt_en_fastconformer_transducer_large,footprint,8.0,C,S-WS11BASELINE1B-015;S-WS11BASELINE1B-016;S-WS11BASELINE1B-017;S-WS11BASELINE1B-018,rubric footprint: footprint bands: disk 457 MB
+local-server,nyralabs/crisperwhisper,footprint,2.0,C,S-WS02-001;S-WS02-008;S-WS02-096,rubric footprint: footprint bands: disk 3220 MB
+local-server,openai/whisper-base,footprint,10.0,C,S-WS11OPEN1-003;S-WS11OPEN1-004;S-WS11OPEN1-015;S-WS11OPEN1-016,"rubric footprint: footprint bands: RAM 0.388 GB, disk 148 MB"
+local-server,openai/whisper-base.en,footprint,10.0,C,S-WS11OPEN1-009;S-WS11OPEN1-010;S-WS11OPEN1-015;S-WS11OPEN1-016,"rubric footprint: footprint bands: RAM 0.388 GB, disk 148 MB"
+local-server,openai/whisper-large,footprint,4.0,C,S-WS11OPEN1-007;S-WS11OPEN1-008;S-WS11OPEN1-015;S-WS11OPEN1-016,"rubric footprint: footprint bands: RAM 3.9 GB, disk 3094.6 MB"
+local-server,openai/whisper-large-v3,footprint,4.0,C,S-WS01C-019;S-WS01C-026;S-WS01C-077;S-WS01C-078,"rubric footprint: footprint bands: RAM 3.9 GB, disk 3087 MB"
+local-server,openai/whisper-large-v3-turbo,footprint,4.0,C,S-WS01C-020;S-WS01C-026;S-WS01C-077;S-WS01C-110,rubric footprint: footprint bands: disk 1618 MB
+local-server,openai/whisper-medium,footprint,5.0,C,S-WS11OPEN1-005;S-WS11OPEN1-006;S-WS11OPEN1-015;S-WS11OPEN1-016,"rubric footprint: footprint bands: RAM 2.1 GB, disk 1533.8 MB"
+local-server,openai/whisper-medium.en,footprint,5.0,C,S-WS11OPEN1-013;S-WS11OPEN1-014;S-WS11OPEN1-015;S-WS11OPEN1-016,"rubric footprint: footprint bands: RAM 2.1 GB, disk 1533.8 MB"
+local-server,openai/whisper-small.en,footprint,9.0,C,S-WS11OPEN1-011;S-WS11OPEN1-012;S-WS11OPEN1-015;S-WS11OPEN1-016,"rubric footprint: footprint bands: RAM 0.852 GB, disk 487.6 MB"
+local-server,openai/whisper-tiny,footprint,10.0,C,S-WS11OPEN1-001;S-WS11OPEN1-002;S-WS11OPEN1-015;S-WS11OPEN1-016,"rubric footprint: footprint bands: RAM 0.273 GB, disk 77.7 MB"
+local-server,openmoss-team/moss-transcribe-diarize,footprint,4.0,C,S-WS01C-074;S-WS01C-066;S-WS02-044;S-WS02-034,rubric footprint: footprint bands: disk 1833 MB
+local-server,openmoss-team/moss-transcribe-preview-2b,footprint,1.0,C,S-WS11OPEN4-017;S-WS11OPEN4-018,rubric footprint: footprint bands: disk 4838 MB
+local-server,pfluo/k2fsa-zipformer-chinese-english-mixed,footprint,8.0,C,S-WS11OPEN4-024;S-WS11OPEN4-022;S-WS11OPEN4-023;S-WS11OPEN4-021,rubric footprint: footprint bands: disk 295 MB
+local-server,qwen/qwen2-audio-7b,footprint,1.0,C,S-WS11OPEN6A-001;S-WS11OPEN6A-002;S-WS11OPEN6A-003;S-WS11OPEN6A-004,rubric footprint: footprint bands: disk 16794 MB
+local-server,qwen/qwen2.5-omni-7b,footprint,1.0,C,S-WS11OPEN6A-009;S-WS11OPEN6A-010;S-WS11OPEN6A-011;S-WS11OPEN6A-012,rubric footprint: footprint bands: disk 22363 MB
+local-server,qwen/qwen3-asr-0.6b,footprint,4.0,C,S-WS01C-029;S-WS01C-028;S-WS02-025;S-WS02-027,rubric footprint: footprint bands: disk 1876 MB
+local-server,qwen/qwen3-asr-1.7b,footprint,1.0,C,S-WS01C-028;S-WS01C-076;S-WS02-001;S-WS02-027,rubric footprint: footprint bands: disk 4699 MB
+local-server,qwen/qwen3-omni-30b-a3b,footprint,1.0,C,S-WS11OPEN6A-008;S-WS11OPEN6A-009;S-WS11OPEN6A-010;S-WS11OPEN6A-011,rubric footprint: footprint bands: disk 70523 MB
+local-server,reson8/rumble-2-flash,footprint,4.0,C,S-WS02-075;S-WS02-032;S-WS02-057;S-WS02-094,rubric footprint: footprint bands: disk 1386 MB
+local-server,soundsgoodai/zipformer-cr-ctc-transducer-xl-290m,footprint,4.0,C,S-WS11OPEN4-020;S-WS11OPEN4-019;S-WS11OPEN4-018;S-WS11OPEN4-021,rubric footprint: footprint bands: disk 1155 MB
+local-server,soundsgoodai/zipformer-transducer-xl-290m,footprint,4.0,C,S-WS11OPEN4-019;S-WS11OPEN4-018;S-WS11OPEN4-021;S-WS11OPEN4-034,rubric footprint: footprint bands: disk 1153 MB
+local-server,speechbrain/asr-conformer-loquacious,footprint,4.0,C,S-WS11OPEN3-021;S-WS11OPEN3-022;S-WS11OPEN3-023;S-WS11OPEN3-034,rubric footprint: footprint bands: disk 1944 MB
+local-server,speechbrain/asr-wav2vec2-librispeech,footprint,4.0,C,S-WS11BASELINE1B-001;S-WS11BASELINE1B-002;S-WS11BASELINE1B-003;S-WS11BASELINE1B-004,rubric footprint: footprint bands: disk 1270 MB
+local-server,trelis/streaming-transcription-1,footprint,1.0,C,S-WS11OPEN2-028;S-WS11OPEN2-029;S-WS11OPEN2-030;S-WS11OPEN2-044,rubric footprint: footprint bands: disk 4699 MB
+local-server,voxnexusai/voxnexus-asr-en-24m-v1,footprint,10.0,C,S-WS11OPEN5A-001;S-WS11OPEN5A-003;S-WS11OPEN5A-004;S-WS11OPEN5A-005,rubric footprint: footprint bands: disk 25.7 MB
+local-server,voxnexusai/voxnexus-asr-zh-28m-v1,footprint,10.0,C,S-WS11OPEN5A-002;S-WS11OPEN5A-003;S-WS11OPEN5A-004;S-WS11OPEN5A-005,"rubric footprint: footprint bands: RAM 0.09 GB, disk 30.9 MB"
+local-server,zai-org/glm-asr-nano-2512,footprint,1.0,C,S-WS02-055;S-WS02-052;S-WS02-109;S-WS02-107,rubric footprint: footprint bands: disk 4523 MB

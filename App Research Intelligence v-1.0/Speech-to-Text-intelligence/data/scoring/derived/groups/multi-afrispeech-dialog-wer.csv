@@ -1,0 +1,11 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+multi-afrispeech-dialog-wer,nvidia/parakeet-tdt-0.6b-v2,True,11.23,11.23,10.0,10.0,1,B-WS07-096,"long-form simulated medical + general conversations, African-accented English",C,B-WS07-096
+multi-afrispeech-dialog-wer,distil-whisper/distil-large-v3.5,True,11.5,11.23,9.7652,8.75,1,B-WS07-097,"long-form simulated medical + general conversations, African-accented English",C,B-WS07-097
+multi-afrispeech-dialog-wer,google/gemini-2.0-flash,True,12.02,11.23,9.3428,7.5,1,B-WS07-098,"long-form simulated medical + general conversations, African-accented English",C,B-WS07-098
+multi-afrispeech-dialog-wer,intron/sahara-v2,True,12.02,11.23,9.3428,6.25,1,B-WS07-099,"long-form simulated medical + general conversations, African-accented English",C,B-WS07-099
+multi-afrispeech-dialog-wer,google/gemini-2.5-flash,True,12.48,11.23,8.9984,5.0,1,B-WS07-100,"long-form simulated medical + general conversations, African-accented English",C,B-WS07-100
+multi-afrispeech-dialog-wer,microsoft/azure-speech-to-text,False,13.29,11.23,8.45,,1,B-WS07-101,"long-form simulated medical + general conversations, African-accented English",C,B-WS07-101
+multi-afrispeech-dialog-wer,openai/whisper-large-v3,True,13.49,11.23,8.3247,3.75,1,B-WS07-102,"long-form simulated medical + general conversations, African-accented English",C,B-WS07-102
+multi-afrispeech-dialog-wer,amazon/transcribe,True,14.02,11.23,8.01,2.5,1,B-WS07-103,"long-form simulated medical + general conversations, African-accented English",C,B-WS07-103
+multi-afrispeech-dialog-wer,openai/gpt-4o-transcribe,True,15.03,11.23,7.4717,1.25,1,B-WS07-104,"long-form simulated medical + general conversations, African-accented English",C,B-WS07-104
+multi-afrispeech-dialog-wer,google/chirp_3,True,17.53,11.23,6.4062,0.0,1,B-WS07-105,"long-form simulated medical + general conversations, African-accented English",C,B-WS07-105

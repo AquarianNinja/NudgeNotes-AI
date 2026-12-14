@@ -1,0 +1,13 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+assemblyai-batch-accent-spanish-wer,elevenlabs/scribe_v2,True,8.9,8.9,10.0,10.0,1,B-WS03-4254,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4254
+assemblyai-batch-accent-spanish-wer,assemblyai/assemblyai-stt-3-7,True,9.3,8.9,9.5699,9.0909,1,B-WS03-4259,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4259
+assemblyai-batch-accent-spanish-wer,assemblyai/universal-3-5-pro,True,9.4,8.9,9.4681,8.1818,1,B-WS03-4264,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4264
+assemblyai-batch-accent-spanish-wer,microsoft/azure-transcribe,True,10.2,8.9,8.7255,7.2727,1,B-WS03-4284,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4284
+assemblyai-batch-accent-spanish-wer,mistralai/voxtral-mini-2602,True,11.8,8.9,7.5424,6.3636,1,B-WS03-4269,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4269
+assemblyai-batch-accent-spanish-wer,google/gemini-3.5-transcribe,True,12.6,8.9,7.0635,5.4545,1,B-WS03-4274,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4274
+assemblyai-batch-accent-spanish-wer,openai/gpt-4o-transcribe,True,12.8,8.9,6.9531,4.5455,1,B-WS03-4299,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4299
+assemblyai-batch-accent-spanish-wer,coherelabs/cohere-transcribe-03-2026,True,13.5,8.9,6.5926,3.6364,1,B-WS03-4289,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4289
+assemblyai-batch-accent-spanish-wer,gladia/solaria-1,True,13.7,8.9,6.4964,2.7273,1,B-WS03-4314,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4314
+assemblyai-batch-accent-spanish-wer,soniox/stt-async-v5,True,14.9,8.9,5.9732,1.8182,1,B-WS03-4309,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4309
+assemblyai-batch-accent-spanish-wer,amazon/transcribe,True,15.1,8.9,5.894,0.9091,1,B-WS03-4294,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4294
+assemblyai-batch-accent-spanish-wer,nvidia/parakeet-tdt-0.6b-v3,True,21.2,8.9,4.1981,0.0,1,B-WS03-4304,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4304

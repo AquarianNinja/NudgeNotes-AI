@@ -1,0 +1,515 @@
+{
+  "workstream": "WS08",
+  "lens": "identity-lifecycle-availability-categorisation",
+  "auditor": "WS10 independent audit (identity lens)",
+  "audit_date": "2026-12-13",
+  "status": "complete",
+  "scope_note": "WS08 wrote no models.json. Records audited = 42 runtime/engine candidates (36 profiled or rejected with claims) + 35 distinct model_ids in WS08-benchmarks.csv + 8 arXiv papers + every 'O' (official) cell in the section 3.3 model x runtime matrix + lifecycle/deprecation claims. >45 records, so: all runtime identities/versions/licences, all benchmark model_ids (HF API), all papers, all O cells that a single primary fetch can confirm, and every deprecation/lifecycle claim.",
+  "claims_to_check": [
+    "R01 whisper.cpp ggml-org: v1.9.6 2026-11-23; MIT; VitisAI/OpenVINO 2026.3.0/Core ML; Silero VAD v6.2.0; -tdrz",
+    "R02 faster-whisper SYSTRAN: v1.2.1 2025-10-31; MIT; HF auto-download",
+    "R03 CTranslate2 OpenNMT: v4.9.3 2026-12-12; MIT; FP16/BF16/INT16/INT8/AWQ INT4; Apple MPS experimental",
+    "R04 WhisperX m-bain: BSD-2-Clause; pyannote community-1 gated; HF token",
+    "R05 insanely-fast-whisper: Apache-2.0; CUDA+MPS only",
+    "R06 Argmax OSS argmaxinc/argmax-oss-swift: renamed from WhisperKit; v1.1.1 2026-10-08; MIT; SpeakerKit/TTSKit",
+    "R07 Argmax SDK 2 blog 2026-04-07; Pro-only Parakeet",
+    "R08 FluidAudio: v0.18.6 2026-12-08; Apache-2.0; offlineMode; model list (Parakeet Ultra, Phonon-2, Nemotron 3.5 Transcribe Lite, LFM3-Audio-2B, Bark 3.0)",
+    "R09 mlx-whisper (mlx-examples) MIT; MLX v0.32.5 2026-11-25",
+    "R10 parakeet-mlx senstella: Apache-2.0; default mlx-community/parakeet-tdt-0.6b-v3; bf16",
+    "R11 lightning-whisper-mlx: last push 2024-05-08; no licence",
+    "R12 mlx-audio Blaizzy: MIT; STT model list",
+    "R13 ANEForge sbryngelson: exists; MIT; private framework symbols",
+    "R14 ONNX Runtime v1.32.0 2026-11-13; MIT",
+    "R15 onnx-asr istupakov: MIT; model list",
+    "R16 sherpa-onnx k2-fsa: Apache-2.0; NPUs; model index; latest version",
+    "R17 Transformers.js 4.3.2 2026-10-28; Apache-2.0; ASR archs incl Parakeet/Cohere/Granite/Voxtral Realtime",
+    "R18 NeMo Speech NVIDIA-NeMo/Speech v3.0.0 2026-08-07; Apache-2.0; news items",
+    "R19 TensorRT-LLM supported-models: Whisper PyTorch backend; licence",
+    "R20 LiteRT-LM v0.20.2 2026-12-09; audio for Gemma family",
+    "R21 ExecuTorch v1.6.0 2026-11-12; BSD; voice examples",
+    "R22 Qualcomm AI Hub Models v0.68.0 2026-12-02; cards licence; chip names",
+    "R23 Qualcomm GenieX (formerly nexa-sdk) BSD-3-Clause; no ASR",
+    "R24 OpenVINO GenAI 2026.5.1.0 2026-12-10; Apache-2.0; ASRPipeline Whisper/Qwen3-ASR/SenseVoice; NPU static shapes",
+    "R25 AMD Ryzen AI Software 1.9.0",
+    "R26 vLLM v0.35.0 2026-12-08; Apache-2.0; transcription/realtime model lists; 600 s / 25 MB defaults",
+    "R27 llama.cpp: latest tag v1.1.1 2026-12-04, versioning moved from bNNNN; MIT; audio models",
+    "R28 Vosk alphacep: Apache-2.0",
+    "R29 Moonshine Voice moonshine-ai: MIT; Moonshine Community License legacy non-English",
+    "R30 Kyutai DSM: code MIT/Apache, weights CC-BY-4.0; stt-1b-en_fr 0.5 s, stt-2.6b-en 2.5 s",
+    "R31 Cactus: Apache-2.0 incl binaries; Whistle",
+    "R32 Apple SpeechAnalyzer/SpeechTranscriber/DictationTranscriber 26.0+ incl tvOS; AssetInventory",
+    "R33 ML Kit GenAI Speech Recognition: beta; Basic/Advanced; devices; locales",
+    "R34 Android SpeechRecognizer on-device factories deprecated in API level 10000",
+    "R35 ORT DirectML EP sustained engineering; WinML",
+    "R36 Android NNAPI deprecated in Android 15",
+    "R37 ORT ROCm EP deprecated; CoreML/VitisAI/RKNPU/CANN preview",
+    "M01-M35 every benchmark model_id resolves to a real HF repo (or is flagged as non-standard)",
+    "P01-P08 arXiv 2503.09905, 2511.08093, 2604.14493, 2507.07877, 2609.28739, 2405.01004, 2612.14803, 2507.10860: existence, authors, dates, affiliation",
+    "X01-X50 every 'O' cell in section 3.3 matrix",
+    "N01 unfamiliar post-cutoff names: Parakeet Ultra, Phonon-2, Nemotron 3.5 Transcribe (30B-A4B, Lite), LFM3-Audio-2B, Bark 3.0, Cohere Transcribe 2.0/nano, Granite Speech 5.0 TurboCTC, Voxtral-Mini-4B-Realtime-2602, Nemotron-3.5-ASR-Streaming-0.6B",
+    "K01 category conflation: Cactus Whistle, LiteRT-LM, GenieX, Kyutai, Moonshine (model vs runtime), WhisperX (wrapper), OS engines"
+  ],
+  "progress_log": [
+    "2026-12-13: read WS08 report, sources CSV (62), benchmarks CSV (421 rows, 35 model_ids)",
+    "GitHub releases (atom/HTML/API) checked for 20 runtimes; raw READMEs fetched for 30 repos; HF API checked for all 35 benchmark model_ids + 40 related repos; arXiv API for 8 papers",
+    "Official docs checked: Apple SpeechAnalyzer/SpeechTranscriber/DictationTranscriber/AssetInventory JSON, ML Kit GenAI Speech Recognition, Android SpeechRecognizer, NNAPI, ORT EP overview + DirectML, OpenVINO GenAI ASR, AMD Ryzen AI 1.9.0, sherpa-onnx model index, Qualcomm AI Hub cards (v0.68.0)",
+    "Interim findings recorded (see findings); remaining: moonshine v2 mapping, zipformer source, final write",
+    "2026-12-13: all checks complete; final-pass re-verification of every number/date quoted in findings (HF API, saved READMEs, feeds); 26 findings (3 critical, 6 important, 17 minor); 37 confirmed samples"
+  ],
+  "findings": [
+    {
+      "finding_id": "WS08-ID-01",
+      "severity": "critical",
+      "location": "WS08-edge-runtimes.md s3.3 matrix row 'Parakeet TDT 0.6B v2/v3' QAI cell; s3.3 'Matrix takeaways' bullet 2; s5 item 5; s3.6.3 flagship row",
+      "claim": "Parakeet TDT v2/v3 'has no Qualcomm NPU card' (QAI cell '-'); 'Parakeet is measured only on iPhone (load times), RK3588 and A53'.",
+      "issue_type": "incorrect",
+      "verdict": "refuted",
+      "evidence": "Qualcomm AI Hub publishes qualcomm/Parakeet-TDT-0.6B-v3 (HF API createdAt 2026-11-05, lastModified 2026-12-02) and the model is in ai-hub-models v0.68.0 at src/qai_hub_models/models/parakeet_tdt - the exact AI Hub release WS08 cites (S-WS08-032). The card lists per-component NPU latency (e.g. encoder, float, ONNX on NPU: 40.481 ms on Snapdragon 8 Elite For Galaxy, 32.454 ms on 8 Elite Gen 5 For Galaxy, 29.801 ms on 8 Elite Extreme Gen 6) for float and 'mixed_with_float' precision via ONNX and QNN_DLC, notes Qualcomm Voice AI SDK compatibility, and states WER 1.93/3.59 (LibriSpeech clean/other). The card predates the WS08 access date (2026-12-12), so the claim was wrong when written. No mid-range (7 Gen 4) or QCS6490 rows were seen, so the mid-range gap still holds.",
+      "evidence_url": "https://huggingface.co/qualcomm/Parakeet-TDT-0.6B-v3",
+      "proposed_correction": "Set QAI cell to 'O (v3; float, mixed_with_float)' with a new source (qualcomm/Parakeet-TDT-0.6B-v3 card, AI Hub v0.68.0). Rewrite takeaway to: 'Parakeet v3 has an official Qualcomm AI Hub NPU card (flagship Snapdragon 8 Elite family, X Elite, Dragonwing; Tier C latency) but no whisper.cpp/CTranslate2 path'. Add Snapdragon NPU Parakeet evidence to s3.6.1 and the flagship row of s3.6.3, and correct s5 item 5."
+    },
+    {
+      "finding_id": "WS08-ID-02",
+      "severity": "important",
+      "location": "WS08-edge-runtimes.md s3.3 matrix row 'Qwen3-ASR 0.6B/1.7B' QAI cell; s3.3 takeaway bullet 3; s5 item 5",
+      "claim": "Qwen3-ASR has no Qualcomm entry; 'Canary, Granite, Voxtral and Qwen3-ASR ... Phone-class evidence for them is absent'.",
+      "issue_type": "incorrect",
+      "verdict": "refuted",
+      "evidence": "qualcomm/Qwen3-ASR-0.6B and qualcomm/Qwen3-ASR-1.7B exist (HF API createdAt 2026-11-18, modified 2026-12-02) and are in ai-hub-models v0.68.0 (src/qai_hub_models/models/qwen3_asr_0_6b, qwen3_asr_1_7b return 200). The 0.6B card reports GENIEX_LLAMACPP q8_0 response rates on Snapdragon 8 Elite Gen 5 For Galaxy (about 66-76 tok/s at context 512) and 8 Elite For Galaxy (57-67 tok/s), i.e. vendor (Tier C) phone-class evidence for Qwen3-ASR does exist. The claim stays true for Canary, Granite and Voxtral (no qualcomm/* card found by HF search).",
+      "evidence_url": "https://huggingface.co/qualcomm/Qwen3-ASR-0.6B",
+      "proposed_correction": "Set QAI cell for Qwen3-ASR to 'O (q8_0 via GenieX/llama.cpp)'. Amend the takeaway and s5 item 5 to exclude Qwen3-ASR, citing the Qualcomm cards as Tier C tokens/s evidence (not RTF; no WER)."
+    },
+    {
+      "finding_id": "WS08-ID-03",
+      "severity": "important",
+      "location": "WS08-edge-runtimes.md s2.1 row 26 'Qualcomm GenieX (formerly NexaAI nexa-sdk)'",
+      "claim": "GenieX rejected (R): 'LLM/VLM runtime only (llama.cpp + QAIRT); no ASR focus'.",
+      "issue_type": "category-conflation",
+      "verdict": "corrected",
+      "evidence": "The redirect nexa-sdk -> qualcomm/GenieX and the BSD-3-Clause licence check out. However, Qualcomm's own Qwen3-ASR-0.6B/1.7B AI Hub cards (v0.68.0) say to deploy via the GenieX quickstart and report results for the GENIEX_LLAMACPP runtime. GenieX is therefore a documented, Qualcomm-supported path for audio-LLM ASR (Qwen3-ASR) on Snapdragon, even though its README talks about LLMs and VLMs. It runs on Snapdragon only (README).",
+      "evidence_url": "https://huggingface.co/qualcomm/Qwen3-ASR-1.7B",
+      "proposed_correction": "Change status from R to P (or 'P - audio-LLM ASR only'). Note: 'Snapdragon-only; Qualcomm documents Qwen3-ASR 0.6B/1.7B (q8_0) via GenieX llama.cpp runtime; no dedicated ASR models'. Add GenieX to the Qwen3-ASR matrix row."
+    },
+    {
+      "finding_id": "WS08-ID-04",
+      "severity": "critical",
+      "location": "WS08-edge-runtimes.md s2.2 bullet 'NVIDIA Nemotron: ... 3.5 Transcribe Lite'; s3.3 matrix row 'Nemotron 3.5 Transcribe 30B-A4B (Lite in FA)' FA cell 'O (Lite)'",
+      "claim": "'Nemotron 3.5 Transcribe Lite' is listed as an NVIDIA Nemotron model, and FluidAudio is marked as official support for the Nemotron 3.5 Transcribe 30B-A4B family.",
+      "issue_type": "category-conflation",
+      "verdict": "corrected",
+      "evidence": "FluidAudio's Documentation/ASR/NemotronTranscribeLite.md says that '\"Lite\" is our name for this setup, not an NVIDIA release'. The setup is the ~600M ASR encoder plus the CTC timestamp head of NVIDIA Nemotron 3.5 Transcribe, without its 30B language model, plus Nemotron-3-Diarization. Used as a greedy CTC recognizer, 'it is much less accurate than the full model'. The Core ML repo is FluidInference/nemotron-3.5-transcribe-lite-coreml (openmdw-1.1, created 2026-10-28). So FluidAudio does not run Nemotron-3.5-Transcribe-30B-A4B, the speech LLM that vLLM and NeMo serve. Severity rationale: this is an incorrect developer attribution (model identity). It also gives an official-support cell for a model FluidAudio does not run; FluidAudio reports the Lite setup at 5.50% WER on LibriSpeech test-clean against 1.09% for the full model, and 26.4% WER on AMI.",
+      "evidence_url": "https://github.com/FluidInference/FluidAudio/blob/main/Documentation/ASR/NemotronTranscribeLite.md",
+      "proposed_correction": "Remove 'Lite' from the NVIDIA list in s2.2 and list it as 'FluidAudio Nemotron 3.5 Transcribe Lite (FluidInference configuration: encoder + CTC head of nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B + Nemotron-3-Diarization; not an NVIDIA release)'. In the matrix, set the FA cell of the 30B-A4B row to '- (only a derived encoder+CTC setup, see note)' or add a separate row for the Lite configuration."
+    },
+    {
+      "finding_id": "WS08-ID-05",
+      "severity": "important",
+      "location": "WS08-edge-runtimes.md s3.3 matrix row 'Cohere Transcribe (03-2026 / 2.0 / nano)' FA cell '-'; s5 item 5",
+      "claim": "No FluidAudio (Core ML/ANE) support found for Cohere Transcribe; Cohere Transcribe listed among models without phone-class evidence.",
+      "issue_type": "incorrect",
+      "verdict": "refuted",
+      "evidence": "FluidAudio Documentation/Models.md lists Cohere Transcribe 03-2026 (FluidInference/cohere-transcribe-03-2026-coreml, INT8 encoder, iOS 18+), Cohere Transcribe 2.0 Nano (FluidInference/cohere-transcribe-2.0-nano-coreml, about 70 ms per 35 s window on the ANE) and 2.0 (FP16 only). The v0.18.6 release (2026-12-08), which WS08 itself cites as the version it checked, is titled 'Cohere Transcribe 2.0 and 2.0 Nano'. v0.18.7 (2026-12-12) adds Cohere 2.0 word timestamps. These are vendor (Tier C) on-device Apple numbers.",
+      "evidence_url": "https://github.com/FluidInference/FluidAudio/blob/main/Documentation/Models.md",
+      "proposed_correction": "Set the FA cell to 'O (03-2026, 2.0, 2.0 Nano; Core ML, iOS 18+)'. Add a note that Cohere 2.0 Nano runs about 70 ms per 35 s window on the ANE (vendor, Tier C). Remove Cohere Transcribe from the 'no Apple path' framing in s3.3 bullet 3 and s5 item 5, while keeping the point that no Android or phone RTF numbers exist."
+    },
+    {
+      "finding_id": "WS08-ID-06",
+      "severity": "important",
+      "location": "WS08-edge-runtimes.md s3.8 last paragraph ('Telemetry: none of the runtime READMEs read state telemetry'); s3.1.1 Cactus row; s3.8 Cactus row",
+      "claim": "None of the runtime READMEs that were read mention telemetry.",
+      "issue_type": "privacy",
+      "verdict": "refuted",
+      "evidence": "The Cactus README (S-WS08-022, which WS08 cites) says: 'Anonymous Python usage counts can be disabled with CACTUS_TELEMETRY=0'. The Python package therefore sends usage telemetry unless the user opts out. That conflicts with an offline/privacy requirement unless the variable is set.",
+      "evidence_url": "https://github.com/cactus-compute/cactus",
+      "proposed_correction": "Amend the telemetry sentence: 'Cactus (Python package) sends anonymous usage counts by default; set CACTUS_TELEMETRY=0. No other README read states telemetry; network traffic not inspected.' Add 'opt-out telemetry' to the Cactus rows in s3.1.1 and s3.8."
+    },
+    {
+      "finding_id": "WS08-ID-07",
+      "severity": "important",
+      "location": "WS08-benchmarks.csv model_id for B-WS08 rows of fluidinference/parakeet-ultra-coreml, fluidinference/phonon-2-coreml, fluidinference/paraformer-large-zh-coreml, fluidinference/parakeet-realtime-eou-120m-coreml; WS08-edge-runtimes.md s2.2 'Parakeet variants: Ultra, Redux and Unified-en-0.6b'",
+      "claim": "Core ML conversion repositories are used as model_id, and Parakeet Ultra/Redux are grouped with NVIDIA's Parakeet-unified as 'Parakeet variants'.",
+      "issue_type": "duplicate",
+      "verdict": "corrected",
+      "evidence": "The brief (s3) requires the underlying model's HF repo id, with one record per underlying model. FluidAudio's docs name the upstreams. Parakeet Ultra is moondream/parakeet-ultra, a Moondream post-training of parakeet-tdt-0.6b-v3 (HF, created 2026-09-22, CC-BY-4.0). Phonon-2 is FermionResearch/Phonon-2 (created 2026-09-28, CC-BY-4.0, base model parakeet-tdt-0.6b-v3). Parakeet Realtime EOU is nvidia/parakeet_realtime_eou_120m-v1 (created 2025-10-10). Paraformer-large zh is FunASR's Paraformer-large: the conversion card names iic/speech_paraformer-large_asr_nat-zh-cn-16k-common-vocab8404-pytorch on ModelScope, with license 'other' (paraformer-upstream, linked to modelscope/FunASR). Parakeet Redux is moondream/parakeet-redux (created 2026-09-18, CC-BY-4.0). WS08 is inconsistent: it already uses upstream ids for other FluidInference conversions (nvidia/nemotron-speech-streaming-en-0.6b, funaudiollm/sensevoicesmall, nvidia/parakeet-tdt-0.6b-v3). Using conversion ids will create duplicate model records when merged with WS02/WS03. They also hide the developer: Ultra and Redux are Moondream models, not NVIDIA models.",
+      "evidence_url": "https://github.com/FluidInference/FluidAudio/blob/main/Documentation/ASR/ParakeetUltra.md",
+      "proposed_correction": "Re-key the rows to moondream/parakeet-ultra, fermionresearch/phonon-2 and nvidia/parakeet_realtime_eou_120m-v1. For Paraformer-large use iic/speech_paraformer-large_asr_nat-zh-cn-16k-common-vocab8404-pytorch, or the HF mirror WS02 confirms. Keep the Core ML repo in model_revision. In s2.2, attribute Ultra and Redux to Moondream and Phonon-2/2.5 to Fermion Research, and keep Unified-en-0.6b as NVIDIA."
+    },
+    {
+      "finding_id": "WS08-ID-08",
+      "severity": "critical",
+      "location": "WS08-benchmarks.csv model_id 'funasr/paraformer-zh-small' (6 rows, S-WS08-057), 'alphacephei/vosk-model-small' (1 row, S-WS08-037), 'k2-fsa/zipformer-streaming (qualcomm/Zipformer)' (9 rows, S-WS08-062)",
+      "claim": "These are given as model identifiers.",
+      "issue_type": "incorrect",
+      "verdict": "refuted",
+      "evidence": "HF API: funasr/paraformer-zh-small does not exist (401 'Invalid username or password', HF's response for missing repos); funasr/paraformer-zh does exist. alphacephei/vosk-model-small is not an HF repo, and 'vosk-model-small' is a family of per-language models, not one model. The Qualcomm Zipformer card states 'Model checkpoint: pfluo/k2fsa-zipformer-chinese-english-mixed' (HF, created 2023-01-13, Apache-2.0). That checkpoint is a Chinese-English bilingual streaming Zipformer, so the generic id hides its identity and language scope. Severity rationale: the model identity is incorrect, because the model_id does not resolve to any real repository (brief s3: model_id = HF repo id).",
+      "evidence_url": "https://huggingface.co/qualcomm/Zipformer",
+      "proposed_correction": "Replace with resolvable ids: the sherpa-onnx package actually named in S-WS08-057 (e.g. 'k2-fsa/sherpa-onnx-paraformer-zh-small-2024-03-09' if that is the package the paper used; otherwise mark the model_id Unknown with the paper's wording). Use 'pfluo/k2fsa-zipformer-chinese-english-mixed' for the Qualcomm Zipformer rows and note zh-en. For Vosk, use the exact model package name (e.g. vosk-model-small-en-us-0.15) or 'alphacephei/vosk-model-small-<lang>' with a note that it is hosted outside HF."
+    },
+    {
+      "finding_id": "WS08-ID-09",
+      "severity": "important",
+      "location": "WS08-edge-runtimes.md s2.2 'Bark 3.0 (listed by FluidAudio; model type not verified, S-007)'; s3.8 FluidAudio row ('Apache-2.0; Sortformer weights NVIDIA Open Model License')",
+      "claim": "Bark 3.0's model type is not verified, and Sortformer is the only non-Apache weight licence noted for FluidAudio.",
+      "issue_type": "license",
+      "verdict": "corrected",
+      "evidence": "FluidAudio Documentation/ASR/Bark3.md: Underdog Bark 3.0 and Bark 3.0 Clean by Conway Research (Underdog) are English-only ASR post-trainings of parakeet-tdt-0.6b-v3, made via moondream/parakeet-ultra. Upstream ConwayResearch/Underdog-Bark-3.0 and -Clean now resolve to LoyalAI/Underdog-Bark-3.0 and -Clean (created 2026-10-15, modified 2026-11-05), whose cards declare license: cc-by-nc-4.0 (non-commercial). The FluidInference/bark-3.0-coreml conversion (created 2026-10-21) is tagged cc-by-4.0, Bark3.md credits the upstream as 'CC-BY-4.0', and the FluidAudio README says its models have 'permissive licenses'. All of these contradict the current upstream licence, which may have changed after the conversion; the history was not verified. Other FluidAudio-distributed weights are not Apache either: LFM3-Audio-2B (LiquidAI, licence 'other'), the Nemotron Transcribe Lite conversion (openmdw-1.1), and nemotron-speech-streaming (licence 'other').",
+      "evidence_url": "https://huggingface.co/LoyalAI/Underdog-Bark-3.0",
+      "proposed_correction": "In s2.2, state 'Bark 3.0 = English ASR fine-tune of Parakeet TDT v3 by Conway Research/LoyalAI (Underdog); upstream CC-BY-NC-4.0 (non-commercial) despite the cc-by-4.0 tag on the FluidInference conversion'. In s3.8, add 'model weights carry their own licences (e.g. Bark 3.0 CC-BY-NC-4.0, LFM3-Audio 'other', NVIDIA OML/OpenMDW); do not rely on FluidAudio's permissive-licence statement'. Hand to WS09."
+    },
+    {
+      "finding_id": "WS08-ID-10",
+      "severity": "minor",
+      "location": "WS08-benchmarks.csv model_id 'usefulsensors/moonshine-base' (8 rows) and 'usefulsensors/moonshine-tiny' (5 rows); rows with model_revision 'Moonshine Base-EN v2 (sherpa-onnx)'; kyutai/stt-2.6b-en row with revision 'stt-2.6b-en / stt-1b-en_fr'; openai/whisper-large-v3 rows with revision 'large' (whisper.cpp memory table); voxnexusai/* rows",
+      "claim": "These model ids and revisions identify the models measured.",
+      "issue_type": "outdated",
+      "verdict": "corrected",
+      "evidence": "The HF API redirects UsefulSensors/moonshine-base and moonshine-tiny to moonshine-ai/moonshine-base and moonshine-ai/moonshine-tiny (the org was renamed; GitHub usefulsensors/moonshine also 301s to moonshine-ai/moonshine). sherpa-onnx labels its 2026-02-27 'quantized' Moonshine packages as 'Moonshine v2'. These are a later release than the v1 moonshine-base repo (created 2024-11-02, last modified 2025-01-30), so filing v2 measurements under the v1 repo id mixes revisions. The Kyutai row merges two different models. whisper.cpp's memory table says only 'large', not large-v3. voxnexusai/VoxNexus-ASR-*-v1 are gated (gated=auto; the card cannot be read without HF login).",
+      "evidence_url": "https://huggingface.co/api/models/UsefulSensors/moonshine-base",
+      "proposed_correction": "Use moonshine-ai/* ids. Flag the v2 rows with model_id 'moonshine-ai/moonshine-base (v2, sherpa-onnx 2026-02-27 export)' or mark the revision mismatch. Split or annotate the Kyutai merged row, use 'openai/whisper-large (v1/v2/v3 same size)' for the whisper.cpp memory rows, and note the HF gating on VoxNexus models."
+    },
+    {
+      "finding_id": "WS08-ID-11",
+      "severity": "minor",
+      "location": "WS08-edge-runtimes.md s3.1.1 llama.cpp row 'tag v1.1.1 (2026-12-04; versioning moved from bNNNN builds)'; WS08-sources.csv S-WS08-033",
+      "claim": "llama.cpp versioning moved from bNNNN builds to semantic tags.",
+      "issue_type": "misleading-comparison",
+      "verdict": "corrected",
+      "evidence": "v1.1.1 is real and is GitHub's 'latest' release (published 2026-12-04). But the releases feed shows bNNNN build releases still being cut after it (b13178 on 2026-12-10, b13190 on 2026-12-11, b13209 on 2026-12-12). Semantic releases were added alongside build tags; they did not replace them.",
+      "evidence_url": "https://github.com/ggml-org/llama.cpp/releases",
+      "proposed_correction": "Reword to 'v1.1.1 (2026-12-04; semantic-version releases now exist alongside the continuing bNNNN build tags, e.g. b13209 on 2026-12-12)'."
+    },
+    {
+      "finding_id": "WS08-ID-12",
+      "severity": "minor",
+      "location": "WS08-edge-runtimes.md s2.1 row 28 'AMD Ryzen AI Software ... 1.9.0 docs list no ASR'; WS08-sources.csv S-WS08-038; s3.1.1 whisper.cpp row (VitisAI)",
+      "claim": "The Ryzen AI 1.9.0 docs list no ASR, and the documented ASR path is only whisper.cpp's VitisAI backend.",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "The Ryzen AI Software 1.9.0 docs navigation has a 'Whisper.cpp support' page (last updated 2026-12-09). It says 'Ryzen AI provides NPU acceleration for whisper.cpp through an AMD-maintained fork. On AMD Ryzen AI 300 Series systems, Whisper can fully offload the encoder to the NPU ... NPU acceleration is currently supported on Windows only, with Linux support planned' and refers to amd/whisper.cpp. The upstream whisper.cpp README separately documents a VitisAI backend for Ryzen AI 300/400.",
+      "evidence_url": "https://ryzenai.docs.amd.com/en/latest/whisper_cpp.html",
+      "proposed_correction": "Replace with: 'Ryzen AI 1.9.0 docs document whisper.cpp NPU acceleration (AMD-maintained fork amd/whisper.cpp; Ryzen AI 300; Windows only, Linux planned); upstream whisper.cpp also ships a VitisAI encoder backend (300/400)'. Add 'Windows-only (per AMD)' to the whisper.cpp VitisAI note."
+    },
+    {
+      "finding_id": "WS08-ID-13",
+      "severity": "minor",
+      "location": "WS08-edge-runtimes.md s3.1.3 ML Kit row ('Advanced mode ... 22 locales'); WS08-sources.csv S-WS08-049",
+      "claim": "Advanced mode supports 22 locales, and Basic mode supports 15.",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "The ML Kit GenAI Speech Recognition page's language table lists 21 Advanced-mode locales (ar-SA, cmn-Hans-CN, cmn-Hant-TW, da-DK, de-DE, en-US, es-ES, fr-FR, hi-IN, id-ID, it-IT, ja-JP, ko-KR, nl-NL, pl-PL, pt-PT, ru-RU, sv-SE, th-TH, tr-TR, vi-VN), 9 of them marked beta. Basic has 15 locales, 14 of them beta (only en-US is not). The page also says the API 'is offered in beta, and is not subject to any SLA or deprecation policy'. Device list, API 31+ and the unlocked-bootloader restriction were all confirmed.",
+      "evidence_url": "https://developers.google.com/ml-kit/genai/speech-recognition/android",
+      "proposed_correction": "Change 22 to 21 (9 beta). Note that Basic-mode locales are beta except en-US, and add 'no SLA or deprecation policy (beta)' to the lifecycle note."
+    },
+    {
+      "finding_id": "WS08-ID-14",
+      "severity": "minor",
+      "location": "WS08-edge-runtimes.md s3.1.3 Apple DictationTranscriber row ('Same OS versions')",
+      "claim": "DictationTranscriber is available on the same OS set as SpeechAnalyzer (iOS, iPadOS, macOS, tvOS, visionOS, Mac Catalyst 26.0+).",
+      "issue_type": "platform",
+      "verdict": "corrected",
+      "evidence": "Apple's documentation JSON lists platforms. SpeechAnalyzer and SpeechTranscriber: iOS, iPadOS, Mac Catalyst, macOS, tvOS and visionOS 26.0. DictationTranscriber: iOS, iPadOS, Mac Catalyst, macOS and visionOS 26.0, with no tvOS. Its farField/shortForm/atypicalSpeech/customizedLanguage content hints and its custom vocabulary and contextual-word biasing were confirmed.",
+      "evidence_url": "https://developer.apple.com/documentation/speech/dictationtranscriber",
+      "proposed_correction": "Change to 'iOS/iPadOS/macOS/visionOS/Mac Catalyst 26.0+ (not tvOS)'."
+    },
+    {
+      "finding_id": "WS08-ID-15",
+      "severity": "minor",
+      "location": "WS08-edge-runtimes.md s2.1 row 13 and s3.1.1 mlx-audio row ('main, 2026-12'; Tier D community); WS08-sources.csv S-WS08-060 (publisher 'Blaizzy / mlx-audio (community)', URL github.com/Blaizzy/mlx-audio)",
+      "claim": "mlx-audio is a community repo at Blaizzy/mlx-audio; release not checked.",
+      "issue_type": "outdated",
+      "verdict": "corrected",
+      "evidence": "github.com/Blaizzy/mlx-audio now returns 301 to github.com/Neywa-Labs/mlx-audio (GitHub API full_name Neywa-Labs/mlx-audio, MIT, created 2024-11-27). The README says 'Built by Neywa Labs, the local AI company behind Nativ'. The latest release is v0.6.10 (2026-12-07; PyPI mlx-audio 0.6.10).",
+      "evidence_url": "https://github.com/Neywa-Labs/mlx-audio",
+      "proposed_correction": "Update URL/publisher to Neywa-Labs/mlx-audio (company-maintained; formerly Blaizzy/mlx-audio), version v0.6.10 (2026-12-07). Tier for maintainer claims can stay C or D per the brief's convention, but drop 'community-only' wording."
+    },
+    {
+      "finding_id": "WS08-ID-16",
+      "severity": "minor",
+      "location": "WS08-edge-runtimes.md s3.3 matrix vLLM column: VibeVoice-ASR 'C (Transformers backend)'; Nemotron streaming row '-'; Granite Speech row 'O' for '3.3/4.x/5.0'; s3.1.2 vLLM notes 'Parakeet TDT and Nemotron diarization via plugins'",
+      "claim": "vLLM's support for VibeVoice-ASR is community-level, it has no Nemotron streaming support, and Granite Speech 5.0 is covered.",
+      "issue_type": "category-conflation",
+      "verdict": "corrected",
+      "evidence": "vLLM supported_models.md presents the Transformers-backend table as 'models which we officially support in this way' (OmniASR, VibeVoice-ASR). By WS08's own legend (O = listed in the runtime's docs), VibeVoice should be O. The Plugins table also lists 'Nemotron3_5AsrForRNNT | NVIDIA Nemotron 3.5 ASR | vllm-nemotron-asr-plugin (Sohaib-Ahmed21)'. For Granite, the transcription table names ibm-granite/granite-4.0-1b-speech and granite-speech-3.3-2b ('etc.'), and the Granite Speech Plus row names granite-speech-4.1-2b-plus. No 5.0 checkpoint (e.g. ibm-granite/granite-speech-5.0-470m-turboctc or -5.0-2b, both on HF) is named, so 5.0 support in vLLM is unverified.",
+      "evidence_url": "https://github.com/vllm-project/vllm/blob/main/docs/models/supported_models.md",
+      "proposed_correction": "Set VibeVoice-ASR vLLM cell to 'O (Transformers modeling backend)'. Set the Nemotron-3.5-ASR-Streaming vLLM cell to 'C (plugin; RNNT architecture Nemotron3_5AsrForRNNT, named only as NVIDIA Nemotron 3.5 ASR)' and add it to the plugin list in s3.1.2. Narrow the Granite vLLM cell to 3.3/4.0/4.1 (5.0 unverified)."
+    },
+    {
+      "finding_id": "WS08-ID-17",
+      "severity": "minor",
+      "location": "WS08-edge-runtimes.md s3.3 matrix row '...same, ONNX Runtime port' with 'R53 (ORT)' placed in the OA (onnx-asr) column",
+      "claim": "The Microsoft ONNX Runtime re-implementation of Nemotron streaming appears as an onnx-asr research cell.",
+      "issue_type": "category-conflation",
+      "verdict": "corrected",
+      "evidence": "S-WS08-053 (arXiv 2604.14493, Banfic et al.) is Microsoft's own ONNX Runtime port. It is not part of istupakov/onnx-asr, whose README supports NeMo models but does not list Nemotron streaming. Putting it in the onnx-asr column credits the wrong runtime.",
+      "evidence_url": "https://arxiv.org/abs/2604.14493",
+      "proposed_correction": "Move the R cell to a separate 'ONNX Runtime (direct)' column or a footnote. Leave the OA cell for Nemotron streaming as '-'."
+    },
+    {
+      "finding_id": "WS08-ID-18",
+      "severity": "minor",
+      "location": "WS08-edge-runtimes.md s3.3 matrix MLX column (Whisper 'O17 60', turbo 'O60', distil 'O60' vs Parakeet 'C16 60', Canary/Voxtral/Granite/Qwen3/Cohere 'C60'); row 'Nemotron Speech Streaming en 0.6B / Nemotron-3.5-ASR-Streaming 0.6B'",
+      "claim": "The legend O/C is applied consistently.",
+      "issue_type": "category-conflation",
+      "verdict": "corrected",
+      "evidence": "The same source (S-WS08-060, mlx-audio README) is O for the Whisper-family rows but C for every other family. mlx-audio lists all of them in its own README, so the inconsistency is in how the legend was applied. The Nemotron row also merges two distinct models (English-only nvidia/nemotron-speech-streaming-en-0.6b and multilingual nvidia/nemotron-3.5-asr-streaming-0.6b, 40 language-locales).",
+      "evidence_url": "https://github.com/Neywa-Labs/mlx-audio",
+      "proposed_correction": "Use one rule: either O for anything listed in mlx-audio's own README, or C for mlx-audio throughout with O kept for Apple's mlx-whisper. Split the Nemotron row into its two models, or footnote that cells may differ (e.g. mlx-audio and FluidAudio cover both)."
+    },
+    {
+      "finding_id": "WS08-ID-19",
+      "severity": "minor",
+      "location": "WS08-edge-runtimes.md s3.3 matrix row Whisper QAI 'O (tiny, small, small-w8a16)'; distil-whisper row QAI '-'",
+      "claim": "Qualcomm AI Hub covers Whisper tiny, small and small-w8a16, and has no distil-whisper card.",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "An HF search of author=qualcomm returns Whisper-Tiny/Base/Small/Medium, -En variants, Whisper-Large-V3-Turbo, Whisper-Large-V3-Turbo-Quantized (created 2026-08-12), Whisper-Medium-Quantized (2026-10-07) and Distil-Whisper (created 2026-04-09, modified 2026-12-02, card licence MIT). distil_whisper and whisper_large_v3_turbo_quantized are in ai-hub-models v0.68.0. No Moonshine card exists (consistent with WS08).",
+      "evidence_url": "https://huggingface.co/qualcomm/Distil-Whisper",
+      "proposed_correction": "List the full Qualcomm Whisper set (incl. quantized turbo and medium). Set the distil-whisper QAI cell to 'O (qualcomm/Distil-Whisper)'."
+    },
+    {
+      "finding_id": "WS08-ID-20",
+      "severity": "minor",
+      "location": "WS08-edge-runtimes.md s3.1.2 insanely-fast-whisper row ('2024-2026'); WS08-sources.csv S-WS08-035 ('2024-2026'); s3.1.1 Vosk row ('not checked')",
+      "claim": "insanely-fast-whisper is current to 2026, and Vosk's version and maintenance status are unknown.",
+      "issue_type": "outdated",
+      "verdict": "corrected",
+      "evidence": "The insanely-fast-whisper repo's last commit was 2024-05-27 (commits atom feed). The latest PyPI release is 0.0.15 (2024-05-27). The repo is not archived (isArchived false), but it has had no activity for about 2.5 years. Vosk: the latest GitHub release is v0.3.50 (2024-04-22) and the latest PyPI wheel is 0.3.45 (2022-12-14), although master commits continue (2026-12-10).",
+      "evidence_url": "https://github.com/Vaibhavs10/insanely-fast-whisper",
+      "proposed_correction": "Date insanely-fast-whisper as 'last release/commit 2024-05-27 (inactive)'. Record Vosk as 'v0.3.50 (2024-04-22) GitHub; PyPI 0.3.45 (2022-12); repo still committed to'."
+    },
+    {
+      "finding_id": "WS08-ID-21",
+      "severity": "minor",
+      "location": "WS08-edge-runtimes.md s3.1.2 TensorRT-LLM row 'Licence not re-verified'; s5 item 9 (TensorRT-LLM and LiteRT-LM licences not re-verified)",
+      "claim": "TensorRT-LLM and LiteRT-LM licences are unverified.",
+      "issue_type": "license",
+      "verdict": "corrected",
+      "evidence": "TensorRT-LLM's LICENSE says 'This project is licensed under the Apache 2.0 license, unless otherwise specified'. Listed directories of prebuilt kernels and cubins (e.g. cpp/tensorrt_llm/kernels/internal_cutlass_kernels, trtllmGenKernels/*/cubins) are under the NVIDIA Software License Agreement plus Product Specific Terms for NVIDIA AI products. LiteRT-LM's LICENSE is Apache-2.0.",
+      "evidence_url": "https://github.com/NVIDIA/TensorRT-LLM/blob/main/LICENSE",
+      "proposed_correction": "TensorRT-LLM: 'Apache-2.0, except listed prebuilt kernel/cubin directories under NVIDIA Software License Agreement + AI Product Specific Terms'. LiteRT-LM: 'Apache-2.0 (LICENSE)'. Close s5 item 9."
+    },
+    {
+      "finding_id": "WS08-ID-22",
+      "severity": "minor",
+      "location": "WS08-edge-runtimes.md s3.1.1 version column (FluidAudio 'v0.18.6 (2026-12-08)'; sherpa-onnx, onnx-asr, parakeet-mlx, Moonshine, Kyutai, Vosk, Cactus 'not checked'); s5 item 11",
+      "claim": "These are the latest versions at the access date, or were not checked.",
+      "issue_type": "outdated",
+      "verdict": "corrected",
+      "evidence": "FluidAudio v0.18.7 was released 2026-12-12T16:49Z (word timestamps for Cohere 2.0). The remaining 'not checked' versions can now be filled from PyPI and GitHub: sherpa-onnx 2.0.4 (2026-12-09); onnx-asr 0.13.0 (2026-12-11); parakeet-mlx 0.8.1 (2026-12-11, Apache-2.0); moonshine-voice 0.1.6 (2026-11-06); cactus-compute 4.3.1 (2026-11-29; HF runtime repo Cactus-Compute/cactus has release directories 4.0.0 to 4.2.2); whisperx 3.8.6 (2026-05-25). Kyutai delayed-streams-modeling has no GitHub releases, and its last commit to main was 2026-01-26.",
+      "evidence_url": "https://github.com/FluidInference/FluidAudio/releases",
+      "proposed_correction": "Fill in these versions and dates, and note FluidAudio v0.18.7 as current at audit (2026-12-13)."
+    },
+    {
+      "finding_id": "WS08-ID-23",
+      "severity": "minor",
+      "location": "WS08-sources.csv S-WS08-052 published_or_updated '2025-11-11 (v2)'; S-WS08-053 '2026-04-16 (v2)'; S-WS08-054 '2025-07-10 (v2)'",
+      "claim": "v2 dates as given.",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "arXiv API: 2511.08093 v1 2025-11-11, v2 updated 2026-05-20; 2604.14493 v1 2026-04-16, v2 2026-04-19; 2507.07877 v1 2025-07-10, v2 2025-08-01. The v1 dates were given as v2 dates. Titles and authors of all 8 cited papers check out.",
+      "evidence_url": "http://export.arxiv.org/api/query?id_list=2511.08093,2604.14493,2507.07877",
+      "proposed_correction": "Use 'v1 2025-11-11; v2 2026-05-20' (and the equivalent for 053 and 054), or drop the '(v2)' label."
+    },
+    {
+      "finding_id": "WS08-ID-24",
+      "severity": "minor",
+      "location": "WS08-edge-runtimes.md s3.1.1 Cactus row (Platforms 'Mobile'; Accelerators 'CPU/NPU (not verified)'); s2.1 row 34",
+      "claim": "Cactus is a mobile runtime.",
+      "issue_type": "platform",
+      "verdict": "corrected",
+      "evidence": "The current README presents Cactus as a Python package (pip install cactus-compute, v4.3.1). Its HF runtime repo (Cactus-Compute/cactus, Apache-2.0) ships prebuilt binaries per release (latest directory 4.2.2) for 17 targets plus Python wheels. The targets are android-arm64/armv7/riscv64, ios-arm64, ios-sim-arm64, tvos-arm64, watchos-arm64, macos-arm64, linux-x86_64/arm64/armv7/riscv64/mipsel, windows-x86_64/arm64, wasm and wasm-component. Whistle (Cactus-Compute/whistle, Apache-2.0, created 2026-09-30) covers 7 languages (en, de, fr, es, it, nl, pl) with word timestamps. The README notes that the earlier general inference SDK is now cactus-engine.",
+      "evidence_url": "https://huggingface.co/Cactus-Compute/cactus",
+      "proposed_correction": "Change platforms to 'multi-platform: 17 prebuilt targets (Android, iOS/tvOS/watchOS, macOS, Linux incl. RISC-V/MIPS, Windows, WASM); runtime 4.2.2; Python package 4.3.1'. Add Whistle languages and word timestamps."
+    },
+    {
+      "finding_id": "WS08-ID-25",
+      "severity": "minor",
+      "location": "WS08-edge-runtimes.md s3.1.1 whisper.cpp row ('tinydiarize -tdrz'), ExecuTorch row (accelerators list), s3.3 ET cells",
+      "claim": "tinydiarize and the ExecuTorch CUDA/Metal/MLX/WebGPU backends are presented without status caveats.",
+      "issue_type": "other",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "The whisper.cpp README labels the section 'Speaker segmentation via tinydiarize (experimental)'. The ExecuTorch README marks MLX (iOS/macOS), Metal/AOTInductor, CUDA/AOTInductor (Linux/Windows), Vulkan desktop and WebGPU as experimental, and Arm Cortex-M as beta. The ExecuTorch Whisper example supports only CUDA, Metal and CPU builds (no mobile backend). WS08's sources CSV records some '(exp)' tags, but the report tables drop them.",
+      "evidence_url": "https://github.com/pytorch/executorch",
+      "proposed_correction": "Add '(experimental)' to tinydiarize and to the ExecuTorch Metal/MLX/CUDA/WebGPU backends. Note that the ET Whisper example targets CUDA/Metal/CPU only."
+    },
+    {
+      "finding_id": "WS08-ID-26",
+      "severity": "minor",
+      "location": "WS08-sources.csv S-WS08-062 notes ('chunk length per call not stated'); s3.5 Q22",
+      "claim": "The Qualcomm Zipformer card does not state chunk length per call.",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "The Zipformer card's Model Stats state 'Input resolution: 80x71 (0.71 seconds audio)' and 'Max decoded sequence length: 200 tokens'. The per-call latencies therefore refer to 0.71 s audio chunks.",
+      "evidence_url": "https://huggingface.co/qualcomm/Zipformer",
+      "proposed_correction": "Record '0.71 s audio per encoder call' in S-062 notes and Q22."
+    }
+  ],
+  "confirmed": [
+    {
+      "claim": "whisper.cpp v1.9.6 published 2026-11-23; MIT; Core ML encoder on ANE '>x3 faster', first run slow (ANE compile); OpenVINO 2026.3.0 recommended; VitisAI on Ryzen AI 300/400; ANEForge encoder backend (PR #3905); Silero v6.2.0",
+      "evidence_url": "https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.6"
+    },
+    {
+      "claim": "faster-whisper v1.2.1 (2025-10-31), MIT; benchmark versions openai/whisper@v20240930, whisper.cpp@v1.7.2, transformers@v4.46.3; CUDA 12 + cuDNN 9",
+      "evidence_url": "https://github.com/SYSTRAN/faster-whisper"
+    },
+    {
+      "claim": "CTranslate2 v4.9.3 (2026-12-12), MIT; FP16/BF16/INT16/INT8/AWQ INT4; x86-64 + ARM64; ROCm wheels; Apple Metal experimental, explicit device='mps' opt-in",
+      "evidence_url": "https://github.com/OpenNMT/CTranslate2"
+    },
+    {
+      "claim": "argmaxinc/WhisperKit 301-redirects to argmaxinc/argmax-oss-swift; v1.1.1 (2026-10-08); MIT; WhisperKit/SpeakerKit (Pyannote v4 community-1)/TTSKit; OpenAI Audio API local server",
+      "evidence_url": "https://github.com/argmaxinc/argmax-oss-swift"
+    },
+    {
+      "claim": "Argmax Pro SDK 2 blog dated April 7, 2026; Pro SDK serves Parakeet + Whisper streaming, Sortformer, Android (Kotlin)",
+      "evidence_url": "https://www.argmaxinc.com/blog/argmax-sdk-2"
+    },
+    {
+      "claim": "FluidAudio Apache-2.0; ModelHub.offlineMode=true blocks HF fetches; Sortformer under NVIDIA Open Model License; Windows via fluid-server 'in development'; Parakeet Ultra/Redux/Phonon-2/Bark 3.0/Nemotron 3.5 Transcribe Lite/LFM3-Audio-2B all listed",
+      "evidence_url": "https://github.com/FluidInference/FluidAudio"
+    },
+    {
+      "claim": "MLX v0.32.5 (2026-11-25); mlx-whisper MIT (Apple), default mlx-community/whisper-tiny",
+      "evidence_url": "https://github.com/ml-explore/mlx/releases/tag/v0.32.5"
+    },
+    {
+      "claim": "parakeet-mlx Apache-2.0, default model mlx-community/parakeet-tdt-0.6b-v3, bf16 default with an --fp32 option, optional local attention",
+      "evidence_url": "https://github.com/senstella/parakeet-mlx"
+    },
+    {
+      "claim": "lightning-whisper-mlx: no LICENSE file on GitHub, no licence on PyPI (0.0.10, 2024-04-02), last commit 2024-05-08",
+      "evidence_url": "https://github.com/mustafaaljadery/lightning-whisper-mlx"
+    },
+    {
+      "claim": "ANEForge (sbryngelson/ANEForge) MIT; 'research project ... Relies on private framework symbols that may change without notice'; verified on M5 Pro and M1 Max; ~2x Core ML encoder",
+      "evidence_url": "https://github.com/sbryngelson/ANEForge"
+    },
+    {
+      "claim": "ONNX Runtime v1.32.0 (2026-11-13), MIT; EP table: AMD ROCm (deprecated); CoreML, Vitis-AI, Rockchip NPU, Huawei CANN (preview)",
+      "evidence_url": "https://onnxruntime.ai/docs/execution-providers/"
+    },
+    {
+      "claim": "ORT DirectML EP: 'DirectML is in sustained engineering ... new feature development has moved to WinML'; DirectML 1.15.2",
+      "evidence_url": "https://onnxruntime.ai/docs/execution-providers/DirectML-ExecutionProvider.html"
+    },
+    {
+      "claim": "Android NNAPI 'deprecated in Android 15'",
+      "evidence_url": "https://developer.android.com/ndk/guides/neuralnetworks"
+    },
+    {
+      "claim": "Android SpeechRecognizer.createOnDeviceSpeechRecognizer and isOnDeviceRecognitionAvailable 'Deprecated in API level 10000'; class doc 'not intended to be used for continuous recognition'; triggerModelDownload exists",
+      "evidence_url": "https://developer.android.com/reference/android/speech/SpeechRecognizer"
+    },
+    {
+      "claim": "ML Kit GenAI Speech Recognition is beta; Basic = API 31+; Advanced = Pixel 10/11 + SM8750/SM8845/SM8850/SM8950/SM8975, MT6991/6993/6995, Exynos 2600 (Galaxy S26, Z Flip8, Z Fold8); unlocked bootloader unsupported; word timing only for streaming sources (ONE_SHOT throws)",
+      "evidence_url": "https://developers.google.com/ml-kit/genai/speech-recognition/android"
+    },
+    {
+      "claim": "Apple SpeechAnalyzer and SpeechTranscriber available iOS/iPadOS/Mac Catalyst/macOS/tvOS/visionOS 26.0; AssetInventory assets are 'machine-learning models downloaded from Apple's servers', shared between apps, locale reservations; SpeechTranscriber.isAvailable checks device hardware",
+      "evidence_url": "https://developer.apple.com/documentation/speech/assetinventory"
+    },
+    {
+      "claim": "onnx-asr MIT; Parakeet v2/v3, Canary 1b-flash/1b-v2, GigaAM, Zipformer (incl. Vosk 0.52+), T-one, Wav2Vec2, Whisper; EPs CUDA/TensorRT, CoreML/MLX, ROCm/MIGraphX, OpenVINO, DirectML, WebGPU",
+      "evidence_url": "https://github.com/istupakov/onnx-asr"
+    },
+    {
+      "claim": "sherpa-onnx Apache-2.0; NPUs RKNN, QNN, Ascend, Axera, Intel NPU (OpenVINO); HarmonyOS + riscv64; index lists Whisper, Moonshine, SenseVoice, Paraformer, NeMo, Qwen3-ASR, Cohere Transcribe, Omnilingual ASR, FunASR Nano, FireRedAsr, Dolphin, Vosk, MedASR, w2v-BERT, T-one, GigaAM",
+      "evidence_url": "https://k2-fsa.github.io/sherpa/onnx/pretrained_models/index.html"
+    },
+    {
+      "claim": "Transformers.js 4.3.2 (2026-10-28), Apache-2.0; architectures incl. Whisper, Moonshine, Parakeet, Cohere ASR, Granite Speech, LiteWhisper, Voxtral, Voxtral Realtime; fp32 default on WebGPU, q8 on WASM; WebGPU 'still experimental in many browsers'; models + WASM from CDN by default",
+      "evidence_url": "https://github.com/huggingface/transformers.js"
+    },
+    {
+      "claim": "NeMo Speech v3.0.0 (2026-08-07), Apache-2.0; NVIDIA/NeMo redirects to NVIDIA-NeMo/Speech; news Nemotron 3.5 Transcribe (2026-10), Nemotron-3.5-ASR-Streaming-0.6B (2026-06), Parakeet-unified-en-0.6b (2026-04)",
+      "evidence_url": "https://github.com/NVIDIA-NeMo/Speech"
+    },
+    {
+      "claim": "TensorRT-LLM supported models: WhisperForConditionalGeneration (openai/whisper-large-v3), PyTorch backend; decoder CUDA graph yes except FP32, encoder CUDA graph no, beam search V1 only, TP yes, PP no; no Parakeet/Canary; old examples/models/core/whisper README 404",
+      "evidence_url": "https://github.com/NVIDIA/TensorRT-LLM/blob/main/docs/source/models/supported-models.md"
+    },
+    {
+      "claim": "LiteRT-LM v0.20.2 (2026-12-09), Apache-2.0; vision and audio inputs; Gemma/Llama/Phi/Qwen; not a dedicated ASR runtime",
+      "evidence_url": "https://github.com/google-ai-edge/LiteRT-LM/releases/tag/v0.20.2"
+    },
+    {
+      "claim": "ExecuTorch v1.6.0 (2026-11-12), BSD; voice examples Voxtral Realtime, Parakeet (nvidia/parakeet-tdt-0.6b-v3; 4w/8w/8da4w/8da8w/fpa4w/nvfp4), Sortformer, Nemotron 3 Diarization; Whisper example (openai/whisper-small, CUDA/Metal/CPU); Mistral pre-exported .pte (now mistral-experimental/Voxtral-Mini-4B-Realtime-2602-ExecuTorch)",
+      "evidence_url": "https://github.com/pytorch/executorch/tree/main/examples/models/voxtral_realtime"
+    },
+    {
+      "claim": "Qualcomm AI Hub Models v0.68.0 (2026-12-02); Whisper-Large-V3-Turbo/Small/Small-Quantized/Tiny/Zipformer cards declare apache-2.0; chips include Snapdragon 8 Elite Extreme Gen 6, 8 Elite Gen 5 For Galaxy, 7 Gen 4, 8 Gen 3, Dragonwing QCS6490 and Q-6690; precompiled QNN ONNX w8a16 with QAIRT 2.51 + ONNX Runtime 1.30.0",
+      "evidence_url": "https://huggingface.co/qualcomm/Whisper-Small-Quantized"
+    },
+    {
+      "claim": "NexaAI/nexa-sdk 301-redirects to qualcomm/GenieX; BSD-3-Clause; Snapdragon only; llama.cpp + QAIRT runtimes",
+      "evidence_url": "https://github.com/qualcomm/GenieX"
+    },
+    {
+      "claim": "OpenVINO GenAI 2026.5.1.0 (2026-12-10), Apache-2.0; ASRPipeline Whisper, Qwen3-ASR, SenseVoiceSmall, ASRForcedAligner; 'NPU requires static shapes'; INT8 static export via optimum-cli",
+      "evidence_url": "https://openvinotoolkit.github.io/openvino.genai/docs/use-cases/speech-recognition/"
+    },
+    {
+      "claim": "vLLM v0.35.0 (2026-12-08), Apache-2.0; transcription list incl. Whisper, Canary-1b-v2, Cohere-Transcribe 03-2026/2.0/2.0-nano, Granite Speech, Qwen3-ASR, Voxtral Mini-3B/Small-24B, Nemotron-3.5-Transcribe-30B-A4B (BF16/FP8/NVFP4, speaker tags), MOSS-Transcribe-Diarize; realtime Voxtral-Mini-4B-Realtime-2602 + Qwen3-ASR-0.6B; default 600 s / 25 MB audio limits; Parakeet TDT via plugin",
+      "evidence_url": "https://github.com/vllm-project/vllm/blob/main/docs/models/supported_models.md"
+    },
+    {
+      "claim": "llama.cpp v1.1.1 published 2026-12-04, MIT; audio models Ultravox 0.5, Voxtral-Mini-3B-2507, Qwen3-ASR 0.6B/1.7B, Qwen2.5-Omni, Qwen3-Omni, Gemma 4 E2B/E4B; Qwen2-Audio has no pre-quantized GGUF",
+      "evidence_url": "https://github.com/ggml-org/llama.cpp/blob/master/docs/multimodal.md"
+    },
+    {
+      "claim": "Moonshine Voice (usefulsensors/moonshine 301 -> moonshine-ai/moonshine): MIT code; models MIT except legacy non-streaming non-English models under non-commercial Moonshine Community License; Python/JS-WASM/iOS/Android/macOS/Linux/Windows/Raspberry Pi; 'tiny 1MB models'",
+      "evidence_url": "https://github.com/moonshine-ai/moonshine"
+    },
+    {
+      "claim": "Kyutai DSM: Python code MIT, Rust Apache; STT weights CC-BY 4.0; stt-1b-en_fr 0.5 s delay, stt-2.6b-en 2.5 s delay; MLX for iPhone/Mac; L40S 64 connections at 'real-time factor of 3x'",
+      "evidence_url": "https://github.com/kyutai-labs/delayed-streams-modeling"
+    },
+    {
+      "claim": "WhisperX BSD-2-Clause (LICENSE); 70x realtime large-v2; <8GB GPU; diarization needs HF token + accepting pyannote/speaker-diarization-community-1 agreement",
+      "evidence_url": "https://github.com/m-bain/whisperX"
+    },
+    {
+      "claim": "insanely-fast-whisper LICENSE Apache-2.0; 'only works on NVIDIA GPUs & Mac' (CUDA + mps)",
+      "evidence_url": "https://github.com/Vaibhavs10/insanely-fast-whisper"
+    },
+    {
+      "claim": "Cactus README: Apache 2.0 'including the prebuilt runtime binaries'; downloads engine and weights on first use; Whistle 7-language transcription",
+      "evidence_url": "https://github.com/cactus-compute/cactus"
+    },
+    {
+      "claim": "All 8 cited arXiv papers exist with matching titles/authors/dates: 2503.09905 (Andreyev 2025-03-12), 2511.08093 (Sohler et al.), 2604.14493 (Banfic et al.), 2507.07877 (Feng et al.), 2609.28739 (Ginjala et al. 2026-09-23), 2405.01004 (Chakravarty 2024-05-02), 2612.14803 (Chen et al., VoxNexus, 2026-12-09), 2507.10860 (Orhon et al., WhisperKit 2025-07-14)",
+      "evidence_url": "http://export.arxiv.org/api/query?id_list=2503.09905,2511.08093,2604.14493,2507.07877,2609.28739,2405.01004,2612.14803,2507.10860"
+    },
+    {
+      "claim": "26 of 35 benchmark model_ids resolve directly to the stated HF repo (e.g. nvidia/nemotron-3.5-asr-streaming-0.6b created 2026-05-15; nvidia/parakeet-unified-en-0.6b 2026-04-07; Qwen/Qwen3-ASR-1.7B 2026-01-28; Cactus-Compute/whistle 2026-09-30; voxnexusai/VoxNexus-ASR-zh-28M-v1 2026-11-27, gated)",
+      "evidence_url": "https://huggingface.co/api/models/nvidia/nemotron-3.5-asr-streaming-0.6b"
+    },
+    {
+      "claim": "Hand-off model names spot-checked all exist on HF. Examples: moondream/parakeet-ultra, FermionResearch/Phonon-2, LiquidAI/LFM3-Audio-2B, nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B (+FP8/NVFP4), nvidia/Nemotron-3-Diarization, nvidia/nemotron-labs-unified-asr-0.6b, CohereLabs/cohere-transcribe-2.0-nano, ibm-granite/granite-speech-5.0-470m-turboctc, microsoft/VibeVoice-ASR-Streaming-1.5B, AI71ai/Sirocco-ASR-v1, salesforce-sovereign-intelligence/SOV-Transcribe-1, XiaomiMiMo/MiMo-V2.5-ASR, zai-org/GLM-ASR-Nano-2512, FireRedTeam/FireRedASR2-AED, FunAudioLLM/Fun-ASR-Nano-2512, OpenMOSS-Team/MOSS-Transcribe-Diarize, nvidia/canary-qwen-2.5b, google/gemma-4-E2B-it, Qwen/Qwen3-Omni-30B-A3B-Instruct, Qwen/Qwen3-ForcedAligner-0.6B, mistralai/Voxtral-Mini-4B-Realtime-2602",
+      "evidence_url": "https://huggingface.co/api/models?search=NVIDIA-Nemotron-3.5-Transcribe"
+    },
+    {
+      "claim": "55 of 57 'O' cells in the s3.3 matrix confirmed in the cited runtime docs (some only at architecture level: Transformers.js Voxtral/Granite/Cohere). Exceptions: FA 'O (Lite)' (WS08-ID-04) and the vLLM Granite 5.0 scope (WS08-ID-16).",
+      "evidence_url": "https://github.com/FluidInference/FluidAudio/blob/main/Documentation/Models.md"
+    }
+  ],
+  "claims_ledger": {
+    "runtime_versions_and_dates": 15,
+    "runtime_licences": 33,
+    "repo_identity_renames_redirects": 6,
+    "lifecycle_deprecation_status": 14,
+    "os_engine_availability_and_constraints": 16,
+    "matrix_O_cells": 57,
+    "matrix_dash_cells_found_contradicted": 7,
+    "benchmark_model_ids": 35,
+    "arxiv_papers": 8,
+    "handoff_model_names_spot_checked": 25,
+    "runtime_feature_claims": 24,
+    "total": 240
+  },
+  "claims_checked": 240,
+  "confirmed_count": 193,
+  "confirmed_count_note": "240 claims checked, by ledger category. 47 were not confirmed: 3 version/date, 3 licence, 2 repo identity, 4 lifecycle, 2 OS engine, 3 'O' cells, 7 '-' cells contradicted, 9 benchmark model_ids, 3 arXiv version dates, 3 hand-off attributions and 8 feature/category claims. These are grouped into 26 findings. The remaining 193 were confirmed against live primary sources. F22 gap-fill items that WS08 marked 'not checked' are not counted among the 240.",
+  "notes": "Final pass re-verified every number and date quoted in findings against saved primary pages (HF API, READMEs, release feeds, vendor docs). Limitations: VoxNexus cards gated; WebSearch not used; network telemetry not inspected; licence change history (Bark 3.0) not verifiable; exact Ming-3.0 ASR checkpoint id not re-confirmed in the final pass."
+}

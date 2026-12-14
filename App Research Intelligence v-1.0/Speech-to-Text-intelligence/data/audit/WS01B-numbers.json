@@ -1,0 +1,1100 @@
+{
+  "workstream": "WS01B",
+  "lens": "numerical claims and benchmark traceability",
+  "auditor_run_date": "2026-12-13",
+  "status": "complete",
+  "method": "Step 1: claims listed (planned_claims) before checking. Step 2: each verified against live primary pages fetched on 2026-12-13 (curl / WebFetch of official URLs, HF raw files, arXiv API). Step 3: non-confirmed claims recorded as findings. Step 4: confirmed claims recorded with URLs. Arithmetic (FX, per-hour conversions, averages) recomputed locally with Python stdlib only. Workstream files were read, never edited.",
+  "counting": {
+    "claims_checked": 157,
+    "breakdown": "70 report-level claims (prices, FX conversions, limits, counts, comparative statements in WS01B-cloud-europe-asia.md and WS01B-models.json) + 87 benchmark-CSV rows traced to their cited source (25 random rows checked on every field; the other 62 checked for value, dataset/subset, metric, model and source).",
+    "confirmed_count": 88,
+    "confirmed_breakdown": "52 report-level claims + 36 CSV rows confirmed with no finding. A further 51 CSV rows have values present at the source but carry a metadata caveat (date precision, metric label source, undisclosed aggregation, attribution) and are counted as not confirmed."
+  },
+  "blocked_or_unreachable": [
+    "docs.sarvam.ai/api/getting-started/pricing.md (S-WS01B-066): corporate web filter 'Access Denied' page. Not circumvented. Public www.sarvam.ai/api-pricing used for prices instead.",
+    "hf-audio-open-asr-leaderboard.hf.space (live leaderboard UI): corporate 'Access Denied'. Not circumvented.",
+    "HF datasets hf-audio/open-asr-leaderboard-results and open_asr_private_data_results: require login ('Invalid username or password'). Current leaderboard values therefore not checkable; only the Space source (init.py changelog/version history) was readable."
+  ],
+  "random_sample_benchmark_rows": {
+    "method": "python random.seed(20261213); random.sample(range(1,88), 25)",
+    "rows": [
+      "B-WS01B-002",
+      "B-WS01B-003",
+      "B-WS01B-005",
+      "B-WS01B-007",
+      "B-WS01B-008",
+      "B-WS01B-009",
+      "B-WS01B-014",
+      "B-WS01B-015",
+      "B-WS01B-016",
+      "B-WS01B-027",
+      "B-WS01B-035",
+      "B-WS01B-037",
+      "B-WS01B-041",
+      "B-WS01B-045",
+      "B-WS01B-046",
+      "B-WS01B-060",
+      "B-WS01B-061",
+      "B-WS01B-064",
+      "B-WS01B-066",
+      "B-WS01B-068",
+      "B-WS01B-076",
+      "B-WS01B-077",
+      "B-WS01B-080",
+      "B-WS01B-082",
+      "B-WS01B-087"
+    ],
+    "results": [
+      {
+        "row": "B-WS01B-002",
+        "verdict": "confirmed-with-caveat",
+        "note": "Solaria-1 real customer audio 12.9 present (JSON-LD on S-WS01B-023). eval_date '2026' should be '2026-03' (WS01B-NUM-F09)."
+      },
+      {
+        "row": "B-WS01B-003",
+        "verdict": "confirmed-with-caveat",
+        "note": "Solaria-3 Switchboard 33.9 present. WS01B-NUM-F09 date."
+      },
+      {
+        "row": "B-WS01B-005",
+        "verdict": "confirmed-with-caveat",
+        "note": "'Speechmatics' Switchboard 46.0 present; competitor version not stated on page. WS01B-NUM-F09."
+      },
+      {
+        "row": "B-WS01B-007",
+        "verdict": "confirmed-with-caveat",
+        "note": "Solaria-1 CV24 8.2 present. WS01B-NUM-F09."
+      },
+      {
+        "row": "B-WS01B-008",
+        "verdict": "confirmed-with-caveat",
+        "note": "'Speechmatics' CV24 3.8 present. WS01B-NUM-F09."
+      },
+      {
+        "row": "B-WS01B-009",
+        "verdict": "confirmed-with-caveat",
+        "note": "Solaria-3 VoxPopuli 2.9 present. WS01B-NUM-F09."
+      },
+      {
+        "row": "B-WS01B-014",
+        "verdict": "confirmed-with-caveat",
+        "note": "Solaria-3 Earnings22 AA-cleaned 6.4 present. WS01B-NUM-F09."
+      },
+      {
+        "row": "B-WS01B-015",
+        "verdict": "confirmed-with-caveat",
+        "note": "Solaria-1 Earnings22 AA 8.1 present. WS01B-NUM-F09."
+      },
+      {
+        "row": "B-WS01B-016",
+        "verdict": "confirmed-with-caveat",
+        "note": "'Speechmatics' Earnings22 AA 7.8 present. WS01B-NUM-F09."
+      },
+      {
+        "row": "B-WS01B-027",
+        "verdict": "confirmed",
+        "note": "Blog S-WS01B-046: 'approximately 4% word error rate on FLEURS', top-10 languages; voxtral-mini-2602; Feb 2026."
+      },
+      {
+        "row": "B-WS01B-035",
+        "verdict": "confirmed-with-caveat",
+        "note": "Mistral/Voxtral Pipecat 2.6 present (Gladia citing Pipecat). WS01B-NUM-F09."
+      },
+      {
+        "row": "B-WS01B-037",
+        "verdict": "confirmed-with-caveat",
+        "note": "WenetSpeech test_net 4.97 present; card labels tables 'WER', CER label is supported only by the tech report arXiv 2601.21337 (WS01B-NUM-F08)."
+      },
+      {
+        "row": "B-WS01B-041",
+        "verdict": "confirmed-with-caveat",
+        "note": "FLEURS 12-language 4.90 present; macro-average mixing CER (zh, yue, ja, ko) and WER (WS01B-NUM-F08)."
+      },
+      {
+        "row": "B-WS01B-045",
+        "verdict": "confirmed-with-caveat",
+        "note": "Doubao-ASR Dialog-Mandarin 6.61 present; tech report says API results were obtained by the Qwen team's own inference. WS01B-NUM-F08 metric source."
+      },
+      {
+        "row": "B-WS01B-046",
+        "verdict": "confirmed-with-caveat",
+        "note": "Doubao-ASR ExtremeNoise 17.04 present. WS01B-NUM-F08."
+      },
+      {
+        "row": "B-WS01B-060",
+        "verdict": "confirmed",
+        "note": "Pulse card Hindi FLEURS 'Sarvam code-switch' column 8.62%; row correctly labels the code-switch mode."
+      },
+      {
+        "row": "B-WS01B-061",
+        "verdict": "confirmed",
+        "note": "Pulse ESB AMI 10.04 present."
+      },
+      {
+        "row": "B-WS01B-064",
+        "verdict": "confirmed",
+        "note": "Sarvam Saras V3 ESB aggregate 7.83 present and reproduces as simple mean."
+      },
+      {
+        "row": "B-WS01B-066",
+        "verdict": "confirmed-with-caveat",
+        "note": "WildASR aggregate 7.60 present, but simple mean of the 7 listed conditions is 7.42 (WS01B-NUM-F10)."
+      },
+      {
+        "row": "B-WS01B-068",
+        "verdict": "confirmed",
+        "note": "Contact-centre English Saaras v4 WER 12.18 (CER 9.20) present."
+      },
+      {
+        "row": "B-WS01B-076",
+        "verdict": "confirmed",
+        "note": "Indic streaming DER macro 23.2 (Pyannote Live-1 37.1, Deepgram Live 77.6), concurrency 1, present."
+      },
+      {
+        "row": "B-WS01B-077",
+        "verdict": "confirmed",
+        "note": "Streaming TTFT 150 ms at concurrency 1 present; card links a 'Measuring latency' methodology page."
+      },
+      {
+        "row": "B-WS01B-080",
+        "verdict": "confirmed",
+        "note": "RTF ~0.004 / ~240x via API at concurrency 1 with diarization on; card separately says pre-recorded RTFx '50x or higher'."
+      },
+      {
+        "row": "B-WS01B-082",
+        "verdict": "confirmed",
+        "note": "StepAudio 3 ASR 0.57 (down 64.2% from 1.59; down 43.0% from Doubao ASR 2.0 1.00); arithmetic checks."
+      },
+      {
+        "row": "B-WS01B-087",
+        "verdict": "corrected",
+        "note": "18% belongs to munsit-en-ar (18.60), not munsit (19.59); sixth dataset is Casablanca; '#1 on six' refuted (WS01B-NUM-F03)."
+      }
+    ]
+  },
+  "csv_row_trace_summary": [
+    {
+      "rows": "B-WS01B-001..026, 029..035 (33 rows, Gladia)",
+      "verdict": "values confirmed on https://www.gladia.io/competitors/benchmarks (JSON-LD tables); all carry WS01B-NUM-F09 date caveat; B-021/B-022 additionally unverifiable on the leaderboard itself (WS01B-NUM-F14)."
+    },
+    {
+      "rows": "B-WS01B-027, 028 (Mistral)",
+      "verdict": "confirmed (blog ~4% FLEURS; USD 0.003/min x 60 = 0.18/h). Note: B-028 is a list price stored in the benchmarks CSV; arithmetic correct."
+    },
+    {
+      "rows": "B-WS01B-036..051 (16 rows, Qwen3-ASR card)",
+      "verdict": "all values match https://huggingface.co/Qwen/Qwen3-ASR-1.7B/raw/main/README.md; 10 CER-labelled rows and 3 multi-language averages (B-041, B-042, B-043) carry WS01B-NUM-F08; B-040, B-050, B-051 confirmed outright."
+    },
+    {
+      "rows": "B-WS01B-052 (Z.ai)",
+      "verdict": "confirmed: 'CER 0.0717' with no dataset named; row correctly says not comparable."
+    },
+    {
+      "rows": "B-WS01B-053..080 (28 rows, Smallest Pulse card)",
+      "verdict": "all values present on https://docs.smallest.ai/model-cards/speech-to-text/pulse.md; aggregates B-066, B-071, B-075 do not reproduce (WS01B-NUM-F10); others confirmed."
+    },
+    {
+      "rows": "B-WS01B-081 (Pulse Pro)",
+      "verdict": "unverifiable on leaderboard; normalisation is stated by vendor; rank tied to older leaderboard configuration (WS01B-NUM-F14)."
+    },
+    {
+      "rows": "B-WS01B-082..086 (StepFun)",
+      "verdict": "confirmed; B-086 correctly labelled throughput (source page itself also says '5-minute clip in 1 second', i.e. RTF ~0.0033, inconsistent with 0.0053)."
+    },
+    {
+      "rows": "B-WS01B-087 (Munsit)",
+      "verdict": "corrected (WS01B-NUM-F03)."
+    },
+    {
+      "rows": "all 87",
+      "verdict": "tier column = C for all 87 rows; no vendor number is labelled independent (no wrong-tier finding)."
+    }
+  ],
+  "recomputations": [
+    "ECB 2026-12-11: USD 1.0820, CNY 7.2284, JPY 174.42, KRW 1434.19, INR 100.0040, GBP 0.83505 per EUR. Cross per USD: CNY 6.6806, JPY 161.2015, KRW 1325.4991, INR 92.4251. All report conversions reproduce.",
+    "Gladia: 0.28/0.43/0.17/0.35/0.11 EUR x 1.0820 = 0.303/0.465/0.184/0.379/0.119 USD.",
+    "Volcengine: 1/6.6806 = 0.1497; 0.8/6.6806 = 0.1197 USD/h.",
+    "Sarvam: 0.49 x 60 / 92.4251 = 0.3181; 0.59 x 60 / 92.4251 = 0.3830 USD/h; +20.4% diarization uplift.",
+    "AmiVoice: 79.2/99/148.5 JPY / 161.2015 = 0.4913/0.6141/0.9212 USD/h (tax-inclusive; ex-10%-tax 0.4466/0.5583/0.8374).",
+    "RTZR: 1000/500/400/300 KRW / 1325.4991 = 0.754/0.377/0.302/0.226 USD/h.",
+    "Gradium: yearly price/12 / (credits/7200) = XS 0.300, S 0.234, M 0.224, L 0.218 USD/h.",
+    "Munsit: 100 credits/min x 60 / 20000 = 0.30 USD/h; 110 credits/min = 0.33; +10 credits/min = 0.03.",
+    "Mistral: 0.0035/0.004/0.008/0.003/0.006 USD/min x 60 = 0.21/0.24/0.48/0.18/0.36 USD/h.",
+    "Alibaba: 0.000035/s x 3600 = 0.126; 0.00009 = 0.324; 0.000012 = 0.0432 USD/h.",
+    "Qwen-Audio 3.1 filetrans token example: 47 input tokens / 3.782 s = 12.4 tokens/s (consistent with 12.5 Hz). Singapore 0.15 USD/M in + 0.47 USD/M out => ~0.0068 + ~0.0054 = ~0.012 USD/h (derived).",
+    "Z.ai: USD 0.0024/min at USD 0.03/MTok implies 80,000 tokens/min (~1,333 tokens/s). Mainland CNY 16/MTok and 'about CNY 0.0002/s' imply 12.5 tokens/s; at 12.5 tokens/s, USD 0.0024/min implies ~USD 3.2/MTok.",
+    "StepFun: RTF 0.0053 x 3600 = 19.08 s per audio hour (RTFx ~189). '5-minute clip in 1 second' = RTF 0.0033.",
+    "Smallest East Asian (12 rows): Pulse simple mean 10.98 (stated 10.91); Deepgram 14.82 (stated 15.50); Pulse leads 10 of 12 rows (confirmed).",
+    "Smallest WildASR (7 conditions): Pulse 7.42 (stated 7.60); AssemblyAI 9.97 (stated 12.52); Deepgram 25.82 (stated 28.17); ElevenLabs 6.37 (stated 6.47).",
+    "Smallest DER 8-set macro: Pulse 22.33 (stated 23.70).",
+    "Smallest ESB aggregates reproduce: Pulse 6.99, Sarvam V3 7.83.",
+    "Gladia: 4-dataset averages reproduce (Solaria-3 12.5, Speechmatics 15.2, Voxtral 15.8) but page itself says excluding Switchboard AssemblyAI leads (4.3) and Solaria-3 is fifth (5.4). MLS Solaria-1 per-language simple mean 5.8 vs stated 5.9 (rounding). DIHARD simple averages reproduce.",
+    "Price spread: Tencent 2.0 / Paraformer-v2 0.0432 = 46x (report 'about 40x' holds for listed per-hour prices only)."
+  ],
+  "planned_claims": [
+    "C01 ECB reference rates 2026-12-11 (EUR/USD 1.0820; CNY 7.2284, JPY 174.42, KRW 1434.19, INR 100.0040 per EUR) and cross rates CNY 6.6806, JPY 161.20, KRW 1325.5, INR 92.4251 per USD",
+    "C02 Speechmatics Enhanced USD 0.75/h batch, 0.80/h realtime",
+    "C03 Speechmatics Standard USD 0.45/0.45",
+    "C04 Speechmatics Melia-1 USD 0.24/0.40",
+    "C05 Speechmatics Oak-1 USD 0.30/0.46",
+    "C06 Speechmatics Linden-1 USD 0.30 promo (list 0.40)",
+    "C07 Speechmatics 33% training opt-in discount; USD 100 free credit",
+    "C08 Gladia Solaria-1 async EUR 0.28->0.22/h, live 0.43->0.28/h, live diarization +EUR 0.11/h",
+    "C09 Gladia Solaria-3 async EUR 0.17->0.13/h, live 0.35->0.24/h",
+    "C10 Mistral Voxtral 3 prices (mini 0.0035, small 0.004, realtime 0.008 USD/min)",
+    "C11 Mistral Transcribe 2 prices (0.003 / 0.006 USD/min) and 'up to 3 hours' and ~4% FLEURS WER",
+    "C12 Mistral deprecation/retirement dates (2602: deprecated 2026-10-31, retire 2027-04-30; 2507: deprecated 2026-02-27, retired 2026-05-31)",
+    "C13 Mistral limits 60 min / 500 MB; 65,536-token context; 10 speakers / 8 reference clips; delay 80-1200 ms",
+    "C14 Alibaba per-second prices (qwen3-asr-flash 0.000035/s SG; realtime 0.00009/s; paraformer-v2 0.000012/s Beijing; paraformer-realtime-v2 0.000035/s Beijing; Beijing 0.000032/s)",
+    "C15 Alibaba qwen-audio-3.1 token prices (0.15/0.47 per M SG) and limits (5 min / 10 MB sync; 12 h / 2 GB filetrans)",
+    "C16 BytePlus USD 0.15/h streaming, 0.12/h file, 0.36/h fast mode; 20 h trial; 10 concurrency, +USD 10/concurrency/month",
+    "C17 Volcengine CNY 1/h streaming, CNY 0.8/h file",
+    "C18 Sarvam INR 0.49/min PAYG; 0.59/min diarized batch; plans to 0.38/min; rate limits 150 / 20 req/min",
+    "C19 Tencent intl USD 1.8->0.8 (file large), 2->1.1 (RT large), standard file 1.0, RT 1.4->0.7",
+    "C20 iFlytek global packages 200 h USD 160 ... 10,000 h USD 6,000",
+    "C21 AmiVoice JPY 79.2 / 99 / 148.5 per hour tax-inclusive",
+    "C22 Z.ai USD 0.03/MTok ~= USD 0.0024/min",
+    "C23 Gradium plan prices and 2 credits/s",
+    "C24 Smallest Pulse ~USD 0.003/min pre-recorded, ~0.004/min realtime; 64 ms TTFT",
+    "C25 StepFun USD 0.60/h, 0.05/h, 0.40/h",
+    "C26 MiniMax USD 0.38/h; 500 s / 50 MB",
+    "C27 RTZR KRW 1,000/500/400/300 per hour",
+    "C28 Munsit 100 credits/min; 20,000 credits = USD 1; diarization +10 credits/min",
+    "C29 Gladia benchmark page values (B-001..B-026, B-029..B-035)",
+    "C30 Qwen3-ASR-1.7B card values (B-036..B-051)",
+    "C31 Smallest Pulse card values (B-053..B-080) incl. Sarvam 4.18 vs Pulse 6.17 Hindi FLEURS and AMI DER 15.28/23.13",
+    "C32 Pulse Pro 5.42% WER tied #2 Open ASR Leaderboard (B-081)",
+    "C33 Gladia citation of Open ASR Leaderboard private conversational track (Solaria-3 14.18; Qwen3-ASR-1.7B 13.9)",
+    "C34 StepFun 3 ASR benchmark values 0.57 / 1.59 / 1.00 / 3.81 / AISHELL-6 3.97 vs 5.36",
+    "C35 StepFun 2.5 ASR engine RTF 0.0053",
+    "C36 Z.ai GLM-ASR-2512 CER 0.0717",
+    "C37 Munsit 18% average WER on six Arabic benchmarks",
+    "C38 Report-level derived claims: 'prices vary about 40x', diarization surcharge percentages, Gradium effective rates"
+  ],
+  "results": [
+    {
+      "id": "R01",
+      "claim": "ECB EUR/USD 1.0820 on 2026-12-11",
+      "location": "report s1",
+      "verdict": "confirmed",
+      "evidence_url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml"
+    },
+    {
+      "id": "R02",
+      "claim": "CNY 7.2284, JPY 174.42, KRW 1434.19, INR 100.0040 per EUR; cross 6.6806 / 161.2015 / 1325.4991 / 92.4251 per USD",
+      "location": "report s1",
+      "verdict": "confirmed",
+      "evidence_url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml"
+    },
+    {
+      "id": "R03",
+      "claim": "Gladia USD 0.303 / 0.465 / 0.184 / 0.379; live diarization USD 0.119",
+      "location": "report s3.4, s3.6",
+      "verdict": "confirmed",
+      "evidence_url": "https://www.gladia.io/pricing"
+    },
+    {
+      "id": "R04",
+      "claim": "Volcengine CNY 1 / 0.8 per h = USD 0.1497 / 0.1197",
+      "location": "report s3.6",
+      "verdict": "confirmed",
+      "evidence_url": "https://www.volcengine.com/docs/6561/1359370"
+    },
+    {
+      "id": "R05",
+      "claim": "Sarvam INR 0.49 / 0.59 per min = USD 0.3181 / 0.3830 per h",
+      "location": "report s3.6",
+      "verdict": "confirmed",
+      "evidence_url": "https://www.sarvam.ai/api-pricing"
+    },
+    {
+      "id": "R06",
+      "claim": "AmiVoice USD 0.4913 (batch) / 0.6141 (streaming); 0.921 no-log streaming",
+      "location": "report s3.6",
+      "verdict": "confirmed-with-caveat",
+      "finding": "WS01B-NUM-F18",
+      "evidence_url": "https://acp.amivoice.com/amivoice_api/price/"
+    },
+    {
+      "id": "R07",
+      "claim": "RTZR KRW 1,000/500/400/300 = USD 0.754/0.377/0.302/0.226",
+      "location": "report s3.6",
+      "verdict": "confirmed",
+      "evidence_url": "https://developers.rtzr.ai/docs/en/pricing/"
+    },
+    {
+      "id": "R08",
+      "claim": "Speechmatics Enhanced USD 0.75 batch / 0.80 realtime",
+      "location": "report s3.6",
+      "verdict": "confirmed",
+      "evidence_url": "https://www.speechmatics.com/pricing"
+    },
+    {
+      "id": "R09",
+      "claim": "Speechmatics Standard USD 0.45 / 0.45",
+      "location": "report s3.6",
+      "verdict": "confirmed",
+      "evidence_url": "https://www.speechmatics.com/pricing"
+    },
+    {
+      "id": "R10",
+      "claim": "Speechmatics Melia-1 USD 0.24 / 0.40",
+      "location": "report s3.6",
+      "verdict": "confirmed",
+      "evidence_url": "https://www.speechmatics.com/pricing"
+    },
+    {
+      "id": "R11",
+      "claim": "Speechmatics Oak-1 USD 0.30 / 0.46",
+      "location": "report s3.6",
+      "verdict": "confirmed",
+      "evidence_url": "https://www.speechmatics.com/pricing"
+    },
+    {
+      "id": "R12",
+      "claim": "Speechmatics Linden-1 USD 0.30 promo (0.40 list)",
+      "location": "report s3.6",
+      "verdict": "confirmed",
+      "evidence_url": "https://www.speechmatics.com/pricing"
+    },
+    {
+      "id": "R13",
+      "claim": "Speechmatics 33% training opt-in discount; USD 100 credit; no diarization surcharge",
+      "location": "report s3.6",
+      "verdict": "confirmed",
+      "evidence_url": "https://www.speechmatics.com/pricing"
+    },
+    {
+      "id": "R14",
+      "claim": "Speechmatics 1 GB POST, 10 jobs/s, 20,000 concurrent jobs, RT 48 h, RT Free 2 / Pro 50, dictionary 20,000 items",
+      "location": "report s3.5, s3.3",
+      "verdict": "confirmed",
+      "evidence_url": "https://docs.speechmatics.com/speech-to-text/batch/limits.md"
+    },
+    {
+      "id": "R15",
+      "claim": "Speechmatics 55 languages + bilingual packs",
+      "location": "report s3.3",
+      "verdict": "confirmed",
+      "evidence_url": "https://docs.speechmatics.com/speech-to-text/languages.md"
+    },
+    {
+      "id": "R16",
+      "claim": "Gladia Solaria-1 async EUR 0.28->0.22, live 0.43->0.28, live diarization +EUR 0.11/h, top-ups up to +20%",
+      "location": "report s3.6",
+      "verdict": "confirmed",
+      "evidence_url": "https://www.gladia.io/pricing"
+    },
+    {
+      "id": "R17",
+      "claim": "Gladia Solaria-3 async EUR 0.17->0.13, live 0.35->0.24",
+      "location": "report s3.6",
+      "verdict": "confirmed",
+      "evidence_url": "https://www.gladia.io/pricing"
+    },
+    {
+      "id": "R18",
+      "claim": "Gladia 135 min (4 h 15 enterprise), live 3 h, 1000 MB; concurrency docs Free 3/1, Paid 25/30 vs pricing Free 5/5, Self-serve 25/50, Pro 50/200",
+      "location": "report s3.5, s4 #3",
+      "verdict": "confirmed",
+      "evidence_url": "https://docs.gladia.io/chapters/limits-and-specifications/concurrency.md"
+    },
+    {
+      "id": "R19",
+      "claim": "Gladia benchmark page dated 'March 2026' and 'October 2026' = measured March, re-checked October",
+      "location": "report s3.9, s4 #4; CSV eval_date",
+      "verdict": "corrected",
+      "finding": "WS01B-NUM-F09",
+      "evidence_url": "https://www.gladia.io/competitors/benchmarks"
+    },
+    {
+      "id": "R20",
+      "claim": "Voxtral 3 USD 0.0035 / 0.004 / 0.008 per min (0.21 / 0.24 / 0.48 per h)",
+      "location": "report s3.6",
+      "verdict": "confirmed",
+      "evidence_url": "https://docs.mistral.ai/llms/inference/pricing/llms.txt"
+    },
+    {
+      "id": "R21",
+      "claim": "Transcribe 2 USD 0.003 / 0.006 per min; 'up to 3 hours'; ~4% FLEURS",
+      "location": "report s3.6, s4 #5; B-027, B-028",
+      "verdict": "confirmed",
+      "evidence_url": "https://mistral.ai/news/voxtral-transcribe-2"
+    },
+    {
+      "id": "R22",
+      "claim": "2602 deprecated 2026-10-31 / retire 2027-04-30; 25-07 deprecated 2026-02-27 / retired 2026-05-31; Voxtral 3 released 2026-10-20 public preview",
+      "location": "models JSON lifecycle",
+      "verdict": "confirmed",
+      "evidence_url": "https://docs.mistral.ai/llms/models/voxtral-mini-transcribe-26-02/llms.txt"
+    },
+    {
+      "id": "R23",
+      "claim": "Mistral 60 min / 500 MB; 65,536-token request cap vs 32K card context",
+      "location": "report s3.5, s4 #5-6",
+      "verdict": "confirmed",
+      "evidence_url": "https://docs.mistral.ai/llms/resources/known-limitations/llms.txt"
+    },
+    {
+      "id": "R24",
+      "claim": "Mistral diarization 10 speakers total incl. <=8 reference clips, overlap unsupported; realtime delay 80-1200 ms",
+      "location": "report s3.4, s3.2",
+      "verdict": "confirmed",
+      "evidence_url": "https://docs.mistral.ai/llms/studio/audio/concepts/speakers-and-diarization/llms.txt"
+    },
+    {
+      "id": "R25",
+      "claim": "Voxtral Mini Transcribe Realtime 3 'sub-500 ms'",
+      "location": "report s3.9",
+      "verdict": "confirmed",
+      "evidence_url": "https://docs.mistral.ai/llms/models/voxtral-mini-transcribe-realtime-3-0/llms.txt",
+      "note": "Card: 'sub-500ms latency across 40+ languages'. Older Transcribe 2 blog said 'sub-200ms'."
+    },
+    {
+      "id": "R26",
+      "claim": "Voxtral 3 languages 53 file / 45 realtime",
+      "location": "report s3.3",
+      "verdict": "confirmed",
+      "evidence_url": "https://docs.mistral.ai/llms/studio/audio/specs-and-limits/languages/llms.txt"
+    },
+    {
+      "id": "R27",
+      "claim": "qwen3-asr-flash USD 0.000035/s (0.126/h) SG; realtime 0.00009/s (0.324/h); Beijing 0.000032/s",
+      "location": "report s3.6",
+      "verdict": "confirmed",
+      "evidence_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+    },
+    {
+      "id": "R28",
+      "claim": "qwen-audio-3.0-asr-flash 0.000035/s; -streaming 0.00009/s (Singapore, Frankfurt)",
+      "location": "report s3.6",
+      "verdict": "confirmed",
+      "evidence_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+    },
+    {
+      "id": "R29",
+      "claim": "fun-asr 0.000035/s; fun-asr-flash-2026-06-15 0.000035/s; fun-asr-realtime 0.00009/s (SG)",
+      "location": "report s3.6",
+      "verdict": "confirmed",
+      "evidence_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+    },
+    {
+      "id": "R30",
+      "claim": "Paraformer-v2 USD 0.0432/h and paraformer-realtime-v2 0.126/h under 'Singapore prices quoted'",
+      "location": "report s3.6",
+      "verdict": "corrected",
+      "finding": "WS01B-NUM-F06",
+      "evidence_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+    },
+    {
+      "id": "R31",
+      "claim": "Qwen-Audio 3.1: audio-token rate not published, so no USD/h",
+      "location": "report s3.6, s6; models JSON",
+      "verdict": "corrected",
+      "finding": "WS01B-NUM-F02",
+      "evidence_url": "https://www.alibabacloud.com/help/en/model-studio/non-realtime-speech-recognition-user-guide"
+    },
+    {
+      "id": "R32",
+      "claim": "Alibaba 'Sync 5 min / 10 MB; filetrans 12 h / 2 GB'; result URL 24 h",
+      "location": "report s3.5",
+      "verdict": "corrected",
+      "finding": "WS01B-NUM-F07",
+      "evidence_url": "https://www.alibabacloud.com/help/en/model-studio/non-realtime-speech-recognition-user-guide"
+    },
+    {
+      "id": "R33",
+      "claim": "Alibaba free quota Singapore only, 90 days",
+      "location": "report s3.6",
+      "verdict": "confirmed",
+      "evidence_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+    },
+    {
+      "id": "R34",
+      "claim": "BytePlus USD 0.15/h streaming, 0.12/h file, 0.36/h Fast Mode; 20 h trial; 10 concurrency (3 in trial); +USD 10/concurrency/month",
+      "location": "report s3.5, s3.6",
+      "verdict": "confirmed",
+      "evidence_url": "https://docs.byteplus.com/en/docs/byteplusvoice/asrbilling"
+    },
+    {
+      "id": "R35",
+      "claim": "Volcengine CNY 1/h streaming (prepaid ~0.93), CNY 0.8/h file (~0.77); file 20 QPS",
+      "location": "report s3.5, s3.6",
+      "verdict": "confirmed",
+      "evidence_url": "https://www.volcengine.com/docs/6561/1359370"
+    },
+    {
+      "id": "R36",
+      "claim": "ByteDance 51 (ASR 2.0 page) vs 55 (realtime guide) languages",
+      "location": "report s3.3, s4 #8",
+      "verdict": "confirmed",
+      "evidence_url": "https://docs.byteplus.com/en/docs/byteplusvoice/speechtotextv2"
+    },
+    {
+      "id": "R37",
+      "claim": "Volcengine diarization 'standard 200 / meeting 300 speakers'; 'meeting mode (300)'",
+      "location": "report s3.4, s4 #9",
+      "verdict": "refuted",
+      "finding": "WS01B-NUM-F01",
+      "evidence_url": "https://www.volcengine.com/docs/6561/2860499"
+    },
+    {
+      "id": "R38",
+      "claim": "Volcengine streaming SSD max 10 speakers, +40-80 ms tail latency; <=50 voiceprints",
+      "location": "report s3.4",
+      "verdict": "confirmed",
+      "evidence_url": "https://www.volcengine.com/docs/6561/2860499"
+    },
+    {
+      "id": "R39",
+      "claim": "Sarvam INR 0.49/min PAYG; diarized batch 0.59/min; plans down to 0.38/min",
+      "location": "report s3.6",
+      "verdict": "confirmed",
+      "evidence_url": "https://www.sarvam.ai/api-pricing"
+    },
+    {
+      "id": "R40",
+      "claim": "Sarvam INR prices exclude GST",
+      "location": "report s1, s3.6",
+      "verdict": "unverifiable",
+      "finding": "WS01B-NUM-F17",
+      "evidence_url": "https://docs.sarvam.ai/api/getting-started/pricing.md"
+    },
+    {
+      "id": "R41",
+      "claim": "Sarvam PAYG 150 req/min REST/streaming; batch 20 req/min",
+      "location": "report s3.5",
+      "verdict": "unverifiable",
+      "finding": "WS01B-NUM-F17",
+      "evidence_url": "https://docs.sarvam.ai/api/getting-started/pricing.md"
+    },
+    {
+      "id": "R42",
+      "claim": "Sarvam REST <=30 s, batch <=2 h; 22 Indian languages + English; <=50 keyterms; diarization batch only (+20%)",
+      "location": "report s3.2-3.5",
+      "verdict": "confirmed",
+      "evidence_url": "https://docs.sarvam.ai/api/api-guides-tutorials/models/saaras.md"
+    },
+    {
+      "id": "R43",
+      "claim": "Tencent USD 1.8->0.8 (file large), 2.0->1.1 (RT large), file standard 1.0, RT standard 1.4->0.7",
+      "location": "report s3.6",
+      "verdict": "confirmed",
+      "evidence_url": "https://www.tencentcloud.com/document/product/1118/43352"
+    },
+    {
+      "id": "R44",
+      "claim": "Tencent 5 h / 1 GB by URL (5 MB local); 20 req/s; SpeakerNumber 0-10, 0 = automatic up to 20",
+      "location": "report s3.4, s3.5",
+      "verdict": "confirmed",
+      "evidence_url": "https://www.tencentcloud.com/document/product/1118/66925"
+    },
+    {
+      "id": "R45",
+      "claim": "Tencent tier labels monthly vs daily conflict",
+      "location": "report s4 #11",
+      "verdict": "confirmed",
+      "evidence_url": "https://www.tencentcloud.com/document/product/1118/43352"
+    },
+    {
+      "id": "R46",
+      "claim": "tencent/16k_multi_lang price mapping 'assumed'; native_diarization 'unknown'",
+      "location": "models JSON; report s2 table, s6",
+      "verdict": "corrected",
+      "finding": "WS01B-NUM-F15",
+      "evidence_url": "https://www.tencentcloud.com/document/product/1118/66925"
+    },
+    {
+      "id": "R47",
+      "claim": "iFlytek packages 200 h USD 160 ... 10,000 h USD 6,000 (0.80->0.60/h); free 20 h, 1 concurrent vs Q&A 'five'",
+      "location": "report s3.6, s4 #12",
+      "verdict": "confirmed",
+      "evidence_url": "https://global.xfyun.cn/products/real-time-asr"
+    },
+    {
+      "id": "R48",
+      "claim": "AmiVoice JPY 79.2 / 99 / 148.5 per hour, tax-inclusive, log vs no-log",
+      "location": "report s3.6",
+      "verdict": "confirmed-with-caveat",
+      "finding": "WS01B-NUM-F18",
+      "evidence_url": "https://acp.amivoice.com/amivoice_api/price/"
+    },
+    {
+      "id": "R49",
+      "claim": "Z.ai USD 0.03 per million tokens = USD 0.0024/min (route USD 0.144/h)",
+      "location": "report s3.6; models JSON zai/glm-asr-2512",
+      "verdict": "confirmed-with-caveat",
+      "finding": "WS01B-NUM-F04",
+      "evidence_url": "https://docs.z.ai/guides/overview/pricing"
+    },
+    {
+      "id": "R50",
+      "claim": "Z.ai GLM-ASR <=30 s, <=25 MB; 'CER 0.0717' with no dataset",
+      "location": "report s3.5, s3.9; B-052",
+      "verdict": "confirmed",
+      "evidence_url": "https://docs.z.ai/guides/audio/glm-asr-2512"
+    },
+    {
+      "id": "R51",
+      "claim": "Gradium plans and 2 credits/s; effective USD 0.30 (XS) to 0.218 (L); S plan (0.234) minimum for EU/US residency",
+      "location": "report s3.6",
+      "verdict": "confirmed",
+      "evidence_url": "https://gradium.ai/pricing"
+    },
+    {
+      "id": "R52",
+      "claim": "Gradium 3000 s/session (7200 s on L); STT sessions Free 3, XS 20, S 30, M 40, L 60",
+      "location": "report s3.5",
+      "verdict": "confirmed",
+      "evidence_url": "https://docs.gradium.ai/guides/limits"
+    },
+    {
+      "id": "R53",
+      "claim": "Smallest Pulse ~USD 0.003/min pre-recorded (0.18/h), ~0.004/min realtime (0.24/h)",
+      "location": "report s3.6",
+      "verdict": "confirmed",
+      "evidence_url": "https://smallest.ai/pricing"
+    },
+    {
+      "id": "R54",
+      "claim": "Smallest 64 / <100 / 150 ms TTFT are vendor claims with undisclosed conditions",
+      "location": "report s3.9, s4 #13",
+      "verdict": "corrected",
+      "finding": "WS01B-NUM-F12",
+      "evidence_url": "https://docs.smallest.ai/model-cards/speech-to-text/pulse"
+    },
+    {
+      "id": "R55",
+      "claim": "Smallest 24 h; 250 MB upload / 100 MB URL; 100 streams; 25 pre-recorded requests/min",
+      "location": "report s3.5",
+      "verdict": "confirmed",
+      "evidence_url": "https://docs.smallest.ai/api-reference/concurrency-and-limits"
+    },
+    {
+      "id": "R56",
+      "claim": "In the vendor's own table Sarvam beats Pulse on Hindi FLEURS (4.18 vs 6.17 WER)",
+      "location": "report s3.9",
+      "verdict": "confirmed-with-caveat",
+      "finding": "WS01B-NUM-F13",
+      "evidence_url": "https://docs.smallest.ai/model-cards/speech-to-text/pulse"
+    },
+    {
+      "id": "R57",
+      "claim": "Pulse leads on AMI DER (15.28 IHM, 23.13 SDM, streaming)",
+      "location": "report s3.9",
+      "verdict": "confirmed-with-caveat",
+      "finding": "WS01B-NUM-F11",
+      "evidence_url": "https://docs.smallest.ai/model-cards/speech-to-text/pulse"
+    },
+    {
+      "id": "R58",
+      "claim": "Deepgram FLEURS-en 11.59 vs 11.21; Pulse AMI-IHM DER 15.28 vs 18.5 on the same page",
+      "location": "report s4 #14",
+      "verdict": "confirmed",
+      "evidence_url": "https://docs.smallest.ai/model-cards/speech-to-text/pulse"
+    },
+    {
+      "id": "R59",
+      "claim": "StepFun stepaudio-3-asr-max USD 0.60/h; stepaudio-2.5-asr 0.05/h; -stream 0.40/h",
+      "location": "report s3.6",
+      "verdict": "confirmed",
+      "evidence_url": "https://platform.stepfun.ai/docs/en/guides/pricing/details"
+    },
+    {
+      "id": "R60",
+      "claim": "StepFun engine RTF 0.0053 listed among 'latency figures'",
+      "location": "report s3.9",
+      "verdict": "corrected",
+      "finding": "WS01B-NUM-F12",
+      "evidence_url": "https://platform.stepfun.ai/docs/en/guides/models/stepaudio-2.5-asr"
+    },
+    {
+      "id": "R61",
+      "claim": "MiniMax USD 0.38/h; <=500 s; <=50 MB; 2 concurrent connections",
+      "location": "report s3.5, s3.6",
+      "verdict": "confirmed",
+      "evidence_url": "https://platform.minimax.io/docs/guides/speech-to-text"
+    },
+    {
+      "id": "R62",
+      "claim": "MiniMax asr-1.0 supports 22 languages",
+      "location": "report s3.3; models JSON",
+      "verdict": "refuted",
+      "finding": "WS01B-NUM-F05",
+      "evidence_url": "https://platform.minimax.io/docs/guides/speech-to-text"
+    },
+    {
+      "id": "R63",
+      "claim": "RTZR 10 s minimum; Sommers files 20 (paid) / Whisper 5; 20 streaming channels",
+      "location": "report s3.5, s3.6",
+      "verdict": "confirmed",
+      "evidence_url": "https://developers.rtzr.ai/docs/en/rate_limit/"
+    },
+    {
+      "id": "R64",
+      "claim": "Munsit 100 credits/min, 20,000 credits = USD 1 (0.30/h; 0.33/h diarized; +10 credits = 0.03/h); <=8 speakers; 5 sessions/key; 60 s pacing",
+      "location": "report s3.4-3.6",
+      "verdict": "confirmed",
+      "evidence_url": "https://docs.munsit.com/rate-limits"
+    },
+    {
+      "id": "R65",
+      "claim": "Munsit max audio and max size 'Not documented'",
+      "location": "report s3.5",
+      "verdict": "refuted",
+      "finding": "WS01B-NUM-F16",
+      "evidence_url": "https://docs.munsit.com/rate-limits"
+    },
+    {
+      "id": "R66",
+      "claim": "NAVER CLOVA Speech 2 h sync / 6 h async; 2 GB",
+      "location": "report s3.5",
+      "verdict": "confirmed",
+      "evidence_url": "https://guide.ncloud-docs.com/docs/en/clovaspeech-spec"
+    },
+    {
+      "id": "R67",
+      "claim": "Gnani REST 30 s; realtime 15 min; batch 4 h",
+      "location": "report s3.5",
+      "verdict": "confirmed",
+      "evidence_url": "https://docs.gnani.ai/api/STT/models/prisma-v3"
+    },
+    {
+      "id": "R68",
+      "claim": "Sber sanctioned (OFAC full blocking 6 April 2022; still on SDN list)",
+      "location": "report s2, s3.10 #6",
+      "verdict": "confirmed",
+      "evidence_url": "https://www.treasury.gov/ofac/downloads/sdn.csv"
+    },
+    {
+      "id": "R69",
+      "claim": "Prices vary about 40x (StepFun 0.05, Paraformer-v2 Beijing 0.043 ... Tencent large 1.8-2.0)",
+      "location": "report s3.10 #2",
+      "verdict": "confirmed-with-caveat",
+      "finding": "WS01B-NUM-F02",
+      "evidence_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+    },
+    {
+      "id": "R70",
+      "claim": "Qwen card 'Doubao-ASR' mapped to bytedance/doubao-asr, not seed-asr-2.0",
+      "location": "report s3.9",
+      "verdict": "confirmed",
+      "evidence_url": "https://arxiv.org/html/2601.21337"
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "WS01B-NUM-F01",
+      "severity": "important",
+      "location": "workstreams/WS01B-cloud-europe-asia.md s3.4 diarization table, 'ByteDance Volcengine (mainland)' row; s4 contradiction #9",
+      "claim": "Yes: standard 200 / meeting 300 speakers ... meeting mode (300)",
+      "issue_type": "incorrect",
+      "verdict": "refuted",
+      "evidence": "S-WS01B-064 headings read '大模型标准版（ssd_version = \"200\"，普通模式）' and '大模型SSD会议版-300（ssd_version = \"300\"）': 200 and 300 are ssd_version values, not speaker caps. The standard version is described as '2人对话场景效果最优' and '5人以内可用性较高'; the meeting version '专为会议场景优化' with '非会议场景建议使用 200 标准版'. No speaker cap is stated for file (AUC) SSD. Streaming SSD: '当前最多切分出 10 个说话人', 'realtime链路尾包延迟增加 40-80ms'. Voiceprints: '一次识别请求最多支持 50 个声纹'. WS01B-models.json already calls these versions.",
+      "evidence_url": "https://www.volcengine.com/docs/6561/2860499",
+      "proposed_correction": "s3.4: 'Yes: SSD standard version (ssd_version=200; best for 2 speakers, usable up to about 5) and meeting-optimised version (ssd_version=300); file-mode speaker cap not stated; voiceprint matching (<=50 per request)'. s4 #9: replace 'meeting mode (300)' with 'meeting-optimised SSD version (ssd_version=300)'."
+    },
+    {
+      "finding_id": "WS01B-NUM-F02",
+      "severity": "important",
+      "location": "report s3.6 Alibaba pricing note and table (qwen-audio-3.1 rows show '—'); s3.10 #2 'Prices vary about 40x'; s6 'Prices not public or not derivable'; models JSON alibaba/qwen-audio-3.1-asr-flash routes",
+      "claim": "Qwen-Audio 3.1 is billed per token and the audio-token rate is not published, so no USD/h is given; cheapest routes are StepFun 2.5 (USD 0.05/h) and Paraformer-v2 Beijing (USD 0.043/h)",
+      "issue_type": "pricing",
+      "verdict": "corrected",
+      "evidence": "The non-realtime guide (S-WS01B-051) shows a qwen-audio-3.1-asr-flash-filetrans result for a clip with original_duration_in_milliseconds 3782 and usage input_tokens 47, output_tokens 12. 47 / 3.782 s = 12.4 tokens/s, consistent with a 12.5 Hz audio-token rate. Singapore prices (S-WS01B-050): 0.15 USD/M input, 0.47 USD/M output, the same for -filetrans. Derived cost: about 45,000 input tokens/h = USD 0.0068/h, plus about 11,400 output tokens/h at the example's text density = USD 0.0054/h, so about USD 0.012/h. That is about 4x below Paraformer-v2 (Beijing only) and is an international Singapore route. The streaming variant (0.93 / 0.70 USD/M) works out to about USD 0.05/h. The arithmetic for the listed per-hour prices holds (2.0 / 0.0432 = 46x).",
+      "evidence_url": "https://www.alibabacloud.com/help/en/model-studio/non-realtime-speech-recognition-user-guide",
+      "proposed_correction": "Record a derived, low-confidence estimate for qwen-audio-3.1-asr-flash(-filetrans) Singapore of about USD 0.012/h (input 12.5 tokens/s x USD 0.15/M plus output tokens at USD 0.47/M; the output share depends on speech density), with the derivation in price_notes. Reword s3.10 #2 to 'about 40x among per-hour list prices; token-billed Qwen-Audio 3.1 may cost about USD 0.01/h (derived from Alibaba's usage example)'. Flag for a billing test in WS08."
+    },
+    {
+      "finding_id": "WS01B-NUM-F03",
+      "severity": "important",
+      "location": "data/partials/WS01B-benchmarks.csv B-WS01B-087 (model_id, value, dataset, notes); S-WS01B-144 note",
+      "claim": "cntxt/munsit: 18% average WER on six public Arabic datasets (SADA, Common Voice 18.0, MASC clean, MASC noisy, MGB-2 and one more); home page claims #1 on all six",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "The Munsit home page (S-WS01B-144) names the sixth dataset as Casablanca. The cited leaderboard is the HF Space msalhab96/open_universal_arabic_asr_leaderboard_all, an 'Extended Edition' fork (app.py lastModified 2026-11-16). Its results give munsit-en-ar an Average WER of 18.60 and munsit-ar 19.59, so the 18% belongs to munsit-en-ar. Per dataset, Munsit models lead SADA (munsit-en-ar 23.72), Common Voice (munsit-en-ar 5.22) and MGB-2 (munsit-ar 9.24). CohereLabs/cohere-transcribe-03-2026 leads MASC clean (8.66) and MASC noisy (19.01), and hamsa-s3 leads Casablanca (29.38). '#1 on six' is therefore refuted on the current leaderboard. The fork owner handle 'msalhab96' matches the first author (Mahmoud Salhab) of arXiv 2504.12254, the Munsit-family weakly supervised Arabic ASR paper, so the leaderboard's independence is not established. Affiliation was not verified.",
+      "evidence_url": "https://huggingface.co/spaces/msalhab96/open_universal_arabic_asr_leaderboard_all/raw/main/app.py",
+      "proposed_correction": "B-087: model_id cntxt/munsit-en-ar; value 18.60; dataset list ends 'MGB-2, Casablanca'; evaluator 'Universal Arabic ASR Leaderboard (Extended Edition fork; maintainer possibly vendor-affiliated), as cited by CNTXT'; notes: 'Munsit models lead 3 of 6 datasets; Cohere leads MASC clean and noisy; hamsa-s3 leads Casablanca (app.py 2026-11-16)'. Add a second row for munsit-ar 19.59 if wanted, and add the leaderboard URL as a new Tier C source. Keep Tier C."
+    },
+    {
+      "finding_id": "WS01B-NUM-F04",
+      "severity": "minor",
+      "location": "report s3.6 Z.ai pricing note; models JSON zai/glm-asr-2512 route (price 0.144)",
+      "claim": "USD 0.03 per million tokens, which Z.ai itself equates to USD 0.0024/min",
+      "issue_type": "pricing",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "The quote is accurate: docs.z.ai pricing reads '$0.03 / MTok (equivalent to approximately $0.0024/minute)'. The page is internally inconsistent, though: USD 0.0024/min at USD 0.03/MTok implies 80,000 tokens/min (about 1,333 tokens/s). Z.ai's mainland page reads '输入：16 元/百万 Tokens（约 0.0002 元/秒）', which implies 12.5 tokens/s. At 12.5 tokens/s, USD 0.0024/min corresponds to about USD 3.2/MTok, and CNY 16/MTok is about USD 2.40/MTok at the report's rate (6.6806). The international token price is probably understated by about 100x. The per-minute figure (USD 0.144/h) is plausible; the mainland equivalent is CNY 0.72/h, about USD 0.108/h.",
+      "evidence_url": "https://docs.bigmodel.cn/cn/guide/start/pricing",
+      "proposed_correction": "Keep USD 0.144/h from the per-minute statement. Add a note that Z.ai's USD 0.03/MTok figure contradicts its own per-minute equivalent and the mainland CNY 16/MTok (about 12.5 audio tokens/s), so it should not be used for token-based cost modelling. Add the mainland price as a cross-check."
+    },
+    {
+      "finding_id": "WS01B-NUM-F05",
+      "severity": "minor",
+      "location": "report s3.3 language table, MiniMax asr-1.0 row; models JSON minimax/asr-1.0 languages",
+      "claim": "22 incl. th, vi, id, ms, fil, ar, tr",
+      "issue_type": "incorrect",
+      "verdict": "refuted",
+      "evidence": "The supported-languages table in S-WS01B-120 lists 20 BCP-47 tags: zh, yue, ja, ko; th, vi, id, ms, fil; en, fr, de, es, it, pt, pl, ru, uk; ar, tr. The API reference (S-WS01B-121) gives the same 20.",
+      "evidence_url": "https://platform.minimax.io/docs/guides/speech-to-text",
+      "proposed_correction": "'20 (zh, yue, ja, ko, th, vi, id, ms, fil, en, fr, de, es, it, pt, pl, ru, uk, ar, tr)'."
+    },
+    {
+      "finding_id": "WS01B-NUM-F06",
+      "severity": "minor",
+      "location": "report s3.6 price table rows alibaba/paraformer-v2 (0.0432 batch; 0.126 streaming) and Alibaba pricing note 'Singapore prices quoted'",
+      "claim": "Singapore prices quoted (Paraformer-v2 USD 0.0432/h; paraformer-realtime-v2 USD 0.126/h)",
+      "issue_type": "pricing",
+      "verdict": "corrected",
+      "evidence": "S-WS01B-050 lists paraformer-v2 ($0.000012/s) and paraformer-realtime-v2 ($0.000035/s) only under 'China (Beijing)', with no Singapore or other international row. s3.10 #2 correctly says '(Beijing)', but the table and pricing note imply Singapore.",
+      "evidence_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+      "proposed_correction": "Mark both Paraformer rows 'Beijing (mainland) only' in s3.6 and in the route regions. Change the note to 'Singapore prices quoted except Paraformer (Beijing only)'. Keep them out of international price comparisons."
+    },
+    {
+      "finding_id": "WS01B-NUM-F07",
+      "severity": "minor",
+      "location": "report s3.5 limits table, Alibaba row; s3.10 #3",
+      "claim": "Sync 5 min / 10 MB",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "The non-realtime guide table (S-WS01B-051) gives '≤10 MB; ≤5 minutes' only for qwen3-asr-flash. qwen-audio-3.1/3.0-asr-flash sync and fun-asr-flash-2026-06-15 are '≤2 GB; ≤5 minutes'. Filetrans, fun-asr and paraformer are '≤2 GB; ≤12 hours' (confirmed). The result URL is valid for 24 hours (confirmed). The guide also recommends audio of at most 2 hours with diarization.",
+      "evidence_url": "https://www.alibabacloud.com/help/en/model-studio/non-realtime-speech-recognition-user-guide",
+      "proposed_correction": "'Sync 5 min (qwen3-asr-flash ≤10 MB; Qwen-Audio and Fun-ASR-Flash sync ≤2 GB); filetrans 12 h / 2 GB (≤2 h recommended with diarization)'."
+    },
+    {
+      "finding_id": "WS01B-NUM-F08",
+      "severity": "minor",
+      "location": "data/partials/WS01B-benchmarks.csv B-WS01B-036..049 metric column (CER) and B-041, B-042, B-043 multi-language averages; source_id S-WS01B-055",
+      "claim": "Qwen3-ASR/Doubao rows labelled CER (e.g. WenetSpeech 4.97, Dialog-Mandarin 6.61) citing the HF card; FLEURS 12-language WER 4.90 and 30-language WER 12.60",
+      "issue_type": "missing-source",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "All values match the HF card, but the card labels every table 'WER', so the cited source does not support the CER label. The Qwen3-ASR technical report (arXiv 2601.21337) does: it uses CER for character-based languages and WER otherwise, and reports multi-language results as macro-averages. B-041/B-042 (and likely B-043, MLC-SLM 11 languages including ja/ko) therefore average CER for zh/yue/ja/ko with WER for the other languages, and are not comparable to pure-WER averages. The report also states that commercial API results were 'obtained by running inference ourselves', which confirms the competitor-run evaluator.",
+      "evidence_url": "https://arxiv.org/html/2601.21337",
+      "proposed_correction": "Add arXiv 2601.21337 as a source (new S-ID) and cite it with S-WS01B-055 on B-036..B-051. Note on B-041/B-042/B-043: 'macro-average of per-language error rates: CER for character-based languages, WER for the rest (per tech report)'."
+    },
+    {
+      "finding_id": "WS01B-NUM-F09",
+      "severity": "minor",
+      "location": "CSV eval_date for B-WS01B-001..026 and 029..035 ('2026'); report s3.9 Gladia bullet; s4 contradiction #4; competitor rows B-005, B-008, B-016, B-026, B-031, B-035",
+      "claim": "Page dated both 'March 2026' and 'October 2026'; values probably measured in March and re-checked in October; eval_date '2026'",
+      "issue_type": "outdated",
+      "verdict": "corrected",
+      "evidence": "On S-WS01B-023 'Data as of March 2026.' closes the WER-average paragraph. 'Checked October 2026.' closes the price sentence ('Prices are public list rates ... Speechmatics Melia 1 $0.24/hr; Mistral Voxtral Mini $0.0035/min ...') and refers to the prices, not a re-measurement. The page therefore pairs March-2026 accuracy with October-2026 prices: USD 0.0035/min is the Voxtral 3 price (released 2026-10-20), while the March 2026 'Voxtral' WER can only be an earlier Mistral model. The DIHARD table also uses older competitor versions (Soniox STT-async-preview-v1, ElevenLabs Scribe-v1, AssemblyAI Universal). Minor point: the MLS per-language simple mean is 5.8 vs a stated 5.9 (rounding).",
+      "evidence_url": "https://www.gladia.io/competitors/benchmarks",
+      "proposed_correction": "Set eval_date to 2026-03 on the Gladia WER rows (as stated). Rewrite s4 #4: 'March 2026 is the measurement date; October 2026 is the price check. The competitor WER rows predate Voxtral 3 and current Speechmatics models, so their versions are unknown.' Label B-031 'Mistral STT' as the page does."
+    },
+    {
+      "finding_id": "WS01B-NUM-F10",
+      "severity": "minor",
+      "location": "CSV B-WS01B-066 (WildASR 7.60), B-WS01B-071 (East Asian 10.91, 'average of 12 rows'), B-WS01B-075 (DER macro 23.70)",
+      "claim": "Vendor aggregate values recorded as averages of the listed rows",
+      "issue_type": "misleading-comparison",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "All values appear on the Pulse card, but simple means of the listed per-row values do not reproduce them. East Asian 12 rows: Pulse 10.98 (stated 10.91), Deepgram 14.82 (stated 15.50), which overstates the gap by 0.68 points. WildASR 7 conditions: Pulse 7.42 (stated 7.60), AssemblyAI 9.97 (stated 12.52), Deepgram 25.82 (stated 28.17), ElevenLabs 6.37 (stated 6.47); ElevenLabs beats Pulse under either method. DER 8-set macro: Pulse 22.33 (stated 23.70). The weighting is undisclosed. The ESB aggregates do reproduce (6.99, 7.83).",
+      "evidence_url": "https://docs.smallest.ai/model-cards/speech-to-text/pulse",
+      "proposed_correction": "Add notes: 'vendor-stated aggregate; simple mean of the listed rows = 10.98 / 7.42 / 22.33; weighting undisclosed'. Drop 'average of 12 rows' from B-071, or mark it as stated rather than computed."
+    },
+    {
+      "finding_id": "WS01B-NUM-F11",
+      "severity": "minor",
+      "location": "report s3.9 Smallest bullet",
+      "claim": "Pulse leads on AMI DER (15.28 IHM, 23.13 SDM, streaming)",
+      "issue_type": "misleading-comparison",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "15.28 and 23.13 appear in the card's main table, where Pulse leads ElevenLabs and Deepgram. The same card's extended pyannoteAI comparison has pyannoteAI ahead on ami_ihm (12.8 vs Pulse 18.5). CSV B-075 and s4 #14 record this, but the s3.9 sentence states an unqualified lead.",
+      "evidence_url": "https://docs.smallest.ai/model-cards/speech-to-text/pulse",
+      "proposed_correction": "'In the vendor's main table Pulse leads ElevenLabs and Deepgram on AMI DER (15.28 IHM, 23.13 SDM); in the vendor's pyannoteAI comparison pyannoteAI leads on ami_ihm (12.8 vs 18.5).'"
+    },
+    {
+      "finding_id": "WS01B-NUM-F12",
+      "severity": "minor",
+      "location": "report s3.9 Latency bullet; s4 #13",
+      "claim": "The only latency figures are vendor claims with undisclosed conditions (Smallest 64 / <100 / 150 ms TTFT; StepFun engine RTF 0.0053; Mistral 'sub-500 ms')",
+      "issue_type": "category-conflation",
+      "verdict": "corrected",
+      "evidence": "StepFun's figure is 'Engine-side RTF ≈ 0.0053' (about 19 s per audio hour), which is throughput, not latency. CSV B-086 already labels it 'batch throughput, not live latency'. The same StepFun page also says a 5-minute clip finishes in about 1 second (RTF about 0.0033), which conflicts with 0.0053. Smallest does disclose conditions: 'Sub-100 ms TTFT at 1 concurrency, ~300 ms at 100 concurrent requests', and the 150 ms table value links a 'Measuring latency' methodology page; network location is not stated. The Smallest pricing page also claims realtime Pulse '4.2 % word error rate' alongside '64 ms time-to-first-token'. The 4.2% is not recorded anywhere in WS01B.",
+      "evidence_url": "https://platform.stepfun.ai/docs/en/guides/models/stepaudio-2.5-asr",
+      "proposed_correction": "Move StepFun RTF 0.0053 to a throughput sentence and note the page's own 1-second/5-minute inconsistency on B-086. Reword Smallest as 'vendor claims; concurrency stated, methodology page linked, network/region not stated'. Add the pricing-page realtime '4.2% WER' as an unsourced vendor claim (dataset not stated, Tier C)."
+    },
+    {
+      "finding_id": "WS01B-NUM-F13",
+      "severity": "minor",
+      "location": "report s3.9 Smallest bullet; CSV B-WS01B-059",
+      "claim": "In the vendor's own table Sarvam beats Pulse on Hindi FLEURS (4.18 vs 6.17 WER)",
+      "issue_type": "misleading-comparison",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Values are confirmed (Hindi row: Pulse 6.17%, Soniox 5.54%, Sarvam code-switch 8.62%, Sarvam 4.18%). Hindi is not a one-off, though. In the same card's FLEURS Indic table Sarvam beats Pulse on 7 of 9 languages (Pulse wins only gu and ml), and on 5 of 6 Vistaar sets. Pulse leads Sarvam Saaras v4 only on the vendor's private contact-centre calls (EN 11.47 vs 12.18; HI 10.20 vs 12.04). This matters for shortlisting Indic routes (s3.10 #5).",
+      "evidence_url": "https://docs.smallest.ai/model-cards/speech-to-text/pulse",
+      "proposed_correction": "'In the vendor's own tables Sarvam beats Pulse on 7 of 9 FLEURS Indic languages and 5 of 6 Vistaar sets (e.g. Hindi FLEURS 4.18 vs 6.17); Pulse leads only on the vendor's private contact-centre calls.'"
+    },
+    {
+      "finding_id": "WS01B-NUM-F14",
+      "severity": "minor",
+      "location": "CSV B-WS01B-081 (normalization, dataset, notes); also B-WS01B-021/022; models JSON smallest/pulse-pro strengths",
+      "claim": "Pulse Pro 5.42% average WER, tied #2 on the public Open ASR Leaderboard (ESB English sets); normalization 'leaderboard normaliser (assumed)'",
+      "issue_type": "outdated",
+      "verdict": "unverifiable",
+      "evidence": "The vendor card (S-WS01B-101) states the normaliser: 'WER % on the eight ESB datasets ... Whisper EnglishTextNormalizer, normalized'. It gives 'Average (8 datasets) 5.42' and 'Open ASR rank #2 (tied)' behind Granite 4.1 2B (5.33), level with Cohere Transcribe (5.42). The head-to-head includes TED-LIUM, which the leaderboard removed on 20 May 2026. The card says leaderboard RTFx is measured on A100-80GB, but the leaderboard moved to H200 on 24 June 2026. The current leaderboard (Space init.py v1.19.0, 12-12-2026) defaults to AMI-Cleaned, Earnings22-Cleaned-AA-chunked, Gigaspeech-Cleaned, SPGISpeech, URGENT24, Voice Arena Monsoon, Voxpopuli-AA-Cleaned and the private sets; LibriSpeech left the default average on 2 Nov 2026; Cohere Transcribe 2.0 was added on 7 Dec 2026. The changelog names only 'Smallest AI Pulse' (added 13 June 2026), not Pulse Pro. Current ranks could not be checked: the results datasets need an HF login and the hf.space UI is blocked by the corporate filter (not circumvented). The same applies to Gladia's citation of the private conversational track (B-021 Solaria-3 14.18, B-022 Qwen3-ASR-1.7B 13.9).",
+      "evidence_url": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard/raw/main/init.py",
+      "proposed_correction": "B-081: normalization 'Whisper EnglishTextNormalizer (vendor-stated)'. Dataset: '8 ESB English sets incl. LibriSpeech and TED-LIUM (pre-2026-05-20 leaderboard configuration; vendor head-to-head)'. Add a note that the rank refers to an older leaderboard configuration, the v1.19.0 defaults differ, and the rank was not verified on the leaderboard. Do not cite 'tied #2' as current. Keep B-021/B-022 as secondary citations pending WS03."
+    },
+    {
+      "finding_id": "WS01B-NUM-F15",
+      "severity": "minor",
+      "location": "models JSON tencent/16k_multi_lang (route price_notes, native_diarization); report s2 record table (diarization 'unknown'); s6 gaps",
+      "claim": "Large-model price mapping 'assumed ... Not Independently Verified'; native_diarization 'unknown'",
+      "issue_type": "other",
+      "verdict": "corrected",
+      "evidence": "CreateRecTask (S-WS01B-073, updated 2026-05-27) says: '16k_multi_lang: Engine (large model version) for multiple languages ...'. The Real-Time Speech Recognition (WebSocket) doc (updated 2026-10-29) says: '16k_multi_lang: Multilingual large model engine ... automatically identify 15 languages'. Both API docs therefore place the engine in the large-model class billed at USD 1.8/2.0 per h, though the billing page still does not list engines by name. SpeakerDiarization: '1: Enable. (This value is supported only for the following engines: 8k_zh, 16k_zh, 16k_ms, 16k_en, 16k_id, 16k_zh_large, and 16k_zh_dialect.)'. 16k_multi_lang is not in that list.",
+      "evidence_url": "https://www.tencentcloud.com/document/product/1118/66925",
+      "proposed_correction": "price_notes: 'engine documented as large-model version (CreateRecTask; realtime WebSocket doc https://www.tencentcloud.com/document/product/1118/53937); billing page does not name engines, so medium confidence'. Set native_diarization to 'no' (not in the SpeakerDiarization engine list) and update the s2 table and s6 gap entry."
+    },
+    {
+      "finding_id": "WS01B-NUM-F16",
+      "severity": "minor",
+      "location": "report s3.5 limits table, Munsit row",
+      "claim": "Max audio: Not documented; Max size: Not documented",
+      "issue_type": "incorrect",
+      "verdict": "refuted",
+      "evidence": "The rate-limits page (S-WS01B-149) documents 'File uploads | 600 MB per request' for the upload endpoints (transcription, diarization, ...; each endpoint's own limit still applies) and a 1 MB JSON body limit. For streaming it gives 'Session length | Unlimited while the connection stays active', plus 5 sessions per key, a 12 s idle timeout and 60 s pacing.",
+      "evidence_url": "https://docs.munsit.com/rate-limits",
+      "proposed_correction": "Munsit row: 'Streaming session length unlimited while active; file upload 600 MB per request (gateway limit; endpoint limits may be lower)'."
+    },
+    {
+      "finding_id": "WS01B-NUM-F17",
+      "severity": "minor",
+      "location": "report s1 ('Sarvam INR excludes GST'); s3.6 Sarvam note; s3.5 Sarvam row ('PAYG 150 req/min REST/streaming; batch 20 req/min')",
+      "claim": "Sarvam prices exclude GST; rate limits 150 / 20 req/min",
+      "issue_type": "missing-source",
+      "verdict": "unverifiable",
+      "evidence": "The only cited source for these, S-WS01B-066 docs.sarvam.ai/api/getting-started/pricing.md, returned the corporate web-filter 'Access Denied' page. It was not circumvented. The public https://www.sarvam.ai/api-pricing confirms the INR rates (STT 0.49/0.45/0.41/0.38; diarized batch 0.59/0.54/0.50/0.47 per min), but it mentions only 'Higher rate limits' with no numbers and does not state GST treatment.",
+      "evidence_url": "https://www.sarvam.ai/api-pricing",
+      "proposed_correction": "Mark the GST statement and the 150 / 20 req/min limits as 'per S-WS01B-066; not re-verified on 2026-12-13 (source blocked in audit environment)'. A reviewer outside the filter should re-check them."
+    },
+    {
+      "finding_id": "WS01B-NUM-F18",
+      "severity": "minor",
+      "location": "report s3.6 price table row advanced-media/amivoice-api (0.4913 / 0.6141)",
+      "claim": "AmiVoice batch USD 0.4913/h, streaming USD 0.6141/h",
+      "issue_type": "privacy",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "S-WS01B-082 lists general engines tax-inclusive (税込): async JPY 79.2 with log retention or 99 without; WebSocket/sync JPY 99 with logs or 148.5 without. The table uses the with-log tier, which requires allowing Advanced Media to retain audio and logs. The no-log equivalents are USD 0.6141 (batch) and USD 0.9212 (streaming). The prices also include 10% Japanese consumption tax, while most other rows are ex-tax; ex-tax with-log figures are about USD 0.447 / 0.558. The pricing note discloses the log condition, but the comparison table does not.",
+      "evidence_url": "https://acp.amivoice.com/amivoice_api/price/",
+      "proposed_correction": "Annotate the s3.6 row: 'with log retention; no-log USD 0.614 / 0.921; tax-inclusive (ex-tax about 0.447 / 0.558)'. For privacy-sensitive meeting use, compare the no-log prices."
+    }
+  ],
+  "confirmed_samples": [
+    {
+      "claim": "ECB 2026-12-11 EUR/USD 1.0820 and CNY 7.2284 / JPY 174.42 / KRW 1434.19 / INR 100.0040 per EUR",
+      "evidence_url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml"
+    },
+    {
+      "claim": "Speechmatics Enhanced USD 0.75 / 0.80, Melia-1 0.24 / 0.40, Oak-1 0.30 / 0.46, Standard 0.45, 33% training discount",
+      "evidence_url": "https://www.speechmatics.com/pricing"
+    },
+    {
+      "claim": "Gladia Solaria-1 EUR 0.28->0.22 async / 0.43->0.28 live, +EUR 0.11/h live diarization; Solaria-3 0.17->0.13 / 0.35->0.24",
+      "evidence_url": "https://www.gladia.io/pricing"
+    },
+    {
+      "claim": "Gladia benchmark values B-001..B-035 (e.g. Solaria-3 real customer 9.6, Switchboard 33.9, Earnings22-AA 6.4)",
+      "evidence_url": "https://www.gladia.io/competitors/benchmarks"
+    },
+    {
+      "claim": "Voxtral 3 USD 0.0035 / 0.004 / 0.008 per min",
+      "evidence_url": "https://docs.mistral.ai/llms/inference/pricing/llms.txt"
+    },
+    {
+      "claim": "Voxtral Transcribe 2 ~4% FLEURS WER, USD 0.003 / 0.006 per min, up to 3 hours",
+      "evidence_url": "https://mistral.ai/news/voxtral-transcribe-2"
+    },
+    {
+      "claim": "Voxtral Mini Transcribe Realtime 3 'sub-500ms latency'",
+      "evidence_url": "https://docs.mistral.ai/llms/models/voxtral-mini-transcribe-realtime-3-0/llms.txt"
+    },
+    {
+      "claim": "Alibaba qwen3-asr-flash USD 0.000035/s; realtime 0.00009/s; Qwen-Audio 3.1 0.15 / 0.47 USD per M tokens (Singapore)",
+      "evidence_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+    },
+    {
+      "claim": "BytePlus Seed ASR USD 0.15/h streaming, 0.12/h file, 0.36/h Fast Mode; 20 h trial; +USD 10/concurrency/month",
+      "evidence_url": "https://docs.byteplus.com/en/docs/byteplusvoice/asrbilling"
+    },
+    {
+      "claim": "Volcengine Doubao streaming ASR 2.0 CNY 1/h, file ASR 2.0 CNY 0.8/h",
+      "evidence_url": "https://www.volcengine.com/docs/6561/1359370"
+    },
+    {
+      "claim": "Volcengine streaming SSD max 10 speakers; +40-80 ms tail latency; <=50 voiceprints",
+      "evidence_url": "https://www.volcengine.com/docs/6561/2860499"
+    },
+    {
+      "claim": "Sarvam STT INR 0.49 / 0.45 / 0.41 / 0.38 per min; diarized batch 0.59 per min",
+      "evidence_url": "https://www.sarvam.ai/api-pricing"
+    },
+    {
+      "claim": "Tencent intl USD 1.8->0.8 file large model, 2.0->1.1 RT large model, standard RT 1.4->0.7",
+      "evidence_url": "https://www.tencentcloud.com/document/product/1118/43352"
+    },
+    {
+      "claim": "Tencent CreateRecTask 5 h / 1 GB by URL, 20 req/s, SpeakerNumber 0-10 (0 = auto up to 20)",
+      "evidence_url": "https://www.tencentcloud.com/document/product/1118/66925"
+    },
+    {
+      "claim": "iFlytek global packages 200 h USD 160 ... 10,000 h USD 6,000",
+      "evidence_url": "https://global.xfyun.cn/products/real-time-asr"
+    },
+    {
+      "claim": "Gradium XS USD 90/yr 180k credits ... L USD 8,004/yr 22M credits; STT 2 credits/s; S plan includes EU/US residency",
+      "evidence_url": "https://gradium.ai/pricing"
+    },
+    {
+      "claim": "Smallest Pulse ~USD 0.003/min pre-recorded, ~0.004/min realtime; 64 ms TTFT claim",
+      "evidence_url": "https://smallest.ai/pricing"
+    },
+    {
+      "claim": "Smallest limits 250 MB upload / 100 MB URL, 100 streams, 25 pre-recorded requests/min",
+      "evidence_url": "https://docs.smallest.ai/api-reference/concurrency-and-limits"
+    },
+    {
+      "claim": "Pulse card values B-053..B-080 incl. Hindi FLEURS Pulse 6.17 vs Sarvam 4.18; ESB aggregate 6.99 (reproduces)",
+      "evidence_url": "https://docs.smallest.ai/model-cards/speech-to-text/pulse"
+    },
+    {
+      "claim": "Qwen3-ASR-1.7B card values B-036..B-051 (WenetSpeech 4.97 / 5.88, FLEURS-12 4.90, KeSpeech 5.10; Doubao 2.85 AISHELL-2)",
+      "evidence_url": "https://huggingface.co/Qwen/Qwen3-ASR-1.7B/raw/main/README.md"
+    },
+    {
+      "claim": "StepFun stepaudio-3-asr-max USD 0.60/h, 2.5-asr 0.05/h, 2.5-asr-stream 0.40/h",
+      "evidence_url": "https://platform.stepfun.ai/docs/en/guides/pricing/details"
+    },
+    {
+      "claim": "StepAudio 3 ASR 0.57 (vs 1.59 and Doubao ASR 2.0 1.00), vertical domains 3.81, AISHELL-6 whisper 3.97 vs 5.36",
+      "evidence_url": "https://platform.stepfun.ai/docs/en/guides/models/stepaudio-3-asr"
+    },
+    {
+      "claim": "MiniMax asr-1.0 USD 0.38/h; <=500 s; <=50 MB",
+      "evidence_url": "https://platform.minimax.io/docs/guides/speech-to-text"
+    },
+    {
+      "claim": "RTZR KRW 1,000 / 500 / 400 / 300 per hour graduated, 10 s minimum",
+      "evidence_url": "https://developers.rtzr.ai/docs/en/pricing/"
+    },
+    {
+      "claim": "RTZR rate limits Sommers 10/20, Whisper 2/5, streaming 5/20 channels (free/paid)",
+      "evidence_url": "https://developers.rtzr.ai/docs/en/rate_limit/"
+    },
+    {
+      "claim": "Munsit 5 streaming sessions/key, 12 s idle timeout, 60 s pacing",
+      "evidence_url": "https://docs.munsit.com/rate-limits"
+    },
+    {
+      "claim": "AmiVoice JPY 79.2 / 99 / 148.5 per hour tax-inclusive (log vs no-log)",
+      "evidence_url": "https://acp.amivoice.com/amivoice_api/price/"
+    },
+    {
+      "claim": "Sberbank of Russia on OFAC SDN list (RUSSIA-EO14024); full blocking 6 April 2022",
+      "evidence_url": "https://www.treasury.gov/ofac/downloads/sdn.csv"
+    }
+  ],
+  "notes": "No wrong-tier rows: all 87 benchmark rows are tier C and none is labelled independent. B-WS01B-028 is a list price stored as a benchmark row (arithmetic correct). Blocked and not circumvented: docs.sarvam.ai pricing.md and the hf.space leaderboard UI. HF leaderboard results datasets require login. Workstream files were not edited."
+}

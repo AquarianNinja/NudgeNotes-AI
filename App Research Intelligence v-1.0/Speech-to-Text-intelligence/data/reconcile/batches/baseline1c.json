@@ -1,0 +1,94 @@
+{
+ "batch": "baseline1c",
+ "kind": "baseline",
+ "items": [
+  {
+   "orphan_id": "chime-8-dasr/participants",
+   "klass": "system-or-pipeline",
+   "vendor": "multiple (CHiME-8 DASR participants)",
+   "suggested_name": "CHiME-8 DASR participant systems",
+   "note": "Aggregate of challenge entries."
+  },
+  {
+   "orphan_id": "chime8/nemo-dasr-baseline",
+   "klass": "system-or-pipeline",
+   "vendor": "NVIDIA NeMo (CHiME-8 organisers)",
+   "suggested_name": "CHiME-8 NeMo DASR baseline"
+  },
+  {
+   "orphan_id": "but/chime9-mcorec-system",
+   "klass": "system-or-pipeline",
+   "vendor": "BUT",
+   "suggested_name": "BUT CHiME-9 MCoRec system"
+  },
+  {
+   "orphan_id": "ustc-nercslip/chime9-mcorec-system",
+   "klass": "system-or-pipeline",
+   "vendor": "USTC-NERCSLIP",
+   "suggested_name": "USTC-NERCSLIP CHiME-9 MCoRec system"
+  },
+  {
+   "orphan_id": "dns-challenge-2022/personalized-track-entries",
+   "klass": "system-or-pipeline",
+   "vendor": "multiple (DNS Challenge 2022 entrants)",
+   "suggested_name": "DNS Challenge 2022 personalized-track entries",
+   "note": "Noise-suppression challenge entries scored by WAcc via Azure ASR."
+  },
+  {
+   "orphan_id": "mlc-slm/baseline-2026",
+   "klass": "system-or-pipeline",
+   "vendor": "MLC-SLM organisers",
+   "suggested_name": "MLC-SLM 2026 baseline"
+  },
+  {
+   "orphan_id": "mlc-slm2/cake-vpbank",
+   "klass": "system-or-pipeline",
+   "vendor": "MLC-SLM 2 participant (cake-vpbank)",
+   "suggested_name": "MLC-SLM 2 system: cake-vpbank"
+  },
+  {
+   "orphan_id": "mlc-slm2/hintt",
+   "klass": "system-or-pipeline",
+   "vendor": "MLC-SLM 2 participant (hintt)",
+   "suggested_name": "MLC-SLM 2 system: hintt"
+  },
+  {
+   "orphan_id": "mlc-slm2/roysun2006",
+   "klass": "system-or-pipeline",
+   "vendor": "MLC-SLM 2 participant (roysun2006)",
+   "suggested_name": "MLC-SLM 2 system: roysun2006"
+  },
+  {
+   "orphan_id": "mlc-slm2/trasr",
+   "klass": "system-or-pipeline",
+   "vendor": "MLC-SLM 2 participant (trasr)",
+   "suggested_name": "MLC-SLM 2 system: trasr"
+  },
+  {
+   "orphan_id": "multiple-(4-asr-systems)",
+   "klass": "system-or-pipeline",
+   "vendor": "multiple",
+   "suggested_name": "Aggregate of 4 ASR systems (Chondhekar et al.)",
+   "note": "Aggregate, not a model."
+  },
+  {
+   "orphan_id": "sarvam/asr-pipeline",
+   "klass": "system-or-pipeline",
+   "vendor": "Sarvam AI",
+   "suggested_name": "Sarvam ASR + diarization pipeline"
+  },
+  {
+   "orphan_id": "speechbrain/ecapa-sc-ami",
+   "klass": "system-or-pipeline",
+   "vendor": "SpeechBrain",
+   "suggested_name": "SpeechBrain ECAPA-TDNN + spectral clustering diarization (AMI recipe)"
+  },
+  {
+   "orphan_id": "espnet/speechlm-diarization",
+   "klass": "system-or-pipeline",
+   "vendor": "ESPnet (Univ. Arizona + CMU)",
+   "suggested_name": "ESPnet-SpeechLM diarization (+ VBx linking)",
+   "note": "Research system rows (raw 30 s windows, + VBx speaker linking); released weights not located."
+  }
+ ]
+}

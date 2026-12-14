@@ -1,0 +1,20 @@
+label,model_id,group,"List price, USD per audio hour (log)","WDER (%, log) — lower is better",pareto_optimal,benchmark_ids
+voxtral-small-transcribe-3-0,mistralai/voxtral-small-transcribe-3-0,proprietary API,0.24,7.645,yes,B-WS03-1525;B-WS03-042
+assemblyai-stt-3-7,assemblyai/assemblyai-stt-3-7,proprietary API,0.21,8.031,yes,B-WS03-1526;B-WS03-091
+universal-2,assemblyai/universal-2,proprietary API,0.15,8.635,yes,B-WS03-1527;B-WS03-246
+muse-voice-transcribe-1.0,meta/muse-voice-transcribe-1.0,proprietary API,0.18,8.642,dominated,B-WS03-1528;B-WS03-659
+mai-transcribe-2,microsoft/mai-transcribe-2,proprietary API,0.1002,8.842,yes,B-WS03-1529;B-WS03-028
+voxtral-mini-transcribe-3-0,mistralai/voxtral-mini-transcribe-3-0,proprietary API,0.21,8.861,dominated,B-WS03-1530;B-WS03-063
+universal-3-5-pro,assemblyai/universal-3-5-pro,proprietary API,0.45,8.925,dominated,B-WS03-1531;B-WS03-1001
+zoom-scribe-en-pro,zoom/zoom-scribe-en-pro,proprietary API,0.35,9.636,dominated,B-WS03-1532;B-WS03-119
+mai-transcribe-2.5,microsoft/mai-transcribe-2.5,proprietary API,0.1002,10.098,dominated,B-WS03-1533;B-WS03-014
+scribe_v3,elevenlabs/scribe_v3,proprietary API,0.2,10.392,dominated,B-WS03-1534;B-WS03-021
+enhanced,speechmatics/enhanced,proprietary API,0.7998,10.813,dominated,B-WS03-1537;B-WS03-1451
+solaria-3,gladia/solaria-3,proprietary API,0.1788,11.404,dominated,B-WS03-1538;B-WS03-169
+scribe_v2,elevenlabs/scribe_v2,proprietary API,0.2202,11.494,dominated,B-WS03-1539;B-WS03-049
+voxtral-mini-2602,mistralai/voxtral-mini-2602,proprietary API,0.18,12.034,dominated,B-WS03-1540;B-WS03-232
+reverb,rev/reverb,proprietary API,0.1998,12.073,dominated,B-WS03-1541;B-WS03-1505
+pulse,smallest/pulse,proprietary API,0.24,12.455,dominated,B-WS03-1543;B-WS03-1217
+melia-1,speechmatics/melia-1,proprietary API,0.24,12.497,dominated,B-WS03-1544;B-WS03-428
+gemini-3.5-transcribe,google/gemini-3.5-transcribe,proprietary API,0.54,14.575,dominated,B-WS03-1545;B-WS03-965
+stt-async-v5,soniox/stt-async-v5,proprietary API,0.0996,20.115,yes,B-WS03-1548;B-WS03-239

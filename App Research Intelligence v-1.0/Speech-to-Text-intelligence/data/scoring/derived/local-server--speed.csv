@@ -1,0 +1,52 @@
+board,criterion,model_id,score,tier,source,s,weight,value,best,evidence,condition_or_note
+local-server,speed,coherelabs/cohere-transcribe-03-2026,6.9701,B,oal-arxiv-v4-shortform-rtfx-a100,6.3923,0.3,525.0,6400.0,B-WS03-1702,paper Table 3 entry 'Cohere Labs Transcribe'
+local-server,speed,coherelabs/cohere-transcribe-03-2026,6.9701,B,oal-arxiv-v4-longform-rtfx-a100,6.6097,0.8,418.0,4383.0,B-WS03-1838,paper Table 5 entry 'Cohere Labs Transcribe'
+local-server,speed,coherelabs/cohere-transcribe-03-2026,6.9701,B,oal-arxiv-v4-multilingual-rtfx-a100,8.1914,0.6,491.0,1720.0,B-WS03-1770,paper Table 4 entry 'Cohere Labs Transcribe'
+local-server,speed,coherelabs/cohere-transcribe-03-2026,6.9701,B,oal-v1180-relay-rtfx-h200,5.4641,0.18,924.0,21435.0,B-WS02-093,fastest published configuration
+local-server,speed,distil-whisper/distil-large-v3.5,5.1404,A,oal-arxiv-v4-shortform-rtfx-a100,5.0144,0.3,202.0,6400.0,B-WS03-1734,paper Table 3 entry 'Distil-Whisper Large v3.5'
+local-server,speed,distil-whisper/distil-large-v3.5,5.1404,A,oal-arxiv-v4-longform-rtfx-a100,5.1877,0.8,156.0,4383.0,B-WS03-1848,paper Table 5 entry 'Distil-Whisper Large v3.5'
+local-server,speed,hf-audio/omniasr-ctc-7b-v2,6.5279,A,oal-arxiv-v4-multilingual-rtfx-a100,6.5279,0.6,155.0,1720.0,B-WS03-1832,paper Table 4 entry 'Meta Omnilingual ASR CTC 7B v2'
+local-server,speed,hf-audio/omniasr-llm-7b-v2,3.572,A,oal-arxiv-v4-shortform-rtfx-a100,3.4005,0.3,66.0,6400.0,B-WS03-1742,paper Table 3 entry 'Meta Omnilingual ASR LLM 7B v2'
+local-server,speed,hf-audio/omniasr-llm-7b-v2,3.572,A,oal-arxiv-v4-multilingual-rtfx-a100,3.6578,0.6,21.2,1720.0,B-WS03-1783,paper Table 4 entry 'Meta Omnilingual ASR LLM 7B v2'
+local-server,speed,ibm-granite/granite-4.0-1b-speech,5.4854,A,oal-arxiv-v4-shortform-rtfx-a100,5.4854,0.3,280.0,6400.0,B-WS03-1705,paper Table 3 entry 'IBM Granite Speech 4.0 1B'
+local-server,speed,ibm-granite/granite-speech-3.3-2b,5.4383,A,oal-arxiv-v4-shortform-rtfx-a100,5.4383,0.3,271.0,6400.0,B-WS03-1714,paper Table 3 entry 'IBM Granite Speech 3.3 2B'
+local-server,speed,ibm-granite/granite-speech-3.3-8b,4.5361,A,oal-arxiv-v4-shortform-rtfx-a100,4.5361,0.3,145.0,6400.0,B-WS03-1709,paper Table 3 entry 'IBM Granite Speech 3.3 8B'
+local-server,speed,ibm-granite/granite-speech-5.0-470m-turboctc,10.0,C,oal-v1180-relay-rtfx-h200,10.0,0.18,21435.0,21435.0,B-WS02-129,fastest published configuration
+local-server,speed,ishiki-labs/ishiki-asr-1.0,3.7467,C,oal-v1180-relay-rtfx-h200,3.7467,0.18,281.0,21435.0,B-WS02-081,fastest published configuration
+local-server,speed,meta/omniasr_llm_7b,3.6981,A,oal-arxiv-v4-multilingual-rtfx-a100,3.6981,0.6,21.8,1720.0,B-WS03-1804,paper Table 4 entry 'Meta Omnilingual ASR LLM 7B (v1)'
+local-server,speed,microsoft/phi-4-multimodal-instruct,5.2255,A,oal-arxiv-v4-shortform-rtfx-a100,4.5945,0.3,151.0,6400.0,B-WS03-1716,paper Table 3 entry 'Microsoft Phi 4 Multimodal Instruct'
+local-server,speed,microsoft/phi-4-multimodal-instruct,5.2255,A,oal-arxiv-v4-multilingual-rtfx-a100,5.5409,0.6,78.2,1720.0,B-WS03-1790,paper Table 4 entry 'Microsoft Phi 4 Multimodal Instruct'
+local-server,speed,mistralai/voxtral-small-24b-2507,3.8234,B,oal-arxiv-v4-shortform-rtfx-a100,3.1137,0.3,54.1,6400.0,B-WS03-1726,paper Table 3 entry 'Mistral AI Voxtral Small 24B'
+local-server,speed,mistralai/voxtral-small-24b-2507,3.8234,B,oal-arxiv-v4-multilingual-rtfx-a100,4.6441,0.6,42.0,1720.0,B-WS03-1763,paper Table 4 entry 'Mistral AI Voxtral Small 24B'
+local-server,speed,mistralai/voxtral-small-24b-2507,3.8234,B,oal-v1180-relay-rtfx-h200,2.2705,0.18,101.0,21435.0,B-WS02-097,fastest published configuration
+local-server,speed,moondream/parakeet-ultra,5.8387,C,oal-v1180-relay-rtfx-h200,5.8387,0.18,1198.0,21435.0,B-WS02-113,fastest published configuration
+local-server,speed,musci-research/musci-asr-qwen-1019-hf,5.2104,C,oal-v1180-relay-rtfx-h200,5.2104,0.18,775.0,21435.0,B-WS02-174,fastest published configuration
+local-server,speed,nvidia/canary-1b-v2,8.0084,A,oal-arxiv-v4-shortform-rtfx-a100,6.905,0.3,749.0,6400.0,B-WS03-1732,paper Table 3 entry 'NVIDIA Canary 1B v2'
+local-server,speed,nvidia/canary-1b-v2,8.0084,A,oal-arxiv-v4-multilingual-rtfx-a100,8.5601,0.6,634.0,1720.0,B-WS03-1797,paper Table 4 entry 'NVIDIA Canary 1B v2'
+local-server,speed,nvidia/canary-qwen-2.5b,3.0437,A,oal-arxiv-v4-shortform-rtfx-a100,6.0635,0.3,418.0,6400.0,B-WS03-1707,paper Table 3 entry 'NVIDIA Canary Qwen 2.5B'
+local-server,speed,nvidia/canary-qwen-2.5b,3.0437,A,oal-arxiv-v4-longform-rtfx-a100,1.9113,0.8,16.1,4383.0,B-WS03-1844,paper Table 5 entry 'NVIDIA Canary Qwen 2.5B'
+local-server,speed,nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b,4.498,C,oal-v1180-relay-rtfx-h200,4.498,0.18,473.0,21435.0,B-WS02-085,fastest published configuration
+local-server,speed,nvidia/parakeet-ctc-0.6b,10.0,B,local-nvidia-nim-h100-32streams-rtfx,10.0,0.18,3707.4,3707.4,B-WS01C-036,Offline 32 streams without vs with Sortformer diarization
+local-server,speed,nvidia/parakeet-ctc-0.6b,10.0,B,oal-arxiv-v4-longform-rtfx-a100,10.0,0.8,4383.0,4383.0,B-WS03-1853,paper Table 5 entry 'NVIDIA Parakeet CTC 0.6B'
+local-server,speed,nvidia/parakeet-ctc-1.1b,9.1908,A,oal-arxiv-v4-shortform-rtfx-a100,8.7708,0.3,2730.0,6400.0,B-WS03-1736,paper Table 3 entry 'NVIDIA Parakeet CTC 1.1B'
+local-server,speed,nvidia/parakeet-ctc-1.1b,9.1908,A,oal-arxiv-v4-longform-rtfx-a100,9.3483,0.8,2790.0,4383.0,B-WS03-1850,paper Table 5 entry 'NVIDIA Parakeet CTC 1.1B'
+local-server,speed,nvidia/parakeet-tdt-0.6b-v2,9.0832,A,oal-arxiv-v4-shortform-rtfx-a100,9.0832,0.3,3390.0,6400.0,B-WS03-1718,paper Table 3 entry 'NVIDIA Parakeet TDT 0.6B v2'
+local-server,speed,nvidia/parakeet-tdt-0.6b-v3,8.8867,B,oal-arxiv-v4-shortform-rtfx-a100,9.0575,0.3,3330.0,6400.0,B-WS03-1721,paper Table 3 entry 'NVIDIA Parakeet TDT 0.6B v3'
+local-server,speed,nvidia/parakeet-tdt-0.6b-v3,8.8867,B,oal-arxiv-v4-longform-rtfx-a100,7.8681,0.8,1000.0,4383.0,B-WS03-1840,paper Table 5 entry 'NVIDIA Parakeet TDT 0.6B v3'
+local-server,speed,nvidia/parakeet-tdt-0.6b-v3,8.8867,B,oal-arxiv-v4-multilingual-rtfx-a100,10.0,0.6,1720.0,1720.0,B-WS03-1818,paper Table 4 entry 'NVIDIA Parakeet TDT 0.6B v3'
+local-server,speed,nvidia/parakeet-tdt-0.6b-v3,8.8867,B,oal-v1180-relay-rtfx-h200,9.4181,0.18,14320.0,21435.0,B-WS02-121,fastest published configuration
+local-server,speed,nvidia/stt_en_fastconformer_ctc_large,10.0,A,oal-arxiv-v4-shortform-rtfx-a100,10.0,0.3,6400.0,6400.0,B-WS03-1744,paper Table 3 entry 'NVIDIA FastConformer CTC Large'
+local-server,speed,nyralabs/crisperwhisper,3.7502,A,oal-arxiv-v4-shortform-rtfx-a100,3.7502,0.3,84.1,6400.0,B-WS03-1728,paper Table 3 entry 'Nyra Health CrisperWhisper'
+local-server,speed,openai/whisper-large-v3,4.9532,B,local-nvidia-nim-h100-32streams-rtfx,6.6752,0.18,370.0,3707.4,B-WS01C-032,Offline 32 concurrent streams
+local-server,speed,openai/whisper-large-v3,4.9532,B,oal-arxiv-v4-shortform-rtfx-a100,4.546,0.3,146.0,6400.0,B-WS03-1738,paper Table 3 entry 'OpenAI Whisper Large v3'
+local-server,speed,openai/whisper-large-v3,4.9532,B,oal-arxiv-v4-longform-rtfx-a100,4.0024,0.8,68.6,4383.0,B-WS03-1846,paper Table 5 entry 'OpenAI Whisper Large v3'
+local-server,speed,openai/whisper-large-v3,4.9532,B,oal-arxiv-v4-multilingual-rtfx-a100,6.0462,0.6,111.0,1720.0,B-WS03-1811,paper Table 4 entry 'OpenAI Whisper Large v3'
+local-server,speed,openai/whisper-large-v3,4.9532,B,oal-v1180-relay-rtfx-h200,4.4919,0.18,471.0,21435.0,B-WS02-101,fastest published configuration
+local-server,speed,openai/whisper-large-v3-turbo,5.0813,A,oal-arxiv-v4-shortform-rtfx-a100,5.0,0.3,200.0,6400.0,B-WS03-1740,paper Table 3 entry 'OpenAI Whisper Large v3 Turbo'
+local-server,speed,openai/whisper-large-v3-turbo,5.0813,A,oal-arxiv-v4-longform-rtfx-a100,5.1118,0.8,148.0,4383.0,B-WS03-1842,paper Table 5 entry 'OpenAI Whisper Large v3 Turbo'
+local-server,speed,qwen/qwen3-asr-0.6b,5.1631,C,oal-v1180-relay-rtfx-h200,5.1631,0.18,750.0,21435.0,B-WS02-125,fastest published configuration
+local-server,speed,qwen/qwen3-asr-1.7b,5.5282,B,oal-arxiv-v4-shortform-rtfx-a100,4.5656,0.3,148.0,6400.0,B-WS03-1711,paper Table 3 entry 'Qwen3 ASR 1.7B'
+local-server,speed,qwen/qwen3-asr-1.7b,5.5282,B,oal-arxiv-v4-multilingual-rtfx-a100,6.072,0.6,113.0,1720.0,B-WS03-1825,paper Table 4 entry 'Qwen3 ASR 1.7B'
+local-server,speed,qwen/qwen3-asr-1.7b,5.5282,B,oal-v1180-relay-rtfx-h200,5.3197,0.18,836.0,21435.0,B-WS02-089,fastest published configuration
+local-server,speed,reson8/rumble-2-flash,8.2421,C,oal-v1180-relay-rtfx-h200,8.2421,0.18,6338.0,21435.0,B-WS02-117,fastest published configuration
+local-server,speed,thestageai/thewhisper-large-v3-turbo,5.8543,C,oal-v1180-relay-rtfx-h200,5.8543,0.18,1211.0,21435.0,B-WS02-109,fastest published configuration

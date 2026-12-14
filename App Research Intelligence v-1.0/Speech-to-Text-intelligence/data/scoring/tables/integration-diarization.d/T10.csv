@@ -1,0 +1,21 @@
+model_id,item,status,tier,evidence,note
+google/chirp_3,licence_commercial_clear,n/a,C,S-WS05-047,Cloud service: no weights or code are licensed; commercial use is governed by the Google Cloud terms.
+google/chirp_3,offline_verified,no,C,S-WS05-047,Cloud-only (Speech-to-Text API V2 regional endpoints).
+google/chirp_3,streaming_supported,no,C,S-WS05-047;S-WS05-046,Diarization only in Recognize and BatchRecognize; V2 StreamingRecognize rejects diarization_config.
+google/chirp_3,speaker_limit_documented,no,C,S-WS13TABT10-002;S-WS05-047,No maximum speaker count stated; V2 SpeakerDiarizationConfig minSpeakerCount/maxSpeakerCount are 'not currently used' (REST reference) and the system determines the count automatically.
+google/chirp_3,overlap_handling_documented,no,C,S-WS05-046;S-WS13TABT10-003,Docs describe one speaker label per word; nothing on overlapping speech.
+google/chirp_3,no_default_telemetry,n/a,C,S-WS05-047,Cloud service: audio is sent to Google by design (data handling is covered by data_controls).
+google/chirp_3,active_maintenance,unknown,U,S-WS01A-048;S-WS05-047,"Latest release-note entry is 2025-11-13 (more than 6 months ago), but the Chirp 3 page was updated 2026-12-03 with Preview features (custom prompt) that have no release-note entry; release cadence cannot be established."
+google/chirp_3,sdk_or_api_maturity,yes,C,S-WS05-047;S-WS01A-048,Speaker diarization listed as GA for chirp_3 (model page); Google Cloud client libraries and V2 REST/gRPC.
+google/chirp_3,ungated_download,n/a,C,S-WS05-047,Pure cloud service.
+google/chirp_3,data_controls,yes,C,S-WS01A-102;S-WS13TABT10-007,"No logging of audio or transcripts by default, training only under opt-in data logging (data-logging page); US/EU regional endpoints."
+google/diarizationlm-8b-fisher-v2,licence_commercial_clear,no,C,S-WS09-081;S-WS13TABT10-017;S-WS13TABT10-018,"Code Apache-2.0, but the weights use the Llama 3 Community License, which carries field-of-use limits (incorporated Acceptable Use Policy), attribution/naming duties and a 700M-MAU threshold. Commercial use is allowed with these conditions, so not 'clear'."
+google/diarizationlm-8b-fisher-v2,offline_verified,yes,C,S-WS05-036;S-WS13TABT10-017,Runs locally with Transformers after download (model-card script); not independently tested.
+google/diarizationlm-8b-fisher-v2,streaming_supported,no,C,S-WS05-036;S-WS13TABT10-019,"Batch text post-processing of a complete hypothesis (prompt up to 6,000 characters); no streaming mode."
+google/diarizationlm-8b-fisher-v2,speaker_limit_documented,no,C,S-WS05-036,No speaker limit stated; the model was trained on 2-speaker Fisher telephone conversations only.
+google/diarizationlm-8b-fisher-v2,no_default_telemetry,unknown,U,S-WS05-036,Hugging Face Hub downloads/update checks at load time are not addressed by the model card; no documented offline switch in this model's docs.
+google/diarizationlm-8b-fisher-v2,active_maintenance,yes,C,S-WS13TABT10-018;S-WS13TABT10-017,DiarizationLM code repo commits on 2026-10-06 (within 6 months). The 8B Fisher v2 weights themselves are unchanged since 2024-08-02; recent work targets the Gemma-4 successors.
+google/diarizationlm-8b-fisher-v2,sdk_or_api_maturity,no,C,S-WS05-036;S-WS13TABT10-020,"'This is not an officially supported Google product'; pip package diarizationlm 0.1.5 (pre-1.0, last release 2025-03-31)."
+google/diarizationlm-8b-fisher-v2,ungated_download,yes,C,S-WS13TABT10-017,HF API gated=false.
+google/diarizationlm-8b-fisher-v2,data_controls,n/a,C,S-WS05-036,Local-only model.
+google/diarizationlm-8b-fisher-v2,overlap_handling_documented,no,C,S-WS13TABT10-019;S-WS13TABT10-018,Overlapped speech is not discussed; output is one speaker label per word.

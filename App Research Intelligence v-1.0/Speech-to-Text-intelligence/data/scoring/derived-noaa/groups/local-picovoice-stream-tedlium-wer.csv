@@ -1,0 +1,10 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+local-picovoice-stream-tedlium-wer,nvidia/nemotron-3.5-asr-streaming-0.6b,True,4.9,4.9,10.0,10.0,1,B-WS03-1921,streaming engine 'Nemotron 3.5 ASR Streaming',C,B-WS03-1921
+local-picovoice-stream-tedlium-wer,picovoice/cheetah,True,5.1,4.9,9.6078,8.75,1,B-WS03-1961,streaming engine 'Picovoice Cheetah',C,B-WS03-1961
+local-picovoice-stream-tedlium-wer,moonshine-ai/moonshine-streaming-medium,True,6.5,4.9,7.5385,7.5,1,B-WS03-1956,streaming engine 'Moonshine Medium',C,B-WS03-1956
+local-picovoice-stream-tedlium-wer,alphacephei/vosk-model-en-us,True,6.6,4.9,7.4242,6.25,1,B-WS03-1941,streaming engine 'Vosk Large',C,B-WS03-1941
+local-picovoice-stream-tedlium-wer,moonshine-ai/moonshine-streaming-small,True,6.9,4.9,7.1014,5.0,1,B-WS03-1951,streaming engine 'Moonshine Small',C,B-WS03-1951
+local-picovoice-stream-tedlium-wer,alphacephei/vosk-model-small-en-us-0.15,True,10.7,4.9,4.5794,3.75,1,B-WS03-1936,streaming engine 'Vosk Small',C,B-WS03-1936
+local-picovoice-stream-tedlium-wer,moonshine-ai/moonshine-streaming-tiny,True,12.5,4.9,3.92,2.5,1,B-WS03-1946,streaming engine 'Moonshine Tiny',C,B-WS03-1946
+local-picovoice-stream-tedlium-wer,openai/whisper-base,True,14.2,4.9,3.4507,1.25,1,B-WS03-1931,streaming engine 'Whisper.cpp Streaming Base',C,B-WS03-1931
+local-picovoice-stream-tedlium-wer,openai/whisper-tiny,True,16.0,4.9,3.0625,0.0,1,B-WS03-1926,streaming engine 'Whisper.cpp Streaming Tiny',C,B-WS03-1926

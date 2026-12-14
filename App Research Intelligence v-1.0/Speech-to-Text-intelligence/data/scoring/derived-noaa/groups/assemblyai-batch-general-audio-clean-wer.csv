@@ -1,0 +1,14 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+assemblyai-batch-general-audio-clean-wer,mistralai/voxtral-mini-2602,True,8.3,8.3,10.0,10.0,1,B-WS03-3857,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3857
+assemblyai-batch-general-audio-clean-wer,assemblyai/universal-3-5-pro,True,8.7,8.3,9.5402,9.1667,1,B-WS03-3824,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3824
+assemblyai-batch-general-audio-clean-wer,soniox/stt-async-v5,True,8.7,8.3,9.5402,8.3333,1,B-WS03-3890,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3890
+assemblyai-batch-general-audio-clean-wer,coherelabs/cohere-transcribe-03-2026,True,8.9,8.3,9.3258,7.5,1,B-WS03-3835,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3835
+assemblyai-batch-general-audio-clean-wer,openai/gpt-4o-transcribe,True,9.1,8.3,9.1209,6.6667,1,B-WS03-3868,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3868
+assemblyai-batch-general-audio-clean-wer,assemblyai/assemblyai-stt-3-7,True,9.5,8.3,8.7368,5.8333,1,B-WS03-3846,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3846
+assemblyai-batch-general-audio-clean-wer,speechmatics/enhanced,True,9.6,8.3,8.6458,5.0,1,B-WS03-3879,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3879
+assemblyai-batch-general-audio-clean-wer,gladia/solaria-1,True,10.7,8.3,7.757,4.1667,1,B-WS03-3967,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3967
+assemblyai-batch-general-audio-clean-wer,amazon/transcribe,True,10.8,8.3,7.6852,3.3333,1,B-WS03-3923,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3923
+assemblyai-batch-general-audio-clean-wer,elevenlabs/scribe_v2,True,11.2,8.3,7.4107,2.5,1,B-WS03-3901,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3901
+assemblyai-batch-general-audio-clean-wer,microsoft/azure-transcribe,True,11.4,8.3,7.2807,1.6667,1,B-WS03-3956,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3956
+assemblyai-batch-general-audio-clean-wer,google/gemini-3.5-transcribe,True,11.9,8.3,6.9748,0.8333,1,B-WS03-3912,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3912
+assemblyai-batch-general-audio-clean-wer,nvidia/parakeet-tdt-0.6b-v3,True,12.2,8.3,6.8033,0.0,1,B-WS03-3934,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3934

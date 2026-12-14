@@ -1,0 +1,29 @@
+{
+ "run_id": "wf_ce48adc3-6a2",
+ "args": {
+  "root": "c:\\GitHub Repos\\NudgeNotes-AI\\research\\stt-intelligence",
+  "date": "2026-12-13",
+  "discover": [
+   "cloud2a",
+   "cloud2b",
+   "cloud3a",
+   "cloud3b",
+   "cloud5a",
+   "cloud5b",
+   "open5a",
+   "open5b",
+   "open6a",
+   "open6b",
+   "baseline1a",
+   "baseline1b",
+   "baseline1c"
+  ],
+  "skepticOnly": [
+   "cloud1",
+   "cloud4",
+   "cloud6",
+   "cloud7",
+   "open4"
+  ]
+ }
+}

@@ -1,0 +1,587 @@
+{
+  "workstream": "WS05",
+  "lens": "identity-lifecycle-availability-categorisation",
+  "auditor": "WS10 audit agent",
+  "audit_date": "2026-12-13",
+  "status": "complete",
+  "planned_claims": [
+    "R01 pyannote/speaker-diarization-community-1: HF repo exists, created 2025-09, CC-BY-4.0, gated, pyannote.audio 4.x, offline only",
+    "R02 pyannote/speaker-diarization-3.1: exists, 2023-11, MIT, labelled legacy",
+    "R03 pyannote/speaker-diarization (2.x): exists, 2022-03, deprecated, MIT unverified",
+    "R04 pyannoteai/precision-2: API model id, default model status, planned deprecation",
+    "R05 pyannoteai/precision-3: API model id, release 2026-09-17, GA",
+    "R06 pyannoteai/live-1: exists, 2026-10, streaming transport, lifecycle",
+    "R07 nvidia/Nemotron-3-Diarization: HF repo, 2026-09-23, params 99.2M, OpenMDW-1.1, 8 spk, latencies, ungated",
+    "R08 nvidia/diar_streaming_sortformer_4spk-v2.1: 2025-10-22, 117M, NVIDIA OML, points to Nemotron 3",
+    "R09 nvidia/diar_streaming_sortformer_4spk-v2: 2025-06-04, deprecated claim, licence",
+    "R10 nvidia/diar_sortformer_4spk-v1: 2024-12-09, CC-BY-NC-4.0, 123M",
+    "R11 nvidia/multitalker-parakeet-streaming-0.6b-v1: 2025-10-15, NVIDIA OML, category",
+    "R12-R14 BUT-FIT DiariZen large-s80-md-v2 / large-s80-md / base-s80-md: repo ids, dates, CC-BY-NC-4.0",
+    "R15 OpenMOSS-Team/MOSS-Transcribe-Diarize: 0.9B, 2026-07-09, Apache-2.0, 90 min, languages",
+    "R16 microsoft/VibeVoice-ASR: 2026-01-21, 9B, MIT, 60 min, 50+ languages",
+    "R17 microsoft/VibeVoice-ASR-Streaming-7B: 2026-09-02, params, 10 languages, MIT, 1.5B sibling",
+    "R18 picovoice/falcon: exists, platforms, streaming, licence/AccessKey",
+    "R19 m-bain/whisperX: BSD-2-Clause, default diarizer community-1, category",
+    "R20 google/DiarizationLM-8b-Fisher-v2: 2024-08-02, Llama 3 licence",
+    "R21 diarizers-community/DiarizationLM-Gemma-4-E4B-v2: exists, 2026-11-22, licence, developer",
+    "R22 modelscope/3D-Speaker: Apache-2.0, diarization recipes",
+    "R23 LS-EEND / FluidInference/ls-eend-coreml: repo, licence, 8 vs 10 speakers",
+    "R24 EEND-TA Fano Labs: paper exists, no public weights",
+    "R25 Revai/reverb-diarization-v2: exists, 2024-10, gated, licence",
+    "R26 AWS Transcribe: max 30 speakers, streaming partitioning",
+    "R27 Deepgram nova-3: diarize_model v1/v2, diarize=true deprecated, Flux no diarization",
+    "R28 Speechmatics: max_speakers, speaker identifiers, Melia 1 / Oak 1",
+    "R29 OpenAI gpt-4o-transcribe-diarize: deprecated + shutdown 2027-02-26, no Realtime diarization, 4 refs, 25 MB",
+    "R30 ElevenLabs Scribe v3 / v3 Live: existence, 32 speakers, API model id, infer_speaker_names, 15 h / 5 GB",
+    "R31 Azure: maxSpeakers 2-35 fast transcription; model names Azure Transcribe / Azure LLM Speech / MAI-Transcribe-2",
+    "R32 Google chirp_3: diarization batch only, not streaming",
+    "R33 Gladia solaria-1: identifier, live diarization status",
+    "R34 Soniox stt-async-v5: identifier, 15 speakers, RT diarization",
+    "R35 Mistral voxtral-mini-transcribe-3-0 / realtime: identifiers, 10 speakers, overlap",
+    "R36 AssemblyAI assemblyai-stt-3-7 / realtime / universal-3-6-pro: identifiers, streaming beta, 10 cap, universal-3-5-pro deprecated",
+    "R37 BUT-FIT/DiCoW_v3_3_large: exists, CC-BY-4.0, release date",
+    "R38 narcotic-sh/senko: exists, MIT",
+    "R39 NeMo clustering + MSDD: still documented, weights location",
+    "R40 juanmc2005/diart: MIT, lifecycle/maintenance",
+    "R41 k2-fsa sherpa-onnx speaker diarization: Apache-2.0, streaming claim",
+    "X01 category conflation across records (asr+diarization-service used for open-weight models / non-native systems)",
+    "X02 benchmark CSV model_ids with no matching record / split ids for same system",
+    "X03 report-level lifecycle claims (Scribe v2 Realtime no diarization, Universal-3.5 Pro deprecated, Gladia/Deepgram Flux/OpenAI Realtime no RT diarization)"
+  ],
+  "progress_log": [
+    {
+      "t": "2026-12-13",
+      "note": "batch 1 written: HF API metadata for 27 repos, OpenAI, AssemblyAI, Deepgram, ElevenLabs, Mistral, Soniox checked"
+    },
+    {
+      "t": "2026-12-13",
+      "note": "batch 2 written: pyannoteAI docs, sherpa-onnx, ElevenLabs API ref, Meta Muse, AssemblyAI benchmarks, LS-EEND upstream, vendor capability pages"
+    },
+    {
+      "t": "2026-12-13",
+      "note": "batch 3 written; audit complete"
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "WS05-ID-001",
+      "severity": "critical",
+      "location": "data/partials/WS05-models.json record soniox/stt-async-v5 (lifecycle, deprecation_notes, model_id, routes[0].model_identifier); report 4.4.1 / 4.4.2 / D2",
+      "claim": "Soniox stt-async-v5 presented as lifecycle GA with no deprecation note; record keyed on stt-async-v5; route identifier 'stt-async-v5 / real-time model (identifiers ... not verified on Soniox docs)'.",
+      "issue_type": "deprecated",
+      "verdict": "corrected",
+      "evidence": "Soniox models page (docs.soniox.com/stt/models, accessed 2026-12-13 via WebFetch) lists stt-async-v5 (released Jun 11 2026) and stt-rt-v5 (Jun 16 2026) as 'Deprecated', removed Dec 15 2026, with requests then routing to stt-async-v6 / stt-rt-v6 (both released Nov 3 2026, Active). curl to the same page failed with SSL error rc=35, so the page was read only through WebFetch; a second Soniox page (speaker-diarization concept page) independently confirmed diarization capabilities but carries no model ids.",
+      "evidence_url": "https://docs.soniox.com/stt/models",
+      "proposed_correction": "Set lifecycle 'deprecated', deprecation_notes 'stt-async-v5 / stt-rt-v5 deprecated; removal 2026-12-15, auto-routes to stt-async-v6 / stt-rt-v6 (released 2026-11-03)'. Re-key the current-service record to soniox/stt-async-v6 (route ids stt-async-v6, stt-rt-v6) and keep the v5 benchmark rows labelled as the superseded revision. Benchmarks of v5 must not be presented as the current Soniox model.",
+      "status": "corroborated: second verbatim WebFetch extraction of the same page + its Nov 3 2026 changelog lines agree"
+    },
+    {
+      "finding_id": "WS05-ID-002",
+      "severity": "important",
+      "location": "data/partials/WS05-models.json record nvidia/diar_streaming_sortformer_4spk-v2 (license_weights, commercial_use, lifecycle); report 4.7 Licences row; contradiction C13",
+      "claim": "license_weights 'Not re-verified (v2.1 is NVIDIA Open Model License)', commercial_use 'unknown', lifecycle 'deprecated' ('Superseded by v2.1 and Nemotron 3').",
+      "issue_type": "license",
+      "verdict": "corrected",
+      "evidence": "HF API cardData.license = cc-by-4.0; model card 'Licence' section: 'License to use this model is covered by the CC-BY-4.0 ... By downloading the public and release version of the model, you accept the terms and conditions of the CC-BY-4.0 license.' The card carries no deprecation notice, only 'A new version of Sortformer diarization model Nemotron-3-Diarization has been released' (the identical pointer also appears on the v2.1 and v1 cards, which WS05 labels GA/research). Repo is public, ungated, 33,479 downloads.",
+      "evidence_url": "https://huggingface.co/nvidia/diar_streaming_sortformer_4spk-v2",
+      "proposed_correction": "license_weights 'CC-BY-4.0', commercial_use 'yes'; lifecycle 'GA' (superseded, no vendor deprecation notice) with deprecation_notes 'superseded by v2.1 and Nemotron-3-Diarization; no deprecation notice on card'. Add v2 to the commercial-OK list in 4.7. In C13 note that the FluidAudio Sortformer CoreML repo ships both v2 (CC-BY-4.0 base, so the cc-by-4.0 tag is correct for those files) and v2.1 (NVIDIA OML base) variants."
+    },
+    {
+      "finding_id": "WS05-ID-003",
+      "severity": "important",
+      "location": "data/partials/WS05-models.json record diarizers-community/diarizationlm-gemma-4-e4b-v2 (commercial_use, license_weights, parameters)",
+      "claim": "license_weights 'Apache-2.0 (per card; Gemma terms not re-verified)', commercial_use 'unknown', parameters '~4B'.",
+      "issue_type": "license",
+      "verdict": "corrected",
+      "evidence": "Fine-tune card: license apache-2.0, base_model google/gemma-4-E4B. Base model HF API: license apache-2.0, license_link https://ai.google.dev/gemma/docs/gemma_4_license; that page is titled 'Apache License 2.0' and contains the Apache-2.0 text (no separate Gemma Terms of Use for Gemma 4). Safetensors metadata for both the fine-tune and the base: 7,996,156,490 BF16 parameters (~16.0 GB model.safetensors); the card describes it as 'Gemma 4 E4B (4B dense parameters)' i.e. effective size.",
+      "evidence_url": "https://huggingface.co/api/models/google/gemma-4-E4B",
+      "proposed_correction": "commercial_use 'yes' (Apache-2.0 fine-tune of Apache-2.0 Gemma 4 base); license_weights 'Apache-2.0 (base Gemma 4 E4B also Apache-2.0)'; parameters 'E4B = ~4B effective; 8.0B stored params (16 GB BF16, 5.3 GB Q4_K_M GGUF)'."
+    },
+    {
+      "finding_id": "WS05-ID-004",
+      "severity": "important",
+      "location": "data/partials/WS05-models.json record pyannoteai/live-1 (max_speakers, diarization_notes, routes[0].api_types, lifecycle); report 4.3 streaming table row 'pyannoteAI live-1', 4.6 D1 provisional list, section 6 evidence gaps",
+      "claim": "live-1: 'No published latency, DER or speaker limit'; max_speakers null; api_types 'WebSocket (assumed, not verified)'; report: latency 'undisclosed', evidence 'none published'; section 6: 'live-1 has no published accuracy or latency'.",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "pyannoteAI docs Models page (docs.pyannote.ai/models.md, fetched 2026-12-13): Live-1 'Sub-300ms latency', 'Up to 8 speakers, up to 5 hours duration per stream', 'Input: 16 kHz mono audio, 100ms chunks over WebSocket', and a Live-1 benchmark table 'DER on the DIHARD III dataset, across all languages: Live-1 19.8% (FA 4.8, miss 7.7, confusion 7.3)'. docs.pyannote.ai/realtime.md: 'Live-1 tracks who is speaking ... over a WebSocket ... sub-300ms latency, for up to 8 speakers and up to 5 hours per stream'; stream created via POST /v1/live. Blog 'Streaming speaker diarization benchmark (DIHARD III)' compares Live-1 19.8% vs Speechmatics real-time v2 31.3%, AssemblyAI Universal Streaming v3 39.2%, Deepgram Nova 3 39.1% (vendor-run, Tier C; collar not stated). No GA/beta label found on any page, so lifecycle 'unknown' stands. Exact first-publication date of these spec/benchmark texts could not be established (blog pages show a site-wide 'Dec 8, 2026' timestamp).",
+      "evidence_url": "https://docs.pyannote.ai/models",
+      "proposed_correction": "max_speakers 8; diarization_notes 'sub-300 ms label latency (vendor); up to 8 speakers; up to 5 h per stream; 16 kHz mono f32 PCM, 100 ms chunks; WebSocket via POST /v1/live; diarization only (no hosted transcription on Live-1)'; api_types ['REST (create stream)', 'WebSocket']; add Tier C benchmark row DIHARD III DER 19.8 (FA 4.8/miss 7.7/conf 7.3). Update report 4.3, 4.1 item 5 speaker-cap list (Live-1 = 8) and section 6; reconsider Live-1 for the premium real-time cloud scenario."
+    },
+    {
+      "finding_id": "WS05-ID-005",
+      "severity": "important",
+      "location": "report 4.2 G1 footnote ('precision-3 per-dataset numbers are not published in text'), 4.5 premium cloud batch row ('precision-3 per-dataset evidence unpublished'), 4.6 D1 #1 key weakness, section 6; record pyannoteai/precision-3",
+      "claim": "pyannoteAI precision-3 per-dataset DER is not published in text / not extractable.",
+      "issue_type": "missing-source",
+      "verdict": "refuted",
+      "evidence": "docs.pyannote.ai/models.md publishes a text table 'Diarization error rate ... last updated in October 2026' with Community-1 / Precision-2 / Precision-3 columns: AISHELL-4 11.7/11.4/10.4, AliMeeting ch1 20.3/15.2/11.1, AMI IHM 17.0/12.9/10.7, AMI SDM 19.9/15.6/13.5, AVA-AVD 44.6/37.1/32.7, CALLHOME p2 26.7/16.6/15.6, DIHARD 3 full 20.2/14.7/14.5, Ego4D dev 46.8/39.0/36.8, MSDWild 22.8/17.3/15.3, RAMC 20.8/10.5/10.5, REPERE p2 8.9/7.4/7.8, VoxConverse v0.3 11.2/8.5/8.6 (community-1/precision-2 columns match the S-WS05-001 values WS05 already uses, i.e. same protocol family). Changelog Sep 17 2026 confirms the 16.02 -> 14.35 average.",
+      "evidence_url": "https://docs.pyannote.ai/models",
+      "proposed_correction": "Add precision-3 per-dataset rows (Tier C, vendor) to G1 and the benchmarks CSV (numbers lens to verify values); on these figures precision-3 would lead G1 on AMI SDM (13.5 vs DiariZen v2 13.9), MSDWild (15.3 vs 15.8) and VoxConverse among commercial systems, so re-check the bolded leaders. Remove 'per-dataset numbers unpublished' from D1 #1 key weakness, the premium cloud batch limitation and section 6."
+    },
+    {
+      "finding_id": "WS05-ID-006",
+      "severity": "important",
+      "location": "data/partials/WS05-models.json record k2-fsa/sherpa-onnx-speaker-diarization (streaming); sources S-WS05-064 note 'stream-based API'",
+      "claim": "streaming: 'native' for sherpa-onnx speaker diarization (source note: 'stream-based API').",
+      "issue_type": "incorrect",
+      "verdict": "refuted",
+      "evidence": "sherpa-onnx 'Stream-based Speaker Diarization API (Per-Stream Options)' page: 'By default, OfflineSpeakerDiarization::Process() takes raw samples ... The stream-based offline speaker diarization API lets a single OfflineSpeakerDiarization instance process multiple recordings via independent OfflineStream objects, with optional per-recording Pyannote settings' and 'Stream-based offline speaker diarization was introduced in sherpa-onnx v2.0.4'. 'Stream' here means one OfflineStream object per recording, not incremental real-time diarization; the main diarization index page never describes real-time operation.",
+      "evidence_url": "https://k2-fsa.github.io/sherpa/onnx/speaker-diarization/stream-api.html",
+      "proposed_correction": "streaming 'none' (offline/batch only; per-recording OfflineStream API since v2.0.4). Also note the record is a runtime+pipeline (pyannote segmentation-3.0 or reverb-diarization-v1 + 3D-Speaker/NeMo embeddings + clustering), not a model; sherpa-onnx code licence Apache-2.0 is now verified (raw LICENSE) and latest release is 2.0.4 (PyPI, 2026-12-09)."
+    },
+    {
+      "finding_id": "WS05-ID-007",
+      "severity": "important",
+      "location": "report 2.1 'Why identification creates obligations' (systems exposing voiceprint features) and 4.4.1 ElevenLabs row; record elevenlabs/scribe-v3 diarization_notes",
+      "claim": "ElevenLabs speaker naming is content-based (infer_speaker_names) and 'is not voiceprint matching'; ElevenLabs not listed among systems exposing voiceprint/identification features.",
+      "issue_type": "privacy",
+      "verdict": "corrected",
+      "evidence": "ElevenLabs API reference (speech-to-text convert): 'use_speaker_library: Whether to use the speaker library for identifying known speakers during diarization' - detected speakers are matched against 'registered speakers in the workspace's speaker library'; infer_speaker_names cannot be combined with use_speaker_library, detect_speaker_roles or entity_redaction. Capabilities page also mentions use_speaker_library. So ElevenLabs offers known-speaker identification against registered speakers in addition to content-based naming. The docs do not say how speakers are registered (voice sample vs other), so the biometric mechanism is inferred, not documented.",
+      "evidence_url": "https://elevenlabs.io/docs/api-reference/speech-to-text/convert",
+      "proposed_correction": "Add ElevenLabs 'speaker library' (use_speaker_library, known-speaker identification against registered workspace speakers; likely voice-based - WS09 to confirm) to the 2.1 list of identification features and to the ElevenLabs record/table row; keep infer_speaker_names described as content-based."
+    },
+    {
+      "finding_id": "WS05-ID-008",
+      "severity": "important",
+      "location": "report 3 discovery log ('Meta Muse Voice Transcribe ... identity/API not verified by WS05'), 4.4.2 real-time table ('unverified identity'), 4.6 D2; benchmarks CSV model_id meta/muse-voice-transcribe",
+      "claim": "Meta 'Muse Voice Transcribe' identity/API unverified; no record; excluded from D2 although it has the best real-time DER/cpWER in the AssemblyAI table.",
+      "issue_type": "other",
+      "verdict": "corrected",
+      "evidence": "Meta developer docs (dev.meta.ai/docs/speech-to-text): model 'Muse Voice Transcribe', API model ID 'muse-voice-transcribe-1.0'; batch DIARIZATION mode on POST /v1/asr/transcribe with speaker labels; realtime WebSocket wss://api.meta.ai/v1/asr/realtime with DIARIZATION mode emitting speaker events; 25 languages with code-switching; 'returns turn-level timestamps, not word-level timestamps'; max speakers, launch date and lifecycle not stated. AssemblyAI benchmarks Table 19 lists 'Meta / Muse Voice Transcribe' DER 14.51% cpWER 24.23% (runs 2026-09-03 -> 2026-09-15).",
+      "evidence_url": "https://dev.meta.ai/docs/speech-to-text",
+      "proposed_correction": "Create a record meta/muse-voice-transcribe-1.0 (proprietary, cloud-api, native batch + realtime diarization, turn-level timestamps only, 25 languages, lifecycle unknown) and re-key the 10 benchmark rows; include it in D2 (real-time) with the caveat that word timestamps are unavailable (weakens word-level speaker attribution) and that evidence is competitor-run Tier C."
+    },
+    {
+      "finding_id": "WS05-ID-009",
+      "severity": "important",
+      "location": "report 4.6 D2 #1 ('AssemblyAI-STT-3.7 (+ STT-3.7 Realtime beta) ... 2nd RT in its own benchmark'), 4.5 premium real-time cloud row; record assemblyai/assemblyai-stt-3-7 (merges three models)",
+      "claim": "AssemblyAI STT-3.7 Realtime is credited with the 2nd-best real-time diarization result and recommended for premium real-time cloud.",
+      "issue_type": "misleading-comparison",
+      "verdict": "corrected",
+      "evidence": "AssemblyAI benchmarks Table 19 (real-time diarization) row is 'AssemblyAI / Universal-3.6 Pro Realtime' (DER 16.68, cpWER 30.92; runs 2026-09-15 -> 2026-10-24); the page's position table states 'no published result on this metric' for AssemblyAI-STT-3.7-Realtime and -Realtime-Agent. AssemblyAI models page: universal-3-6-pro is the 'previous flagship' streaming model that 'remains fully supported'. The record assemblyai/assemblyai-stt-3-7 merges batch assemblyai-stt-3-7, streaming assemblyai-stt-3-7-realtime(-agent) and universal-3-6-pro.",
+      "evidence_url": "https://www.assemblyai.com/benchmarks",
+      "proposed_correction": "Split into records (or at least routes) for assemblyai-stt-3-7 (batch), assemblyai-stt-3-7-realtime (streaming, beta diarization, no published diarization benchmark) and universal-3-6-pro (streaming; the benchmarked RT model). In D2 and the premium real-time row, attribute the RT result to Universal-3.6 Pro Realtime and state that STT-3.7 Realtime diarization is unbenchmarked."
+    },
+    {
+      "finding_id": "WS05-ID-010",
+      "severity": "important",
+      "location": "data/partials/WS05-models.json record westlake/ls-eend (model_id, license_weights, commercial_use); report 4.6 D1 #6 key weakness, 4.5 iOS row limitation, 4.7 licences 'Unclear: ... LS-EEND upstream'",
+      "claim": "LS-EEND licence 'MIT (CoreML conversion repo metadata; upstream licence not verified)', commercial_use 'unknown'; model_id 'westlake/ls-eend'.",
+      "issue_type": "license",
+      "verdict": "corrected",
+      "evidence": "Official upstream repo github.com/Audio-WestlakeU/FS-EEND (README: 'The official Pytorch implementation of ... LS-EEND') contains LS-EEND/LICENSE and FS-EEND/LICENSE, both 'MIT License, Copyright (c) 2023 Audio-WestlakeU' (raw.githubusercontent.com, fetched 2026-12-13); no top-level LICENSE. Checkpoints (ch/dih2/dih3/ami/simu) are linked from Google Drive. FluidInference/ls-eend-coreml card: 'The upstream LS-EEND model/codebase used for these CoreML exports is MIT-licensed'; configured max_speakers 10, output capacity max_nspks 12. No Hugging Face repo named westlake/ls-eend exists.",
+      "evidence_url": "https://raw.githubusercontent.com/Audio-WestlakeU/FS-EEND/main/LS-EEND/LICENSE",
+      "proposed_correction": "license_weights/code 'MIT (upstream LS-EEND/LICENSE, Audio-WestlakeU 2023)'; commercial_use 'yes, subject to training-data terms (CALLHOME/DIHARD are LDC corpora; WS09 to review)'; weights_url add upstream GitHub; model_id should follow the HF convention, e.g. fluidinference/ls-eend-coreml for the deployable conversion with the upstream noted, or document that no upstream HF repo exists. Remove 'licence/upstream unverified' from D1 and the iOS limitation."
+    },
+    {
+      "finding_id": "WS05-ID-011",
+      "severity": "important",
+      "location": "data/partials/WS05-benchmarks.csv model_id column (234 rows across 38 model_ids have no WS05 record); in particular aws/transcribe-streaming, azure/realtime-stt, speechmatics/enhanced-realtime, speechmatics/standard-realtime, soniox/realtime, deepgram/nova-3-multi, assemblyai/universal-3-6-pro, pyannoteai/hosted-api, elevenlabs/scribe, elevenlabs/scribe_v2, openmoss/moss-transcribe-diarize-pro, meta/muse-voice-transcribe",
+      "claim": "Benchmark rows are keyed so they can be merged with model records (brief section 3; 'one underlying model = one record').",
+      "issue_type": "duplicate",
+      "verdict": "corrected",
+      "evidence": "Programmatic join of WS05-benchmarks.csv to WS05-models.json: 38 model_ids / 234 rows do not match any record. Some are legitimately evidence-only (challenge systems, Gemini, Sarvam). But ~70 real-time rows use split ids for systems that do have records: aws/transcribe-streaming (10 rows) vs record aws/transcribe (which documents streaming); azure/realtime-stt (10) vs azure/speech-to-text; speechmatics/enhanced-realtime + standard-realtime (20) vs speechmatics/enhanced; soniox/realtime (10) vs soniox/stt-async-v5 (record claims async + real-time); deepgram/nova-3-multi (10) vs deepgram/nova-3; assemblyai/universal-3-6-pro (10) vs assemblyai/assemblyai-stt-3-7 (whose route lists universal-3-6-pro). Org slug also differs: openmoss/... vs openmoss-team/.... AssemblyAI Table 19 confirms the RT rows are 'Universal-3.6 Pro Realtime', 'Transcribe Streaming', 'Realtime STT', 'Enhanced/Standard Realtime', 'Soniox Realtime', 'Nova-3 Multi'.",
+      "evidence_url": "https://www.assemblyai.com/benchmarks",
+      "proposed_correction": "Re-key benchmark rows to record ids and carry the mode/variant in model_revision/condition (e.g. aws/transcribe + 'streaming'), or create explicit records/routes where the vendor model id genuinely differs (soniox stt-rt-v5/v6, assemblyai universal-3-6-pro, deepgram nova-3 multi). Use one org slug (openmoss-team). Otherwise the coordinator's scoring script silently drops all cloud real-time diarization evidence from Leaderboard D."
+    },
+    {
+      "finding_id": "WS05-ID-012",
+      "severity": "important",
+      "location": "data/partials/WS05-models.json records nvidia/multitalker-parakeet-streaming-0.6b-v1, but-fit/dicow_v3_3_large, m-bain/whisperx (category); report 4.6 D2 provisional list",
+      "claim": "category 'asr+diarization-service' for three systems whose own records say native_diarization 'no'; Multitalker-Parakeet listed under D2 'ASR with built-in (native/joint) diarization'; Multitalker-Parakeet max_speakers 4.",
+      "issue_type": "category-conflation",
+      "verdict": "corrected",
+      "evidence": "Multitalker-Parakeet card: speaker-kernel multitalker ASR that 'requires deploying one model instance per speaker' and 'only needs speaker activity information from diarization' (Streaming Sortformer v2/v2.1 loaded separately). DiCoW v3.3 card: 'Target-Speaker ASR (TS-ASR) model ... conditioning on diarization', 'Performance is heavily dependent on the quality of the input diarization'. WhisperX: pipeline/toolkit whose diarization comes from pyannote/speaker-diarization-community-1 (whisperx/diarize.py default). None is a service and none has native diarization; the speaker count is set by the paired diarizer (4 with Sortformer, 8 with Nemotron 3), not the ASR model.",
+      "evidence_url": "https://huggingface.co/nvidia/multitalker-parakeet-streaming-0.6b-v1",
+      "proposed_correction": "Multitalker-Parakeet and DiCoW -> category 'dedicated-asr' (speaker-attributed / target-speaker ASR, requires external diarizer); WhisperX -> pipeline/orchestration (use 'alignment' or a pipeline note; weights_available should not be true for a code repo); set max_speakers null with note 'determined by paired diarizer'. Move Multitalker-Parakeet out of D2 into the combination table only."
+    },
+    {
+      "finding_id": "WS05-ID-013",
+      "severity": "minor",
+      "location": "data/partials/WS05-models.json records openmoss-team/moss-transcribe-diarize, microsoft/vibevoice-asr, microsoft/vibevoice-asr-streaming-7b (category 'asr+diarization-service'); google/diarizationlm-8b-fisher-v2 and diarizers-community/diarizationlm-gemma-4-e4b-v2 (category 'diarization', native_diarization 'no')",
+      "claim": "Open-weight joint models filed under a 'service' category; text-only LLM post-correctors filed as diarization models.",
+      "issue_type": "category-conflation",
+      "verdict": "corrected",
+      "evidence": "MOSS card: 'end-to-end audio understanding model', loaded with AutoModelForCausalLM, pipeline_tag audio-text-to-text, served via SGLang Omni / vLLM. VibeVoice-ASR: LLM-based unified model (8.67B params; HF 'VibeVoice-ASR-HF', GGUF, MLX ports). Both are downloadable weights, not services. DiarizationLM cards: LLM that post-processes ASR+diarizer text output (no audio input).",
+      "evidence_url": "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize",
+      "proposed_correction": "Use 'audio-llm' (joint ASR+diarization, native_diarization yes) for MOSS / VibeVoice-ASR / VibeVoice-ASR-Streaming; mark DiarizationLM records as post-processing (category 'diarization' with an explicit 'text post-corrector, needs ASR+diarizer input' note, or a post-processing category if the merge schema allows)."
+    },
+    {
+      "finding_id": "WS05-ID-014",
+      "severity": "minor",
+      "location": "data/partials/WS05-models.json record pyannote/speaker-diarization (lifecycle, license_weights, commercial_use)",
+      "claim": "lifecycle 'deprecated' ('Superseded by 3.x and community-1'); license 'MIT (per pyannote convention; not re-verified)'; commercial_use 'unknown'.",
+      "issue_type": "deprecated",
+      "verdict": "corrected",
+      "evidence": "HF API: license mit, gated auto, created 2022-03-02, 562,638 downloads. Model card: 'Relies on pyannote.audio 2.1.1'; it contains no deprecation/legacy notice (only 'Consider switching to pyannoteAI for better and faster options').",
+      "evidence_url": "https://huggingface.co/pyannote/speaker-diarization",
+      "proposed_correction": "lifecycle 'GA' (superseded; no vendor deprecation notice) or keep 'deprecated' only with a note that this is WS05's judgement, not a vendor notice; license_weights 'MIT' (verified); commercial_use 'yes'; version 'pyannote.audio 2.1.1 pipeline'."
+    },
+    {
+      "finding_id": "WS05-ID-015",
+      "severity": "minor",
+      "location": "data/partials/WS05-models.json record pyannote/speaker-diarization-community-1 (deployment, routes)",
+      "claim": "community-1 deployment local-only; routes [].",
+      "issue_type": "other",
+      "verdict": "corrected",
+      "evidence": "pyannoteAI API reference: model values precision-3, precision-2, community-1. docs.pyannote.ai/models: 'Community-1 is our open-source model. Use it hosted on our API, or run it yourself with pyannote.audio 4.0' ('hosted at cost'). HF card: '(optionally) hosted on pyannoteAI cloud'; HF repo pyannote/speaker-diarization-community-1-cloud exists (created 2025-09-13).",
+      "evidence_url": "https://docs.pyannote.ai/models",
+      "proposed_correction": "Add deployment 'cloud-api' and a pyannoteAI route (model_identifier 'community-1', endpoint https://api.pyannote.ai/v1/diarize, no hosted transcription, no speaker identification, output deleted after 24 h)."
+    },
+    {
+      "finding_id": "WS05-ID-016",
+      "severity": "minor",
+      "location": "data/partials/WS05-models.json record pyannoteai/precision-3 (lifecycle, diarization_notes)",
+      "claim": "lifecycle 'GA' with no qualifier.",
+      "issue_type": "outdated",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "docs.pyannote.ai/models/migrating.md: 'Until then, Precision-2 is the default and Precision-3 is available as an opt-in model'; models page: precision-2 '(current default)'. API reference: the frame-level 'confidence' output is 'Not supported by the precision-3 model' (replaced by speakerProbability/speechProbability/crosstalkProbability). Self-hosted Precision-3 on Enterprise plans.",
+      "evidence_url": "https://docs.pyannote.ai/models/migrating",
+      "proposed_correction": "lifecycle 'GA (opt-in; not yet API default as of 2026-12-13)'; diarization_notes add 'no confidence output; use probability scores; speaker identification with voiceprints supported'."
+    },
+    {
+      "finding_id": "WS05-ID-017",
+      "severity": "minor",
+      "location": "data/partials/WS05-models.json record speechmatics/enhanced routes[0].model_identifier",
+      "claim": "'operating_point enhanced|standard (model ids Melia 1 / Oak 1 mentioned in docs; mapping not verified)'.",
+      "issue_type": "deprecated",
+      "verdict": "corrected",
+      "evidence": "Speechmatics docs retrieval: 'In SaaS (cloud) deployments, operating_point is deprecated'; SDK warning \"'operating_point' is deprecated, use 'model' instead\"; model values 'enhanced', 'standard', 'melia-1', 'oak-1'. Melia 1 = multilingual transcription for 55+ languages, Oak 1 = healthcare; both batch + realtime, both support diarization but not speaker identification.",
+      "evidence_url": "https://docs.speechmatics.com/retrieve?q=model%20parameter%20values%20enhanced%20standard%20melia-1%20oak-1%20operating_point%20deprecated",
+      "proposed_correction": "model_identifier \"model: 'enhanced' | 'standard' (also 'melia-1', 'oak-1'); operating_point is a deprecated alias in SaaS\"."
+    },
+    {
+      "finding_id": "WS05-ID-018",
+      "severity": "minor",
+      "location": "data/partials/WS05-models.json record gladia/solaria-1 (routes[0].model_identifier, name)",
+      "claim": "'solaria-1 (identifier as labelled in AssemblyAI benchmark; not verified)'; record covers Solaria-1 only.",
+      "issue_type": "outdated",
+      "verdict": "corrected",
+      "evidence": "Gladia Models page: 'Pick a model with model in your request. Omit it to use the default: solaria-1'; a second model 'solaria-3' exists (pre-recorded only; EN/FR/DE/ES/IT; no code switching; 'Audio Intelligence: All add-ons'). Diarization page: pre-recorded only; speaker counts are hints.",
+      "evidence_url": "https://docs.gladia.io/chapters/introduction/models",
+      "proposed_correction": "Mark solaria-1 as verified (default API model, pre-recorded + live transcription, diarization pre-recorded only) and add a solaria-3 route (pre-recorded diarization via add-on; unbenchmarked)."
+    },
+    {
+      "finding_id": "WS05-ID-019",
+      "severity": "minor",
+      "location": "data/partials/WS05-models.json record elevenlabs/scribe-v3 (model_id, routes[0].model_identifier); report 4.6 D2 #2",
+      "claim": "model_id 'elevenlabs/scribe-v3'; route 'Scribe v3 (API model string not verified by WS05)'; D2 ranks 'ElevenLabs Scribe v2/v3' on Scribe v2 evidence.",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "ElevenLabs API reference: examples use model_id 'scribe_v2' and parameter descriptions reference 'scribe_v3' and 'scribe_v2_medical' (underscore form). Capabilities page lists Scribe v3, Scribe v2, Scribe v2 Medical (batch) and Scribe v3 Live, Scribe v2 Realtime (realtime). All benchmark rows are for 'ElevenLabs Scribe v2' or unspecified Scribe.",
+      "evidence_url": "https://elevenlabs.io/docs/api-reference/speech-to-text/convert",
+      "proposed_correction": "model_id 'elevenlabs/scribe_v3' with route model_identifier 'scribe_v3' (realtime model string still to confirm); in D2 state the evidence is for scribe_v2 only and v3 is unbenchmarked."
+    },
+    {
+      "finding_id": "WS05-ID-020",
+      "severity": "minor",
+      "location": "data/partials/WS05-models.json records microsoft/vibevoice-asr (parameters) and microsoft/vibevoice-asr-streaming-7b (source_ids, diarization_notes); report 4.5 workstation row ('≈ 18 GB (9B × 2 bytes)'), 4.4.3 ('none extractable')",
+      "claim": "VibeVoice-ASR '9B'; VibeVoice-ASR-Streaming has no published results; only the model card is cited.",
+      "issue_type": "missing-source",
+      "verdict": "corrected",
+      "evidence": "HF safetensors metadata: VibeVoice-ASR 8,674,021,857 BF16 params (~17.3 GB); VibeVoice-ASR-Streaming-7B identical 8,674,021,857; Streaming-1.5B 2,814,116,321. The Streaming card links 'VibeVoice-ASR-Streaming Technical Report' arXiv 2609.02812 (v1 2026-09-02, v2 2026-09-10, Tu, Peng, Yu et al.; confirmed via arXiv API) which WS05 did not cite. Microsoft also publishes microsoft/VibeVoice-ASR-BitNet (the 'BitNet variant' runtime claim is real).",
+      "evidence_url": "https://arxiv.org/abs/2609.02812",
+      "proposed_correction": "parameters '8.67B (BF16 ~17.3 GB)'; add arXiv 2609.02812 as a source for the streaming record and let the numbers lens extract any DER/cpWER/latency it reports; adjust the workstation VRAM note to ~17.3 GB weights."
+    },
+    {
+      "finding_id": "WS05-ID-021",
+      "severity": "minor",
+      "location": "data/partials/WS05-models.json record but-fit/dicow_v3_3_large (release_date)",
+      "claim": "release_date null.",
+      "issue_type": "other",
+      "verdict": "corrected",
+      "evidence": "HF API createdAt 2026-06-09 (lastModified 2026-06-18); WS05's own source S-WS05-065 records '2026-06-09 (repo created)'. Model is Whisper large-v3 based TS-ASR, 1.63B F32 params, CC-BY-4.0.",
+      "evidence_url": "https://huggingface.co/api/models/BUT-FIT/DiCoW_v3_3_large",
+      "proposed_correction": "release_date '2026-06' (HF repo creation); parameters '~1.6B (Whisper large-v3 + FDDT conditioning)'."
+    },
+    {
+      "finding_id": "WS05-ID-022",
+      "severity": "minor",
+      "location": "report 4.3 row 'pyannote community-1 chunked streaming (FluidAudio)'; benchmarks rows 'community-1 CoreML STREAMING (FluidAudio)'; record pyannote/speaker-diarization-3.1 local.runtimes 'FluidAudio (streaming adaptation)'",
+      "claim": "FluidAudio's streaming pyannote pipeline is community-1 (benchmarks) and also a pyannote 3.1 runtime (3.1 record).",
+      "issue_type": "other",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "FluidAudio Documentation/Benchmarks.md: 'Both offline and online versions use the community-1 model (via FluidInference/speaker-diarization-coreml)'. FluidAudio README: 'Pyannote 3.1 pipeline (segmentation + WeSpeaker embeddings) for online/streaming diarization. This is the third choice behind LS-EEND and Sortformer'. The vendor's own pages disagree; WS05 uses both without recording the contradiction.",
+      "evidence_url": "https://raw.githubusercontent.com/FluidInference/FluidAudio/main/README.md",
+      "proposed_correction": "Add a contradiction entry (README says 3.1, Benchmarks.md says community-1) and keep the streaming rows labelled 'pyannote (community-1 per Benchmarks.md; README says 3.1)'."
+    },
+    {
+      "finding_id": "WS05-ID-023",
+      "severity": "minor",
+      "location": "data/partials/WS05-models.json records mistral/voxtral-mini-transcribe-3-0 and azure/speech-to-text (one record spanning several API models)",
+      "claim": "One record each covers Voxtral Mini Transcribe 3 + Voxtral Mini Transcribe Realtime 3, and Azure Transcribe + Azure LLM Speech + MAI-Transcribe-2.",
+      "issue_type": "duplicate",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Mistral audio page lists voxtral-mini-transcribe-3-0 and voxtral-mini-transcribe-realtime-3-0 as separate models (examples use -3 aliases); Azure fast transcription page lists three models (Azure Transcribe default, Azure LLM Speech, MAI-Transcribe-2), all with diarization. Capabilities in the records are correct, but the merge rule 'one underlying model = one record' is not followed and per-model limits (e.g. Mistral realtime has no segment timestamps) are blended.",
+      "evidence_url": "https://docs.mistral.ai/capabilities/audio/",
+      "proposed_correction": "Either split into per-model records or keep the service-level record but list each API model as its own route with mode-specific limits."
+    },
+    {
+      "finding_id": "WS05-ID-024",
+      "severity": "minor",
+      "location": "data/partials/WS05-models.json record nvidia/nemo-clustering-msdd (weights_url); record nvidia/diar_sortformer_4spk-v1 (local.vram_gb 48)",
+      "claim": "weights_url = NeMo docs page; Sortformer v1 vram_gb 48.",
+      "issue_type": "other",
+      "verdict": "corrected",
+      "evidence": "The NeMo diarization intro page is documentation (documents clustering diarizer + MSDD with no deprecation notice, last updated 2026-04-13), not a checkpoint location. Sortformer v1 card: 'The maximum duration of a test recording depends on available GPU memory. For an RTX A6000 48GB model, the limit is around 12 minutes' - 48 GB is the test GPU, not a stated VRAM requirement.",
+      "evidence_url": "https://huggingface.co/nvidia/diar_sortformer_4spk-v1",
+      "proposed_correction": "nemo-clustering-msdd: weights_url null (checkpoint location not verified) with docs URL in notes; Sortformer v1: vram_gb null, note '~12 min max audio on a 48 GB A6000 (memory-bound)'."
+    },
+    {
+      "finding_id": "WS05-ID-025",
+      "severity": "minor",
+      "location": "data/partials/WS05-models.json records google/chirp_3 (streaming 'none') and gladia/solaria-1 (streaming 'unknown')",
+      "claim": "Record-level streaming field set from diarization availability.",
+      "issue_type": "other",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Chirp 3 page: diarization supported in Recognize and BatchRecognize 'but not in StreamingRecognize' (so chirp_3 itself streams). Gladia: solaria-1 supports 'Pre-recorded + live' transcription; diarization documented for pre-recorded only.",
+      "evidence_url": "https://docs.cloud.google.com/speech-to-text/docs/models/chirp-3",
+      "proposed_correction": "streaming 'native' (transcription) with diarization_notes 'no diarization in streaming' for both, so a scoring script does not read the ASR as non-streaming or the diarizer as streaming."
+    },
+    {
+      "finding_id": "WS05-ID-026",
+      "severity": "minor",
+      "location": "report 4.4.1 Deepgram row ('Flux has no diarization (per AssemblyAI page)'); record deepgram/nova-3 diarization_notes",
+      "claim": "Deepgram Flux has no diarization, sourced to a competitor page.",
+      "issue_type": "missing-source",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Deepgram's own diarization page renders the 'Streaming: Flux STT' applicability badge with class 'dg-badge unavailable strike-through' (Pre-recorded and Streaming:Nova badges are plain), confirming the claim from a primary source.",
+      "evidence_url": "https://developers.deepgram.com/docs/diarization",
+      "proposed_correction": "Cite the Deepgram diarization page (S-WS05-040) instead of the AssemblyAI page for the Flux limitation."
+    },
+    {
+      "finding_id": "WS05-ID-027",
+      "severity": "minor",
+      "location": "report 3 discovery log (DiarizationLM row)",
+      "claim": "DiarizationLM candidates: Llama-3-8B and Gemma-4-E4B v1/v2.",
+      "issue_type": "other",
+      "verdict": "corrected",
+      "evidence": "DiarizationLM-Gemma-4-E4B-v2 card links a '12B high-accuracy sibling: diarizers-community/DiarizationLM-Gemma-4-12B-v1 (profile=\"best-quality\" in diarizers)' and an end-to-end 'diarizers' pipeline (PyPI diarizers 1.3.0, 2026-12-01, Apache-2.0).",
+      "evidence_url": "https://huggingface.co/diarizers-community/DiarizationLM-Gemma-4-E4B-v2",
+      "proposed_correction": "Add the 12B sibling and the diarizers pipeline to the discovery log (record optional); licence to be checked like the E4B model."
+    }
+  ],
+  "confirmed": [
+    {
+      "claim": "openai/gpt-4o-transcribe-diarize is deprecated (notice 2026-08-26) with shutdown 2027-02-26; replacements gpt-live-transcribe / gpt-transcribe",
+      "evidence_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "claim": "OpenAI diarization: diarized_json, up to four known-speaker references, 25 MB limit, speaker labelling not supported in Realtime transcription sessions; gpt-transcribe not documented with diarization",
+      "evidence_url": "https://developers.openai.com/api/docs/guides/speech-to-text"
+    },
+    {
+      "claim": "AssemblyAI batch API value assemblyai-stt-3-7 (display AssemblyAI-STT-3.7); universal-3-5-pro deprecated (retirement date not yet announced); universal-3-6-pro = Universal-3.6 Pro Realtime, still supported",
+      "evidence_url": "https://www.assemblyai.com/docs/getting-started/models"
+    },
+    {
+      "claim": "AssemblyAI streaming diarization is beta; models assemblyai-stt-3-7-realtime, assemblyai-stt-3-7-realtime-agent, universal-3-6-pro; max_speakers 1-10 hard cap; overlap assigned to one speaker; first 1-2 turns may be misassigned; <~1 s turns PENDING",
+      "evidence_url": "https://www.assemblyai.com/docs/speech-to-text/universal-streaming/speaker-diarization"
+    },
+    {
+      "claim": "Deepgram diarize_model latest/v2/v1: batch latest = v2, streaming latest = v1, v2 on streaming returns validation error; diarize=true deprecated and routes to v1; compatible with Nova-1/2/3, Whisper not supported; self-hosted release-260514 (May 2026)",
+      "evidence_url": "https://developers.deepgram.com/docs/diarization"
+    },
+    {
+      "claim": "Deepgram Flux STT has no diarization - Deepgram's own diarization page marks the 'Streaming: Flux STT' badge with class 'unavailable strike-through' (primary source; WS05 cited only a competitor page)",
+      "evidence_url": "https://developers.deepgram.com/docs/diarization"
+    },
+    {
+      "claim": "ElevenLabs Scribe v3 batch diarization up to 32 speakers; realtime diarization only with Scribe v3 Live; infer_speaker_names works with all batch models and Scribe v3 Live; 5 GB / 15 h; 90+ languages",
+      "evidence_url": "https://elevenlabs.io/docs/capabilities/speech-to-text"
+    },
+    {
+      "claim": "Mistral diarization: total speakers across references and prediction <= 10; up to 8 reference clips (3-15 s); overlapping speech not supported; realtime segments start/end null; diarization and turn detection mutually exclusive; ids voxtral-mini-transcribe-3-0 (table) / voxtral-mini-transcribe-3 (examples), voxtral-mini-transcribe-realtime-3-0; no Voxtral 3 weights on HF (API-only)",
+      "evidence_url": "https://docs.mistral.ai/studio/audio/speech-to-text/diarize-speakers"
+    },
+    {
+      "claim": "Soniox diarization: up to 15 speakers per session, async and real-time, RT temporary speaker switches, endpoint detection reduces accuracy",
+      "evidence_url": "https://docs.soniox.com/stt/concepts/speaker-diarization"
+    },
+    {
+      "claim": "nvidia/Nemotron-3-Diarization: release date September 23 2026 on card; up to 8 speakers; 0.32/0.64/1.04/30.4 s configs; 100M params (99,226,504 F32 safetensors); OpenMDW-1.1; ungated; 'ready for commercial or non-commercial use'; runtime NeMo Framework v3.0; Transformers support via install from source",
+      "evidence_url": "https://huggingface.co/nvidia/Nemotron-3-Diarization"
+    },
+    {
+      "claim": "nvidia/diar_streaming_sortformer_4spk-v2.1: created 2025-10-22, NVIDIA Open Model License, 117M, primarily English, card points to Nemotron-3-Diarization",
+      "evidence_url": "https://huggingface.co/nvidia/diar_streaming_sortformer_4spk-v2.1"
+    },
+    {
+      "claim": "nvidia/diar_sortformer_4spk-v1: created 2024-12-09, CC-BY-NC-4.0, 123M, offline only, ~12 min max on RTX A6000 48GB",
+      "evidence_url": "https://huggingface.co/nvidia/diar_sortformer_4spk-v1"
+    },
+    {
+      "claim": "OpenMOSS-Team/MOSS-Transcribe-Diarize: card news 'Released MOSS-Transcribe-Diarize 0.9B' 2026-07-09 (repo created 2026-05-19); 908.5M BF16 params; Apache-2.0; 50+ languages; 90-minute single pass; won 2nd MLC-SLM Challenge (14 languages) 2026-07-14; Pro version is API-only",
+      "evidence_url": "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize"
+    },
+    {
+      "claim": "microsoft/VibeVoice-ASR: created 2026-01-21, MIT, 60-minute single pass, 50+ languages (51 tagged), joint who/when/what output; 8.67B BF16 params",
+      "evidence_url": "https://huggingface.co/microsoft/VibeVoice-ASR"
+    },
+    {
+      "claim": "microsoft/VibeVoice-ASR-Streaming-7B: created 2026-09-02, MIT, 10 languages, streaming speaker-attributed transcription; 8.67B BF16 stored params; 1.5B sibling exists (2.81B stored params)",
+      "evidence_url": "https://huggingface.co/microsoft/VibeVoice-ASR-Streaming-7B"
+    },
+    {
+      "claim": "pyannote/speaker-diarization-community-1 CC-BY-4.0, gated (auto), created 2025-04-15, last modified 2025-09-29; pyannote/speaker-diarization-3.1 MIT, gated, created 2023-11-16; pyannote/speaker-diarization MIT, created 2022-03-02",
+      "evidence_url": "https://huggingface.co/api/models/pyannote/speaker-diarization-community-1"
+    },
+    {
+      "claim": "DiariZen checkpoints exist with CC-BY-NC-4.0: large-s80-md-v2 created 2025-12-09; large-s80-md created 2025-04-15; base-s80-md created 2025-06-03",
+      "evidence_url": "https://huggingface.co/api/models/BUT-FIT/diarizen-wavlm-large-s80-md-v2"
+    },
+    {
+      "claim": "nvidia/multitalker-parakeet-streaming-0.6b-v1 created 2025-10-15, NVIDIA Open Model License",
+      "evidence_url": "https://huggingface.co/api/models/nvidia/multitalker-parakeet-streaming-0.6b-v1"
+    },
+    {
+      "claim": "google/DiarizationLM-8b-Fisher-v2 created 2024-08-02, llama3 licence, 8.03B params",
+      "evidence_url": "https://huggingface.co/api/models/google/DiarizationLM-8b-Fisher-v2"
+    },
+    {
+      "claim": "BUT-FIT/DiCoW_v3_3_large exists, CC-BY-4.0, created 2026-06-09 (1.63B F32 params)",
+      "evidence_url": "https://huggingface.co/api/models/BUT-FIT/DiCoW_v3_3_large"
+    },
+    {
+      "claim": "Soniox deprecation corroborated by a second verbatim extraction: stt-async-v6 Active; stt-async-v5 'Deprecated - Will be removed Dec 15, 2026'; changelog Nov 3 2026 'New models: stt-rt-v6, stt-async-v6 / Replaces: stt-rt-v5, stt-async-v5'",
+      "evidence_url": "https://docs.soniox.com/stt/models"
+    },
+    {
+      "claim": "pyannoteAI API model values precision-3, precision-2 (current default), community-1; output deleted 24 h after job completion; transcription options parakeet-tdt-0.6b-v3 / faster-whisper-large-v3-turbo",
+      "evidence_url": "https://docs.pyannote.ai/api-reference/diarize"
+    },
+    {
+      "claim": "precision-3 launched on the API on Sep 17 2026 (changelog + blog index); opt-in until it becomes default, after which precision-2 will be deprecated; operating modes on-prem only; pricing unchanged",
+      "evidence_url": "https://docs.pyannote.ai/changelog"
+    },
+    {
+      "claim": "pyannoteAI real-time post 'Who said what, live' dated Oct 6 2026 on the blog index; live-1 runs over WebSocket",
+      "evidence_url": "https://www.pyannote.ai/blog"
+    },
+    {
+      "claim": "pyannote/speaker-diarization-community-1: 'released under the CC-BY-4.0 license'; offline loading from local clone; optionally hosted on pyannoteAI cloud; benchmark 'last updated in 2025-09' with column 'legacy (3.1)'",
+      "evidence_url": "https://huggingface.co/pyannote/speaker-diarization-community-1"
+    },
+    {
+      "claim": "Sortformer v2.1 and v1 cards point to Nemotron-3-Diarization; v2.1 NVIDIA Open Model License; v1 CC-BY-NC-4.0",
+      "evidence_url": "https://huggingface.co/nvidia/diar_streaming_sortformer_4spk-v2.1"
+    },
+    {
+      "claim": "nvidia/multitalker-parakeet-streaming-0.6b-v1 requires an external diarizer and one model instance per speaker (speaker-kernel injection)",
+      "evidence_url": "https://huggingface.co/nvidia/multitalker-parakeet-streaming-0.6b-v1"
+    },
+    {
+      "claim": "DiariZen large-s80-md-v2: 316.6M -> 63.3M params after pruning; up to four overlapping speakers; weights CC BY-NC 4.0; DiariZen code MIT (raw LICENSE)",
+      "evidence_url": "https://huggingface.co/BUT-FIT/diarizen-wavlm-large-s80-md-v2"
+    },
+    {
+      "claim": "BUT-FIT/DiCoW_v3_3_large: target-speaker ASR on Whisper large-v3, CC-BY-4.0, needs external diarization (STNO masks)",
+      "evidence_url": "https://huggingface.co/BUT-FIT/DiCoW_v3_3_large"
+    },
+    {
+      "claim": "pyannote/speaker-diarization-precision is a thin client running on pyannoteAI cloud (API key); self-hosted Precision for enterprise",
+      "evidence_url": "https://huggingface.co/pyannote/speaker-diarization-precision"
+    },
+    {
+      "claim": "WhisperX code BSD-2-Clause; default diarizer pyannote/speaker-diarization-community-1 (whisperx/diarize.py); latest release 3.8.6 (2026-05-25)",
+      "evidence_url": "https://raw.githubusercontent.com/m-bain/whisperX/main/whisperx/diarize.py"
+    },
+    {
+      "claim": "Licences: Senko MIT; Diart MIT (Univ. Paris-Saclay/CNRS); sherpa-onnx Apache-2.0; 3D-Speaker Apache-2.0; Picovoice/falcon repo Apache-2.0 (engine needs AccessKey); NeMo toolkit Apache-2.0 (nemo-toolkit 3.0.0, 2026-08-07)",
+      "evidence_url": "https://pypi.org/pypi/nemo-toolkit/json"
+    },
+    {
+      "claim": "pyannote.audio latest 4.2.0 (2026-12-03) - consistent with community-1 'pyannote.audio 4.x'",
+      "evidence_url": "https://pypi.org/pypi/pyannote.audio/json"
+    },
+    {
+      "claim": "Picovoice Falcon: on-device diarization of audio files (no streaming documented); Linux/macOS/Windows, Android, iOS, Chrome/Safari/Firefox/Edge, Raspberry Pi; AccessKey required; all processing local",
+      "evidence_url": "https://picovoice.ai/docs/falcon/"
+    },
+    {
+      "claim": "Amazon Transcribe: max 30 speakers (spk_0..spk_29); speaker partitioning in batch and streaming (HTTP/2 and WebSocket)",
+      "evidence_url": "https://docs.aws.amazon.com/transcribe/latest/dg/diarization.html"
+    },
+    {
+      "claim": "Azure fast transcription: maxSpeakers hint 2-35; diarization mono only; <5 h / <500 MB; diarization supported on Azure Transcribe (default), Azure LLM Speech and MAI-Transcribe-2; api-version 2025-10-15",
+      "evidence_url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/fast-transcription-create"
+    },
+    {
+      "claim": "Google chirp_3: diarization in Recognize and BatchRecognize but not StreamingRecognize; single-channel; BatchRecognize 1 min-1 h, 20 min with word timestamps; diarization feature GA",
+      "evidence_url": "https://docs.cloud.google.com/speech-to-text/docs/models/chirp-3"
+    },
+    {
+      "claim": "Gladia: diarization page covers pre-recorded only; speaker counts are hints; solaria-1 is the default API model id (live + pre-recorded)",
+      "evidence_url": "https://docs.gladia.io/chapters/introduction/models"
+    },
+    {
+      "claim": "Speechmatics: max_speakers >= 2, no limit by default; max 50 speaker identifiers; speaker identification not supported by Melia 1 and Oak 1 (diarization is); channel_and_speaker realtime only",
+      "evidence_url": "https://docs.speechmatics.com/retrieve?q=speaker%20identification%20max_speakers%20Melia%20Oak%20models"
+    },
+    {
+      "claim": "NeMo docs still document Sortformer, Streaming Sortformer, cascaded clustering diarizer and MSDD with no deprecation notice (last updated Apr 13 2026)",
+      "evidence_url": "https://docs.nvidia.com/nemo-framework/user-guide/latest/nemotoolkit/asr/speaker_diarization/intro.html"
+    },
+    {
+      "claim": "OpenAI gpt-transcribe model page lists Realtime transcription + /v1/audio/transcriptions and 'streaming' only; no diarization documented",
+      "evidence_url": "https://developers.openai.com/api/docs/models/gpt-transcribe"
+    },
+    {
+      "claim": "arXiv identities match WS05 sources: 2611.12246 Nemotron 3 Diarization (2026-11-09, Medennikov, Park et al.); 2601.18184 VibeVoice-ASR Technical Report (v2 2026-03-14); 2601.01554 MOSS Transcribe Diarize Technical Report (v7 2026-07-17); 2410.06670 LS-EEND (v2 2025-09-08); 2509.14737 Pushing the Limits of End-to-End Diarization (Fano Labs, 2025-09-18); 2509.26177 Benchmarking Diarization Models (ETH, 2025-09-30); 2609.23114; 2607.23808 Indic DiarBench; 2609.27514 MLC-SLM 2; 2507.18446 Streaming Sortformer; 2601.19194 SE-DiCoW",
+      "evidence_url": "https://export.arxiv.org/api/query?id_list=2611.12246,2601.18184,2601.01554,2410.06670,2509.14737,2609.02812"
+    },
+    {
+      "claim": "No EEND-TA / Fano Labs weights on Hugging Face (search 'eend-ta', 'EEND_TA', 'fanolabs' returns nothing) - consistent with 'no public weights'",
+      "evidence_url": "https://huggingface.co/api/models?search=eend-ta"
+    },
+    {
+      "claim": "Nemotron 3 runtimes exist: NVIDIA NeMo-Speech.cpp referenced on the card; FluidInference/nemotron-3-diarization-coreml, mlx-community, onnx-community, litert-community and GGUF conversions on HF; Transformers support",
+      "evidence_url": "https://huggingface.co/api/models?search=nemotron-3-diarization"
+    },
+    {
+      "claim": "VibeVoice-ASR runtimes exist: microsoft/VibeVoice-ASR-HF, microsoft/VibeVoice-ASR-BitNet, ggml-org/VibeVoice-ASR-GGUF, mlx-community/VibeVoice-ASR-*",
+      "evidence_url": "https://huggingface.co/api/models?search=VibeVoice-ASR"
+    },
+    {
+      "claim": "FluidAudio: Diarizer trait covers pyannote, Sortformer, LS-EEND, Nemotron 3; LS-EEND default online diarizer, up to 10 speakers, 100 ms updates, 900 ms tentative preview; offline mode throws DownloadError.networkDisabled",
+      "evidence_url": "https://raw.githubusercontent.com/FluidInference/FluidAudio/main/README.md"
+    },
+    {
+      "claim": "Azure real-time diarization uses ConversationTranscriber, labels Guest-1..; intermediate diarization requires SpeechServiceResponse_DiarizeIntermediateResults",
+      "evidence_url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/get-started-stt-diarization"
+    },
+    {
+      "claim": "Rev reverb-diarization-v2: gated, licence 'other' (see LICENSE), WDER earnings21 0.046 / rev16 0.078, paper published 2024-10-04; GitHub reverb code Apache-2.0 'applies only to the code not the models' - weights licence terms remain unverifiable without gated access (record's 'terms not re-read' / commercial 'unknown' stands)",
+      "evidence_url": "https://huggingface.co/Revai/reverb-diarization-v2"
+    },
+    {
+      "claim": "Mistral has no Voxtral 3 weights on HF (latest open: Voxtral-Mini-4B-Realtime-2602, Apache-2.0) - record's proprietary / cloud-api is correct for Voxtral Mini Transcribe 3",
+      "evidence_url": "https://huggingface.co/api/models?author=mistralai&search=Voxtral"
+    },
+    {
+      "claim": "Diart last PyPI release 0.9.2 on 2025-02-12 (no release since) - 'stale' characterisation supported; lifecycle 'unknown' defensible",
+      "evidence_url": "https://pypi.org/pypi/diart/json"
+    }
+  ],
+  "summary": {
+    "records_in_scope": 41,
+    "records_identity_verified": 41,
+    "claim_groups_checked": 77,
+    "confirmed_claim_groups": 50,
+    "findings": 27,
+    "findings_by_severity": {
+      "critical": 1,
+      "important": 11,
+      "minor": 15
+    },
+    "method": "HF Hub API metadata + raw model cards for the 20 record-level HF repos plus 8 related repos (pyannote precision client, VibeVoice-ASR-Streaming-1.5B, DiarizationLM-Gemma-4-E4B-v1, google/gemma-4-E4B, Revai/reverb-diarization-v1, argmaxinc/speakerkit-coreml, FluidInference speaker-diarization-coreml and diar-streaming-sortformer-coreml); vendor docs via WebFetch/curl (OpenAI, AssemblyAI, Deepgram, ElevenLabs, Mistral, Soniox, pyannoteAI, AWS, Azure, Google, Gladia, Speechmatics, Meta, Picovoice); raw GitHub LICENSE/README files; PyPI JSON; arXiv API. WebSearch tool unavailable (proxy error); DuckDuckGo HTML used for discovery only. github.com and api.github.com timed out from curl; raw.githubusercontent.com used instead.",
+    "unverifiable": [
+      "Rev reverb-diarization-v2 weights licence terms (gated LICENSE)",
+      "pyannoteAI live-1 lifecycle label and first-publication date of Live-1 specs (blog pages show a site-wide Dec 8 2026 timestamp)",
+      "Meta Muse Voice Transcribe launch date/lifecycle (dev.meta.ai/models and research.meta.ai returned 503)",
+      "pyannoteAI precision-2 exact launch date (record says 2025; consistent with HF precision client repo created 2025-09-13)",
+      "NeMo MSDD checkpoint location"
+    ]
+  }
+}

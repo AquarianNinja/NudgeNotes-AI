@@ -1,0 +1,189 @@
+board,criterion,model_id,score,tier,source,s,weight,value,best,evidence,condition_or_note
+multilingual,multilingual_accuracy,amazon/transcribe,7.5678,C,assemblyai-batch-lang-dutch-wer,7.9167,0.36,4.8,3.8,B-WS03-4872,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,amazon/transcribe,7.5678,C,assemblyai-batch-lang-french-wer,6.9333,0.36,7.5,5.2,B-WS03-4868,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,amazon/transcribe,7.5678,C,assemblyai-batch-lang-german-wer,7.5,0.36,5.2,3.9,B-WS03-4869,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,amazon/transcribe,7.5678,C,assemblyai-batch-lang-italian-wer,7.1429,0.36,4.2,3.0,B-WS03-4870,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,amazon/transcribe,7.5678,C,assemblyai-batch-lang-portuguese-wer,7.6923,0.36,6.5,5.0,B-WS03-4871,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,amazon/transcribe,7.5678,C,assemblyai-batch-lang-spanish-wer,7.907,0.36,4.3,3.4,B-WS03-4867,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,amazon/transcribe,7.5678,C,assemblyai-batch-lang-hindi-wer,10.0,0.36,6.4,6.4,B-WS03-4873,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,amazon/transcribe,7.5678,C,assemblyai-batch-lang-chinese-cer,5.4032,0.36,12.4,6.7,B-WS03-4875,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,amazon/transcribe,7.5678,C,assemblyai-batch-lang-japanese-cer,7.6147,0.36,10.9,8.3,B-WS03-4874,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,assemblyai/assemblyai-stt-3-7,9.6292,C,assemblyai-batch-lang-dutch-wer,9.5,0.36,4.0,3.8,B-WS03-4852,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,assemblyai/assemblyai-stt-3-7,9.6292,C,assemblyai-batch-lang-french-wer,9.6296,0.36,5.4,5.2,B-WS03-4848,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,assemblyai/assemblyai-stt-3-7,9.6292,C,assemblyai-batch-lang-german-wer,10.0,0.36,3.9,3.9,B-WS03-4849,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,assemblyai/assemblyai-stt-3-7,9.6292,C,assemblyai-batch-lang-italian-wer,8.8235,0.36,3.4,3.0,B-WS03-4850,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,assemblyai/assemblyai-stt-3-7,9.6292,C,assemblyai-batch-lang-portuguese-wer,9.434,0.36,5.3,5.0,B-WS03-4851,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,assemblyai/assemblyai-stt-3-7,9.6292,C,assemblyai-batch-lang-spanish-wer,10.0,0.36,3.4,3.4,B-WS03-4847,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,assemblyai/assemblyai-stt-3-7,9.6292,C,assemblyai-batch-lang-hindi-wer,9.2754,0.36,6.9,6.4,B-WS03-4853,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,assemblyai/assemblyai-stt-3-7,9.6292,C,assemblyai-batch-lang-chinese-cer,10.0,0.36,6.7,6.7,B-WS03-4855,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,assemblyai/assemblyai-stt-3-7,9.6292,C,assemblyai-batch-lang-japanese-cer,10.0,0.36,8.3,8.3,B-WS03-4854,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,assemblyai/universal-3-5-pro,7.4961,C,assemblyai-batch-lang-dutch-wer,8.8372,0.36,4.3,3.8,B-WS03-4892,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,assemblyai/universal-3-5-pro,7.4961,C,assemblyai-batch-lang-french-wer,8.254,0.36,6.3,5.2,B-WS03-4888,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,assemblyai/universal-3-5-pro,7.4961,C,assemblyai-batch-lang-german-wer,8.125,0.36,4.8,3.9,B-WS03-4889,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,assemblyai/universal-3-5-pro,7.4961,C,assemblyai-batch-lang-italian-wer,7.8947,0.36,3.8,3.0,B-WS03-4890,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,assemblyai/universal-3-5-pro,7.4961,C,assemblyai-batch-lang-portuguese-wer,7.2464,0.36,6.9,5.0,B-WS03-4891,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,assemblyai/universal-3-5-pro,7.4961,C,assemblyai-batch-lang-spanish-wer,8.7179,0.36,3.9,3.4,B-WS03-4887,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,assemblyai/universal-3-5-pro,7.4961,C,assemblyai-batch-lang-hindi-wer,4.9612,0.36,12.9,6.4,B-WS03-4893,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,assemblyai/universal-3-5-pro,7.4961,C,assemblyai-batch-lang-chinese-cer,6.5686,0.36,10.2,6.7,B-WS03-4895,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,assemblyai/universal-3-5-pro,7.4961,C,assemblyai-batch-lang-japanese-cer,6.8595,0.36,12.1,8.3,B-WS03-4894,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,assemblyai/universal-3-pro,8.5545,A,oal-arxiv-v4-multilingual-de-wer,9.7009,0.6,2.34,2.27,B-WS03-1752,paper Table 4 entry 'AssemblyAI Universal 3 Pro'
+multilingual,multilingual_accuracy,assemblyai/universal-3-pro,8.5545,A,oal-arxiv-v4-multilingual-fr-wer,8.7701,0.6,3.74,3.28,B-WS03-1753,paper Table 4 entry 'AssemblyAI Universal 3 Pro'
+multilingual,multilingual_accuracy,assemblyai/universal-3-pro,8.5545,A,oal-arxiv-v4-multilingual-it-wer,6.5482,0.6,3.94,2.58,B-WS03-1754,paper Table 4 entry 'AssemblyAI Universal 3 Pro'
+multilingual,multilingual_accuracy,assemblyai/universal-3-pro,8.5545,A,oal-arxiv-v4-multilingual-es-wer,9.9573,0.6,2.34,2.33,B-WS03-1755,paper Table 4 entry 'AssemblyAI Universal 3 Pro'
+multilingual,multilingual_accuracy,assemblyai/universal-3-pro,8.5545,A,oal-arxiv-v4-multilingual-pt-wer,7.7961,0.6,3.63,2.83,B-WS03-1756,paper Table 4 entry 'AssemblyAI Universal 3 Pro'
+multilingual,multilingual_accuracy,coherelabs/cohere-transcribe-03-2026,7.2721,C,assemblyai-batch-lang-dutch-wer,6.9091,0.36,5.5,3.8,B-WS03-4968,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,coherelabs/cohere-transcribe-03-2026,7.2721,C,assemblyai-batch-lang-french-wer,8.6667,0.36,6.0,5.2,B-WS03-4964,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,coherelabs/cohere-transcribe-03-2026,7.2721,C,assemblyai-batch-lang-german-wer,6.8421,0.36,5.7,3.9,B-WS03-4965,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,coherelabs/cohere-transcribe-03-2026,7.2721,C,assemblyai-batch-lang-italian-wer,7.6923,0.36,3.9,3.0,B-WS03-4966,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,coherelabs/cohere-transcribe-03-2026,7.2721,C,assemblyai-batch-lang-portuguese-wer,9.434,0.36,5.3,5.0,B-WS03-4967,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,coherelabs/cohere-transcribe-03-2026,7.2721,C,assemblyai-batch-lang-spanish-wer,8.5,0.36,4.0,3.4,B-WS03-4963,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,coherelabs/cohere-transcribe-03-2026,7.2721,C,assemblyai-batch-lang-chinese-cer,5.36,0.36,12.5,6.7,B-WS03-4970,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,coherelabs/cohere-transcribe-03-2026,7.2721,C,assemblyai-batch-lang-japanese-cer,7.2807,0.36,11.4,8.3,B-WS03-4969,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,coherelabs/cohere-transcribe-03-2026,7.2721,C,oal-arxiv-v4-multilingual-de-wer,5.9115,0.6,3.84,2.27,B-WS03-1765,paper Table 4 entry 'Cohere Labs Transcribe'
+multilingual,multilingual_accuracy,coherelabs/cohere-transcribe-03-2026,7.2721,C,oal-arxiv-v4-multilingual-fr-wer,8.0988,0.6,4.05,3.28,B-WS03-1766,paper Table 4 entry 'Cohere Labs Transcribe'
+multilingual,multilingual_accuracy,coherelabs/cohere-transcribe-03-2026,7.2721,C,oal-arxiv-v4-multilingual-it-wer,7.5,0.6,3.44,2.58,B-WS03-1767,paper Table 4 entry 'Cohere Labs Transcribe'
+multilingual,multilingual_accuracy,coherelabs/cohere-transcribe-03-2026,7.2721,C,oal-arxiv-v4-multilingual-es-wer,8.2918,0.6,2.81,2.33,B-WS03-1768,paper Table 4 entry 'Cohere Labs Transcribe'
+multilingual,multilingual_accuracy,coherelabs/cohere-transcribe-03-2026,7.2721,C,oal-arxiv-v4-multilingual-pt-wer,5.0536,0.6,5.6,2.83,B-WS03-1769,paper Table 4 entry 'Cohere Labs Transcribe'
+multilingual,multilingual_accuracy,elevenlabs/scribe_v2,9.3994,C,assemblyai-batch-lang-dutch-wer,10.0,0.36,3.8,3.8,B-WS03-4862,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,elevenlabs/scribe_v2,9.3994,C,assemblyai-batch-lang-french-wer,10.0,0.36,5.2,5.2,B-WS03-4858,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,elevenlabs/scribe_v2,9.3994,C,assemblyai-batch-lang-german-wer,8.8636,0.36,4.4,3.9,B-WS03-4859,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,elevenlabs/scribe_v2,9.3994,C,assemblyai-batch-lang-italian-wer,10.0,0.36,3.0,3.0,B-WS03-4860,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,elevenlabs/scribe_v2,9.3994,C,assemblyai-batch-lang-portuguese-wer,10.0,0.36,5.0,5.0,B-WS03-4861,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,elevenlabs/scribe_v2,9.3994,C,assemblyai-batch-lang-spanish-wer,9.7143,0.36,3.5,3.4,B-WS03-4857,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,elevenlabs/scribe_v2,9.3994,C,assemblyai-batch-lang-hindi-wer,3.3862,0.36,18.9,6.4,B-WS03-4863,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,elevenlabs/scribe_v2,9.3994,C,assemblyai-batch-lang-chinese-cer,8.7013,0.36,7.7,6.7,B-WS03-4865,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,elevenlabs/scribe_v2,9.3994,C,assemblyai-batch-lang-japanese-cer,8.9247,0.36,9.3,8.3,B-WS03-4864,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,elevenlabs/scribe_v2,9.3994,C,oal-arxiv-v4-multilingual-de-wer,10.0,0.6,2.27,2.27,B-WS03-1746,paper Table 4 entry 'ElevenLabs Scribe v2'
+multilingual,multilingual_accuracy,elevenlabs/scribe_v2,9.3994,C,oal-arxiv-v4-multilingual-fr-wer,10.0,0.6,3.28,3.28,B-WS03-1747,paper Table 4 entry 'ElevenLabs Scribe v2'
+multilingual,multilingual_accuracy,elevenlabs/scribe_v2,9.3994,C,oal-arxiv-v4-multilingual-it-wer,10.0,0.6,2.58,2.58,B-WS03-1748,paper Table 4 entry 'ElevenLabs Scribe v2'
+multilingual,multilingual_accuracy,elevenlabs/scribe_v2,9.3994,C,oal-arxiv-v4-multilingual-es-wer,10.0,0.6,2.33,2.33,B-WS03-1749,paper Table 4 entry 'ElevenLabs Scribe v2'
+multilingual,multilingual_accuracy,elevenlabs/scribe_v2,9.3994,C,oal-arxiv-v4-multilingual-pt-wer,10.0,0.6,2.83,2.83,B-WS03-1750,paper Table 4 entry 'ElevenLabs Scribe v2'
+multilingual,multilingual_accuracy,elevenlabs/scribe_v2_realtime,7.8477,C,mistral-vxrt-fleurs13-stream,9.5324,0.36,8.34,7.95,B-WS07-132,realtime API
+multilingual,multilingual_accuracy,elevenlabs/scribe_v2_realtime,7.8477,C,mistral-vxrt-mcv12-stream,6.1631,0.36,20.85,12.85,B-WS07-133,realtime API
+multilingual,multilingual_accuracy,funaudiollm/sensevoicesmall,3.9062,B,multi-hike-fleurs-ko-cer,3.9062,0.51,6.4,2.5,B-WS07-012,monolingual control in HiKE
+multilingual,multilingual_accuracy,gladia/solaria-1,5.4565,C,assemblyai-batch-lang-dutch-wer,5.8462,0.36,6.5,3.8,B-WS03-4942,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,gladia/solaria-1,5.4565,C,assemblyai-batch-lang-french-wer,5.5319,0.36,9.4,5.2,B-WS03-4938,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,gladia/solaria-1,5.4565,C,assemblyai-batch-lang-german-wer,6.1905,0.36,6.3,3.9,B-WS03-4939,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,gladia/solaria-1,5.4565,C,assemblyai-batch-lang-italian-wer,5.5556,0.36,5.4,3.0,B-WS03-4940,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,gladia/solaria-1,5.4565,C,assemblyai-batch-lang-portuguese-wer,7.2464,0.36,6.9,5.0,B-WS03-4941,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,gladia/solaria-1,5.4565,C,assemblyai-batch-lang-spanish-wer,7.0833,0.36,4.8,3.4,B-WS03-4937,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,gladia/solaria-1,5.4565,C,assemblyai-batch-lang-hindi-wer,1.9692,0.36,32.5,6.4,B-WS03-4943,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,gladia/solaria-1,5.4565,C,assemblyai-batch-lang-chinese-cer,3.5829,0.36,18.7,6.7,B-WS03-4945,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,gladia/solaria-1,5.4565,C,assemblyai-batch-lang-japanese-cer,6.1029,0.36,13.6,8.3,B-WS03-4944,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,google/gemini-3.5-transcribe,6.6662,C,assemblyai-batch-lang-dutch-wer,6.4407,0.36,5.9,3.8,B-WS03-4902,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,google/gemini-3.5-transcribe,6.6662,C,assemblyai-batch-lang-french-wer,6.6667,0.36,7.8,5.2,B-WS03-4898,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,google/gemini-3.5-transcribe,6.6662,C,assemblyai-batch-lang-german-wer,6.7241,0.36,5.8,3.9,B-WS03-4899,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,google/gemini-3.5-transcribe,6.6662,C,assemblyai-batch-lang-italian-wer,6.383,0.36,4.7,3.0,B-WS03-4900,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,google/gemini-3.5-transcribe,6.6662,C,assemblyai-batch-lang-portuguese-wer,6.3291,0.36,7.9,5.0,B-WS03-4901,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,google/gemini-3.5-transcribe,6.6662,C,assemblyai-batch-lang-spanish-wer,7.907,0.36,4.3,3.4,B-WS03-4897,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,google/gemini-3.5-transcribe,6.6662,C,assemblyai-batch-lang-hindi-wer,7.7108,0.36,8.3,6.4,B-WS03-4903,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,google/gemini-3.5-transcribe,6.6662,C,assemblyai-batch-lang-chinese-cer,5.7759,0.36,11.6,6.7,B-WS03-4905,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,google/gemini-3.5-transcribe,6.6662,C,assemblyai-batch-lang-japanese-cer,6.0584,0.36,13.7,8.3,B-WS03-4904,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,hf-audio/omniasr-ctc-7b-v2,4.5868,A,oal-arxiv-v4-multilingual-de-wer,3.7521,0.6,6.05,2.27,B-WS03-1827,paper Table 4 entry 'Meta Omnilingual ASR CTC 7B v2'
+multilingual,multilingual_accuracy,hf-audio/omniasr-ctc-7b-v2,4.5868,A,oal-arxiv-v4-multilingual-fr-wer,4.2988,0.6,7.63,3.28,B-WS03-1828,paper Table 4 entry 'Meta Omnilingual ASR CTC 7B v2'
+multilingual,multilingual_accuracy,hf-audio/omniasr-ctc-7b-v2,4.5868,A,oal-arxiv-v4-multilingual-it-wer,5.3862,0.6,4.79,2.58,B-WS03-1829,paper Table 4 entry 'Meta Omnilingual ASR CTC 7B v2'
+multilingual,multilingual_accuracy,hf-audio/omniasr-ctc-7b-v2,4.5868,A,oal-arxiv-v4-multilingual-es-wer,5.1893,0.6,4.49,2.33,B-WS03-1830,paper Table 4 entry 'Meta Omnilingual ASR CTC 7B v2'
+multilingual,multilingual_accuracy,hf-audio/omniasr-ctc-7b-v2,4.5868,A,oal-arxiv-v4-multilingual-pt-wer,4.3075,0.6,6.57,2.83,B-WS03-1831,paper Table 4 entry 'Meta Omnilingual ASR CTC 7B v2'
+multilingual,multilingual_accuracy,hf-audio/omniasr-llm-7b-v2,6.0496,A,oal-arxiv-v4-multilingual-de-wer,4.989,0.6,4.55,2.27,B-WS03-1778,paper Table 4 entry 'Meta Omnilingual ASR LLM 7B v2'
+multilingual,multilingual_accuracy,hf-audio/omniasr-llm-7b-v2,6.0496,A,oal-arxiv-v4-multilingual-fr-wer,6.1423,0.6,5.34,3.28,B-WS03-1779,paper Table 4 entry 'Meta Omnilingual ASR LLM 7B v2'
+multilingual,multilingual_accuracy,hf-audio/omniasr-llm-7b-v2,6.0496,A,oal-arxiv-v4-multilingual-it-wer,6.88,0.6,3.75,2.58,B-WS03-1780,paper Table 4 entry 'Meta Omnilingual ASR LLM 7B v2'
+multilingual,multilingual_accuracy,hf-audio/omniasr-llm-7b-v2,6.0496,A,oal-arxiv-v4-multilingual-es-wer,6.7733,0.6,3.44,2.33,B-WS03-1781,paper Table 4 entry 'Meta Omnilingual ASR LLM 7B v2'
+multilingual,multilingual_accuracy,hf-audio/omniasr-llm-7b-v2,6.0496,A,oal-arxiv-v4-multilingual-pt-wer,5.4633,0.6,5.18,2.83,B-WS03-1782,paper Table 4 entry 'Meta Omnilingual ASR LLM 7B v2'
+multilingual,multilingual_accuracy,meta/omniasr_llm_7b,5.6899,A,oal-arxiv-v4-multilingual-de-wer,4.9563,0.6,4.58,2.27,B-WS03-1799,paper Table 4 entry 'Meta Omnilingual ASR LLM 7B (v1)'
+multilingual,multilingual_accuracy,meta/omniasr_llm_7b,5.6899,A,oal-arxiv-v4-multilingual-fr-wer,6.0073,0.6,5.46,3.28,B-WS03-1800,paper Table 4 entry 'Meta Omnilingual ASR LLM 7B (v1)'
+multilingual,multilingual_accuracy,meta/omniasr_llm_7b,5.6899,A,oal-arxiv-v4-multilingual-it-wer,6.7895,0.6,3.8,2.58,B-WS03-1801,paper Table 4 entry 'Meta Omnilingual ASR LLM 7B (v1)'
+multilingual,multilingual_accuracy,meta/omniasr_llm_7b,5.6899,A,oal-arxiv-v4-multilingual-es-wer,6.2466,0.6,3.73,2.33,B-WS03-1802,paper Table 4 entry 'Meta Omnilingual ASR LLM 7B (v1)'
+multilingual,multilingual_accuracy,meta/omniasr_llm_7b,5.6899,A,oal-arxiv-v4-multilingual-pt-wer,4.4497,0.6,6.36,2.83,B-WS03-1803,paper Table 4 entry 'Meta Omnilingual ASR LLM 7B (v1)'
+multilingual,multilingual_accuracy,microsoft/azure-transcribe,4.8842,C,assemblyai-batch-lang-dutch-wer,3.8,0.36,10.0,3.8,B-WS03-4932,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,microsoft/azure-transcribe,4.8842,C,assemblyai-batch-lang-french-wer,4.6847,0.36,11.1,5.2,B-WS03-4928,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,microsoft/azure-transcribe,4.8842,C,assemblyai-batch-lang-german-wer,4.8148,0.36,8.1,3.9,B-WS03-4929,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,microsoft/azure-transcribe,4.8842,C,assemblyai-batch-lang-italian-wer,3.6585,0.36,8.2,3.0,B-WS03-4930,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,microsoft/azure-transcribe,4.8842,C,assemblyai-batch-lang-portuguese-wer,5.0,0.36,10.0,5.0,B-WS03-4931,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,microsoft/azure-transcribe,4.8842,C,assemblyai-batch-lang-spanish-wer,3.8636,0.36,8.8,3.4,B-WS03-4927,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,microsoft/azure-transcribe,4.8842,C,assemblyai-batch-lang-hindi-wer,7.191,0.36,8.9,6.4,B-WS03-4933,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,microsoft/azure-transcribe,4.8842,C,assemblyai-batch-lang-chinese-cer,6.0909,0.36,11.0,6.7,B-WS03-4935,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,microsoft/azure-transcribe,4.8842,C,assemblyai-batch-lang-japanese-cer,4.8538,0.36,17.1,8.3,B-WS03-4934,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,microsoft/phi-4-multimodal-instruct,6.0129,A,oal-arxiv-v4-multilingual-de-wer,5.7323,0.6,3.96,2.27,B-WS03-1785,paper Table 4 entry 'Microsoft Phi 4 Multimodal Instruct'
+multilingual,multilingual_accuracy,microsoft/phi-4-multimodal-instruct,6.0129,A,oal-arxiv-v4-multilingual-fr-wer,6.3077,0.6,5.2,3.28,B-WS03-1786,paper Table 4 entry 'Microsoft Phi 4 Multimodal Instruct'
+multilingual,multilingual_accuracy,microsoft/phi-4-multimodal-instruct,6.0129,A,oal-arxiv-v4-multilingual-it-wer,6.2169,0.6,4.15,2.58,B-WS03-1787,paper Table 4 entry 'Microsoft Phi 4 Multimodal Instruct'
+multilingual,multilingual_accuracy,microsoft/phi-4-multimodal-instruct,6.0129,A,oal-arxiv-v4-multilingual-es-wer,6.2803,0.6,3.71,2.33,B-WS03-1788,paper Table 4 entry 'Microsoft Phi 4 Multimodal Instruct'
+multilingual,multilingual_accuracy,microsoft/phi-4-multimodal-instruct,6.0129,A,oal-arxiv-v4-multilingual-pt-wer,5.5273,0.6,5.12,2.83,B-WS03-1789,paper Table 4 entry 'Microsoft Phi 4 Multimodal Instruct'
+multilingual,multilingual_accuracy,mistralai/voxtral-mini-2602,7.4667,C,assemblyai-batch-lang-dutch-wer,7.6,0.36,5.0,3.8,B-WS03-4882,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,mistralai/voxtral-mini-2602,7.4667,C,assemblyai-batch-lang-french-wer,8.0,0.36,6.5,5.2,B-WS03-4878,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,mistralai/voxtral-mini-2602,7.4667,C,assemblyai-batch-lang-german-wer,8.125,0.36,4.8,3.9,B-WS03-4879,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,mistralai/voxtral-mini-2602,7.4667,C,assemblyai-batch-lang-italian-wer,7.5,0.36,4.0,3.0,B-WS03-4880,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,mistralai/voxtral-mini-2602,7.4667,C,assemblyai-batch-lang-portuguese-wer,8.3333,0.36,6.0,5.0,B-WS03-4881,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,mistralai/voxtral-mini-2602,7.4667,C,assemblyai-batch-lang-spanish-wer,8.9474,0.36,3.8,3.4,B-WS03-4877,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,mistralai/voxtral-mini-2602,7.4667,C,assemblyai-batch-lang-hindi-wer,5.9259,0.36,10.8,6.4,B-WS03-4883,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,mistralai/voxtral-mini-2602,7.4667,C,assemblyai-batch-lang-chinese-cer,5.1538,0.36,13.0,6.7,B-WS03-4885,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,mistralai/voxtral-mini-2602,7.4667,C,assemblyai-batch-lang-japanese-cer,7.6147,0.36,10.9,8.3,B-WS03-4884,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,mistralai/voxtral-mini-4b-realtime-2602,8.7744,C,mistral-vxrt-fleurs13-stream,9.117,0.36,8.72,7.95,B-WS07-122,"streaming, 480 ms delay"
+multilingual,multilingual_accuracy,mistralai/voxtral-mini-4b-realtime-2602,8.7744,C,mistral-vxrt-mcv12-stream,8.4318,0.36,15.24,12.85,B-WS07-123,"streaming, 480 ms delay"
+multilingual,multilingual_accuracy,mistralai/voxtral-small-24b-2507,7.2356,A,oal-arxiv-v4-multilingual-de-wer,7.5415,0.6,3.01,2.27,B-WS03-1758,paper Table 4 entry 'Mistral AI Voxtral Small 24B'
+multilingual,multilingual_accuracy,mistralai/voxtral-small-24b-2507,7.2356,A,oal-arxiv-v4-multilingual-fr-wer,7.9419,0.6,4.13,3.28,B-WS03-1759,paper Table 4 entry 'Mistral AI Voxtral Small 24B'
+multilingual,multilingual_accuracy,mistralai/voxtral-small-24b-2507,7.2356,A,oal-arxiv-v4-multilingual-it-wer,6.5985,0.6,3.91,2.58,B-WS03-1760,paper Table 4 entry 'Mistral AI Voxtral Small 24B'
+multilingual,multilingual_accuracy,mistralai/voxtral-small-24b-2507,7.2356,A,oal-arxiv-v4-multilingual-es-wer,7.6645,0.6,3.04,2.33,B-WS03-1761,paper Table 4 entry 'Mistral AI Voxtral Small 24B'
+multilingual,multilingual_accuracy,mistralai/voxtral-small-24b-2507,7.2356,A,oal-arxiv-v4-multilingual-pt-wer,6.4318,0.6,4.4,2.83,B-WS03-1762,paper Table 4 entry 'Mistral AI Voxtral Small 24B'
+multilingual,multilingual_accuracy,nvidia/canary-1b-v2,5.8509,A,oal-arxiv-v4-multilingual-de-wer,5.5366,0.6,4.1,2.27,B-WS03-1792,paper Table 4 entry 'NVIDIA Canary 1B v2'
+multilingual,multilingual_accuracy,nvidia/canary-1b-v2,5.8509,A,oal-arxiv-v4-multilingual-fr-wer,6.7909,0.6,4.83,3.28,B-WS03-1793,paper Table 4 entry 'NVIDIA Canary 1B v2'
+multilingual,multilingual_accuracy,nvidia/canary-1b-v2,5.8509,A,oal-arxiv-v4-multilingual-it-wer,5.2869,0.6,4.88,2.58,B-WS03-1794,paper Table 4 entry 'NVIDIA Canary 1B v2'
+multilingual,multilingual_accuracy,nvidia/canary-1b-v2,5.8509,A,oal-arxiv-v4-multilingual-es-wer,7.1692,0.6,3.25,2.33,B-WS03-1795,paper Table 4 entry 'NVIDIA Canary 1B v2'
+multilingual,multilingual_accuracy,nvidia/canary-1b-v2,5.8509,A,oal-arxiv-v4-multilingual-pt-wer,4.4708,0.6,6.33,2.83,B-WS03-1796,paper Table 4 entry 'NVIDIA Canary 1B v2'
+multilingual,multilingual_accuracy,nvidia/parakeet-tdt-0.6b-v3,5.9409,C,assemblyai-batch-lang-dutch-wer,5.4286,0.36,7.0,3.8,B-WS03-4961,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,nvidia/parakeet-tdt-0.6b-v3,5.9409,C,assemblyai-batch-lang-german-wer,6.6102,0.36,5.9,3.9,B-WS03-4958,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,nvidia/parakeet-tdt-0.6b-v3,5.9409,C,assemblyai-batch-lang-italian-wer,6.6667,0.36,4.5,3.0,B-WS03-4959,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,nvidia/parakeet-tdt-0.6b-v3,5.9409,C,assemblyai-batch-lang-portuguese-wer,6.8493,0.36,7.3,5.0,B-WS03-4960,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,nvidia/parakeet-tdt-0.6b-v3,5.9409,C,assemblyai-batch-lang-spanish-wer,7.5556,0.36,4.5,3.4,B-WS03-4957,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,nvidia/parakeet-tdt-0.6b-v3,5.9409,C,oal-arxiv-v4-multilingual-de-wer,5.4048,0.6,4.2,2.27,B-WS03-1813,paper Table 4 entry 'NVIDIA Parakeet TDT 0.6B v3'
+multilingual,multilingual_accuracy,nvidia/parakeet-tdt-0.6b-v3,5.9409,C,oal-arxiv-v4-multilingual-fr-wer,6.0517,0.6,5.42,3.28,B-WS03-1814,paper Table 4 entry 'NVIDIA Parakeet TDT 0.6B v3'
+multilingual,multilingual_accuracy,nvidia/parakeet-tdt-0.6b-v3,5.9409,C,oal-arxiv-v4-multilingual-it-wer,5.3638,0.6,4.81,2.58,B-WS03-1815,paper Table 4 entry 'NVIDIA Parakeet TDT 0.6B v3'
+multilingual,multilingual_accuracy,nvidia/parakeet-tdt-0.6b-v3,5.9409,C,oal-arxiv-v4-multilingual-es-wer,6.2466,0.6,3.73,2.33,B-WS03-1816,paper Table 4 entry 'NVIDIA Parakeet TDT 0.6B v3'
+multilingual,multilingual_accuracy,nvidia/parakeet-tdt-0.6b-v3,5.9409,C,oal-arxiv-v4-multilingual-pt-wer,4.5942,0.6,6.16,2.83,B-WS03-1817,paper Table 4 entry 'NVIDIA Parakeet TDT 0.6B v3'
+multilingual,multilingual_accuracy,openai/gpt-4o-mini-transcribe,10.0,C,mistral-vxrt-fleurs13-stream,10.0,0.36,7.95,7.95,B-WS07-130,realtime API
+multilingual,multilingual_accuracy,openai/gpt-4o-mini-transcribe,10.0,C,mistral-vxrt-mcv12-stream,10.0,0.36,12.85,12.85,B-WS07-131,realtime API
+multilingual,multilingual_accuracy,openai/gpt-4o-transcribe,6.752,C,assemblyai-batch-lang-dutch-wer,7.037,0.36,5.4,3.8,B-WS03-4922,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,openai/gpt-4o-transcribe,6.752,C,assemblyai-batch-lang-french-wer,7.7612,0.36,6.7,5.2,B-WS03-4918,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,openai/gpt-4o-transcribe,6.752,C,assemblyai-batch-lang-german-wer,8.8636,0.36,4.4,3.9,B-WS03-4919,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,openai/gpt-4o-transcribe,6.752,C,assemblyai-batch-lang-italian-wer,8.1081,0.36,3.7,3.0,B-WS03-4920,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,openai/gpt-4o-transcribe,6.752,C,assemblyai-batch-lang-portuguese-wer,8.0645,0.36,6.2,5.0,B-WS03-4921,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,openai/gpt-4o-transcribe,6.752,C,assemblyai-batch-lang-spanish-wer,9.1892,0.36,3.7,3.4,B-WS03-4917,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,openai/gpt-4o-transcribe,6.752,C,assemblyai-batch-lang-hindi-wer,2.623,0.36,24.4,6.4,B-WS03-4923,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,openai/gpt-4o-transcribe,6.752,C,assemblyai-batch-lang-chinese-cer,5.8772,0.36,11.4,6.7,B-WS03-4925,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,openai/gpt-4o-transcribe,6.752,C,assemblyai-batch-lang-japanese-cer,6.8595,0.36,12.1,8.3,B-WS03-4924,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,openai/gpt-4o-transcribe,6.752,C,multi-hike-fleurs-ko-cer,10.0,0.51,2.5,2.5,B-WS07-008,monolingual control in HiKE
+multilingual,multilingual_accuracy,openai/gpt-4o-transcribe,6.752,C,multi-qwen3asr-wenetspeech-meeting-cer,1.8221,0.6,32.27,5.88,B-WS07-136,Mandarin real meeting recordings (far-field)
+multilingual,multilingual_accuracy,openai/whisper-large,7.8125,B,multi-hike-fleurs-ko-cer,7.8125,0.51,3.2,2.5,B-WS07-010,monolingual control in HiKE
+multilingual,multilingual_accuracy,openai/whisper-large-v3,5.1922,B,multi-qwen3asr-wenetspeech-meeting-cer,3.0769,0.6,19.11,5.88,B-WS07-138,Mandarin real meeting recordings (far-field)
+multilingual,multilingual_accuracy,openai/whisper-large-v3,5.1922,B,oal-arxiv-v4-multilingual-de-wer,5.3286,0.6,4.26,2.27,B-WS03-1806,paper Table 4 entry 'OpenAI Whisper Large v3'
+multilingual,multilingual_accuracy,openai/whisper-large-v3,5.1922,B,oal-arxiv-v4-multilingual-fr-wer,5.1572,0.6,6.36,3.28,B-WS03-1807,paper Table 4 entry 'OpenAI Whisper Large v3'
+multilingual,multilingual_accuracy,openai/whisper-large-v3,5.1922,B,oal-arxiv-v4-multilingual-it-wer,5.5011,0.6,4.69,2.58,B-WS03-1808,paper Table 4 entry 'OpenAI Whisper Large v3'
+multilingual,multilingual_accuracy,openai/whisper-large-v3,5.1922,B,oal-arxiv-v4-multilingual-es-wer,6.3836,0.6,3.65,2.33,B-WS03-1809,paper Table 4 entry 'OpenAI Whisper Large v3'
+multilingual,multilingual_accuracy,openai/whisper-large-v3,5.1922,B,oal-arxiv-v4-multilingual-pt-wer,5.7056,0.6,4.96,2.83,B-WS03-1810,paper Table 4 entry 'OpenAI Whisper Large v3'
+multilingual,multilingual_accuracy,qwen/qwen3-asr-0.6b,8.5465,C,multi-qwen3asr-wenetspeech-meeting-cer,8.5465,0.6,6.88,5.88,B-WS07-139,Mandarin real meeting recordings (far-field)
+multilingual,multilingual_accuracy,qwen/qwen3-asr-1.7b,6.0571,B,multi-qwen3asr-wenetspeech-meeting-cer,10.0,0.6,5.88,5.88,B-WS07-140,Mandarin real meeting recordings (far-field)
+multilingual,multilingual_accuracy,qwen/qwen3-asr-1.7b,6.0571,B,oal-arxiv-v4-multilingual-de-wer,5.5097,0.6,4.12,2.27,B-WS03-1820,paper Table 4 entry 'Qwen3 ASR 1.7B'
+multilingual,multilingual_accuracy,qwen/qwen3-asr-1.7b,6.0571,B,oal-arxiv-v4-multilingual-fr-wer,5.7143,0.6,5.74,3.28,B-WS03-1821,paper Table 4 entry 'Qwen3 ASR 1.7B'
+multilingual,multilingual_accuracy,qwen/qwen3-asr-1.7b,6.0571,B,oal-arxiv-v4-multilingual-it-wer,4.5989,0.6,5.61,2.58,B-WS03-1822,paper Table 4 entry 'Qwen3 ASR 1.7B'
+multilingual,multilingual_accuracy,qwen/qwen3-asr-1.7b,6.0571,B,oal-arxiv-v4-multilingual-es-wer,6.0207,0.6,3.87,2.33,B-WS03-1823,paper Table 4 entry 'Qwen3 ASR 1.7B'
+multilingual,multilingual_accuracy,qwen/qwen3-asr-1.7b,6.0571,B,oal-arxiv-v4-multilingual-pt-wer,4.4992,0.6,6.29,2.83,B-WS03-1824,paper Table 4 entry 'Qwen3 ASR 1.7B'
+multilingual,multilingual_accuracy,soniox/stt-async-v5,6.1954,C,assemblyai-batch-lang-dutch-wer,7.1698,0.36,5.3,3.8,B-WS03-4912,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,soniox/stt-async-v5,6.1954,C,assemblyai-batch-lang-french-wer,5.8427,0.36,8.9,5.2,B-WS03-4908,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,soniox/stt-async-v5,6.1954,C,assemblyai-batch-lang-german-wer,6.2903,0.36,6.2,3.9,B-WS03-4909,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,soniox/stt-async-v5,6.1954,C,assemblyai-batch-lang-italian-wer,6.0,0.36,5.0,3.0,B-WS03-4910,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,soniox/stt-async-v5,6.1954,C,assemblyai-batch-lang-portuguese-wer,7.2464,0.36,6.9,5.0,B-WS03-4911,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,soniox/stt-async-v5,6.1954,C,assemblyai-batch-lang-spanish-wer,6.8,0.36,5.0,3.4,B-WS03-4907,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,soniox/stt-async-v5,6.1954,C,assemblyai-batch-lang-hindi-wer,3.787,0.36,16.9,6.4,B-WS03-4913,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,soniox/stt-async-v5,6.1954,C,assemblyai-batch-lang-chinese-cer,5.9292,0.36,11.3,6.7,B-WS03-4915,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,soniox/stt-async-v5,6.1954,C,assemblyai-batch-lang-japanese-cer,6.6935,0.36,12.4,8.3,B-WS03-4914,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,speechmatics/enhanced,6.0652,C,assemblyai-batch-lang-dutch-wer,3.2479,0.36,11.7,3.8,B-WS03-4977,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,speechmatics/enhanced,6.0652,C,assemblyai-batch-lang-french-wer,6.8421,0.36,7.6,5.2,B-WS03-4973,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,speechmatics/enhanced,6.0652,C,assemblyai-batch-lang-german-wer,6.0938,0.36,6.4,3.9,B-WS03-4974,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,speechmatics/enhanced,6.0652,C,assemblyai-batch-lang-italian-wer,5.5556,0.36,5.4,3.0,B-WS03-4975,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,speechmatics/enhanced,6.0652,C,assemblyai-batch-lang-portuguese-wer,6.8493,0.36,7.3,5.0,B-WS03-4976,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,speechmatics/enhanced,6.0652,C,assemblyai-batch-lang-spanish-wer,7.907,0.36,4.3,3.4,B-WS03-4972,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,speechmatics/enhanced,6.0652,C,assemblyai-batch-lang-chinese-cer,1.1713,0.36,57.2,6.7,B-WS03-4978,"vendor-run batch API, default settings, language auto-detect unless noted"
+multilingual,multilingual_accuracy,speechmatics/enhanced,6.0652,C,oal-arxiv-v4-multilingual-de-wer,7.993,0.6,2.84,2.27,B-WS03-1772,paper Table 4 entry 'Speechmatics Enhanced'
+multilingual,multilingual_accuracy,speechmatics/enhanced,6.0652,C,oal-arxiv-v4-multilingual-fr-wer,6.5079,0.6,5.04,3.28,B-WS03-1773,paper Table 4 entry 'Speechmatics Enhanced'
+multilingual,multilingual_accuracy,speechmatics/enhanced,6.0652,C,oal-arxiv-v4-multilingual-it-wer,4.6237,0.6,5.58,2.58,B-WS03-1774,paper Table 4 entry 'Speechmatics Enhanced'
+multilingual,multilingual_accuracy,speechmatics/enhanced,6.0652,C,oal-arxiv-v4-multilingual-es-wer,8.3813,0.6,2.78,2.33,B-WS03-1775,paper Table 4 entry 'Speechmatics Enhanced'
+multilingual,multilingual_accuracy,speechmatics/enhanced,6.0652,C,oal-arxiv-v4-multilingual-pt-wer,5.6942,0.6,4.97,2.83,B-WS03-1776,paper Table 4 entry 'Speechmatics Enhanced'

@@ -1,0 +1,440 @@
+{
+  "workstream": "WS09",
+  "lens": "identity-lifecycle-availability-categorisation",
+  "audit_date": "2026-12-13",
+  "status": "complete",
+  "claims_to_check": [
+    "A. Existence + exact repo id + gating + licence tag + lastModified/SHA of all 139 HF repos in Appendix A (HF Hub API, 100% of records - not sampled)",
+    "B. Existence + licence file of every GitHub code repo cited as a code-licence source (raw.githubusercontent.com; GitHub REST API unreachable)",
+    "C. Org rename / redirect claims: nyrahealth->nyralabs, CohereForAI->CohereLabs, UsefulSensors->moonshine-ai, revdotcom->Revai, snakers4 has no HF models, iic/deepgram/speechmatics empty",
+    "D. Post-mid-2025 releases (highest hallucination risk): Nemotron 3.5 ASR streaming, Nemotron-3.5-Transcribe-30B-A4B (+ base_model), Nemotron-3-Diarization, nemotron-labs-unified-asr, parakeet-unified-en, multitalker-parakeet, parakeet_realtime_eou, Sortformer v2.1, Cohere Transcribe 03-2026/2.0/2.0-nano, VibeVoice-ASR(+Streaming-7B), Qwen3-ASR, Fun-ASR-Nano, FireRedASR2/VAD, GLM-ASR-Nano, MiMo-V2.5-ASR, Granite Speech 4.0/4.1/5.0 (+turboctc, -nc), Gemma 4 E2B/E4B (+ '12B audio' claim), LFM3-Audio, Voxtral Realtime 2602 + Arabic, Omnilingual ASR, Moonshine streaming, MiniCPM-o 4.5, DiCoW v3.3, MedASR, Covo-Audio-Chat, shuka-1",
+    "E. Category conflation per row (component_type) and duplicate records for one underlying model",
+    "F. Factual premises of contradictions C-01..C-13",
+    "G. Lifecycle/deprecation/version/date claims: androidx security-crypto deprecation + dates, DPAPI prompt-struct removal April 2027, Speechmatics /v1/api_keys deprecation, pyannote.audio 4.0.0/4.0.5/4.2.0 dates, OpenAI Services Agreement date, Picovoice Terms effective date, Gemini ZDR page ('Gemini 4' cache), Gemini Live ephemeral token defaults, NVIDIA OML 2025-10-24, OpenMDW-1.1 date, Moonshine Community Licence 2025-06-15, HAI-DEF 2024-11-15",
+    "H. Streaming / diarization / timestamp / runtime-download claims in report sections 3.1, 3.12, 3.13 (WhisperX VAD + alignment downloads, faster-whisper repo mapping, openai-whisper download host)",
+    "I. Internal counts (163 rows, 268 sources, verdict and licence-family tallies)"
+  ],
+  "claims_checked": 334,
+  "confirmed_count": 316,
+  "claims_checked_breakdown": {
+    "hf_repo_records_identity_licence_gate_revision": 139,
+    "github_cited_files": 61,
+    "org_listing_and_redirect_checks": 12,
+    "contradiction_premises_C01_C13": 13,
+    "licence_terms_dates_deprecations": 20,
+    "cloud_provider_retention_training_token_claims": 22,
+    "biometric_law_statements": 4,
+    "pyannote_telemetry_and_versions": 9,
+    "runtime_download_offline_claims": 6,
+    "post_2025_model_card_claims": 18,
+    "internal_tallies": 10,
+    "categorisation_duplicate_checks": 10,
+    "bundled_licence_files_and_base_model_tags": 10
+  },
+  "findings": [
+    {
+      "finding_id": "WS09-ID-01",
+      "severity": "critical",
+      "location": "data/partials/WS09-licenses.csv row 35 (moonshine-ai/moonshine); WS09 report section 3.6 row 35; section 2.2 Moonshine family row",
+      "claim": "moonshine-ai/moonshine: weights MIT, commercial use yes, verdict Cleared; notes 'Repo LICENSE: all streaming models (any language) and all English models are MIT.'",
+      "issue_type": "license",
+      "verdict": "corrected",
+      "evidence": "HF API (sha 48b4e427b5, lastModified 2025-11-30) lists folders onnx/merged/tiny-ar, tiny-ja, tiny-ko, tiny-uk, tiny-vi and tiny-zh: non-streaming, non-English tiny models alongside the English tiny/base files. The Moonshine GitHub LICENSE (S-WS09-003) puts the legacy non-streaming non-English models (Arabic, Japanese, Korean, Mandarin, Ukrainian and Vietnamese Base/Tiny; Spanish Base) under the Moonshine AI Community License. Its header calls that 'a non-commercial license'; s.III allows commercial use only below US$1M revenue with registration. The HF card YAML declares only 'license: mit', so a tag-based check or a full snapshot_download of this repo brings Community-licensed files in under an MIT label.",
+      "evidence_url": "https://huggingface.co/api/models/moonshine-ai/moonshine",
+      "proposed_correction": "Split row 35, or mark it Cleared-with-conditions: 'English tiny/base files (h5, onnx/tiny, onnx/base, onnx/merged/tiny, onnx/merged/base, ort, tflite, ctranslate2) are MIT; onnx/merged/tiny-{ar,ja,ko,uk,vi,zh} are under the Moonshine AI Community License (Restricted), so exclude them with allow_patterns when mirroring.' Log a new contradiction C-14 (HF tag MIT vs repo LICENSE scope) and update the section 3.1 tallies."
+    },
+    {
+      "finding_id": "WS09-ID-02",
+      "severity": "important",
+      "location": "data/partials/WS09-licenses.csv row 36 (moonshine-ai/moonshine-streaming); section 3.1 'Commercially clear options' Streaming ASR row ('Moonshine streaming (MIT)')",
+      "claim": "moonshine-ai/moonshine-streaming: weights MIT, verdict Cleared.",
+      "issue_type": "license",
+      "verdict": "corrected",
+      "evidence": "The repo (sha da30bae714) bundles onnx/tiny/ten-vad.onnx, onnx/small/ten-vad.onnx and onnx/medium/ten-vad.onnx. Their LFS SHA-256 e10b98a0cab1c98e847fbdda14cb3d45a38336d47535a3f63a0fb6c4e0f4cdf4 is identical to TEN-framework/ten-vad src/onnx_model/ten-vad.onnx (HF API ?blobs=true). The TEN VAD LICENSE is Apache-2.0 with extra Agora conditions:\n- no deployment 'in a way that competes with Agora's offerings';\n- use only in 'your Application(s)' for 'your direct End Users';\n- derivative works stay subject to the licence.\nThe moonshine-streaming card declares only 'license: mit', and the Moonshine LICENSE's MIT grant does not cover third-party components. None of the other 138 audited repos ships ten-vad files.",
+      "evidence_url": "https://raw.githubusercontent.com/TEN-framework/ten-vad/main/LICENSE",
+      "proposed_correction": "Mark row 36 Cleared-with-conditions: 'model weights MIT; bundled ten-vad.onnx is TEN VAD (Apache-2.0 + Agora conditions). Exclude it (use Silero VAD) or have counsel review the Agora terms.' Add a TEN VAD component row and carry the condition into the section 3.1 Streaming ASR row."
+    },
+    {
+      "finding_id": "WS09-ID-03",
+      "severity": "important",
+      "location": "WS09 report section 3.13 WhisperX row; 'Offline-mode controls for the build'; S-WS09-014 / S-WS09-015 notes",
+      "claim": "WhisperX network behaviour: punkt_tab download, community-1 diarization from HF, and 'The VAD loads a pyannote segmentation model'. Offline control: pre-install punkt_tab, pre-cache models and pass local paths, HF_HUB_OFFLINE=1.",
+      "issue_type": "other",
+      "verdict": "corrected",
+      "evidence": "- Default VAD: whisperx/vads/pyannote.py loads a checkpoint shipped inside the package (model_fp = os.path.join(main_dir, 'assets', 'pytorch_model.bin')), so it makes no download.\n- Alignment, missing from the table: for en/fr/de/es/it, alignment.py calls torchaudio.pipelines bundle.get_model(dl_kwargs={'model_dir': model_dir}). torchaudio downloads these weights from https://download.pytorch.org/torchaudio/models/ (pipelines/_wav2vec2/utils.py). That path is not blocked by HF_HUB_OFFLINE, and --model_cache_only is not passed to it. Other languages use Wav2Vec2ForCTC.from_pretrained(local_files_only=model_cache_only). Alignment runs by default in the CLI.\n- Silero VAD, also missing: vads/silero.py (--vad_method silero) calls torch.hub.load(repo_or_dir='snakers4/silero-vad', trust_repo=True), which fetches and runs repository code from GitHub at runtime.",
+      "evidence_url": "https://raw.githubusercontent.com/m-bain/whisperX/main/whisperx/alignment.py",
+      "proposed_correction": "Reword the row: 'Default pyannote VAD uses a bundled checkpoint (no download). Alignment downloads wav2vec2 models: torchaudio bundles (en/fr/de/es/it) from download.pytorch.org into model_dir or the torch hub cache, which HF_HUB_OFFLINE does not block; HF wav2vec2 models for other languages. Optional Silero VAD uses torch.hub.load from GitHub with trust_repo=True (remote code).' Offline control: pre-populate alignment models in model_dir and run with --model_cache_only True; do not use vad_method=silero, or vendor the silero-vad package. Add the alignment models to the licence inventory."
+    },
+    {
+      "finding_id": "WS09-ID-04",
+      "severity": "minor",
+      "location": "data/partials/WS09-licenses.csv rows 130-131 (argmaxinc/whisperkit-pro, argmaxinc/speakerkit-pro), component_type",
+      "claim": "Both rows typed 'asr/diarization-weights (proprietary SDK models)'.",
+      "issue_type": "category-conflation",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "whisperkit-pro's file list holds only Whisper/distil-whisper Core ML models (ASR). speakerkit-pro holds diarization components:\n- sortformer/nemotron-3-diarization, whose NOTICE says the NVIDIA model 'remains under the OpenMDW License Agreement' while Argmax's conversion and packaging are proprietary;\n- sortformer/v2-1;\n- speaker_embedder/pyannote-v3 and pyannote-v3-pro;\n- speaker_clusterer/pyannote-v4.\nThe licence verdict (Restricted) is correct.",
+      "evidence_url": "https://huggingface.co/api/models/argmaxinc/speakerkit-pro",
+      "proposed_correction": "Type row 130 as asr-weights and row 131 as diarization-weights. In row 131, note that it repackages Nemotron-3-Diarization (OpenMDW-1.1), Sortformer v2.1 (NVIDIA OML) and pyannote embeddings, whose open upstream checkpoints are licence-clean alternatives."
+    },
+    {
+      "finding_id": "WS09-ID-05",
+      "severity": "minor",
+      "location": "WS09 report section 3.13 faster-whisper row; S-WS09-019 notes",
+      "claim": "faster-whisper download_model() pulls from 'Systran/faster-whisper-*' ('Size names map to Systran/faster-whisper-* HF repos').",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "faster_whisper/utils.py maps:\n- 'large-v3-turbo' and 'turbo' to mobiuslabsgmbh/faster-whisper-large-v3-turbo;\n- 'distil-large-v3.5' to distil-whisper/distil-large-v3.5-ct2;\n- the distil-* sizes to Systran/faster-distil-whisper-*.\nThe mobiuslabsgmbh repo now returns HTTP 307 to dropbox-dash/faster-whisper-large-v3-turbo (MIT, lastModified 2025-11-05). That is a live case of the org-rename risk in WS09's own supply-chain controls.",
+      "evidence_url": "https://raw.githubusercontent.com/SYSTRAN/faster-whisper/master/faster_whisper/utils.py",
+      "proposed_correction": "'Size names map to Systran/faster-whisper-* (standard sizes), Systran/faster-distil-whisper-* (distil), distil-whisper/distil-large-v3.5-ct2, and mobiuslabsgmbh/faster-whisper-large-v3-turbo for turbo (now redirected to dropbox-dash/faster-whisper-large-v3-turbo).' Add the dropbox-dash repo (MIT) to the inventory and pin it by revision."
+    },
+    {
+      "finding_id": "WS09-ID-06",
+      "severity": "minor",
+      "location": "WS09 report section 3.7 'Mistral (Voxtral API)' row; S-WS09-320 notes ('Enterprise opted out by default')",
+      "claim": "Mistral (Voxtral API): '... Enterprise is opted out.'",
+      "issue_type": "category-conflation",
+      "verdict": "corrected",
+      "evidence": "On the Mistral help article, the statement that Enterprise customers are opted out of training by default sits under 'Controls on Vibe', for Vibe (Enterprise), which is the chat product. The 'Controls on Mistral Studio' section, which covers the API, lists only Free mode ('may use your data ... to train', with opt-out) and Pay-as-you-go ('retain full control over this processing and have the right to opt out at any time').",
+      "evidence_url": "https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models",
+      "proposed_correction": "Drop 'Enterprise is opted out' from the API row, or attribute it to Vibe only: 'Vibe (chat) Enterprise is opted out by default; the Studio/API section states no Enterprise default.' Keep C-11 open and set the opt-out explicitly."
+    },
+    {
+      "finding_id": "WS09-ID-07",
+      "severity": "minor",
+      "location": "data/partials/WS09-licenses.csv rows 89-90 (google/gemma-4-e4b-it, google/gemma-4-e2b-it); contradiction C-08; section 5 gap; section 3.1 Batch ASR row ('Gemma 4 E2B / E4B (licence page unread)'); S-WS09-027",
+      "claim": "The linked Gemma 4 licence page was not readable (HTTP 503), so the rows are Cleared-with-conditions.",
+      "issue_type": "outdated",
+      "verdict": "corrected",
+      "evidence": "On 2026-12-13 https://ai.google.dev/gemma/docs/gemma_4_license returned HTTP 200. It contains the plain Apache License 2.0 text with nothing after 'END OF TERMS AND CONDITIONS', so no Gemma-specific use policy is attached. The card YAML is apache-2.0 and the card body says 'License: Apache 2.0'.",
+      "evidence_url": "https://ai.google.dev/gemma/docs/gemma_4_license",
+      "proposed_correction": "Record the licence page as read (Apache-2.0, no extra terms). Move rows 89-90 to Cleared unless another condition applies. Resolve C-08, close the section 5 gap and update the section 3.1 summary."
+    },
+    {
+      "finding_id": "WS09-ID-08",
+      "severity": "minor",
+      "location": "data/partials/WS09-licenses.csv row 11 (nyralabs/crisperwhisper); section 2.2 Whisper family row; discovery log",
+      "claim": "nyralabs/crisperwhisper is listed as a current record (verdict Not permitted) with no lifecycle status. Only v1 is inventoried.",
+      "issue_type": "deprecated",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "The card front matter has 'new_version: nyralabs/CrisperWhisper2.0_large' and a 'Deprecation notice': CrisperWhisper (v1) 'is superseded by CrisperWhisper 2.0 and is no longer actively maintained'. nyralabs published CrisperWhisper2.0_turbo, _small, _medium and _large (created 2026-07-15) under license_name nyra-health-non-commercial-research, plus _pro variants (gated, commercial licence only). The 'Not permitted' licence verdict for v1 still holds.",
+      "evidence_url": "https://huggingface.co/nyralabs/CrisperWhisper",
+      "proposed_correction": "Add 'deprecated: superseded by CrisperWhisper 2.0 (July 2026), no longer maintained' to row 11. Add the 2.0 family to the discovery log: non-commercial research licence; the _pro variants need a commercial licence. The avoid conclusion is unchanged."
+    },
+    {
+      "finding_id": "WS09-ID-09",
+      "severity": "minor",
+      "location": "data/partials/WS09-licenses.csv rows 138 (argmaxinc/whisperkit) and 139 (argmaxinc/argmax-oss-swift); S-WS09-063 / S-WS09-064; section 3.1 runtime count (25)",
+      "claim": "WhisperKit and argmax-oss-swift are two separate runtime records (both MIT, Cleared).",
+      "issue_type": "duplicate",
+      "verdict": "corrected",
+      "evidence": "https://github.com/argmaxinc/WhisperKit now renders as argmaxinc/argmax-oss-swift. raw.githubusercontent.com returns a byte-identical README.md for both names. That README gives the package URL as https://github.com/argmaxinc/argmax-oss-swift and lists WhisperKit, SpeakerKit and TTSKit as its products. The LICENSE files fetched for S-WS09-063 and S-WS09-064 are identical.",
+      "evidence_url": "https://github.com/argmaxinc/WhisperKit",
+      "proposed_correction": "Merge rows 138 and 139 into 'argmaxinc/argmax-oss-swift (formerly argmaxinc/WhisperKit; products WhisperKit, SpeakerKit, TTSKit)', MIT, Cleared, and note its NOTICES file for third-party code. The counts become 162 rows, 72 Cleared and 24 runtime/library rows."
+    },
+    {
+      "finding_id": "WS09-ID-10",
+      "severity": "minor",
+      "location": "WS09 report section 3.8 ephemeral-credential table, Deepgram row; S-WS09-305 notes",
+      "claim": "Deepgram POST /v1/auth/grant returns a JWT with a 30 s TTL; the connection must start within the TTL.",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "The Deepgram token page gives a 30-second default and adds: 'pass ttl_seconds ... The max TTL supported is 3600 seconds (1 hour).' It also says a websocket connection may outlast the token's TTL, because the token only needs to be valid for the initial connection.",
+      "evidence_url": "https://developers.deepgram.com/guides/fundamentals/token-based-authentication",
+      "proposed_correction": "'Default 30 s, configurable via ttl_seconds up to 3,600 s; only the initial connection needs a valid token, so streams can outlast it.'"
+    },
+    {
+      "finding_id": "WS09-ID-11",
+      "severity": "minor",
+      "location": "WS09 report section 3.8 ToS / key-sharing table, ElevenLabs row; S-WS09-315 notes",
+      "claim": "ElevenLabs 's.5(b): bundling or sublicensing under OEM Terms'.",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "The Terms of Use (last updated 09 October 2026) grant a 'non-sublicensable' licence in s.5(b). The OEM Terms appear in the unnumbered Supplemental Terms list near the top of the document, which says they 'apply to your bundling, making available and sublicensing of certain Services'. The citations for s.1(c) (free users non-commercial), s.3 (no credential sharing), s.4(d) and s.4(i) (training opt-out, not retroactive) are correct.",
+      "evidence_url": "https://elevenlabs.io/terms-of-use",
+      "proposed_correction": "Cite it as 'Supplemental Terms list (OEM Terms): bundling and sublicensing; the s.5(b) licence is non-sublicensable'."
+    },
+    {
+      "finding_id": "WS09-ID-12",
+      "severity": "minor",
+      "location": "data/partials/WS09-licenses.csv row 79 (moonshotai/kimi-audio-7b-instruct); section 1.5 method note; section 5 gaps",
+      "claim": "code_license 'Not Independently Verified (MoonshotAI/Kimi-Audio)'; 'No base_model declared ... base-LLM licence not traced ... GitHub code licence not retrievable.'",
+      "issue_type": "missing-source",
+      "verdict": "corrected",
+      "evidence": "The GitHub repo's default branch is master; README.md on main returns 404. The License section of the master README says: 'The model is based and modified from Qwen 2.5-7B. Code derived from Qwen2.5-7B is licensed under the Apache 2.0 License. Other parts of the code are licensed under the MIT License.' Qwen/Qwen2.5-7B is tagged apache-2.0 on the Hub. No root LICENSE file was found on either branch.",
+      "evidence_url": "https://raw.githubusercontent.com/MoonshotAI/Kimi-Audio/master/README.md",
+      "proposed_correction": "Set code_license to 'Apache-2.0 (Qwen2.5-derived parts) + MIT (rest), per README; no root LICENSE file'. Record the base LLM as Qwen2.5-7B (Apache-2.0, compatible). The remaining condition is the pickle .pt files."
+    },
+    {
+      "finding_id": "WS09-ID-13",
+      "severity": "minor",
+      "location": "data/partials/WS09-licenses.csv rows 85 (ai4bharat/indic-conformer-600m-multilingual) and 87 (ai4bharat/indic-seamless); discovery log",
+      "claim": "The AI4Bharat models are listed as current, with no successor or lifecycle note.",
+      "issue_type": "outdated",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Both cards now carry a note: 'Indic-Transcribe (bodhan-ai/indic-transcribe-core) is now available ... We recommend using Indic-Transcribe.' bodhan-ai/indic-transcribe-core (created 2026-08-19, gated auto, base_model nvidia/canary-1b-v2, 25 languages) uses the custom 'Indic Open Model License v1.0'. Per the card's plain-language summary:\n- self-hosted commercial use is allowed with attribution;\n- derivatives that are distributed or hosted carry the same licence;\n- hosting the model as an API for others needs Bodhan AI's written sign-off;\n- a separate commercial licence is needed above 500M MAU or US$250M revenue;\n- use restrictions apply.\nThe model is not in the WS09 inventory.",
+      "evidence_url": "https://huggingface.co/bodhan-ai/indic-transcribe-core",
+      "proposed_correction": "Add 'upstream recommends successor bodhan-ai/indic-transcribe-core' to rows 85 and 87. Add rows for indic-transcribe-core and indic-transcribe-flex, tentatively Cleared-with-conditions until the full licence text is read; the base model's own terms also apply."
+    },
+    {
+      "finding_id": "WS09-ID-14",
+      "severity": "minor",
+      "location": "data/partials/WS09-licenses.csv row 107 (pyannote/speaker-diarization-3.1)",
+      "claim": "The pyannote 3.1 pipeline is listed Cleared-with-conditions with no lifecycle note.",
+      "issue_type": "outdated",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "The benchmark table on the pyannote/speaker-diarization-community-1 card labels 3.1 as 'legacy' next to community-1 and precision-2. WhisperX's diarize.py now defaults to pyannote/speaker-diarization-community-1. The licence facts in row 107 are correct.",
+      "evidence_url": "https://huggingface.co/pyannote/speaker-diarization-community-1",
+      "proposed_correction": "Add 'legacy (superseded by community-1, which is CC BY 4.0)' to row 107."
+    },
+    {
+      "finding_id": "WS09-ID-15",
+      "severity": "minor",
+      "location": "data/partials/WS09-licenses.csv rows 77-78 (dataoceanai/dolphin-base, dataoceanai/dolphin-small)",
+      "claim": "Dolphin is identified as DataoceanAI/dolphin-base and DataoceanAI/dolphin-small.",
+      "issue_type": "other",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Both cards have a 'Repository Notice'. It names DataoceanAI as the 'Original / legacy repository' and DataoceanAI1 as the 'Organization / enterprise repository', with the same model files. It says DataoceanAI1 is the newly created enterprise organization account, while DataoceanAI is kept to avoid breaking existing download scripts and links. DataoceanAI1 also lists Chinese-dialect Dolphin models created in May 2026 (dolphin-cn-dialect-small, -small-streaming, -small-prompt, -base, -base-streaming) that are not in the inventory. The ids and licences recorded in rows 77-78 are correct.",
+      "evidence_url": "https://huggingface.co/DataoceanAI/dolphin-base",
+      "proposed_correction": "Note in rows 77-78 that DataoceanAI1/dolphin-* is the maintainer's enterprise mirror with the same files, and pin a revision on one org. Screen the 2026 dialect models (licences not read in this audit) in the discovery log."
+    },
+    {
+      "finding_id": "WS09-ID-16",
+      "severity": "minor",
+      "location": "data/partials/WS09-licenses.csv row 83 (facebook/mms-300m), component_type",
+      "claim": "facebook/mms-300m typed 'asr-weights'.",
+      "issue_type": "category-conflation",
+      "verdict": "corrected",
+      "evidence": "On the Hub the config architecture is Wav2Vec2ForPreTraining and there is no pipeline tag. The card says it was 'pretrained ... with Wav2Vec2's self-supervised training objective' and 'should be fine-tuned on a downstream task, like Automatic Speech Recognition'. It is a self-supervised speech encoder, not an ASR model; the MMS ASR checkpoint is facebook/mms-1b-all (row 82).",
+      "evidence_url": "https://huggingface.co/api/models/facebook/mms-300m",
+      "proposed_correction": "Retype row 83 as 'ssl-pretrained-encoder (needs fine-tuning)'. The Not permitted verdict is unchanged."
+    },
+    {
+      "finding_id": "WS09-ID-17",
+      "severity": "minor",
+      "location": "data/partials/WS09-licenses.csv row 158 ('picovoice/sdk (leopard, cheetah, falcon, porcupine)') and row 134 ('openai/whisper (package)')",
+      "claim": "One composite proprietary-sdk record covers four Picovoice products, and its code licence cites only the Picovoice/porcupine wrapper repo.",
+      "issue_type": "category-conflation",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "The row mixes batch STT (Leopard), streaming STT (Cheetah), diarization (Falcon) and wake-word detection (Porcupine, outside meeting-STT scope). The wrapper repos Picovoice/leopard, cheetah, falcon and porcupine each carry an Apache-2.0 LICENSE on master (all four checked), so the licence statement holds for all four but cites only one. The ids in rows 134 and 158 contain spaces and parentheses, unlike the org/name form used elsewhere, so they will not join to other workstreams' records.",
+      "evidence_url": "https://raw.githubusercontent.com/Picovoice/leopard/master/LICENSE",
+      "proposed_correction": "Split row 158 into picovoice/leopard, picovoice/cheetah and picovoice/falcon (drop Porcupine or mark it out of scope), cite each wrapper LICENSE, and give rows 134 and 158 canonical ids (e.g. 'openai/whisper@pypi', 'picovoice/leopard')."
+    },
+    {
+      "finding_id": "WS09-ID-18",
+      "severity": "minor",
+      "location": "WS09 report section 3.7 Together AI row and section 3.8 Together row; S-WS09-321",
+      "claim": "Together AI: choosing 'No' in the Privacy and Security setting enables ZDR; third-party model terms govern when they conflict.",
+      "issue_type": "other",
+      "verdict": "unverifiable",
+      "evidence": "https://www.together.ai/terms-of-service returned HTTP 503 to WebFetch on 2026-12-13, so the claim could not be re-checked against the live page. It is not refuted.",
+      "evidence_url": "https://www.together.ai/terms-of-service",
+      "proposed_correction": "Re-fetch before relying on it. Keep the access date in the source row."
+    }
+  ],
+  "confirmed_samples": [
+    {
+      "claim": "All 139 HF repos in Appendix A exist under the exact ids recorded, with matching SHA prefix, lastModified, gated flag and licence tag (0 mismatches; none disabled or private).",
+      "evidence_url": "https://huggingface.co/api/models/nvidia/parakeet-tdt-0.6b-v3"
+    },
+    {
+      "claim": "Org renames and redirects: nyrahealth/CrisperWhisper -> nyralabs (307); UsefulSensors/moonshine(-tiny) -> moonshine-ai; snakers4/silero-vad not on HF (401); CohereForAI, iic, revdotcom, speechmatics and deepgram list 0 models.",
+      "evidence_url": "https://huggingface.co/api/models/nyrahealth/CrisperWhisper"
+    },
+    {
+      "claim": "C-03 NVIDIA licence drift tags: diar_sortformer_4spk-v1 cc-by-nc-4.0, streaming Sortformer v2 cc-by-4.0, v2.1 NVIDIA Open Model License, Nemotron-3-Diarization OpenMDW-1.1.",
+      "evidence_url": "https://huggingface.co/api/models/nvidia/diar_streaming_sortformer_4spk-v2.1"
+    },
+    {
+      "claim": "Nemotron-3-Diarization: streaming and offline, up to 8 speakers, OpenMDW-1.1, 'ready for commercial use'.",
+      "evidence_url": "https://huggingface.co/nvidia/Nemotron-3-Diarization"
+    },
+    {
+      "claim": "Nemotron-3.5-Transcribe-30B-A4B: base_model NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16; ships THIRD_PARTY_NOTICES.md, licenses/Qwen3-ASR-LICENSE.txt and licenses/vLLM-LICENSE.txt; OpenMDW-1.1.",
+      "evidence_url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B"
+    },
+    {
+      "claim": "canary-qwen-2.5b: base models nvidia/canary-1b-flash and Qwen/Qwen3-1.7B; repo ships a LICENSES file; CC BY 4.0.",
+      "evidence_url": "https://huggingface.co/api/models/nvidia/canary-qwen-2.5b"
+    },
+    {
+      "claim": "Voxtral Mini 4B Realtime 2602: 'natively streaming architecture', Apache-2.0, base Ministral-3-3B-Base-2512.",
+      "evidence_url": "https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602"
+    },
+    {
+      "claim": "C-06: Voxtral-Mini-4B-Realtime-Arabic has no YAML licence; the card body's License section says Apache 2.0.",
+      "evidence_url": "https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-Arabic"
+    },
+    {
+      "claim": "C-07: Qwen2.5-Omni-3B is tagged qwen-research while Qwen2.5-Omni-7B is apache-2.0.",
+      "evidence_url": "https://huggingface.co/api/models/Qwen/Qwen2.5-Omni-3B"
+    },
+    {
+      "claim": "C-04: the Moonshine LICENSE header calls the Community License 'non-commercial' while s.III grants commercial use below US$1M with registration; 'Last Updated: June 15th, 2025'.",
+      "evidence_url": "https://raw.githubusercontent.com/moonshine-ai/moonshine/main/LICENSE"
+    },
+    {
+      "claim": "C-01: the openai/whisper README says code and model weights are MIT, while HF tags are apache-2.0 except large-v3-turbo (mit).",
+      "evidence_url": "https://raw.githubusercontent.com/openai/whisper/main/README.md"
+    },
+    {
+      "claim": "C-02: SenseVoiceSmall uses license_name model-license (FunASR MODEL_LICENSE v1.1) while the GGUF copy, paraformer-zh, fsmn-vad and campplus are tagged apache-2.0.",
+      "evidence_url": "https://huggingface.co/api/models/FunAudioLLM/SenseVoiceSmall"
+    },
+    {
+      "claim": "C-05: DiariZen code is MIT and its weights are CC BY-NC 4.0 (research and academic use only).",
+      "evidence_url": "https://raw.githubusercontent.com/BUTSpeechFIT/DiariZen/main/README.md"
+    },
+    {
+      "claim": "C-09: pyannote 4.x telemetry is on by default. config.yaml has metrics_enabled: true and OTLP endpoint https://otel.pyannote.ai/v1/traces; metrics.py sets PYANNOTE_METRICS_ENABLED from config when unset and enables only on 'true'/'1'; set_telemetry_metrics(enabled, save_choice_as_default) exists; it sends origin, session UUID, duration and num/min/max speakers.",
+      "evidence_url": "https://raw.githubusercontent.com/pyannote/pyannote-audio/main/src/pyannote/audio/telemetry/metrics.py"
+    },
+    {
+      "claim": "pyannote CHANGELOG: 4.0.0 (2025-09-29), 4.0.5 (2026-06-22, 'reduce number of sent packages'), latest 4.2.0 (2026-12-02); pyproject requires opentelemetry >=1.34.",
+      "evidence_url": "https://raw.githubusercontent.com/pyannote/pyannote-audio/main/CHANGELOG.md"
+    },
+    {
+      "claim": "NVIDIA Open Model License dated October 24, 2025, with the required Notice text and guardrail-circumvention termination.",
+      "evidence_url": "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/"
+    },
+    {
+      "claim": "OpenMDW licence index lists versions 1.0 and 1.1 and makes no OSI-approval statement.",
+      "evidence_url": "https://openmdw.ai/license/"
+    },
+    {
+      "claim": "AndroidX security-crypto: all APIs deprecated in 1.1.0-alpha07 (2025-04-09), repeated in beta01, rc01 2025-07-02, stable 1.1.0 2025-07-30.",
+      "evidence_url": "https://developer.android.com/jetpack/androidx/releases/security"
+    },
+    {
+      "claim": "DPAPI: the prompt-based flow is deprecated and will be removed in April 2027; CRYPTPROTECT_LOCAL_MACHINE lets any local user decrypt.",
+      "evidence_url": "https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptprotectdata"
+    },
+    {
+      "claim": "Speechmatics: POST https://mp.speechmatics.com/v1/jwts replaces the deprecated POST /v1/api_keys; TTL 60-86400 s; type batch|rt; region eu|usa|au; client_ref required when keys are exposed to end users.",
+      "evidence_url": "https://docs.speechmatics.com/get-started/authentication"
+    },
+    {
+      "claim": "OpenAI API: /v1/audio/transcriptions and /translations have abuse-monitoring retention None, app state None and are ZDR-eligible; /v1/realtime keeps 30 days; API data is not used for training since 2023-03-01 unless opted in.",
+      "evidence_url": "https://developers.openai.com/api/docs/guides/your-data"
+    },
+    {
+      "claim": "OpenAI Services Agreement (updated 2025-12-01, effective 2026-01-01): s.2.2 Customer Applications for End Users; s.3.1 no credential sharing; s.3.3(e) no competing models; s.3.3(g) no buy/sell/transfer of API keys.",
+      "evidence_url": "https://openai.com/policies/services-agreement/"
+    },
+    {
+      "claim": "OpenAI Realtime: ephemeral secrets via POST /v1/realtime/client_secrets; the page states no TTL; standard API keys stay on the server.",
+      "evidence_url": "https://developers.openai.com/api/docs/guides/realtime-webrtc"
+    },
+    {
+      "claim": "Gemini API ZDR: grounding data stored 30 days and cannot be disabled; Files API persists; ZDR only by approved exception, otherwise Vertex AI.",
+      "evidence_url": "https://aistudio.google.com/docs/zdr"
+    },
+    {
+      "claim": "Gemini Live ephemeral tokens: defaults 1 min to start, 30 min expiry, 1 use; v1beta only; lockable to model and config.",
+      "evidence_url": "https://aistudio.google.com/docs/live-api/ephemeral-tokens"
+    },
+    {
+      "claim": "AssemblyAI temporary tokens: token(.us/.eu).assemblyai.com/v1/token; expires_in_seconds 1-600; max_session_duration_seconds >= 60; reusable within the window.",
+      "evidence_url": "https://assemblyai.com/docs/temporary-tokens.md"
+    },
+    {
+      "claim": "AssemblyAI security: uploads deleted within 24-48 h; transcripts after 30 days by default; TTL as low as 1 h; paid opt-out; signed BAA and EU-server data never used for training; SOC 2 Type 2.",
+      "evidence_url": "https://www.assemblyai.com/security"
+    },
+    {
+      "claim": "ElevenLabs single-use token: POST /v1/single-use-token/{realtime_scribe|batch_scribe|tts_websocket}, expires after 15 minutes, consumed on use.",
+      "evidence_url": "https://elevenlabs.io/docs/api-reference/tokens/create"
+    },
+    {
+      "claim": "ElevenLabs Zero Retention Mode: select enterprise customers only; enable_logging=false; covers /v1/speech-to-text/*; history on by default.",
+      "evidence_url": "https://elevenlabs.io/docs/developers/resources/zero-retention-mode"
+    },
+    {
+      "claim": "Azure Speech: STS issueToken access token valid 10 minutes; Microsoft Entra ID alternative.",
+      "evidence_url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/rest-speech-to-text-short"
+    },
+    {
+      "claim": "Azure STT privacy: real-time has no data at rest; fast transcription is no-data-trace; batch output can be deleted via API or timeToLive; diarization signals are discarded after the job; no identity enrolment; customer owns biometric notice and consent.",
+      "evidence_url": "https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/speech-service/speech-to-text/data-privacy-security"
+    },
+    {
+      "claim": "Soniox: nothing stored unless the Async API is used; async data auto-deleted after 30 days; never used to improve models; SOC 2 Type 2, ISO 27001:2022, GDPR, HIPAA.",
+      "evidence_url": "https://docs.soniox.com/security-and-privacy"
+    },
+    {
+      "claim": "Soniox temporary key: POST https://api.soniox.com/v1/auth/temporary-api-key, usage_type transcribe_websocket, example 60 s, optional client_reference_id.",
+      "evidence_url": "https://docs.soniox.com/stt/guides/direct-stream"
+    },
+    {
+      "claim": "Groq: inference not retained by default; logs kept up to 30 days for reliability and abuse; self-serve ZDR in Data Controls; data held in GCP buckets in the United States; SCCs.",
+      "evidence_url": "https://console.groq.com/docs/your-data"
+    },
+    {
+      "claim": "Gladia (updated 2026-12-06): may train on content; opt out via Settings > Data retention; training content kept 2 years; processor defaults are 30 days audio, 90 days transcripts, 400 days billing; ZDR option.",
+      "evidence_url": "https://www.gladia.io/privacy-policy"
+    },
+    {
+      "claim": "AWS Transcribe may store and use voice inputs to improve Amazon AI, possibly in another Region; opt-out via an AWS Organizations policy; Delete APIs for job data.",
+      "evidence_url": "https://aws.amazon.com/transcribe/faqs/"
+    },
+    {
+      "claim": "Google Cloud STT does not log customer audio or transcripts by default; data logging is opt-in for discounted pricing.",
+      "evidence_url": "https://docs.cloud.google.com/speech-to-text/docs/data-logging"
+    },
+    {
+      "claim": "Deepgram Model Improvement Program: per-request mip_opt_out=true; opted-out data 'retained only for the duration necessary to process the request'.",
+      "evidence_url": "https://developers.deepgram.com/docs/the-deepgram-model-improvement-partnership-program"
+    },
+    {
+      "claim": "C-12: Rev.ai says 'We never use your content to train external AI models' (external only).",
+      "evidence_url": "https://www.rev.ai/security"
+    },
+    {
+      "claim": "C-13: Picovoice Terms (effective 2026-03-30): usage data stored on device and pushed to Picovoice when online; no ML training or competing products; the AccessKey must not be shared.",
+      "evidence_url": "https://picovoice.ai/docs/terms-of-use/"
+    },
+    {
+      "claim": "BIPA 740 ILCS 14/20: US$1,000 negligent / US$5,000 intentional or reckless (or actual damages); repeated collection or disclosure from the same person by the same method is a single violation.",
+      "evidence_url": "https://codes.findlaw.com/il/chapter-740-civil-liabilities/il-st-sect-740-14-20/"
+    },
+    {
+      "claim": "Texas CUBI s.503.001: voiceprint included; inform and obtain consent before capture; destroy no later than the first anniversary after the purpose expires; civil penalty up to US$25,000 per violation, enforced by the Attorney General.",
+      "evidence_url": "https://texas.public.law/statutes/tex._bus._and_com._code_section_503.001"
+    },
+    {
+      "claim": "EU AI Act Art. 5(1)(f): emotion inference in workplace and education is prohibited from 2 Feb 2025, except for medical or safety reasons.",
+      "evidence_url": "https://artificialintelligenceact.eu/article/5/"
+    },
+    {
+      "claim": "GDPR Art. 9(1) covers 'biometric data for the purpose of uniquely identifying a natural person'; the Art. 9(2)(a) exception is explicit consent.",
+      "evidence_url": "https://gdpr-info.eu/art-9-gdpr/"
+    },
+    {
+      "claim": "openai-whisper downloads .pt files from openaipublic.azureedge.net (host still serving: HEAD tiny.en.pt returned 200) with a SHA-256 check; weights_only=True on torch >= 1.13.",
+      "evidence_url": "https://raw.githubusercontent.com/openai/whisper/main/whisper/__init__.py"
+    },
+    {
+      "claim": "WhisperX diarize.py defaults to pyannote/speaker-diarization-community-1; alignment.py calls nltk.download('punkt_tab').",
+      "evidence_url": "https://raw.githubusercontent.com/m-bain/whisperX/main/whisperx/diarize.py"
+    },
+    {
+      "claim": "Granite Speech README: weights are Apache 2.0 except granite-speech-5.0-470m-turboctc-nc, which is CC-BY-NC-SA-4.0 (matches rows 48-54).",
+      "evidence_url": "https://raw.githubusercontent.com/ibm-granite/granite-speech-models/main/README.md"
+    },
+    {
+      "claim": "FluidInference/speaker-diarization-coreml: license_name scoped-cc-by-4.0, base_model pyannote community-1; its legacy artefacts are conversions of segmentation-3.0 (MIT) and wespeaker-resnet34-LM (CC BY 4.0).",
+      "evidence_url": "https://huggingface.co/FluidInference/speaker-diarization-coreml"
+    },
+    {
+      "claim": "Gemma 4 E2B/E4B cards: apache-2.0; audio input on E2B, E4B and 12B.",
+      "evidence_url": "https://huggingface.co/google/gemma-4-E4B-it"
+    },
+    {
+      "claim": "Cohere Transcribe 2.0 is the stated successor to cohere-transcribe-03-2026; both are inventoried with Apache-2.0.",
+      "evidence_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0"
+    },
+    {
+      "claim": "Internal tallies reconcile with the CSVs:\n- 163 licence rows; 268 sources; 139 distinct HF repos;\n- verdicts 73/57/11/13/9; 25 runtime/library rows, all Cleared;\n- the licence-family table sums to 163;\n- code-licence IDs S-WS09-030 to 079 with 034/044/048 unused; 21 'Not Independently Verified' code licences;\n- no duplicate model ids and no dangling source ids."
+    }
+  ],
+  "notes": "Method:\n- HF Hub: the HF Hub API was queried for 100% of the 139 HF repos (not sampled), because the licence CSV has no confidence column. Exact id, sha, lastModified, gated, licence tag/name, base_model, file list and LFS sha256 (?blobs=true) were compared against WS09-sources.csv: 0 mismatches. The 139 model cards were also downloaded and grepped for lifecycle wording (deprecated, superseded, legacy, new_version).\n- GitHub: the 61 cited GitHub files were re-fetched via raw.githubusercontent.com (all HTTP 200, licence family as claimed).\n- Live checks (WebFetch, falling back to curl): provider terms, token docs, law texts and licence pages.\n- Tallies: recomputed from the CSVs.\n\nWhat failed or was unavailable:\n- The GitHub REST API and github.com HTML via curl failed (TLS error 35); WebFetch reached github.com.\n- Fireworks docs (503) and the pyannoteAI ToS (404) are still unreachable, which reproduces WS09's own stated gaps.\n- Together ToS returned 503 (WS09-ID-18).\n- The kotoba-tech/kotoba-whisper and ibm-granite/granite-speech-models repos exist, but no root LICENSE was found, so WS09's 'Not Independently Verified' code-licence status stands.\n\nLens notes:\n- WS09 makes almost no claims about native diarization, streaming, word timestamps or language counts. The few present (Nemotron-3-Diarization streaming and 8 speakers; Voxtral Realtime native streaming; Gemma 4 audio sizes) were confirmed.\n- Duplicate-like rows were checked: conversions such as onnx-community silero-vad, FluidInference Core ML and whisper.cpp; the pyannote wrapper of wespeaker-resnet34-LM; Cohere 03-2026 vs 2.0. They are justified by WS09's stated rule that format or licence differences get separate rows. The one true duplicate is WhisperKit / argmax-oss-swift (WS09-ID-09).\n- Categorisation inconsistency not raised as a finding: canary-qwen-2.5b (a SALM) is typed asr-weights while Nemotron-3.5-Transcribe (also a SALM) is audio-llm-weights. seamless-m4t-v2-large is a multitask translation model, but its HF pipeline tag is ASR, so 'asr-weights' is defensible.\n- Gemma 4 cards cap audio input at 30 s. This is not a WS09 claim but matters for meeting audio.\n\nNo workstream files were edited."
+}

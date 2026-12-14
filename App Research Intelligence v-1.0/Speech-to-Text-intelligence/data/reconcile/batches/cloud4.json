@@ -1,0 +1,90 @@
+{
+ "batch": "cloud4",
+ "kind": "cloud",
+ "items": [
+  {
+   "orphan_id": "meta/muse-voice-transcribe-1.0",
+   "klass": "cloud-api",
+   "vendor": "Meta",
+   "suggested_name": "Meta Muse Voice Transcribe 1.0",
+   "note": "Suggested id meta/muse-voice-transcribe-1.0. Documented at dev.meta.ai as one model on realtime WSS and REST endpoints, $0.18/h (WS01A audit)."
+  },
+  {
+   "orphan_id": "meta/muse-voice-transcribe",
+   "klass": "cloud-api",
+   "vendor": "Meta",
+   "suggested_name": "Meta Muse Voice Transcribe (version not stated)",
+   "note": "AssemblyAI run (2026-09/10). muse-voice-transcribe-1.0 is the only documented id, so probably the same model; merge once a record exists."
+  },
+  {
+   "orphan_id": "reson8/rumble-2-realtime",
+   "klass": "cloud-api",
+   "vendor": "Reson8",
+   "suggested_name": "Reson8 Rumble-2 Realtime",
+   "note": "AA and Coval hosted streaming API; not the open-weight catalog record reson8/rumble-2-flash (0.6B Qwen3-ASR fine-tune)."
+  },
+  {
+   "orphan_id": "reson8/resonant-1-realtime",
+   "klass": "cloud-api",
+   "vendor": "Reson8",
+   "suggested_name": "Reson8 Resonant-1 Realtime",
+   "note": "AA and Coval hosted streaming API."
+  },
+  {
+   "orphan_id": "reson8/resonant-1",
+   "klass": "cloud-api",
+   "vendor": "Reson8",
+   "suggested_name": "Reson8 Resonant-1",
+   "note": "AA batch entry (hostApiId=resonant-1)."
+  },
+  {
+   "orphan_id": "reson8/rumble-2",
+   "klass": "cloud-api",
+   "vendor": "Reson8",
+   "suggested_name": "Reson8 Rumble-2",
+   "note": "AA hostApiId=rumble-2 (release 2026-11-10), hosted batch API; relation to open reson8/rumble-2-flash not documented."
+  },
+  {
+   "orphan_id": "reson8/reson8",
+   "klass": "cloud-api",
+   "vendor": "Reson8",
+   "suggested_name": "Reson8 (model not stated)",
+   "note": "AssemblyAI realtime diarization run (2026-10), label 'Reson8 (caps at 4 speakers)'; model not named."
+  },
+  {
+   "orphan_id": "inworld/inworld-stt-1",
+   "klass": "cloud-api",
+   "vendor": "Inworld AI",
+   "suggested_name": "Inworld STT 1",
+   "note": "AA hostApiId=inworld/inworld-stt-1 (streaming and batch)."
+  },
+  {
+   "orphan_id": "inworld/inworld-stt-1.5",
+   "klass": "cloud-api",
+   "vendor": "Inworld AI",
+   "suggested_name": "Inworld STT 1.5",
+   "note": "Coval rows; newer version than inworld-stt-1."
+  },
+  {
+   "orphan_id": "soniox/stt-rt-v4",
+   "klass": "cloud-api",
+   "vendor": "Soniox",
+   "suggested_name": "Soniox stt-rt-v4",
+   "note": "AA and Pipecat. Soniox states v4 ids now alias to v5 (WS01A audit), so recent rows under this id may measure stt-rt-v5. Catalog has stt-rt-v6 only."
+  },
+  {
+   "orphan_id": "soniox/stt-rt-v5",
+   "klass": "cloud-api",
+   "vendor": "Soniox",
+   "suggested_name": "Soniox stt-rt-v5",
+   "note": "AA hostApiId=stt-rt-v5 (release 2026-06-16); deprecated, removal 2026-12-15 (WS01A audit). Flag: catalog soniox/stt-async-v5 (WS05) claims 'async + real-time' with an unverified real-time identifier; Soniox gives real-time its own id, so not aliased."
+  },
+  {
+   "orphan_id": "soniox/realtime",
+   "klass": "cloud-api",
+   "vendor": "Soniox",
+   "suggested_name": "Soniox real-time (version not stated)",
+   "note": "AssemblyAI streaming diarization run (2026-10); version not stated (stt-rt-v5 or stt-rt-v6)."
+  }
+ ]
+}

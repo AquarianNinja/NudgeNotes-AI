@@ -1,0 +1,14 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+assemblyai-batch-broadcast-news-clean-wer,coherelabs/cohere-transcribe-03-2026,True,4.3,4.3,10.0,10.0,1,B-WS03-3834,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3834
+assemblyai-batch-broadcast-news-clean-wer,mistralai/voxtral-mini-2602,True,4.3,4.3,10.0,9.1667,1,B-WS03-3856,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3856
+assemblyai-batch-broadcast-news-clean-wer,openai/gpt-4o-transcribe,True,4.4,4.3,9.7727,8.3333,1,B-WS03-3867,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3867
+assemblyai-batch-broadcast-news-clean-wer,assemblyai/universal-3-5-pro,True,4.5,4.3,9.5556,7.5,1,B-WS03-3823,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3823
+assemblyai-batch-broadcast-news-clean-wer,soniox/stt-async-v5,True,4.6,4.3,9.3478,6.6667,1,B-WS03-3889,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3889
+assemblyai-batch-broadcast-news-clean-wer,gladia/solaria-1,True,5.0,4.3,8.6,5.8333,1,B-WS03-3966,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3966
+assemblyai-batch-broadcast-news-clean-wer,speechmatics/enhanced,True,5.0,4.3,8.6,5.0,1,B-WS03-3878,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3878
+assemblyai-batch-broadcast-news-clean-wer,google/gemini-3.5-transcribe,True,5.1,4.3,8.4314,4.1667,1,B-WS03-3911,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3911
+assemblyai-batch-broadcast-news-clean-wer,assemblyai/assemblyai-stt-3-7,True,5.2,4.3,8.2692,3.3333,1,B-WS03-3845,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3845
+assemblyai-batch-broadcast-news-clean-wer,amazon/transcribe,True,5.3,4.3,8.1132,2.5,1,B-WS03-3922,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3922
+assemblyai-batch-broadcast-news-clean-wer,microsoft/azure-transcribe,True,6.1,4.3,7.0492,1.6667,1,B-WS03-3955,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3955
+assemblyai-batch-broadcast-news-clean-wer,elevenlabs/scribe_v2,True,6.5,4.3,6.6154,0.8333,1,B-WS03-3900,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3900
+assemblyai-batch-broadcast-news-clean-wer,nvidia/parakeet-tdt-0.6b-v3,True,9.7,4.3,4.433,0.0,1,B-WS03-3933,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3933

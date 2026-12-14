@@ -1,0 +1,896 @@
+{
+ "workstream": "WS01A",
+ "lens": "numerical claims and benchmark traceability",
+ "auditor": "WS10 (independent audit stage)",
+ "audit_date": "2026-12-13",
+ "status": "COMPLETE",
+ "planned_claims": [
+  {
+   "id": "C01",
+   "claim": "whisper-1, gpt-4o-transcribe, gpt-4o-mini-transcribe, gpt-4o-transcribe-diarize shut down 2027-02-26 (notice 2026-08-26)",
+   "source": "S-WS01A-004"
+  },
+  {
+   "id": "C02",
+   "claim": "gpt-4o-mini-transcribe-2025-03-20 shutdown 2027-01-20 (notice 2026-07-20)",
+   "source": "S-WS01A-004"
+  },
+  {
+   "id": "C03",
+   "claim": "gpt-transcribe $0.0045/min -> $0.27/h",
+   "source": "S-WS01A-006"
+  },
+  {
+   "id": "C04",
+   "claim": "gpt-live-transcribe and gpt-realtime-whisper $0.017/min -> $1.02/h",
+   "source": "S-WS01A-006"
+  },
+  {
+   "id": "C05",
+   "claim": "gpt-4o-transcribe / -diarize / whisper-1 $0.006/min ($0.36/h); gpt-4o-mini-transcribe $0.003/min ($0.18/h); token rates $2.50/$10 and $1.25/$5 per 1M",
+   "source": "S-WS01A-006"
+  },
+  {
+   "id": "C06",
+   "claim": "OpenAI +10% data-residency uplift for models released on/after 2026-03-05",
+   "source": "S-WS01A-006/010"
+  },
+  {
+   "id": "C07",
+   "claim": "OpenAI 25 MB per request; whisper-1 98 languages; prompt 224 tokens",
+   "source": "S-WS01A-001/017"
+  },
+  {
+   "id": "C08",
+   "claim": "gpt-4o-transcribe-diarize: up to 4 known-speaker references 2-10 s; chunking_strategy required >30 s",
+   "source": "S-WS01A-001/015/017"
+  },
+  {
+   "id": "C09",
+   "claim": "B-001/B-002: 2025-12-15 mini snapshot ~90% fewer hallucinations vs Whisper v2, ~70% fewer vs previous gpt-4o-transcribe",
+   "source": "S-WS01A-013"
+  },
+  {
+   "id": "C10",
+   "claim": "B-003/B-004: STT-3.7 cpWER 29.3% -> 24.0%, DER 14.7% -> 10.4%",
+   "source": "S-WS01A-033"
+  },
+  {
+   "id": "C11",
+   "claim": "B-005/B-006/B-007: STT-3.7-Realtime long-form 8.56%, short-form 3.22%, multilingual 30-language avg 11.72% (models.md)",
+   "source": "S-WS01A-033"
+  },
+  {
+   "id": "C12",
+   "claim": "B-008/B-009: STT-3.7-Realtime DER 11.67%, cpWER 24.25% on five meeting/call sets",
+   "source": "S-WS01A-033"
+  },
+  {
+   "id": "C13",
+   "claim": "B-010: Agent WER 4.53% on 12,460 calls vs previous 5.26%",
+   "source": "S-WS01A-033"
+  },
+  {
+   "id": "C14",
+   "claim": "B-011: Cekura end-of-speech-to-final 86 ms vs 172 ms; time to final 47 ms",
+   "source": "S-WS01A-033"
+  },
+  {
+   "id": "C15",
+   "claim": "B-012: short-form Agent 3.16%, Realtime 3.23%, Reson8 Rumble-2 3.67% next best",
+   "source": "S-WS01A-035"
+  },
+  {
+   "id": "C16",
+   "claim": "B-013/B-014: long-form Realtime 8.31%, Agent 8.35%, Meta Muse Voice Transcribe 7.37% best",
+   "source": "S-WS01A-035"
+  },
+  {
+   "id": "C17",
+   "claim": "B-015/B-023: code-switching Realtime 6.67%, Agent 7.49%, ElevenLabs Scribe v3 Live 8.32%",
+   "source": "S-WS01A-035"
+  },
+  {
+   "id": "C18",
+   "claim": "B-016: FLEURS 18 languages Agent 7.35%, Realtime 7.51%, Zoom Scribe (Live) 5.75% on 8 languages",
+   "source": "S-WS01A-035"
+  },
+  {
+   "id": "C19",
+   "claim": "B-017/B-018: noise mean of 3 conditions Agent 4.15%, Realtime 4.42%, Universal-3.6 Pro 5.26%, Soniox Realtime v6 6.02%",
+   "source": "S-WS01A-035"
+  },
+  {
+   "id": "C20",
+   "claim": "B-019: Pipecat/Daily pooled WER Agent 0.52%, Soniox 0.71%, Meta 0.73%, xAI 0.79%",
+   "source": "S-WS01A-035 (+ original Pipecat source)"
+  },
+  {
+   "id": "C21",
+   "claim": "B-020: NEER Realtime 11.33%, Agent 11.14%, Soniox 15.21% on 12,460 clips",
+   "source": "S-WS01A-035"
+  },
+  {
+   "id": "C22",
+   "claim": "Benchmarks page compares 31 realtime systems; data as of 2026-11-20; AssemblyAI with keyterms/context vs competitors default",
+   "source": "S-WS01A-035"
+  },
+  {
+   "id": "C23",
+   "claim": "AssemblyAI prices: STT-3.7 $0.21/h, diarization +$0.02/h, keyterms +$0.05/h; Realtime $0.30/h, streaming diarization +$0.12/h, Agent $0.45/h; Universal-2 $0.15/h, experimental diarization +$0.065/h; U-3.6 Pro $0.45/h; $50 credit",
+   "source": "S-WS01A-032"
+  },
+  {
+   "id": "C24",
+   "claim": "AssemblyAI limits: speaker cap 10 (2-10 min) / 30 (10+ min); 5 GB / 10 h; 2.2 GB upload; 1,000 keyterms; 32 languages; Universal-2 99 languages",
+   "source": "S-WS01A-031/033/037"
+  },
+  {
+   "id": "C25",
+   "claim": "AssemblyAI STT-3.7 / -Realtime released 2026-11-17",
+   "source": "S-WS01A-034"
+  },
+  {
+   "id": "C26",
+   "claim": "ElevenLabs B-021/B-022: Scribe v3 27% fewer word errors than v2 on FLEURS; v3 Live 44% lower semantic WER than v2 Realtime",
+   "source": "S-WS01A-056"
+  },
+  {
+   "id": "C27",
+   "claim": "ElevenLabs Scribe v3: 5 GB / 15 h, 32 speakers, 1,000 keyterms, 90+ languages; prices $0.20/h batch, $0.22/h realtime, keyterms +$0.05/h",
+   "source": "S-WS01A-056/058"
+  },
+  {
+   "id": "C28",
+   "claim": "Soniox: $0.10/h async, $0.12/h realtime; token prices $1.50/$3.50/$3.50 and $2.00/$4.00/$4.00 per 1M; ~30,000 audio tokens/h; v6 released 2026-11-03; v5 removal 2026-12-15; 60+ languages; 5 h",
+   "source": "S-WS01A-061/062"
+  },
+  {
+   "id": "C29",
+   "claim": "Gemini Transcribe 1: $1.25/1M audio ($0.0019/min) + $7.50/1M out ($0.0013/min) = $0.0032/min -> $0.19/h; 93 languages; 8 h; 15 min / 8 speakers with diarization; 1,000 terms",
+   "source": "S-WS01A-040/042"
+  },
+  {
+   "id": "C30",
+   "claim": "Gemini Transcribe Live 1: $2.50/1M ($0.0038/min) + $15/1M ($0.0026/min) = $0.0064/min -> $0.384/h; 88 languages; 10 min/session",
+   "source": "S-WS01A-042/044"
+  },
+  {
+   "id": "C31",
+   "claim": "Gemini 3.5 Transcribe: file $2.00/$12 per 1M -> $0.005/min -> $0.30/h; live $3.50/$21 -> $0.009/min -> $0.54/h; 1 h file, 30 min with diarization",
+   "source": "S-WS01A-042/045"
+  },
+  {
+   "id": "C32",
+   "claim": "Gemini audio 32 tokens/s (C5 contradiction); 9.5 h per prompt; 20 MB inline",
+   "source": "S-WS01A-043"
+  },
+  {
+   "id": "C33",
+   "claim": "Chirp 3: V2 standard $0.016/min -> $0.96/h; volume tiers $0.01/$0.008/$0.004; dynamic batch $0.003/min -> $0.18/h; GA 2025-10-13; batch ~1 h (20 min with word timestamps); 1,000 phrases",
+   "source": "S-WS01A-047/048/049"
+  },
+  {
+   "id": "C34",
+   "claim": "Azure Retail Prices eastus: real-time $1.00/h, batch $0.18/h, fast $0.36/h, custom RT $1.20/h, custom batch $0.225/h, custom fast $0.45/h, fast promo $0.10/h, MAI-Transcribe-2 $0.54/h",
+   "source": "S-WS01A-020"
+  },
+  {
+   "id": "C35",
+   "claim": "Azure limits: fast maxSpeakers 2-35; batch maxCount <36; 240 min with diarization; fast <500 MB / <5 h; batch 1 GB; F0 5 h/month",
+   "source": "S-WS01A-022/023/026/025"
+  },
+  {
+   "id": "C36",
+   "claim": "MAI-Transcribe-2 60 languages / 200 keywords; MAI-Transcribe-2.5 65 languages / 10,000 words / 100 h/day; 9 regions",
+   "source": "S-WS01A-021"
+  },
+  {
+   "id": "C37",
+   "claim": "AWS Price List us-east-1 (2026-11-21): batch $0.0001/s -> $0.36/h; streaming $0.0001667/s -> $0.60/h; sync $0.000116667/s -> $0.42/h; Call Analytics $0.0005/s",
+   "source": "S-WS01A-052"
+  },
+  {
+   "id": "C38",
+   "claim": "AWS limits: 30 max speakers (doc history 2024-05-10); 8 h / 2 GB; 25 concurrent streams; 250 concurrent jobs; 60 min/month free for 12 months",
+   "source": "S-WS01A-051/054/055"
+  },
+  {
+   "id": "C39",
+   "claim": "Cartesia: ~3 credits/s; Scale $38/1M -> ~$0.41/h; Pro $65/1M -> $0.70/h; Startup $45/1M; 20K free credits; Ink 2 2026-10-13; ink-preview 44 languages / 500 keyterms",
+   "source": "S-WS01A-065/067"
+  },
+  {
+   "id": "C40",
+   "claim": "Rev Reverb $0.20/h EN, $0.30/h foreign; 5 h free credit; 17 h max; Whisper Large $0.005/min",
+   "source": "S-WS01A-070/071"
+  },
+  {
+   "id": "C41",
+   "claim": "Voicegain $0.00020/s -> $0.72/h",
+   "source": "S-WS01A-075"
+  },
+  {
+   "id": "C42",
+   "claim": "Derived comparisons in report/JSON: 'Cheapest diarizing cloud model found ($0.19/h)' (gemini-transcribe-1), 'Lowest OpenAI list price ($0.27/h)', 'Cheapest hyperscaler batch ($0.18/h)', 'Most new releases are less than two months old', 'v3->v6 in 13 months'",
+   "source": "internal consistency vs collected prices/dates"
+  }
+ ],
+ "benchmark_rows_to_check": "all 23 rows B-WS01A-001..023 (fewer than 25 exist)",
+ "results": [
+  {
+   "id": "C01",
+   "verdict": "confirmed",
+   "evidence": "Deprecations table: whisper-1, gpt-4o-transcribe, gpt-4o-mini-transcribe(+2025-12-15), gpt-4o-transcribe-diarize: notice Aug 26, 2026; shutdown Feb 26, 2027",
+   "url": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "id": "C02",
+   "verdict": "confirmed",
+   "evidence": "gpt-4o-mini-transcribe-2025-03-20: notice Jul 20, 2026; shutdown Jan 20, 2027",
+   "url": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "id": "C03",
+   "verdict": "confirmed",
+   "evidence": "gpt-transcribe $0.0045 / minute (x60 = $0.27/h)",
+   "url": "https://developers.openai.com/api/docs/pricing"
+  },
+  {
+   "id": "C04",
+   "verdict": "confirmed",
+   "evidence": "gpt-live-transcribe and gpt-realtime-whisper $0.017 / minute (x60 = $1.02/h)",
+   "url": "https://developers.openai.com/api/docs/pricing"
+  },
+  {
+   "id": "C05",
+   "verdict": "confirmed",
+   "evidence": "gpt-4o-transcribe 2.5/10, $0.006/min; gpt-4o-mini-transcribe 1.25/5, $0.003/min; -diarize 2.5/10, $0.006/min; whisper-1 $0.006/min; all flagged deprecated",
+   "url": "https://developers.openai.com/api/docs/pricing"
+  },
+  {
+   "id": "C06",
+   "verdict": "confirmed",
+   "evidence": "'Regional processing (data residency) endpoints are charged a 10% uplift for models released on or after March 5, 2026.'",
+   "url": "https://developers.openai.com/api/docs/pricing"
+  },
+  {
+   "id": "C07",
+   "verdict": "confirmed",
+   "evidence": "'Files can be up to 25 MB'; 'Whisper supports 98 languages'; 'accepts prompts of up to 224 tokens'",
+   "url": "https://developers.openai.com/api/docs/guides/speech-to-text"
+  },
+  {
+   "id": "C08",
+   "verdict": "confirmed",
+   "evidence": "'For audio longer than 30 seconds, set chunking_strategy'; 'up to four short audio references'; 'reference clips between 2-10 seconds'",
+   "url": "https://developers.openai.com/api/docs/guides/speech-to-text"
+  },
+  {
+   "id": "C09",
+   "verdict": "confirmed",
+   "evidence": "'~90% fewer hallucinations compared to Whisper v2 and ~70% fewer compared to previous GPT-4o-transcribe models' (internal hallucination-with-noise eval)",
+   "url": "https://developers.openai.com/blog/updates-audio-models"
+  },
+  {
+   "id": "C10",
+   "verdict": "confirmed-with-caveat",
+   "evidence": "models.md (last updated 2026-11-25): 'cpWER 29.3% -> 24.0%, DER 14.7% -> 10.4%' vs Universal-3.5 Pro on 'AssemblyAI internal evaluation sets'. Benchmarks page pre-recorded section (public AMI/CallHome/DiPCo/NOTSOFAR, +VoxConverse/MSDWild for DER) gives STT-3.7 cpWER 24.2 / DER 12.1 (tied with U-3.5 Pro 12.2). Contradiction not recorded; previous model is named (U-3.5 Pro) but CSV says unnamed.",
+   "url": "https://www.assemblyai.com/llms/models.md ; https://www.assemblyai.com/benchmarks"
+  },
+  {
+   "id": "C11",
+   "verdict": "confirmed",
+   "evidence": "models.md: long-form English 8.56% (from 9.03%), short-form 3.22% (from 3.44%), 30-language average 11.72% (from 12.25%); also 'code switching across 5 pairs 7.35% (from 7.85%)' not recorded and conflicting with benchmarks page 6.67%",
+   "url": "https://www.assemblyai.com/llms/models.md"
+  },
+  {
+   "id": "C12",
+   "verdict": "confirmed-with-caveat",
+   "evidence": "models.md: 'five meeting and call sets (466 recordings, 83 hours)': DER 11.67% (vs 21.17% live, 14.96% revised); cpWER 24.25% (vs 35.31% live, 25.84% revised). Size disclosed; CSV says 'undisclosed'.",
+   "url": "https://www.assemblyai.com/llms/models.md"
+  },
+  {
+   "id": "C13",
+   "verdict": "confirmed",
+   "evidence": "'12,460-call English voice-agent benchmark ... Word error rate 14% lower (5.26% -> 4.53%)'. Benchmarks page ablation shows 4.53% is the word-boost-OFF (default) value of the same corpus; 4.15% (B-017) is word-boost ON.",
+   "url": "https://www.assemblyai.com/llms/models.md ; https://www.assemblyai.com/benchmarks"
+  },
+  {
+   "id": "C14",
+   "verdict": "refuted (attribution)",
+   "evidence": "models.md: 'Final transcript 86 ms after speech ends (vs 172 ms)' is in AssemblyAI's own 12,460-call benchmark list; separate bullet 'Cekura public benchmark (November 16, 2026): ... time to final 47 ms (was 91 ms)'. Cekura table on benchmarks page shows Universal 3.6 Pro final text median 91 ms.",
+   "url": "https://www.assemblyai.com/llms/models.md ; https://www.assemblyai.com/benchmarks"
+  },
+  {
+   "id": "C15",
+   "verdict": "confirmed (values); condition wrong",
+   "evidence": "Table 11: Agent 3.16%, Realtime 3.23%, Reson8 Rumble-2 3.67% (Mean 3 sets: Common Voice, LibriSpeech clean, LibriSpeech other). Page: keyterms only in s2 voice-agent tables; 'every other result run at default settings'.",
+   "url": "https://www.assemblyai.com/benchmarks"
+  },
+  {
+   "id": "C16",
+   "verdict": "confirmed",
+   "evidence": "Table 13 long-form (TED-LIUM, Rev16, CALLHOME per channel + recorded team meetings): Meta Muse 7.37% (1st), STT-3.7-Realtime 8.31% (=4 tie tier), Agent 8.35%",
+   "url": "https://www.assemblyai.com/benchmarks"
+  },
+  {
+   "id": "C17",
+   "verdict": "confirmed",
+   "evidence": "Table 18: Realtime 6.67%, U-3.6 Pro 7.20%, Agent 7.49%, ElevenLabs Scribe v3 Live 8.32% (5 pairs, built from read speech); Miami 10h: Soniox v6 22.04% vs STT-3.7-RT 24.50%",
+   "url": "https://www.assemblyai.com/benchmarks"
+  },
+  {
+   "id": "C18",
+   "verdict": "confirmed",
+   "evidence": "Overview: Agent 7.35% over 18 lang (=4th of 21), Realtime 7.51%, Zoom Scribe (Live) 5.75% over 8 lang",
+   "url": "https://www.assemblyai.com/benchmarks"
+  },
+  {
+   "id": "C19",
+   "verdict": "confirmed (values); caveat missing",
+   "evidence": "Table 3 WER by noise condition: Agent 4.15%, Realtime 4.42%, U-3.6 Pro Realtime 5.26%, Soniox Realtime v6 6.02%; AssemblyAI rows marked dagger = keyterms from reference transcript (+ context for Realtime); others default",
+   "url": "https://www.assemblyai.com/benchmarks"
+  },
+  {
+   "id": "C20",
+   "verdict": "outdated",
+   "evidence": "AssemblyAI page (read 2026-11-20) reproduces 0.52/0.71/0.73/0.79. Primary README (re-baselined 2026-11-26; Gemini Transcribe Live 1 added 2026-12-10): AssemblyAI agent 0.60%, Soniox stt-rt-v6 0.73%, Meta 0.74%, xAI 0.58%, Gemini Transcribe Live 1 0.35%, Zoom scribe-en-pro 0.43%. Metric = LLM-judged semantic pooled WER (Claude Sonnet 5.5).",
+   "url": "https://raw.githubusercontent.com/pipecat-ai/stt-benchmark/main/README.md ; https://api.github.com/repos/pipecat-ai/stt-benchmark/commits?path=README.md"
+  },
+  {
+   "id": "C21",
+   "verdict": "confirmed (values); caveat missing",
+   "evidence": "Position table: Agent NEER 11.14%, Realtime 11.33%, Soniox Realtime v6 15.21% (=1st of 26); caller corpus 12,460 clips; keyterms from reference transcript for AssemblyAI only; Agent default-settings NEER 13.16% (word boost OFF)",
+   "url": "https://www.assemblyai.com/benchmarks"
+  },
+  {
+   "id": "C22",
+   "verdict": "confirmed-with-caveat",
+   "evidence": "'Data as of 2026-11-20 - 31 systems'. But keyterms/context apply only to s2 voice-agent tables (Medical Mode in s3); every other result default settings. Report generalises to whole page.",
+   "url": "https://www.assemblyai.com/benchmarks"
+  },
+  {
+   "id": "C23",
+   "verdict": "confirmed",
+   "evidence": "STT-3.7 $0.21/hr; Realtime $0.30/hr; Agent $0.45/hr; U-3.6 Pro $0.45/hr; Universal-2 $0.15/hr; diarization async std +$0.02, experimental +$0.065, streaming +$0.12; keyterms async +$0.05 (included for streaming); Voice Focus +$0.10; Medical +$0.15; $50 credits; free 5 / PAYG 100 new streams/min",
+   "url": "https://www.assemblyai.com/llms/pricing.md"
+  },
+  {
+   "id": "C24",
+   "verdict": "confirmed",
+   "evidence": "Speaker limits 0-2 min no limit / 2-10 min 10 / 10+ min 30; STT-3.7 32 languages, 1,000 keyterms (<=6 words); Universal-2 99 languages, 200 keyterms; streaming 100 keyterms (50 chars), 400-char prompt",
+   "url": "https://www.assemblyai.com/llms/models.md"
+  },
+  {
+   "id": "C25",
+   "verdict": "confirmed",
+   "evidence": "'Launched: November 17, 2026' for STT-3.7, -Realtime, -Realtime-Agent",
+   "url": "https://www.assemblyai.com/llms/models.md"
+  },
+  {
+   "id": "C26",
+   "verdict": "confirmed-with-caveat",
+   "evidence": "Docs: '27% fewer word errors than Scribe v2 on FLEURS'; '44% lower semantic WER than Scribe v2 Realtime on FLEURS'. API pricing page says '43% fewer errors than v2 Realtime' (unrecorded inconsistency).",
+   "url": "https://elevenlabs.io/docs/capabilities/speech-to-text ; https://elevenlabs.io/pricing/api"
+  },
+  {
+   "id": "C27",
+   "verdict": "confirmed",
+   "evidence": "90+ languages; diarization up to 32 speakers; 1,000 keyterms x 50 chars (batch), 100 keyterms / 1,000 chars (realtime); keyterm library 10,000; 5 GB; 15 h. Pricing: Scribe v3/v2 $0.20/h; v3 Live / v2 Realtime $0.22/h; keyterms $0.050/h; transcript editing $0.066/h. Changelog: scribe_v1 served by scribe_v3 (2026-11-30 entry); Scribe v3 launch entry under 2026-11-09 heading.",
+   "url": "https://elevenlabs.io/docs/capabilities/speech-to-text ; https://elevenlabs.io/pricing/api ; https://elevenlabs.io/docs/changelog"
+  },
+  {
+   "id": "C28",
+   "verdict": "confirmed",
+   "evidence": "Pricing: ~$0.10/h async, $0.12/h real-time; $1.50/$3.50/$3.50 and $2.00/$4.00/$4.00 per 1M; '1 hour of audio is ~30,000 input audio tokens', '1 hour of speech is ~15,000 output text tokens' (30k x 1.5 + 15k x 3.5 = $0.0975/h; 30k x 2 + 15k x 4 = $0.12/h). Models: v6 Nov 3, 2026; v5 removed Dec 15, 2026; v4 Jun 30, 2026; v3 Feb 28, 2026; v3 released Oct 21, 2025 (v3->v6 = 12.4 months); 60+ languages; 5 h.",
+   "url": "https://soniox.com/pricing ; https://docs.soniox.com/stt/models"
+  },
+  {
+   "id": "C29",
+   "verdict": "confirmed",
+   "evidence": "8 h; 93 languages; diarization up to 8 speakers on recordings up to 15 min; 1,000 terms; $1.25 or $0.0019/min audio, $7.50 or $0.0013/min text; footnote: 'based on 25 audio tokens per second ... 175 text tokens per minute ... approximately $0.0032 per min ($0.19 per hour)'",
+   "url": "https://aistudio.google.com/docs/models/gemini-transcribe-1"
+  },
+  {
+   "id": "C30",
+   "verdict": "confirmed",
+   "evidence": "88 languages; 10 minutes per session; 1,000 terms; $2.50 or $0.0038/min + $15.00 or $0.0026/min; '$0.0064 per min ($0.38 per hour)'",
+   "url": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1"
+  },
+  {
+   "id": "C31",
+   "verdict": "confirmed",
+   "evidence": "File $2.00/$0.003 + $12.00/$0.002 -> ~$0.005/min; Live $3.50/$0.005 + $21.00/$0.004 -> ~$0.009/min; 1 h (30 min with diarization or timestamps); 8 speakers, 3+ experimental; 85+ languages. Output price 'including thinking tokens'.",
+   "url": "https://aistudio.google.com/docs/models/gemini-3.5-transcribe"
+  },
+  {
+   "id": "C32",
+   "verdict": "confirmed",
+   "evidence": "'32 tokens per second of audio (1 minute = 1,920 tokens)'; '9.5 hours of audio per prompt'; inline max request 20 MB. Model pages state transcribe models are estimated at 25 audio tokens/s, which fully explains C5.",
+   "url": "https://aistudio.google.com/docs/audio"
+  },
+  {
+   "id": "C33",
+   "verdict": "confirmed",
+   "evidence": "V2 Standard $0.016/min (0-500k), $0.01, $0.008, $0.004 (2M+); Dynamic Batch Standard $0.003/min; 'chirp (Speech-to-Text V2 only)' in Standard group. Chirp 3: BatchRecognize '1 minute to 1 hour in general, but up to 20 minutes with word-level timestamp'; up to 1,000 phrases. Release notes: GA October 13, 2025; public preview Aug 29, 2025 ('more than 85+').",
+   "url": "https://cloud.google.com/speech-to-text/pricing ; https://docs.cloud.google.com/speech-to-text/v2/docs/chirp_3-model ; https://docs.cloud.google.com/speech-to-text/docs/release-notes"
+  },
+  {
+   "id": "C34",
+   "verdict": "confirmed (plus missed meter)",
+   "evidence": "eastus: S1 Speech To Text $1.0/h; S1 Speech to Text Batch $0.18/h; Fast Transcription $0.36/h; Fast Transcription Promo $0.1/h (eff 2026-09-01); S1 Custom STT $1.2/h; Custom Batch $0.225/h; Custom Fast $0.45/h; S1 Conversation Transcription $1.2/h; 2K commitment overage $0.8/h; MAI-Transcribe-2 AzSp Audio $0.54/h (eff 2026-10-01); Emb STT $1.0/h. ALSO: 'S1 Speech to Text Enhanced Feature Audio' $0.30/h (pricing page: 'Enhanced add-on features: Continuous Language identification, Diarization ... Real-time: per hour per feature') - reported by WS01A as 'rate not visible'.",
+   "url": "https://prices.azure.com/api/retail/prices?currencyCode=USD&$filter=armRegionName eq 'eastus' and productName eq 'Azure Speech' ; https://azure.microsoft.com/en-us/pricing/details/speech/"
+  },
+  {
+   "id": "C35",
+   "verdict": "confirmed-with-caveat",
+   "evidence": "Quotas: fast <500 MB, <5 h; real-time diarization 240 min per session; batch 1 GB, 1,000 files/request, 240 min per file with diarization; fast+batch 600 RPM. Fast doc: maxSpeakers 2-35. Batch doc: maxCount <36, 240 min. F0: 5 audio hours free per month. No 240-min diarization cap documented for FAST transcription (report says 'Azure batch and fast: 240 min').",
+   "url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-services-quotas-and-limits ; https://learn.microsoft.com/en-us/azure/ai-services/speech-service/fast-transcription-create ; https://learn.microsoft.com/en-us/azure/ai-services/speech-service/batch-transcription-create"
+  },
+  {
+   "id": "C36",
+   "verdict": "confirmed",
+   "evidence": "MAI-Transcribe-2 60 languages, up to 200 keywords; MAI-Transcribe-2.5 65 languages, up to 10,000 words; 2.5 extra limits 600 RPM and 100 hours/day. Page last updated 2026-12-03; no release date for 2.5 found (release notes mention only MAI-Transcribe-1 public preview, March 2026).",
+   "url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/mai-transcribe ; https://learn.microsoft.com/en-us/azure/ai-services/speech-service/releasenotes"
+  },
+  {
+   "id": "C37",
+   "verdict": "confirmed",
+   "evidence": "publicationDate 2026-11-21; TranscribeAudio $0.0001/s (0-Inf); StreamingAudio $0.0001667/s; SyncTranscribeAudio $0.000116667/s; CallAnalytics $0.0005/s tiered to $0.00019/s; CLM $0.0001/s tier 1; Redaction $0.00004/s",
+   "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/transcribe/current/us-east-1/index.json"
+  },
+  {
+   "id": "C38",
+   "verdict": "confirmed",
+   "evidence": "28,800 s; 2 Gigabytes; 25 concurrent streams; 250 concurrent jobs; doc history 'Update Max Speakers in diarization to be 30 instead of 10' (May 10, 2024); free tier 60 minutes/month for 12 months; example rates $0.006/min batch, $0.01/min streaming",
+   "url": "https://docs.aws.amazon.com/general/latest/gr/transcribe.html ; https://docs.aws.amazon.com/transcribe/latest/dg/doc-history.html ; https://aws.amazon.com/transcribe/pricing/"
+  },
+  {
+   "id": "C39",
+   "verdict": "confirmed",
+   "evidence": "'Ink speech-to-text: 3 credits per second of audio, or $0.40 per hour on the Scale plan'; overages Pro $65, Startup $45, Scale $38 per 1M credits (10,800 credits/h -> $0.70/$0.49/$0.41); Free 20,000 credits (~1h 51m). ink-2 October 13, 2026 (en, fr, hi, ja, es); ink-preview November 17, 2026, 44 languages, up to 500 keyterms / 5,000 chars.",
+   "url": "https://cartesia.ai/pricing ; https://docs.cartesia.ai/build-with-cartesia/stt-models"
+  },
+  {
+   "id": "C40",
+   "verdict": "confirmed",
+   "evidence": "Reverb $0.20/h English; foreign $0.30/h; Whisper Large $0.005/min; human $1.99/min; 15 s minimum; free credits = 5 h; max 17 hours; multipart 2 GB (concurrency 5); source_config 5 TB",
+   "url": "https://www.rev.ai/pricing ; https://docs.rev.ai/api/asynchronous/"
+  },
+  {
+   "id": "C41",
+   "verdict": "confirmed",
+   "evidence": "'Cloud $0.00020 / sec ... 6-second minimum per request'; $50 credit. Page also states 'Voicegain-Whisper: Hosted Whisper-Large-V3' and Omega '6 languages'.",
+   "url": "https://www.voicegain.ai/pricing"
+  },
+  {
+   "id": "C43",
+   "verdict": "confirmed",
+   "evidence": "OpenAI rate limits: gpt-transcribe Build 5,000 RPM/2,000,000 TPM, Launch 10,000/10,000,000, Grow 30,000/150,000,000; gpt-live-transcribe 2,000/210,000, 10,000/600,000, 10,000/780,000; gpt-realtime-whisper 350/1,000/1,300 audio-min per min; diarize 5,000/100,000, 10,000/2,000,000, 10,000/6,000,000; whisper-1 Free 3 RPM/200 RPD, 2,500/7,500/10,000 RPM",
+   "url": "https://developers.openai.com/api/docs/models/gpt-transcribe (and sibling model pages)"
+  },
+  {
+   "id": "C44",
+   "verdict": "confirmed",
+   "evidence": "Changelog: 'Jul 28 Feature gpt-transcribe gpt-live-transcribe ... Released GPT-Transcribe'; 'May 7 Feature ... gpt-realtime-whisper'; 'Aug 26 Update ... Announced the deprecation of whisper-1, gpt-4o-transcribe, gpt-4o-mini-transcribe, and gpt-4o-transcribe-diarize'",
+   "url": "https://developers.openai.com/api/docs/changelog"
+  },
+  {
+   "id": "C45",
+   "verdict": "refuted",
+   "evidence": "2025-03-20 launch post embeds per-language FLEURS WER as Vega-Lite data (not image-only). Chart 1 (33 languages) vs whisper-large-v2/v3; chart 2 'Word Error Rate Comparison on FLEURS Across Leading Models' (15 languages) vs gemini-2.0-flash, scribe-v1, 'nova-2 & nova-3'. EN: gpt-4o-transcribe 2.46%, mini 2.86%, whisper-v2 3.96%, v3 4.07%, gemini-2.0-flash 3.65%, scribe-v1 3.95%, nova 5.08%.",
+   "url": "https://openai.com/index/introducing-our-next-generation-audio-models/"
+  },
+  {
+   "id": "C46",
+   "verdict": "confirmed",
+   "evidence": "AssemblyAI security: uploads deleted within 24-48 h, transcripts after 30 days, TTL as low as one hour; API overview: streaming ~150 ms p50; Sync up to 20 minutes; FAQ: 5GB / 10 hours on /v2/transcript, 2.2GB on /v2/upload; changelog Nov 3, 2026: new diarization model serves all pre-recorded traffic (every model)",
+   "url": "https://www.assemblyai.com/security ; https://www.assemblyai.com/docs/api-reference/overview ; https://www.assemblyai.com/changelog"
+  },
+  {
+   "id": "C42",
+   "verdict": "partly refuted",
+   "evidence": "Internal consistency vs WS01A's own (reconfirmed) prices: 'Cheapest diarizing cloud model found ($0.19/h)' refuted (Soniox async $0.10 bundled, Soniox RT $0.12 bundled, Universal-2 $0.17 with diarization, Azure batch $0.18 incl., Chirp 3 dynamic batch $0.18); 'Lowest OpenAI list price ($0.27/h)' needs 'non-deprecated' (mini $0.18 until 2027-02-26); 'Cheapest hyperscaler batch ($0.18/h)' is a tie with Google dynamic batch; 'v3->v6 in 13 months' = Oct 21 2025 -> Nov 3 2026 (12.4 months, 13 calendar months) acceptable; record counts (37; 35/1/1 categories; 10 low; 32 non-deprecated, 22 med/high; 23 rows; 77 sources) all confirmed.",
+   "url": "(internal) + sources above"
+  },
+  {
+   "id": "C47",
+   "verdict": "confirmed",
+   "evidence": "AWS custom vocabulary size 51,200 bytes (adjustable), phrase <=256 chars",
+   "url": "https://docs.aws.amazon.com/general/latest/gr/transcribe.html"
+  }
+ ],
+ "url_log": [
+  "https://developers.openai.com/api/docs/pricing",
+  "https://developers.openai.com/api/docs/deprecations",
+  "https://developers.openai.com/api/docs/changelog",
+  "https://developers.openai.com/blog/updates-audio-models",
+  "https://developers.openai.com/api/docs/guides/speech-to-text",
+  "https://developers.openai.com/api/docs/models/gpt-transcribe",
+  "https://developers.openai.com/api/docs/models/gpt-live-transcribe",
+  "https://developers.openai.com/api/docs/models/gpt-realtime-whisper",
+  "https://developers.openai.com/api/docs/models/gpt-4o-transcribe-diarize",
+  "https://developers.openai.com/api/docs/models/whisper-1",
+  "https://openai.com/index/introducing-our-next-generation-audio-models/",
+  "https://www.assemblyai.com/llms/models.md",
+  "https://www.assemblyai.com/llms/pricing.md",
+  "https://www.assemblyai.com/benchmarks",
+  "https://www.assemblyai.com/changelog",
+  "https://www.assemblyai.com/security",
+  "https://www.assemblyai.com/docs/api-reference/overview",
+  "https://assemblyai.com/docs/faq/are-there-any-limits-on-file-size-or-file-duration-for-files-submitted-to-the-api.md",
+  "https://raw.githubusercontent.com/pipecat-ai/stt-benchmark/main/README.md",
+  "https://api.github.com/repos/pipecat-ai/stt-benchmark/commits?path=README.md&per_page=8",
+  "https://elevenlabs.io/docs/capabilities/speech-to-text",
+  "https://elevenlabs.io/docs/models",
+  "https://elevenlabs.io/pricing/api",
+  "https://elevenlabs.io/docs/changelog",
+  "https://docs.soniox.com/stt/models",
+  "https://soniox.com/pricing",
+  "https://aistudio.google.com/docs/models/gemini-transcribe-1",
+  "https://aistudio.google.com/docs/models/gemini-transcribe-live-1",
+  "https://aistudio.google.com/docs/models/gemini-3.5-transcribe",
+  "https://aistudio.google.com/docs/pricing",
+  "https://aistudio.google.com/docs/audio",
+  "https://cloud.google.com/speech-to-text/pricing",
+  "https://docs.cloud.google.com/speech-to-text/v2/docs/chirp_3-model",
+  "https://docs.cloud.google.com/speech-to-text/docs/release-notes",
+  "https://prices.azure.com/api/retail/prices?currencyCode=USD&$filter=armRegionName eq 'eastus' and productName eq 'Azure Speech'",
+  "https://prices.azure.com/api/retail/prices?currencyCode=USD&$filter=armRegionName eq 'eastus' and productName eq 'MAI Models'",
+  "https://azure.microsoft.com/en-us/pricing/details/speech/",
+  "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-services-quotas-and-limits",
+  "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/fast-transcription-create",
+  "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/batch-transcription-create",
+  "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/mai-transcribe",
+  "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/releasenotes",
+  "https://learn.microsoft.com/en-us/rest/api/speechtotext/transcriptions/transcribe?view=rest-speechtotext-2025-10-15",
+  "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/transcribe/current/us-east-1/index.json",
+  "https://docs.aws.amazon.com/general/latest/gr/transcribe.html",
+  "https://docs.aws.amazon.com/transcribe/latest/dg/doc-history.html",
+  "https://aws.amazon.com/transcribe/pricing/",
+  "https://cartesia.ai/pricing",
+  "https://docs.cartesia.ai/build-with-cartesia/stt-models",
+  "https://www.rev.ai/pricing",
+  "https://docs.rev.ai/api/asynchronous/",
+  "https://www.voicegain.ai/pricing",
+  "https://www.ibm.com/products/speech-to-text/pricing"
+ ],
+ "benchmark_row_checks": {
+  "B-WS01A-001": "value present (~90% vs Whisper v2); OK",
+  "B-WS01A-002": "value present (~70% vs previous gpt-4o-transcribe); OK",
+  "B-WS01A-003": "value present; previous model IS named (Universal-3.5 Pro); dataset 'internal evaluation sets' not stated as meeting/call; gain from new diarizer serving all models (F05)",
+  "B-WS01A-004": "value present; same caveats; public-corpora DER 12.1 (tie with predecessor) unrecorded (F05)",
+  "B-WS01A-005": "value present (8.56, from 9.03); OK (C1 retained)",
+  "B-WS01A-006": "value present (3.22, from 3.44); OK",
+  "B-WS01A-007": "value present (11.72, from 12.25; 30 languages); OK",
+  "B-WS01A-008": "value present (11.67 vs 21.17 live / 14.96 revised); subset disclosed as 466 recordings / 83 h (F08)",
+  "B-WS01A-009": "value present (24.25 vs 35.31 / 25.84); subset 466 recordings / 83 h (F08)",
+  "B-WS01A-010": "value present (4.53 from 5.26; 12,460 calls); = default-settings value of the B-017 corpus (F03)",
+  "B-WS01A-011": "value present but evaluator/dataset WRONG: 86 ms is AssemblyAI's own benchmark; Cekura = 47 ms (was 91 ms) (F01)",
+  "B-WS01A-012": "value present (3.16; 3.23; Rumble-2 3.67); condition WRONG - short-form ran at default settings for all (F04); subset = CV + LibriSpeech clean/other (F08)",
+  "B-WS01A-013": "value present (8.31; Agent 8.35; Meta 7.37); subset TED-LIUM/Rev16/CALLHOME + team meetings (F08)",
+  "B-WS01A-014": "value present (7.37, rank 1); OK (identity caveat retained)",
+  "B-WS01A-015": "value present (6.67; Agent 7.49; ElevenLabs 8.32); models.md gives 7.35 (unrecorded conflict); synthetic read-speech set; Miami natural set Soniox v6 lower (F07)",
+  "B-WS01A-016": "value present (7.35 over 18; 7.51; Zoom 5.75 over 8); OK, non-comparability already noted",
+  "B-WS01A-017": "value present (4.15; 4.42; 5.26; 6.02); AssemblyAI used reference-derived keyterms - caveat missing (F03)",
+  "B-WS01A-018": "value present (6.02); comparator caveat missing (F03)",
+  "B-WS01A-019": "values present at cited secondary source but OUTDATED vs primary README (0.60/0.73/0.74/0.58; Gemini Transcribe Live 1 0.35 best); metric is LLM-judged semantic WER (F02)",
+  "B-WS01A-020": "value present (11.33; Agent 11.14; Soniox 15.21; 12,460 clips); keyterm caveat missing; Agent default NEER 13.16 (F03)",
+  "B-WS01A-021": "value present (27% fewer word errors vs v2 on FLEURS); OK",
+  "B-WS01A-022": "value present (44% semantic WER); pricing page says 43% (F15)",
+  "B-WS01A-023": "value present (8.32); OK"
+ },
+ "findings": [
+  {
+   "finding_id": "WS01A-NUM-F01",
+   "severity": "important",
+   "location": "data/partials/WS01A-benchmarks.csv B-WS01A-011 (dataset, evaluator, notes)",
+   "claim": "Cekura latency benchmark: end-of-speech-to-final 86 ms (vs 172 ms previous); evaluator 'Cekura (as reported by AssemblyAI)'",
+   "issue_type": "incorrect",
+   "verdict": "corrected",
+   "evidence": "AssemblyAI models.md lists 'Final transcript 86 ms after speech ends (vs 172 ms)' under AssemblyAI's OWN 12,460-call English voice-agent benchmark vs Universal-3.6 Pro Realtime. The Cekura result is a separate bullet: 'Cekura public benchmark (November 16, 2026): ... time to final 47 ms (was 91 ms)'. Benchmarks page Table 24 (Cekura) shows Universal 3.6 Pro final-text median 91 ms. The row makes a vendor-run number look third-party measured.",
+   "evidence_url": "https://www.assemblyai.com/llms/models.md",
+   "proposed_correction": "Split into two rows: (a) dataset 'AssemblyAI 12,460-call English voice-agent benchmark', evaluator 'AssemblyAI (vendor)', latency_final_ms 86 (prev 172), tier C; (b) dataset 'Cekura Converse-STT (median over 206 streamed real-call turns)', evaluator 'Cekura (reported by AssemblyAI, 2026-11-16)', latency_final_ms 47 (prev Universal-3.6 Pro 91), tier D unless re-read at benchmarks.cekura.ai."
+  },
+  {
+   "finding_id": "WS01A-NUM-F02",
+   "severity": "important",
+   "location": "data/partials/WS01A-benchmarks.csv B-WS01A-019; models.json soniox/stt-rt-v6 notes; report 3.5 'Independent evidence'",
+   "claim": "Pipecat/Daily pooled WER: AssemblyAI STT-3.7-Realtime-Agent 0.52%, Soniox stt-rt-v6 0.71%, Meta muse-voice-transcribe-1.0 0.73%, xAI grok-voice-transcribe-2.0 0.79%; metric 'WER'",
+   "issue_type": "outdated",
+   "verdict": "corrected",
+   "evidence": "Values match AssemblyAI's reproduction (read 2026-11-20; AssemblyAI row 'supplied ahead of publication'; older table mixed judges and locations). The primary README was re-baselined on 2026-11-26 (all rows measured 23-26 Nov 2026 from AWS us-west-2) and Gemini Transcribe Live 1 was added 2026-12-10, both before WS01A's research window. Current pooled semantic WER: Gemini Transcribe Live 1 0.35%, zoom-scribe-en-pro 0.43%, zoom-scribe-en 0.48%, xAI grok-voice-transcribe-2.0 0.58%, assemblyai-stt-3-7-realtime-agent 0.60% (TTFS median 289 ms), universal-3-6-pro 0.62%, Cartesia ink-2 0.72%, Soniox stt-rt-v6 0.73%, Meta 0.74%. The metric is Semantic WER judged by Claude Sonnet 5.5 (not standard WER), and the README says differences under ~0.25 pp are inside the 95% CI. The CSV ordering (AssemblyAI ahead of Soniox, Meta and xAI) no longer holds: xAI now leads AssemblyAI, and Gemini/Zoom lead both.",
+   "evidence_url": "https://raw.githubusercontent.com/pipecat-ai/stt-benchmark/main/README.md",
+   "proposed_correction": "Replace B-019 with the primary README snapshot 2026-11 (accessed 2026-12-13) under a new source id; metric 'semantic_WER_pooled (LLM judge Claude Sonnet 5.5)'; evaluator Pipecat/Daily; re-tier per programme policy (open code + open data + third-party run, so A/B rather than D); add a CI note (<0.25 pp not separable). Optionally add rows for Gemini Transcribe Live 1, Cartesia ink-2, ElevenLabs scribe_v2_realtime, OpenAI gpt-realtime-whisper, Deepgram nova-3-general, AWS and Azure. Update the stt-rt-v6 note (0.73%, not 0.71%). Commit history: https://api.github.com/repos/pipecat-ai/stt-benchmark/commits?path=README.md"
+  },
+  {
+   "finding_id": "WS01A-NUM-F03",
+   "severity": "important",
+   "location": "data/partials/WS01A-benchmarks.csv B-WS01A-017, B-WS01A-018, B-WS01A-020 (condition) and B-WS01A-010 (relationship); report 3.5 AssemblyAI bullets",
+   "claim": "Noise-condition WER: Agent 4.15% / Realtime 4.42% vs Soniox Realtime v6 6.02%; NEER: Agent 11.14% / Realtime 11.33% vs Soniox 15.21% (condition recorded only as 'streaming')",
+   "issue_type": "misleading-comparison",
+   "verdict": "confirmed-with-caveat",
+   "evidence": "The values are on the page, but section 2 note says AssemblyAI-STT-3.7-Realtime-Agent 'uses keyterms (word boost): each call passes a list of up to 50 words made of that call's expected entities ... taken from the reference transcript'. Realtime also gets agent context and a topic prompt. 'Other systems, Universal-3.6 Pro Realtime included, run at default settings.' Figure 4 ablation tooltips: Agent with word boost OFF has WER 4.53% and NEER 13.16%; with word boost ON, WER 4.15% and NEER 11.14%. So B-010 (4.53%, models.md) and B-017 (4.15%) are the same model on the same 12,460-clip caller corpus, differing only by keyterms taken from the reference. The CSV does not record this root cause. Like-for-like vs Soniox v6: WER 4.53 vs 6.02 and NEER 13.16 vs 15.21.",
+   "evidence_url": "https://www.assemblyai.com/benchmarks",
+   "proposed_correction": "Add to B-017/B-020 condition: 'AssemblyAI with per-call keyterms (<=50 words taken from the reference transcript) [+ agent context and topic prompt for Realtime]; competitors default'. Add default-settings rows for the Agent (WER 4.53%, NEER 13.16%) and mark them as the comparable figures. Annotate B-010 as the default-settings value of the same corpus. Log this as a contradiction with root cause in report section 4."
+  },
+  {
+   "finding_id": "WS01A-NUM-F04",
+   "severity": "minor",
+   "location": "data/partials/WS01A-benchmarks.csv B-WS01A-012 (condition); report 3.5 ('AssemblyAI ran its own models with keyterms and context enabled and competitors at defaults'); sources.csv S-WS01A-035 notes",
+   "claim": "English short-form WER 3.16% measured with 'AssemblyAI with keyterms+context; competitors default'; the report applies the keyterm caveat to the whole benchmarks page",
+   "issue_type": "incorrect",
+   "verdict": "refuted",
+   "evidence": "Methodology: keyterms are used only 'On the voice-agent results (section 2)', with Medical Mode in section 3; 'Other systems (Universal-3.6 Pro Realtime included) and every other result run at default settings.' Caveats box: 'use keyterms in section 2 ... and Medical Mode in section 3'. Table 11 (short-form: Common Voice, LibriSpeech clean, LibriSpeech other) has no dagger on the AssemblyAI rows.",
+   "evidence_url": "https://www.assemblyai.com/benchmarks",
+   "proposed_correction": "Set B-012 condition to 'streaming; all systems at default settings'. In report 3.5 and S-WS01A-035, limit the keyterm/context caveat to the voice-agent tables (NEER, noise WER, background speech, partials, end-of-turn) and the Medical Mode caveat to the medical tables. The English, FLEURS, code-switching and diarization tables are default vs default (still vendor-run, Tier C)."
+  },
+  {
+   "finding_id": "WS01A-NUM-F05",
+   "severity": "important",
+   "location": "report 3.5 ('STT-3.7 batch cpWER 24.0% / DER 10.4%'); data/partials/WS01A-benchmarks.csv B-WS01A-003/004 (dataset, notes); report section 4 (missing contradiction)",
+   "claim": "AssemblyAI STT-3.7 batch cpWER 24.0% / DER 10.4% (29.3% -> 24.0%, 14.7% -> 10.4%) on an 'AssemblyAI internal meeting/call eval' vs an unnamed previous model",
+   "issue_type": "misleading-comparison",
+   "verdict": "confirmed-with-caveat",
+   "evidence": "The values are on models.md, but (1) the baseline is named: 'What changed against Universal-3.5 Pro (AssemblyAI internal evaluation sets)', and the sets are not described as meeting/call. (2) The gain comes from a 'New speaker diarization model, also rolling out across all models and languages'. Changelog, Nov 3, 2026: it 'now serves all pre-recorded traffic (every model, language, and audio duration)', so the gain is not specific to STT-3.7. (3) The benchmarks page's pre-recorded section (data as of 2026-11-14; public AMI/CallHome/DiPCo/NOTSOFAR, with VoxConverse and MSDWild added for DER) gives STT-3.7 cpWER 24.2% and DER 12.1%. That DER is marked a statistical tie with Universal-3.5 Pro (12.2%). Other rows: ElevenLabs Scribe v2 26.4/14.6, AWS Transcribe 32.0/16.9, Deepgram Nova-3 34.8/17.4, Soniox stt-async-v5 43.8/24.2. The report quotes only the more favourable internal-set DER and never logs the conflict.",
+   "evidence_url": "https://www.assemblyai.com/benchmarks",
+   "proposed_correction": "Keep B-003/004 but name the baseline (Universal-3.5 Pro), relabel the dataset 'AssemblyAI internal evaluation sets (undisclosed)', and note that the diarizer serves all AssemblyAI pre-recorded models since 2026-11-03. Add Tier C rows from the public-corpora tables (STT-3.7 cpWER 24.2 / DER 12.1, plus AWS Transcribe, ElevenLabs Scribe v2 and Deepgram Nova-3). Add a section 4 contradiction: DER 10.4 (internal sets) vs 12.1 (public sets, tie with predecessor); root cause is dataset. Sources: https://www.assemblyai.com/llms/models.md and https://www.assemblyai.com/changelog"
+  },
+  {
+   "finding_id": "WS01A-NUM-F06",
+   "severity": "minor",
+   "location": "report section 4, contradiction C2",
+   "claim": "C2: the DER position table says 'no published result' but the overview lists 16.7%; verdict 'Unexplained'",
+   "issue_type": "incorrect",
+   "verdict": "corrected",
+   "evidence": "Table 19 (realtime diarization on CALLHOME, AMI, DiPCo, NOTSOFAR; runs 2026-08-20 -> 2026-10-15) lists 'AssemblyAI Universal-3.6 Pro Realtime' at DER 16.68% (cpWER 30.92%). The overview cell shows each vendor's best model, which here is the previous generation; the STT-3.7 models were not run. Same table: Meta Muse Voice Transcribe 14.51% / 24.23% (1st), Azure Realtime STT 20.43 / 40.95, AWS Transcribe Streaming 27.48 / 46.07, 'Soniox Realtime' (not v6) 31.77 / 42.78, Deepgram Nova-3 34.01 / 56.09. Reson8 is capped at 4 speakers.",
+   "evidence_url": "https://www.assemblyai.com/benchmarks",
+   "proposed_correction": "Mark C2 'Explained' (16.7% = Universal-3.6 Pro Realtime). Optionally add Tier C streaming-diarization rows on public meeting corpora for models WS01A records (Azure real-time, AWS streaming, Deepgram Nova-3), with the Soniox version and Reson8 cap caveats."
+  },
+  {
+   "finding_id": "WS01A-NUM-F07",
+   "severity": "minor",
+   "location": "data/partials/WS01A-benchmarks.csv B-WS01A-015 / B-WS01A-023 (notes); report section 4",
+   "claim": "Code-switching (5 language pairs): STT-3.7-Realtime 6.67% vs ElevenLabs Scribe v3 Live 8.32%",
+   "issue_type": "misleading-comparison",
+   "verdict": "confirmed-with-caveat",
+   "evidence": "The page values are confirmed (Table 18: 6.67; Universal-3.6 Pro RT 7.20; Agent 7.49; ElevenLabs 8.32). But models.md gives 'code switching across 5 pairs 7.35% (from 7.85%)' for the same model, and that conflict is not recorded. The 5-pair sets are 'built from public read-speech corpora' ('two read sentences joined into one code-switching test file'). On the natural Miami 10-hour conversation set, Soniox Realtime v6 scores 22.04% vs STT-3.7-Realtime 24.50% (statistical tie) and ElevenLabs 25.72%.",
+   "evidence_url": "https://www.assemblyai.com/benchmarks",
+   "proposed_correction": "Record the models.md 7.35% as a conflicting value in section 4. Label the 5-pair set 'synthetic: concatenated read speech'. Add the Miami 10h values as the conversational code-switching datapoint. Second source: https://www.assemblyai.com/llms/models.md"
+  },
+  {
+   "finding_id": "WS01A-NUM-F08",
+   "severity": "minor",
+   "location": "data/partials/WS01A-benchmarks.csv B-WS01A-008, -009, -012, -013, -014 (subset, normalization)",
+   "claim": "subset 'undisclosed'; normalization 'normalised'",
+   "issue_type": "missing-source",
+   "verdict": "corrected",
+   "evidence": "models.md: the five meeting/call sets are '466 recordings, 83 hours'. Table 11 short-form = Common Voice + LibriSpeech clean + LibriSpeech other (mean of 3). Table 13 long-form = TED-LIUM, Rev16, CALLHOME per channel, plus a recorded team-meetings set. All systems are scored with 'Whisper's text normalizer'.",
+   "evidence_url": "https://www.assemblyai.com/benchmarks",
+   "proposed_correction": "Fill the subset fields with these dataset names and sizes, and set normalization = 'Whisper text normalizer (applied by AssemblyAI to all systems)'."
+  },
+  {
+   "finding_id": "WS01A-NUM-F09",
+   "severity": "important",
+   "location": "report 3.3 Azure row ('real-time add-on (rate n/v)'), 3.6 Q2 ('$1.00/h plus add-on'), section 5 gap 3; models.json microsoft/azure-transcribe price_notes",
+   "claim": "Azure real-time diarization / continuous-LID add-on: pay-as-you-go rate not visible / unknown",
+   "issue_type": "pricing",
+   "verdict": "corrected",
+   "evidence": "The same Retail Prices API WS01A queried (eastus, productName 'Azure Speech') has the meter 'S1 Speech to Text Enhanced Feature Audio' at retailPrice 0.3 USD per 1 Hour (effective 2022-10-01). The pricing page structure matches: 'Enhanced add-on features: Continuous Language identification, Diarization, Pronunciation Assessment (prosody) Real-time: $- per hour per feature', and these features are 'included with batch speech to text'. Commitment-tier add-on overages are $0.24 (2K), $0.195 (10K), $0.15 (50K) and $0.12 (100K) per hour. Tier D corroboration: Soniox pricing FAQ says 'Azure real-time diarization about $0.30/hour'.",
+   "evidence_url": "https://prices.azure.com/api/retail/prices?currencyCode=USD&$filter=armRegionName eq 'eastus' and productName eq 'Azure Speech'",
+   "proposed_correction": "Record the Azure real-time enhanced add-on as $0.30/h per feature (eastus pay-as-you-go). The meter-to-feature mapping is inferred from the meter name and pricing-page structure; state that. Real-time STT with diarization is then about $1.30/h. Update 3.3, 3.6 Q2 and price_notes, and drop this item from gap 3. Pricing page: https://azure.microsoft.com/en-us/pricing/details/speech/"
+  },
+  {
+   "finding_id": "WS01A-NUM-F10",
+   "severity": "important",
+   "location": "data/partials/WS01A-models.json google/gemini-transcribe-1 strengths[0]",
+   "claim": "'Cheapest diarizing cloud model found ($0.19/h)'",
+   "issue_type": "misleading-comparison",
+   "verdict": "refuted",
+   "evidence": "WS01A's own prices, all reconfirmed live, include five cheaper routes with native diarization: Soniox stt-async-v6 $0.10/h (bundled; https://soniox.com/pricing), Soniox stt-rt-v6 $0.12/h (bundled), AssemblyAI Universal-2 $0.15 + $0.02 = $0.17/h (https://www.assemblyai.com/llms/pricing.md), Azure batch $0.18/h with diarization included, and Google Chirp 3 dynamic batch $0.18/h (batch diarization on a locale subset). Gemini Transcribe 1 diarizes only up to 15 min and 8 speakers per request.",
+   "evidence_url": "https://soniox.com/pricing",
+   "proposed_correction": "Reword, e.g. 'Low-cost diarizing file model ($0.19/h; diarization limited to <=15 min and <=8 speakers per request)'. Any 'cheapest' attribute belongs to Soniox stt-async-v6 ($0.10/h)."
+  },
+  {
+   "finding_id": "WS01A-NUM-F11",
+   "severity": "minor",
+   "location": "data/partials/WS01A-models.json openai/gpt-transcribe strengths[0]; microsoft/azure-transcribe strengths[0]",
+   "claim": "'Lowest OpenAI list price ($0.27/h)'; 'Cheapest hyperscaler batch list price ($0.18/h)'",
+   "issue_type": "misleading-comparison",
+   "verdict": "corrected",
+   "evidence": "OpenAI pricing lists gpt-4o-mini-transcribe at $0.003/min ($0.18/h), available until shutdown on 2027-02-26, so it is cheaper than gpt-transcribe ($0.0045/min). Google Cloud STT V2 dynamic batch is $0.003/min ($0.18/h), tying Azure batch at $0.18/h. Second source: https://cloud.google.com/speech-to-text/pricing",
+   "evidence_url": "https://developers.openai.com/api/docs/pricing",
+   "proposed_correction": "'Lowest-priced non-deprecated OpenAI file model ($0.27/h)'; 'Joint-lowest hyperscaler batch list price ($0.18/h, tied with Google STT V2 dynamic batch)'."
+  },
+  {
+   "finding_id": "WS01A-NUM-F12",
+   "severity": "minor",
+   "location": "report 3.5 OpenAI bullet; sources.csv S-WS01A-016 notes; report section 5 gap 8",
+   "claim": "OpenAI's 2025-03-20 FLEURS chart is image-only and compares only against Whisper v2/v3; 'OpenAI's FLEURS numbers exist only as images'",
+   "issue_type": "incorrect",
+   "verdict": "refuted",
+   "evidence": "The live launch page embeds Vega-Lite specs with per-language WER values. Chart 1, 'Reduced Transcription Error in Latest Speech-to-Text Models on FLEURS', covers 33 languages for gpt-4o-transcribe, gpt-4o-mini-transcribe, whisper-large-v2 and whisper-large-v3. Chart 2, 'Word Error Rate Comparison on FLEURS Across Leading Models', covers 15 languages (ar, cmn, de, en, es, fr, hi, id, it, ja, ko, nl, pt, ru, tr) against gemini-2.0-flash, scribe-v1 and 'nova-2 & nova-3'. English WER: gpt-4o-transcribe 2.46%, gpt-4o-mini-transcribe 2.86%, whisper-large-v2 3.96%, whisper-large-v3 4.07%, gemini-2.0-flash 3.65%, scribe-v1 3.95%, nova 5.08%. Unweighted 15-language means (computed by the auditor): 4.43 / 5.48 / 5.55 / 4.73 / 7.62%.",
+   "evidence_url": "https://openai.com/index/introducing-our-next-generation-audio-models/",
+   "proposed_correction": "Correct the wording in 3.5, S-WS01A-016 and gap 8. Optionally add Tier C rows marked as 2025-03-20 snapshots vs old competitor versions (Scribe v1 is deprecated; Nova-2 and Nova-3 are pooled)."
+  },
+  {
+   "finding_id": "WS01A-NUM-F13",
+   "severity": "minor",
+   "location": "report 3.6 Q4; models.json elevenlabs/scribe_v3 and scribe_v3_live release_date; microsoft/mai-transcribe-2.5 release_date",
+   "claim": "'Most new releases are less than two months old ... ElevenLabs Scribe v3 and MAI-Transcribe-2.5 all fall in this window'",
+   "issue_type": "unsupported",
+   "verdict": "confirmed-with-caveat",
+   "evidence": "ElevenLabs changelog: the Scribe v3 launch entry ('Create transcript accepts scribe_v3 as model_id ... realtime WebSocket accepts scribe_v3_live') is under the 2026-11-09 heading. This supports the claim, but the JSON leaves release_date null. MAI-Transcribe-2.5 has no release date on the MAI-Transcribe page (updated 2026-12-03) or in the Speech release notes, which mention only 'MAI-Transcribe-1 ... public preview' (March 2026). WS01A's own record says 'not stated', so including 2.5 in the window is unsupported. Cartesia ink-2 (2026-10-13) sits right at the two-month boundary. Second source: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/releasenotes",
+   "evidence_url": "https://elevenlabs.io/docs/changelog",
+   "proposed_correction": "Set scribe_v3 / scribe_v3_live release_date to 2026-11-09 (changelog). Mark the MAI-Transcribe-2.5 release date Unknown and drop it from the list, or flag it as unverified. Say 'about two months or less' for Ink 2."
+  },
+  {
+   "finding_id": "WS01A-NUM-F14",
+   "severity": "minor",
+   "location": "report 3.6 Q3 ('Azure batch and fast: 240 min with diarization') and 3.2 Azure row",
+   "claim": "Azure fast transcription is limited to 240 min when diarization is enabled",
+   "issue_type": "unsupported",
+   "verdict": "unverifiable",
+   "evidence": "The quotas page gives 240 minutes per session for real-time diarization and 240 minutes per file for batch with diarization. For fast transcription it lists only '< 500 MB' and '< 5 hours per file', with no diarization-specific cap. The fast how-to (maxSpeakers 2-35) and the fast REST reference (2025-10-15) state none either.",
+   "evidence_url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-services-quotas-and-limits",
+   "proposed_correction": "'Azure batch: 240 min per file with diarization; real-time: 240 min per session; fast: <5 h per file (no separate diarization cap documented)'."
+  },
+  {
+   "finding_id": "WS01A-NUM-F15",
+   "severity": "minor",
+   "location": "data/partials/WS01A-benchmarks.csv B-WS01A-022; report 3.5 ElevenLabs bullet",
+   "claim": "Scribe v3 Live has 44% lower semantic WER than Scribe v2 Realtime",
+   "issue_type": "other",
+   "verdict": "confirmed-with-caveat",
+   "evidence": "The docs say '44% lower semantic WER than Scribe v2 Realtime on FLEURS'. The ElevenLabs API pricing page says '43% fewer errors than v2 Realtime'. This vendor inconsistency is not recorded.",
+   "evidence_url": "https://elevenlabs.io/pricing/api",
+   "proposed_correction": "Note both vendor figures in B-022 (43% on the pricing page, unspecified metric; 44% semantic WER in docs). Docs: https://elevenlabs.io/docs/capabilities/speech-to-text"
+  },
+  {
+   "finding_id": "WS01A-NUM-F16",
+   "severity": "minor",
+   "location": "report section 4, contradiction C5; models.json google/gemini-transcribe-1 price_notes",
+   "claim": "C5 'Partly explained': transcribe models are inferred to use ~25 audio tokens/s",
+   "issue_type": "other",
+   "verdict": "corrected",
+   "evidence": "The model-page footnote states it outright: 'Estimated pricing is based on 25 audio tokens per second for input and 175 text tokens per minute for output, for an effective blended rate of approximately $0.0032 per min ($0.19 per hour)'. The Live 1 and 3.5 Transcribe pages carry the same footnote. The generic 32 tokens/s on the audio page applies to general Gemini audio understanding.",
+   "evidence_url": "https://aistudio.google.com/docs/models/gemini-transcribe-1",
+   "proposed_correction": "Mark C5 'Explained' and cite the footnote. Add a caveat that the blended $/min assumes 175 output tokens/min ('including thinking tokens' for 3.5 Transcribe), so real cost varies with speech density."
+  },
+  {
+   "finding_id": "WS01A-NUM-F17",
+   "severity": "minor",
+   "location": "report 2.2 discovery log rows for AssemblyAI Universal-Streaming and slam-1/best/nano",
+   "claim": "Universal-Streaming English/Multilingual 'Exact ids not on current models page'; slam-1/best/nano 'Lifecycle not verified'",
+   "issue_type": "outdated",
+   "verdict": "corrected",
+   "evidence": "models.md (S-WS01A-033, already a WS01A source): '`universal-streaming-english` / `universal-streaming-multilingual` | Deprecated November 17, 2026; retires February 1, 2027'. '`universal-3-5-pro` (streaming, Universal-3.5 Pro Realtime) | Deprecated November 17, 2026; retires February 1, 2027'. '`best` | Deprecated', '`nano` | Deprecated', '`slam-1` | Deprecated'. pricing.md lists both Universal-Streaming ids at $0.15/hr.",
+   "evidence_url": "https://www.assemblyai.com/llms/models.md",
+   "proposed_correction": "Record the ids, the deprecation date 2026-11-17 and the retirement date 2027-02-01 in the discovery log and lifecycle metadata, and mark best/nano/slam-1 as deprecated with their named replacements."
+  },
+  {
+   "finding_id": "WS01A-NUM-F18",
+   "severity": "minor",
+   "location": "report 2.2 row 'Rev Whisper Large ($0.30/h), Voicegain-Whisper'",
+   "claim": "Voicegain-Whisper is hosted Whisper with no revision stated",
+   "issue_type": "incorrect",
+   "verdict": "refuted",
+   "evidence": "The Voicegain pricing page says: 'Multilingual Voicegain-Whisper Hosted Whisper-Large-V3 plus Voicegain ...'. The Rev 'Whisper Large' revision is indeed not stated on rev.ai/pricing. The same Voicegain page also gives Omega '6 languages' (the JSON says 'Not verified').",
+   "evidence_url": "https://www.voicegain.ai/pricing",
+   "proposed_correction": "State that Voicegain-Whisper is hosted Whisper large-v3, a candidate route on openai/whisper-large-v3 for WS01C/WS02. Set voicegain/omega languages to '6 (vendor)'."
+  },
+  {
+   "finding_id": "WS01A-NUM-F19",
+   "severity": "minor",
+   "location": "models.json microsoft/mai-transcribe-2 price_notes; report 3.3 MAI-Transcribe-2 row ($0.54/h)",
+   "claim": "MAI-Transcribe-2 $0.54/h list price; a separate promotional rate through 2026-12-31 'not visible'",
+   "issue_type": "pricing",
+   "verdict": "confirmed-with-caveat",
+   "evidence": "The Retail Prices API has only one MAI-Transcribe-2 meter (AzSp Audio, $0.54/h, effective 2026-10-01). The pricing page attaches footnote 10, 'Limited-time promotional offer till 12/31/2026', to the 'MAI Transcribe-2' row itself. The $0.54/h may therefore be the promotional rate expiring 18 days after the research date, with the post-promotion price unknown. The pricing page still shows 'MAI Transcribe-1.5', and the release notes show an earlier MAI-Transcribe-1 public preview (March 2026), which suggests a stale row rather than a typo (C4). Retail API: https://prices.azure.com/api/retail/prices?currencyCode=USD&$filter=armRegionName eq 'eastus' and productName eq 'MAI Models'",
+   "evidence_url": "https://azure.microsoft.com/en-us/pricing/details/speech/",
+   "proposed_correction": "Add a price caveat: '$0.54/h (only retail meter; may be the limited-time promotional rate ending 2026-12-31; re-check after 2027-01-01)'. Add the MAI-Transcribe-1 lineage to the C4 root-cause note."
+  }
+ ],
+ "confirmed_samples": [
+  {
+   "claim": "whisper-1, gpt-4o-transcribe, gpt-4o-mini-transcribe, gpt-4o-transcribe-diarize shut down 2027-02-26 (notice 2026-08-26); mini-2025-03-20 shuts down 2027-01-20",
+   "evidence_url": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "claim": "gpt-transcribe $0.0045/min ($0.27/h); gpt-live-transcribe and gpt-realtime-whisper $0.017/min ($1.02/h); gpt-4o-transcribe/-diarize/whisper-1 $0.006/min; mini $0.003/min",
+   "evidence_url": "https://developers.openai.com/api/docs/pricing"
+  },
+  {
+   "claim": "OpenAI +10% data-residency uplift for models released on/after 2026-03-05",
+   "evidence_url": "https://developers.openai.com/api/docs/pricing"
+  },
+  {
+   "claim": "OpenAI 25 MB per request; Whisper 98 languages; 224-token prompt; diarize up to 4 known-speaker clips of 2-10 s; chunking required >30 s",
+   "evidence_url": "https://developers.openai.com/api/docs/guides/speech-to-text"
+  },
+  {
+   "claim": "B-001/B-002: 2025-12-15 mini snapshot ~90% fewer hallucinations vs Whisper v2, ~70% fewer vs previous gpt-4o-transcribe",
+   "evidence_url": "https://developers.openai.com/blog/updates-audio-models"
+  },
+  {
+   "claim": "B-005/006/007: STT-3.7-Realtime long-form 8.56%, short-form 3.22%, 30-language avg 11.72%; B-008/009 DER 11.67%, cpWER 24.25%; B-010 4.53% (from 5.26%)",
+   "evidence_url": "https://www.assemblyai.com/llms/models.md"
+  },
+  {
+   "claim": "B-012..B-018, B-020, B-023 values (3.16/3.23/3.67; 8.31/8.35/7.37; 6.67/7.49/8.32; 7.35/7.51/5.75; 4.15/4.42/5.26/6.02; 11.33/11.14/15.21) present on the page; 31 systems; data as of 2026-11-20",
+   "evidence_url": "https://www.assemblyai.com/benchmarks"
+  },
+  {
+   "claim": "AssemblyAI prices: STT-3.7 $0.21/h, Realtime $0.30/h, Agent $0.45/h, Universal-2 $0.15/h, diarization +$0.02 / +$0.065 / streaming +$0.12, keyterms +$0.05 (included on streaming), $50 credit",
+   "evidence_url": "https://www.assemblyai.com/llms/pricing.md"
+  },
+  {
+   "claim": "AssemblyAI speaker caps: none 0-2 min, 10 for 2-10 min, 30 for 10+ min; STT-3.7 32 languages, 1,000 keyterms; Universal-2 99 languages; 5 GB / 10 h; 2.2 GB upload",
+   "evidence_url": "https://www.assemblyai.com/llms/models.md"
+  },
+  {
+   "claim": "ElevenLabs Scribe v3: 27% fewer word errors vs v2 on FLEURS; 32 speakers; 1,000 keyterms; 5 GB / 15 h; $0.20/h batch, $0.22/h realtime, keyterms +$0.05/h",
+   "evidence_url": "https://elevenlabs.io/docs/capabilities/speech-to-text"
+  },
+  {
+   "claim": "Soniox ~$0.10/h async, $0.12/h real-time; token rates $1.50/$3.50/$3.50 and $2.00/$4.00/$4.00 per 1M; ~30,000 audio tokens per hour",
+   "evidence_url": "https://soniox.com/pricing"
+  },
+  {
+   "claim": "Soniox v6 released 2026-11-03; v5 removed 2026-12-15; 60+ languages; 5 h per request",
+   "evidence_url": "https://docs.soniox.com/stt/models"
+  },
+  {
+   "claim": "Gemini Transcribe 1: $0.0019 + $0.0013 = ~$0.0032/min ($0.19/h); 93 languages; 8 h; diarization <=8 speakers and <=15 min; 1,000 terms",
+   "evidence_url": "https://aistudio.google.com/docs/models/gemini-transcribe-1"
+  },
+  {
+   "claim": "Gemini Transcribe Live 1: $0.0038 + $0.0026 = $0.0064/min ($0.38/h); 88 languages; 10-min sessions",
+   "evidence_url": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1"
+  },
+  {
+   "claim": "Google STT V2 standard $0.016/min tiered to $0.004; dynamic batch $0.003/min; Chirp 3 GA 2025-10-13; batch 1 h (20 min with word timestamps); 1,000 phrases",
+   "evidence_url": "https://cloud.google.com/speech-to-text/pricing"
+  },
+  {
+   "claim": "Azure eastus: real-time $1.00/h, batch $0.18/h, fast $0.36/h, custom $1.20/$0.225/$0.45, fast promo $0.10/h, MAI-Transcribe-2 $0.54/h",
+   "evidence_url": "https://prices.azure.com/api/retail/prices?currencyCode=USD&$filter=armRegionName eq 'eastus' and productName eq 'Azure Speech'"
+  },
+  {
+   "claim": "Azure fast <500 MB / <5 h; batch 1 GB, 240 min with diarization; real-time diarization 240 min/session; MAI-Transcribe-2.5 100 h/day and 600 RPM",
+   "evidence_url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-services-quotas-and-limits"
+  },
+  {
+   "claim": "AWS us-east-1 (published 2026-11-21): batch $0.0001/s ($0.36/h), streaming $0.0001667/s ($0.60/h), sync $0.000116667/s ($0.42/h), Call Analytics $0.0005/s",
+   "evidence_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/transcribe/current/us-east-1/index.json"
+  },
+  {
+   "claim": "AWS 28,800 s / 2 GB per file; 25 concurrent streams; 250 concurrent jobs; diarization max raised to 30 speakers (May 10, 2024); 51,200-byte custom vocabulary",
+   "evidence_url": "https://docs.aws.amazon.com/general/latest/gr/transcribe.html"
+  },
+  {
+   "claim": "Cartesia: 3 credits/s = $0.40/h on Scale; overage $38/$45/$65 per 1M credits; 20K free credits; ink-2 2026-10-13; ink-preview 2026-11-17 with 44 languages and 500 keyterms",
+   "evidence_url": "https://cartesia.ai/pricing"
+  },
+  {
+   "claim": "Rev Reverb $0.20/h EN, $0.30/h foreign, Whisper Large $0.005/min, 5 h free credit, 17 h max; Voicegain $0.00020/s ($0.72/h)",
+   "evidence_url": "https://www.rev.ai/pricing"
+  }
+ ],
+ "summary": {
+  "claim_groups_checked": 47,
+  "benchmark_rows_checked": "23 of 23 (all; fewer than 25 exist)",
+  "claim_groups_fully_confirmed": 30,
+  "rows_with_value_present_at_cited_source": 23,
+  "rows_without_metadata_issues": 10,
+  "findings": {
+   "critical": 0,
+   "important": 7,
+   "minor": 12
+  },
+  "unit_conversion_errors_found": 0,
+  "batch_throughput_as_latency_found": 0,
+  "tooling": "curl --ssl-no-revoke for raw HTML/JSON plus local text extraction; WebSearch not used"
+ }
+}

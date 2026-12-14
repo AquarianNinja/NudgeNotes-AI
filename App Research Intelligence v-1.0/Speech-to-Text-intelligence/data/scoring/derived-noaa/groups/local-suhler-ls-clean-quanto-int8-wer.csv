@@ -1,0 +1,4 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+local-suhler-ls-clean-quanto-int8-wer,openai/whisper-small,True,3.41,3.41,10.0,10.0,1,B-WS08-223,runtime=Transformers + Quanto dynamic int8,B,B-WS08-223
+local-suhler-ls-clean-quanto-int8-wer,openai/whisper-base,True,5.1,3.41,6.6863,5.0,1,B-WS08-234,runtime=Transformers + Quanto dynamic int8,B,B-WS08-234
+local-suhler-ls-clean-quanto-int8-wer,openai/whisper-tiny,True,7.64,3.41,4.4634,0.0,1,B-WS08-240,runtime=Transformers + Quanto dynamic int8,B,B-WS08-240

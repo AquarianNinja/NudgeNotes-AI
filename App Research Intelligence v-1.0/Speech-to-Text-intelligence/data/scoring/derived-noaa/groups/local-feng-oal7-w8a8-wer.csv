@@ -1,0 +1,6 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+local-feng-oal7-w8a8-wer,openai/whisper-small,True,8.56,8.56,10.0,10.0,1,B-WS08-298,"simulated integer PTQ; w8-a8 RTN; per-group weights, per-tensor activations",B,B-WS08-298
+local-feng-oal7-w8a8-wer,moonshine-ai/moonshine-base,True,10.09,8.56,8.4836,7.5,1,B-WS08-308,"simulated integer PTQ; w8-a8 RTN; per-group weights, per-tensor activations",B,B-WS08-308
+local-feng-oal7-w8a8-wer,openai/whisper-base,True,10.51,8.56,8.1446,5.0,1,B-WS08-293,"simulated integer PTQ; w8-a8 RTN; per-group weights, per-tensor activations",B,B-WS08-293
+local-feng-oal7-w8a8-wer,moonshine-ai/moonshine-tiny,True,13.05,8.56,6.5594,2.5,1,B-WS08-303,"simulated integer PTQ; w8-a8 RTN; per-group weights, per-tensor activations",B,B-WS08-303
+local-feng-oal7-w8a8-wer,openai/whisper-tiny,True,13.39,8.56,6.3928,0.0,1,B-WS08-288,"simulated integer PTQ; w8-a8 RTN; per-group weights, per-tensor activations",B,B-WS08-288

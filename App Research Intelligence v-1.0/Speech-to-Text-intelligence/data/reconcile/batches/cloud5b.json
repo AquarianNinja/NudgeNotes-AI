@@ -1,0 +1,48 @@
+{
+ "batch": "cloud5b",
+ "kind": "cloud",
+ "items": [
+  {
+   "orphan_id": "alibaba/qwen3-asr-flash-realtime",
+   "klass": "cloud-api",
+   "vendor": "Alibaba Cloud (Qwen)",
+   "suggested_name": "Qwen3-ASR-Flash-Realtime",
+   "note": "Separately named real-time product (own id and docs page), no same-model statement. Flag: catalog alibaba/qwen3-asr-flash carries route qwen3-asr-flash-realtime."
+  },
+  {
+   "orphan_id": "alibaba/qwen3.5-omni-flash",
+   "klass": "cloud-api",
+   "vendor": "Alibaba Cloud (Qwen)",
+   "suggested_name": "Qwen3.5-Omni-Flash",
+   "note": "AA hostApiId=qwen3.5-omni-flash (release 2026-03-30); general omni LLM API."
+  },
+  {
+   "orphan_id": "alibaba/fun-asr-realtime-2026-02-28",
+   "klass": "cloud-api",
+   "vendor": "Alibaba Cloud (Tongyi Fun)",
+   "suggested_name": "Fun-ASR Realtime (snapshot 2026-02-28)",
+   "note": "AA 'Fun-Realtime-ASR-preview'; dated snapshot of the realtime API (Beijing region). Flag: catalog alibaba/fun-asr bundles file, flash and realtime routes; snapshot not aliased."
+  },
+  {
+   "orphan_id": "microsoft/mai-transcribe-2-streaming",
+   "klass": "cloud-api",
+   "vendor": "Microsoft (Microsoft AI)",
+   "suggested_name": "MAI-Transcribe-2-Streaming",
+   "note": "Preview from 2026-08-06, retired 2026-12-04 (Azure retirement schedule, WS01A audit); not catalog mai-transcribe-2."
+  },
+  {
+   "orphan_id": "microsoft/mai-transcribe-1.5",
+   "klass": "cloud-api",
+   "vendor": "Microsoft (Microsoft AI)",
+   "suggested_name": "MAI-Transcribe-1.5",
+   "note": "Replacement for MAI-Transcribe-1 (retired 2026-09-15); a real model name, not a typo (WS01A audit)."
+  },
+  {
+   "orphan_id": "alebex/alebex-stt-realtime",
+   "klass": "cloud-api",
+   "vendor": "Alebex",
+   "suggested_name": "Alebex STT Realtime",
+   "note": "AA streaming entry only; vendor docs not checked."
+  }
+ ]
+}

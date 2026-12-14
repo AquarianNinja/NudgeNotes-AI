@@ -2,6 +2,19 @@
     "workbench.editor.autoLockGroups": {
         "default": true,
         "mainThreadWebview-markdown.preview": true,
-        "workbench.input.interactive": true
-    }
+        "workbench.input.interactive": true,
+        "jetski.settingsEditor": true,
+        "antigravity.artifactEditor": true,
+        "workbench.editor.chatSession": true,
+        "workbench.editorinputs.searchEditorInput": true,
+        "antigravity.artifactsEditorInput": true,
+        "vscode.videoPreview": true,
+        "imagePreview.previewEditor": true,
+        "vscode.audioPreview": true,
+        "datacloud.sparkCustomEditor": true
+    },
+    "workbench.editor.closeOnFileDelete": true,
+    "workbench.editor.centeredLayoutFixedWidth": true,
+    "workbench.editor.wrapTabs": true,
+    "workbench.editor.titleScrollbarVisibility": "visible"
 }

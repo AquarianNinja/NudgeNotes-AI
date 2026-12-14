@@ -1,0 +1,1133 @@
+[
+ {
+  "model_id": "hf-audio/omniasr-ctc-7b-v2",
+  "name": "Omnilingual ASR CTC 7B v2 (Transformers)",
+  "developer": "Meta AI (Omnilingual ASR Team); Transformers conversion by Hugging Face (Eric Bezzam)",
+  "category": "dedicated-asr",
+  "openness": "open-source",
+  "version": "Meta checkpoint omniASR_CTC_7B_v2 ('December 2025 Update' v2 suite); HF Transformers conversion hf-audio/omniasr-ctc-7b-v2 @ c301762661 (2026-11-13)",
+  "release_date": "2025-12-12",
+  "architecture": "wav2vec2-style speech encoder (conv feature extractor, ~320x downsampling of 16 kHz audio to 50 Hz, then pre-norm Transformer encoder) + single linear CTC head; greedy non-autoregressive CTC decoding",
+  "parameters": "6.50B (6,504,786,132 per card and Meta table; HF safetensors metadata counts 6,505,761,328 F32 elements)",
+  "weights_available": true,
+  "weights_url": "https://huggingface.co/hf-audio/omniasr-ctc-7b-v2",
+  "license_weights": "Apache-2.0",
+  "license_code": "Apache-2.0 (facebookresearch/omnilingual-asr; Transformers)",
+  "commercial_use": "yes",
+  "lifecycle": "GA",
+  "deprecation_notes": null,
+  "deployment": [
+   "local-desktop",
+   "local-server"
+  ],
+  "languages": "1,600+ (card); 1,648 language tags in HF metadata; codes in {language_code}_{script} form (e.g. eng_Latn)",
+  "language_detection": "no",
+  "code_switching": "unknown",
+  "punctuation_casing": "no",
+  "keyword_prompting": "none (CTC variant takes no language hint or prompt)",
+  "timestamps": "unknown",
+  "streaming": "none",
+  "batch": true,
+  "long_form": "Meta's fairseq2 pipeline accepts only audio shorter than 40 s for the CTC and LLM suites (the unlimited-length v2 variants exist only for LLM models). The Transformers port documents no chunking or long-form path (examples pad to 30 s), so meeting-length audio needs external VAD/segmentation.",
+  "native_diarization": "no",
+  "diarization_notes": null,
+  "max_speakers": null,
+  "hallucination_notes": "Non-autoregressive CTC (no decoder loop); no hallucination measurement found.",
+  "routes": [],
+  "local": {
+   "runtimes": [
+    "transformers >= 5.24.0 (OmniASRForCTC / AutoModelForCTC); the card (2026-11-13) predates that release and still says to install from source",
+    "omnilingual-asr pip package / fairseq2 (original card omniASR_CTC_7B_v2)"
+   ],
+   "disk_size_mb": 26024,
+   "ram_gb": null,
+   "vram_gb": 15,
+   "quantizations": "FP32 safetensors 26.0 GB (HF conversion); original FP32 .pt 25.0 GiB; BF16 inference in card and Meta table (~15 GiB VRAM, batch 1, 30 s, A100); no official int8/GGUF build found",
+   "devices": "gpu-workstation, server",
+   "offline_inference_verified": "documented",
+   "internet_dependencies": "Weights from the Hugging Face Hub (or dl.fbaipublicfiles.com for the original .pt) on first use; none at inference once cached. huggingface_hub sends usage telemetry by default and revalidates cached files unless HF_HUB_OFFLINE=1 / HF_HUB_DISABLE_TELEMETRY=1 or a local path is used."
+  },
+  "strengths": [
+   "Covers 1,600+ languages (1,648 tags), including hundreds not served by other ASR systems",
+   "Fastest decoder type in the Omnilingual family: Meta RTF 0.006 at batch 1 (16x omniASR_LLM_7B); OAL paper multilingual run RTFx 155 vs 21.2 for LLM 7B v2 (2026-03-27 snapshot)",
+   "Apache-2.0 weights and code; Transformers integration in tagged releases since v5.24.0 (2026-11-21)"
+  ],
+  "weaknesses": [
+   "Lowercase, unpunctuated output; no language conditioning",
+   "OAL paper multilingual (de/fr/it/es/pt, snapshot 2026-03-27) average WER 5.84, behind Omnilingual LLM 7B v2 (4.39), LLM 7B v1 (4.68) and parakeet-tdt-0.6b-v3 (4.81)",
+   "Large: 26 GB FP32 checkpoint, ~15 GiB VRAM in BF16",
+   "40 s input limit in the original pipeline; no long-form path documented for the Transformers port"
+  ],
+  "source_ids": [
+   "S-WS11OPEN4-001",
+   "S-WS11OPEN4-002",
+   "S-WS11OPEN4-004",
+   "S-WS11OPEN4-005",
+   "S-WS11OPEN4-006",
+   "S-WS11OPEN4-007",
+   "S-WS11OPEN4-018",
+   "S-WS11OPEN4-035"
+  ],
+  "confidence": "high",
+  "notes": "Identity verified on the official HF card (hf-audio/omniasr-ctc-7b-v2, Transformers conversion of Meta's omniASR_CTC_7B_v2) and Hub API; the orphan id equals the HF repo id. release_date is the v2 suite release (omnilingual-asr README commit 'readmes + assets for v2 suite', 2025-12-12); the HF conversion repo was created 2026-11-13 (the catalog sibling hf-audio/omniasr-ctc-300m-v2 used the conversion date). The OAL paper v4 entry 'Meta Omnilingual ASR CTC 7B v2' (snapshot 2026-03-27) predates this HF repo, so the paper scored Meta's original omniASR_CTC_7B_v2 checkpoint (same model; numerical parity of the conversion not independently verified). The leaderboard changelog adds the Transformers-format OmniASR v2 checkpoints on 20-11-2026 (7B models on English and private sets, all sizes on multilingual). The v1 checkpoint omniASR_CTC_7B (facebook/omniASR-CTC-7B, same parameter count) is a different snapshot without a catalog record. No cloud host (HF inference-provider mapping empty, 2026-12-13). gated=false. Skeptic pass 2026-12-13: Transformers v5.24.0 (released 2026-11-21) ships Omnilingual ASR (OmniASRForCTC and OmniASRForConditionalGeneration, PR #43265), so a source install is no longer needed; the same release fixes the OmniASR CTC blank token id (#51040) and v5.24.1 adds a padding-mask fix (#51100), so outputs from pre-release source installs may differ (S-WS11OPEN4-035).",
+  "verification_status": "official-verified",
+  "consolidate_with": null,
+  "count_as_distinct_model": true
+ },
+ {
+  "model_id": "meta/omniasr_llm_7b",
+  "name": "Omnilingual ASR LLM 7B (v1)",
+  "developer": "Meta AI (Omnilingual ASR Team)",
+  "category": "audio-llm",
+  "openness": "open-source",
+  "version": "omniASR_LLM_7B (original November 2025 release; fairseq2 card omniASR_LLM_7B with tokenizer omniASR_tokenizer_v1_variant7); HF facebook/omniASR-LLM-7B @ 4b0bada258 (2025-11-28)",
+  "release_date": "2025-11-10",
+  "architecture": "wav2vec2-style 7B speech encoder + LLM-inspired autoregressive Transformer decoder (repo family wav2vec2_llama) with optional language conditioning",
+  "parameters": "7.80B (7,801,041,536)",
+  "weights_available": true,
+  "weights_url": "https://huggingface.co/facebook/omniASR-LLM-7B",
+  "license_weights": "Apache-2.0",
+  "license_code": "Apache-2.0",
+  "commercial_use": "yes",
+  "lifecycle": "GA",
+  "deprecation_notes": "Superseded, not deprecated: Meta's 'December 2025 Update' (2025-12-12) released omniASR_LLM_7B_v2 with improved CER (catalog hf-audio/omniasr-llm-7b-v2). v1 remains downloadable (HF facebook/omniASR-LLM-7B; dl.fbaipublicfiles.com/mms/omniASR-LLM-7B.pt). The Open ASR Leaderboard removed 'v1 Omnilingual' from its multilingual tab on 24-07-2026.",
+  "deployment": [
+   "local-server"
+  ],
+  "languages": "1,600+ (supported_langs list in the omnilingual-asr repo; {language_code}_{script} codes such as eng_Latn)",
+  "language_detection": "unknown",
+  "code_switching": "unknown",
+  "punctuation_casing": "unknown",
+  "keyword_prompting": "optional per-utterance language code (e.g. lang=['eng_Latn']); no keyword/vocabulary biasing documented",
+  "timestamps": "unknown",
+  "streaming": "none",
+  "batch": true,
+  "long_form": "Meta README: only audio shorter than 40 s is accepted for inference on the CTC and LLM suites; the unlimited-length variants (omniASR_LLM_Unlimited_*_v2) exist only for v2, so v1 needs external segmentation for long recordings.",
+  "native_diarization": "no",
+  "diarization_notes": null,
+  "max_speakers": null,
+  "hallucination_notes": "Autoregressive decoder; no hallucination rate published for this checkpoint.",
+  "routes": [],
+  "local": {
+   "runtimes": [
+    "omnilingual-asr pip package (fairseq2; ASRInferencePipeline(model_card='omniASR_LLM_7B'))"
+   ],
+   "disk_size_mb": 31205,
+   "ram_gb": null,
+   "vram_gb": 17,
+   "quantizations": "FP32 .pt 31.2 GB (30.0 GiB); BF16 inference per Meta table (~17 GiB VRAM, batch 1, 30 s, A100); no Transformers port of v1 (the hf-audio conversions are v2 only)",
+   "devices": "gpu-workstation, server",
+   "offline_inference_verified": "documented",
+   "internet_dependencies": "fairseq2 asset card downloads the checkpoint and tokenizer on first use (dl.fbaipublicfiles.com or Hugging Face); libsndfile needed for audio I/O; none at inference once cached."
+  },
+  "strengths": [
+   "1,600+ languages with optional language conditioning",
+   "OAL paper multilingual (de/fr/it/es/pt; snapshot 2026-03-27) average WER 4.68, ahead of Whisper large-v3 (4.81) in the same table",
+   "Apache-2.0 weights and code"
+  ],
+  "weaknesses": [
+   "Superseded by omniASR_LLM_7B_v2 (OAL multilingual 4.39 vs 4.68 for v1); removed from the leaderboard's multilingual tab 2026-07-24",
+   "Slow autoregressive decoding: Meta RTF 0.092 at batch 1; OAL multilingual RTFx 21.8",
+   "31 GB FP32 checkpoint, ~17 GiB VRAM (BF16, batch 1)",
+   "40 s input cap; no unlimited-length v1 variant",
+   "fairseq2 runtime only (no Transformers/ONNX/GGUF build of v1 found)"
+  ],
+  "source_ids": [
+   "S-WS11OPEN4-002",
+   "S-WS11OPEN4-003",
+   "S-WS11OPEN4-004",
+   "S-WS11OPEN4-005",
+   "S-WS11OPEN4-007",
+   "S-WS11OPEN4-018"
+  ],
+  "confidence": "high",
+  "notes": "Identity verified: the OAL paper v4 multilingual table lists 'Meta Omnilingual ASR LLM 7B' (4.68, RTFx 21.8) separately from 'Meta Omnilingual ASR LLM 7B v2' (4.39, RTFx 21.2), and Meta names the original checkpoint omniASR_LLM_7B and the successor omniASR_LLM_7B_v2, so this orphan is the v1 checkpoint. The 'meta/' prefix is the leaderboard's organisation label, not a Hugging Face org; the official HF repo is facebook/omniASR-LLM-7B (files omniASR-LLM-7B.pt + omniASR_tokenizer_v7.model = v1 omniASR_tokenizer_v1_variant7). A brief-section-3 id would be facebook/omniasr-llm-7b; the orphan id is kept so the OAL rows (B-WS03-1798..1804) join. WS07 row B-WS07-141 (keyed facebook/omniasr-llm-7b, OAL value 4.68) duplicates B-WS03-1798 and belongs here. release_date = Meta blog announcement (2025-11-10); arXiv 2025-11-12; HF repo created 2025-11-27. Parameter count identical to v2 (same architecture, different weights and tokenizer). No cloud host found (HF inference-provider mapping empty, 2026-12-13).",
+  "verification_status": "official-verified",
+  "consolidate_with": null,
+  "count_as_distinct_model": true
+ },
+ {
+  "model_id": "facebook/omniasr_llm_7b",
+  "name": "Omnilingual ASR LLM 7B (checkpoint version not stated by evaluator)",
+  "developer": "Meta AI (Omnilingual ASR Team)",
+  "category": "audio-llm",
+  "openness": "open-source",
+  "version": "Unknown: either omniASR_LLM_7B (v1, 2025-11) or omniASR_LLM_7B_v2 (2025-12-12). The AfriSwitch paper (2026-08-26) names only 'Omnilingual LLM 7B'.",
+  "release_date": "2025-11-10",
+  "architecture": "wav2vec2-style 7B speech encoder + LLM-inspired autoregressive Transformer decoder with optional language conditioning (same architecture and parameter count for v1 and v2)",
+  "parameters": "7.80B (7,801,041,536; same for v1 and v2)",
+  "weights_available": true,
+  "weights_url": "https://huggingface.co/facebook/omniASR-LLM-7B",
+  "license_weights": "Apache-2.0",
+  "license_code": "Apache-2.0",
+  "commercial_use": "yes",
+  "lifecycle": "GA",
+  "deprecation_notes": "If this was the v1 checkpoint, it is superseded (not deprecated) by omniASR_LLM_7B_v2 (Meta 'December 2025 Update').",
+  "deployment": [
+   "local-server"
+  ],
+  "languages": "1,600+ ({language_code}_{script} codes)",
+  "language_detection": "unknown",
+  "code_switching": "unknown",
+  "punctuation_casing": "unknown",
+  "keyword_prompting": "optional per-utterance language code; no keyword/vocabulary biasing documented",
+  "timestamps": "unknown",
+  "streaming": "none",
+  "batch": true,
+  "long_form": "Standard LLM checkpoints (v1 and v2) accept only audio shorter than 40 s per Meta README; v2 additionally has separate omniASR_LLM_Unlimited_*_v2 checkpoints. AfriSwitch VAD-segmented its audio and concatenated segments up to 40 s.",
+  "native_diarization": "no",
+  "diarization_notes": null,
+  "max_speakers": null,
+  "hallucination_notes": "AfriSwitch (vendor-authored) reports the system deleting embedded English spans in code-switched Swahili speech (qualitative example); no hallucination rate.",
+  "routes": [],
+  "local": {
+   "runtimes": [
+    "omnilingual-asr pip package / fairseq2 (cards omniASR_LLM_7B or omniASR_LLM_7B_v2)",
+    "transformers >= 5.24.0 (v2 only, as hf-audio/omniasr-llm-7b-v2)"
+   ],
+   "disk_size_mb": 31205,
+   "ram_gb": null,
+   "vram_gb": 17,
+   "quantizations": "FP32 30.0 GiB (both versions); BF16 inference per Meta table",
+   "devices": "gpu-workstation, server",
+   "offline_inference_verified": "documented",
+   "internet_dependencies": "Checkpoint download on first use (dl.fbaipublicfiles.com or Hugging Face); none at inference once cached."
+  },
+  "strengths": [
+   "Very broad language coverage (1,600+) with optional language conditioning",
+   "AfriSwitch (vendor-run, 12 African languages, zero-shot, dominant language supplied): average WER 51.46%, second of five systems, ahead of Gemini 3.6 (55.05%) and ElevenLabs (56.48%)"
+  ],
+  "weaknesses": [
+   "Checkpoint version not identifiable from the evaluating paper",
+   "AfriSwitch: outperformed on 11 of 12 languages by the authors' own Sahara V2.5; Igbo 75.52% and Luganda 85.33% WER",
+   "Deletes embedded-language spans in code-switched speech (qualitative, vendor-authored)",
+   "40 s input cap for standard checkpoints; 31 GB FP32; slow autoregressive decoding (Meta RTF 0.092)"
+  ],
+  "source_ids": [
+   "S-WS11OPEN4-002",
+   "S-WS11OPEN4-003",
+   "S-WS11OPEN4-004",
+   "S-WS11OPEN4-005",
+   "S-WS11OPEN4-008",
+   "S-WS11OPEN4-035"
+  ],
+  "confidence": "medium",
+  "notes": "VERSION-AMBIGUOUS ALIAS RECORD. Both candidate checkpoints are official public Meta releases (v1 omniASR_LLM_7B on HF facebook/omniASR-LLM-7B and dl.fbaipublicfiles.com; v2 omniASR_LLM_7B_v2 on dl.fbaipublicfiles.com and as the Transformers port hf-audio/omniasr-llm-7b-v2), so 'official-verified' means the model family and both checkpoints are verified; which one AfriSwitch ran is NOT. Full-text search of arXiv 2608.26434v1 (2026-12-13) found no 'omniASR' card name, no version suffix, no fairseq2 mention, no checkpoint and no HF link, only 'Omnilingual LLM 7B' citing the Omnilingual ASR paper. The orphan note's 'fairseq2 card omniASR_LLM_7B' is WS07's keying (B-WS07-015, keyed facebook/omniasr-llm-7b), not a statement in the paper. The paper appeared eight months after v2 shipped, so v2 is at least as likely as v1. Capability fields are those common to v1 and v2. AfriSwitch is authored by Intron Health, which builds the competing Sahara models (WS10 re-tiered C). Do not rank this record; attach its single AfriSwitch row to the family with revision 'v1 or v2 unknown', or to meta/omniasr_llm_7b / hf-audio/omniasr-llm-7b-v2 only if the authors confirm the checkpoint. Skeptic pass 2026-12-13: the orphan id facebook/omniasr_llm_7b is not a Hugging Face repo (Hub API HTTP 401; the official v1 repo is facebook/omniASR-LLM-7B), and AfriSwitch's own name strings are only 'Omnilingual LLM 7B' / 'Omnilingual 7B'. 'official-verified' therefore covers the model family and both candidate checkpoints, not the evaluated checkpoint.",
+  "verification_status": "official-verified",
+  "consolidate_with": [
+   "meta/omniasr_llm_7b",
+   "hf-audio/omniasr-llm-7b-v2"
+  ],
+  "count_as_distinct_model": false
+ },
+ {
+  "model_id": "facebook/seamless-m4t-v2-large",
+  "name": "SeamlessM4T v2 Large",
+  "developer": "Meta AI (Seamless Communication team)",
+  "category": "dedicated-asr",
+  "openness": "open-weight",
+  "version": "SeamlessM4T-Large v2 (UnitY2); HF facebook/seamless-m4t-v2-large @ 5f8cc790b1 (last modified 2024-01-04)",
+  "release_date": "2023-11",
+  "architecture": "UnitY2 multitask encoder-decoder: Conformer-based w2v-BERT 2.0 speech encoder (named by Meta as the core of the Seamless models) + text decoder for ASR / speech-to-text and text-to-text translation; hierarchical character-to-unit upsampling, non-autoregressive text-to-unit decoder and unit vocoder for speech output",
+  "parameters": "2.3B (card; HF safetensors metadata 2,309,249,669 F32 elements)",
+  "weights_available": true,
+  "weights_url": "https://huggingface.co/facebook/seamless-m4t-v2-large",
+  "license_weights": "CC-BY-NC-4.0",
+  "license_code": "MIT (seamless_communication code); Apache-2.0 (Transformers integration)",
+  "commercial_use": "no",
+  "lifecycle": "research",
+  "deprecation_notes": "No deprecation notice. No new model or README news after 2023-12-18; HF repo unchanged since 2024-01-04. The GitHub repo is not archived and still receives small fixes (last push 2026-12-07).",
+  "deployment": [
+   "local-desktop",
+   "local-server"
+  ],
+  "languages": "101 speech-input languages, 96 text input/output languages, 35 speech-output languages (card). ASR output needs a supported text language as tgt_lang.",
+  "language_detection": "unknown",
+  "code_switching": "unknown",
+  "punctuation_casing": "unknown",
+  "keyword_prompting": "none",
+  "timestamps": "unknown",
+  "streaming": "none",
+  "batch": true,
+  "long_form": "No long-form procedure on the card; utterance-level model. Streaming/simultaneous ASR is a separate model (SeamlessStreaming, facebook/seamless-streaming).",
+  "native_diarization": "no",
+  "diarization_notes": null,
+  "max_speakers": null,
+  "hallucination_notes": null,
+  "routes": [],
+  "local": {
+   "runtimes": [
+    "seamless_communication / fairseq2 (m4t_predict <audio> --task asr --tgt_lang <lang>)",
+    "transformers (SeamlessM4Tv2Model; SeamlessM4Tv2ForSpeechToText for text output)",
+    "unity.cpp (GGML, in the seamless_communication repo): documented with pre-converted files only for SeamlessM4T (v1) large and medium; ggml_convert.py examples name seamlessM4T_medium / seamlessM4T_large; support for v2 not documented"
+   ],
+   "disk_size_mb": 9237,
+   "ram_gb": null,
+   "vram_gb": null,
+   "quantizations": "FP32 safetensors 9.24 GB (2 shards); fairseq2 checkpoint seamlessM4T_v2_large.pt 9.07 GB; whole HF repo 29.9 GB (also m4t_v2_multitask_unity2.pt and vocoder_v2.pt); no documented GGML build for v2 (the unity.cpp download table lists SeamlessM4T_large v1 and SeamlessM4T_medium only)",
+   "devices": "laptop-cpu, apple-silicon, gpu-workstation, server",
+   "offline_inference_verified": "documented",
+   "internet_dependencies": "Weights from the Hugging Face Hub on first use; none at inference once cached. huggingface_hub telemetry/revalidation can be disabled with HF_HUB_OFFLINE=1 / HF_HUB_DISABLE_TELEMETRY=1."
+  },
+  "strengths": [
+   "One model for ASR plus speech/text translation across ~100 languages",
+   "Transformers integration (SeamlessM4Tv2Model / SeamlessM4Tv2ForSpeechToText)",
+   "Widely used research baseline (5.45M all-time downloads on HF)"
+  ],
+  "weaknesses": [
+   "CC-BY-NC-4.0 weights: not usable in a commercial product",
+   "HiKE Korean-English code-switching benchmark (off-the-shelf, not fine-tuned; the paper does not use the term zero-shot): overall MER 83.6 vs 26.1 for Whisper-Large; error rates far above Whisper-Large in every column",
+   "No timestamps, diarization or long-form procedure documented",
+   "No model updates since early 2024; newer Meta ASR (Omnilingual ASR) is Apache-2.0"
+  ],
+  "source_ids": [
+   "S-WS11OPEN4-009",
+   "S-WS11OPEN4-010",
+   "S-WS11OPEN4-011",
+   "S-WS11OPEN4-012"
+  ],
+  "confidence": "high",
+  "notes": "Identity verified on the official HF card (facebook/seamless-m4t-v2-large = 'SeamlessM4T-Large v2', 2.3B) and Meta's repo; HiKE cites 'Seamless-M4T-v2-large ... 2.3B' (arXiv 2312.05187), consistent with this repo, so its row B-WS07-004 joins directly. Category 'dedicated-asr' is the closest schema value: a multitask speech/text translation model whose ASR is one task, not an audio LLM. openness 'open-weight' because the weights are non-commercial (CC-BY-NC-4.0) although the code is MIT. release_date: HF repo created 2023-11-29, paper 2023-12-08 (exact announcement day not verified). lifecycle 'research' reflects the non-commercial licence and absence of model updates; weights remain downloadable (gated=false). No cloud host found (HF inference-provider mapping empty; card metadata inference: false). Not SeamlessM4T v1 (facebook/seamless-m4t-large) or SeamlessStreaming, which are separate models. Skeptic pass 2026-12-13: the unity.cpp/GGML path was removed from strengths because ggml/README.md documents and links GGML files only for SeamlessM4T v1 large and medium (S-WS11OPEN4-010).",
+  "verification_status": "official-verified",
+  "consolidate_with": null,
+  "count_as_distinct_model": true
+ },
+ {
+  "model_id": "moondream/parakeet-redux",
+  "name": "Moondream Parakeet Redux (1.58-bit ternary Parakeet TDT 0.6B v3)",
+  "developer": "Moondream (M87 Labs), derived from NVIDIA parakeet-tdt-0.6b-v3",
+  "category": "dedicated-asr",
+  "openness": "open-weight",
+  "version": "HF moondream/parakeet-redux @ 2bf128600a (single commit 2026-09-23)",
+  "release_date": "2026-09-22",
+  "architecture": "FastConformer-TDT, same architecture and tokenizer as parakeet-tdt-0.6b-v3; every encoder weight ternary (-1, 0, +1; '1.58-bit'), packed for Photon kernels; adds a small voice-activity head on the encoder subsampler",
+  "parameters": "~0.6B logical (parakeet-tdt-0.6b-v3 architecture); stored as 148.9M tensor elements (120.9M U8 packed ternary, 27.6M F16, 0.37M F32)",
+  "weights_available": true,
+  "weights_url": "https://huggingface.co/moondream/parakeet-redux",
+  "license_weights": "CC-BY-4.0",
+  "license_code": "Unknown (Photon runtime / moondream package declares no licence on PyPI; product page says free to run on own hardware)",
+  "commercial_use": "yes",
+  "lifecycle": "GA",
+  "deprecation_notes": null,
+  "deployment": [
+   "local-desktop",
+   "local-server"
+  ],
+  "languages": "25 European languages (same as parakeet-tdt-0.6b-v3): bg, hr, cs, da, nl, en, et, fi, fr, de, el, hu, it, lv, lt, mt, pl, pt, ro, ru, sk, sl, es, sv, uk. Language chosen automatically; Photon returns language null for Parakeet and accepts no language forcing.",
+  "language_detection": "unknown",
+  "code_switching": "unknown",
+  "punctuation_casing": "yes",
+  "keyword_prompting": "none (Photon rejects prompts for Parakeet models)",
+  "timestamps": "word",
+  "streaming": "simulated",
+  "batch": true,
+  "long_form": "Built-in VAD head: Photon cuts recordings at pauses into segments of at most 30 s, no external VAD needed; vendor TED-LIUM 3 long-form test (11 talks of 10-20 min) WER 2.51%. Photon encoded files and live sessions are limited to 24 hours.",
+  "native_diarization": "no",
+  "diarization_notes": null,
+  "max_speakers": null,
+  "hallucination_notes": "Vendor card: in noise the ternary encoder substitutes similar-sounding words more often, but 'dropped or invented content is not more frequent than the original's' (no rate published).",
+  "routes": [],
+  "local": {
+   "runtimes": [
+    "Moondream Photon (pip install moondream >= 2.4.0; device cpu, mps or cuda; AVX-512 VNNI on x86, NEON on ARM, Metal on Apple GPUs)"
+   ],
+   "disk_size_mb": 179,
+   "ram_gb": null,
+   "vram_gb": null,
+   "quantizations": "Ternary (1.58-bit) encoder, packed U8; 178 MB weights vs 1.2 GB for the original; no other formats published by Moondream",
+   "devices": "laptop-cpu, apple-silicon, gpu-workstation, server",
+   "offline_inference_verified": "documented",
+   "internet_dependencies": "Photon downloads the checkpoint from Hugging Face on first use and caches it; local Photon models need no Moondream API key (docs). Photon telemetry is not documented."
+  },
+  "strengths": [
+   "Very small: 178 MB, CPU-friendly; vendor-measured 113x real time on 8 Zen 5 cores (2.5x parakeet.cpp q8_0), 38x CPU / 43x GPU on an M2 MacBook Air",
+   "Vendor (Photon, OAL pipeline as of 2026-09): FLEURS-25 average WER 10.56 vs 11.62 for parakeet-tdt-0.6b-v3; TED-LIUM long-form 2.51 vs 2.71",
+   "Word and segment timestamps, punctuation and casing, built-in VAD segmentation for long files, live-audio previews",
+   "CC-BY-4.0 weights"
+  ],
+  "weaknesses": [
+   "Vendor: worse than the original on English (OAL 7 sets 6.55 vs 6.26), business speech (6.96 vs 6.15) and especially noise (MUSAN 9.04 vs 6.72)",
+   "Runs only in Photon (packed ternary format); Photon runtime licence not declared",
+   "Moondream docs' Speech Transcription page lists Photon ASR 'on supported NVIDIA GPUs' and does not list parakeet-redux, contradicting the card's CPU/Mac usage",
+   "All numbers are self-reported; not on the Open ASR Leaderboard"
+  ],
+  "source_ids": [
+   "S-WS11OPEN4-013",
+   "S-WS11OPEN4-014",
+   "S-WS11OPEN4-015",
+   "S-WS11OPEN4-016",
+   "S-WS11OPEN4-018",
+   "S-WS11OPEN4-029"
+  ],
+  "confidence": "medium",
+  "notes": "Identity verified on the official HF card and Hub API (moondream/parakeet-redux, gated=false) and the Moondream release post (2026-09-22, 'Introducing Moondream Parakeet Redux and Parakeet Ultra'). Distinct model from catalog moondream/parakeet-ultra (full-precision, further trained) and nvidia/parakeet-tdt-0.6b-v3 (its base). Benchmark join: the 9 orphan rows (S-WS03-018, evaluator 'HF Community Evals') come from the repo's .eval_results YAML, which is self-reported (source user moondream, 2026-09-21; scored with the OAL code through Photon on an NVIDIA GPU), so treat them as Tier C, not leaderboard runs. The YAML's tedlium_wer (2.51) is eleven full TED-LIUM 3 talks, not the leaderboard's (no longer distributed) TED-LIUM split, and its mean_wer 6.05 averages all eight sets; the card's 6.55 is the mean of the seven English short-form sets. The Open ASR Leaderboard changelog has no entry for this model (checked 2026-12-13). Streaming is 'simulated': Photon emits replacement transcript snapshots for live PCM (previews after 4 s, then every 2 s). CC-BY-4.0 requires attribution when the weights are redistributed (e.g. bundled in an app). Skeptic pass 2026-12-13, preserved contradiction: Fermion Research's Phonon-2 card (a competitor, own run of the leaderboard code on full test sets) lists Parakeet Redux at LS clean 1.94, LS other 4.35, AMI 9.16, Earnings-22 7.90, GigaSpeech 8.62, SPGI 4.01, VoxPopuli 3.87, average 5.69, versus Moondream's 6.55 (AMI 10.80, Earnings-22 9.95, VoxPopuli 6.07). Likely root cause: different test-set versions (Fermion's parakeet-tdt-0.6b-v3 row has VoxPopuli 3.19 and AMI 9.42 against Moondream's 5.88 and 10.86 for the same model, consistent with the leaderboard's cleaned AMI/VoxPopuli/Earnings-22 sets); both are Tier C. Install note: the card says moondream 2.4.0 or later, the release post says >=2.4.1 (2.4.1 uploaded to PyPI 2026-09-22).",
+  "verification_status": "official-verified",
+  "consolidate_with": null,
+  "count_as_distinct_model": true
+ },
+ {
+  "model_id": "openmoss-team/moss-transcribe-preview-2b",
+  "name": "MOSS-Transcribe-preview-2B",
+  "developer": "OpenMOSS Team",
+  "category": "audio-llm",
+  "openness": "open-weight",
+  "version": "HF OpenMOSS-Team/MOSS-Transcribe-preview-2B @ c98175cb20 (2026-06-26); weights = 'RL iter_9' (commit: rebranded from internal Musci-ASR-2.4B v2)",
+  "release_date": "2026-06-26",
+  "architecture": "Qwen3-Omni-MoE audio encoder (32 layers, d_model 1280, 128 mel bins) -> gated-MLP adapter (hidden 8192) -> Qwen3-1.7B-base decoder LM (28 layers, hidden 2048); autoregressive text generation; RL fine-tuned",
+  "parameters": "~2.4B (2,418,833,792 BF16 elements)",
+  "weights_available": true,
+  "weights_url": "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-preview-2B",
+  "license_weights": "Apache-2.0",
+  "license_code": "Apache-2.0 (custom modeling_Moss.py / processing_Moss.py in the repo)",
+  "commercial_use": "yes",
+  "lifecycle": "preview",
+  "deprecation_notes": null,
+  "deployment": [
+   "local-server"
+  ],
+  "languages": "English only (card)",
+  "language_detection": "no",
+  "code_switching": "not-supported",
+  "punctuation_casing": "unknown",
+  "keyword_prompting": "unknown (single dataset-agnostic chat template; no biasing documented)",
+  "timestamps": "unknown",
+  "streaming": "none",
+  "batch": true,
+  "long_form": "Not documented; card examples decode one clip with max_new_tokens=512. The OAL evaluation is short-form only.",
+  "native_diarization": "no",
+  "diarization_notes": "Not a diarization model; the separate catalog model openmoss-team/moss-transcribe-diarize (0.9B) covers speaker attribution.",
+  "max_speakers": null,
+  "hallucination_notes": "Autoregressive LLM decoder; no hallucination rate published. Card warns it may perform worse on accents, noise, overlapping speakers and far-field audio.",
+  "routes": [],
+  "local": {
+   "runtimes": [
+    "transformers with trust_remote_code (AutoModelForCausalLM + MossProcessor from the repo)"
+   ],
+   "disk_size_mb": 4838,
+   "ram_gb": null,
+   "vram_gb": null,
+   "quantizations": "BF16 safetensors, one 4.84 GB shard; no official quantized build",
+   "devices": "gpu-workstation, server",
+   "offline_inference_verified": "documented",
+   "internet_dependencies": "Weights, custom code and chat template downloaded from the Hugging Face Hub on first use (hf_hub_download in the card example); none at inference once cached. Remote code executes from the repo (trust_remote_code=True). huggingface_hub telemetry/revalidation can be disabled with HF_HUB_OFFLINE=1."
+  },
+  "strengths": [
+   "Uploader-committed YAML attributed to the Open ASR Leaderboard (source field hf-audio, 2026-06-22; HF evalResults verified=false): 7-set English average WER 4.87 (AMI 8.37, Earnings22 7.84, GigaSpeech 6.78, LS clean 1.21, LS other 2.84, SPGI 1.63, VoxPopuli 5.39), RTFx 173",
+   "Apache-2.0 weights; compact for an LLM-decoder ASR (2.4B)"
+  ],
+  "weaknesses": [
+   "English only; labelled 'preview' and intended 'for research and evaluation purposes'",
+   "RL fine-tuned on the Open ASR Leaderboard training splits, so its leaderboard scores are in-domain for the benchmark's datasets",
+   "Requires trust_remote_code custom modeling; no timestamps, streaming or long-form path documented",
+   "Card limitations: may degrade on heavy accents, noise, overlapping speakers, far-field audio and domain terms"
+  ],
+  "source_ids": [
+   "S-WS11OPEN4-017",
+   "S-WS11OPEN4-018"
+  ],
+  "confidence": "medium",
+  "notes": "Identity verified on the official HF card and Hub API (OpenMOSS-Team/MOSS-Transcribe-preview-2B, gated=false); the lowercase orphan id matches the repo case-insensitively. Distinct from catalog openmoss-team/moss-transcribe-diarize (0.9B) and the cloud MOSS-Transcribe-Diarize-Pro. The leaderboard changelog adds it on 29-06-2026; the repo's .eval_results YAML names hf-audio / open-asr-leaderboard as its source (2026-06-22), but it was committed by the uploader (Cb1ock, 2026-06-26), the source field is self-declared, HF evalResults marks it verified=false, and the leaderboard results dataset is gated (HTTP 401). The 9 orphan rows (S-WS03-018) may be copies of a leaderboard run but are not independently verified; treat them as Tier C. The YAML date also precedes the leaderboard's 24 June 2026 switch to H200 GPUs and the updated normalizer, so the values may not match the protocol of the 29-06-2026 listing. Commit history shows a README initially copied from a TTS project was replaced the same day. The card's BibTeX says year 2025 although the repo was created 2026-06-26. openness 'open-weight' because training data/recipes are not released (inference code is Apache-2.0). No cloud host (HF inference-provider mapping empty, 2026-12-13); no OpenMOSS API listing for this model was checked.",
+  "verification_status": "official-verified",
+  "consolidate_with": null,
+  "count_as_distinct_model": true
+ },
+ {
+  "model_id": "soundsgoodai/zipformer-transducer-xl-290m",
+  "name": "Zipformer Transducer XL 290M (SoundsGood AI)",
+  "developer": "SoundsGood AI",
+  "category": "dedicated-asr",
+  "openness": "open-weight",
+  "version": "HF soundsgoodai/Zipformer-transducer-XL-290M @ fcf07aebee (2026-07-10, licence change); weights uploaded 2026-05-12",
+  "release_date": "2026-05-12",
+  "architecture": "Icefall/k2 pruned-transducer Zipformer (non-causal; 6 stacks, encoder dims 192-1024, downsampling 1,2,4,8,4,2; stateless decoder context 2, joiner 512); BPE SentencePiece tokens; Kaldi 80-bin fbank input",
+  "parameters": "288M (card; name says 290M)",
+  "weights_available": true,
+  "weights_url": "https://huggingface.co/soundsgoodai/Zipformer-transducer-XL-290M",
+  "license_weights": "CC-BY-NC-4.0 (since 2026-07-10; the card declared Apache-2.0 from 2026-05-12 to 2026-07-10)",
+  "license_code": "Apache-2.0 (k2-fsa/icefall runtime, GitHub licence field; the model repo ships no code)",
+  "commercial_use": "no",
+  "lifecycle": "GA",
+  "deprecation_notes": null,
+  "deployment": [
+   "local-server"
+  ],
+  "languages": "English only",
+  "language_detection": "no",
+  "code_switching": "not-supported",
+  "punctuation_casing": "yes",
+  "keyword_prompting": "none documented",
+  "timestamps": "unknown",
+  "streaming": "none",
+  "batch": true,
+  "long_form": "Not documented; offline short-form model evaluated on OAL short-form sets. 16 kHz mono input required.",
+  "native_diarization": "no",
+  "diarization_notes": null,
+  "max_speakers": null,
+  "hallucination_notes": "Transducer (no free-running LM decoder); no hallucination measurement found.",
+  "routes": [],
+  "local": {
+   "runtimes": [
+    "k2-fsa Icefall (zipformer/pretrained.py; greedy_search, modified_beam_search, fast_beam_search)",
+    "open_asr_leaderboard/soundsgoodai runner (kaldi-native-fbank + Icefall)"
+   ],
+   "disk_size_mb": 1153,
+   "ram_gb": null,
+   "vram_gb": null,
+   "quantizations": "Single PyTorch model.pt (1.15 GB); no ONNX / sherpa-onnx / int8 export published",
+   "devices": "gpu-workstation, server",
+   "offline_inference_verified": "documented",
+   "internet_dependencies": "Download the repo from the Hugging Face Hub once (huggingface-cli download); decoding runs from a local Icefall checkout with no network."
+  },
+  "strengths": [
+   "Uploader-committed YAML attributed to the Open ASR Leaderboard (source field hf-audio, 2026-06-26; HF evalResults verified=false; modified_beam_search beam 6): 7-set English average WER 6.71, RTFx 144",
+   "Small (288M) offline English model with punctuation, casing and digit-normalised numbers/dates/currency"
+  ],
+  "weaknesses": [
+   "CC-BY-NC-4.0 weights since 2026-07-10: no commercial use",
+   "AMI meetings WER 13.96 (worst of its sets); trained on the training portions of the same corpora the leaderboard tests (in-domain)",
+   "Offline only ('not intended for streaming decoding'); Icefall/k2 runtime only, no ONNX export",
+   "Superseded within the family by the CR-CTC sibling (OAL average 5.56)"
+  ],
+  "source_ids": [
+   "S-WS11OPEN4-019",
+   "S-WS11OPEN4-018",
+   "S-WS11OPEN4-021",
+   "S-WS11OPEN4-034"
+  ],
+  "confidence": "high",
+  "notes": "Identity verified on the official HF card and Hub API (soundsgoodai/Zipformer-transducer-XL-290M, gated=false); the orphan id is the lowercase repo id. Added to the Open ASR Leaderboard on 13-06-2026 ('SoundsgoodAI Zipformer XL'); the YAML behind the 9 orphan rows (S-WS03-018) names hf-audio / open-asr-leaderboard as its source (2026-06-26), but it was committed by the uploader (SoundsGoodAI account, 'Update Open ASR leaderboard results', 2026-06-26, after 'Align WERs with Open ASR Leaderboard' commits from 2026-05-13), the source field is self-declared, HF evalResults marks it verified=false, and the leaderboard results dataset is gated (HTTP 401). Leaderboard provenance is plausible but not independently verified; treat the rows as Tier C. Training mixture ~18,700 h from the training portions of LibriSpeech, Earnings-22, AMI, Common Voice 25.0/Spontaneous 3.0 English, GigaSpeech XL, SPGISpeech, TED-LIUM 3 and VoxPopuli (ESB datasets), transcripts LLM-normalised; 35 epochs on 8x B200. Licence history (Apache-2.0 until 2026-07-10, then CC-BY-NC-4.0) is a question for WS09: copies obtained before the change carried an Apache-2.0 declaration. Distinct from the CR-CTC sibling (separate checkpoint, extra CR-CTC head) and from the Qualcomm/k2-fsa streaming Zipformer.",
+  "verification_status": "official-verified",
+  "consolidate_with": null,
+  "count_as_distinct_model": true
+ },
+ {
+  "model_id": "soundsgoodai/zipformer-cr-ctc-transducer-xl-290m",
+  "name": "Zipformer CR-CTC Transducer XL 290M (SoundsGood AI)",
+  "developer": "SoundsGood AI",
+  "category": "dedicated-asr",
+  "openness": "open-weight",
+  "version": "HF soundsgoodai/Zipformer-cr-ctc-transducer-XL-290M @ d410fb15a7 (2026-07-19); checkpoint uploaded 2026-07-09",
+  "release_date": "2026-07-09",
+  "architecture": "Icefall/k2 pruned-transducer Zipformer (same 288M configuration as the transducer sibling) trained with a transducer objective plus CR-CTC (consistency-regularised CTC) auxiliary loss; checkpoint carries both transducer and CTC heads",
+  "parameters": "288M (card; name says 290M)",
+  "weights_available": true,
+  "weights_url": "https://huggingface.co/soundsgoodai/Zipformer-cr-ctc-transducer-XL-290M",
+  "license_weights": "CC-BY-NC-4.0 (since 2026-07-10; the card declared Apache-2.0 on 2026-07-09)",
+  "license_code": "Apache-2.0 (k2-fsa/icefall runtime, GitHub licence field; the model repo ships no code)",
+  "commercial_use": "no",
+  "lifecycle": "GA",
+  "deprecation_notes": null,
+  "deployment": [
+   "local-server"
+  ],
+  "languages": "English only",
+  "language_detection": "no",
+  "code_switching": "not-supported",
+  "punctuation_casing": "yes",
+  "keyword_prompting": "none documented",
+  "timestamps": "unknown",
+  "streaming": "none",
+  "batch": true,
+  "long_form": "Not documented; offline short-form model. 16 kHz mono input required.",
+  "native_diarization": "no",
+  "diarization_notes": null,
+  "max_speakers": null,
+  "hallucination_notes": "Transducer/CTC decoding; no hallucination measurement found.",
+  "routes": [],
+  "local": {
+   "runtimes": [
+    "k2-fsa Icefall (zipformer/pretrained.py transducer decoding; zipformer/pretrained_ctc.py ctc-decoding; load with --use-ctc true --use-cr-ctc true)",
+    "open_asr_leaderboard/soundsgoodai runner"
+   ],
+   "disk_size_mb": 1155,
+   "ram_gb": null,
+   "vram_gb": null,
+   "quantizations": "Single PyTorch model.pt (1.16 GB); no ONNX / int8 export published",
+   "devices": "gpu-workstation, server",
+   "offline_inference_verified": "documented",
+   "internet_dependencies": "Download the repo from the Hugging Face Hub once; decoding runs from a local Icefall checkout with no network."
+  },
+  "strengths": [
+   "Uploader-committed YAML attributed to the Open ASR Leaderboard (source field hf-audio, 2026-07-19; HF evalResults verified=false; transducer modified_beam_search beam 6): 7-set English average WER 5.56 (AMI 11.30, Earnings22 7.64, GigaSpeech 8.41, LS clean 1.31, LS other 3.01, SPGI 1.64, VoxPopuli 5.60)",
+   "Better than its transducer-only sibling on every OAL set at the same size; CTC decoding also available for faster inference"
+  ],
+  "weaknesses": [
+   "CC-BY-NC-4.0 weights since 2026-07-10: no commercial use",
+   "Trained on the training portions of the corpora the leaderboard tests (in-domain); CTC-decoding WER not reported; no RTFx in the YAML",
+   "Offline only; Icefall/k2 runtime only, no ONNX export"
+  ],
+  "source_ids": [
+   "S-WS11OPEN4-020",
+   "S-WS11OPEN4-019",
+   "S-WS11OPEN4-018",
+   "S-WS11OPEN4-021",
+   "S-WS11OPEN4-034"
+  ],
+  "confidence": "high",
+  "notes": "Identity verified on the official HF card and Hub API (soundsgoodai/Zipformer-cr-ctc-transducer-XL-290M, gated=false); orphan id = lowercase repo id. Added to the Open ASR Leaderboard on 16-07-2026; the YAML behind the 8 orphan rows (S-WS03-018) names hf-audio / open-asr-leaderboard as its source (2026-07-19), but it was committed by the uploader (videodanchik, 'Align results with Open ASR Leaderboard', 2026-07-19), the source field is self-declared, HF evalResults marks it verified=false, and the leaderboard results dataset is gated (HTTP 401). Treat the rows as Tier C until the leaderboard values can be read. Same training mixture as the transducer sibling (~18,700 h, ESB training portions + Common Voice English), trained on 8x B300. A separate checkpoint from soundsgoodai/zipformer-transducer-xl-290m, so a separate record. Licence changed from Apache-2.0 to CC-BY-NC-4.0 one day after upload (WS09 question).",
+  "verification_status": "official-verified",
+  "consolidate_with": null,
+  "count_as_distinct_model": true
+ },
+ {
+  "model_id": "k2-fsa/zipformer-streaming-(qualcomm/zipformer)",
+  "name": "Streaming Zipformer zh-en (Qualcomm AI Hub build)",
+  "developer": "Qualcomm AI Hub (export/compile) of the community checkpoint pfluo/k2fsa-zipformer-chinese-english-mixed (k2-fsa Icefall recipe)",
+  "category": "dedicated-asr",
+  "openness": "open-weight",
+  "version": "Qualcomm AI Hub Models v0.68.0 (qualcomm/Zipformer @ 67bd88603f, 2026-12-02); source checkpoint pfluo/k2fsa-zipformer-chinese-english-mixed exp/pretrained.pt",
+  "release_date": "2026-01-28",
+  "architecture": "Icefall pruned_transducer_stateless7_streaming Zipformer transducer (causal, chunked streaming encoder + stateless decoder + joiner), with linear layers replaced by conv layers for edge inference; split into encoder (63.2M), decoder (3.47M) and joiner (3.21M)",
+  "parameters": "~69.9M (encoder 63.2M + decoder 3.47M + joiner 3.21M)",
+  "weights_available": true,
+  "weights_url": "https://huggingface.co/qualcomm/Zipformer",
+  "license_weights": "Apache-2.0 (card tag); Qualcomm LICENSE points the original model's licence to the Transformers v4.42.3 LICENSE, while the source checkpoint card itself is tagged Apache-2.0",
+  "license_code": "Apache-2.0 (card tag; ai-hub-models)",
+  "commercial_use": "yes",
+  "lifecycle": "GA",
+  "deprecation_notes": null,
+  "deployment": [
+   "local-mobile",
+   "local-desktop"
+  ],
+  "languages": "Chinese (Mandarin) + English mixed (source checkpoint card); Qualcomm card does not state languages",
+  "language_detection": "no",
+  "code_switching": "claimed",
+  "punctuation_casing": "unknown",
+  "keyword_prompting": "none",
+  "timestamps": "unknown",
+  "streaming": "native",
+  "batch": false,
+  "long_form": "Streaming: the encoder consumes 80x71 fbank frames (0.71 s of audio) per call with cached state; max decoded length 200 tokens per the card's latency assumption. No long-form accuracy figures.",
+  "native_diarization": "no",
+  "diarization_notes": null,
+  "max_speakers": null,
+  "hallucination_notes": null,
+  "routes": [],
+  "local": {
+   "runtimes": [
+    "Qualcomm AI Hub pre-exported PRECOMPILED_QNN_ONNX (QAIRT 2.51, ONNX Runtime 1.30.0 QNN EP)",
+    "QNN_CONTEXT_BINARY (QAIRT 2.51)",
+    "qai_hub_models Python library for custom export (AI Hub Workbench account needed to compile/profile on hosted devices)"
+   ],
+   "disk_size_mb": 267,
+   "ram_gb": null,
+   "vram_gb": null,
+   "quantizations": "float (encoder 242 MB, decoder 13.2 MB, joiner 12.2 MB) and 'mixed' (encoder w8a16, decoder/joiner w16a16)",
+   "devices": "phone-flagship, laptop-cpu",
+   "offline_inference_verified": "documented",
+   "internet_dependencies": "Pre-exported assets are downloaded once from Qualcomm's public S3 bucket; on-device inference runs offline on the Snapdragon NPU. Custom export/profiling goes through the cloud AI Hub Workbench."
+  },
+  "strengths": [
+   "Pre-compiled for Snapdragon NPUs (8 Gen 1/3, 8 Elite Gen 5/6, X/X2 Elite, Dragonwing IoT); vendor-profiled encoder call ~6.6-12.7 ms float for 0.71 s of audio (B-WS08-413..420)",
+   "Small streaming transducer (~70M params, 267 MB float) with Chinese-English mixed recognition"
+  ],
+  "weaknesses": [
+   "Qualcomm card reports no WER; source checkpoint card reports only Chinese test sets (AIShell-1 3.04, WenetSpeech TEST_NET 8.97, TEST_MEETING 8.83 with streaming modified beam search)",
+   "Checkpoint is a 2023 community model (pfluo), not an official k2-fsa release; training corpora not named beyond a '12k_hour' subset label",
+   "'mixed' precision is slower than float on the profiled NPUs (WS08 rows)",
+   "Licence pointer on the Qualcomm card is inconsistent (refers to the Transformers LICENSE)"
+  ],
+  "source_ids": [
+   "S-WS11OPEN4-022",
+   "S-WS11OPEN4-023",
+   "S-WS11OPEN4-024",
+   "S-WS11OPEN4-021"
+  ],
+  "confidence": "medium",
+  "notes": "BUILD/ROUTE RECORD. The orphan id 'k2-fsa/zipformer-streaming-(qualcomm/zipformer)' is not a real repository id; it labels the Qualcomm AI Hub build at https://huggingface.co/qualcomm/Zipformer (identity verified on the official Qualcomm card and its v0.68.0 source code, which downloads pfluo/k2fsa-zipformer-chinese-english-mixed exp/pretrained.pt). The underlying model is therefore the pfluo checkpoint, not an official k2-fsa release, and it is recorded separately as pfluo/k2fsa-zipformer-chinese-english-mixed; consolidate this record into it as a Qualcomm on-device route and count it once. The 9 WS08 rows (S-WS08-062, disk and encoder latency) were already re-keyed by the WS10 audit to pfluo/k2fsa-zipformer-chinese-english-mixed. release_date is the qualcomm/Zipformer HF repo creation date (2026-01-28); the AI Hub release version read is v0.68.0. 'code_switching: claimed' reflects the source card's 'Chinese-English mixed' naming; no code-switching benchmark found.",
+  "verification_status": "official-verified",
+  "consolidate_with": "pfluo/k2fsa-zipformer-chinese-english-mixed",
+  "count_as_distinct_model": false
+ },
+ {
+  "model_id": "pfluo/k2fsa-zipformer-chinese-english-mixed",
+  "name": "k2-fsa Streaming Zipformer Chinese-English mixed (pfluo)",
+  "developer": "pfluo (community contributor; k2-fsa Icefall pruned_transducer_stateless7_streaming recipe)",
+  "category": "dedicated-asr",
+  "openness": "open-weight",
+  "version": "HF pfluo/k2fsa-zipformer-chinese-english-mixed @ 6cedcc69d2 (README 2026-12-06); float model added 2023-05-11, exports updated 2024-04-27; exp/pretrained.pt (card results quote epoch-14)",
+  "release_date": "2023-01-13",
+  "architecture": "Icefall pruned_transducer_stateless7_streaming: causal Zipformer encoder (5 stacks, layers 2,4,3,2,4, encoder dim 384, downsampling 1,2,4,8,2) + stateless decoder (context 2, dim 512) + joiner (512); char+BPE units (vocab 6,254); 80-bin fbank",
+  "parameters": "~69.9M per the Qualcomm export (encoder 63.2M + decoder 3.47M + joiner 3.21M); not stated on the source card",
+  "weights_available": true,
+  "weights_url": "https://huggingface.co/pfluo/k2fsa-zipformer-chinese-english-mixed",
+  "license_weights": "Apache-2.0 (card tag)",
+  "license_code": "Apache-2.0 (card tag); Icefall/k2 runtime",
+  "commercial_use": "yes",
+  "lifecycle": "unknown",
+  "deprecation_notes": null,
+  "deployment": [
+   "local-mobile",
+   "local-desktop",
+   "local-server"
+  ],
+  "languages": "Mandarin Chinese + English (mixed), per card",
+  "language_detection": "no",
+  "code_switching": "claimed",
+  "punctuation_casing": "unknown",
+  "keyword_prompting": "none documented (repo includes a small RNN LM for shallow fusion)",
+  "timestamps": "unknown",
+  "streaming": "native",
+  "batch": true,
+  "long_form": "Streaming chunked decoding (decode-chunk-len 64 in the card's decode command; trained with short_chunk_size 50, num_left_chunks 4); no long-form evaluation published.",
+  "native_diarization": "no",
+  "diarization_notes": null,
+  "max_speakers": null,
+  "hallucination_notes": null,
+  "routes": [],
+  "local": {
+   "runtimes": [
+    "k2-fsa Icefall (PyTorch pretrained.pt, TorchScript cpu_jit.pt)",
+    "ONNX encoder/decoder/joiner exports (fp32 and int8) in the repo",
+    "Qualcomm AI Hub QNN build (qualcomm/Zipformer; see k2-fsa/zipformer-streaming-(qualcomm/zipformer))"
+   ],
+   "disk_size_mb": 295,
+   "ram_gb": null,
+   "vram_gb": null,
+   "quantizations": "PyTorch fp32 (pretrained.pt 302 MB); ONNX fp32 (encoder 269 MB + decoder 13.9 MB + joiner 12.8 MB) and int8 (encoder 80.5 MB, joiner 3.3 MB); Qualcomm float and w8a16 'mixed' NPU builds",
+   "devices": "phone-flagship, laptop-cpu, server",
+   "offline_inference_verified": "documented",
+   "internet_dependencies": "One-time download from the Hugging Face Hub; inference fully local."
+  },
+  "strengths": [
+   "Small streaming transducer for Mandarin-English mixed speech, with ONNX int8 exports and a Qualcomm NPU build",
+   "Source card (self-reported, streaming modified beam search): AIShell-1 3.04 (2.77 with LM shallow fusion), WenetSpeech TEST_NET 8.97, TEST_MEETING 8.83"
+  ],
+  "weaknesses": [
+   "Community checkpoint from 2023 with minimal documentation; training corpora not named (training_subset '12k_hour' in the logged parameters)",
+   "No English WER published; metric for the Chinese sets not labelled (CER implied)",
+   "No punctuation/casing or timestamp behaviour documented"
+  ],
+  "source_ids": [
+   "S-WS11OPEN4-024",
+   "S-WS11OPEN4-022",
+   "S-WS11OPEN4-023",
+   "S-WS11OPEN4-021"
+  ],
+  "confidence": "medium",
+  "notes": "UPSTREAM CANONICAL RECORD added by this batch (not in the orphan list) because the WS10 audit re-keyed the 9 Qualcomm AI Hub rows (B-WS08-413..421, S-WS08-062) to this id, which had no catalog record. Identity verified on the HF card and Hub API (createdAt 2023-01-13, gated=false, apache-2.0, zh+en) and through Qualcomm's ai-hub-models v0.68.0 code, which loads exp/pretrained.pt from this repo. 'disk_size_mb' 295 = ONNX fp32 encoder+decoder+joiner; the Qualcomm float NPU build is 267 MB. Parameter count is taken from Qualcomm's export, not the source card. The card's results quote epoch-14 while the repo ships exp/pretrained.pt and epoch-99 exports; which epoch pretrained.pt holds is not stated. 'code_switching: claimed' reflects the 'Chinese-English mixed' naming only. Skeptic pass 2026-12-13: lifecycle changed from 'research' to 'unknown'; the card has no intended-use, release-status or maintenance statement (last weight/export change 2024-04-27, README edit 2026-12-06).",
+  "verification_status": "official-verified",
+  "consolidate_with": null,
+  "count_as_distinct_model": true
+ },
+ {
+  "model_id": "fluidinference/paraformer-large-zh-coreml",
+  "name": "Paraformer-large zh (CoreML, FluidAudio build)",
+  "developer": "FluidInference (CoreML conversion) of Alibaba FunASR Paraformer-large",
+  "category": "dedicated-asr",
+  "openness": "open-weight",
+  "version": "HF FluidInference/paraformer-large-zh-coreml @ 9b4faaa06e (2026-09-25); converted from ModelScope iic/speech_paraformer-large_asr_nat-zh-cn-16k-common-vocab8404-pytorch",
+  "release_date": "2026-05-31",
+  "architecture": "Non-autoregressive Paraformer: SANM encoder + CIF predictor (integrate-and-fire) + parallel single-pass decoder, split into CoreML stages (FP32 CPU preprocessor -> 560-d LFR features; FP16/int8 ANE encoder with enumerated buckets 128-1800 frames; CIF alphas; FP16/int8 ANE decoder with fixed enc 512 / 128 tokens); 8,404-character vocabulary",
+  "parameters": "~220M (upstream Paraformer-zh card); not restated by FluidInference",
+  "weights_available": true,
+  "weights_url": "https://huggingface.co/FluidInference/paraformer-large-zh-coreml",
+  "license_weights": "Other: 'paraformer-upstream' (card points to FunASR; FunASR Model Open Source License Agreement v1.1 applies to weights and derivatives)",
+  "license_code": "Apache-2.0 (FluidAudio SDK)",
+  "commercial_use": "restricted",
+  "lifecycle": "GA",
+  "deprecation_notes": null,
+  "deployment": [
+   "local-desktop"
+  ],
+  "languages": "Mandarin Chinese (zh) per card",
+  "language_detection": "no",
+  "code_switching": "unknown",
+  "punctuation_casing": "no",
+  "keyword_prompting": "none",
+  "timestamps": "unknown",
+  "streaming": "none",
+  "batch": true,
+  "long_form": "Encoder buckets up to 1,800 LFR frames and a fixed 128-token decoder; no long-form or VAD procedure documented for this build (the decoder pads short clips to 512 frames).",
+  "native_diarization": "no",
+  "diarization_notes": null,
+  "max_speakers": null,
+  "hallucination_notes": "Non-autoregressive (CIF emits one token per character); no hallucination measurement found.",
+  "routes": [],
+  "local": {
+   "runtimes": [
+    "FluidAudio (Swift; fluidaudiocli paraformer-transcribe, --int8 for the int8 build)",
+    "Core ML (computeUnits .cpuAndNeuralEngine)"
+   ],
+   "disk_size_mb": 411,
+   "ram_gb": 0.38,
+   "vram_gb": null,
+   "quantizations": "fp16 encoder+decoder 411 MB (default); int8 207 MB; FP32 CPU front-end; repo total 653 MB with both precisions",
+   "devices": "apple-silicon",
+   "offline_inference_verified": "documented",
+   "internet_dependencies": "Model files downloaded once from Hugging Face by FluidAudio; inference on-device (CPU + Neural Engine)."
+  },
+  "strengths": [
+   "Vendor (FluidAudio, M5 Pro ANE, AISHELL-1 test 7,176 utts): CER 2.12% for fp16 and int8 vs ~1.95% official, median RTFx 85x / 84x, peak RAM 0.38 / 0.24 GB",
+   "int8 build halves size (207 MB) with unchanged CER"
+  ],
+  "weaknesses": [
+   "Mandarin only; no punctuation (FunASR's ct-punc is a separate model) and no timestamps documented",
+   "~0.17 pp CER gap to the official model from fp16 and fixed-shape decoder padding",
+   "Upstream FunASR model licence has unusual terms (attribution and name retention, forfeiture for 'denigration', unilateral revision); HF mirror tags Apache-2.0 instead",
+   "Slower than SenseVoice in FluidAudio (~85x vs ~400x)"
+  ],
+  "source_ids": [
+   "S-WS11OPEN4-025",
+   "S-WS11OPEN4-030",
+   "S-WS11OPEN4-026",
+   "S-WS11OPEN4-027",
+   "S-WS11OPEN4-033"
+  ],
+  "confidence": "medium",
+  "notes": "BUILD/ROUTE RECORD. Identity verified on the official FluidInference HF card and Hub API (gated=false): a format conversion only ('no retraining') of FunASR Paraformer-large zh, upstream ModelScope iic/speech_paraformer-large_asr_nat-zh-cn-16k-common-vocab8404-pytorch. The ModelScope page is blocked by the corporate web filter and was not read; the upstream identity is instead confirmed through the official FunASR HF mirror funasr/paraformer-zh, whose configuration.json maps to that ModelScope id. Consolidate into funasr/paraformer-zh (record added by this batch) as an Apple on-device route and count the model once. The 8 WS08 rows (S-WS08-008: CER, RTFx, disk, RAM for fp16 and int8) were already re-keyed by the WS10 audit to funasr/paraformer-zh. The current file list includes a ParaformerCifAlphas stage and the benchmark doc says CIF alphas run on the ANE, while the card text still describes the CIF predictor as host-side. release_date = HF repo creation (2026-05-31). 'commercial_use: restricted' reflects the FunASR licence conditions, not a non-commercial clause (WS09 to review).",
+  "verification_status": "official-verified",
+  "consolidate_with": "funasr/paraformer-zh",
+  "count_as_distinct_model": false
+ },
+ {
+  "model_id": "funasr/paraformer-zh",
+  "name": "Paraformer-large zh (FunASR; ModelScope iic/speech_paraformer-large_asr_nat-zh-cn-16k-common-vocab8404-pytorch)",
+  "developer": "FunASR team, Alibaba (Tongyi Lab / DAMO Academy)",
+  "category": "dedicated-asr",
+  "openness": "open-weight",
+  "version": "HF funasr/paraformer-zh @ d7811ee3ac (2026-06-19); same checkpoint as ModelScope iic/speech_paraformer-large_asr_nat-zh-cn-16k-common-vocab8404-pytorch per configuration.json",
+  "release_date": "2024-02-01",
+  "architecture": "Paraformer non-autoregressive ASR: SANM encoder + CIF predictor + parallel decoder; 16 kHz; 8,404 Chinese-character vocabulary",
+  "parameters": "220M (card)",
+  "weights_available": true,
+  "weights_url": "https://huggingface.co/funasr/paraformer-zh",
+  "license_weights": "Contradictory: HF card tag Apache-2.0; FunASR Model Open Source License Agreement v1.1 (MODEL_LICENSE) covers FunASR model weights and derivatives",
+  "license_code": "MIT (modelscope/FunASR toolkit, GitHub licence field); weights fall under MODEL_LICENSE v1.1, see license_weights",
+  "commercial_use": "restricted",
+  "lifecycle": "GA",
+  "deprecation_notes": null,
+  "deployment": [
+   "local-server",
+   "local-desktop"
+  ],
+  "languages": "Mandarin Chinese with English mixed recognition (card: 'Chinese + English')",
+  "language_detection": "no",
+  "code_switching": "claimed",
+  "punctuation_casing": "no",
+  "keyword_prompting": "none documented for this checkpoint",
+  "timestamps": "unknown",
+  "streaming": "none",
+  "batch": true,
+  "long_form": "Via the FunASR AutoModel pipeline with the separate funasr/fsmn-vad model ('built-in VAD for long audio'); the bare model is utterance-level.",
+  "native_diarization": "no",
+  "diarization_notes": "FunASR pipeline adds speaker labels through the separate funasr/campplus speaker model; not part of this checkpoint.",
+  "max_speakers": null,
+  "hallucination_notes": "Non-autoregressive; no hallucination measurement found.",
+  "routes": [],
+  "local": {
+   "runtimes": [
+    "FunASR AutoModel (PyTorch; hub='hf' or ModelScope)",
+    "FunASR ONNX export (card: 'ONNX export supported')",
+    "FluidAudio CoreML build (fluidinference/paraformer-large-zh-coreml)"
+   ],
+   "disk_size_mb": 881,
+   "ram_gb": null,
+   "vram_gb": null,
+   "quantizations": "PyTorch model.pt 880 MB; CoreML fp16 411 MB / int8 207 MB (FluidInference build)",
+   "devices": "laptop-cpu, apple-silicon, gpu-workstation, server",
+   "offline_inference_verified": "documented",
+   "internet_dependencies": "Model download from Hugging Face or ModelScope on first use; inference local."
+  },
+  "strengths": [
+   "Fast non-autoregressive Mandarin ASR ('120x realtime on GPU', vendor); official AISHELL-1 CER ~1.95% as quoted by FluidInference",
+   "FunASR pipeline adds VAD, punctuation and speaker labels with companion models; CoreML and ONNX paths exist"
+  ],
+  "weaknesses": [
+   "Licence contradiction (Apache-2.0 tag vs FunASR model licence with attribution, name-retention, anti-denigration forfeiture and unilateral-revision terms)",
+   "No punctuation, diarization or streaming in this checkpoint (separate models)",
+   "Primary ModelScope page could not be read (blocked by corporate filter)"
+  ],
+  "source_ids": [
+   "S-WS11OPEN4-026",
+   "S-WS11OPEN4-027",
+   "S-WS11OPEN4-025",
+   "S-WS11OPEN4-030",
+   "S-WS11OPEN4-033",
+   "S-WS11OPEN4-036"
+  ],
+  "confidence": "medium",
+  "notes": "UPSTREAM CANONICAL RECORD added by this batch (not in the orphan list) because the WS10 audit re-keyed the FluidInference CoreML rows (B-WS08-116..123, S-WS08-008) to this id, which had no catalog record. Identity verified on the official FunASR HF card and Hub API (createdAt 2024-02-01, gated=false); configuration.json maps it to ModelScope iic/speech_paraformer-large_asr_nat-zh-cn-16k-common-vocab8404-pytorch, the upstream FluidInference names. The ModelScope original (and its first-release date) could not be verified: modelscope.cn is blocked by the corporate web filter. release_date = HF mirror creation date. Distinct from the cloud catalog record alibaba/paraformer-v2 (DashScope API model) and from funasr/paraformer-zh-streaming (separate streaming checkpoint). 'commercial_use: restricted' flags the FunASR licence terms for WS09 review; the licence does not prohibit commercial use explicitly. Skeptic pass 2026-12-13: the card's feature list says 'Streaming and offline modes', but the same card names funasr/paraformer-zh-streaming as the 'Streaming version', so streaming stays 'none' for this checkpoint (wording conflict preserved). FunASR code licence is MIT per the GitHub repo metadata (S-WS11OPEN4-036).",
+  "verification_status": "official-verified",
+  "consolidate_with": null,
+  "count_as_distinct_model": true
+ },
+ {
+  "model_id": "fluidinference/phonon-2-coreml",
+  "name": "Phonon-2 (Core ML, FluidAudio build)",
+  "developer": "FluidInference (Core ML build) of Fermion Research Phonon-2 (re-trained from NVIDIA parakeet-tdt-0.6b-v3)",
+  "category": "dedicated-asr",
+  "openness": "open-weight",
+  "version": "HF FluidInference/phonon-2-coreml @ 1702fc22e7 (2026-10-13); default Encoder.mlmodelc = 5.04/10.16/15 s multifunction ladder (FluidAudio PR #1019); FluidAudio AsrModelVersion.phonon2",
+  "release_date": "2026-10-01",
+  "architecture": "FastConformer encoder + TDT decoder/joint (parakeet-tdt-0.6b-v3 architecture) holding Phonon-2's exact five-value encoder weights as Core ML palettes (constexpr_lut_to_dense) or sparsity mask + palette (constexpr_lut_to_sparse); decoder/joint re-exported from the checkpoint's int6 tables in fp16; 15 s window",
+  "parameters": "~0.6B logical (parakeet-tdt-0.6b-v3 architecture); not restated on the card",
+  "weights_available": true,
+  "weights_url": "https://huggingface.co/FluidInference/phonon-2-coreml",
+  "license_weights": "CC-BY-4.0",
+  "license_code": "Apache-2.0 (FluidAudio SDK)",
+  "commercial_use": "yes",
+  "lifecycle": "GA",
+  "deprecation_notes": "Upstream Fermion Research has since released Phonon-2.5 and Phonon-2.5-English (2026-10-22); the Open ASR Leaderboard removed FermionResearch/Phonon-2 on 20-11-2026 (reason not stated).",
+  "deployment": [
+   "local-mobile",
+   "local-desktop"
+  ],
+  "languages": "English only",
+  "language_detection": "no",
+  "code_switching": "not-supported",
+  "punctuation_casing": "yes",
+  "keyword_prompting": "unknown",
+  "timestamps": "unknown",
+  "streaming": "none",
+  "batch": true,
+  "long_form": "FluidAudio cuts long recordings at pauses into windows run on the smallest of the 5/10/15 s encoder functions, with no overlap; vendor 60-min Earnings-22 concatenation transcribed in 5.55 s (649x) on an M5 Pro.",
+  "native_diarization": "no",
+  "diarization_notes": null,
+  "max_speakers": null,
+  "hallucination_notes": null,
+  "routes": [],
+  "local": {
+   "runtimes": [
+    "FluidAudio (Swift; AsrModels.downloadAndLoad(version: .phonon2); fluidaudiocli --model-version phonon2), iOS 18+ / macOS 15+"
+   ],
+   "disk_size_mb": 360,
+   "ram_gb": null,
+   "vram_gb": null,
+   "quantizations": "Alternative exact encoders: Encoder.mlmodelc ladder 341 MB (default), sparse-g8 321 MB, sparse-g4 246 MB, sparse-g1 176 MB, lut6 470 MB, lut3 253 MB; decoder/joint fp16 from int6 tables; repo total 1.84 GB",
+   "devices": "phone-flagship, apple-silicon",
+   "offline_inference_verified": "documented",
+   "internet_dependencies": "FluidAudio downloads the model directory from Hugging Face once; inference on-device (ANE default). First Neural Engine load compiles each encoder function (~55 s each on M5 Pro, then cached); GPU loads of sparse encoders take ~150 s on every launch."
+  },
+  "strengths": [
+   "Vendor (FluidAudio, M5 Pro ANE): LibriSpeech test-clean WER 2.47% at 193x (ladder) / 159x, test-other 4.62% at 146x; fastest of v3 / Ultra / Phonon-2 in FluidAudio",
+   "~360 MB download vs ~480 MB for the v3 Core ML build; runs on the Neural Engine including iOS background work",
+   "Conversion fidelity reported: 0.34% WER difference vs NeMo fp32 decode on 100 test-clean files"
+  ],
+  "weaknesses": [
+   "English only (v3 covers 25 languages)",
+   "Least accurate of v3 / Ultra / Redux / Phonon-2 on the vendor's 60-min Earnings-22 file (WER 16.7-17.2% vs 13.5% Ultra, 16.5% v3)",
+   "Slightly worse than v3 on LibriSpeech (2.47 vs 2.27; 4.62 vs 4.12)"
+  ],
+  "source_ids": [
+   "S-WS11OPEN4-028",
+   "S-WS11OPEN4-030",
+   "S-WS11OPEN4-029"
+  ],
+  "confidence": "high",
+  "notes": "BUILD/ROUTE RECORD. Identity verified on the official FluidInference HF card and Hub API (gated=false, base_model FermionResearch/Phonon-2, relation quantized). The card states every encoder holds the checkpoint's exact five-value weights (no re-quantization), so this is a runtime format of Phonon-2, not a new model. Consolidate into fermionresearch/phonon-2 (record added by this batch) as the FluidAudio Core ML route and count once. The 7 WS08 rows (B-WS08-063..069, S-WS08-008) were already re-keyed by the WS10 audit to fermionresearch/phonon-2; they measure the previous single-shape default (sparse-g8: 159x / 480x, 60-min WER 17.2%), while the card's newer ladder encoder gives 193x / 649x and 16.7%. Fermion Research also publishes its own Core ML build (FermionResearch/Phonon-2-CoreML), a different conversion. FluidAudio absolute WERs exceed the upstream card's because it decodes in 15 s windows with a simpler normaliser (card). CC-BY-4.0 attribution applies (NOTICE included).",
+  "verification_status": "official-verified",
+  "consolidate_with": "fermionresearch/phonon-2",
+  "count_as_distinct_model": false
+ },
+ {
+  "model_id": "fermionresearch/phonon-2",
+  "name": "Phonon-2 (Fermion Research)",
+  "developer": "Fermion Research (re-trained from NVIDIA parakeet-tdt-0.6b-v3)",
+  "category": "dedicated-asr",
+  "openness": "open-weight",
+  "version": "HF FermionResearch/Phonon-2 @ 3e6ab3a81d (2026-10-23); artifact phonon-2.bps.tar.zst sha256 98125795b6dd... (five-value profile)",
+  "release_date": "2026-09-28",
+  "architecture": "parakeet-tdt-0.6b-v3 FastConformer encoder + TDT decoder (model_type parakeet_tdt_five_value): encoder linear weights quantization-aware re-trained to a five-value alphabet per output row; remaining parameters 6-bit integer tables; tokenizer and feature extractor from v3",
+  "parameters": "~0.6B logical (parakeet-tdt-0.6b-v3 architecture); 164 MB packed download (177.7 MB unpacked)",
+  "weights_available": true,
+  "weights_url": "https://huggingface.co/FermionResearch/Phonon-2",
+  "license_weights": "CC-BY-4.0",
+  "license_code": "Apache-2.0 (repository code and fermion-research CLI)",
+  "commercial_use": "yes",
+  "lifecycle": "GA",
+  "deprecation_notes": "Not deprecated, but Fermion Research released Phonon-2.5 and Phonon-2.5-English on 2026-10-22 (and Phonon-Nano 2026-12-10); the Open ASR Leaderboard added Phonon-2 on 02-10-2026, added Phonon-2.5 on 13-11-2026 and removed Phonon-2 on 20-11-2026 (reason not stated).",
+  "deployment": [
+   "local-mobile",
+   "local-desktop",
+   "local-server"
+  ],
+  "languages": "English only",
+  "language_detection": "no",
+  "code_switching": "not-supported",
+  "punctuation_casing": "yes",
+  "keyword_prompting": "unknown",
+  "timestamps": "word",
+  "streaming": "none",
+  "batch": true,
+  "long_form": "Vendor: transcribes an hour of audio in about 20 s on an M5 MacBook Air; chunking method of the fermion-research CLI not described on the card (FluidAudio Core ML build cuts at pauses into <=15 s windows).",
+  "native_diarization": "no",
+  "diarization_notes": null,
+  "max_speakers": null,
+  "hallucination_notes": null,
+  "routes": [],
+  "local": {
+   "runtimes": [
+    "fermion-research CLI / server (MLX + mlx-audio on Apple silicon; CPU package for Linux x86-64/Arm and Windows)",
+    "Docker ghcr.io/fermionresearch/phonon-cpu:2.0.7 and phonon-cuda:1.0.6",
+    "Android arm64-v8a CPU engine libraries (API 26+)",
+    "Core ML: FermionResearch/Phonon-2-CoreML (official) and FluidInference/phonon-2-coreml (FluidAudio)",
+    "reference_transformers.py (transformers ParakeetForTDT)"
+   ],
+   "disk_size_mb": 164,
+   "ram_gb": null,
+   "vram_gb": null,
+   "quantizations": "Five-value encoder + int6 tables (single profile); Core ML builds re-encode the same weights exactly",
+   "devices": "phone-flagship (Android arm64 libraries and Core ML builds exist; no phone benchmark on the card), laptop-cpu, apple-silicon, gpu-workstation, server",
+   "offline_inference_verified": "documented",
+   "internet_dependencies": "Weights downloaded from Hugging Face once (cache volume in the Docker examples); inference local."
+  },
+  "strengths": [
+   "Vendor run of the OAL code on full test sets (2026-09-29): 7-set English average WER 5.21 (VoxPopuli 2.46, AMI 9.37) vs 4.96 for parakeet-tdt-0.6b-v3, from a 164 MB download (15x smaller than v3)",
+   "Vendor speed: 174x on an M5 MacBook Air, 143x on 8 Zen 5 cores, 6,680x on one H100 at batch 128",
+   "Broad runtime coverage: MLX, CPU (Linux/Windows), CUDA Docker, Android, two Core ML builds; word timestamps via --json"
+  ],
+  "weaknesses": [
+   "English only (base v3 covers 25 languages)",
+   "Behind v3 on most OAL sets (Earnings-22 6.96 vs 5.85, LS other 3.92 vs 3.13); vendor long-form Earnings-22 (FluidAudio) WER 16.7-17.2% vs 16.5% for v3",
+   "Benchmarks self-reported (YAML source FermionResearch); removed from the Open ASR Leaderboard on 2026-11-20 and superseded by Phonon-2.5",
+   "Training audio includes CHiME-6 (CC-BY-SA-4.0); WS09 to check share-alike implications"
+  ],
+  "source_ids": [
+   "S-WS11OPEN4-029",
+   "S-WS11OPEN4-028",
+   "S-WS11OPEN4-030",
+   "S-WS11OPEN4-018"
+  ],
+  "confidence": "high",
+  "notes": "UPSTREAM CANONICAL RECORD added by this batch (suggested in the orphan note) because the WS10 audit re-keyed the FluidAudio Phonon-2 rows (B-WS08-063..069) to this id, which had no catalog record. Identity verified on the official HF card, NOTICE, config and Hub API (FermionResearch/Phonon-2, createdAt 2026-09-28, gated=false, base_model nvidia/parakeet-tdt-0.6b-v3 relation quantized). A distinct model from nvidia/parakeet-tdt-0.6b-v3 (re-trained, quantized weights) and from moondream/parakeet-redux (ternary) and the later Phonon-2.5. The card's OAL table compares against the leaderboard's published rows for other models but uses Fermion's own run for Phonon-2 (the leaderboard's own runner row is referenced as open_asr_leaderboard PR #232, not read). Model is shipped inside Fermion's Detta Mac dictation app.",
+  "verification_status": "official-verified",
+  "consolidate_with": null,
+  "count_as_distinct_model": true
+ },
+ {
+  "model_id": "fluidinference/parakeet-realtime-eou-120m-coreml",
+  "name": "Parakeet Realtime EOU 120M v1 (Core ML, FluidAudio build)",
+  "developer": "FluidInference (Core ML conversion) of NVIDIA parakeet_realtime_eou_120m-v1",
+  "category": "dedicated-asr",
+  "openness": "open-weight",
+  "version": "HF FluidInference/parakeet-realtime-eou-120m-coreml @ 40a23f4c0b (2026-03-14); chunk variants 160ms/, 320ms/ (and an undocumented 1280ms/)",
+  "release_date": "2025-11-27",
+  "architecture": "Cache-aware streaming FastConformer encoder (17 layers, loopback state caches) + 1-layer LSTM prediction network (640) + joint with 1,027 outputs (1,024 tokens + EOU + SOS + blank); RNNT; split into preprocessor, streaming_encoder, decoder and joint_decision Core ML models",
+  "parameters": "120M",
+  "weights_available": true,
+  "weights_url": "https://huggingface.co/FluidInference/parakeet-realtime-eou-120m-coreml",
+  "license_weights": "NVIDIA Open Model License",
+  "license_code": "Apache-2.0 (FluidAudio SDK)",
+  "commercial_use": "yes",
+  "lifecycle": "GA",
+  "deprecation_notes": null,
+  "deployment": [
+   "local-desktop"
+  ],
+  "languages": "English only",
+  "language_detection": "no",
+  "code_switching": "not-supported",
+  "punctuation_casing": "no",
+  "keyword_prompting": "none",
+  "timestamps": "unknown",
+  "streaming": "native",
+  "batch": false,
+  "long_form": "Continuous streaming with encoder state carried across chunks; emits an <EOU> token at the end of each utterance (eouCallback) plus partial transcripts.",
+  "native_diarization": "no",
+  "diarization_notes": null,
+  "max_speakers": null,
+  "hallucination_notes": null,
+  "routes": [],
+  "local": {
+   "runtimes": [
+    "FluidAudio (Swift; StreamingEouAsrManager; fluidaudiocli parakeet-eou --chunk-size 160|320)",
+    "Core ML"
+   ],
+   "disk_size_mb": 225,
+   "ram_gb": null,
+   "vram_gb": null,
+   "quantizations": "One Core ML build per chunk size (~225 MB each: encoder ~213 MB, decoder 7.9 MB, joint 2.8 MB, preprocessor 1.2 MB); precision not stated; repo total 1.34 GB",
+   "devices": "apple-silicon",
+   "offline_inference_verified": "documented",
+   "internet_dependencies": "Model files downloaded once from Hugging Face by FluidAudio; inference on-device."
+  },
+  "strengths": [
+   "On-device streaming ASR with end-of-utterance detection for voice-agent style turn taking on Apple Silicon",
+   "Vendor (FluidAudio Benchmarks.md, Apple M2, LibriSpeech test-clean): 320 ms chunks WER 4.88% at 19.25x real time"
+  ],
+  "weaknesses": [
+   "160 ms chunks nearly double WER (8.23%) and cut RTFx to 5.78x (FluidAudio doc); card's own table gives 8.29% / 4.78x and 4.87% / 12.48x",
+   "English only, no punctuation or casing (upstream model)",
+   "Repo metadata calls it a 'finetune' of the NVIDIA model while the card describes a format conversion"
+  ],
+  "source_ids": [
+   "S-WS11OPEN4-031",
+   "S-WS11OPEN4-030",
+   "S-WS11OPEN4-032"
+  ],
+  "confidence": "high",
+  "notes": "BUILD/ROUTE RECORD. Identity verified on the official FluidInference HF card and Hub API (gated=false; base_model nvidia/parakeet_realtime_eou_120m-v1). The card text says 'CoreML conversion' (converted with coremltools from the NVIDIA checkpoint); the metadata base_model_relation 'finetune' looks wrong. Consolidate into nvidia/parakeet_realtime_eou_120m-v1 (record added by this batch) as the Apple on-device route and count once. The 4 WS08 rows (B-WS08-124..127, S-WS08-008) were already re-keyed by the WS10 audit to the NVIDIA id. Contradiction: card table (160 ms 8.29% / 4.78x; 320 ms 4.87% / 12.48x) vs FluidAudio Benchmarks.md (160 ms 8.23% / 5.78x; 320 ms 4.88% / 19.25x), both Apple M2 on LibriSpeech test-clean 2,620 files; likely root cause is different FluidAudio versions (the doc's run uses --use-cache), with WER averaged per file. The 1280ms/ folder in the repo is not described on the card. iOS support not stated on the card. Skeptic pass 2026-12-13: the card's links and its re-export command use 'nvidia/parakeet-realtime-eou-120m-v1' (hyphens), which does not resolve on the Hub API (HTTP 401); the real id is nvidia/parakeet_realtime_eou_120m-v1, as the base_model metadata correctly states.",
+  "verification_status": "official-verified",
+  "consolidate_with": "nvidia/parakeet_realtime_eou_120m-v1",
+  "count_as_distinct_model": false
+ },
+ {
+  "model_id": "nvidia/parakeet_realtime_eou_120m-v1",
+  "name": "Parakeet Realtime EOU 120M v1",
+  "developer": "NVIDIA",
+  "category": "dedicated-asr",
+  "openness": "open-weight",
+  "version": "parakeet_realtime_eou_120m-v1 (HF @ a7e2b46295, 2025-12-03)",
+  "release_date": "2025-11",
+  "architecture": "FastConformer-RNNT: cache-aware streaming FastConformer encoder, 17 layers, attention context [70,1], RNNT decoder; emits an <EOU> token at the end of each utterance",
+  "parameters": "120M",
+  "weights_available": true,
+  "weights_url": "https://huggingface.co/nvidia/parakeet_realtime_eou_120m-v1",
+  "license_weights": "NVIDIA Open Model License",
+  "license_code": "NeMo toolkit (licence not re-checked here)",
+  "commercial_use": "yes",
+  "lifecycle": "GA",
+  "deprecation_notes": null,
+  "deployment": [
+   "local-server"
+  ],
+  "languages": "English only",
+  "language_detection": "no",
+  "code_switching": "not-supported",
+  "punctuation_casing": "no",
+  "keyword_prompting": "none",
+  "timestamps": "unknown",
+  "streaming": "native",
+  "batch": true,
+  "long_form": "Streaming model for voice-agent pipelines; offline transcribe() also supported in NeMo. Input at least 160 ms of 16 kHz mono audio.",
+  "native_diarization": "no",
+  "diarization_notes": null,
+  "max_speakers": null,
+  "hallucination_notes": "Card: output may be empty if the audio contains no speech; no hallucination rate.",
+  "routes": [],
+  "local": {
+   "runtimes": [
+    "NVIDIA NeMo 2.5.3+ (ASRModel.from_pretrained; NeMo Voice Agent)",
+    "FluidAudio Core ML build (fluidinference/parakeet-realtime-eou-120m-coreml)"
+   ],
+   "disk_size_mb": 460,
+   "ram_gb": null,
+   "vram_gb": null,
+   "quantizations": ".nemo checkpoint 460 MB; Core ML builds per chunk size (~225 MB) by FluidInference",
+   "devices": "gpu-workstation, server, apple-silicon (via Core ML build)",
+   "offline_inference_verified": "documented",
+   "internet_dependencies": "Checkpoint download from Hugging Face on first from_pretrained; none at inference once cached."
+  },
+  "strengths": [
+   "Low-latency streaming ASR with built-in end-of-utterance detection (80-160 ms; EOU latency p50 160 ms, p90 280 ms, p95 320 ms on TTS DialogStudio audio, vendor)",
+   "Small (120M) and commercially usable under the NVIDIA Open Model License"
+  ],
+  "weaknesses": [
+   "Vendor OAL WER in 160 ms streaming: average 9.30 (AMI 15.62, Earnings22 15.76): far less accurate than offline Parakeet models",
+   "English only; no punctuation or capitalisation",
+   "Official runtime is NeMo on Linux with NVIDIA GPUs (Volta to Blackwell)"
+  ],
+  "source_ids": [
+   "S-WS11OPEN4-032",
+   "S-WS11OPEN4-031",
+   "S-WS11OPEN4-030"
+  ],
+  "confidence": "high",
+  "notes": "UPSTREAM CANONICAL RECORD added by this batch (suggested in the orphan note) because the WS10 audit re-keyed the FluidAudio EOU rows (B-WS08-124..127) to this id, which had no catalog record. Identity verified on the official NVIDIA HF card and Hub API (createdAt 2025-10-10, gated=false, NVIDIA Open Model License, 'ready for commercial/non-commercial use'). release_date corrected by the skeptic pass (2026-12-13) from 2025-10-10 to 2025-11: 2025-10-10 is when the repo was created, and the commit history shows a private phase ('README_private.md', 'change to EA' 2025-10-31) followed by 'update for public release' and 'clean up for public release' on 2025-11-14; the exact day it became public is not exposed by the Hub, and no NVIDIA announcement was checked. The card's OAL numbers are vendor-run in the 160 ms streaming setting with the leaderboard normaliser and include TED-LIUM (5.48). Training data lists AMI, DialogStudio subset, Granary, Google Speech Commands, LibriTTS and 10k h of NeMo ASR Set 3.0. EOU latency was measured on TTS-generated audio with 3 s of appended silence; real-world latency will vary (card).",
+  "verification_status": "official-verified",
+  "consolidate_with": null,
+  "count_as_distinct_model": true
+ }
+]

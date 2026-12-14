@@ -1,0 +1,6 @@
+model_id,value,tier,evidence,note
+nvidia/audio-flamingo-3,1,C,S-WS11OPEN2-017;S-WS11OPEN2-019;S-WS13TABT07-023,"Only English is named: card metadata language 'en' (Hub API tag en, re-read 2026-12-14) and every ASR result in the AF3 paper is an (en) set (LibriSpeech, SPGISpeech, TEDLIUM, GigaSpeech, Common Voice 15 (en), VoxPopuli (en)). No multilingual ASR claim found."
+nvidia/canary-180m-flash,4,C,S-WS02-018;S-WS13TABT07-023,"Card: ASR in English, German, French and Spanish (plus translation between English and de/fr/es); Hub API language tags en, de, es, fr (re-read 2026-12-14)."
+nvidia/canary-1b-flash,4,C,S-WS09-177;S-WS13TABT07-023,"Card: ASR in English, German, French and Spanish; Hub API language tags en, de, es, fr (re-read 2026-12-14). Source language must be given (no LID)."
+nvidia/canary-1b-v2,25,C,S-WS02-016;S-WS13TABT07-023,"Card 'Supported Languages' names 25 (bg, hr, cs, da, nl, en, et, fi, fr, de, el, hu, it, lv, lt, mt, pl, pt, ro, sk, sl, es, sv, ru, uk); Hub API carries the same 25 language tags (re-read 2026-12-14)."
+nvidia/canary-qwen-2.5b,1,C,S-WS02-017;S-WS13TABT07-023,Card (re-read 2026-12-14): 'an English speech recognition model' and 'English-only language support... trained using English data only'; Hub API language tag en.

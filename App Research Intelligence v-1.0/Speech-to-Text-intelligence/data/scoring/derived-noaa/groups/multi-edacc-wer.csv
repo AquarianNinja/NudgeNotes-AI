@@ -1,0 +1,4 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+multi-edacc-wer,anonymous/commercial-engine-2023,False,18.7,19.7,10.0,,1,B-WS07-088,"dyadic Zoom conversations, ~40+ accents",B,B-WS07-088
+multi-edacc-wer,openai/whisper-large,True,19.7,19.7,10.0,,1,B-WS07-087,"dyadic Zoom conversations, ~40+ accents",B,B-WS07-087
+multi-edacc-wer,facebook/wav2vec2,False,36.1,19.7,5.4571,,1,B-WS07-089,"dyadic Zoom conversations, ~40+ accents",B,B-WS07-089

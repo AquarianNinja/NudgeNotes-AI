@@ -1,0 +1,2 @@
+model_id,value,tier,evidence,note
+w3c/web-speech-api-processlocally,0,C,S-WS13TABT41-029;S-WS02-072,"0 = none. The spec IDL (Draft CG Report 2026-10-27, read 2026-12-14) gives each SpeechRecognitionAlternative only transcript and confidence; results carry no speaker label, speaker id or turn marker, in local or remote mode. The 'conversation' quality level describes the audio the engine should cope with ('Multi-speaker ... meeting transcripts'), not speaker output."

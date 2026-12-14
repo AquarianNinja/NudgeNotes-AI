@@ -1,0 +1,31 @@
+model_id,item,status,tier,evidence,note
+google/gemini-transcribe-1,licence_commercial_clear,n/a,C,S-WS01A-104,"Cloud service: no weights or code licence. Service terms allow business use (Gemini API terms: professional or business purposes, users 18+)."
+google/gemini-transcribe-1,offline_verified,no,C,S-WS01A-040,Cloud-only API; no offline or local deployment.
+google/gemini-transcribe-1,streaming_supported,no,C,S-WS01A-040;S-WS13TABT12-002,Diarization is file-only; the model has no Live API support and gemini-transcribe-live-1 does not support diarization.
+google/gemini-transcribe-1,speaker_limit_documented,yes,C,S-WS01A-040;S-WS13TABT12-001,"Up to 8 speakers, recordings up to 15 minutes."
+google/gemini-transcribe-1,overlap_handling_documented,no,C,S-WS13TABT12-001,No overlap handling documented; one speaker label per word/segment.
+google/gemini-transcribe-1,no_default_telemetry,n/a,C,S-WS01A-040,Cloud service: audio is sent to the provider by design.
+google/gemini-transcribe-1,active_maintenance,yes,C,S-WS11CLOUD2A-002,Released 2026-12-10 (Gemini API changelog).
+google/gemini-transcribe-1,sdk_or_api_maturity,no,C,S-WS13TABT12-004;S-WS01A-040,"The model is Stable/GA, but the developer labels the speaker-diarization feature 'Experimental' on the Gemini platform ('Attribution for 3+ speakers is Experimental'); the Gemini API page shows it as supported without a stage label. Scored on the diarization feature's stated stage."
+google/gemini-transcribe-1,ungated_download,n/a,C,S-WS01A-040,Pure cloud service.
+google/gemini-transcribe-1,data_controls,yes,C,S-WS01A-040;S-WS01A-104;S-WS11CLOUD2A-028,Paid tier not used for training; Gemini platform ZDR guide documents retention controls.
+google/gemini-3.5-transcribe,licence_commercial_clear,n/a,C,S-WS01A-104,Cloud service: no weights or code licence; Gemini API terms allow professional/business use (users 18+).
+google/gemini-3.5-transcribe,offline_verified,no,C,S-WS01A-045,Cloud-only API.
+google/gemini-3.5-transcribe,streaming_supported,no,C,S-WS01A-045,Speaker diarization 'Not Supported' on the live endpoint; file processing only.
+google/gemini-3.5-transcribe,speaker_limit_documented,yes,C,S-WS01A-045,Up to 8 speakers; attribution for 3+ speakers experimental; 30-minute cap with diarization.
+google/gemini-3.5-transcribe,overlap_handling_documented,no,C,S-WS01A-045;S-WS13TABT12-001,No overlap handling documented.
+google/gemini-3.5-transcribe,no_default_telemetry,n/a,C,S-WS01A-045,Cloud service.
+google/gemini-3.5-transcribe,active_maintenance,yes,C,S-WS11CLOUD2A-002;S-WS13TABT12-005,"GA 2026-08-26 (changelog), voice-editing update 2026-11-17, Gemini platform GA October 2026: releases within 6 months; superseded on 2026-12-10."
+google/gemini-3.5-transcribe,sdk_or_api_maturity,no,C,S-WS13TABT12-005;S-WS01A-045,Diarization and word-timestamp rows are labelled 'Experimental' on the Gemini platform; 3+ speaker attribution experimental on the Gemini API page; diarization incompatible with custom vocabulary.
+google/gemini-3.5-transcribe,ungated_download,n/a,C,S-WS01A-045,Pure cloud service.
+google/gemini-3.5-transcribe,data_controls,yes,C,S-WS01A-045;S-WS01A-104;S-WS11CLOUD2A-028,Paid tier not used for training; Gemini platform ZDR controls.
+google/latest-long,licence_commercial_clear,n/a,C,S-WS13TABT12-007,Cloud service under Google Cloud terms; no weights or code licence.
+google/latest-long,offline_verified,no,C,S-WS11CLOUD2B-018,Cloud-only API.
+google/latest-long,streaming_supported,yes,C,S-WS11CLOUD2B-025,"V1: diarization supported for speech:recognize, speech:longrunningrecognize 'and Streaming' (Preview; en-US only for latest_long)."
+google/latest-long,speaker_limit_documented,unknown,C,S-WS11CLOUD2B-019,"minSpeakerCount/maxSpeakerCount documented with defaults 2 and 6, but no maximum supported speaker count is stated."
+google/latest-long,overlap_handling_documented,no,C,S-WS11CLOUD2B-025,No overlap handling documented; one speaker number per word.
+google/latest-long,no_default_telemetry,n/a,C,S-WS11CLOUD2B-018,Cloud service.
+google/latest-long,active_maintenance,no,C,S-WS01A-048;S-WS11CLOUD2B-037,"Release notes: last latest_long change 2024-01-09 (model adaptation), last entry 2025-11-13; diarization for latest models dates from 2022-10 and is still Preview; Google's 2025-09 V2 table called 'long' not actively maintained."
+google/latest-long,sdk_or_api_maturity,no,C,S-WS11CLOUD2B-025;S-WS09-327,"The diarization feature is Preview (Pre-GA Offerings Terms, 'might have limited support'); the Locations API reports speaker_diarization as PREVIEW_DIARIZATION."
+google/latest-long,ungated_download,n/a,C,S-WS11CLOUD2B-018,Pure cloud service.
+google/latest-long,data_controls,yes,C,S-WS11CLOUD2B-024,No logging by default; data logging is opt-in.

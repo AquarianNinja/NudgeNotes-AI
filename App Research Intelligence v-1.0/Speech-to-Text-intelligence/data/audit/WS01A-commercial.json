@@ -1,0 +1,944 @@
+{
+  "workstream": "WS01A",
+  "lens": "commercial-legal-privacy-platform",
+  "auditor": "WS10 independent audit (commercial lens)",
+  "audit_date": "2026-12-13",
+  "status": "complete",
+  "planned_claims": [
+    {
+      "id": "P01",
+      "claim": "OpenAI gpt-transcribe $0.0045/min = $0.27/h",
+      "location": "models.json openai/gpt-transcribe route OpenAI; report 3.3"
+    },
+    {
+      "id": "P02",
+      "claim": "OpenAI gpt-live-transcribe and gpt-realtime-whisper $0.017/min = $1.02/h",
+      "location": "models.json; report 3.3"
+    },
+    {
+      "id": "P03",
+      "claim": "OpenAI gpt-4o-transcribe $0.006/min ($2.50/1M audio in, $10/1M out); gpt-4o-mini-transcribe $0.003/min ($1.25/$5)",
+      "location": "models.json; report 3.3"
+    },
+    {
+      "id": "P04",
+      "claim": "OpenAI whisper-1 $0.006/min; free tier 3 RPM / 200 RPD",
+      "location": "models.json openai/whisper-large-v2"
+    },
+    {
+      "id": "P05",
+      "claim": "OpenAI shutdown 2027-02-26 for whisper-1, gpt-4o-transcribe, gpt-4o-mini-transcribe, gpt-4o-transcribe-diarize; mini 2025-03-20 snapshot 2027-01-20",
+      "location": "report 2.1 / 3.6(1); models.json deprecation_notes"
+    },
+    {
+      "id": "P06",
+      "claim": "OpenAI 25 MB per-request file limit (transcriptions endpoint)",
+      "location": "models.json; report 3.2"
+    },
+    {
+      "id": "P07",
+      "claim": "OpenAI /v1/audio/transcriptions no abuse-monitoring retention; /v1/realtime 30 days; both ZDR eligible",
+      "location": "report 3.4; models.json data_retention"
+    },
+    {
+      "id": "P08",
+      "claim": "OpenAI processing residency US and EU; +10% uplift for models released on/after 2026-03-05",
+      "location": "report 3.4; models.json"
+    },
+    {
+      "id": "P09",
+      "claim": "OpenAI Services Agreement 3.1 no credential sharing; 3.3(g) no buying/selling/transferring API keys",
+      "location": "report 3.4 / 3.6(5)"
+    },
+    {
+      "id": "P10",
+      "claim": "OpenAI API data not used for training by default",
+      "location": "report 3.4; models.json training_use"
+    },
+    {
+      "id": "P11",
+      "claim": "Azure Speech retail prices eastus: real-time $1.00/h, batch $0.18/h, fast $0.36/h, custom $1.20/$0.225/$0.45, MAI-Transcribe-2 $0.54/h",
+      "location": "models.json microsoft/*; report 3.3"
+    },
+    {
+      "id": "P12",
+      "claim": "Azure F0 free tier 5 audio hours/month (real-time)",
+      "location": "models.json microsoft/azure-transcribe"
+    },
+    {
+      "id": "P13",
+      "claim": "Azure fast transcription <500 MB / <5 h; batch 1 GB; 240 min with diarization; maxSpeakers 2-35",
+      "location": "models.json; report 3.2"
+    },
+    {
+      "id": "P14",
+      "claim": "Azure real-time and fast transcription 'no data trace'",
+      "location": "report 3.4 / 3.6(5)"
+    },
+    {
+      "id": "P15",
+      "claim": "MAI-Transcribe 9 regions; MAI-Transcribe-2.5 100 audio hours/day cap",
+      "location": "models.json microsoft/mai-transcribe-*"
+    },
+    {
+      "id": "P16",
+      "claim": "Gemini Transcribe 1 pricing $1.25/1M audio in ($0.0019/min) + $7.50/1M out; blended $0.0032/min = $0.19/h",
+      "location": "models.json google/gemini-transcribe-1; report 3.3"
+    },
+    {
+      "id": "P17",
+      "claim": "Gemini API free tier data used to improve products; paid tier not used",
+      "location": "report 3.4; models.json training_use"
+    },
+    {
+      "id": "P18",
+      "claim": "Gemini Transcribe Live 1 $2.50/1M in + $15/1M out = $0.0064/min ($0.38/h); Gemini 3.5 Transcribe $0.30/h file, $0.54/h live",
+      "location": "models.json; report 3.3"
+    },
+    {
+      "id": "P19",
+      "claim": "Google Cloud STT V2 standard $0.016/min, volume tiers to $0.004/min, dynamic batch $0.003/min; no V2 free tier (60 min/month V1 only)",
+      "location": "models.json google/chirp_3; report 3.3"
+    },
+    {
+      "id": "P20",
+      "claim": "Google Cloud STT data use/retention and API-key support not verified (gap)",
+      "location": "report 3.4 / 5(4)"
+    },
+    {
+      "id": "P21",
+      "claim": "AWS Transcribe batch $0.0001/s = $0.36/h, streaming $0.0001667/s = $0.60/h, flat (Price List API 2026-11-21); free tier 60 min/month 12 months",
+      "location": "models.json amazon/transcribe; report 3.3 / C8"
+    },
+    {
+      "id": "P22",
+      "claim": "AWS AI-services content use / opt-out not verified (gap)",
+      "location": "report 3.4; models.json training_use"
+    },
+    {
+      "id": "P23",
+      "claim": "AWS Transcribe 8 h / 2 GB batch; 25 concurrent streams; 30 max speakers",
+      "location": "models.json; report 3.2"
+    },
+    {
+      "id": "P24",
+      "claim": "AssemblyAI prices: STT-3.7 $0.21/h, diarization +$0.02/h; realtime $0.30/h, diarization +$0.12/h, agent $0.45/h; universal-2 $0.15/h; $50 free credit",
+      "location": "models.json assemblyai/*; report 3.3"
+    },
+    {
+      "id": "P25",
+      "claim": "AssemblyAI retention: uploads deleted 24-48 h, transcripts 30 days, TTL down to 1 h; no ZDR for pre-recorded; streaming nothing stored once opted out",
+      "location": "report 3.4; models.json"
+    },
+    {
+      "id": "P26",
+      "claim": "AssemblyAI training: opt-out model; free users cannot opt out; BAA or EU never used",
+      "location": "report 3.4 / 3.6(5)"
+    },
+    {
+      "id": "P27",
+      "claim": "AssemblyAI limits 5 GB / 10 h (upload 2.2 GB); streaming new-streams/min free 5, PAYG 100",
+      "location": "models.json"
+    },
+    {
+      "id": "P28",
+      "claim": "ElevenLabs Scribe v3 $0.20/h batch; v3 Live $0.22/h; keyterms +$0.05/h; free plan hours",
+      "location": "models.json elevenlabs/*; report 3.3 / C6"
+    },
+    {
+      "id": "P29",
+      "claim": "ElevenLabs Zero Retention Mode select enterprise, covers /v1/speech-to-text/*; training use not stated",
+      "location": "report 3.4"
+    },
+    {
+      "id": "P30",
+      "claim": "ElevenLabs 5 GB / 15 h; diarization 32 speakers",
+      "location": "models.json; report 3.2 / 3.6(3)"
+    },
+    {
+      "id": "P31",
+      "claim": "Soniox $0.10/h async, $0.12/h real-time; token prices; diarization bundled",
+      "location": "models.json soniox/*; report 3.3"
+    },
+    {
+      "id": "P32",
+      "claim": "Soniox never trains on customer data; RT not stored; async auto-deleted 30 days; residency US/EU/JP/IN",
+      "location": "report 3.4 / 3.6(5)"
+    },
+    {
+      "id": "P33",
+      "claim": "Cartesia STT ~3 credits/s, ~$0.40/h Scale; free 20K credits; overage $/credit",
+      "location": "models.json cartesia/*; report 3.3"
+    },
+    {
+      "id": "P34",
+      "claim": "Voicegain $0.0002/s = $0.72/h; $50 credit",
+      "location": "models.json voicegain/*; report 3.3"
+    },
+    {
+      "id": "P35",
+      "claim": "Rev Reverb $0.20/h EN, $0.30/h other; 5 h free credit; 17 h max",
+      "location": "models.json rev/reverb; report 3.3"
+    },
+    {
+      "id": "P36",
+      "claim": "IBM Lite 500 min/month free",
+      "location": "models.json ibm/watson-stt-lsm; report 3.3"
+    },
+    {
+      "id": "P37",
+      "claim": "Whisper large-v2 weights and code MIT (commercial use yes)",
+      "location": "models.json openai/whisper-large-v2"
+    },
+    {
+      "id": "P38",
+      "claim": "Deepgram pricing/policies unverifiable (HTTP 503)",
+      "location": "report 5(1)"
+    }
+  ],
+  "results": [
+    {
+      "id": "P01",
+      "verdict": "confirmed",
+      "evidence": "Pricing page row: gpt-transcribe Transcription $0.0045 / minute (x60 = $0.27/h). Model page also says $0.0045 per minute.",
+      "urls": [
+        "https://developers.openai.com/api/docs/pricing",
+        "https://developers.openai.com/api/docs/models/gpt-transcribe"
+      ]
+    },
+    {
+      "id": "P02",
+      "verdict": "confirmed",
+      "evidence": "Pricing page rows: gpt-live-transcribe and gpt-realtime-whisper Live transcription $0.017 / minute (x60 = $1.02/h).",
+      "urls": [
+        "https://developers.openai.com/api/docs/pricing"
+      ]
+    },
+    {
+      "id": "P03",
+      "verdict": "confirmed",
+      "evidence": "gpt-4o-transcribe $2.50 in / $10.00 out per 1M tokens, est. $0.006/min; gpt-4o-mini-transcribe $1.25 / $5.00, est. $0.003/min; gpt-4o-transcribe-diarize $2.50 / $10.00, est. $0.006/min. The page labels the columns only Input/Output, not 'audio input'.",
+      "urls": [
+        "https://developers.openai.com/api/docs/pricing"
+      ]
+    },
+    {
+      "id": "P04",
+      "verdict": "confirmed",
+      "evidence": "whisper-1 model page: Deprecated; $0.006 per minute; rate limits Free 3 RPM / 200 RPD, Build 2,500, Launch 7,500, Grow 10,000 RPM.",
+      "urls": [
+        "https://developers.openai.com/api/docs/models/whisper-1"
+      ]
+    },
+    {
+      "id": "P05",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Deprecations page: whisper-1, gpt-4o-transcribe, gpt-4o-mini-transcribe, -2025-12-15, gpt-4o-transcribe-diarize, /v1/audio/translations: notice 2026-08-26, shutdown 2027-02-26; gpt-4o-mini-transcribe-2025-03-20: notice 2026-07-20, shutdown 2027-01-20. Replacement column for gpt-4o-transcribe-diarize names 'gpt-live-transcribe or gpt-transcribe' (neither diarizes), so report table 3.1's 'no replacement named' is imprecise; the JSON wording 'no diarization-capable replacement' is correct.",
+      "urls": [
+        "https://developers.openai.com/api/docs/deprecations"
+      ]
+    },
+    {
+      "id": "P06",
+      "verdict": "confirmed",
+      "evidence": "Speech-to-text guide: 'Files can be up to 25 MB'; formats flac, mp3, mp4, mpeg, mpga, m4a, ogg, wav, webm; no duration limit; timestamp_granularities only for whisper-1; diarize: chunking_strategy for >30 s, up to four 2-10 s known-speaker references.",
+      "urls": [
+        "https://developers.openai.com/api/docs/guides/speech-to-text"
+      ]
+    },
+    {
+      "id": "P07",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Data controls table: /v1/audio/transcriptions abuse monitoring None, application state None, ZDR eligible Yes; /v1/realtime abuse monitoring 30 days, ZDR eligible Yes. ZDR is 'subject to prior approval by OpenAI and acceptance of additional requirements' (contact sales). The workstream says 'ZDR eligible' without the approval caveat.",
+      "urls": [
+        "https://developers.openai.com/api/docs/guides/your-data"
+      ]
+    },
+    {
+      "id": "P08",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Data residency guide: /v1/audio/transcriptions processing in US and Europe (whisper-1, gpt-4o-transcribe, gpt-4o-mini-transcribe, gpt-transcribe); /v1/realtime/transcription_sessions US and Europe (gpt-realtime-whisper, gpt-live-transcribe, gpt-transcribe); gpt-4o-transcribe-diarize not listed. Organisations must contact sales to become eligible; region fixed at project creation. Uplift: 'Data residency endpoints are charged a 10% uplift for models released on or after March 5, 2026'. By release date this covers gpt-transcribe / gpt-live-transcribe (2026-07-28) and gpt-realtime-whisper (2026-05-07); the workstream's 'applicability not stated explicitly' is over-hedged.",
+      "urls": [
+        "https://developers.openai.com/api/docs/guides/data-residency",
+        "https://developers.openai.com/api/docs/pricing"
+      ]
+    },
+    {
+      "id": "P09",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Services Agreement (effective 2026-01-01): 3.1 'Customer will not share Account access credentials or individual login credentials between multiple users' and 'may not resell or lease access to its Account'; 3.3(g) 'buy, sell, or transfer API keys from, to, or with a third party'; 3.2 the customer must obtain End User consents needed for OpenAI to provide the Services. The section numbers match. The report's interpretive line that BYOK 'appears compatible' is not supported by any clause: 3.3(g)'s 'transfer ... to, or with a third party' could be read to cover handing a key to a third-party app's servers. It should be hedged as not legal advice and deferred to WS09.",
+      "urls": [
+        "https://openai.com/policies/services-agreement/"
+      ]
+    },
+    {
+      "id": "P10",
+      "verdict": "confirmed",
+      "evidence": "Data controls: 'data sent to the OpenAI API is not used to train or improve OpenAI models' unless the customer explicitly opts in.",
+      "urls": [
+        "https://developers.openai.com/api/docs/guides/your-data"
+      ]
+    },
+    {
+      "id": "P11",
+      "verdict": "confirmed",
+      "evidence": "Azure Retail Prices API eastus (queried 2026-12-13): S1 Speech To Text $1.00/h; S1 Speech to Text Batch $0.18/h; Fast Transcription $0.36/h; Fast Transcription Promo $0.10/h (eff. 2026-09-01); S1 Custom Speech To Text $1.20/h; S1 Custom Speech to Text Batch $0.225/h; Custom - Fast Transcription $0.45/h; S1 Conversation Transcription Audio $1.20/h; MAI-Transcribe-2 AzSp Audio $0.54/h (eff. 2026-10-01). There is no MAI-Transcribe-2.5 meter.",
+      "urls": [
+        "https://prices.azure.com/api/retail/prices?currencyCode=USD&$filter=armRegionName eq 'eastus' and productName eq 'Azure Speech'",
+        "https://prices.azure.com/api/retail/prices?currencyCode=USD&$filter=armRegionName eq 'eastus' and productName eq 'MAI Models'"
+      ]
+    },
+    {
+      "id": "P11b",
+      "verdict": "corrected",
+      "evidence": "The same Retail Prices API has meter 'S1 Speech to Text Enhanced Feature Audio' at $0.30 per 1 Hour (eastus, eff. 2022-10-01). The pricing page has an 'Enhanced add-on features' row (Continuous Language Identification, Diarization, Pronunciation Assessment prosody) priced 'Real-time: $- per hour per feature'. The workstream reports the real-time diarization add-on rate as 'not visible / n/v'.",
+      "urls": [
+        "https://prices.azure.com/api/retail/prices?currencyCode=USD&$filter=armRegionName eq 'eastus' and productName eq 'Azure Speech'",
+        "https://azure.microsoft.com/en-us/pricing/details/speech/"
+      ]
+    },
+    {
+      "id": "P12",
+      "verdict": "confirmed",
+      "evidence": "Pricing page F0: 'Real-time Transcription: 5 audio hours free per month', shared between Standard and Custom; batch not supported on free tier; no Fast Transcription allowance. Quotas page: F0 concurrency 1, not adjustable.",
+      "urls": [
+        "https://azure.microsoft.com/en-us/pricing/details/speech/",
+        "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-services-quotas-and-limits"
+      ]
+    },
+    {
+      "id": "P13",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Quotas page (updated 2026-12-11): fast <500 MB / <5 h, shared 600 RPM; batch 1 GB, 1,000 files/request, 240 min per file with diarization; real-time diarization 240 min per session; 100 concurrent real-time requests (S0, adjustable). Fast-transcription how-to: maxSpeakers 2-35, mono only. The 240-min diarization cap is documented for batch and real-time, not for fast transcription, yet report 3.6(3) says 'Azure batch and fast: 240 min with diarization'. Also the REST reference Transcriptions - Transcribe (api-version 2025-10-15, updated 2025-10-30) still says audio 'shorter than 2 hours ... smaller than 250 MB', a further stale source not in contradiction C7.",
+      "urls": [
+        "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-services-quotas-and-limits",
+        "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/fast-transcription-create",
+        "https://learn.microsoft.com/en-us/rest/api/speechtotext/transcriptions/transcribe"
+      ]
+    },
+    {
+      "id": "P14",
+      "verdict": "confirmed",
+      "evidence": "Data, privacy and security page (updated 2026-11-30): real-time 'no data is stored at rest'; fast transcription 'follows the Speech to text no-data-trace policy ... applies to every model that the Fast transcription API calls, including standard models, LLM Speech with enhancedMode, and MAI-Transcribe models'; batch: customer storage, or Microsoft storage with timeToLive or delete API. The page says nothing on model training, which matches the workstream's 'not stated'. It also carries a 'not legal advice' note and a customer-consent responsibility clause.",
+      "urls": [
+        "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/speech-service/speech-to-text/data-privacy-security"
+      ]
+    },
+    {
+      "id": "P15",
+      "verdict": "confirmed",
+      "evidence": "MAI-Transcribe page (updated 2026-12-03): 9 regions (centralindia, centralus, eastus, northeurope, southeastasia, swedencentral, westeurope, westus, westus2) for both models. Quotas page: 'Only MAI-Transcribe-2.5 usage counts toward' 600 RPM and 100 audio hours/day per resource. The MAI page's own quota table reads family-wide (600 RPM / 100 h per day), a small inconsistency between Microsoft pages.",
+      "urls": [
+        "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/mai-transcribe",
+        "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-services-quotas-and-limits"
+      ]
+    },
+    {
+      "id": "P16",
+      "verdict": "confirmed",
+      "evidence": "Gemini pricing: gemini-transcribe-1 paid input '$1.25 or $0.0019/min', output '$7.50 or $0.0013/min', 'approximately $0.0032 per min ($0.19 per hour)'; Standard tier only. Footnote: per-minute estimates assume 25 audio tokens/s input and 175 text tokens/min output, which resolves contradiction C5 as an assumption in Google's estimate, not a confirmed tokenisation rate.",
+      "urls": [
+        "https://aistudio.google.com/docs/pricing"
+      ]
+    },
+    {
+      "id": "P17",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Pricing rows 'Used to improve our products': Free Yes / Paid No for all four transcribe models. The Gemini API Additional Terms (effective 2026-03-23) add points the workstream omits. Only Paid Services may be used 'when making API Clients available to users in the European Economic Area', and the same applies to Switzerland and the UK. Users must be 18+, and API Clients must not be 'directed towards or ... likely to be accessed by individuals under the age of 18'. Paid-service prompts and responses are logged 'for a limited period of time' for abuse detection, with no period stated. Unpaid data may be read by human reviewers.",
+      "urls": [
+        "https://aistudio.google.com/docs/pricing",
+        "https://aistudio.google.com/docs/terms"
+      ]
+    },
+    {
+      "id": "P18",
+      "verdict": "confirmed",
+      "evidence": "gemini-transcribe-live-1: input $2.50 or $0.0038/min, output $15.00 or $0.0026/min, approx. $0.0064/min ($0.38/h). gemini-3.5-transcribe: $2.00 / $0.003 per min + $12.00 / $0.002 per min = ~$0.005/min ($0.30/h). gemini-3.5-transcribe-live: $3.50 / $0.005 per min + $21.00 / $0.004 per min = ~$0.009/min ($0.54/h).",
+      "urls": [
+        "https://aistudio.google.com/docs/pricing"
+      ]
+    },
+    {
+      "id": "P19",
+      "verdict": "confirmed",
+      "evidence": "Cloud STT pricing (V2): Standard recognition $0.016/min (0-500k), $0.01 (500k-1M), $0.008 (1M-2M), $0.004 (2M+); Dynamic Batch Recognition $0.003/min; Standard models include 'chirp (Speech-to-Text V2 only)'; 1-second increments; each channel billed separately. The 60-minute free tier appears only in the V1 tables.",
+      "urls": [
+        "https://cloud.google.com/speech-to-text/pricing"
+      ]
+    },
+    {
+      "id": "P21",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "AWS Price List us-east-1 (version 20261121010841, published 2026-11-21, terms effective 2026-11-01): TranscribeAudio $0.0001/s flat; StreamingAudio $0.0001667/s; SyncTranscribeAudio $0.000116667/s; TranscribeClmAudio $0.0001/s tier 1; RedactionTranscribeAudio $0.00004/s tier 1; CallAnalytics $0.0005/s down to $0.00019/s. Pricing page: examples $0.006/min batch and $0.01/min streaming; 'billed in one-second increments, with no minimum'; free tier '60 minutes per month for 12 months, starting from the date on which you create your first transcription request'. Caveat: the AWS Free Tier page now describes a $100-$200 credit, 6-month free plan for new accounts and does not say whether service-level 12-month offers still apply.",
+      "urls": [
+        "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/transcribe/current/us-east-1/index.json",
+        "https://aws.amazon.com/transcribe/pricing/",
+        "https://aws.amazon.com/free/"
+      ]
+    },
+    {
+      "id": "P22",
+      "verdict": "corrected",
+      "evidence": "AWS Service Terms (Last Updated 2026-12-04) §50.3 names Amazon Transcribe. By default, (a) AWS 'may use and store AI Content that is processed by each of the foregoing AI Services to develop and improve the applicable AI Service'. (b) It may do the same with non-personal content to improve AWS and affiliate AI. (c) It 'may store such AI Content in an AWS region outside of the AWS region where you are using such AI Service'. Opt-out is 'by configuring an AI services opt-out policy using AWS Organizations'. Transcribe Medical and HealthScribe are excluded. §50.4 makes the customer responsible for privacy notices and End User consent. The workstream left this as n/v and omits AWS from its 'privacy posture split'.",
+      "urls": [
+        "https://aws.amazon.com/service-terms/"
+      ]
+    },
+    {
+      "id": "P23",
+      "verdict": "confirmed",
+      "evidence": "AWS endpoints and quotas page: maximum audio file length 28,800 s (8 h) and 2 GB, not adjustable; minimum 500 ms; Call Analytics batch 14,400 s / 500 MB; concurrent streams (HTTP/2 + WebSocket) 25 per Region, adjustable; concurrent transcription jobs 250; StartStreamTranscription 25 TPS; job records retained 90 days. Region union: 22 batch plus 3 streaming-only = 25. eu-north-1 and eu-west-3 are batch-only.",
+      "urls": [
+        "https://docs.aws.amazon.com/general/latest/gr/transcribe.html"
+      ]
+    },
+    {
+      "id": "P24",
+      "verdict": "confirmed",
+      "evidence": "AssemblyAI pricing: STT-3.7 $0.21/hr; STT-3.7-Realtime $0.30/hr of session time; Realtime-Agent $0.45/hr; Universal-2 $0.15/hr; Universal-3.5 Pro $0.21/hr (deprecated); Universal-3.6 Pro Realtime $0.45/hr; Universal-Streaming $0.15/hr (replaced). Add-ons: pre-recorded diarization +$0.02/hr (STT-3.7, Universal-2); experimental diarization +$0.065/hr (Universal-3.5 Pro and Universal-2 only); streaming diarization +$0.12/hr; keyterms +$0.05/hr async, included in realtime; Medical Mode +$0.15/hr; Voice Focus +$0.10/hr (Agent); multichannel billed per channel. $50 free credits, no card. Streaming billed on WebSocket session duration, including idle time.",
+      "urls": [
+        "https://www.assemblyai.com/pricing"
+      ]
+    },
+    {
+      "id": "P25",
+      "verdict": "confirmed",
+      "evidence": "Security page: 'uploads are deleted within 24-48 hours and transcripts after 30 days by default'; 'time-to-live as low as one hour, or delete on demand'; 'Streaming keeps no audio or transcripts once you opt out of model training'; 'Pre-recorded transcription doesn't offer zero retention'.",
+      "urls": [
+        "https://www.assemblyai.com/security"
+      ]
+    },
+    {
+      "id": "P26",
+      "verdict": "confirmed",
+      "evidence": "Opt-out FAQ: the program is opt-out; paid customers can opt out self-serve (Owner/Admin only); 'Free users do not have the ability to opt out of the model improvement program'; a signed BAA opts out automatically; opt-out applies only to future requests. Security page: 'Data under a signed BAA or sent to our EU servers is never used for training.'",
+      "urls": [
+        "https://assemblyai.com/docs/faq/how-to-opt-out-of-data-sharing-for-our-model-improvement-program.md",
+        "https://www.assemblyai.com/security"
+      ]
+    },
+    {
+      "id": "P27",
+      "verdict": "confirmed",
+      "evidence": "Limits FAQ: /v2/transcript max 5GB and 10 hours; /v2/upload local file max 2.2GB. Pricing page: free tier 5 new streams/min; pay-as-you-go 100 new streams/min; higher limits on enterprise contracts.",
+      "urls": [
+        "https://assemblyai.com/docs/faq/are-there-any-limits-on-file-size-or-file-duration-for-files-submitted-to-the-api.md",
+        "https://www.assemblyai.com/pricing"
+      ]
+    },
+    {
+      "id": "P28",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "ElevenLabs API pricing: batch (Scribe v3, v2, v2 Medical) $0.20/h; realtime (Scribe v3 Live, v2 Realtime) $0.22/h; keyterm prompting $0.050/h on both; transcript editing $0.066/h (not mentioned by the workstream); no diarization surcharge listed. The free-hours conflict (FAQ 4.5 h batch / 2.5 h realtime vs lowest table row 5 h / 4 h 30 min) is still on the page, so the workstream's C6 stands. Terms: Free users may use the Services only for non-commercial purposes (see WS01A-COM-011).",
+      "urls": [
+        "https://elevenlabs.io/pricing/api",
+        "https://elevenlabs.io/terms-of-use"
+      ]
+    },
+    {
+      "id": "P29",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Zero Retention Mode page: 'available to select enterprise customers'; 'All endpoints beginning with /v1/speech-to-text/ are covered by ZRM'; enabled per request with enable_logging=false; by default 'history preservation enabled'. Realtime is not named explicitly, though its path /v1/speech-to-text/realtime falls under the prefix. The workstream's 'training use not stated' is superseded by the privacy policy and Terms (see WS01A-COM-009).",
+      "urls": [
+        "https://elevenlabs.io/docs/resources/zero-retention-mode"
+      ]
+    },
+    {
+      "id": "P30",
+      "verdict": "confirmed",
+      "evidence": "ElevenLabs STT capability page: 'Files up to 5 GB in size are supported'; 'Up to 15 hours'; multichannel up to 5 channels, combined <15 h; 'Speaker diarization, up to 32 speakers' listed under Scribe v3.",
+      "urls": [
+        "https://elevenlabs.io/docs/capabilities/speech-to-text"
+      ]
+    },
+    {
+      "id": "P31",
+      "verdict": "confirmed",
+      "evidence": "Soniox pricing: async $1.50 / $3.50 / $3.50 per 1M (audio in / text in / text out); real-time $2.00 / $4.00 / $4.00; 'about $0.10/hour for async (file) and $0.12/hour for real-time'; '1 hour of audio is ~30,000 input audio tokens'; diarization, LID and smart formatting bundled. The translation inconsistency in the FAQ is still present and was noted by the workstream.",
+      "urls": [
+        "https://soniox.com/pricing"
+      ]
+    },
+    {
+      "id": "P32",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Security and privacy: 'your audio and transcripts are never used to improve Soniox models or services'; real-time not stored unless explicitly requested; Async API data 'automatically deleted after 30 days'; delete anytime via Console/API; SOC 2 Type 2, ISO/IEC 27001:2022, GDPR, HIPAA. Data residency: US, EU, Japan, India; processing and storage stay in region; set per project. Access is requested in the Console and 'stays pending until it is approved'; the workstream does not mention the approval step.",
+      "urls": [
+        "https://docs.soniox.com/stt/security-and-privacy",
+        "https://docs.soniox.com/stt/data-residency"
+      ]
+    },
+    {
+      "id": "P33",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Cartesia pricing: 'One second of audio roughly costs 3 credits for STT'; '$0.40 per hour on the Scale plan'; Free 20,000 credits; Pro $5/mo with overage $65/1M credits; Startup $49/mo, $45/1M; Scale $299/mo, $38/1M. The arithmetic is correct (10,800 credits/h: $0.41, $0.70, $0.49 per hour; 20,000 credits is about 1 h 51 min). Caveats: 'Commercial use needs a paid plan, from $5 a month', and the pricing page names only Ink-2, so applying 3 credits/s to ink-preview and ink-whisper is an extrapolation.",
+      "urls": [
+        "https://cartesia.ai/pricing",
+        "https://docs.cartesia.ai/build-with-cartesia/stt-models"
+      ]
+    },
+    {
+      "id": "P34",
+      "verdict": "confirmed",
+      "evidence": "Voicegain pricing: single Cloud rate '$0.00020 / sec' (= $0.72/h), not split by model or by batch/real-time; '6-second minimum per request'; $50 platform credit on signup, no card.",
+      "urls": [
+        "https://www.voicegain.ai/pricing"
+      ]
+    },
+    {
+      "id": "P35",
+      "verdict": "confirmed",
+      "evidence": "Rev.ai pricing: Reverb ASR English $0.20/h; foreign-language $0.30/h; Whisper Large $0.005/min; human $1.99/min; 'Rounded up to the nearest second, 15 second minimum'; 'Free credits equivalent to 5 hours of Reverb ASR'; no streaming price listed; no data-retention or training statement on the pricing page.",
+      "urls": [
+        "https://www.rev.ai/pricing"
+      ]
+    },
+    {
+      "id": "P36",
+      "verdict": "confirmed",
+      "evidence": "IBM STT pricing page: Lite '500 minutes of free speech recognition a month'; Plus 'unlimited minutes per month and 100 concurrent transcriptions'; Premium unlimited concurrency. No per-minute prices on the page, but IBM's public Global Catalog pricing API has them (see WS01A-COM-014).",
+      "urls": [
+        "https://www.ibm.com/products/speech-to-text/pricing",
+        "https://globalcatalog.cloud.ibm.com/api/v1/70680f1c-5493-4947-93ef-ba6076fdb4d1:us-east91078/pricing"
+      ]
+    },
+    {
+      "id": "P37",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "GitHub openai/whisper README: 'Whisper's code and model weights are released under the MIT License'; LICENSE file is MIT. The Hugging Face model card for openai/whisper-large-v2 (not gated; lastModified 2024-02-29) declares 'license: apache-2.0'. Both licences are permissive, so commercial use and redistribution are allowed either way (with notice/attribution). The two sources disagree on the weights licence label.",
+      "urls": [
+        "https://raw.githubusercontent.com/openai/whisper/main/README.md",
+        "https://raw.githubusercontent.com/openai/whisper/main/LICENSE",
+        "https://huggingface.co/api/models/openai/whisper-large-v2"
+      ]
+    },
+    {
+      "id": "P38",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "deepgram.com/pricing still fails on 2026-12-13 (WebFetch HTTP 503; curl TLS error 35), so Deepgram prices remain unverifiable. developers.deepgram.com now responds HTTP 200: models overview lists flux-general-en, flux-general-multi, nova-3, nova-2 and Whisper Cloud with no deprecation markers. The Model Improvement Partnership Program page gives the data-use policy (see WS01A-COM-010).",
+      "urls": [
+        "https://deepgram.com/pricing",
+        "https://developers.deepgram.com/docs/models-languages-overview",
+        "https://developers.deepgram.com/docs/the-deepgram-model-improvement-partnership-program"
+      ]
+    },
+    {
+      "id": "P39",
+      "verdict": "confirmed",
+      "evidence": "Gemini Transcribe 1 model page: up to 8 hours per request; up to 15 minutes with diarization; up to 8 speakers; up to 93 languages; 1,000 custom_vocabulary terms; label 'Stable'; latest update December 2026.",
+      "urls": [
+        "https://aistudio.google.com/docs/models/gemini-transcribe-1"
+      ]
+    },
+    {
+      "id": "P40",
+      "verdict": "confirmed",
+      "evidence": "OpenAI realtime transcription guide: browser clients should use short-lived client secrets from /v1/realtime/client_secrets created server-side; 'Keep OPENAI_API_KEY on the server'; gpt-live-transcribe returns no word timestamps, speaker labels or confidence scores; delay options minimal/low/medium/high/xhigh; no session length limit stated.",
+      "urls": [
+        "https://developers.openai.com/api/docs/guides/realtime-transcription"
+      ]
+    },
+    {
+      "id": "P41",
+      "verdict": "confirmed",
+      "evidence": "Chirp 3 page: 'requires a regional or multi-regional API endpoint, such as us-speech.googleapis.com'; 'isn't available on the global endpoint'; BatchRecognize 'good for long audio 1 minute to 1 hour in general, but up to 20 minutes with word-level timestamp enabled'; diarization in Recognize and BatchRecognize, 'not in StreamingRecognize'; Custom prompt is the only Preview feature; no speaker-count limit stated.",
+      "urls": [
+        "https://docs.cloud.google.com/speech-to-text/v2/docs/chirp_3-model"
+      ]
+    },
+    {
+      "id": "P42",
+      "verdict": "corrected",
+      "evidence": "Cloud STT data logging page: 'By default, Cloud Speech-to-Text does not log customer audio data or transcripts'. Customers 'can opt into the data logging program' for discounted pricing. Without it, 'Google only uses the data that you send to those projects as needed to provide the service'. Logged data is not deleted when the project is deleted. The page sits under the v1 docs path and does not say whether V2 is covered. The workstream left Google Cloud STT data use as n/v.",
+      "urls": [
+        "https://docs.cloud.google.com/speech-to-text/docs/data-logging"
+      ]
+    },
+    {
+      "id": "P43",
+      "verdict": "confirmed",
+      "evidence": "Soniox models page: stt-rt-v6 / stt-async-v6 active, released 2026-11-03. stt-rt-v5 / stt-async-v5 deprecated, removal 2026-12-15, then routed to v6. v4 aliases removed 2026-06-30. v3 removed 2026-02-28. Preview ids retired 2025-10-31, except stt-rt-preview-v1, which is 'Deprecated' with no removal date (the workstream says preview ids are 'already removed'; trivial).",
+      "urls": [
+        "https://docs.soniox.com/stt/models"
+      ]
+    },
+    {
+      "id": "P44",
+      "verdict": "confirmed",
+      "evidence": "AWS What is Amazon Transcribe: 'covered under AWS's HIPAA eligibility and BAA'; 'charged in precise 1-second increments with no minimum duration'; the region table lists 25 regions incl. GovCloud, with batch-only and streaming-only regions marked. FIPS endpoints exist per the endpoints page.",
+      "urls": [
+        "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html",
+        "https://docs.aws.amazon.com/general/latest/gr/transcribe.html"
+      ]
+    },
+    {
+      "id": "P45",
+      "verdict": "confirmed",
+      "evidence": "gpt-live-transcribe model page: Build 2,000 RPM / 210,000 TPM; Launch 10,000 / 600,000; Grow 10,000 / 780,000; $0.017/min; endpoint v1/realtime/transcription_sessions. gpt-realtime-whisper model page: minutes of audio per minute Build 350, Launch 1,000, Grow 1,300; $0.017/min.",
+      "urls": [
+        "https://developers.openai.com/api/docs/models/gpt-live-transcribe",
+        "https://developers.openai.com/api/docs/models/gpt-realtime-whisper"
+      ]
+    },
+    {
+      "id": "P46",
+      "verdict": "confirmed",
+      "evidence": "Transcription guide: 'Existing integrations can also use gpt-realtime-whisper where supported'; 'It isn't the recommended starting model for a new transcription integration'. The model-choice table names gpt-transcribe for file and gpt-live-transcribe for realtime. The report's quoted phrase 'not recommended for new integrations' is a paraphrase, not a verbatim quote.",
+      "urls": [
+        "https://developers.openai.com/api/docs/guides/transcription"
+      ]
+    },
+    {
+      "id": "P47",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Gemini audio docs: '32 tokens per second of audio (1 minute = 1,920 tokens)'; 9.5 h per prompt; 20 MB max inline request; use the Files API above 20 MB. The pricing footnote says Transcribe per-minute figures assume 25 audio tokens/s. Contradiction C5 therefore comes from a stated estimation assumption, not a confirmed different tokenisation.",
+      "urls": [
+        "https://aistudio.google.com/docs/audio",
+        "https://aistudio.google.com/docs/pricing"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "WS01A-COM-001",
+      "severity": "important",
+      "location": "models.json amazon/transcribe route AWS training_use + data_retention + regions_residency; report 3.4 AWS row; report 3.6(5) privacy posture split",
+      "claim": "AWS AI-services content use / opt-out policy not verified (n/v); AWS not listed among vendors that use customer audio",
+      "issue_type": "privacy",
+      "verdict": "corrected",
+      "evidence": "AWS Service Terms §50.3 (Last Updated 2026-12-04) lists Amazon Transcribe. By default AWS 'may use and store AI Content ... to develop and improve the applicable AI Service and its underlying technologies' and 'may store such AI Content in an AWS region outside of the AWS region where you are using such AI Service'. Opt-out is 'by configuring an AI services opt-out policy using AWS Organizations'. Transcribe Medical and HealthScribe are excluded. §50.4 puts End User notice and consent on the customer.",
+      "evidence_url": "https://aws.amazon.com/service-terms/",
+      "proposed_correction": "Set training_use to: 'Default: AWS may use and store Transcribe content to improve the service (Service Terms §50.3), and may store it outside the region in use for that purpose. Opt-out via an AWS Organizations AI-services opt-out policy. Transcribe Medical and HealthScribe excluded.' Add to data_retention/regions_residency that residency holds only with the opt-out configured. Add AWS to the report 3.6(5) list of opt-out-model vendors (with AssemblyAI). Note that under BYOK each user's own AWS account or organisation must set the opt-out, which adds BYOK friction."
+    },
+    {
+      "finding_id": "WS01A-COM-002",
+      "severity": "important",
+      "location": "models.json microsoft/azure-transcribe route price_notes ('pay-as-you-go rate not visible'); report 3.3 Azure row ('real-time add-on (rate n/v)'); report 3.6(2) ('$1.00/h plus add-on')",
+      "claim": "Azure real-time diarization / continuous LID enhanced add-on rate not visible",
+      "issue_type": "pricing",
+      "verdict": "corrected",
+      "evidence": "The Azure Retail Prices API (the same official endpoint the workstream used) lists meter 'S1 Speech to Text Enhanced Feature Audio' at $0.30 per hour (eastus, effective 2022-10-01). The pricing page has the row 'Enhanced add-on features: Continuous Language Identification, Diarization, Pronunciation Assessment (prosody) - Real-time: $- per hour per feature'. Mapping the meter to that row is inferred from the names, because the pricing page renders placeholders.",
+      "evidence_url": "https://prices.azure.com/api/retail/prices?currencyCode=USD&$filter=armRegionName eq 'eastus' and productName eq 'Azure Speech'",
+      "proposed_correction": "State the real-time enhanced add-on as $0.30/h per feature (meter 'S1 Speech to Text Enhanced Feature Audio', eastus; mapping inferred from meter name). Azure real-time with diarization is then about $1.30/h, and with diarization plus continuous LID about $1.60/h. Keep the note that batch includes diarization at no extra cost."
+    },
+    {
+      "finding_id": "WS01A-COM-003",
+      "severity": "important",
+      "location": "models.json google/gemini-transcribe-1, gemini-transcribe-live-1, gemini-3.5-transcribe routes free_tier/training_use; report 3.3 'free tier' column; report 3.4 Google Gemini row",
+      "claim": "Gemini API free tier available (data used to improve products); paid tier not used; paid-tier terms not read",
+      "issue_type": "privacy",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "The Gemini API Additional Terms (effective 2026-03-23) say: 'You may use only Paid Services when making API Clients available to users in the European Economic Area' (the same rule covers Switzerland and the UK). 'You must be 18 years of age or older to use the APIs', and an API Client must not be 'directed towards or ... likely to be accessed by individuals under the age of 18'. Paid Services prompts and responses are logged 'for a limited period of time, solely for detecting and preventing violations' of the Prohibited Use Policy, with no period stated. Unpaid Services data may be read by human reviewers.",
+      "evidence_url": "https://aistudio.google.com/docs/terms",
+      "proposed_correction": "Add to the Gemini routes and report 3.4: the free tier cannot be used to serve EEA, Swiss or UK users. Paid-tier prompts and responses are logged for a limited, unstated period for abuse monitoring. The ToS requires users aged 18+ and bars apps likely to be used by under-18s. Mark all of this as a ToS summary, not legal advice, for WS09."
+    },
+    {
+      "finding_id": "WS01A-COM-004",
+      "severity": "minor",
+      "location": "report 3.4 OpenAI row ('A user supplying their own key ... not expressly addressed') and 3.6(5) ('A user entering their own key appears compatible')",
+      "claim": "OpenAI terms forbid sharing/transferring keys; a user entering their own key appears compatible",
+      "issue_type": "misleading-comparison",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "The Services Agreement (effective 2026-01-01) 3.3(g) bars customers from letting anyone 'buy, sell, or transfer API keys from, to, or with a third party'. 3.1 bars sharing credentials between users and reselling or leasing account access. 3.2 makes the Customer responsible for End User consents. No clause expressly permits or forbids a user entering their own key into a third-party app. Whether that counts as a 'transfer ... to ... a third party' depends on interpretation and architecture (key kept on device vs held server-side).",
+      "evidence_url": "https://openai.com/policies/services-agreement/",
+      "proposed_correction": "Replace 'appears compatible' with: 'Not expressly addressed. 3.3(g) (no transferring API keys to or with a third party) could be read to cover server-side custody of a user's key. Prefer on-device key storage and direct client-to-OpenAI calls. This is not legal advice; WS09 to confirm.'"
+    },
+    {
+      "finding_id": "WS01A-COM-005",
+      "severity": "minor",
+      "location": "report 3.4 OpenAI row ('ZDR eligible (both)'); models.json OpenAI routes data_retention",
+      "claim": "OpenAI /v1/audio/transcriptions and /v1/realtime are ZDR eligible; processing residency US and EU",
+      "issue_type": "other",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Data controls: ZDR and similar controls are 'subject to prior approval by OpenAI and acceptance of additional requirements' (contact sales). Data residency: organisations must contact sales to become eligible, and the region is fixed when the project is created.",
+      "evidence_url": "https://developers.openai.com/api/docs/guides/your-data",
+      "proposed_correction": "Add: 'ZDR and data residency need OpenAI approval / a sales-enabled organisation and are not self-serve. Under BYOK they depend on each user's own OpenAI organisation, not on the app.'"
+    },
+    {
+      "finding_id": "WS01A-COM-006",
+      "severity": "minor",
+      "location": "models.json openai/gpt-transcribe route price_notes ('applicability to this model not stated explicitly')",
+      "claim": "Data-residency 10% uplift applicability to gpt-transcribe not stated",
+      "issue_type": "pricing",
+      "verdict": "corrected",
+      "evidence": "Pricing and residency pages: 'Data residency endpoints are charged a 10% uplift for models released on or after March 5, 2026'. gpt-transcribe and gpt-live-transcribe (released 2026-07-28) and gpt-realtime-whisper (2026-05-07) are released after that date and are listed as residency-eligible.",
+      "evidence_url": "https://developers.openai.com/api/docs/guides/data-residency",
+      "proposed_correction": "State that by the published date rule the 10% uplift applies on US/EU residency endpoints: gpt-transcribe $0.297/h, gpt-live-transcribe and gpt-realtime-whisper $1.122/h. whisper-1 and the gpt-4o-* transcribe models are older and not uplifted."
+    },
+    {
+      "finding_id": "WS01A-COM-007",
+      "severity": "minor",
+      "location": "report 3.6(3) ('Azure batch and fast: 240 min with diarization'); report 3.2 Azure row",
+      "claim": "Azure fast transcription limited to 240 min with diarization",
+      "issue_type": "incorrect",
+      "verdict": "unverifiable",
+      "evidence": "The quotas page (updated 2026-12-11) gives 'Maximum audio length for transcriptions with diarization enabled: 240 minutes per file' under Batch transcription and '240 minutes per session' for real-time diarization. The fast transcription table lists only <500 MB / <5 h. The Transcriptions - Transcribe REST reference (2025-10-30) states <2 h / <250 MB with no diarization cap. No source gives a fast-transcription diarization cap.",
+      "evidence_url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-services-quotas-and-limits",
+      "proposed_correction": "Say: 'Azure batch: 240 min per file with diarization; real-time: 240 min per session. Fast transcription: <5 h / <500 MB per quotas page (REST reference still says <2 h / <250 MB); no diarization-specific cap documented.' Add the REST-reference figure to contradiction C7."
+    },
+    {
+      "finding_id": "WS01A-COM-008",
+      "severity": "minor",
+      "location": "report 3.1 row openai/gpt-4o-transcribe-diarize ('no replacement named')",
+      "claim": "OpenAI names no replacement for gpt-4o-transcribe-diarize",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "The deprecations page lists gpt-4o-transcribe-diarize (notice 2026-08-26, shutdown 2027-02-26) with recommended replacement 'gpt-live-transcribe or gpt-transcribe'. Neither returns speaker labels.",
+      "evidence_url": "https://developers.openai.com/api/docs/deprecations",
+      "proposed_correction": "Change to 'replacement named: gpt-live-transcribe or gpt-transcribe, neither of which diarizes (no diarization-capable replacement)', matching the JSON deprecation_notes."
+    },
+    {
+      "finding_id": "WS01A-COM-009",
+      "severity": "important",
+      "location": "models.json elevenlabs/scribe_v3, scribe_v3_live, scribe_v2, scribe_v2_realtime routes training_use ('General policy not stated ... Not Independently Verified'); report 3.4 ElevenLabs row ('Not stated (n/v)'); report 3.6(5); report 5(6)",
+      "claim": "ElevenLabs training use on customer audio not stated / not verified",
+      "issue_type": "privacy",
+      "verdict": "corrected",
+      "evidence": "Terms of Use (Last Updated 2026-10-09) §4(d): the user grants a perpetual, irrevocable, worldwide, sublicensable licence to use Content (Input and Output) 'to improve the Services, and to develop new services and products'. §4(i): users may 'opt out of our use of your Content for training at any time' via the account's 'Data use' menu, but the opt-out does not reach earlier use. Privacy Policy (updated 2026-12-04): 'We use your personal information to research, build, train and improve our AI models'. A business customer's contract governs instead of the policy. Entities: Eleven Labs Inc. (New York, US) and ElevenLabs Poland sp. z o.o. (EEA controller).",
+      "evidence_url": "https://elevenlabs.io/terms-of-use",
+      "proposed_correction": "Set training_use to: 'Default (self-serve): content may be used to improve and train models (Terms §4(d)); account-level opt-out via Data use settings (§4(i)), prospective only; enterprise contracts may differ; ZRM for select enterprise customers.' Add ElevenLabs to the opt-out-model vendors in report 3.6(5). Note that under BYOK the opt-out is in the user's own account and the app cannot set it per request. Fill the 5(6) jurisdiction gap with Eleven Labs Inc., New York."
+    },
+    {
+      "finding_id": "WS01A-COM-010",
+      "severity": "important",
+      "location": "models.json deepgram/nova-3 and deepgram/flux-general-en (routes lack training_use/data_retention); report 3.4 'Rev / IBM / Cartesia / Deepgram / Voicegain: n/v'; report 5(1)",
+      "claim": "Deepgram data retention / training use unverifiable because Deepgram sites returned HTTP 503",
+      "issue_type": "privacy",
+      "verdict": "corrected",
+      "evidence": "On 2026-12-13, developers.deepgram.com returned HTTP 200. The Model Improvement Partnership Program page says Deepgram 'stores fractional increments of data for the continued improvement of our voice AI models'. It also says 'The only data we will store and use in future model training is the data that is contractually included through participation in the ... Program'. To opt out: 'Add mip_opt_out=true as a query parameter of all API requests that you want to be excluded'; 'Data from opted-out requests is retained only for the duration necessary to process the request.' The models overview lists flux-general-multi (the multilingual Flux id the workstream could not verify) with no deprecation markers. deepgram.com/pricing still fails (TLS error 35 / HTTP 503), so prices, and whether opting out changes the price, remain unverified.",
+      "evidence_url": "https://developers.deepgram.com/docs/the-deepgram-model-improvement-partnership-program",
+      "proposed_correction": "Add to the Deepgram routes: training_use 'Model Improvement Program participation by default; per-request opt-out with mip_opt_out=true (opted-out data retained only for processing)'; data_retention 'opted-out requests: only for processing duration; otherwise n/v'. Under BYOK the app can set mip_opt_out=true on every request. Note that developers.deepgram.com was reachable on 2026-12-13 and re-run the Deepgram identity and limits checks. Pricing remains Not Independently Verified."
+    },
+    {
+      "finding_id": "WS01A-COM-011",
+      "severity": "minor",
+      "location": "models.json elevenlabs/* routes free_tier; cartesia/* routes free_tier; report 3.3 'Free tier' column (ElevenLabs 'plan hours', Cartesia '20K credits')",
+      "claim": "ElevenLabs Free plan includes ~5 h batch / 4.5 h realtime; Cartesia Free plan 20K credits (~1 h 51 min STT)",
+      "issue_type": "license",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "The free allowances exist, but both vendors restrict free plans to non-commercial use. ElevenLabs Terms (2026-10-09): 'Free users may only use the Services for non-commercial purposes', and bundling the Services into your own solution falls under separate OEM Terms. Cartesia pricing: 'Commercial use needs a paid plan, from $5 a month.'",
+      "evidence_url": "https://cartesia.ai/pricing",
+      "proposed_correction": "Add 'non-commercial use only' to the ElevenLabs and Cartesia free_tier fields and the report 3.3 free-tier column. Note that ElevenLabs OEM Terms govern embedding ElevenLabs in a product (relevant to non-BYOK hosting)."
+    },
+    {
+      "finding_id": "WS01A-COM-012",
+      "severity": "minor",
+      "location": "models.json cartesia/ink-preview and cartesia/ink-whisper routes price_stream_usd_per_hour (0.4) and price_notes",
+      "claim": "Ink Preview and Ink Whisper cost ~3 credits/s, ~$0.40/h on Scale (same as Ink 2)",
+      "issue_type": "pricing",
+      "verdict": "unverifiable",
+      "evidence": "The Cartesia pricing page names only Ink-2 ('One second of audio roughly costs 3 credits for STT'; '$0.40 per hour on the Scale plan'). The STT models page gives no credit rates. No official page states the credit rate for ink-preview or ink-whisper.",
+      "evidence_url": "https://cartesia.ai/pricing",
+      "proposed_correction": "Keep $0.40/h for ink-2 only. For ink-preview and ink-whisper write 'credit rate not stated (assumed equal to Ink-2)', or set price to null with that note."
+    },
+    {
+      "finding_id": "WS01A-COM-013",
+      "severity": "minor",
+      "location": "models.json openai/whisper-large-v2 license_weights ('MIT (to be verified by WS02/WS09)')",
+      "claim": "Whisper large-v2 weights licence MIT",
+      "issue_type": "license",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "GitHub openai/whisper README: 'Whisper's code and model weights are released under the MIT License' (LICENSE = MIT). The Hugging Face card openai/whisper-large-v2 (the weights_url the record cites) declares 'license: apache-2.0' in its front matter and HF API tags. Both are permissive OSI licences, so commercial use and redistribution are allowed either way.",
+      "evidence_url": "https://huggingface.co/api/models/openai/whisper-large-v2",
+      "proposed_correction": "Record license_weights as 'MIT per openai/whisper README; HF card for openai/whisper-large-v2 declares Apache-2.0 (contradiction preserved)'. Keep commercial_use 'yes' and keep license_code MIT. Hand the label conflict to WS09."
+    },
+    {
+      "finding_id": "WS01A-COM-014",
+      "severity": "minor",
+      "location": "models.json ibm/watson-stt-lsm route price_notes ('Not Independently Verified'); report 3.3 last row ('deepgram/*, ibm/* ... n/v'); report 5(7)",
+      "claim": "IBM Watson STT per-minute prices not available",
+      "issue_type": "pricing",
+      "verdict": "corrected",
+      "evidence": "IBM's public Global Catalog pricing API, for plan 'plus' (id 70680f1c-5493-4947-93ef-ba6076fdb4d1) deployment us-east (effective 2026-12-01), lists metric MINUTES with charge unit 100 minutes, Granular Tier: USD 2.12 per 100 minutes at quantity_tier 1 and USD 1.06 per 100 minutes at quantity_tier 10000. That is about $0.0212/min ($1.27/h), falling to about $0.0106/min ($0.64/h). The catalog does not distinguish LSM from previous-generation models.",
+      "evidence_url": "https://globalcatalog.cloud.ibm.com/api/v1/70680f1c-5493-4947-93ef-ba6076fdb4d1:us-east91078/pricing",
+      "proposed_correction": "Add the IBM Plus list price (US): $2.12 per 100 min (about $1.27/h) for the first tier, $1.06 per 100 min (about $0.64/h) at the higher tier, from IBM's Global Catalog pricing API (effective 2026-12-01). Note that the tier boundary semantics (quantity_tier in 100-minute units) and LSM applicability are inferred."
+    },
+    {
+      "finding_id": "WS01A-COM-015",
+      "severity": "minor",
+      "location": "report 3.4 Soniox row ('US, EU, Japan, India'); models.json soniox/* routes regions_residency",
+      "claim": "Soniox data residency US/EU/JP/IN (separate domains; no price difference stated)",
+      "issue_type": "privacy",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Data residency page: four regions; 'all audio and transcript data for that project stays in that region' for processing and storage; residency is set per project. Access is requested via 'Request access' under 'Region access' in the Console and 'stays pending until it is approved'.",
+      "evidence_url": "https://docs.soniox.com/stt/data-residency",
+      "proposed_correction": "Add: 'Region access is requested in the Console and must be approved; residency is set per project.' Under BYOK, a user's key works only for regions their own organisation has been approved for."
+    },
+    {
+      "finding_id": "WS01A-COM-016",
+      "severity": "minor",
+      "location": "models.json google/chirp_3 and google/chirp_2 routes data_retention / training_use ('Not verified this pass'); report 3.4 Google Cloud STT row ('n/v'); report 5(4)",
+      "claim": "Google Cloud STT data use and retention not verified",
+      "issue_type": "privacy",
+      "verdict": "corrected",
+      "evidence": "Cloud STT data logging page: 'By default, Cloud Speech-to-Text does not log customer audio data or transcripts'. Data logging is an opt-in programme that gives discounted pricing. Without opt-in, 'Google only uses the data that you send to those projects as needed to provide the service'. Opted-in logged data is not deleted with the project. The page is under the v1 docs path and does not say whether V2 (where Chirp 3 lives) is covered.",
+      "evidence_url": "https://docs.cloud.google.com/speech-to-text/docs/data-logging",
+      "proposed_correction": "Set training_use to: 'No logging or training by default; opt-in data-logging programme (discounted) documented for Cloud STT (V2 applicability not stated)'. Add Google Cloud STT to the no-training-by-default group in report 3.6(5) with that V2 caveat."
+    },
+    {
+      "finding_id": "WS01A-COM-017",
+      "severity": "minor",
+      "location": "report section 4 contradiction C5; models.json google/gemini-transcribe-1 route price_notes ('Implied ~25 audio tokens/s for this model ... not the generic 32 tokens/s')",
+      "claim": "C5 partly explained: Transcribe models use a different tokenisation (~25 tokens/s)",
+      "issue_type": "pricing",
+      "verdict": "corrected",
+      "evidence": "The Gemini pricing footnote says the per-minute and blended figures are estimates 'based on 25 audio tokens per second for input and 175 text tokens per minute for output'. The audio docs still say '32 tokens per second of audio (1 minute = 1,920 tokens)' and do not mention a different rate for Transcribe models. So 25 tokens/s is Google's estimation assumption, not a documented tokenisation. If billing follows 32 tokens/s, paid input is 1,920 x $1.25/1M = $0.0024/min, and blended with output $0.0013/min that is about $0.0037/min ($0.22/h), versus Google's $0.19/h.",
+      "evidence_url": "https://aistudio.google.com/docs/pricing",
+      "proposed_correction": "Rewrite C5 as: 'Explained as an estimation assumption: Google's footnote states its per-minute figures assume 25 audio tokens/s; the audio docs give 32 tokens/s. The real cost is billed on actual tokens, between ~$0.19/h (Google estimate) and ~$0.22/h (at 32 tokens/s). Treat $0.19/h as a vendor estimate.' Apply the same caveat to gemini-transcribe-live-1 and gemini-3.5-transcribe."
+    }
+  ],
+  "confirmed_samples": [
+    {
+      "claim": "OpenAI gpt-transcribe $0.0045/min ($0.27/h); gpt-live-transcribe $0.017/min ($1.02/h)",
+      "evidence_url": "https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "claim": "OpenAI whisper-1, gpt-4o-transcribe, gpt-4o-mini-transcribe, gpt-4o-transcribe-diarize shut down 2027-02-26; gpt-4o-mini-transcribe-2025-03-20 on 2027-01-20",
+      "evidence_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "claim": "OpenAI /v1/audio/transcriptions: no abuse-monitoring or application-state retention; /v1/realtime 30 days; both ZDR-eligible",
+      "evidence_url": "https://developers.openai.com/api/docs/guides/your-data"
+    },
+    {
+      "claim": "OpenAI Services Agreement 3.1 (no credential sharing, no resale) and 3.3(g) (no buying/selling/transferring API keys)",
+      "evidence_url": "https://openai.com/policies/services-agreement/"
+    },
+    {
+      "claim": "Azure eastus meters: real-time $1.00/h, batch $0.18/h, fast $0.36/h, MAI-Transcribe-2 $0.54/h",
+      "evidence_url": "https://prices.azure.com/api/retail/prices?currencyCode=USD&$filter=armRegionName eq 'eastus' and productName eq 'Azure Speech'"
+    },
+    {
+      "claim": "Azure real-time and fast transcription (incl. MAI-Transcribe and LLM Speech) follow a no-data-trace policy",
+      "evidence_url": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/speech-service/speech-to-text/data-privacy-security"
+    },
+    {
+      "claim": "Gemini Transcribe 1 approx. $0.0032/min ($0.19/h); free tier used to improve products, paid not",
+      "evidence_url": "https://aistudio.google.com/docs/pricing"
+    },
+    {
+      "claim": "Google Cloud STT V2 standard $0.016/min (tiers to $0.004), dynamic batch $0.003/min; 60-min free tier only in V1 tables",
+      "evidence_url": "https://cloud.google.com/speech-to-text/pricing"
+    },
+    {
+      "claim": "AWS Transcribe us-east-1 batch $0.0001/s ($0.36/h), streaming $0.0001667/s ($0.60/h), flat; price list published 2026-11-21",
+      "evidence_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/transcribe/current/us-east-1/index.json"
+    },
+    {
+      "claim": "AssemblyAI STT-3.7 $0.21/h + $0.02/h diarization; STT-3.7-Realtime $0.30/h + $0.12/h diarization (session-time billing); $50 credit",
+      "evidence_url": "https://www.assemblyai.com/pricing"
+    },
+    {
+      "claim": "AssemblyAI uploads deleted within 24-48 h, transcripts 30 days, TTL down to 1 h; no zero retention for pre-recorded",
+      "evidence_url": "https://www.assemblyai.com/security"
+    },
+    {
+      "claim": "AssemblyAI free users cannot opt out of the Model Improvement Program",
+      "evidence_url": "https://assemblyai.com/docs/faq/how-to-opt-out-of-data-sharing-for-our-model-improvement-program.md"
+    },
+    {
+      "claim": "Soniox ~$0.10/h async, ~$0.12/h real-time; audio and transcripts never used to improve models",
+      "evidence_url": "https://docs.soniox.com/stt/security-and-privacy"
+    },
+    {
+      "claim": "ElevenLabs Scribe batch $0.20/h, realtime $0.22/h; 5 GB / 15 h; diarization up to 32 speakers (Scribe v3)",
+      "evidence_url": "https://elevenlabs.io/docs/capabilities/speech-to-text"
+    },
+    {
+      "claim": "AWS Transcribe 8 h / 2 GB per file; 25 concurrent streams; 250 concurrent jobs; job records 90 days",
+      "evidence_url": "https://docs.aws.amazon.com/general/latest/gr/transcribe.html"
+    },
+    {
+      "claim": "Voicegain $0.00020/s ($0.72/h) with 6-second minimum; $50 credit",
+      "evidence_url": "https://www.voicegain.ai/pricing"
+    },
+    {
+      "claim": "Rev Reverb $0.20/h English, $0.30/h foreign; 15-second minimum; 5 h free credit",
+      "evidence_url": "https://www.rev.ai/pricing"
+    },
+    {
+      "claim": "Chirp 3 requires a regional/multi-regional endpoint (not global); BatchRecognize ~1 h, 20 min with word timestamps; no streaming diarization",
+      "evidence_url": "https://docs.cloud.google.com/speech-to-text/v2/docs/chirp_3-model"
+    },
+    {
+      "claim": "Soniox stt-*-v5 deprecated, removal 2026-12-15 (requests then route to v6)",
+      "evidence_url": "https://docs.soniox.com/stt/models"
+    },
+    {
+      "claim": "Amazon Transcribe HIPAA-eligible under AWS BAA; 1-second billing, no minimum; 25 regions",
+      "evidence_url": "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html"
+    },
+    {
+      "claim": "gpt-live-transcribe rate limits Build 2,000 RPM / 210,000 TPM; gpt-realtime-whisper 350 audio-min/min (Build)",
+      "evidence_url": "https://developers.openai.com/api/docs/models/gpt-live-transcribe"
+    },
+    {
+      "claim": "Gemini Transcribe 1: up to 8 h per request, 15 min with diarization, up to 8 speakers, 93 languages",
+      "evidence_url": "https://aistudio.google.com/docs/models/gemini-transcribe-1"
+    },
+    {
+      "claim": "Cartesia STT ~3 credits/s, $0.40/h on Scale; overage $38/$45/$65 per 1M credits",
+      "evidence_url": "https://cartesia.ai/pricing"
+    }
+  ],
+  "urls_used": [
+    "https://developers.openai.com/api/docs/pricing",
+    "https://developers.openai.com/api/docs/deprecations",
+    "https://developers.openai.com/api/docs/guides/your-data",
+    "https://developers.openai.com/api/docs/guides/data-residency",
+    "https://openai.com/policies/services-agreement/",
+    "https://developers.openai.com/api/docs/models/gpt-transcribe",
+    "https://developers.openai.com/api/docs/models/whisper-1",
+    "https://developers.openai.com/api/docs/guides/speech-to-text",
+    "https://prices.azure.com/api/retail/prices (Azure Speech + MAI Models, eastus)",
+    "https://azure.microsoft.com/en-us/pricing/details/speech/",
+    "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/speech-service/speech-to-text/data-privacy-security",
+    "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/mai-transcribe",
+    "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-services-quotas-and-limits",
+    "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/fast-transcription-create",
+    "https://learn.microsoft.com/en-us/rest/api/speechtotext/transcriptions/transcribe",
+    "https://aistudio.google.com/docs/pricing",
+    "https://aistudio.google.com/docs/terms",
+    "https://cloud.google.com/speech-to-text/pricing",
+    "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/transcribe/current/us-east-1/index.json",
+    "https://aws.amazon.com/transcribe/pricing/",
+    "https://aws.amazon.com/service-terms/",
+    "https://aws.amazon.com/free/",
+    "https://www.assemblyai.com/pricing",
+    "https://www.assemblyai.com/security",
+    "https://assemblyai.com/docs/faq/how-to-opt-out-of-data-sharing-for-our-model-improvement-program.md",
+    "https://assemblyai.com/docs/faq/are-there-any-limits-on-file-size-or-file-duration-for-files-submitted-to-the-api.md",
+    "https://elevenlabs.io/pricing/api",
+    "https://elevenlabs.io/docs/capabilities/speech-to-text",
+    "https://elevenlabs.io/docs/resources/zero-retention-mode",
+    "https://elevenlabs.io/privacy-policy",
+    "https://elevenlabs.io/terms-of-use",
+    "https://soniox.com/pricing",
+    "https://docs.soniox.com/stt/security-and-privacy",
+    "https://docs.soniox.com/stt/data-residency",
+    "https://cartesia.ai/pricing",
+    "https://docs.cartesia.ai/build-with-cartesia/stt-models",
+    "https://www.voicegain.ai/pricing",
+    "https://www.rev.ai/pricing",
+    "https://www.ibm.com/products/speech-to-text/pricing",
+    "https://globalcatalog.cloud.ibm.com/api/v1/70680f1c-5493-4947-93ef-ba6076fdb4d1:us-east91078/pricing",
+    "https://huggingface.co/api/models/openai/whisper-large-v2",
+    "https://raw.githubusercontent.com/openai/whisper/main/README.md",
+    "https://raw.githubusercontent.com/openai/whisper/main/LICENSE",
+    "https://deepgram.com/pricing",
+    "https://developers.deepgram.com/docs/models-languages-overview",
+    "https://developers.deepgram.com/docs/the-deepgram-model-improvement-partnership-program",
+    "https://developers.openai.com/api/docs/guides/realtime-transcription",
+    "https://docs.aws.amazon.com/general/latest/gr/transcribe.html",
+    "https://aistudio.google.com/docs/models/gemini-transcribe-1",
+    "https://docs.cloud.google.com/speech-to-text/v2/docs/chirp_3-model",
+    "https://docs.cloud.google.com/speech-to-text/docs/data-logging",
+    "https://docs.soniox.com/stt/models",
+    "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html",
+    "https://developers.openai.com/api/docs/models/gpt-live-transcribe",
+    "https://developers.openai.com/api/docs/models/gpt-realtime-whisper",
+    "https://developers.openai.com/api/docs/guides/transcription",
+    "https://aistudio.google.com/docs/audio"
+  ],
+  "notes": "Lens: commercial, legal, privacy and platform. 47 claim groups were checked against live primary sources on 2026-12-13 (several groups bundle 3-8 numeric sub-claims, e.g. all AssemblyAI add-ons). No critical errors were found: every list price that was rechecked matches the vendor page or official price API, and the lifecycle dates match. The material issues are gaps that the workstream marked n/v but that can now be closed with primary sources: AWS (§50.3), ElevenLabs (Terms §4(d)/(i)) and Deepgram (MIP) all use customer content by default unless the customer opts out. The Gemini API bars the free tier for EEA/UK/CH users and requires users aged 18+. The Azure real-time diarization add-on meter ($0.30/h per feature) was missed. Platform capture rules (iOS/Android/macOS/Windows) are not covered by WS01A. The only platform claim, the browser/mobile ephemeral-secret guidance for OpenAI Realtime, is confirmed. Vendors also place End User notice and consent duties on the customer: OpenAI Services Agreement 3.2, AWS Service Terms §50.4, and the Azure STT privacy page, which itself carries a 'not legal advice' note. WS01A does not mention these duties; they are relevant to WS09 (meeting-recording consent). Unverifiable: Deepgram prices (deepgram.com TLS error 35 / HTTP 503 on 2026-12-13), MAI-Transcribe-2.5 price (no retail meter), whether AWS 12-month service free tiers still apply to post-2025 accounts, and Cartesia credit rates for ink-preview/ink-whisper. Data files not edited."
+}

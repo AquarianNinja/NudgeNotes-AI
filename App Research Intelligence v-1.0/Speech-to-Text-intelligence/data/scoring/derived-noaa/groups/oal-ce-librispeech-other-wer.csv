@@ -1,0 +1,15 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+oal-ce-librispeech-other-wer,coherelabs/cohere-transcribe-03-2026,True,2.37,2.37,10.0,10.0,1,B-WS03-2060,"short-form (<=30 s segments), batch",B,B-WS03-2060
+oal-ce-librispeech-other-wer,nvidia/parakeet-rnnt-1.1b,True,2.5,2.37,9.48,9.2308,1,B-WS03-2510,"short-form (<=30 s segments), batch",B,B-WS03-2510
+oal-ce-librispeech-other-wer,nvidia/canary-1b-flash,True,2.87,2.37,8.2578,8.4615,1,B-WS03-2470,"short-form (<=30 s segments), batch",B,B-WS03-2470
+oal-ce-librispeech-other-wer,nvidia/canary-1b,True,2.93,2.37,8.0887,7.6923,1,B-WS03-2460,"short-form (<=30 s segments), batch",B,B-WS03-2460
+oal-ce-librispeech-other-wer,nvidia/parakeet-tdt-0.6b-v2,True,3.19,2.37,7.4295,6.9231,1,B-WS03-2520,"short-form (<=30 s segments), batch",B,B-WS03-2520
+oal-ce-librispeech-other-wer,qwen/qwen3-asr-1.7b,True,3.4,2.37,6.9706,6.1538,1,B-WS03-2129,"short-form (<=30 s segments), batch",B,B-WS03-2129
+oal-ce-librispeech-other-wer,nvidia/canary-1b-v2,True,3.56,2.37,6.6573,5.3846,1,B-WS03-2480,"short-form (<=30 s segments), batch",B,B-WS03-2480
+oal-ce-librispeech-other-wer,microsoft/phi-4-multimodal-instruct,True,3.82,2.37,6.2042,4.6154,1,B-WS03-2352,"short-form (<=30 s segments), batch",B,B-WS03-2352
+oal-ce-librispeech-other-wer,openai/whisper-large-v3,True,3.91,2.37,6.0614,3.8462,1,B-WS03-2620,"short-form (<=30 s segments), batch",B,B-WS03-2620
+oal-ce-librispeech-other-wer,nvidia/stt_en_fastconformer_ctc_large,True,4.04,2.37,5.8663,3.0769,1,B-WS03-2570,"short-form (<=30 s segments), batch",B,B-WS03-2570
+oal-ce-librispeech-other-wer,zai-org/glm-asr-nano-2512,True,4.42,2.37,5.362,2.3077,1,B-WS03-2697,"short-form (<=30 s segments), batch",B,B-WS03-2697
+oal-ce-librispeech-other-wer,espnet/owsm_ctc_v4_1b,True,4.89,2.37,4.8466,1.5385,1,B-WS03-2203,"short-form (<=30 s segments), batch",B,B-WS03-2203
+oal-ce-librispeech-other-wer,distil-whisper/distil-large-v3.5,True,5.04,2.37,4.7024,0.7692,1,B-WS03-2183,"short-form (<=30 s segments), batch",B,B-WS03-2183
+oal-ce-librispeech-other-wer,espnet/owsm_ctc_v3.1_1b,True,5.15,2.37,4.6019,0.0,1,B-WS03-2193,"short-form (<=30 s segments), batch",B,B-WS03-2193

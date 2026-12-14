@@ -1,0 +1,13 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+assemblyai-batch-lang-french-wer,elevenlabs/scribe_v2,True,5.2,5.2,10.0,10.0,1,B-WS03-4858,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4858
+assemblyai-batch-lang-french-wer,assemblyai/assemblyai-stt-3-7,True,5.4,5.2,9.6296,9.0909,1,B-WS03-4848,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4848
+assemblyai-batch-lang-french-wer,coherelabs/cohere-transcribe-03-2026,True,6.0,5.2,8.6667,8.1818,1,B-WS03-4964,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4964
+assemblyai-batch-lang-french-wer,assemblyai/universal-3-5-pro,True,6.3,5.2,8.254,7.2727,1,B-WS03-4888,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4888
+assemblyai-batch-lang-french-wer,mistralai/voxtral-mini-2602,True,6.5,5.2,8.0,6.3636,1,B-WS03-4878,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4878
+assemblyai-batch-lang-french-wer,openai/gpt-4o-transcribe,True,6.7,5.2,7.7612,5.4545,1,B-WS03-4918,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4918
+assemblyai-batch-lang-french-wer,amazon/transcribe,True,7.5,5.2,6.9333,4.5455,1,B-WS03-4868,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4868
+assemblyai-batch-lang-french-wer,speechmatics/enhanced,True,7.6,5.2,6.8421,3.6364,1,B-WS03-4973,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4973
+assemblyai-batch-lang-french-wer,google/gemini-3.5-transcribe,True,7.8,5.2,6.6667,2.7273,1,B-WS03-4898,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4898
+assemblyai-batch-lang-french-wer,soniox/stt-async-v5,True,8.9,5.2,5.8427,1.8182,1,B-WS03-4908,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4908
+assemblyai-batch-lang-french-wer,gladia/solaria-1,True,9.4,5.2,5.5319,0.9091,1,B-WS03-4938,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4938
+assemblyai-batch-lang-french-wer,microsoft/azure-transcribe,True,11.1,5.2,4.6847,0.0,1,B-WS03-4928,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4928

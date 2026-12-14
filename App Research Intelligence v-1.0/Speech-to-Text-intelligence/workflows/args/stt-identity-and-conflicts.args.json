@@ -1,0 +1,365 @@
+{
+ "root": "c:\\GitHub Repos\\NudgeNotes-AI\\research\\stt-intelligence",
+ "date": "2026-12-14",
+ "dedupe": [
+  {
+   "key": "A",
+   "components": [
+    [
+     "openai/whisper",
+     "openai/whisper-base",
+     "openai/whisper-base.en",
+     "openai/whisper-large",
+     "openai/whisper-large-v2",
+     "openai/whisper-large-v3",
+     "openai/whisper-large-v3-turbo",
+     "openai/whisper-medium",
+     "openai/whisper-medium.en",
+     "openai/whisper-small",
+     "openai/whisper-small.en",
+     "openai/whisper-tiny",
+     "openai/whisper-tiny.en",
+     "rtzr/whisper"
+    ],
+    [
+     "assemblyai/universal-3-5-pro",
+     "assemblyai/universal-3-6-pro",
+     "assemblyai/universal-3-pro"
+    ],
+    [
+     "microsoft/vibevoice-asr",
+     "microsoft/vibevoice-asr-bitnet",
+     "microsoft/vibevoice-asr-streaming-7b"
+    ],
+    [
+     "pyannote/speaker-diarization",
+     "pyannote/speaker-diarization-3.1",
+     "pyannote/speaker-diarization-community-1"
+    ],
+    [
+     "facebook/omniasr_llm_7b",
+     "hf-audio/omniasr-llm-7b-v2",
+     "meta/omniasr_llm_7b"
+    ],
+    [
+     "alphacephei/vosk-model-small",
+     "alphacephei/vosk-model-small-en-us-0.15"
+    ],
+    [
+     "bosonai/higgs-audio-v3-8b-stt",
+     "bosonai/higgs-audio-v3-8b-stt-v2"
+    ],
+    [
+     "bytedance/doubao",
+     "bytedance/doubao-asr"
+    ],
+    [
+     "deepgram/nova-3",
+     "deepgram/nova-3-multi"
+    ],
+    [
+     "google/gemini-2.5-flash",
+     "google/gemini-2.5-flash-lite"
+    ],
+    [
+     "mistralai/voxtral-mini-2602",
+     "mistralai/voxtral-mini-4b-realtime-2602"
+    ],
+    [
+     "nvidia/diar_streaming_sortformer_4spk-v2",
+     "nvidia/diar_streaming_sortformer_4spk-v2.1"
+    ],
+    [
+     "openmoss-team/moss-transcribe-diarize",
+     "openmoss/moss-transcribe-diarize-pro"
+    ],
+    [
+     "reson8/resonant-1",
+     "reson8/resonant-1-realtime"
+    ],
+    [
+     "spacexai/grok-voice-transcribe-2.0",
+     "xai/grok-voice-transcribe-2.0"
+    ]
+   ]
+  },
+  {
+   "key": "B",
+   "components": [
+    [
+     "elevenlabs/scribe",
+     "elevenlabs/scribe_v1",
+     "elevenlabs/scribe_v2",
+     "elevenlabs/scribe_v2_realtime",
+     "elevenlabs/scribe_v3",
+     "elevenlabs/scribe_v3_live",
+     "zoom/scribe",
+     "zoom/scribe-live",
+     "zoom/scribe_v1"
+    ],
+    [
+     "but-jhu/notsofar1-system",
+     "ntt/notsofar1-system",
+     "stcon/notsofar1-system",
+     "ustc-nercslip/notsofar1-system"
+    ],
+    [
+     "assemblyai/assemblyai-stt-3-7",
+     "assemblyai/assemblyai-stt-3-7-realtime",
+     "assemblyai/assemblyai-stt-3-7-realtime-agent"
+    ],
+    [
+     "google/chirp",
+     "google/chirp_2",
+     "google/chirp_3"
+    ],
+    [
+     "mistral/voxtral-mini-transcribe-3-0",
+     "mistralai/voxtral-mini-transcribe-3-0",
+     "mistralai/voxtral-mini-transcribe-realtime-3-0"
+    ],
+    [
+     "reson8/rumble-2",
+     "reson8/rumble-2-flash",
+     "reson8/rumble-2-realtime"
+    ],
+    [
+     "alibaba/fun-asr",
+     "alibaba/fun-asr-realtime-2026-02-28"
+    ],
+    [
+     "amazon/transcribe",
+     "aws/transcribe"
+    ],
+    [
+     "but-fit/diarizen-wavlm-large-s80-md",
+     "but-fit/diarizen-wavlm-large-s80-md-v2"
+    ],
+    [
+     "cntxt/munsit",
+     "cntxt/munsit-en-ar"
+    ],
+    [
+     "distil-whisper/distil-large-v3",
+     "distil-whisper/distil-large-v3.5"
+    ],
+    [
+     "inworld/inworld-stt-1",
+     "inworld/inworld-stt-1.5"
+    ],
+    [
+     "moonshine-ai/moonshine-base",
+     "usefulsensors/moonshine-base"
+    ],
+    [
+     "nvidia/parakeet-ctc-1.1b",
+     "nvidia/parakeet-ctc-1.1b-asr"
+    ],
+    [
+     "qwen/qwen2-audio",
+     "qwen/qwen2-audio-7b"
+    ],
+    [
+     "smallest/pulse",
+     "smallest/pulse-pro"
+    ]
+   ]
+  },
+  {
+   "key": "C",
+   "components": [
+    [
+     "moonshine-ai/moonshine-streaming-medium",
+     "moonshine-ai/moonshine-streaming-small",
+     "moonshine-ai/moonshine-streaming-tiny",
+     "moonshine-ai/moonshine-tiny",
+     "usefulsensors/moonshine-streaming",
+     "usefulsensors/moonshine-tiny"
+    ],
+    [
+     "azure/speech-to-text",
+     "google/speech-to-text",
+     "google/speech-to-text-enhanced",
+     "google/speech-to-text-legacy",
+     "microsoft/azure-llm-speech",
+     "microsoft/azure-transcribe"
+    ],
+    [
+     "facebook/wav2vec2-large",
+     "facebook/wav2vec2-large-960h",
+     "facebook/wav2vec2-large-960h-lv60-self",
+     "facebook/wav2vec2-large-robust-ft-libri-960h"
+    ],
+    [
+     "microsoft/mai-transcribe-2",
+     "microsoft/mai-transcribe-2-streaming",
+     "microsoft/mai-transcribe-2.5"
+    ],
+    [
+     "nvidia/canary-1b",
+     "nvidia/canary-1b-flash",
+     "nvidia/canary-1b-v2"
+    ],
+    [
+     "zoom/zoom-scribe-en",
+     "zoom/zoom-scribe-en-pro",
+     "zoom/zoom-scribe-en-pro-v2.1"
+    ],
+    [
+     "alibaba/qwen3-asr-flash",
+     "alibaba/qwen3-asr-flash-realtime"
+    ],
+    [
+     "assemblyai/universal-streaming",
+     "assemblyai/universal-streaming-english"
+    ],
+    [
+     "but/chime9-mcorec-system",
+     "ustc-nercslip/chime9-mcorec-system"
+    ],
+    [
+     "coherelabs/cohere-transcribe-2.0",
+     "coherelabs/cohere-transcribe-2.0-nano"
+    ],
+    [
+     "funasr/paraformer",
+     "funasr/paraformer-zh"
+    ],
+    [
+     "meta/muse-voice-transcribe",
+     "meta/muse-voice-transcribe-1.0"
+    ],
+    [
+     "moonshotai/kimi-audio-7b",
+     "moonshotai/kimi-audio-7b-instruct"
+    ],
+    [
+     "openai/gpt-4o-transcribe",
+     "openai/gpt-4o-transcribe-diarize"
+    ],
+    [
+     "qwen/qwen3-asr-0.6b",
+     "qwen/qwen3-forcedaligner-0.6b"
+    ],
+    [
+     "spacexai/grok-stt",
+     "xai/grok-stt"
+    ]
+   ]
+  }
+ ],
+ "orphans": [
+  {
+   "key": "A",
+   "ids": [
+    "google/gemini-3-pro-preview (51)",
+    "sprag/rhythm (18)",
+    "yoob/yoob-asr-turbo-v1 (18)",
+    "guava/daytona-stt (14)",
+    "saidwire/saidwire-en-2026-10-30 (14)",
+    "aggregate/ffasr-15-leading-systems (9)",
+    "pyannoteai/hosted-api (8)",
+    "bytedance/doubao-asr-1.0 (7)",
+    "rime/stt (7)",
+    "microsoft/azure-speech-to-text (6)",
+    "openai/whisper-(variant-per-paper) (4)",
+    "sarvam/saaras (4)",
+    "chime-8-dasr/participants (2)",
+    "anonymous/commercial-engine-2023 (1)",
+    "dns-challenge-2022/personalized-track-entries (1)",
+    "facebook/wav2vec2-(variant-per-paper) (1)",
+    "intron/sahara-v2.5 (1)",
+    "mlc-slm-2026/cake-by-vpbank (1)",
+    "mlc-slm2/moss-transcribe-diarize-system (1)",
+    "multiple-(4-asr-systems) (1)"
+   ]
+  },
+  {
+   "key": "B",
+   "ids": [
+    "google/gemini-3.5-transcribe-live (39)",
+    "stepfun/stepaudio-2.5-asr-stream (18)",
+    "aircaps/aircaps-live-1 (14)",
+    "polyai/dialog-owl-1.0 (14)",
+    "microsoft/azure-speech (11)",
+    "facebook/omniasr-llm-7b (9)",
+    "amazon/nova-2-pro (7)",
+    "mistralai/unspecified-voxtral (7)",
+    "speechmatics/unspecified (7)",
+    "musci-research/musci-asr-qwen-1019-hf (4)",
+    "openmoss-team/moss-transcribe-diarize-pro (4)",
+    "intron/sahara-v2 (3)",
+    "sarvam/saaras-v3 (2)",
+    "assemblyai/universal-1 (1)",
+    "facebook/wav2vec2 (1)",
+    "google/gemini-3.6-flash (1)",
+    "mlc-slm-2026/baseline-vibevoice-lora (1)",
+    "mlc-slm-2026/moss-transcribe-diarize-team (1)",
+    "moonshine-ai/moonshine-streaming (1)",
+    "openai/gpt-4o-variant-unresolved (1)"
+   ]
+  }
+ ],
+ "conflicts": [
+  {
+   "key": "A",
+   "models": [
+    "mistralai/voxtral-mini-4b-realtime-2602",
+    "deepgram/nova-3",
+    "nvidia/canary-qwen-2.5b",
+    "assemblyai/universal-3-6-pro",
+    "gladia/solaria-1",
+    "elevenlabs/scribe_v2",
+    "m-bain/whisperx",
+    "zoom/zoom-scribe-multilingual",
+    "assemblyai/assemblyai-stt-3-7-realtime",
+    "nvidia/parakeet-tdt-0.6b-v3",
+    "qwen/qwen3-asr-0.6b",
+    "google/chirp_3",
+    "microsoft/phi-4-multimodal-instruct",
+    "coherelabs/cohere-transcribe-2.0-nano"
+   ],
+   "n": 162
+  },
+  {
+   "key": "B",
+   "models": [
+    "openmoss-team/moss-transcribe-diarize",
+    "mistralai/voxtral-mini-3b-2507",
+    "openai/whisper-large-v3",
+    "soniox/stt-async-v6",
+    "qwen/qwen3-asr-1.7b",
+    "deepgram/flux-general-en",
+    "moondream/parakeet-ultra",
+    "zoom/zoom-scribe-en",
+    "elevenlabs/scribe_v3",
+    "nvidia/multitalker-parakeet-streaming-0.6b-v1",
+    "coherelabs/cohere-transcribe-03-2026",
+    "assemblyai/assemblyai-stt-3-7",
+    "nvidia/nemotron-3.5-asr-streaming-0.6b",
+    "openai/gpt-4o-transcribe-diarize"
+   ],
+   "n": 163
+  },
+  {
+   "key": "C",
+   "models": [
+    "meta/muse-voice-transcribe-1.0",
+    "mistralai/voxtral-small-24b-2507",
+    "deepgram/flux-general-multi",
+    "openai/whisper-large-v3-turbo",
+    "speechmatics/standard",
+    "zoom/zoom-scribe-en-pro",
+    "openai/whisper-large-v2",
+    "speechmatics/enhanced",
+    "microsoft/vibevoice-asr",
+    "microsoft/vibevoice-asr-streaming-7b",
+    "nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b",
+    "nvidia/parakeet-tdt-0.6b-v2",
+    "coherelabs/cohere-transcribe-2.0",
+    "nvidia/nemotron-speech-streaming-en-0.6b"
+   ],
+   "n": 162
+  }
+ ]
+}

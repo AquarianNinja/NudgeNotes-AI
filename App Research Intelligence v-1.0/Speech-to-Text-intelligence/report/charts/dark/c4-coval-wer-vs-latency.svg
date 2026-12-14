@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 560" width="860" height="560" role="img" aria-label="Streaming accuracy vs P50 final latency (Coval open runner)">
+
+<style>
+  svg { --surface:#ffffff; --ink:#191919; --ink2:#666666; --grid:#e7e7e7; --axis:#c2c2c2;
+        --s1:#257de0; --s2:#f47230; --s3:#00b894; --front:#191919; --seq0:#cce3fd; --seq1:#0e3d7e; }
+  @media all {
+    svg { --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --grid:#303030; --axis:#474747;
+          --s1:#338ced; --s2:#e76624; --s3:#00a888; --front:#efefef; }
+  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); }
+  .t2 { fill: var(--ink2); font-size: 11px; }
+  .title { font-size: 15px; font-weight: 600; }
+  .sub { fill: var(--ink2); font-size: 11.5px; }
+  .grid { stroke: var(--grid); stroke-width: 1; }
+  .axis { stroke: var(--axis); stroke-width: 1; }
+  .lbl { font-size: 10.5px; }
+  .front { stroke: var(--front); stroke-width: 1.5; fill: none; stroke-dasharray: 4 3; opacity: .7; }
+  .ring { stroke: var(--surface); stroke-width: 2; }
+</style>
+
+<rect width="860" height="560" fill="var(--surface)"/>
+<text x="78" y="26" class="title">Streaming accuracy vs P50 final latency (Coval open runner)</text>
+<text x="78" y="45" class="sub">Pooled WER over voice-agent turns + WildASR clean/clipping/far-field/noise-gap/phone-codec/accent sets vs P50 final latency (fixed probe clip)</text>
+<line x1="78" x2="830" y1="436.7" y2="436.7" class="grid"/>
+<text x="70" y="440.7" class="t2" text-anchor="end">1</text>
+<line x1="78" x2="830" y1="317.1" y2="317.1" class="grid"/>
+<text x="70" y="321.1" class="t2" text-anchor="end">2</text>
+<line x1="78" x2="830" y1="159.1" y2="159.1" class="grid"/>
+<text x="70" y="163.1" class="t2" text-anchor="end">5</text>
+<line x1="182.4" x2="182.4" y1="70" y2="468" class="grid"/>
+<text x="182.4" y="484" class="t2" text-anchor="middle">20</text>
+<line x1="335.7" x2="335.7" y1="70" y2="468" class="grid"/>
+<text x="335.7" y="484" class="t2" text-anchor="middle">50</text>
+<line x1="451.7" x2="451.7" y1="70" y2="468" class="grid"/>
+<text x="451.7" y="484" class="t2" text-anchor="middle">100</text>
+<line x1="567.6" x2="567.6" y1="70" y2="468" class="grid"/>
+<text x="567.6" y="484" class="t2" text-anchor="middle">200</text>
+<line x1="720.9" x2="720.9" y1="70" y2="468" class="grid"/>
+<text x="720.9" y="484" class="t2" text-anchor="middle">500</text>
+<line x1="78" x2="830" y1="468" y2="468" class="axis"/>
+<line x1="78" x2="78" y1="70" y2="468" class="axis"/>
+<text x="454.0" y="506" class="t2" text-anchor="middle">P50 final latency, ms (log)</text>
+<text transform="translate(20 269.0) rotate(-90)" class="t2" text-anchor="middle">Pooled WER (%, log) — lower is better</text>
+<path d="M134.3,361.3 L319.6,367.5 L341.3,372.9 L463.5,409.9" class="front"><title>Pareto frontier (non-dominated models)</title></path>
+<circle cx="134.3" cy="361.3" r="5" fill="var(--s1)" class="ring"><title>aircaps-live-1 — P50 final latency, ms (log): 15; Pooled WER (%, log) — lower is better: 1.548 · Pareto-optimal</title></circle>
+<circle cx="341.3" cy="372.9" r="5" fill="var(--s1)" class="ring"><title>assemblyai-stt-3-7-realtime-agent — P50 final latency, ms (log): 51.7; Pooled WER (%, log) — lower is better: 1.448 · Pareto-optimal</title></circle>
+<circle cx="433.5" cy="344.4" r="5" fill="var(--s1)" class="ring"><title>universal-3-5-pro — P50 final latency, ms (log): 89.7; Pooled WER (%, log) — lower is better: 1.708</title></circle>
+<circle cx="432.0" cy="361.3" r="5" fill="var(--s1)" class="ring"><title>universal-3-6-pro — P50 final latency, ms (log): 88.9; Pooled WER (%, log) — lower is better: 1.548</title></circle>
+<circle cx="485.4" cy="225.3" r="5" fill="var(--s1)" class="ring"><title>ink-2 — P50 final latency, ms (log): 122.3; Pooled WER (%, log) — lower is better: 3.406</title></circle>
+<circle cx="383.4" cy="221.1" r="5" fill="var(--s1)" class="ring"><title>scribe_v2_realtime — P50 final latency, ms (log): 66.5; Pooled WER (%, log) — lower is better: 3.49</title></circle>
+<circle cx="394.6" cy="256.2" r="5" fill="var(--s1)" class="ring"><title>scribe_v3_live — P50 final latency, ms (log): 71.1; Pooled WER (%, log) — lower is better: 2.848</title></circle>
+<circle cx="639.5" cy="128.1" r="5" fill="var(--s1)" class="ring"><title>solaria-1 — P50 final latency, ms (log): 307.3; Pooled WER (%, log) — lower is better: 5.984</title></circle>
+<circle cx="773.7" cy="197.9" r="5" fill="var(--s1)" class="ring"><title>chirp_2 — P50 final latency, ms (log): 685.4; Pooled WER (%, log) — lower is better: 3.993</title></circle>
+<circle cx="767.1" cy="232.5" r="5" fill="var(--s1)" class="ring"><title>chirp_3 — P50 final latency, ms (log): 658.8; Pooled WER (%, log) — lower is better: 3.266</title></circle>
+<circle cx="621.7" cy="242.3" r="5" fill="var(--s1)" class="ring"><title>gemini-3.5-transcribe — P50 final latency, ms (log): 276.2; Pooled WER (%, log) — lower is better: 3.087</title></circle>
+<circle cx="558.0" cy="135.7" r="5" fill="var(--s1)" class="ring"><title>default — P50 final latency, ms (log): 188.8; Pooled WER (%, log) — lower is better: 5.723</title></circle>
+<circle cx="660.6" cy="161.8" r="5" fill="var(--s1)" class="ring"><title>daytona-stt — P50 final latency, ms (log): 348.7; Pooled WER (%, log) — lower is better: 4.92</title></circle>
+<circle cx="328.2" cy="193.2" r="5" fill="var(--s1)" class="ring"><title>krisp-realtime-stt-agents-v1 — P50 final latency, ms (log): 47.8; Pooled WER (%, log) — lower is better: 4.102</title></circle>
+<circle cx="569.9" cy="132.7" r="5" fill="var(--s1)" class="ring"><title>krisp-realtime-stt-humans-v1 — P50 final latency, ms (log): 202.7; Pooled WER (%, log) — lower is better: 5.825</title></circle>
+<rect x="287.1" y="308.1" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>qwen3-asr-fast — P50 final latency, ms (log): 38.4; Pooled WER (%, log) — lower is better: 2.053</title></rect>
+<circle cx="741.2" cy="172.6" r="5" fill="var(--s1)" class="ring"><title>gpt-realtime-whisper — P50 final latency, ms (log): 564.5; Pooled WER (%, log) — lower is better: 4.622</title></circle>
+<circle cx="343.2" cy="327.5" r="5" fill="var(--s1)" class="ring"><title>dialog-owl-1.0 — P50 final latency, ms (log): 52.3; Pooled WER (%, log) — lower is better: 1.883</title></circle>
+<rect x="182.1" y="279.5" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>qwen3-asr-1.7b — P50 final latency, ms (log): 20.5; Pooled WER (%, log) — lower is better: 2.424</title></rect>
+<circle cx="514.4" cy="294.5" r="5" fill="var(--s1)" class="ring"><title>resonant-1 — P50 final latency, ms (log): 145.5; Pooled WER (%, log) — lower is better: 2.28</title></circle>
+<circle cx="239.3" cy="345.3" r="5" fill="var(--s1)" class="ring"><title>rumble-2 — P50 final latency, ms (log): 28.1; Pooled WER (%, log) — lower is better: 1.699</title></circle>
+<circle cx="169.4" cy="228.1" r="5" fill="var(--s1)" class="ring"><title>saidwire-en-2026-10-30 — P50 final latency, ms (log): 18.5; Pooled WER (%, log) — lower is better: 3.35</title></circle>
+<circle cx="480.4" cy="176.7" r="5" fill="var(--s1)" class="ring"><title>pulse — P50 final latency, ms (log): 118.7; Pooled WER (%, log) — lower is better: 4.513</title></circle>
+<circle cx="618.1" cy="229.3" r="5" fill="var(--s1)" class="ring"><title>stt-rt-v6 — P50 final latency, ms (log): 270.4; Pooled WER (%, log) — lower is better: 3.327</title></circle>
+<circle cx="580.3" cy="222.0" r="5" fill="var(--s1)" class="ring"><title>linden-1 — P50 final latency, ms (log): 215.7; Pooled WER (%, log) — lower is better: 3.471</title></circle>
+<circle cx="319.6" cy="367.5" r="5" fill="var(--s1)" class="ring"><title>zoom-scribe-en — P50 final latency, ms (log): 45.4; Pooled WER (%, log) — lower is better: 1.494 · Pareto-optimal</title></circle>
+<circle cx="463.5" cy="409.9" r="5" fill="var(--s1)" class="ring"><title>zoom-scribe-en-pro-v2.1 — P50 final latency, ms (log): 107.3; Pooled WER (%, log) — lower is better: 1.168 · Pareto-optimal</title></circle>
+<text x="142.3" y="353.3" class="lbl" text-anchor="start">aircaps-live-1</text>
+<text x="327.6" y="359.5" class="lbl" text-anchor="start">zoom-scribe-en</text>
+<text x="349.3" y="385.9" class="lbl" text-anchor="start">assemblyai-stt-3-7-realti…</text>
+<text x="471.5" y="401.9" class="lbl" text-anchor="start">zoom-scribe-en-pro-v2.1</text>
+<circle cx="83" cy="522" r="5" fill="var(--s1)"/>
+<text x="94" y="526" class="t2">proprietary API</text>
+<rect x="207" y="517" width="9" height="9" rx="1.5" fill="var(--s2)"/>
+<text x="223" y="526" class="t2">open-weight (hosted)</text>
+<path d="M375,522 L401,522" class="front"/><text x="407" y="526" class="t2">Pareto frontier</text>
+<text x="78" y="548" class="t2">Source: benchmarks.coval.ai (30-day averages to 2026-12-13). Different evaluator from C3 — do not compare values across charts.</text>
+</svg>

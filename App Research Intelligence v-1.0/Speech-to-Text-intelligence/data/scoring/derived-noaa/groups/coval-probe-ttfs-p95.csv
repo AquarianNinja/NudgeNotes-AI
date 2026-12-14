@@ -1,0 +1,25 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+coval-probe-ttfs-p95,aircaps/aircaps-live-1,True,15.9,15.9,10.0,10.0,1,B-WS03-3107,TTFS: from shared VAD end-of-speech anchor to final segment; connection setup excluded,B,B-WS03-3107
+coval-probe-ttfs-p95,saidwire/saidwire-en-2026-10-30,True,22.2,15.9,7.1622,9.5652,1,B-WS03-3089,TTFS: from shared VAD end-of-speech anchor to final segment; connection setup excluded,B,B-WS03-3089
+coval-probe-ttfs-p95,reson8/rumble-2,True,29.1,15.9,5.4639,9.1304,1,B-WS03-3062,TTFS: from shared VAD end-of-speech anchor to final segment; connection setup excluded,B,B-WS03-3062
+coval-probe-ttfs-p95,nari/qwen3-asr-fast,True,50.5,15.9,3.1485,8.6957,1,B-WS03-3050,TTFS: from shared VAD end-of-speech anchor to final segment; connection setup excluded,B,B-WS03-3050
+coval-probe-ttfs-p95,zoom/zoom-scribe-en,True,71.8,15.9,2.2145,8.2609,1,B-WS03-3047,TTFS: from shared VAD end-of-speech anchor to final segment; connection setup excluded,B,B-WS03-3047
+coval-probe-ttfs-p95,elevenlabs/scribe_v3_live,True,79.7,15.9,1.995,7.8261,1,B-WS03-3095,TTFS: from shared VAD end-of-speech anchor to final segment; connection setup excluded,B,B-WS03-3095
+coval-probe-ttfs-p95,elevenlabs/scribe_v2_realtime,True,80.4,15.9,1.9776,7.3913,1,B-WS03-2966,TTFS: from shared VAD end-of-speech anchor to final segment; connection setup excluded,B,B-WS03-2966
+coval-probe-ttfs-p95,assemblyai/assemblyai-stt-3-7-realtime-agent,True,81.2,15.9,1.9581,6.9565,1,B-WS03-3101,TTFS: from shared VAD end-of-speech anchor to final segment; connection setup excluded,B,B-WS03-3101
+coval-probe-ttfs-p95,krisp/krisp-realtime-stt-agents-v1,True,93.6,15.9,1.6987,6.5217,1,B-WS03-3071,TTFS: from shared VAD end-of-speech anchor to final segment; connection setup excluded,B,B-WS03-3071
+coval-probe-ttfs-p95,assemblyai/universal-3-6-pro,True,103.9,15.9,1.5303,6.087,1,B-WS03-3056,TTFS: from shared VAD end-of-speech anchor to final segment; connection setup excluded,B,B-WS03-3056
+coval-probe-ttfs-p95,zoom/zoom-scribe-en-pro-v2.1,True,123.0,15.9,1.2927,5.6522,1,B-WS03-3068,TTFS: from shared VAD end-of-speech anchor to final segment; connection setup excluded,B,B-WS03-3068
+coval-probe-ttfs-p95,smallest/pulse,True,123.5,15.9,1.2874,5.2174,1,B-WS03-3014,TTFS: from shared VAD end-of-speech anchor to final segment; connection setup excluded,B,B-WS03-3014
+coval-probe-ttfs-p95,assemblyai/universal-3-5-pro,True,125.5,15.9,1.2669,4.7826,1,B-WS03-2981,TTFS: from shared VAD end-of-speech anchor to final segment; connection setup excluded,B,B-WS03-2981
+coval-probe-ttfs-p95,cartesia/ink-2,True,146.1,15.9,1.0883,4.3478,1,B-WS03-3020,TTFS: from shared VAD end-of-speech anchor to final segment; connection setup excluded,B,B-WS03-3020
+coval-probe-ttfs-p95,reson8/resonant-1,True,149.8,15.9,1.0614,3.913,1,B-WS03-3038,TTFS: from shared VAD end-of-speech anchor to final segment; connection setup excluded,B,B-WS03-3038
+coval-probe-ttfs-p95,gradium/default,True,197.6,15.9,0.8047,3.4783,1,B-WS03-2993,TTFS: from shared VAD end-of-speech anchor to final segment; connection setup excluded,B,B-WS03-2993
+coval-probe-ttfs-p95,speechmatics/linden-1,True,221.8,15.9,0.7169,3.0435,1,B-WS03-2987,TTFS: from shared VAD end-of-speech anchor to final segment; connection setup excluded,B,B-WS03-2987
+coval-probe-ttfs-p95,krisp/krisp-realtime-stt-humans-v1,True,266.3,15.9,0.5971,2.6087,1,B-WS03-3077,TTFS: from shared VAD end-of-speech anchor to final segment; connection setup excluded,B,B-WS03-3077
+coval-probe-ttfs-p95,soniox/stt-rt-v6,True,285.0,15.9,0.5579,2.1739,1,B-WS03-3083,TTFS: from shared VAD end-of-speech anchor to final segment; connection setup excluded,B,B-WS03-3083
+coval-probe-ttfs-p95,google/gemini-3.5-transcribe,True,321.5,15.9,0.4946,1.7391,1,B-WS03-3041,TTFS: from shared VAD end-of-speech anchor to final segment; connection setup excluded,B,B-WS03-3041
+coval-probe-ttfs-p95,gladia/solaria-1,True,444.9,15.9,0.3574,1.3043,1,B-WS03-2999,TTFS: from shared VAD end-of-speech anchor to final segment; connection setup excluded,B,B-WS03-2999
+coval-probe-ttfs-p95,openai/gpt-realtime-whisper,True,710.4,15.9,0.2238,0.8696,1,B-WS03-2972,TTFS: from shared VAD end-of-speech anchor to final segment; connection setup excluded,B,B-WS03-2972
+coval-probe-ttfs-p95,google/chirp_3,True,893.3,15.9,0.178,0.4348,1,B-WS03-3032,TTFS: from shared VAD end-of-speech anchor to final segment; connection setup excluded,B,B-WS03-3032
+coval-probe-ttfs-p95,google/chirp_2,True,1334.7,15.9,0.1191,0.0,1,B-WS03-3026,TTFS: from shared VAD end-of-speech anchor to final segment; connection setup excluded,B,B-WS03-3026

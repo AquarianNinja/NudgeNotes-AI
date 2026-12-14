@@ -1,0 +1,29 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+coval-sttv3-wer-stream,zoom/zoom-scribe-en-pro-v2.1,True,0.9,0.9,10.0,10.0,1,B-WS03-2703,"streaming, quality sweep; host Zoom",A,B-WS03-2703
+coval-sttv3-wer-stream,aircaps/aircaps-live-1,True,1.0,0.9,9.0,9.6296,1,B-WS03-2704,"streaming, quality sweep; host AirCaps AI",A,B-WS03-2704
+coval-sttv3-wer-stream,assemblyai/assemblyai-stt-3-7-realtime-agent,True,1.1,0.9,8.1818,9.2593,1,B-WS03-2707,"streaming, quality sweep; host AssemblyAI",A,B-WS03-2707
+coval-sttv3-wer-stream,polyai/dialog-owl-1.0,True,1.1,0.9,8.1818,8.8889,1,B-WS03-2706,"streaming, quality sweep; host PolyAI",A,B-WS03-2706
+coval-sttv3-wer-stream,reson8/rumble-2,True,1.1,0.9,8.1818,8.5185,1,B-WS03-2705,"streaming, quality sweep; host Reson8",A,B-WS03-2705
+coval-sttv3-wer-stream,assemblyai/universal-3-6-pro,True,1.2,0.9,7.5,8.1481,1,B-WS03-2710,"streaming, quality sweep; host AssemblyAI",A,B-WS03-2710
+coval-sttv3-wer-stream,nari/qwen3-asr-fast,True,1.2,0.9,7.5,7.7778,1,B-WS03-2709,"streaming, quality sweep; host Nari Labs",A,B-WS03-2709
+coval-sttv3-wer-stream,zoom/zoom-scribe-en,True,1.2,0.9,7.5,7.4074,1,B-WS03-2708,"streaming, quality sweep; host Zoom",A,B-WS03-2708
+coval-sttv3-wer-stream,elevenlabs/scribe_v3_live,True,1.3,0.9,6.9231,7.037,1,B-WS03-2714,"streaming, quality sweep; host ElevenLabs",A,B-WS03-2714
+coval-sttv3-wer-stream,google/gemini-3.5-transcribe,True,1.3,0.9,6.9231,6.6667,1,B-WS03-2711,"streaming, quality sweep; host Gemini",A,B-WS03-2711
+coval-sttv3-wer-stream,reson8/resonant-1,True,1.3,0.9,6.9231,6.2963,1,B-WS03-2712,"streaming, quality sweep; host Reson8",A,B-WS03-2712
+coval-sttv3-wer-stream,assemblyai/universal-3-5-pro,True,1.4,0.9,6.4286,5.9259,1,B-WS03-2716,"streaming, quality sweep; host AssemblyAI",A,B-WS03-2716
+coval-sttv3-wer-stream,elevenlabs/scribe_v2_realtime,True,1.4,0.9,6.4286,5.5556,1,B-WS03-2718,"streaming, quality sweep; host ElevenLabs",A,B-WS03-2718
+coval-sttv3-wer-stream,google/chirp_3,True,1.4,0.9,6.4286,5.1852,1,B-WS03-2717,"streaming, quality sweep; host Google",A,B-WS03-2717
+coval-sttv3-wer-stream,qwen/qwen3-asr-1.7b,True,1.4,0.9,6.4286,4.8148,1,B-WS03-2715,"streaming, quality sweep; host Baseten",A,B-WS03-2715
+coval-sttv3-wer-stream,cartesia/ink-2,True,1.5,0.9,6.0,4.4444,1,B-WS03-2719,"streaming, quality sweep; host Cartesia",A,B-WS03-2719
+coval-sttv3-wer-stream,openai/gpt-realtime-whisper,True,1.5,0.9,6.0,4.0741,1,B-WS03-2720,"streaming, quality sweep; host OpenAI",A,B-WS03-2720
+coval-sttv3-wer-stream,soniox/stt-rt-v6,True,1.7,0.9,5.2941,3.7037,1,B-WS03-2721,"streaming, quality sweep; host Soniox",A,B-WS03-2721
+coval-sttv3-wer-stream,google/chirp_2,True,1.9,0.9,4.7368,3.3333,1,B-WS03-2723,"streaming, quality sweep; host Google",A,B-WS03-2723
+coval-sttv3-wer-stream,speechmatics/linden-1,True,1.9,0.9,4.7368,2.963,1,B-WS03-2724,"streaming, quality sweep; host Speechmatics",A,B-WS03-2724
+coval-sttv3-wer-stream,guava/daytona-stt,True,2.0,0.9,4.5,2.5926,1,B-WS03-2726,"streaming, quality sweep; host Guava",A,B-WS03-2726
+coval-sttv3-wer-stream,krisp/krisp-realtime-stt-agents-v1,True,2.0,0.9,4.5,2.2222,1,B-WS03-2725,"streaming, quality sweep; host Krisp",A,B-WS03-2725
+coval-sttv3-wer-stream,saidwire/saidwire-en-2026-10-30,True,2.4,0.9,3.75,1.8519,1,B-WS03-2727,"streaming, quality sweep; host Saidwire",A,B-WS03-2727
+coval-sttv3-wer-stream,smallest/pulse,True,2.6,0.9,3.4615,1.4815,1,B-WS03-2728,"streaming, quality sweep; host Smallest",A,B-WS03-2728
+coval-sttv3-wer-stream,krisp/krisp-realtime-stt-humans-v1,True,3.1,0.9,2.9032,1.1111,1,B-WS03-2731,"streaming, quality sweep; host Krisp",A,B-WS03-2731
+coval-sttv3-wer-stream,assemblyai/universal-streaming-english,True,3.3,0.9,2.7273,0.7407,1,B-WS03-2733,"streaming, quality sweep; host AssemblyAI",A,B-WS03-2733
+coval-sttv3-wer-stream,gradium/default,True,3.4,0.9,2.6471,0.3704,1,B-WS03-2734,"streaming, quality sweep; host Gradium",A,B-WS03-2734
+coval-sttv3-wer-stream,gladia/solaria-1,True,3.6,0.9,2.5,0.0,1,B-WS03-2735,"streaming, quality sweep; host Gladia",A,B-WS03-2735

@@ -1,0 +1,11 @@
+board,criterion,model_id,score,tier,source,s,weight,value,best,evidence,condition_or_note
+local-mobile,robustness,nvidia/parakeet-tdt-0.6b-v2,6.9586,C,multi-afrispeech-dialog-wer,10.0,0.36,11.23,11.23,B-WS07-096,"long-form simulated medical + general conversations, African-accented English"
+local-mobile,robustness,nvidia/parakeet-tdt-0.6b-v2,6.9586,C,multi-afrispeech200-afri-wer,3.9172,0.36,30.2,11.83,B-WS07-117,"read African-accented English, 120 accents"
+local-mobile,robustness,nvidia/parakeet-tdt-0.6b-v3,6.3708,C,assemblyai-batch-noisy-speech-clean-wer,6.9737,0.36,15.2,10.6,B-WS03-3936,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-mobile,robustness,nvidia/parakeet-tdt-0.6b-v3,6.3708,C,assemblyai-batch-coraal-wer,8.4337,0.36,8.3,7.0,B-WS03-4075,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-mobile,robustness,nvidia/parakeet-tdt-0.6b-v3,6.3708,C,assemblyai-batch-accent-british-wer,6.4935,0.36,7.7,5.0,B-WS03-4301,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-mobile,robustness,nvidia/parakeet-tdt-0.6b-v3,6.3708,C,assemblyai-batch-accent-indian-wer,7.6812,0.36,6.9,5.3,B-WS03-4303,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-mobile,robustness,nvidia/parakeet-tdt-0.6b-v3,6.3708,C,assemblyai-batch-accent-french-wer,4.4444,0.36,18.0,8.0,B-WS03-4302,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-mobile,robustness,nvidia/parakeet-tdt-0.6b-v3,6.3708,C,assemblyai-batch-accent-spanish-wer,4.1981,0.36,21.2,8.9,B-WS03-4304,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-mobile,robustness,openai/whisper-base,1.4302,B,multi-srb-audioproc-nwerd,1.4302,0.51,88.8,12.7,B-WS06-013,resampling/gain/low-pass/high-pass
+local-mobile,robustness,openai/whisper-medium,8.6747,B,multi-svarah-wer,8.6747,0.51,8.3,7.2,B-WS07-091,"Indian-accented English, read + extempore + use-case"

@@ -1,0 +1,7 @@
+model_id,value,tier,evidence,note
+nvidia/parakeet-ctc-1.1b-asr,1,C,S-WS13TABT08-004;S-WS01C-051,"NIM support matrix names the model 'Parakeet 1.1b CTC English (en-US)' (re-read 2026-12-14); build.nvidia.com output 'Text String in English with Timestamps' per catalogue (not re-verified, blocked HTTP 503)."
+nvidia/parakeet-rnnt-0.6b,1,C,S-WS11OPEN2-008;S-WS11OPEN2-009,Card: 'transcribes speech in lower case English alphabet'; Hub API language tag en only (re-read 2026-12-14).
+nvidia/parakeet-tdt-0.6b-v2,1,C,S-WS02-012,Card: 'designed for high-quality English transcription'; Hub API language tag en only (re-read 2026-12-14). NIM type=default = English-only (S-WS13TABT08-004).
+nvidia/parakeet-tdt-0.6b-v3,25,C,S-WS01C-022;S-WS13TABT08-004,"Card 'Supported Languages' names 25: bg, hr, cs, da, nl, en, et, fi, fr, de, el, hu, it, lv, lt, mt, pl, pt, ro, sk, sl, es, sv, ru, uk; Hub API carries the same 25 language tags (re-read 2026-12-14); NIM support matrix: 'Multilingual model supporting 25 European languages'. The card's evaluation note covers 24 (Latvian excluded only from a comparison)."
+nvidia/parakeet-tdt-1.1b,1,C,S-WS09-193;S-WS11OPEN2-007,Card: 'transcribes speech in lower case English alphabet'; Hub API language tag en only (re-read 2026-12-14).
+nvidia/parakeet-tdt_ctc-110m,1,C,S-WS11OPEN2-010;S-WS11OPEN2-011,Card: 'transcribes speech with Punctuations and Capitalizations of the English alphabet'; Hub API language tag en only (re-read 2026-12-14).

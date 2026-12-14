@@ -1,0 +1,5 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+local-chakravarty-jetson-energy-fp16,openai/whisper-tiny,True,67.0,67.0,10.0,10.0,1,B-WS08-320,runtime=WhisperX (faster-whisper/CTranslate2 backend); precision=float16,B,B-WS08-320
+local-chakravarty-jetson-energy-fp16,openai/whisper-base,True,155.0,67.0,4.3226,6.6667,1,B-WS08-323,runtime=WhisperX (faster-whisper/CTranslate2 backend); precision=float16,B,B-WS08-323
+local-chakravarty-jetson-energy-fp16,openai/whisper-small,True,515.0,67.0,1.301,3.3333,1,B-WS08-326,runtime=WhisperX (faster-whisper/CTranslate2 backend); precision=float16,B,B-WS08-326
+local-chakravarty-jetson-energy-fp16,openai/whisper-medium,True,1471.0,67.0,0.4555,0.0,1,B-WS08-328,runtime=WhisperX (faster-whisper/CTranslate2 backend); precision=float16,B,B-WS08-328

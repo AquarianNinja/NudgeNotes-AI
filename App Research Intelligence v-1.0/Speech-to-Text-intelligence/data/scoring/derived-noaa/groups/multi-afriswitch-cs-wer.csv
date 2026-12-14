@@ -1,0 +1,6 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+multi-afriswitch-cs-wer,intron/sahara-v2.5,True,35.93,35.93,10.0,10.0,1,B-WS07-013,in-the-wild African-English CS; zero-shot; dominant language supplied,C,B-WS07-013
+multi-afriswitch-cs-wer,facebook/omniasr_llm_7b,True,51.46,35.93,6.9821,7.5,1,B-WS07-015,as above; dominant-language identifier supplied,C,B-WS07-015
+multi-afriswitch-cs-wer,google/gemini-3.6,True,55.05,35.93,6.5268,5.0,1,B-WS07-016,as above; language prompt,C,B-WS07-016
+multi-afriswitch-cs-wer,elevenlabs/scribe,True,56.48,35.93,6.3615,2.5,1,B-WS07-017,as above; language specified,C,B-WS07-017
+multi-afriswitch-cs-wer,intron/sahara-v2,True,59.9,35.93,5.9983,0.0,1,B-WS07-014,as above,C,B-WS07-014

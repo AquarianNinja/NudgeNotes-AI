@@ -1,0 +1,6 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+diar-openbench-ava-avd-der,pyannoteai/precision-3,True,34.0,34.0,10.0,10.0,1,B-WS05-481,no collar; pyannote global aggregation; vendor default settings; AMI on forced-alignment refs (argmaxinc/ami-openbench),B,B-WS05-481
+diar-openbench-ava-avd-der,nvidia/nemotron-3-diarization,True,45.0,34.0,7.5556,7.5,1,B-WS05-556,no collar; pyannote global aggregation; vendor default settings; AMI on forced-alignment refs (argmaxinc/ami-openbench),C,B-WS05-556
+diar-openbench-ava-avd-der,pyannote/speaker-diarization-community-1,True,48.0,34.0,7.0833,5.0,1,B-WS05-506,no collar; pyannote global aggregation; vendor default settings; AMI on forced-alignment refs (argmaxinc/ami-openbench),C,B-WS05-506
+diar-openbench-ava-avd-der,nvidia/diar_streaming_sortformer_4spk-v2.1,True,60.0,34.0,5.6667,2.5,1,B-WS05-531,no collar; pyannote global aggregation; vendor default settings; AMI on forced-alignment refs (argmaxinc/ami-openbench),C,B-WS05-531
+diar-openbench-ava-avd-der,amazon/transcribe,True,61.0,34.0,5.5738,0.0,1,B-WS05-431,no collar; pyannote global aggregation; vendor default settings; AMI on forced-alignment refs (argmaxinc/ami-openbench),B,B-WS05-431

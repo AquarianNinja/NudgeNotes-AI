@@ -1,0 +1,81 @@
+model_id,item,status,tier,evidence,note
+narcotic-sh/senko,licence_commercial_clear,unknown,C,S-WS13TABT39-001;S-WS13TABT39-005;S-WS13TABT39-006;S-WS13TABT39-008,"[W27 2026-12-14] was yes; the bundled CAM++ checkpoint's licence is established only from Senko's own THIRD_PARTY_LICENSES (the licensor's ModelScope card was blocked), and licence-openness classes senko open-weight for the same reason (review-local.md). Earlier note: Code MIT (LICENSE and pyproject). Bundled weights: pyannote segmentation-3.0 MIT (THIRD_PARTY_LICENSES; HF API license:mit; Fluid Inference NOTICE for the Core ML copy) and CAM++ Apache-2.0 (THIRD_PARTY_LICENSES; 3D-Speaker repo Apache-2.0). Silero VAD (dependency) is MIT. No non-commercial or field-of-use clause. Caveat: the CAM++ ModelScope page was blocked, so its licence was read from Senko's notice file, not re-verified at source (blocked). Not legal advice."
+narcotic-sh/senko,offline_verified,yes,C,S-WS13TABT39-001;S-WS13TABT39-007,"Documented in code, not run by us: senko/config.py loads every model from the bundled models/ directory and Silero VAD loads from its package data, so inference needs no network after install."
+narcotic-sh/senko,streaming_supported,no,C,S-WS13TABT39-001,DOCS.md documents only whole-file diarize() and in-memory diarize_samples(); no streaming or incremental API.
+narcotic-sh/senko,speaker_limit_documented,no,C,S-WS13TABT39-001,Speakers are counted automatically by clustering (mer_cos merge threshold); no maximum or speaker-count parameter is documented.
+narcotic-sh/senko,overlap_handling_documented,yes,C,S-WS05-069,"README: the output 'will not have any overlapping speaker segments'; overlap support is a planned feature. See the diar-overlap row. [Review 2026-12-14 (review-diarization.md): the README FAQ answers the overlap question directly (no overlapping segments in the output, dominant speaker reported), i.e. documented behaviour, scored yes elsewhere (whisperx, speechbrain/ecapa-sc-ami). no -> yes.]"
+narcotic-sh/senko,no_default_telemetry,yes,C,S-WS13TABT39-001;S-WS13TABT39-004;S-WS13TABT39-007,"Code read, not run by us: models load from local bundled paths (no Hub id), Silero VAD loads from package data, and the CUDA extras pin pyannote-audio 3.4.0, which predates the telemetry added in pyannote.audio 4.0.0. No network call appears in senko/*.py."
+narcotic-sh/senko,active_maintenance,yes,C,S-WS13TABT39-003,"Last commit 2026-08-27 ('Fix raw segment mutation during merging'), inside the 6-month window."
+narcotic-sh/senko,sdk_or_api_maturity,no,C,S-WS13TABT39-001,"A documented Python API and a PyPI package exist, but the package is version 0.1.0 with classifier 'Development Status :: 3 - Alpha' (same rule as other pre-1.0 clients in these tables)."
+narcotic-sh/senko,ungated_download,yes,C,S-WS13TABT39-001;S-WS13TABT39-005,Public GitHub repo with the weights bundled in models/; no Hub gate on the install path (the upstream pyannote/segmentation-3.0 Hub repo itself is gated 'auto').
+narcotic-sh/senko,data_controls,n/a,C,S-WS13TABT39-001,Local-only library; no hosted service handles the audio.
+mlc-slm2/cake-vpbank,licence_commercial_clear,no,C,S-WS13TABT39-021,"Nothing is licensed: no code, weights or team paper has been released (organiser summary only), so no licence grants any use. The base VibeVoice-ASR is MIT, but the fine-tuned system is not available."
+mlc-slm2/cake-vpbank,offline_verified,unknown,,,"Not released, so offline use cannot be checked."
+mlc-slm2/cake-vpbank,streaming_supported,no,B,S-WS13TABT39-021,Offline whole-recording processing: 'a single pass' for most recordings and overlapping chunks with voting for longer ones (organiser Section 5.5).
+mlc-slm2/cake-vpbank,speaker_limit_documented,no,B,S-WS13TABT39-021,No maximum speaker count is documented; the system was built and evaluated on two-speaker conversations.
+mlc-slm2/cake-vpbank,overlap_handling_documented,no,C,S-WS13TABT39-021;S-WS02-040,No team document addresses overlap. The base architecture documents no overlap handling (dominant speaker transcribed); see the diar-overlap row.
+mlc-slm2/cake-vpbank,no_default_telemetry,unknown,,,No code released to check.
+mlc-slm2/cake-vpbank,active_maintenance,no,B,S-WS13TABT39-021,"One-off MLC-SLM 2 (2026) challenge submission, with nothing released to maintain."
+mlc-slm2/cake-vpbank,sdk_or_api_maturity,no,B,S-WS13TABT39-021,"No code, SDK or API has been released."
+mlc-slm2/cake-vpbank,ungated_download,no,B,S-WS13TABT39-021,Nothing is downloadable: no weights or code release was found.
+mlc-slm2/cake-vpbank,data_controls,n/a,,,Research system; no hosted service handles the audio.
+mlc-slm2/hintt,licence_commercial_clear,no,C,S-WS13TABT39-018;S-WS13TABT39-022,"Nothing is licensed: the paper links only component checkpoints, with no system code or weights. Its diarization backend (BUT-FIT/diarizen-wavlm-large-s80-md) is CC-BY-NC-4.0 (Hub API 2026-12-14), so a fine-tuned derivative would carry the NonCommercial condition."
+mlc-slm2/hintt,offline_verified,unknown,,,"The paper describes local GPU inference, but the system is not released, so offline use cannot be checked."
+mlc-slm2/hintt,streaming_supported,no,B,S-WS13TABT39-018,"Offline: whole-conversation diarization in 64 s chunks, then segment-level ASR and session-level LLM error correction."
+mlc-slm2/hintt,speaker_limit_documented,yes,B,S-WS13TABT39-018,"'Since each input recording always contained two speakers, we fixed the number of speakers to two.' The documented configuration handles exactly two speakers."
+mlc-slm2/hintt,overlap_handling_documented,no,C,S-WS13TABT39-022;S-WS13TABT39-018,"Through its documented backend only: the DiariZen checkpoint it fine-tunes is optimised for up to 3 overlapping speakers (card). The HINTT paper itself does not discuss overlap. See the diar-overlap row. [Review 2026-12-14 (review-diarization.md): the HINTT paper itself never discusses overlap; the yes rested only on the DiariZen backend's card. Shards T38/T39 mark the VibeVoice-based systems (mlc-slm/baseline-2026, cake-vpbank, roysun2006) no for the same situation (own documents silent, behaviour inherited from a component), so hintt is aligned. The diar-overlap value (4, from the backend) is unchanged. yes -> no.]"
+mlc-slm2/hintt,no_default_telemetry,unknown,,,No code released to check.
+mlc-slm2/hintt,active_maintenance,no,B,S-WS13TABT39-018,"One-off MLC-SLM 2 (2026) challenge submission (paper 2026-10-06), with nothing released to maintain."
+mlc-slm2/hintt,sdk_or_api_maturity,no,B,S-WS13TABT39-018,"No code, SDK or API has been released."
+mlc-slm2/hintt,ungated_download,no,B,S-WS13TABT39-018,"Nothing is downloadable: the paper links only the public base checkpoints, not the fine-tuned system."
+mlc-slm2/hintt,data_controls,n/a,,,Research system; no hosted service handles the audio.
+mlc-slm2/moss-transcribe-diarize-system,licence_commercial_clear,no,B,S-WS13TABT39-021,"Nothing is licensed: the team system is known only from the organisers' paper and leaderboard, with no team paper, code or weights. It is not the released openmoss-team checkpoint (catalogue note)."
+mlc-slm2/moss-transcribe-diarize-system,offline_verified,unknown,,,"Not released, so offline use cannot be checked."
+mlc-slm2/moss-transcribe-diarize-system,streaming_supported,no,B,S-WS13TABT39-021,"Organiser summary: a long-context LLM 'generate[s] the complete speaker-attributed transcript' for the whole recording, so it is offline only."
+mlc-slm2/moss-transcribe-diarize-system,speaker_limit_documented,no,B,S-WS13TABT39-021,No maximum speaker count is documented; it was evaluated on two-speaker conversations.
+mlc-slm2/moss-transcribe-diarize-system,overlap_handling_documented,unknown,,,"The organisers say training 'synthesizes multi-speaker conversations with realistic turns, pauses, overlaps', but no document says how overlapped speech appears in the output, so there is no diar-overlap row."
+mlc-slm2/moss-transcribe-diarize-system,no_default_telemetry,unknown,,,No code released to check.
+mlc-slm2/moss-transcribe-diarize-system,active_maintenance,no,B,S-WS13TABT39-021,"One-off MLC-SLM 2 (2026) challenge submission, with nothing released to maintain."
+mlc-slm2/moss-transcribe-diarize-system,sdk_or_api_maturity,no,B,S-WS13TABT39-021,"No code, SDK or API has been released."
+mlc-slm2/moss-transcribe-diarize-system,ungated_download,no,B,S-WS13TABT39-021,Nothing is downloadable.
+mlc-slm2/moss-transcribe-diarize-system,data_controls,n/a,,,Research system; no hosted service handles the audio.
+mlc-slm2/roysun2006,licence_commercial_clear,no,B,S-WS13TABT39-020,Nothing is licensed: the team paper links no code or weights for the fine-tuned system. The base VibeVoice-ASR-7B is MIT.
+mlc-slm2/roysun2006,offline_verified,unknown,,,"Not released, so offline use cannot be checked."
+mlc-slm2/roysun2006,streaming_supported,no,B,S-WS13TABT39-020,Decodes complete unsegmented conversations end-to-end; there is no streaming mode.
+mlc-slm2/roysun2006,speaker_limit_documented,no,B,S-WS13TABT39-020,No maximum speaker count is documented; it was evaluated on two-speaker conversations.
+mlc-slm2/roysun2006,overlap_handling_documented,no,C,S-WS13TABT39-020;S-WS02-040,"The team paper does not discuss overlap, and the base architecture documents no overlap handling (dominant speaker transcribed); see the diar-overlap row."
+mlc-slm2/roysun2006,no_default_telemetry,unknown,,,No code released to check.
+mlc-slm2/roysun2006,active_maintenance,no,B,S-WS13TABT39-020,"One-off MLC-SLM 2 (2026) challenge submission (paper 2026-08-14), with nothing released to maintain."
+mlc-slm2/roysun2006,sdk_or_api_maturity,no,B,S-WS13TABT39-020,"No code, SDK or API has been released."
+mlc-slm2/roysun2006,ungated_download,no,B,S-WS13TABT39-020,Nothing is downloadable.
+mlc-slm2/roysun2006,data_controls,n/a,,,Research system; no hosted service handles the audio.
+mlc-slm2/trasr,licence_commercial_clear,no,B,S-WS13TABT39-019,Nothing is licensed: the system paper links no code or weights.
+mlc-slm2/trasr,offline_verified,unknown,,,"Not released, so offline use cannot be checked."
+mlc-slm2/trasr,streaming_supported,no,B,S-WS13TABT39-019,"Offline: diarization over the complete recording, SD-conditioned segmentation and chunked ASR, then fusion into STM."
+mlc-slm2/trasr,speaker_limit_documented,no,B,S-WS13TABT39-019,No maximum speaker count is documented (VBx clustering); it was evaluated on two-speaker conversations.
+mlc-slm2/trasr,overlap_handling_documented,yes,B,S-WS13TABT39-019,"Powerset-trained local diarization 'to improve the modeling of overlapped speech', and overlap-first token-to-segment fusion; see the diar-overlap row."
+mlc-slm2/trasr,no_default_telemetry,unknown,,,No code released to check.
+mlc-slm2/trasr,active_maintenance,no,B,S-WS13TABT39-019,"One-off MLC-SLM 2 (2026) challenge submission (paper 2026-07-24), with nothing released to maintain."
+mlc-slm2/trasr,sdk_or_api_maturity,no,B,S-WS13TABT39-019,"No code, SDK or API has been released."
+mlc-slm2/trasr,ungated_download,no,B,S-WS13TABT39-019,Nothing is downloadable.
+mlc-slm2/trasr,data_controls,n/a,,,Research system; no hosted service handles the audio.
+ntt/notsofar1-system,licence_commercial_clear,no,B,S-WS13TABT39-023;S-WS11BASELINE1B-032,Nothing is licensed: neither the CHiME 2024 paper nor the extended journal version links system code or models.
+ntt/notsofar1-system,offline_verified,unknown,,,"The paper describes local GPU inference, but the system is not released, so offline use cannot be checked."
+ntt/notsofar1-system,streaming_supported,no,B,S-WS13TABT39-023,"Offline session-level processing: diarization first, then GSS-based enhancement per utterance and ASR."
+ntt/notsofar1-system,speaker_limit_documented,yes,B,S-WS13TABT39-023,"The system 'handles ... from two speakers to eight', with multi-channel speaker counting and a pre-set maximum number of local speakers per EEND chunk ('e.g., four')."
+ntt/notsofar1-system,overlap_handling_documented,yes,B,S-WS13TABT39-023,EEND-VC/TS-VAD diarization plus GSS target-speaker enhancement before ASR; see the diar-overlap row.
+ntt/notsofar1-system,no_default_telemetry,unknown,,,No code released to check.
+ntt/notsofar1-system,active_maintenance,no,B,S-WS13TABT39-023,"One-off CHiME-8 (2024) challenge system; the extended paper (2025-02) adds post-challenge results, but nothing is released or maintained."
+ntt/notsofar1-system,sdk_or_api_maturity,no,B,S-WS13TABT39-023,"No code, SDK or API has been released."
+ntt/notsofar1-system,ungated_download,no,B,S-WS13TABT39-023,Nothing is downloadable.
+ntt/notsofar1-system,data_controls,n/a,,,Research system; no hosted service handles the audio.
+stcon/notsofar1-system,licence_commercial_clear,no,B,S-WS13TABT39-024,"Nothing is licensed: the paper links only third-party tools (NSD-MS2S, rir-generator), not the system."
+stcon/notsofar1-system,offline_verified,unknown,,,"Not released, so offline use cannot be checked."
+stcon/notsofar1-system,streaming_supported,no,B,S-WS13TABT39-024,"Offline session-level pipeline: diarization, GSS/G-TSE separation, ASR ensemble and LLM rescoring."
+stcon/notsofar1-system,speaker_limit_documented,no,B,S-WS13TABT39-024,"Speaker counting is described, but no maximum or supported range is stated in the paper."
+stcon/notsofar1-system,overlap_handling_documented,yes,B,S-WS13TABT39-024,Neural diarization trained on simulated overlaps plus GSS and target-speaker extraction of each speaker's utterances; see the diar-overlap row.
+stcon/notsofar1-system,no_default_telemetry,unknown,,,No code released to check.
+stcon/notsofar1-system,active_maintenance,no,B,S-WS13TABT39-024,"One-off CHiME-8 (2024) challenge submission, with nothing released to maintain."
+stcon/notsofar1-system,sdk_or_api_maturity,no,B,S-WS13TABT39-024,"No code, SDK or API has been released."
+stcon/notsofar1-system,ungated_download,no,B,S-WS13TABT39-024,Nothing is downloadable.
+stcon/notsofar1-system,data_controls,n/a,,,Research system; no hosted service handles the audio.

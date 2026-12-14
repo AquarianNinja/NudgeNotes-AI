@@ -1,0 +1,14 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+oal-arxiv-v4-longform-avg-wer,elevenlabs/scribe_v2,True,7.32,7.32,10.0,10.0,1,B-WS03-1833,"paper Table 5 entry 'ElevenLabs Scribe v2'; full recordings, model-specific chunking",A,B-WS03-1833
+oal-arxiv-v4-longform-avg-wer,assemblyai/universal-3-pro,True,8.34,7.32,8.777,9.1667,1,B-WS03-1834,"paper Table 5 entry 'AssemblyAI Universal 3 Pro'; full recordings, model-specific chunking",A,B-WS03-1834
+oal-arxiv-v4-longform-avg-wer,speechmatics/enhanced,True,8.8,7.32,8.3182,8.3333,1,B-WS03-1835,"paper Table 5 entry 'Speechmatics Enhanced'; full recordings, model-specific chunking",A,B-WS03-1835
+oal-arxiv-v4-longform-avg-wer,rev/fusion,True,9.54,7.32,7.673,7.5,1,B-WS03-1836,"paper Table 5 entry 'RevAI Fusion'; full recordings, model-specific chunking",A,B-WS03-1836
+oal-arxiv-v4-longform-avg-wer,coherelabs/cohere-transcribe-03-2026,True,9.73,7.32,7.5231,6.6667,1,B-WS03-1837,"paper Table 5 entry 'Cohere Labs Transcribe'; full recordings, model-specific chunking",A,B-WS03-1837
+oal-arxiv-v4-longform-avg-wer,nvidia/parakeet-tdt-0.6b-v3,True,10.7,7.32,6.8411,5.8333,1,B-WS03-1839,"paper Table 5 entry 'NVIDIA Parakeet TDT 0.6B v3'; full recordings, model-specific chunking",A,B-WS03-1839
+oal-arxiv-v4-longform-avg-wer,openai/whisper-large-v3-turbo,True,11.0,7.32,6.6545,5.0,1,B-WS03-1841,"paper Table 5 entry 'OpenAI Whisper Large v3 Turbo'; full recordings, model-specific chunking",A,B-WS03-1841
+oal-arxiv-v4-longform-avg-wer,nvidia/canary-qwen-2.5b,True,11.2,7.32,6.5357,4.1667,1,B-WS03-1843,"paper Table 5 entry 'NVIDIA Canary Qwen 2.5B'; full recordings, model-specific chunking",A,B-WS03-1843
+oal-arxiv-v4-longform-avg-wer,openai/whisper-large-v3,True,11.2,7.32,6.5357,3.3333,1,B-WS03-1845,"paper Table 5 entry 'OpenAI Whisper Large v3'; full recordings, model-specific chunking",A,B-WS03-1845
+oal-arxiv-v4-longform-avg-wer,distil-whisper/distil-large-v3.5,True,11.7,7.32,6.2564,2.5,1,B-WS03-1847,"paper Table 5 entry 'Distil-Whisper Large v3.5'; full recordings, model-specific chunking",A,B-WS03-1847
+oal-arxiv-v4-longform-avg-wer,nvidia/parakeet-ctc-1.1b,True,12.9,7.32,5.6744,1.6667,1,B-WS03-1849,"paper Table 5 entry 'NVIDIA Parakeet CTC 1.1B'; full recordings, model-specific chunking",A,B-WS03-1849
+oal-arxiv-v4-longform-avg-wer,google/chirp,True,13.0,7.32,5.6308,0.8333,1,B-WS03-1851,"paper Table 5 entry 'Google Chirp'; full recordings, model-specific chunking",A,B-WS03-1851
+oal-arxiv-v4-longform-avg-wer,nvidia/parakeet-ctc-0.6b,True,13.7,7.32,5.3431,0.0,1,B-WS03-1852,"paper Table 5 entry 'NVIDIA Parakeet CTC 0.6B'; full recordings, model-specific chunking",A,B-WS03-1852

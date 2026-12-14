@@ -1,0 +1,562 @@
+{
+ "workstream": "WS02",
+ "lens": "numerical claims and benchmark traceability",
+ "auditor": "WS10 (independent audit stage)",
+ "audit_date": "2026-12-13",
+ "status": "COMPLETE - 32 verified groups (all 170 CSV rows traced; ~70 report/model-record numeric claims), 17 findings (WS02-N-01..17). Live OAL board unreadable (hf.space proxy-blocked; results datasets 401).",
+ "planned_claims": [
+  {
+   "id": "C01",
+   "claim": "Headline 3.1#1 / 3.6B: Cohere Transcribe 2.0 OAL v1.18.0 Avg(9) 4.97, AMI-Cleaned 6.52, private conversational 11.61, RTFx 8,718 (B-074..077)",
+   "source": "S-WS02-032"
+  },
+  {
+   "id": "C02",
+   "claim": "Cohere Transcribe 2.0 Nano relay 5.77 / 7.70 / 12.26 / RTFx 20,472 (B-102..105)",
+   "source": "S-WS02-032"
+  },
+  {
+   "id": "C03",
+   "claim": "Nemotron 3.5 Transcribe 30B relay 6.13 / 7.78 / 13.01 / 473 (B-082..085)",
+   "source": "S-WS02-032"
+  },
+  {
+   "id": "C04",
+   "claim": "Qwen3-ASR-1.7B relay 6.15 / 8.31 / 12.29 / 836 (B-086..089)",
+   "source": "S-WS02-032"
+  },
+  {
+   "id": "C05",
+   "claim": "Parakeet TDT 0.6B v3 relay 6.95 / 9.01 / 13.40 / 14,320 (B-118..121)",
+   "source": "S-WS02-032"
+  },
+  {
+   "id": "C06",
+   "claim": "Whisper large-v3 relay 8.24 / 13.63 / 15.66 / 471 (B-098..101)",
+   "source": "S-WS02-032"
+  },
+  {
+   "id": "C07",
+   "claim": "Remaining relay rows: ishiki 5.02/6.11/11.75/281; Rumble-2-Flash 6.60/9.24/13.14/6338; Cohere 03-2026 6.72/7.02/13.42/924; Qwen3-0.6B 7.07/9.33/13.47/750; Granite TurboCTC 7.41/7.71/14.69/21435; Voxtral Small 7.44/13.25/15.46/101",
+   "source": "S-WS02-032"
+  },
+  {
+   "id": "C08",
+   "claim": "TheStage (5.65/7.01/12.31/1211) and Parakeet-Ultra (6.56/8.42/13.03/1198) rows attributed to OAL v1.18.0 in the Cohere card (B-106..113)",
+   "source": "S-WS02-032"
+  },
+  {
+   "id": "C09",
+   "claim": "7-public-set averages in CSV notes (Cohere 4.39, Nano 5.22, Nemotron 5.51, Qwen 5.75, Parakeet v3 6.38, Whisper 7.84 ...)",
+   "source": "S-WS02-032"
+  },
+  {
+   "id": "C10",
+   "claim": "OAL paper v4 (Tier A) short-form EN table: Cohere 5.42, Granite-4.0-1B 5.52, Canary-Qwen 5.63, Qwen3-1.7B 5.76, Phi-4-MM 6.02, Parakeet v2 6.05 (RTFx 3390), Parakeet v3 6.32 (RTFx 3330), Voxtral Small 6.62, CrisperWhisper 6.67, Canary-1B-v2 7.15, distil-v3.5 7.21, Whisper large-v3 7.44, turbo 7.83, Omni LLM 7B v2 8.14",
+   "source": "S-WS02-001"
+  },
+  {
+   "id": "C11",
+   "claim": "OAL paper v4 multilingual table: Voxtral Small 3.70, Cohere 3.83, Omni 4.39, Phi-4 4.41, Canary 4.60, Parakeet v3 4.81, Whisper large-v3 4.81, Qwen3 5.11; long-form: Cohere 9.73, Parakeet v3 10.7, turbo 11.0, large-v3 11.2, canary-qwen 11.2, distil 11.7",
+   "source": "S-WS02-001"
+  },
+  {
+   "id": "C12",
+   "claim": "OAL paper conditions: A100-SXM4-80GB, batch 64, 8-set English average incl. LibriSpeech/TED-LIUM; v4 dated 2026-03-30",
+   "source": "S-WS02-001"
+  },
+  {
+   "id": "C13",
+   "claim": "Parakeet v3 onnx-asr RTFx 1.0 on Cortex-A53 and 36 on Ryzen 9800X3D (Tier D); Canary v2 8",
+   "source": "S-WS02-024"
+  },
+  {
+   "id": "C14",
+   "claim": "Nemotron 3.5 Transcribe 30B cpWER AMI-SDM 17.34, AMI-IHM 10.29, CH109 11.50, NOTSOFAR-SC 25.91; <=4 speakers; 1 h",
+   "source": "S-WS02-019"
+  },
+  {
+   "id": "C15",
+   "claim": "Nemotron 30B vendor OAL 4.71 '9 public sets' including LibriSpeech; Qwen3 4.94; long-form 10.98 vs Parakeet v3 13.37; multilingual 4.62 vs Qwen3 6.49; RTFx 410 H100 MTP2",
+   "source": "S-WS02-019"
+  },
+  {
+   "id": "C16",
+   "claim": "VibeVoice-ASR AMI-SDM DER 13.43 / cpWER 28.82 / tcpWER 29.80 / WER 24.65; AMI-IHM cpWER 20.41 DER 11.92; AISHELL-4 DER 6.77; AliMeeting DER 10.92 cpWER 29.33; Gemini-2.5-Pro DER 23.79",
+   "source": "S-WS02-040"
+  },
+  {
+   "id": "C17",
+   "claim": "MOSS-Transcribe-Diarize cpCER AISHELL-4 15.83 / AliMeeting 22.17; yaml AMI 8.40, mean 5.17, RTFx 294; 90 min",
+   "source": "S-WS02-044"
+  },
+  {
+   "id": "C18",
+   "claim": "Nemotron Speech Streaming AMI 11.73 @1.12 s ... 18.29 @0.08 s; 8-set averages 6.93/7.07/7.67/8.43",
+   "source": "S-WS02-014"
+  },
+  {
+   "id": "C19",
+   "claim": "NeMo-Speech.cpp: CPU 27 ms per 160 ms chunk (6x RT); RTX 4090 2.3 ms (67x RT)",
+   "source": "S-WS02-021"
+  },
+  {
+   "id": "C20",
+   "claim": "Voxtral Mini 4B Realtime FLEURS-13 8.72 @480 ms, 12.60 @160 ms, 6.73 @2.4 s; AMI-IHM 15.05",
+   "source": "S-WS02-029"
+  },
+  {
+   "id": "C21",
+   "claim": "GigaAM-v4 7-set 7.28, AMI-Cleaned 7.47; 640 ms 8.49/8.47; Nemotron 3.5 ASR Streaming 9.51/12.19; Whisper large-v3 7.70/13.66",
+   "source": "S-WS02-056"
+  },
+  {
+   "id": "C22",
+   "claim": "Nemotron 3.5 ASR Streaming FLEURS-19 8.84 @1.12 s, 10.38 @80 ms",
+   "source": "S-WS02-015"
+  },
+  {
+   "id": "C23",
+   "claim": "Cohere 2.0 vendor long-form 7.77, HushBench 0.0, CHiME-6 13.26, SwitchLingua 7.05, RTFx 4310 (H100, 128 concurrent), Nano FLEURS 4.51",
+   "source": "S-WS02-032"
+  },
+  {
+   "id": "C24",
+   "claim": "Granite 5.0 470M TurboCTC VoiceCodeBench 58.03",
+   "source": "S-WS02-037 / S-WS02-032"
+  },
+  {
+   "id": "C25",
+   "claim": "Moonshine Streaming 8-set 12.01 / 7.84 / 6.65; AMI 10.68",
+   "source": "S-WS02-046"
+  },
+  {
+   "id": "C26",
+   "claim": "TheStage card OAL v1.18.2: XL 5.65 / AMI 7.01 / LF 10.68; original turbo 8.75 / 13.88 / 12.82",
+   "source": "S-WS02-062"
+  },
+  {
+   "id": "C27",
+   "claim": "FluidAudio Parakeet ~190x on M4 Pro; WhisperKit 626 MB",
+   "source": "S-WS02-022 / S-WS02-026"
+  },
+  {
+   "id": "C28",
+   "claim": "faster-whisper small int8 13 min in 1m42s at 1.48 GB (i7-12700K)",
+   "source": "S-WS02-011"
+  },
+  {
+   "id": "C29",
+   "claim": "VibeVoice-ASR-BitNet RTF 0.77 (3 thr), 1.98 (1 thr), 0.42 (8 thr); report text says 0.41-0.77; AMI-IHM 21.36",
+   "source": "S-WS02-041"
+  },
+  {
+   "id": "C30",
+   "claim": "Canary MUSAN hallucination 134.7 / 138.1 / 91.52 chars/min",
+   "source": "S-WS02-016/017/018"
+  },
+  {
+   "id": "C31",
+   "claim": "Parakeet Ultra vendor 7-set 5.80, FLEURS 9.55 vs 11.62, RTFx 6688 (B200)",
+   "source": "S-WS02-074"
+  },
+  {
+   "id": "C32",
+   "claim": "OAL changelog dates (Tedlium removed 05-20, H200 06-24, cleaned splits 07-07, E22-AA 08-21, URGENT24 10-09, LibriSpeech removed 11-02, removals 11-20 and 12-09, v1.19.0)",
+   "source": "S-WS02-002"
+  },
+  {
+   "id": "C33",
+   "claim": "Disk/artefact sizes of shortlisted models (Cohere 2.0 4.30 GB / Q4_K_M 1.41 GB; Nano 912 MB / 335 MB; Parakeet v3 2.51 GB / q8_0 714 MB; Nemotron 30B 67.5 GB / IQ4_NL 20.4 GB; MOSS 1.83 GB; Granite TurboCTC 949 MB; nemotron-3.5-asr-streaming q8_0 742 MB)",
+   "source": "HF API"
+  },
+  {
+   "id": "C34",
+   "claim": "Random spot-check of >=25 further benchmark CSV rows",
+   "source": "various"
+  }
+ ],
+ "verified": [
+  {
+   "id": "V01",
+   "claim": "C01-C07 relay rows: Cohere 2.0 4.97/6.52/11.61/8,718; ishiki 5.02/6.11/11.75/281; Nano 5.77/7.70/12.26/20,472; Nemotron-30B 6.13/7.78/13.01/473; Qwen3-1.7B 6.15/8.31/12.29/836; Rumble 6.60/9.24/13.14/6,338; Cohere 03-2026 6.72/7.02/13.42/924; Parakeet v3 6.95/9.01/13.40/14,320; Qwen3-0.6B 7.07/9.33/13.47/750; Granite TurboCTC 7.41/7.71/14.69/21,435; Voxtral Small 7.44/13.25/15.46/101; Whisper large-v3 8.24/13.63/15.66/471 (B-074..105, B-114..129)",
+   "result": "values present verbatim in the Cohere Transcribe 2 card per-dataset table (labelled v1.18.0, 4 Dec 2026, RTFx = pooled 7-set on 1xH200)",
+   "evidence_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0/raw/e317dfd3fbb332e2478a9d8f6672a5a73731ce6b/README.md"
+  },
+  {
+   "id": "V02",
+   "claim": "C08 TheStage 5.65/7.01/12.31/1,211 and parakeet-ultra 6.56/8.42/13.03/1,198 rows (B-106..113) in Cohere card",
+   "result": "confirmed in the same table",
+   "evidence_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0/raw/main/README.md"
+  },
+  {
+   "id": "V03",
+   "claim": "C09 Avg(7) notes: Cohere 4.39, ishiki 4.42, Nemotron 5.51, Qwen3 5.75, 03-2026 6.26, Voxtral 6.90, Whisper 7.84, Nano 5.22, TheStage 4.96, Ultra 6.05, Rumble 6.08, Parakeet v3 6.38, Qwen3-0.6B 6.60, Granite 6.84",
+   "result": "all confirmed in Avg (7) column",
+   "evidence_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0/raw/main/README.md"
+  },
+  {
+   "id": "V04",
+   "claim": "C23 Cohere vendor rows: long-form 6 sets 7.77/8.20/14.07; CHiME-6 13.26/14.92/16.02; FLEURS-14 2.99/4.51/5.33; SwitchLingua 7.05/14.91/17.31; HushBench 0.00/0.61/48.71; vLLM H100 long audio RTFx 4,310/8,120/2,735, with TS 3,969/6,115; far-field 8.13/12.95/15.03 (B-068..073)",
+   "result": "confirmed; card says these are Cohere's own runs (vendor, Tier C) except leaderboard rows; RTFx is 1xH100 80GB, 128 concurrent long recordings",
+   "evidence_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0/raw/main/README.md"
+  },
+  {
+   "id": "V05",
+   "claim": "C24 Granite TurboCTC VoiceCodeBench entity match 58.03",
+   "result": "confirmed as VCB-EM column (higher is better) in the Cohere relay table",
+   "evidence_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0/raw/main/README.md"
+  },
+  {
+   "id": "V06",
+   "claim": "C10 OAL paper v4 Table 3: Cohere 5.42/525, Granite-4.0-1B 5.52/280, Canary-Qwen 5.63/418, Qwen3-1.7B 5.76/148, Phi-4-MM 6.02/151, Parakeet v2 6.05/3390, Parakeet v3 6.32/3330, Voxtral Small 6.62/54.1, CrisperWhisper 6.67/84.1, Canary-1B-v2 7.15/749, distil-v3.5 7.21/202, Whisper large-v3 7.44/146, turbo 7.83/200, Omni LLM 7B v2 8.14/66.0",
+   "result": "all 14 values and RTFx confirmed",
+   "evidence_url": "https://arxiv.org/html/2510.06961v4"
+  },
+  {
+   "id": "V07",
+   "claim": "C11 OAL paper Table 4 multilingual (Voxtral 3.70/42.0, Cohere 3.83/491, Omni 4.39/21.2, Phi-4 4.41/78.2, Canary 4.60/634, Parakeet v3 4.81/1720, Whisper 4.81, Qwen3 5.11/113, per-language splits in CSV notes) and Table 5 long-form (Cohere 9.73/418, Parakeet v3 10.7/1000, turbo 11.0/148, Canary-Qwen 11.2/16.1, large-v3 11.2/68.6, distil 11.7/156)",
+   "result": "all confirmed, including DE/FR/IT/ES/PT breakdowns in B-003/019/032/056",
+   "evidence_url": "https://arxiv.org/html/2510.06961v4"
+  },
+  {
+   "id": "V08",
+   "claim": "C12 OAL paper conditions: A100-SXM4-80GB, batch 64 adaptive, 8 short-form sets incl. LibriSpeech clean/other and TED-LIUM v3, Whisper-style normaliser; v4 updated 2026-03-30",
+   "result": "confirmed (Section 2.2/2.3/3.1, Table 1; arXiv API updated 2026-03-30T09:52:05Z)",
+   "evidence_url": "https://export.arxiv.org/api/query?id_list=2510.06961"
+  },
+  {
+   "id": "V09",
+   "claim": "C13 onnx-asr RTFx Parakeet v2/v3 36 (9800X3D), 1.0 (Cortex-A53), 57 (T4), 320 (RTX 5070 Ti TRT); Canary v2 8/NA/21/36",
+   "result": "confirmed in README table; benchmark page shows A53 figure is int8 on an Orange Pi Zero 3 (English set: 1.0)",
+   "evidence_url": "https://raw.githubusercontent.com/istupakov/onnx-asr/main/README.md ; https://istupakov.github.io/onnx-asr/benchmarks/"
+  },
+  {
+   "id": "V10",
+   "claim": "C14 Nemotron 30B cpWER AMI-IHM 10.29, AMI-SDM 17.34, CH109 11.50, Mixer6 14.80, NOTSOFAR IHM 14.94 / SC 25.91; mean 15.80 vs DiCoW v3.3 + DiariZen 16.83; 1 h, 65,536 tokens; prompt with <spk:0>..<spk:3>",
+   "result": "confirmed",
+   "evidence_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/raw/main/README.md"
+  },
+  {
+   "id": "V11",
+   "claim": "C15 Nemotron 30B 4.71 '9 public sets' (incl. LS clean 1.09 / other 2.60, Monsoon 3.65, URGENT24 11.00) vs Qwen3-ASR-1.7B 4.94; long-form 10.98 vs Parakeet v3 13.37; multilingual 4.62 vs Qwen3 6.49; RTFx MTP2 410 / MTP8 270 / DFlash2 K=7 340 on 1xH100 (rough estimates); results captured 2026-10-12",
+   "result": "confirmed; WS02 root cause for 4.71 vs 6.13 (LibriSpeech in vendor mean, private sets in relay) is arithmetically consistent",
+   "evidence_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/raw/main/README.md"
+  },
+  {
+   "id": "V12",
+   "claim": "C16 VibeVoice-ASR Table 2: AMI-SDM DER 13.43 / cpWER 28.82 / tcpWER 29.80 / WER 24.65; AMI-IHM DER 11.92 / cpWER 20.41 / WER 18.81; AISHELL-4 DER 6.77 / cpWER 24.99; AliMeeting DER 10.92 / cpWER 29.33; Gemini-2.5-Pro AMI-SDM DER 23.79",
+   "result": "confirmed (vendor report; Gemini baselines fed 240 s chunks, VibeVoice single pass)",
+   "evidence_url": "https://arxiv.org/html/2601.18184v2"
+  },
+  {
+   "id": "V13",
+   "claim": "C17 MOSS: AISHELL-4 CER 14.84 / cpCER 15.83; AliMeeting CER 24.86 / cpCER 22.17; VibeVoice 29.33 in same table; 90 min; 0.9B; released 2026-07-09; MLC-SLM 2nd challenge first place; yaml mean 5.17, AMI 8.40, RTFx 294.02 (source hf-audio, 2026-07-25)",
+   "result": "confirmed",
+   "evidence_url": "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize/raw/main/README.md ; https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize/raw/main/.eval_results/open_asr_leaderboard.yaml"
+  },
+  {
+   "id": "V14",
+   "claim": "C18 Nemotron Speech Streaming AMI 11.73/11.88/14.71/18.29 at 1.12/0.56/0.16/0.08 s; 8-set averages 6.93/7.07/7.67/8.43; whisper-normalizer 0.1.12",
+   "result": "confirmed (8 sets incl. LibriSpeech and TED-LIUM; old AMI split)",
+   "evidence_url": "https://huggingface.co/nvidia/nemotron-speech-streaming-en-0.6b/raw/main/README.md"
+  },
+  {
+   "id": "V15",
+   "claim": "C19 NeMo-Speech.cpp: 2.3 ms/chunk 67x RT on RTX 4090; 27 ms/chunk 6x RT on CPU (160 ms chunks, Q8_0)",
+   "result": "confirmed; BENCHMARK.md gives CPU = Intel Core i7-11700K, 8 threads, 100-utterance LibriSpeech test-clean subset; 27.0 ms avg / 28.9 ms p99, 5.6x",
+   "evidence_url": "https://raw.githubusercontent.com/NVIDIA/NeMo-Speech.cpp/main/README.md ; https://raw.githubusercontent.com/NVIDIA/NeMo-Speech.cpp/main/BENCHMARK.md"
+  },
+  {
+   "id": "V16",
+   "claim": "C27 FluidAudio ~190x on M4 Pro (1 h in ~19 s); WhisperKit large-v3-v20240930_626MB 'Recommended across iOS and macOS'",
+   "result": "confirmed (FluidAudio figure is batch mode, model not singled out; WhisperKit row labelled Large v3 Turbo (compressed))",
+   "evidence_url": "https://raw.githubusercontent.com/FluidInference/FluidAudio/main/README.md ; https://raw.githubusercontent.com/argmaxinc/WhisperKit/main/README.md"
+  },
+  {
+   "id": "V17",
+   "claim": "C28 faster-whisper: small int8 1m42s / 1477 MB; whisper.cpp fp32 2m05s / 1049 MB; batch8 int8 51 s / 3608 MB (i7-12700K, 8 threads); large-v2 GPU fp16 1m03s / 4525 MB, int8 59 s / 2926 MB, batch8 fp16 17 s / 6090 MB (RTX 3070 Ti)",
+   "result": "confirmed",
+   "evidence_url": "https://raw.githubusercontent.com/SYSTRAN/faster-whisper/master/README.md"
+  },
+  {
+   "id": "V18",
+   "claim": "whisper.cpp memory table (tiny ~273 MB ... small ~852 MB ... large ~3.9 GB) and ggml sizes (large-v3 3095/q5_0 1081; turbo 1625/q8_0 874/q5_0 574; small 488/265/190; base 148/82/60; tiny 78/44/32 MB)",
+   "result": "confirmed",
+   "evidence_url": "https://raw.githubusercontent.com/ggml-org/whisper.cpp/master/README.md ; https://huggingface.co/api/models/ggerganov/whisper.cpp/tree/main"
+  },
+  {
+   "id": "V19",
+   "claim": "C32 OAL changelog dates: Tedlium removed 2026-05-20 (1.1.0); H200 + new normaliser 2026-06-24 (1.2.0); cleaned AMI/Giga/VoxPopuli 2026-07-07 (1.3.0); Earnings22-Cleaned-AA-chunked 2026-08-21 (1.8.0); URGENT24 in avg 2026-10-09 (1.12.0); LibriSpeech removed 2026-11-02 (1.14.0); distil-v3.5 + Phonon-2 removed 2026-11-20 (1.16.2); canary-qwen-2.5b, Edge0/Audio8-ASR-0.1B, Fun-ASR-Nano-2512-hf removed 2026-12-09 (1.18.2); latest 1.19.0 (2026-12-12)",
+   "result": "confirmed",
+   "evidence_url": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard/raw/main/init.py"
+  },
+  {
+   "id": "V20",
+   "claim": "C20 Nemotron 3.5 ASR Streaming 0.6B: FLEURS-19 8.84 at 1.12 s, 10.38 at 80 ms; auto-LID 9.21; English 7.91 / 9.43; broad-coverage 13 locales 22.13 / 25.86 (B-027, B-028)",
+   "result": "confirmed in card tables",
+   "evidence_url": "https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b/raw/main/README.md"
+  },
+  {
+   "id": "V21",
+   "claim": "C21 Voxtral Mini 4B Realtime: FLEURS-13 8.72 at 480 ms (160 ms 12.60, 240 ms 10.80, 960 ms 7.70, 2400 ms 6.73; English 4.90); AMI-IHM 15.05 vs Transcribe 2.0 14.43; CHiME-4 10.50; SWB 11.65; long-form Meanwhile 5.05 / E-21 10.23 / E-22 12.30 / TEDLIUM 3.17; delay multiples of 80 ms in 80-1200 or 2400; max-model-len 131072 (~3 h); single GPU >=16 GB (B-060..062, S-WS02-029)",
+   "result": "confirmed",
+   "evidence_url": "https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602/raw/main/README.md"
+  },
+  {
+   "id": "V22",
+   "claim": "C22 GigaAM-v4 vendor table: 7-set 7.28 / AMI-Cleaned 7.47 (CTC 11.34); 640 ms streaming 8.49 / 8.47; Nemotron 3.5 ASR Streaming 1120 ms 9.51 / 12.19; Whisper large-v3 7.70 / 13.66; Canary Flash 7.96; Russian 5.99 vs Whisper 16.01. GigaAM-Multilingual-v2 3.96 / 640 ms 5.58 / English 5.42 (B-154..160)",
+   "result": "confirmed (competitor-run comparisons, Tier C as labelled)",
+   "evidence_url": "https://huggingface.co/ai-sage/GigaAM-v4/raw/main/README.md ; https://huggingface.co/ai-sage/GigaAM-Multilingual-v2/raw/main/README.md"
+  },
+  {
+   "id": "V23",
+   "claim": "C25 TheStage thewhisper-large-v3-turbo (OAL v1.18.2 per card): XL 5.65 / AMI 7.01 / Conv 12.31 / RTFx 1211 / long-form 10.68 / LF RTFx 2601; original turbo 8.75 / 13.88 / 15.95 / 809 / 12.82 / 374 (B-163..166)",
+   "result": "confirmed; card states the XL path is 'mathematically equivalent' to the original architecture",
+   "evidence_url": "https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo/raw/main/README.md"
+  },
+  {
+   "id": "V24",
+   "claim": "C26 Moonshine Streaming tiny/small/medium 8-set 12.01 / 7.84 / 6.65; AMI 19.03 / 12.54 / 10.68; medium Earnings-22 11.90; sizes 178 MB / 562 MB / 1.065 GB (B-143..146)",
+   "result": "confirmed (8 sets incl. LibriSpeech and TED-LIUM - old OAL composition, as WS02 notes). Hub safetensors params for medium 265.9M vs card 245M (note only)",
+   "evidence_url": "https://huggingface.co/moonshine-ai/moonshine-streaming-medium/raw/main/README.md ; https://huggingface.co/api/models/moonshine-ai/moonshine-streaming-medium"
+  },
+  {
+   "id": "V25",
+   "claim": "C29 NVIDIA card robustness rows: Canary-1B-v2 MUSAN 134.7 chars/min; Canary-Qwen-2.5B MUSAN 138.1 and noise SNR series (SNR10 2.41 / SNR5 4.08 / SNR-5 30.60 / 9.83); canary-180m-flash AMI 14.86, RTFx 1233 (A100) / 2041 (H100), MUSAN 91.52; Parakeet v2 AMI 11.16, SNR0 25.43 (OAL avg 11.88, -96.28%), mu-law 11.98 (avg 6.32 vs 6.05, -4.10%), >=2 GB RAM; Parakeet v3 clean avg 6.34 / AMI 11.31, SNR0 AMI 24.44 / avg 11.66; Parakeet v3 24 min (full attention, A100 80GB) / 3 h (local attention)",
+   "result": "confirmed",
+   "evidence_url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3/raw/main/README.md ; https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2/raw/main/README.md ; https://huggingface.co/nvidia/canary-1b-v2/raw/main/README.md ; https://huggingface.co/nvidia/canary-qwen-2.5b/raw/main/README.md ; https://huggingface.co/nvidia/canary-180m-flash/raw/main/README.md"
+  },
+  {
+   "id": "V26",
+   "claim": "C30 vendor-repo .eval_results/open_asr_leaderboard.yaml mirrors: distil-large-v3.5 AMI 14.63; CrisperWhisper AMI 8.71; Granite-4.0-1B AMI 8.44; GLM-ASR-Nano mean 7.03 / AMI 16.15 / RTFx 145.28; Canary-Qwen AMI 10.19; Parakeet v3 mean 6.32 / RTFx 3332.74 / AMI 11.39; MOSS mean 5.17 / AMI 8.40 / RTFx 294.02 (hf-audio, 2026-07-25); Phonon-2.5 mean 5.70 / AMI 8.99 (self-sourced); Parakeet-Ultra mean 5.32 (8 sets incl. TED-LIUM) / AMI 9.77",
+   "result": "confirmed; each mirror is tied to the board methodology in force on its date (LibriSpeech included until 2026-11-02), so they are not comparable with 9-set relay figures - WS02 labels them 'mirror, not checked against live board'",
+   "evidence_url": "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize/raw/main/.eval_results/open_asr_leaderboard.yaml ; https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3/raw/main/.eval_results/open_asr_leaderboard.yaml ; https://huggingface.co/zai-org/GLM-ASR-Nano-2512/raw/main/.eval_results/open_asr_leaderboard.yaml"
+  },
+  {
+   "id": "V27",
+   "claim": "C31 other vendor numbers: Qwen3-ASR GigaSpeech 8.45 / 0.6B 8.88 vs Whisper 9.76, WenetSpeech net|meeting 4.97|5.88 and 5.97|6.88, ForcedAligner 11 languages <=5 min; Fun-ASR-Nano meeting 6.60 (Whisper 18.39), GLM 6.73 vs 8.21, FLEURS-en 5.96, LS-other 4.33; FireRedASR2 3.05 / 11.67, LLM 2.89 / 11.55, Qwen3 3.76 / 11.85; Dolphin small 25.2 / base 33.3; Gemma 4 E4B FLEURS 0.08, E2B 0.09, 12B 0.069*, 30 s audio limit; Parakeet Ultra 5.80 vs 6.26, FLEURS 9.55 vs 11.62, MUSAN 5.82 vs 6.72, AMI RTFx 6,688 vs 4,394 (B200, 128 in flight); Vosk small 9.85 / 10.38; distil E22 LF 13.32 / 14.19, OOD 10.25 / 11.39; BitNet AMI-IHM 21.36 (7B 17.42, Parakeet v2 21.92, Whisper 27.07), EPYC 7V13; SenseVoice 70 ms per 10 s, 15x Whisper-Large; Granite 5.0 2B LiteRT 2.8 GB, ~2 min segments, 2000 keywords; Kyutai 0.5 s / 2.5 s delays, H100 400 streams, iPhone 16 Pro",
+   "result": "all confirmed against the cited cards/pages (see N-15 for the BitNet RTF range wording)",
+   "evidence_url": "https://huggingface.co/Qwen/Qwen3-ASR-1.7B/raw/main/README.md ; https://huggingface.co/FunAudioLLM/Fun-ASR-Nano-2512/raw/main/README.md ; https://huggingface.co/FireRedTeam/FireRedASR2-AED/raw/main/README.md ; https://huggingface.co/DataoceanAI/dolphin-small/raw/main/README.md ; https://huggingface.co/google/gemma-4-E4B-it/raw/main/README.md ; https://huggingface.co/moondream/parakeet-ultra/raw/main/README.md ; https://alphacephei.com/vosk/models ; https://huggingface.co/distil-whisper/distil-large-v3.5/raw/main/README.md ; https://arxiv.org/html/2607.21075v2 ; https://huggingface.co/FunAudioLLM/SenseVoiceSmall/raw/main/README.md ; https://huggingface.co/ibm-granite/granite-speech-5.0-2b/raw/main/README.md ; https://raw.githubusercontent.com/kyutai-labs/delayed-streams-modeling/main/README.md"
+  },
+  {
+   "id": "V28",
+   "claim": "C33 Hub sizes/params (HF API, blobs + safetensors): Cohere 2.0 4.295 GB / 2.147B; Nano 912 MB / 456M; Parakeet v3 2.508 GB, q8 714 MB, 627M; Nemotron 30B 67.5 GB / 33.7B (created 2026-10-07); MOSS 1.833 GB / 908M; Granite TurboCTC 949 MB; Nemotron 3.5 ASR streaming 2.552 GB / q8 742 MB; Whisper turbo 1.62 GB / 809M; Qwen3-1.7B 4.70 GB / 2.35B; Qwen3-0.6B 1.88 GB / 938M; VibeVoice-ASR 17.35 GB / 8.67B; Voxtral Small 48.5 GB per weight set (repo 97 GB = 2 copies); Voxtral RT 8.86 GB per weight set; Omni LLM 7B v2 31.2 GB fp32; BitNet GGUFs 993 + 703 MB; Kyutai 1B 2.363 GB, 2.6B 5.619 GB; ReazonSpeech int8 encoder 154.7 MB; ishiki 13.31B / 26.6 GB; parakeet-redux ~178-179 MB; Phonon-2.5 319 MB / Phonon-2 164 MB; Cohere GGUF BF16 4343.3 / Q8_0 2352.4 / Q4_K_M 1404.7 MB; Nano GGUF 941.9 / 527.8 / 334.7 MB; Granite 2B GGUF Q4_K_M 1139.2 MB",
+   "result": "all confirmed (see N-12 for companion files omitted from the Nemotron and Granite 2B GGUF minima)",
+   "evidence_url": "https://huggingface.co/api/models/CohereLabs/cohere-transcribe-2.0 ; https://huggingface.co/api/models/handy-computer/cohere-transcribe-2.0-nano-gguf ; https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B"
+  },
+  {
+   "id": "V29",
+   "claim": "Random spot-check of 25 CSV rows (seed 1213, drawn from all 170): B-002 Whisper-v3 RTFx 146; B-019 Parakeet v3 ML 4.81; B-025 NSS AMI 14.71; B-031 Canary-1B-v2 7.15; B-042 canary-180m MUSAN 91.52; B-045 Nemotron LF 10.98; B-046 Nemotron ML 4.62; B-055 Qwen3 5.76; B-059 Qwen3 GigaSpeech 8.45; B-070 Cohere SwitchLingua 7.05; B-081 ishiki RTFx 281; B-091 Cohere-03 AMI-cl 7.02; B-092 Cohere-03 Conv 13.42; B-096 Voxtral Small Conv 15.46; B-111 Parakeet-Ultra AMI-cl 8.42; B-130 Granite-4.0-1B 5.52; B-131 Granite-4.0-1B AMI 8.44; B-135 VibeVoice AMI-IHM cpWER 20.41; B-146 Moonshine-medium AMI 10.68; B-157 GigaAM-v4 Russian 5.99; B-162 Omni LLM 7B v2 ML 4.39; B-164 TheStage LF 10.68; B-168 Parakeet-Ultra FLEURS 9.55; B-169 Parakeet-Ultra 5.80; B-170 Parakeet-Ultra AMI RTFx 6,688",
+   "result": "25/25 values present at the cited source with matching dataset/metric; source_id supports each row. Beyond the sample, all 170 rows were traced (56 relay rows and 29 OAL-paper rows programmatically, 85 others by hand); only the rows named in findings N-02, N-04, N-07, N-08, N-16 and N-17 carry issues",
+   "evidence_url": "https://arxiv.org/html/2510.06961v4 ; https://huggingface.co/CohereLabs/cohere-transcribe-2.0/raw/e317dfd3fbb332e2478a9d8f6672a5a73731ce6b/README.md"
+  },
+  {
+   "id": "V30",
+   "claim": "C34 model-record numeric limits: Nemotron 30B 1 h recordings / 65,536-token context / 30 s internal encoder chunks (not a limit) / ~4.3B active; RTX 5090 NVFP4 with GGML native Windows; MOSS 90 min single pass, MLC-SLM challenge 14 languages (2026-07-14), released 2026-07-09 (repo created 2026-05-19); Qwen3-ForcedAligner 11 languages, <=5 min",
+   "result": "confirmed",
+   "evidence_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/raw/main/README.md ; https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize/raw/main/README.md ; https://huggingface.co/Qwen/Qwen3-ASR-1.7B/raw/main/README.md"
+  },
+  {
+   "id": "V31",
+   "claim": "C15b Nemotron 30B vendor comparisons: long-form 10.98 vs Parakeet v3 13.37; multilingual 4.62 vs Qwen3-ASR-1.7B 6.49; H100 RTFx MTP2 410 / MTP8 270 / DFlash2 K=7 340 ('rough estimates'); results captured 2026-10-12 (B-045, B-046, B-050)",
+   "result": "confirmed; WS02 correctly flags 13.37 vs OAL-paper 10.7 for Parakeet v3 as a board-version difference",
+   "evidence_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/raw/main/README.md"
+  },
+  {
+   "id": "V32",
+   "claim": "Programmatic cross-checks: 56/56 relay rows B-074..B-129 (values, 7-public-set notes, RTFx) vs Cohere card English table; 29/29 OAL-paper rows (S-WS02-001) vs arXiv 2510.06961v4 Tables 3/4/5",
+   "result": "all match exactly (parser restricted to the English table starting '| Model | Avg (9) |' to avoid the multilingual table with the same model names)",
+   "evidence_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0/raw/e317dfd3fbb332e2478a9d8f6672a5a73731ce6b/README.md ; https://arxiv.org/html/2510.06961v4"
+  }
+ ],
+ "findings": [
+  {
+   "finding_id": "WS02-N-04",
+   "severity": "important",
+   "location": "benchmarks CSV B-WS02-051 (metric latency_final_ms = 27) and B-WS02-147 (metric latency_final_ms = 70)",
+   "claim": "Nemotron Speech Streaming final latency 27 ms; SenseVoice Small final latency 70 ms",
+   "issue_type": "misleading-comparison",
+   "verdict": "corrected",
+   "evidence": "NeMo-Speech.cpp BENCHMARK.md defines the 27 ms as 'Compute per chunk is the time to process one chunk' (160 ms chunks, i7-11700K 8 threads, 100-utterance LibriSpeech subset); it is not time-to-final, which must include the 160 ms chunk plus right context. The SenseVoice card's '70ms to process 10 seconds of audio' is an offline processing time for a whole clip (an RTF of ~0.007, hardware not stated), not a streaming latency. Storing both under latency_final_ms lets a merged real-time leaderboard compare them with end-to-end API latencies.",
+   "evidence_url": "https://raw.githubusercontent.com/NVIDIA/NeMo-Speech.cpp/main/BENCHMARK.md ; https://huggingface.co/FunAudioLLM/SenseVoiceSmall/raw/main/README.md",
+   "proposed_correction": "Re-code B-051 as metric 'compute_ms_per_chunk' (or RTFx 5.6 / 6x real time, hardware Intel Core i7-11700K 8 threads) and B-147 as 'processing_time_ms_per_10s_audio' (or RTFx ~143, hardware unknown); keep latency_* metrics for end-to-end figures only."
+  },
+  {
+   "finding_id": "WS02-N-05",
+   "severity": "minor",
+   "location": "headline 3.1 #1 ('Both Cohere models are 9 days old'); models.json release_date 2026-12-04 for coherelabs/cohere-transcribe-2.0 and -nano; §3.2 'Released 2026-12-04'",
+   "claim": "Cohere Transcribe 2.0 family released 2026-12-04 (9 days old on 2026-12-13)",
+   "issue_type": "incorrect",
+   "verdict": "corrected",
+   "evidence": "2026-12-04 is the Hub repo creation time. Cohere's technical report page is dated 'Dec 07, 2026' and opens 'We release the Cohere Transcribe 2.0 family'; the card commit on 2026-12-07 is 'finalize release links'; OAL added the models on 2026-12-07. The public release therefore looks like 2026-12-07 (6 days before the audit date). WS02 applied the same reasoning to MOSS (repo created before public release) but not here.",
+   "evidence_url": "https://cohere.com/research/papers/cohere-transcribe-2-0-robust-speech-recognition-with-timestamps-2026-12-07 ; https://huggingface.co/api/models/CohereLabs/cohere-transcribe-2.0/commits/main",
+   "proposed_correction": "Use release_date 2026-12-07 (repo created 2026-12-04) and change '9 days old' to 'about a week old (public release 2026-12-07)'."
+  },
+  {
+   "finding_id": "WS02-N-06",
+   "severity": "minor",
+   "location": "benchmarks CSV B-WS02-051 hardware 'CPU (model unspecified)'; S-WS02-021 notes; §3.4",
+   "claim": "NeMo-Speech.cpp CPU figure (27 ms/chunk, 6x RT) has an unspecified CPU",
+   "issue_type": "missing-source",
+   "verdict": "corrected",
+   "evidence": "BENCHMARK.md (linked from the README) states: Intel Core i7-11700K, 8 threads, 100-utterance LibriSpeech test-clean subset (13.3 min); 27.0 ms avg / 28.9 ms p99 per 160 ms chunk, 5.6x RTFX, WER 3.00%. RTX 4090 figure: 2.3 ms avg / 2.8 ms p99, 66.6x.",
+   "evidence_url": "https://raw.githubusercontent.com/NVIDIA/NeMo-Speech.cpp/main/BENCHMARK.md",
+   "proposed_correction": "Fill hardware = Intel Core i7-11700K (8 threads, AVX-512 desktop CPU), dataset = LibriSpeech test-clean 100-utterance subset; note 5.6x measured (6x rounded)."
+  },
+  {
+   "finding_id": "WS02-N-07",
+   "severity": "minor",
+   "location": "benchmarks CSV B-WS02-029 (model_id openai/whisper-large-v3, model_revision 'large-v2 proxy', vram_gb 4.525)",
+   "claim": "Whisper large-v3 faster-whisper fp16 VRAM 4.525 GB",
+   "issue_type": "misleading-comparison",
+   "verdict": "confirmed-with-caveat",
+   "evidence": "faster-whisper README table is explicitly 'Large-v2 model on GPU' (RTX 3070 Ti 8GB, CUDA 12.4): fp16 1m03s / 4525 MB, int8 59 s / 2926 MB, batch 8 fp16 17 s / 6090 MB. The value is correct for large-v2 but is filed under the large-v3 record.",
+   "evidence_url": "https://raw.githubusercontent.com/SYSTRAN/faster-whisper/master/README.md",
+   "proposed_correction": "Either attach the row to an openai/whisper-large-v2 proxy id or keep it but flag in a dedicated column that it is a different checkpoint (large-v3 uses 128 mel bins; memory similar but not measured)."
+  },
+  {
+   "finding_id": "WS02-N-08",
+   "severity": "minor",
+   "location": "benchmarks CSV B-WS02-139 and B-WS02-140 (metric cpWER, unit '% (cpCER)')",
+   "claim": "MOSS AliMeeting cpWER 22.17 / AISHELL-4 cpWER 15.83",
+   "issue_type": "other",
+   "verdict": "corrected",
+   "evidence": "The MOSS card table reports CER, cpCER and Delta-cp; the values 22.17 / 15.83 are cpCER (character-level, Mandarin). Putting them under metric 'cpWER' will mix them with English cpWER rows (e.g. Nemotron AMI 17.34) when the CSVs are merged.",
+   "evidence_url": "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize/raw/main/README.md",
+   "proposed_correction": "Set metric = cpCER, unit = %."
+  },
+  {
+   "finding_id": "WS02-N-09",
+   "severity": "minor",
+   "location": "§3.1 #2, §3.6 A, sources S-WS02-001 tier A",
+   "claim": "OAL paper numbers for NVIDIA models are Tier A (independent, third-party run)",
+   "issue_type": "wrong-tier",
+   "verdict": "confirmed-with-caveat",
+   "evidence": "The paper's author list (arXiv API) includes NVIDIA NeMo researchers (Koluguri, Zelasko, Majumdar) alongside Hugging Face authors. Code and data are open and the board re-runs scripts, so Tier A is defensible, but for Parakeet/Canary/Nemotron it is not a fully third-party evaluation.",
+   "evidence_url": "https://export.arxiv.org/api/query?id_list=2510.06961",
+   "proposed_correction": "Keep Tier A but add a caveat that the leaderboard paper is co-authored by NVIDIA staff, relevant when Parakeet v3's 6.32 is used as the 'only Tier A' argument for shortlist #1."
+  },
+  {
+   "finding_id": "WS02-N-01",
+   "severity": "important",
+   "location": "WS02-local-asr-models.md §3.1 headline #1 table; §3.6 B table; §3.8 #3 rationale; benchmarks CSV (no rows); discovery log (no row)",
+   "claim": "Relayed OAL v1.18.0 9-set ranking: Cohere 2.0 4.97, Cohere Nano 5.77, Nemotron 3.5 Transcribe 30B 6.13, Qwen3-ASR-1.7B 6.15, Parakeet v3 6.95, Whisper large-v3 8.24 (presented as 'the open frontier')",
+   "issue_type": "misleading-comparison",
+   "verdict": "corrected",
+   "evidence": "The same source table (Cohere card, group 'Open models, 1B parameters and above') contains 'Musci-ASR' at Avg(9) 5.70 / Avg(7) 5.15 / AMI 6.53 / E22 5.83 / Giga 6.41 / SPGI 1.86 / Conv 12.32 / RTFx 775, i.e. above Nano (5.77), Nemotron 30B (6.13) and Qwen3-ASR-1.7B (6.15). Identity check: those AMI/E22/Giga/SPGI values equal the hf-audio-sourced .eval_results yaml (dated 2026-10-30) of Musci-research/Musci-ASR-qwen-1019-hf (mean 4.36 on the then 7-set incl. LibriSpeech, AMI 6.53, E22 5.83, Giga 6.41, SPGI 1.86). Hub: Apache-2.0, 2,038,052,480 params, created 2026-10-27; README: 'GRPO fine-tune of Qwen3-ASR', 'fine-tuned from Qwen3-ASR-1.7B-HF on an internal mixture built from the public Open ASR Leaderboard training datasets'. OAL changelog v1.15.1 (2026-11-10): 'Add reson8/rumble-2 and Musci-research/Musci-ASR-qwen-1019-hf'. A gated Banafo/KrokoMusci repo bundles the identical model.safetensors (4,076,193,080 bytes, sha256 prefix 6374937accfc8f47) with a Kroko Zipformer and was added in v1.18.0 (2026-12-04). WS02 never mentions either model. TheStage thewhisper-large-v3-turbo (5.65, '<1B' group) also outranks Nano in the same table but appears only in §3.6 C. The headline ranking therefore omits two open models that beat three of the six listed.",
+   "evidence_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0/raw/e317dfd3fbb332e2478a9d8f6672a5a73731ce6b/README.md ; https://huggingface.co/Musci-research/Musci-ASR-qwen-1019-hf/raw/main/.eval_results/open_asr_leaderboard.yaml ; https://huggingface.co/Musci-research/Musci-ASR-qwen-1019-hf/raw/main/README.md ; https://huggingface.co/api/models/Musci-research/Musci-ASR-qwen-1019-hf ; https://huggingface.co/api/models/Banafo/KrokoMusci ; https://huggingface.co/spaces/hf-audio/open_asr_leaderboard/raw/main/init.py",
+   "proposed_correction": "State that the headline table is a subset; add Musci-ASR-qwen-1019-hf (relay 5.70 / AMI-Cleaned 6.53 / Conv 12.32 / RTFx 775, Tier C relay) and TheStage (5.65) rows to §3.1 and §3.6 B and the benchmarks CSV; add a Musci-ASR model record or discovery-log row (English-focused Qwen3-ASR-1.7B GRPO fine-tune trained on OAL training sets - contamination caveat; note the KrokoMusci bundle) and re-check whether it changes shortlist slot #4. Note Nano ranks 5th of the open models in that table (behind Cohere 2.0, ishiki, TheStage, Musci); 'best accuracy per byte' for Nano still holds."
+  },
+  {
+   "finding_id": "WS02-N-02",
+   "severity": "important",
+   "location": "§3.1 #1 and §3.6 B captions; benchmarks CSV B-074..077 and B-102..105 (evaluator 'Open ASR Leaderboard v1.18.0', eval_date 2026-12-04); §1 sources bullet",
+   "claim": "Cohere Transcribe 2.0 / Nano 9-set 4.97 / 5.77 etc. are OAL v1.18.0 (4 Dec 2026) published leaderboard values",
+   "issue_type": "incorrect",
+   "verdict": "corrected",
+   "evidence": "OAL Space changelog: v1.18.0 (04-12-2026) = 'Add Urdu and Vietnamese multilingual benchmarks. Add KrokoMusci to English short-form.'; v1.18.1 (07-12-2026) = 'Add Cohere Transcribe 2.0 and Cohere Transcribe 2.0 Nano to English short-form, multilingual, and long-form.' The Cohere card already showed 4.97 / 5.77 in its 2026-12-04 commit d076b09d, before the board listed the models. The card says competitor values are from v1.18.0, so Cohere's own rows cannot be v1.18.0 board values. They were pre-listing figures; the board added the models three days later. The live board row could not be checked: *.hf.space is blocked from this environment and hf-audio/open-asr-leaderboard-results returns 401.",
+   "evidence_url": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard/raw/main/init.py ; https://huggingface.co/api/models/CohereLabs/cohere-transcribe-2.0/commits/main ; https://huggingface.co/CohereLabs/cohere-transcribe-2.0/raw/d076b09d8752ad0773161a63d879195acda18c6d/README.md",
+   "proposed_correction": "Relabel the Cohere 2.0 and Nano rows as 'vendor-reported in card (board listing added v1.18.1, 2026-12-07; live value not verified)', eval_date 2026-12-04 (card) / 2026-12-07 (board). Keep the competitor rows as v1.18.0 relay. Ask WS03 to read the live v1.19.0 row for both models before 4.97 is used as the #1 figure."
+  },
+  {
+   "finding_id": "WS02-N-03",
+   "severity": "important",
+   "location": "WS02-models.json nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b max_speakers=4 and diarization_notes; §3.1 #3 ('≤4 speaker tags in the prompt'); §3.7 table row; §3.8 #5 ('≤4 speakers')",
+   "claim": "Nemotron 3.5 Transcribe 30B speaker-attributed transcription is limited to <=4 speakers",
+   "issue_type": "unsupported",
+   "verdict": "refuted",
+   "evidence": "The card's 4-tag prompt (<spk:0>..<spk:3>) is only the example 'who said what' prompt. The card's own multi-speaker evaluation prompt (used for the cpWER table incl. NOTSOFAR-1) is open-ended: 'Start every speaker turn with a speaker tag such as <spk:0>, <spk:1>, <spk:2>, etc.'; the AliMeeting/AISHELL-4 prompt says 'assigning a different N to every speaker'. Training includes 'conversations of up to eight speakers'. The speaker encoder is the ~99M Nemotron-3-Diarization model, whose card says it 'handles up to eight speakers'. No 4-speaker maximum is documented.",
+   "evidence_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/raw/main/README.md ; https://huggingface.co/nvidia/Nemotron-3-Diarization/raw/main/README.md",
+   "proposed_correction": "Set max_speakers to null (or 8 with the note 'speaker encoder supports up to 8; no documented cap for the 30B model'). Reword §3.1/§3.7/§3.8: 'example prompt uses 4 tags; evaluated on meetings with open-ended tags; speaker encoder handles up to 8'."
+  },
+  {
+   "finding_id": "WS02-N-10",
+   "severity": "important",
+   "location": "§3.2 table row kyutai/stt-2.6b-en ('no WER found'); §3.3 Kyutai row ('No WER published'); §3.8 runners-up ('kyutai/stt-1b-en_fr: iPhone-tested streaming, but no WER'); benchmarks CSV (no Kyutai rows)",
+   "claim": "No WER has been published for the Kyutai STT models",
+   "issue_type": "missing-source",
+   "verdict": "refuted",
+   "evidence": "The DSM README that WS02 cites (S-WS02-049) links Kyutai's preprint arXiv 2509.08753v2 (2025-09-29). Its Table 1 reports DSM-ASR, which uses a 2.6B backbone, is trained for English only and has a default fixed 2.5 s delay, on the OAL short-form sets. The paper says it used the official OAL evaluation codebase with the Whisper normaliser. Results: Avg 6.4, AMI 12.2, Earnings22 11.0, GigaSpeech 9.8, LS-clean 1.7, LS-other 4.3, SPGI 2.0, TED-LIUM 3.4, VoxPopuli 6.8. Table 2 (long-form): Avg 7.9, TED-LIUM 2.9, Meanwhile 5.7, Rev16 12.3, Earnings21 10.6. Fig. 4 shows 400 simultaneous real-time sequences on one H100. The paper does not name the Hub repo. The match to kyutai/stt-2.6b-en (2.6B, English-only, 2.5 s delay, same 2.5M-hour pretraining) is inferred from the card. The OAL paper also lists 'Kyutai (1)' among board organisations. The Hub cards for both Kyutai models carry no WER. No figure was found for stt-1b-en_fr: the kyutai.org/stt page is JS-rendered and could not be read, so that part is unverifiable.",
+   "evidence_url": "https://arxiv.org/html/2509.08753v2 ; https://export.arxiv.org/api/query?id_list=2509.08753 ; https://huggingface.co/kyutai/stt-2.6b-en/raw/main/README.md ; https://raw.githubusercontent.com/kyutai-labs/delayed-streams-modeling/main/README.md ; https://arxiv.org/html/2510.06961v4",
+   "proposed_correction": "Add benchmark rows for kyutai/stt-2.6b-en: OAL 8-set (old methodology, incl. LibriSpeech and TED-LIUM) WER 6.4 and AMI 12.2 at a 2.5 s delay, plus long-form avg 7.9. Use Tier C (vendor-authored preprint) and the caveat 'DSM-ASR = stt-2.6b-en inferred from matching config'. Replace 'no WER found' accordingly. Keep 'no WER found' only for stt-1b-en_fr. This is unlikely to change the shortlist: AMI 12.2 at a 2.5 s delay is not better than the shortlisted streaming options."
+  },
+  {
+   "finding_id": "WS02-N-11",
+   "severity": "important",
+   "location": "WS02-models.json nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b weaknesses ('Server/workstation only (H100 80GB reference; RTX 5090 with NVFP4)') and vram_gb 80; §3.2 device column 'S (D: RTX 5090 NVFP4)'; §3.4 consumer-GPU row; §3.8 #5 'Doc (RTX 5090 / PRO 6000 NVFP4 GGUF)'",
+   "claim": "Nemotron 3.5 Transcribe 30B needs server/workstation hardware; the only consumer path is an RTX 5090 with the NVFP4 GGUF",
+   "issue_type": "platform",
+   "verdict": "corrected",
+   "evidence": "The GGUF repo that WS02 itself cites (rev cbd72f20b96f) says: 'NVFP4: NVIDIA Blackwell GPUs with 32 GB of memory or more. IQ4_NL: other NVIDIA GPUs with 24 GB or more, or the CPU'. Its hardware table lists RTX 3090 and RTX 4090 (24 GB, 'IQ4_NL, with the guide's 24 GB settings', Linux and Windows) plus RTX Spark and DGX Spark (64/128 GB unified), RTX 5090 (32 GB, NVFP4), Jetson Thor and RTX PRO 6000. Runtime: NeMo-Speech.cpp, with the IQ4_NL decoder also running on the CPU. The 80 GB figure is the BF16 vLLM reference (1x H100), not a minimum.",
+   "evidence_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-GGUF/raw/main/README.md ; https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-GGUF",
+   "proposed_correction": "Device class: S, plus D for 24 GB+ consumer NVIDIA GPUs (IQ4_NL GGUF via NeMo-Speech.cpp; RTX 3090/4090 with the 24 GB settings) and 32 GB Blackwell (NVFP4). CPU is possible with IQ4_NL but unmeasured. Keep vram_gb 80 labelled 'BF16 reference' and add a min_vram_gb of about 24 for the GGUF path (vendor-documented, not measured)."
+  },
+  {
+   "finding_id": "WS02-N-12",
+   "severity": "minor",
+   "location": "§3.2 table: nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b size 'IQ4_NL GGUF 20.4 GB' and ibm-granite/granite-speech-5.0-2b size 'GGUF Q2_K 769 MB'",
+   "claim": "Smallest runnable artefacts: Nemotron 30B IQ4_NL GGUF 20.4 GB; Granite Speech 5.0 2B GGUF Q2_K 769 MB",
+   "issue_type": "incorrect",
+   "verdict": "corrected",
+   "evidence": "Nemotron GGUF: the README says 'model is two files: a language-model decoder (one per quantization) and the encoder file both share'. Encoder-F16 1,670.4 MB is marked '(required)', so IQ4_NL 20,352.8 MB plus the encoder is about 22.0 GB (NVFP4 22,765.1 MB plus the encoder is about 24.4 GB). Granite 2B GGUF: every usage example passes '--mmproj mmproj-model-f16.gguf' (1,159.4 MB, the audio projector), so Q2_K 769.1 MB plus mmproj is about 1.93 GB. The listed figures are decoder-only file sizes.",
+   "evidence_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B-GGUF/raw/main/README.md ; https://huggingface.co/ibm-granite/granite-speech-5.0-2b-GGUF/raw/main/README.md ; https://huggingface.co/api/models/ibm-granite/granite-speech-5.0-2b-GGUF",
+   "proposed_correction": "Report total runnable download: Nemotron IQ4_NL about 22.0 GB (20.35 + 1.67 GB encoder); Granite 2B Q2_K about 1.93 GB (0.77 + 1.16 GB mmproj); Q4_K_M about 2.30 GB."
+  },
+  {
+   "finding_id": "WS02-N-13",
+   "severity": "minor",
+   "location": "§3.2 row mistralai/voxtral-small-24b-2507 ('best multilingual in paper'); §3.4 Voxtral Small row ('Best Tier A multilingual result in the OAL paper (3.70)'); §3.8 runners-up ('best multilingual Tier A result')",
+   "claim": "Voxtral Small 24B (3.70) is the best multilingual result in the OAL paper",
+   "issue_type": "misleading-comparison",
+   "verdict": "corrected",
+   "evidence": "OAL paper v4 Table 4 (multilingual de/fr/it/es/pt): ElevenLabs Scribe v2 2.67 and AssemblyAI Universal 3 Pro 3.23 (closed) rank above Mistral Voxtral Small 24B at 3.70 (open), followed by Cohere Labs Transcribe at 3.83. The paper says: 'Closed-source models achieve the best results on the multilingual datasets'. Voxtral is the best open-weight result. CSV B-064 notes already say this correctly.",
+   "evidence_url": "https://arxiv.org/html/2510.06961v4",
+   "proposed_correction": "Change to 'best open-weight multilingual result in the OAL paper (3.70; closed APIs Scribe v2 2.67 and AssemblyAI U3 Pro 3.23 are lower)'."
+  },
+  {
+   "finding_id": "WS02-N-14",
+   "severity": "minor",
+   "location": "§4 contradiction #4 ('AMI original split (~10–15% WER) vs AMI-Cleaned (~6–9%)'); benchmarks CSV B-044 notes ('original-split AMI numbers (~10-15%)')",
+   "claim": "AMI-Cleaned WERs are ~6–9% and original-split AMI WERs ~10–15%",
+   "issue_type": "other",
+   "verdict": "corrected",
+   "evidence": "WS02's own CSV has AMI-Cleaned rows from 6.11 (ishiki) to 13.63 (Whisper large-v3 relay, B-099) and 13.66 (B-159); Voxtral Small has 13.25 (B-095) and Nemotron 3.5 ASR Streaming 12.19 (B-158). Original-split rows include 8.44 (Granite-4.0-1B, B-131), 8.71 (CrisperWhisper, B-013), 18.29 (B-026) and 19.03 (Moonshine tiny). The two ranges overlap, so the magnitude of a WER cannot identify the split.",
+   "evidence_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0/raw/e317dfd3fbb332e2478a9d8f6672a5a73731ce6b/README.md ; https://arxiv.org/html/2510.06961v4",
+   "proposed_correction": "Replace the ranges with: 'top open models score about 6–9% on AMI-Cleaned vs about 10–12% on the original split; weaker models reach 13%+ on Cleaned. The split must be read from the source, not inferred from the value'."
+  },
+  {
+   "finding_id": "WS02-N-15",
+   "severity": "minor",
+   "location": "§3.4 laptop/desktop CPU row ('VibeASR.cpp BitNet: RTF 0.41–0.77, measured on a server EPYC CPU')",
+   "claim": "VibeVoice-ASR-BitNet RTF 0.41–0.77 on CPU",
+   "issue_type": "misleading-comparison",
+   "verdict": "corrected",
+   "evidence": "Tech report Table 3 (AMD EPYC 7V13, 24C, AVX2) varies both duration and thread count. 0.41 is 40 s audio with 8 threads; 0.77 is 20 s audio with 3 threads. At 3 threads RTF is 0.76–0.89 (5–40 s); at 8 threads 0.41–0.54; at 2 threads 1.05–1.22 (not real-time); at 1 thread 1.96–2.11. The quoted range mixes the 8-thread best case with a 3-thread mid case.",
+   "evidence_url": "https://arxiv.org/html/2607.21075v2 ; https://huggingface.co/microsoft/VibeVoice-ASR-BitNet",
+   "proposed_correction": "State 'RTF 0.76–0.89 at 3 threads, 0.41–0.54 at 8 threads (5–40 s clips, EPYC 7V13 server); not real-time below 3 threads'."
+  },
+  {
+   "finding_id": "WS02-N-16",
+   "severity": "minor",
+   "location": "benchmarks CSV B-082..085 (model_id nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b, relay 6.13 / 7.78 / 13.01 / RTFx 473)",
+   "claim": "Relay row 'Nemotron-3.5-Transcribe-30B' is the BF16 checkpoint nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+   "issue_type": "other",
+   "verdict": "unverifiable",
+   "evidence": "OAL lists two variants. The BF16 checkpoint was added in v1.13.1 (2026-10-28). The -FP8 variant was added in v1.16.1 (2026-11-18); its English results were updated in v1.16.2 (2026-11-20, '64 clients / 64 slots, MTP8') and its multilingual results in v1.16.3 (2026-11-25). The relay table row is just 'Nemotron-3.5-Transcribe-30B'. Its RTFx is the 'fastest published configuration'. Its per-set values differ slightly from NVIDIA's card (AMI 7.78 vs 7.81, E22 5.25 vs 5.29, URGENT24 10.94 vs 11.00, Monsoon 3.63 vs 3.65, VoxPopuli 1.89 vs 1.84). That is consistent with a different variant or a rerun. The live board could not be read (hf.space blocked, results dataset 401).",
+   "evidence_url": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard/raw/main/init.py ; https://huggingface.co/CohereLabs/cohere-transcribe-2.0/raw/e317dfd3fbb332e2478a9d8f6672a5a73731ce6b/README.md ; https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/raw/main/README.md",
+   "proposed_correction": "Add the note 'relay does not state the variant (BF16 or FP8/MTP8)'. Ask WS03 to read both live rows and attach the values to the matching checkpoint."
+  },
+  {
+   "finding_id": "WS02-N-17",
+   "severity": "minor",
+   "location": "benchmarks CSV B-052 (RTFx 36, 'Same figure given for v2/v3') and B-053 (RTFx 1.0, condition 'ONNX Runtime CPU', hardware 'ARM Cortex-A53 CPU')",
+   "claim": "onnx-asr Parakeet v3 CPU RTFx 36 (9800X3D) and 1.0 (Cortex-A53)",
+   "issue_type": "other",
+   "verdict": "confirmed-with-caveat",
+   "evidence": "The cited README table rounds v2 and v3 into one row ('NeMo Parakeet v2/v3 | 36 | 1.0 | 57 | 320'). The linked benchmark page separates them. TDT 0.6B V3: x64 fp32 35.4, x64 int8 31.4, Arm int8 1.0, CUDA RTX 5070 Ti 91.4, T4 57.5, TensorRT RTX 290.8 (fp16 318.5). V2: 36.8 / 30.5 / 1.1. The Arm figure is int8 on an Orange Pi Zero 3. The values are supported, but 36 is not the v3 figure and the precision is missing.",
+   "evidence_url": "https://github.com/istupakov/onnx-asr ; https://istupakov.github.io/onnx-asr/benchmarks/",
+   "proposed_correction": "B-052: value 35.4 (fp32 x64; int8 31.4), source = benchmark page. B-053: condition 'ONNX Runtime CPU, int8', hardware 'Orange Pi Zero 3 (Cortex-A53)'."
+  }
+ ]
+}

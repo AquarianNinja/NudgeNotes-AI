@@ -1,0 +1,14 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+assemblyai-batch-earnings22-wer,google/gemini-3.5-transcribe,True,5.1,5.1,10.0,10.0,1,B-WS03-4221,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4221
+assemblyai-batch-earnings22-wer,assemblyai/assemblyai-stt-3-7,True,5.6,5.1,9.1071,9.1667,1,B-WS03-3988,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3988
+assemblyai-batch-earnings22-wer,assemblyai/universal-3-5-pro,True,6.5,5.1,7.8462,8.3333,1,B-WS03-4024,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4024
+assemblyai-batch-earnings22-wer,elevenlabs/scribe_v2,True,7.1,5.1,7.1831,7.5,1,B-WS03-4006,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4006
+assemblyai-batch-earnings22-wer,amazon/transcribe,True,9.6,5.1,5.3125,6.6667,1,B-WS03-4042,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4042
+assemblyai-batch-earnings22-wer,coherelabs/cohere-transcribe-03-2026,True,9.8,5.1,5.2041,5.8333,1,B-WS03-4150,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4150
+assemblyai-batch-earnings22-wer,openai/gpt-4o-transcribe,True,10.1,5.1,5.0495,5.0,1,B-WS03-4186,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4186
+assemblyai-batch-earnings22-wer,mistralai/voxtral-mini-2602,True,10.3,5.1,4.9515,4.1667,1,B-WS03-4114,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4114
+assemblyai-batch-earnings22-wer,soniox/stt-async-v5,True,10.4,5.1,4.9038,3.3333,1,B-WS03-4060,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4060
+assemblyai-batch-earnings22-wer,speechmatics/enhanced,True,10.7,5.1,4.7664,2.5,1,B-WS03-4203,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4203
+assemblyai-batch-earnings22-wer,gladia/solaria-1,True,10.9,5.1,4.6789,1.6667,1,B-WS03-4168,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4168
+assemblyai-batch-earnings22-wer,microsoft/azure-transcribe,True,11.7,5.1,4.359,0.8333,1,B-WS03-4096,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4096
+assemblyai-batch-earnings22-wer,nvidia/parakeet-tdt-0.6b-v3,True,11.9,5.1,4.2857,0.0,1,B-WS03-4078,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4078

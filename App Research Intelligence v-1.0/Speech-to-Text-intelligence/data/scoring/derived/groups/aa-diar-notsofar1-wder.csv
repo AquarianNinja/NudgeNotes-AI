@@ -1,0 +1,24 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+aa-diar-notsofar1-wder,nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b,True,16.738,16.738,10.0,10.0,1,B-WS03-1574,"batch API with diarization on, English, no prompt, speaker count not given",B,B-WS03-1574
+aa-diar-notsofar1-wder,microsoft/mai-transcribe-2.5,True,21.493,16.738,7.7877,9.5455,1,B-WS03-1575,"batch API with diarization on, English, no prompt, speaker count not given",B,B-WS03-1575
+aa-diar-notsofar1-wder,assemblyai/assemblyai-stt-3-7,True,22.17,16.738,7.5498,9.0909,1,B-WS03-1576,"batch API with diarization on, English, no prompt, speaker count not given",B,B-WS03-1576
+aa-diar-notsofar1-wder,microsoft/mai-transcribe-2,True,23.055,16.738,7.26,8.6364,1,B-WS03-1577,"batch API with diarization on, English, no prompt, speaker count not given",B,B-WS03-1577
+aa-diar-notsofar1-wder,assemblyai/universal-3-5-pro,True,23.608,16.738,7.09,8.1818,1,B-WS03-1578,"batch API with diarization on, English, no prompt, speaker count not given",B,B-WS03-1578
+aa-diar-notsofar1-wder,meta/muse-voice-transcribe-1.0,True,23.801,16.738,7.0325,7.7273,1,B-WS03-1579,"batch API with diarization on, English, no prompt, speaker count not given",B,B-WS03-1579
+aa-diar-notsofar1-wder,mistralai/voxtral-small-transcribe-3-0,True,24.589,16.738,6.8071,7.2727,1,B-WS03-1580,"batch API with diarization on, English, no prompt, speaker count not given",B,B-WS03-1580
+aa-diar-notsofar1-wder,assemblyai/universal-2,True,25.902,16.738,6.462,6.8182,1,B-WS03-1581,"batch API with diarization on, English, no prompt, speaker count not given",B,B-WS03-1581
+aa-diar-notsofar1-wder,alibaba/fun-asr,True,27.008,16.738,6.1974,6.3636,1,B-WS03-1582,"batch API with diarization on, English, no prompt, speaker count not given",B,B-WS03-1582
+aa-diar-notsofar1-wder,mistralai/voxtral-mini-transcribe-3-0,True,27.961,16.738,5.9862,5.9091,1,B-WS03-1583,"batch API with diarization on, English, no prompt, speaker count not given",B,B-WS03-1583
+aa-diar-notsofar1-wder,zoom/zoom-scribe-en-pro,True,28.044,16.738,5.9685,5.4545,1,B-WS03-1584,"batch API with diarization on, English, no prompt, speaker count not given",B,B-WS03-1584
+aa-diar-notsofar1-wder,smallest/pulse,True,28.459,16.738,5.8814,5.0,1,B-WS03-1585,"batch API with diarization on, English, no prompt, speaker count not given",B,B-WS03-1585
+aa-diar-notsofar1-wder,elevenlabs/scribe_v3,True,29.413,16.738,5.6907,4.5455,1,B-WS03-1587,"batch API with diarization on, English, no prompt, speaker count not given",B,B-WS03-1587
+aa-diar-notsofar1-wder,gladia/solaria-3,True,29.883,16.738,5.6012,4.0909,1,B-WS03-1588,"batch API with diarization on, English, no prompt, speaker count not given",B,B-WS03-1588
+aa-diar-notsofar1-wder,elevenlabs/scribe_v2,True,30.878,16.738,5.4207,3.6364,1,B-WS03-1589,"batch API with diarization on, English, no prompt, speaker count not given",B,B-WS03-1589
+aa-diar-notsofar1-wder,mistralai/voxtral-mini-2602,True,35.425,16.738,4.7249,3.1818,1,B-WS03-1590,"batch API with diarization on, English, no prompt, speaker count not given",B,B-WS03-1590
+aa-diar-notsofar1-wder,openai/gpt-4o-transcribe-diarize,True,37.678,16.738,4.4424,2.7273,1,B-WS03-1592,"batch API with diarization on, English, no prompt, speaker count not given",B,B-WS03-1592
+aa-diar-notsofar1-wder,speechmatics/enhanced,True,42.806,16.738,3.9102,2.2727,1,B-WS03-1593,"batch API with diarization on, English, no prompt, speaker count not given",B,B-WS03-1593
+aa-diar-notsofar1-wder,google/gemini-3.5-transcribe,True,42.82,16.738,3.9089,1.8182,1,B-WS03-1594,"batch API with diarization on, English, no prompt, speaker count not given",B,B-WS03-1594
+aa-diar-notsofar1-wder,rev/reverb,True,42.999,16.738,3.8926,1.3636,1,B-WS03-1595,"batch API with diarization on, English, no prompt, speaker count not given",B,B-WS03-1595
+aa-diar-notsofar1-wder,speechmatics/melia-1,True,48.348,16.738,3.462,0.9091,1,B-WS03-1596,"batch API with diarization on, English, no prompt, speaker count not given",B,B-WS03-1596
+aa-diar-notsofar1-wder,soniox/stt-async-v6,True,51.638,16.738,3.2414,0.4545,1,B-WS03-1597,"batch API with diarization on, English, no prompt, speaker count not given",B,B-WS03-1597
+aa-diar-notsofar1-wder,soniox/stt-async-v5,True,51.942,16.738,3.2224,0.0,1,B-WS03-1598,"batch API with diarization on, English, no prompt, speaker count not given",B,B-WS03-1598

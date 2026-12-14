@@ -1,0 +1,1053 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 996 1582" width="996" height="1582" role="img" aria-label="Cloud ASR capability matrix (catalog, documented capabilities)">
+
+<style>
+  svg { --surface:#ffffff; --ink:#191919; --ink2:#666666; --grid:#e7e7e7; --axis:#c2c2c2;
+        --s1:#257de0; --s2:#f47230; --s3:#00b894; --front:#191919; --seq0:#cce3fd; --seq1:#0e3d7e; }
+  @media (prefers-color-scheme: dark) {
+    svg { --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --grid:#303030; --axis:#474747;
+          --s1:#338ced; --s2:#e76624; --s3:#00a888; --front:#efefef; }
+  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); }
+  .t2 { fill: var(--ink2); font-size: 11px; }
+  .title { font-size: 15px; font-weight: 600; }
+  .sub { fill: var(--ink2); font-size: 11.5px; }
+  .grid { stroke: var(--grid); stroke-width: 1; }
+  .axis { stroke: var(--axis); stroke-width: 1; }
+  .lbl { font-size: 10.5px; }
+  .front { stroke: var(--front); stroke-width: 1.5; fill: none; stroke-dasharray: 4 3; opacity: .7; }
+  .ring { stroke: var(--surface); stroke-width: 2; }
+.c0{fill:#f4f4f4} .k0{fill:#191919}.c1{fill:#cce3fd} .k1{fill:#191919}.c2{fill:#84b9f3} .k2{fill:#191919}.c3{fill:#338ced} .k3{fill:#ffffff}.c4{fill:#1757ac} .k4{fill:#ffffff} .cn{fill:var(--surface)} @media (prefers-color-scheme: dark) { .c0{fill:#2a2a2a} .k0{fill:#efefef}.c1{fill:#0f4a96} .k1{fill:#efefef}.c2{fill:#1b64be} .k2{fill:#ffffff}.c3{fill:#338ced} .k3{fill:#ffffff}.c4{fill:#84b9f3} .k4{fill:#0b0b0b} }</style>
+
+<rect width="996" height="1582" fill="var(--surface)"/>
+<text x="16" y="26" class="title">Cloud ASR capability matrix (catalog, documented capabilities)</text>
+<text x="16" y="45" class="sub">Darker = stronger documented support; &#x27;?&#x27; = not verified. From official documentation (Tier C), audited.</text>
+<text x="276.0" y="76" class="t2" text-anchor="middle">Streaming</text>
+<text x="368.0" y="76" class="t2" text-anchor="middle">Batch diar.</text>
+<text x="460.0" y="76" class="t2" text-anchor="middle">Live diar.</text>
+<text x="552.0" y="76" class="t2" text-anchor="middle">Word ts</text>
+<text x="644.0" y="76" class="t2" text-anchor="middle">Keyterms</text>
+<text x="736.0" y="76" class="t2" text-anchor="middle">Code-switch</text>
+<text x="828.0" y="76" class="t2" text-anchor="middle">BYOK</text>
+<text x="920.0" y="76" class="t2" text-anchor="middle">Lifecycle</text>
+<text x="222" y="100.0" class="lbl" text-anchor="end">Alebex STT (streaming speech-to-te</text>
+<rect x="231" y="85" width="90" height="22" rx="3" class="c4"><title>Alebex STT (streaming speech-to-te · Streaming: native</title></rect>
+<text x="276.0" y="100.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="85" width="90" height="22" rx="3" class="c0"><title>Alebex STT (streaming speech-to-te · Batch diar.: no</title></rect>
+<text x="368.0" y="100.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="415" y="85" width="90" height="22" rx="3" class="c0"><title>Alebex STT (streaming speech-to-te · Live diar.: no</title></rect>
+<text x="460.0" y="100.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="507" y="85" width="90" height="22" rx="3" class="c0"><title>Alebex STT (streaming speech-to-te · Word ts: none</title></rect>
+<text x="552.0" y="100.0" class="lbl k0" text-anchor="middle">none</text>
+<rect x="599" y="85" width="90" height="22" rx="3" class="c3"><title>Alebex STT (streaming speech-to-te · Keyterms: yes</title></rect>
+<text x="644.0" y="100.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="85" width="90" height="22" rx="3" class="cn"><title>Alebex STT (streaming speech-to-te · Code-switch: ?</title></rect>
+<text x="736.0" y="100.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="85" width="90" height="22" rx="3" class="c4"><title>Alebex STT (streaming speech-to-te · BYOK: yes</title></rect>
+<text x="828.0" y="100.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="85" width="90" height="22" rx="3" class="c4"><title>Alebex STT (streaming speech-to-te · Lifecycle: GA</title></rect>
+<text x="920.0" y="100.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="124.0" class="lbl" text-anchor="end">AmiVoice API (AmiVoice Cloud Platf</text>
+<rect x="231" y="109" width="90" height="22" rx="3" class="c4"><title>AmiVoice API (AmiVoice Cloud Platf · Streaming: native</title></rect>
+<text x="276.0" y="124.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="109" width="90" height="22" rx="3" class="c4"><title>AmiVoice API (AmiVoice Cloud Platf · Batch diar.: yes</title></rect>
+<text x="368.0" y="124.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="415" y="109" width="90" height="22" rx="3" class="cn"><title>AmiVoice API (AmiVoice Cloud Platf · Live diar.: ?</title></rect>
+<text x="460.0" y="124.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="507" y="109" width="90" height="22" rx="3" class="c4"><title>AmiVoice API (AmiVoice Cloud Platf · Word ts: word</title></rect>
+<text x="552.0" y="124.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="109" width="90" height="22" rx="3" class="c3"><title>AmiVoice API (AmiVoice Cloud Platf · Keyterms: yes</title></rect>
+<text x="644.0" y="124.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="109" width="90" height="22" rx="3" class="cn"><title>AmiVoice API (AmiVoice Cloud Platf · Code-switch: ?</title></rect>
+<text x="736.0" y="124.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="109" width="90" height="22" rx="3" class="c4"><title>AmiVoice API (AmiVoice Cloud Platf · BYOK: yes</title></rect>
+<text x="828.0" y="124.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="109" width="90" height="22" rx="3" class="c4"><title>AmiVoice API (AmiVoice Cloud Platf · Lifecycle: GA</title></rect>
+<text x="920.0" y="124.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="148.0" class="lbl" text-anchor="end">AirCaps AI Live-1</text>
+<rect x="231" y="133" width="90" height="22" rx="3" class="c4"><title>AirCaps AI Live-1 · Streaming: native</title></rect>
+<text x="276.0" y="148.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="133" width="90" height="22" rx="3" class="c0"><title>AirCaps AI Live-1 · Batch diar.: no</title></rect>
+<text x="368.0" y="148.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="415" y="133" width="90" height="22" rx="3" class="c0"><title>AirCaps AI Live-1 · Live diar.: no</title></rect>
+<text x="460.0" y="148.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="507" y="133" width="90" height="22" rx="3" class="cn"><title>AirCaps AI Live-1 · Word ts: ?</title></rect>
+<text x="552.0" y="148.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="599" y="133" width="90" height="22" rx="3" class="c3"><title>AirCaps AI Live-1 · Keyterms: yes</title></rect>
+<text x="644.0" y="148.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="133" width="90" height="22" rx="3" class="c4"><title>AirCaps AI Live-1 · Code-switch: documented</title></rect>
+<text x="736.0" y="148.0" class="lbl k4" text-anchor="middle">documented</text>
+<rect x="783" y="133" width="90" height="22" rx="3" class="cn"><title>AirCaps AI Live-1 · BYOK: ?</title></rect>
+<text x="828.0" y="148.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="875" y="133" width="90" height="22" rx="3" class="c4"><title>AirCaps AI Live-1 · Lifecycle: GA</title></rect>
+<text x="920.0" y="148.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="172.0" class="lbl" text-anchor="end">Paraformer v2 (file and realtime)</text>
+<rect x="231" y="157" width="90" height="22" rx="3" class="c4"><title>Paraformer v2 (file and realtime) · Streaming: native</title></rect>
+<text x="276.0" y="172.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="157" width="90" height="22" rx="3" class="c4"><title>Paraformer v2 (file and realtime) · Batch diar.: yes</title></rect>
+<text x="368.0" y="172.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="415" y="157" width="90" height="22" rx="3" class="cn"><title>Paraformer v2 (file and realtime) · Live diar.: ?</title></rect>
+<text x="460.0" y="172.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="507" y="157" width="90" height="22" rx="3" class="c4"><title>Paraformer v2 (file and realtime) · Word ts: word</title></rect>
+<text x="552.0" y="172.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="157" width="90" height="22" rx="3" class="c3"><title>Paraformer v2 (file and realtime) · Keyterms: yes</title></rect>
+<text x="644.0" y="172.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="157" width="90" height="22" rx="3" class="cn"><title>Paraformer v2 (file and realtime) · Code-switch: ?</title></rect>
+<text x="736.0" y="172.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="157" width="90" height="22" rx="3" class="c4"><title>Paraformer v2 (file and realtime) · BYOK: yes</title></rect>
+<text x="828.0" y="172.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="157" width="90" height="22" rx="3" class="c4"><title>Paraformer v2 (file and realtime) · Lifecycle: GA</title></rect>
+<text x="920.0" y="172.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="196.0" class="lbl" text-anchor="end">Qwen-Audio 3.0 ASR Flash (sync / f</text>
+<rect x="231" y="181" width="90" height="22" rx="3" class="c4"><title>Qwen-Audio 3.0 ASR Flash (sync / f · Streaming: native</title></rect>
+<text x="276.0" y="196.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="181" width="90" height="22" rx="3" class="c4"><title>Qwen-Audio 3.0 ASR Flash (sync / f · Batch diar.: yes</title></rect>
+<text x="368.0" y="196.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="415" y="181" width="90" height="22" rx="3" class="c3"><title>Qwen-Audio 3.0 ASR Flash (sync / f · Live diar.: documented</title></rect>
+<text x="460.0" y="196.0" class="lbl k3" text-anchor="middle">documented</text>
+<rect x="507" y="181" width="90" height="22" rx="3" class="c4"><title>Qwen-Audio 3.0 ASR Flash (sync / f · Word ts: word</title></rect>
+<text x="552.0" y="196.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="181" width="90" height="22" rx="3" class="c3"><title>Qwen-Audio 3.0 ASR Flash (sync / f · Keyterms: yes</title></rect>
+<text x="644.0" y="196.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="181" width="90" height="22" rx="3" class="cn"><title>Qwen-Audio 3.0 ASR Flash (sync / f · Code-switch: ?</title></rect>
+<text x="736.0" y="196.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="181" width="90" height="22" rx="3" class="c4"><title>Qwen-Audio 3.0 ASR Flash (sync / f · BYOK: yes</title></rect>
+<text x="828.0" y="196.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="181" width="90" height="22" rx="3" class="c4"><title>Qwen-Audio 3.0 ASR Flash (sync / f · Lifecycle: GA</title></rect>
+<text x="920.0" y="196.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="220.0" class="lbl" text-anchor="end">Qwen-Audio 3.1 ASR Flash (sync / f</text>
+<rect x="231" y="205" width="90" height="22" rx="3" class="c4"><title>Qwen-Audio 3.1 ASR Flash (sync / f · Streaming: native</title></rect>
+<text x="276.0" y="220.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="205" width="90" height="22" rx="3" class="c4"><title>Qwen-Audio 3.1 ASR Flash (sync / f · Batch diar.: yes</title></rect>
+<text x="368.0" y="220.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="415" y="205" width="90" height="22" rx="3" class="c3"><title>Qwen-Audio 3.1 ASR Flash (sync / f · Live diar.: documented</title></rect>
+<text x="460.0" y="220.0" class="lbl k3" text-anchor="middle">documented</text>
+<rect x="507" y="205" width="90" height="22" rx="3" class="c4"><title>Qwen-Audio 3.1 ASR Flash (sync / f · Word ts: word</title></rect>
+<text x="552.0" y="220.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="205" width="90" height="22" rx="3" class="c3"><title>Qwen-Audio 3.1 ASR Flash (sync / f · Keyterms: yes</title></rect>
+<text x="644.0" y="220.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="205" width="90" height="22" rx="3" class="cn"><title>Qwen-Audio 3.1 ASR Flash (sync / f · Code-switch: ?</title></rect>
+<text x="736.0" y="220.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="205" width="90" height="22" rx="3" class="c4"><title>Qwen-Audio 3.1 ASR Flash (sync / f · BYOK: yes</title></rect>
+<text x="828.0" y="220.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="205" width="90" height="22" rx="3" class="c4"><title>Qwen-Audio 3.1 ASR Flash (sync / f · Lifecycle: GA</title></rect>
+<text x="920.0" y="220.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="244.0" class="lbl" text-anchor="end">Qwen3-ASR-Flash (API)</text>
+<rect x="231" y="229" width="90" height="22" rx="3" class="c0"><title>Qwen3-ASR-Flash (API) · Streaming: no</title></rect>
+<text x="276.0" y="244.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="323" y="229" width="90" height="22" rx="3" class="c0"><title>Qwen3-ASR-Flash (API) · Batch diar.: no</title></rect>
+<text x="368.0" y="244.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="415" y="229" width="90" height="22" rx="3" class="c0"><title>Qwen3-ASR-Flash (API) · Live diar.: no</title></rect>
+<text x="460.0" y="244.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="507" y="229" width="90" height="22" rx="3" class="c4"><title>Qwen3-ASR-Flash (API) · Word ts: word</title></rect>
+<text x="552.0" y="244.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="229" width="90" height="22" rx="3" class="c3"><title>Qwen3-ASR-Flash (API) · Keyterms: yes</title></rect>
+<text x="644.0" y="244.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="229" width="90" height="22" rx="3" class="cn"><title>Qwen3-ASR-Flash (API) · Code-switch: ?</title></rect>
+<text x="736.0" y="244.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="229" width="90" height="22" rx="3" class="c4"><title>Qwen3-ASR-Flash (API) · BYOK: yes</title></rect>
+<text x="828.0" y="244.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="229" width="90" height="22" rx="3" class="c0"><title>Qwen3-ASR-Flash (API) · Lifecycle: deprecated</title></rect>
+<text x="920.0" y="244.0" class="lbl k0" text-anchor="middle">deprecated</text>
+<text x="222" y="268.0" class="lbl" text-anchor="end">Qwen3-ASR-Flash-Realtime</text>
+<rect x="231" y="253" width="90" height="22" rx="3" class="c4"><title>Qwen3-ASR-Flash-Realtime · Streaming: native</title></rect>
+<text x="276.0" y="268.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="253" width="90" height="22" rx="3" class="c0"><title>Qwen3-ASR-Flash-Realtime · Batch diar.: no</title></rect>
+<text x="368.0" y="268.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="415" y="253" width="90" height="22" rx="3" class="c0"><title>Qwen3-ASR-Flash-Realtime · Live diar.: no</title></rect>
+<text x="460.0" y="268.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="507" y="253" width="90" height="22" rx="3" class="c0"><title>Qwen3-ASR-Flash-Realtime · Word ts: none</title></rect>
+<text x="552.0" y="268.0" class="lbl k0" text-anchor="middle">none</text>
+<rect x="599" y="253" width="90" height="22" rx="3" class="c3"><title>Qwen3-ASR-Flash-Realtime · Keyterms: yes</title></rect>
+<text x="644.0" y="268.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="253" width="90" height="22" rx="3" class="cn"><title>Qwen3-ASR-Flash-Realtime · Code-switch: ?</title></rect>
+<text x="736.0" y="268.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="253" width="90" height="22" rx="3" class="c4"><title>Qwen3-ASR-Flash-Realtime · BYOK: yes</title></rect>
+<text x="828.0" y="268.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="253" width="90" height="22" rx="3" class="c0"><title>Qwen3-ASR-Flash-Realtime · Lifecycle: deprecated</title></rect>
+<text x="920.0" y="268.0" class="lbl k0" text-anchor="middle">deprecated</text>
+<text x="222" y="292.0" class="lbl" text-anchor="end">Qwen3.5-Omni-Flash</text>
+<rect x="231" y="277" width="90" height="22" rx="3" class="c0"><title>Qwen3.5-Omni-Flash · Streaming: no</title></rect>
+<text x="276.0" y="292.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="323" y="277" width="90" height="22" rx="3" class="c0"><title>Qwen3.5-Omni-Flash · Batch diar.: no</title></rect>
+<text x="368.0" y="292.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="415" y="277" width="90" height="22" rx="3" class="c0"><title>Qwen3.5-Omni-Flash · Live diar.: no</title></rect>
+<text x="460.0" y="292.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="507" y="277" width="90" height="22" rx="3" class="c0"><title>Qwen3.5-Omni-Flash · Word ts: none</title></rect>
+<text x="552.0" y="292.0" class="lbl k0" text-anchor="middle">none</text>
+<rect x="599" y="277" width="90" height="22" rx="3" class="c3"><title>Qwen3.5-Omni-Flash · Keyterms: yes</title></rect>
+<text x="644.0" y="292.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="277" width="90" height="22" rx="3" class="cn"><title>Qwen3.5-Omni-Flash · Code-switch: ?</title></rect>
+<text x="736.0" y="292.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="277" width="90" height="22" rx="3" class="c4"><title>Qwen3.5-Omni-Flash · BYOK: yes</title></rect>
+<text x="828.0" y="292.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="277" width="90" height="22" rx="3" class="c4"><title>Qwen3.5-Omni-Flash · Lifecycle: GA</title></rect>
+<text x="920.0" y="292.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="316.0" class="lbl" text-anchor="end">Fun-ASR (file, flash and realtime </text>
+<rect x="231" y="301" width="90" height="22" rx="3" class="c4"><title>Fun-ASR (file, flash and realtime  · Streaming: native</title></rect>
+<text x="276.0" y="316.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="301" width="90" height="22" rx="3" class="c4"><title>Fun-ASR (file, flash and realtime  · Batch diar.: yes</title></rect>
+<text x="368.0" y="316.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="415" y="301" width="90" height="22" rx="3" class="c3"><title>Fun-ASR (file, flash and realtime  · Live diar.: documented</title></rect>
+<text x="460.0" y="316.0" class="lbl k3" text-anchor="middle">documented</text>
+<rect x="507" y="301" width="90" height="22" rx="3" class="c4"><title>Fun-ASR (file, flash and realtime  · Word ts: word</title></rect>
+<text x="552.0" y="316.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="301" width="90" height="22" rx="3" class="c3"><title>Fun-ASR (file, flash and realtime  · Keyterms: yes</title></rect>
+<text x="644.0" y="316.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="301" width="90" height="22" rx="3" class="cn"><title>Fun-ASR (file, flash and realtime  · Code-switch: ?</title></rect>
+<text x="736.0" y="316.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="301" width="90" height="22" rx="3" class="c4"><title>Fun-ASR (file, flash and realtime  · BYOK: yes</title></rect>
+<text x="828.0" y="316.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="301" width="90" height="22" rx="3" class="c4"><title>Fun-ASR (file, flash and realtime  · Lifecycle: GA</title></rect>
+<text x="920.0" y="316.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="340.0" class="lbl" text-anchor="end">Fun-ASR-Realtime (snapshot 2026-02</text>
+<rect x="231" y="325" width="90" height="22" rx="3" class="c4"><title>Fun-ASR-Realtime (snapshot 2026-02 · Streaming: native</title></rect>
+<text x="276.0" y="340.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="325" width="90" height="22" rx="3" class="c0"><title>Fun-ASR-Realtime (snapshot 2026-02 · Batch diar.: no</title></rect>
+<text x="368.0" y="340.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="415" y="325" width="90" height="22" rx="3" class="c0"><title>Fun-ASR-Realtime (snapshot 2026-02 · Live diar.: no</title></rect>
+<text x="460.0" y="340.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="507" y="325" width="90" height="22" rx="3" class="c4"><title>Fun-ASR-Realtime (snapshot 2026-02 · Word ts: word</title></rect>
+<text x="552.0" y="340.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="325" width="90" height="22" rx="3" class="c3"><title>Fun-ASR-Realtime (snapshot 2026-02 · Keyterms: yes</title></rect>
+<text x="644.0" y="340.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="325" width="90" height="22" rx="3" class="c2"><title>Fun-ASR-Realtime (snapshot 2026-02 · Code-switch: claimed</title></rect>
+<text x="736.0" y="340.0" class="lbl k2" text-anchor="middle">claimed</text>
+<rect x="783" y="325" width="90" height="22" rx="3" class="c4"><title>Fun-ASR-Realtime (snapshot 2026-02 · BYOK: yes</title></rect>
+<text x="828.0" y="340.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="325" width="90" height="22" rx="3" class="c4"><title>Fun-ASR-Realtime (snapshot 2026-02 · Lifecycle: GA</title></rect>
+<text x="920.0" y="340.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="364.0" class="lbl" text-anchor="end">Amazon Nova 2 Pro (Preview)</text>
+<rect x="231" y="349" width="90" height="22" rx="3" class="cn"><title>Amazon Nova 2 Pro (Preview) · Streaming: ?</title></rect>
+<text x="276.0" y="364.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="323" y="349" width="90" height="22" rx="3" class="cn"><title>Amazon Nova 2 Pro (Preview) · Batch diar.: ?</title></rect>
+<text x="368.0" y="364.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="415" y="349" width="90" height="22" rx="3" class="cn"><title>Amazon Nova 2 Pro (Preview) · Live diar.: ?</title></rect>
+<text x="460.0" y="364.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="507" y="349" width="90" height="22" rx="3" class="cn"><title>Amazon Nova 2 Pro (Preview) · Word ts: ?</title></rect>
+<text x="552.0" y="364.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="599" y="349" width="90" height="22" rx="3" class="cn"><title>Amazon Nova 2 Pro (Preview) · Keyterms: ?</title></rect>
+<text x="644.0" y="364.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="691" y="349" width="90" height="22" rx="3" class="cn"><title>Amazon Nova 2 Pro (Preview) · Code-switch: ?</title></rect>
+<text x="736.0" y="364.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="349" width="90" height="22" rx="3" class="cn"><title>Amazon Nova 2 Pro (Preview) · BYOK: ?</title></rect>
+<text x="828.0" y="364.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="875" y="349" width="90" height="22" rx="3" class="c2"><title>Amazon Nova 2 Pro (Preview) · Lifecycle: preview</title></rect>
+<text x="920.0" y="364.0" class="lbl k2" text-anchor="middle">preview</text>
+<text x="222" y="388.0" class="lbl" text-anchor="end">Amazon Transcribe (standard; batch</text>
+<rect x="231" y="373" width="90" height="22" rx="3" class="c4"><title>Amazon Transcribe (standard; batch · Streaming: native</title></rect>
+<text x="276.0" y="388.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="373" width="90" height="22" rx="3" class="c4"><title>Amazon Transcribe (standard; batch · Batch diar.: yes</title></rect>
+<text x="368.0" y="388.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="415" y="373" width="90" height="22" rx="3" class="c3"><title>Amazon Transcribe (standard; batch · Live diar.: documented</title></rect>
+<text x="460.0" y="388.0" class="lbl k3" text-anchor="middle">documented</text>
+<rect x="507" y="373" width="90" height="22" rx="3" class="c4"><title>Amazon Transcribe (standard; batch · Word ts: word</title></rect>
+<text x="552.0" y="388.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="373" width="90" height="22" rx="3" class="c3"><title>Amazon Transcribe (standard; batch · Keyterms: yes</title></rect>
+<text x="644.0" y="388.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="373" width="90" height="22" rx="3" class="c4"><title>Amazon Transcribe (standard; batch · Code-switch: documented</title></rect>
+<text x="736.0" y="388.0" class="lbl k4" text-anchor="middle">documented</text>
+<rect x="783" y="373" width="90" height="22" rx="3" class="c4"><title>Amazon Transcribe (standard; batch · BYOK: yes</title></rect>
+<text x="828.0" y="388.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="373" width="90" height="22" rx="3" class="c4"><title>Amazon Transcribe (standard; batch · Lifecycle: GA</title></rect>
+<text x="920.0" y="388.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="412.0" class="lbl" text-anchor="end">AssemblyAI-STT-3.7 (pre-recorded)</text>
+<rect x="231" y="397" width="90" height="22" rx="3" class="c0"><title>AssemblyAI-STT-3.7 (pre-recorded) · Streaming: no</title></rect>
+<text x="276.0" y="412.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="323" y="397" width="90" height="22" rx="3" class="c4"><title>AssemblyAI-STT-3.7 (pre-recorded) · Batch diar.: yes</title></rect>
+<text x="368.0" y="412.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="415" y="397" width="90" height="22" rx="3" class="c3"><title>AssemblyAI-STT-3.7 (pre-recorded) · Live diar.: documented</title></rect>
+<text x="460.0" y="412.0" class="lbl k3" text-anchor="middle">documented</text>
+<rect x="507" y="397" width="90" height="22" rx="3" class="c4"><title>AssemblyAI-STT-3.7 (pre-recorded) · Word ts: word</title></rect>
+<text x="552.0" y="412.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="397" width="90" height="22" rx="3" class="c3"><title>AssemblyAI-STT-3.7 (pre-recorded) · Keyterms: yes</title></rect>
+<text x="644.0" y="412.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="397" width="90" height="22" rx="3" class="c4"><title>AssemblyAI-STT-3.7 (pre-recorded) · Code-switch: documented</title></rect>
+<text x="736.0" y="412.0" class="lbl k4" text-anchor="middle">documented</text>
+<rect x="783" y="397" width="90" height="22" rx="3" class="c4"><title>AssemblyAI-STT-3.7 (pre-recorded) · BYOK: yes</title></rect>
+<text x="828.0" y="412.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="397" width="90" height="22" rx="3" class="c4"><title>AssemblyAI-STT-3.7 (pre-recorded) · Lifecycle: GA</title></rect>
+<text x="920.0" y="412.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="436.0" class="lbl" text-anchor="end">AssemblyAI-STT-3.7-Realtime</text>
+<rect x="231" y="421" width="90" height="22" rx="3" class="c4"><title>AssemblyAI-STT-3.7-Realtime · Streaming: native</title></rect>
+<text x="276.0" y="436.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="421" width="90" height="22" rx="3" class="c4"><title>AssemblyAI-STT-3.7-Realtime · Batch diar.: yes</title></rect>
+<text x="368.0" y="436.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="415" y="421" width="90" height="22" rx="3" class="c3"><title>AssemblyAI-STT-3.7-Realtime · Live diar.: documented</title></rect>
+<text x="460.0" y="436.0" class="lbl k3" text-anchor="middle">documented</text>
+<rect x="507" y="421" width="90" height="22" rx="3" class="c4"><title>AssemblyAI-STT-3.7-Realtime · Word ts: word</title></rect>
+<text x="552.0" y="436.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="421" width="90" height="22" rx="3" class="c3"><title>AssemblyAI-STT-3.7-Realtime · Keyterms: yes</title></rect>
+<text x="644.0" y="436.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="421" width="90" height="22" rx="3" class="c4"><title>AssemblyAI-STT-3.7-Realtime · Code-switch: documented</title></rect>
+<text x="736.0" y="436.0" class="lbl k4" text-anchor="middle">documented</text>
+<rect x="783" y="421" width="90" height="22" rx="3" class="c4"><title>AssemblyAI-STT-3.7-Realtime · BYOK: yes</title></rect>
+<text x="828.0" y="436.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="421" width="90" height="22" rx="3" class="c4"><title>AssemblyAI-STT-3.7-Realtime · Lifecycle: GA</title></rect>
+<text x="920.0" y="436.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="460.0" class="lbl" text-anchor="end">AssemblyAI-STT-3.7-Realtime-Agent</text>
+<rect x="231" y="445" width="90" height="22" rx="3" class="c4"><title>AssemblyAI-STT-3.7-Realtime-Agent · Streaming: native</title></rect>
+<text x="276.0" y="460.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="445" width="90" height="22" rx="3" class="c4"><title>AssemblyAI-STT-3.7-Realtime-Agent · Batch diar.: yes</title></rect>
+<text x="368.0" y="460.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="415" y="445" width="90" height="22" rx="3" class="c3"><title>AssemblyAI-STT-3.7-Realtime-Agent · Live diar.: documented</title></rect>
+<text x="460.0" y="460.0" class="lbl k3" text-anchor="middle">documented</text>
+<rect x="507" y="445" width="90" height="22" rx="3" class="c4"><title>AssemblyAI-STT-3.7-Realtime-Agent · Word ts: word</title></rect>
+<text x="552.0" y="460.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="445" width="90" height="22" rx="3" class="c3"><title>AssemblyAI-STT-3.7-Realtime-Agent · Keyterms: yes</title></rect>
+<text x="644.0" y="460.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="445" width="90" height="22" rx="3" class="c4"><title>AssemblyAI-STT-3.7-Realtime-Agent · Code-switch: documented</title></rect>
+<text x="736.0" y="460.0" class="lbl k4" text-anchor="middle">documented</text>
+<rect x="783" y="445" width="90" height="22" rx="3" class="c4"><title>AssemblyAI-STT-3.7-Realtime-Agent · BYOK: yes</title></rect>
+<text x="828.0" y="460.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="445" width="90" height="22" rx="3" class="c4"><title>AssemblyAI-STT-3.7-Realtime-Agent · Lifecycle: GA</title></rect>
+<text x="920.0" y="460.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="484.0" class="lbl" text-anchor="end">Universal-2</text>
+<rect x="231" y="469" width="90" height="22" rx="3" class="c0"><title>Universal-2 · Streaming: no</title></rect>
+<text x="276.0" y="484.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="323" y="469" width="90" height="22" rx="3" class="c4"><title>Universal-2 · Batch diar.: yes</title></rect>
+<text x="368.0" y="484.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="415" y="469" width="90" height="22" rx="3" class="cn"><title>Universal-2 · Live diar.: ?</title></rect>
+<text x="460.0" y="484.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="507" y="469" width="90" height="22" rx="3" class="c4"><title>Universal-2 · Word ts: word</title></rect>
+<text x="552.0" y="484.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="469" width="90" height="22" rx="3" class="c3"><title>Universal-2 · Keyterms: yes</title></rect>
+<text x="644.0" y="484.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="469" width="90" height="22" rx="3" class="c2"><title>Universal-2 · Code-switch: claimed</title></rect>
+<text x="736.0" y="484.0" class="lbl k2" text-anchor="middle">claimed</text>
+<rect x="783" y="469" width="90" height="22" rx="3" class="c4"><title>Universal-2 · BYOK: yes</title></rect>
+<text x="828.0" y="484.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="469" width="90" height="22" rx="3" class="c4"><title>Universal-2 · Lifecycle: GA</title></rect>
+<text x="920.0" y="484.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="508.0" class="lbl" text-anchor="end">Universal-3 Pro (pre-recorded)</text>
+<rect x="231" y="493" width="90" height="22" rx="3" class="c0"><title>Universal-3 Pro (pre-recorded) · Streaming: no</title></rect>
+<text x="276.0" y="508.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="323" y="493" width="90" height="22" rx="3" class="c4"><title>Universal-3 Pro (pre-recorded) · Batch diar.: yes</title></rect>
+<text x="368.0" y="508.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="415" y="493" width="90" height="22" rx="3" class="cn"><title>Universal-3 Pro (pre-recorded) · Live diar.: ?</title></rect>
+<text x="460.0" y="508.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="507" y="493" width="90" height="22" rx="3" class="c4"><title>Universal-3 Pro (pre-recorded) · Word ts: word</title></rect>
+<text x="552.0" y="508.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="493" width="90" height="22" rx="3" class="c3"><title>Universal-3 Pro (pre-recorded) · Keyterms: yes</title></rect>
+<text x="644.0" y="508.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="493" width="90" height="22" rx="3" class="c4"><title>Universal-3 Pro (pre-recorded) · Code-switch: documented</title></rect>
+<text x="736.0" y="508.0" class="lbl k4" text-anchor="middle">documented</text>
+<rect x="783" y="493" width="90" height="22" rx="3" class="c4"><title>Universal-3 Pro (pre-recorded) · BYOK: yes</title></rect>
+<text x="828.0" y="508.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="493" width="90" height="22" rx="3" class="c0"><title>Universal-3 Pro (pre-recorded) · Lifecycle: deprecated</title></rect>
+<text x="920.0" y="508.0" class="lbl k0" text-anchor="middle">deprecated</text>
+<text x="222" y="532.0" class="lbl" text-anchor="end">Universal-3 Pro Streaming (API id </text>
+<rect x="231" y="517" width="90" height="22" rx="3" class="c4"><title>Universal-3 Pro Streaming (API id  · Streaming: native</title></rect>
+<text x="276.0" y="532.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="517" width="90" height="22" rx="3" class="c4"><title>Universal-3 Pro Streaming (API id  · Batch diar.: yes</title></rect>
+<text x="368.0" y="532.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="415" y="517" width="90" height="22" rx="3" class="c3"><title>Universal-3 Pro Streaming (API id  · Live diar.: documented</title></rect>
+<text x="460.0" y="532.0" class="lbl k3" text-anchor="middle">documented</text>
+<rect x="507" y="517" width="90" height="22" rx="3" class="c4"><title>Universal-3 Pro Streaming (API id  · Word ts: word</title></rect>
+<text x="552.0" y="532.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="517" width="90" height="22" rx="3" class="c3"><title>Universal-3 Pro Streaming (API id  · Keyterms: yes</title></rect>
+<text x="644.0" y="532.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="517" width="90" height="22" rx="3" class="c4"><title>Universal-3 Pro Streaming (API id  · Code-switch: documented</title></rect>
+<text x="736.0" y="532.0" class="lbl k4" text-anchor="middle">documented</text>
+<rect x="783" y="517" width="90" height="22" rx="3" class="c4"><title>Universal-3 Pro Streaming (API id  · BYOK: yes</title></rect>
+<text x="828.0" y="532.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="517" width="90" height="22" rx="3" class="c0"><title>Universal-3 Pro Streaming (API id  · Lifecycle: retired</title></rect>
+<text x="920.0" y="532.0" class="lbl k0" text-anchor="middle">retired</text>
+<text x="222" y="556.0" class="lbl" text-anchor="end">Universal-3.5 Pro</text>
+<rect x="231" y="541" width="90" height="22" rx="3" class="c0"><title>Universal-3.5 Pro · Streaming: no</title></rect>
+<text x="276.0" y="556.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="323" y="541" width="90" height="22" rx="3" class="c4"><title>Universal-3.5 Pro · Batch diar.: yes</title></rect>
+<text x="368.0" y="556.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="415" y="541" width="90" height="22" rx="3" class="cn"><title>Universal-3.5 Pro · Live diar.: ?</title></rect>
+<text x="460.0" y="556.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="507" y="541" width="90" height="22" rx="3" class="c4"><title>Universal-3.5 Pro · Word ts: word</title></rect>
+<text x="552.0" y="556.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="541" width="90" height="22" rx="3" class="cn"><title>Universal-3.5 Pro · Keyterms: ?</title></rect>
+<text x="644.0" y="556.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="691" y="541" width="90" height="22" rx="3" class="cn"><title>Universal-3.5 Pro · Code-switch: ?</title></rect>
+<text x="736.0" y="556.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="541" width="90" height="22" rx="3" class="c4"><title>Universal-3.5 Pro · BYOK: yes</title></rect>
+<text x="828.0" y="556.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="541" width="90" height="22" rx="3" class="c0"><title>Universal-3.5 Pro · Lifecycle: deprecated</title></rect>
+<text x="920.0" y="556.0" class="lbl k0" text-anchor="middle">deprecated</text>
+<text x="222" y="580.0" class="lbl" text-anchor="end">Universal-3.6 Pro Realtime</text>
+<rect x="231" y="565" width="90" height="22" rx="3" class="c4"><title>Universal-3.6 Pro Realtime · Streaming: native</title></rect>
+<text x="276.0" y="580.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="565" width="90" height="22" rx="3" class="c4"><title>Universal-3.6 Pro Realtime · Batch diar.: yes</title></rect>
+<text x="368.0" y="580.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="415" y="565" width="90" height="22" rx="3" class="c3"><title>Universal-3.6 Pro Realtime · Live diar.: documented</title></rect>
+<text x="460.0" y="580.0" class="lbl k3" text-anchor="middle">documented</text>
+<rect x="507" y="565" width="90" height="22" rx="3" class="c4"><title>Universal-3.6 Pro Realtime · Word ts: word</title></rect>
+<text x="552.0" y="580.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="565" width="90" height="22" rx="3" class="c3"><title>Universal-3.6 Pro Realtime · Keyterms: yes</title></rect>
+<text x="644.0" y="580.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="565" width="90" height="22" rx="3" class="c4"><title>Universal-3.6 Pro Realtime · Code-switch: documented</title></rect>
+<text x="736.0" y="580.0" class="lbl k4" text-anchor="middle">documented</text>
+<rect x="783" y="565" width="90" height="22" rx="3" class="c4"><title>Universal-3.6 Pro Realtime · BYOK: yes</title></rect>
+<text x="828.0" y="580.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="565" width="90" height="22" rx="3" class="c4"><title>Universal-3.6 Pro Realtime · Lifecycle: GA</title></rect>
+<text x="920.0" y="580.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="604.0" class="lbl" text-anchor="end">Universal-Streaming English</text>
+<rect x="231" y="589" width="90" height="22" rx="3" class="c4"><title>Universal-Streaming English · Streaming: native</title></rect>
+<text x="276.0" y="604.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="589" width="90" height="22" rx="3" class="c4"><title>Universal-Streaming English · Batch diar.: yes</title></rect>
+<text x="368.0" y="604.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="415" y="589" width="90" height="22" rx="3" class="c3"><title>Universal-Streaming English · Live diar.: documented</title></rect>
+<text x="460.0" y="604.0" class="lbl k3" text-anchor="middle">documented</text>
+<rect x="507" y="589" width="90" height="22" rx="3" class="c4"><title>Universal-Streaming English · Word ts: word</title></rect>
+<text x="552.0" y="604.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="589" width="90" height="22" rx="3" class="c3"><title>Universal-Streaming English · Keyterms: yes</title></rect>
+<text x="644.0" y="604.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="589" width="90" height="22" rx="3" class="c0"><title>Universal-Streaming English · Code-switch: no</title></rect>
+<text x="736.0" y="604.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="783" y="589" width="90" height="22" rx="3" class="c4"><title>Universal-Streaming English · BYOK: yes</title></rect>
+<text x="828.0" y="604.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="589" width="90" height="22" rx="3" class="c0"><title>Universal-Streaming English · Lifecycle: deprecated</title></rect>
+<text x="920.0" y="604.0" class="lbl k0" text-anchor="middle">deprecated</text>
+<text x="222" y="628.0" class="lbl" text-anchor="end">Doubao ASR 1.0 (Volcengine big-mod</text>
+<rect x="231" y="613" width="90" height="22" rx="3" class="c4"><title>Doubao ASR 1.0 (Volcengine big-mod · Streaming: native</title></rect>
+<text x="276.0" y="628.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="613" width="90" height="22" rx="3" class="c4"><title>Doubao ASR 1.0 (Volcengine big-mod · Batch diar.: yes</title></rect>
+<text x="368.0" y="628.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="415" y="613" width="90" height="22" rx="3" class="c3"><title>Doubao ASR 1.0 (Volcengine big-mod · Live diar.: documented</title></rect>
+<text x="460.0" y="628.0" class="lbl k3" text-anchor="middle">documented</text>
+<rect x="507" y="613" width="90" height="22" rx="3" class="c4"><title>Doubao ASR 1.0 (Volcengine big-mod · Word ts: word</title></rect>
+<text x="552.0" y="628.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="613" width="90" height="22" rx="3" class="c3"><title>Doubao ASR 1.0 (Volcengine big-mod · Keyterms: yes</title></rect>
+<text x="644.0" y="628.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="613" width="90" height="22" rx="3" class="c2"><title>Doubao ASR 1.0 (Volcengine big-mod · Code-switch: claimed</title></rect>
+<text x="736.0" y="628.0" class="lbl k2" text-anchor="middle">claimed</text>
+<rect x="783" y="613" width="90" height="22" rx="3" class="c4"><title>Doubao ASR 1.0 (Volcengine big-mod · BYOK: yes</title></rect>
+<text x="828.0" y="628.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="613" width="90" height="22" rx="3" class="c4"><title>Doubao ASR 1.0 (Volcengine big-mod · Lifecycle: GA</title></rect>
+<text x="920.0" y="628.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="652.0" class="lbl" text-anchor="end">Doubao speech recognition (generat</text>
+<rect x="231" y="637" width="90" height="22" rx="3" class="cn"><title>Doubao speech recognition (generat · Streaming: ?</title></rect>
+<text x="276.0" y="652.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="323" y="637" width="90" height="22" rx="3" class="c4"><title>Doubao speech recognition (generat · Batch diar.: yes</title></rect>
+<text x="368.0" y="652.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="415" y="637" width="90" height="22" rx="3" class="cn"><title>Doubao speech recognition (generat · Live diar.: ?</title></rect>
+<text x="460.0" y="652.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="507" y="637" width="90" height="22" rx="3" class="cn"><title>Doubao speech recognition (generat · Word ts: ?</title></rect>
+<text x="552.0" y="652.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="599" y="637" width="90" height="22" rx="3" class="cn"><title>Doubao speech recognition (generat · Keyterms: ?</title></rect>
+<text x="644.0" y="652.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="691" y="637" width="90" height="22" rx="3" class="cn"><title>Doubao speech recognition (generat · Code-switch: ?</title></rect>
+<text x="736.0" y="652.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="637" width="90" height="22" rx="3" class="c4"><title>Doubao speech recognition (generat · BYOK: yes</title></rect>
+<text x="828.0" y="652.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="637" width="90" height="22" rx="3" class="cn"><title>Doubao speech recognition (generat · Lifecycle: unknown</title></rect>
+<text x="920.0" y="652.0" class="lbl t2" text-anchor="middle">unknown</text>
+<text x="222" y="676.0" class="lbl" text-anchor="end">Seed ASR 2.0 / Doubao ASR 2.0 (str</text>
+<rect x="231" y="661" width="90" height="22" rx="3" class="c4"><title>Seed ASR 2.0 / Doubao ASR 2.0 (str · Streaming: native</title></rect>
+<text x="276.0" y="676.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="661" width="90" height="22" rx="3" class="c4"><title>Seed ASR 2.0 / Doubao ASR 2.0 (str · Batch diar.: yes</title></rect>
+<text x="368.0" y="676.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="415" y="661" width="90" height="22" rx="3" class="c0"><title>Seed ASR 2.0 / Doubao ASR 2.0 (str · Live diar.: no</title></rect>
+<text x="460.0" y="676.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="507" y="661" width="90" height="22" rx="3" class="c4"><title>Seed ASR 2.0 / Doubao ASR 2.0 (str · Word ts: word</title></rect>
+<text x="552.0" y="676.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="661" width="90" height="22" rx="3" class="c3"><title>Seed ASR 2.0 / Doubao ASR 2.0 (str · Keyterms: yes</title></rect>
+<text x="644.0" y="676.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="661" width="90" height="22" rx="3" class="c2"><title>Seed ASR 2.0 / Doubao ASR 2.0 (str · Code-switch: claimed</title></rect>
+<text x="736.0" y="676.0" class="lbl k2" text-anchor="middle">claimed</text>
+<rect x="783" y="661" width="90" height="22" rx="3" class="c4"><title>Seed ASR 2.0 / Doubao ASR 2.0 (str · BYOK: yes</title></rect>
+<text x="828.0" y="676.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="661" width="90" height="22" rx="3" class="c4"><title>Seed ASR 2.0 / Doubao ASR 2.0 (str · Lifecycle: GA</title></rect>
+<text x="920.0" y="676.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="700.0" class="lbl" text-anchor="end">Munsit EN-AR (Arabic-English code-</text>
+<rect x="231" y="685" width="90" height="22" rx="3" class="c4"><title>Munsit EN-AR (Arabic-English code- · Streaming: native</title></rect>
+<text x="276.0" y="700.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="685" width="90" height="22" rx="3" class="c4"><title>Munsit EN-AR (Arabic-English code- · Batch diar.: yes</title></rect>
+<text x="368.0" y="700.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="415" y="685" width="90" height="22" rx="3" class="cn"><title>Munsit EN-AR (Arabic-English code- · Live diar.: ?</title></rect>
+<text x="460.0" y="700.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="507" y="685" width="90" height="22" rx="3" class="c4"><title>Munsit EN-AR (Arabic-English code- · Word ts: word</title></rect>
+<text x="552.0" y="700.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="685" width="90" height="22" rx="3" class="c3"><title>Munsit EN-AR (Arabic-English code- · Keyterms: yes</title></rect>
+<text x="644.0" y="700.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="685" width="90" height="22" rx="3" class="c4"><title>Munsit EN-AR (Arabic-English code- · Code-switch: documented</title></rect>
+<text x="736.0" y="700.0" class="lbl k4" text-anchor="middle">documented</text>
+<rect x="783" y="685" width="90" height="22" rx="3" class="c4"><title>Munsit EN-AR (Arabic-English code- · BYOK: yes</title></rect>
+<text x="828.0" y="700.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="685" width="90" height="22" rx="3" class="c4"><title>Munsit EN-AR (Arabic-English code- · Lifecycle: GA</title></rect>
+<text x="920.0" y="700.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="724.0" class="lbl" text-anchor="end">Munsit (Arabic STT)</text>
+<rect x="231" y="709" width="90" height="22" rx="3" class="c4"><title>Munsit (Arabic STT) · Streaming: native</title></rect>
+<text x="276.0" y="724.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="709" width="90" height="22" rx="3" class="c4"><title>Munsit (Arabic STT) · Batch diar.: yes</title></rect>
+<text x="368.0" y="724.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="415" y="709" width="90" height="22" rx="3" class="cn"><title>Munsit (Arabic STT) · Live diar.: ?</title></rect>
+<text x="460.0" y="724.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="507" y="709" width="90" height="22" rx="3" class="c4"><title>Munsit (Arabic STT) · Word ts: word</title></rect>
+<text x="552.0" y="724.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="709" width="90" height="22" rx="3" class="cn"><title>Munsit (Arabic STT) · Keyterms: ?</title></rect>
+<text x="644.0" y="724.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="691" y="709" width="90" height="22" rx="3" class="c0"><title>Munsit (Arabic STT) · Code-switch: no</title></rect>
+<text x="736.0" y="724.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="783" y="709" width="90" height="22" rx="3" class="c4"><title>Munsit (Arabic STT) · BYOK: yes</title></rect>
+<text x="828.0" y="724.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="709" width="90" height="22" rx="3" class="c4"><title>Munsit (Arabic STT) · Lifecycle: GA</title></rect>
+<text x="920.0" y="724.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="748.0" class="lbl" text-anchor="end">Ink 2</text>
+<rect x="231" y="733" width="90" height="22" rx="3" class="c4"><title>Ink 2 · Streaming: native</title></rect>
+<text x="276.0" y="748.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="733" width="90" height="22" rx="3" class="cn"><title>Ink 2 · Batch diar.: ?</title></rect>
+<text x="368.0" y="748.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="415" y="733" width="90" height="22" rx="3" class="cn"><title>Ink 2 · Live diar.: ?</title></rect>
+<text x="460.0" y="748.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="507" y="733" width="90" height="22" rx="3" class="cn"><title>Ink 2 · Word ts: ?</title></rect>
+<text x="552.0" y="748.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="599" y="733" width="90" height="22" rx="3" class="cn"><title>Ink 2 · Keyterms: ?</title></rect>
+<text x="644.0" y="748.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="691" y="733" width="90" height="22" rx="3" class="cn"><title>Ink 2 · Code-switch: ?</title></rect>
+<text x="736.0" y="748.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="733" width="90" height="22" rx="3" class="c4"><title>Ink 2 · BYOK: yes</title></rect>
+<text x="828.0" y="748.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="733" width="90" height="22" rx="3" class="c4"><title>Ink 2 · Lifecycle: GA</title></rect>
+<text x="920.0" y="748.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="772.0" class="lbl" text-anchor="end">Ink Preview</text>
+<rect x="231" y="757" width="90" height="22" rx="3" class="c4"><title>Ink Preview · Streaming: native</title></rect>
+<text x="276.0" y="772.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="757" width="90" height="22" rx="3" class="cn"><title>Ink Preview · Batch diar.: ?</title></rect>
+<text x="368.0" y="772.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="415" y="757" width="90" height="22" rx="3" class="cn"><title>Ink Preview · Live diar.: ?</title></rect>
+<text x="460.0" y="772.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="507" y="757" width="90" height="22" rx="3" class="c4"><title>Ink Preview · Word ts: word</title></rect>
+<text x="552.0" y="772.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="757" width="90" height="22" rx="3" class="c3"><title>Ink Preview · Keyterms: yes</title></rect>
+<text x="644.0" y="772.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="757" width="90" height="22" rx="3" class="cn"><title>Ink Preview · Code-switch: ?</title></rect>
+<text x="736.0" y="772.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="757" width="90" height="22" rx="3" class="c4"><title>Ink Preview · BYOK: yes</title></rect>
+<text x="828.0" y="772.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="757" width="90" height="22" rx="3" class="c2"><title>Ink Preview · Lifecycle: preview</title></rect>
+<text x="920.0" y="772.0" class="lbl k2" text-anchor="middle">preview</text>
+<text x="222" y="796.0" class="lbl" text-anchor="end">Ink Whisper</text>
+<rect x="231" y="781" width="90" height="22" rx="3" class="c4"><title>Ink Whisper · Streaming: native</title></rect>
+<text x="276.0" y="796.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="781" width="90" height="22" rx="3" class="cn"><title>Ink Whisper · Batch diar.: ?</title></rect>
+<text x="368.0" y="796.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="415" y="781" width="90" height="22" rx="3" class="cn"><title>Ink Whisper · Live diar.: ?</title></rect>
+<text x="460.0" y="796.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="507" y="781" width="90" height="22" rx="3" class="cn"><title>Ink Whisper · Word ts: ?</title></rect>
+<text x="552.0" y="796.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="599" y="781" width="90" height="22" rx="3" class="cn"><title>Ink Whisper · Keyterms: ?</title></rect>
+<text x="644.0" y="796.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="691" y="781" width="90" height="22" rx="3" class="cn"><title>Ink Whisper · Code-switch: ?</title></rect>
+<text x="736.0" y="796.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="781" width="90" height="22" rx="3" class="c4"><title>Ink Whisper · BYOK: yes</title></rect>
+<text x="828.0" y="796.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="781" width="90" height="22" rx="3" class="c4"><title>Ink Whisper · Lifecycle: GA</title></rect>
+<text x="920.0" y="796.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="820.0" class="lbl" text-anchor="end">ElevenLabs Scribe (family label; m</text>
+<rect x="231" y="805" width="90" height="22" rx="3" class="c0"><title>ElevenLabs Scribe (family label; m · Streaming: no</title></rect>
+<text x="276.0" y="820.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="323" y="805" width="90" height="22" rx="3" class="c4"><title>ElevenLabs Scribe (family label; m · Batch diar.: yes</title></rect>
+<text x="368.0" y="820.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="415" y="805" width="90" height="22" rx="3" class="cn"><title>ElevenLabs Scribe (family label; m · Live diar.: ?</title></rect>
+<text x="460.0" y="820.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="507" y="805" width="90" height="22" rx="3" class="c4"><title>ElevenLabs Scribe (family label; m · Word ts: word</title></rect>
+<text x="552.0" y="820.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="805" width="90" height="22" rx="3" class="c3"><title>ElevenLabs Scribe (family label; m · Keyterms: yes</title></rect>
+<text x="644.0" y="820.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="805" width="90" height="22" rx="3" class="cn"><title>ElevenLabs Scribe (family label; m · Code-switch: ?</title></rect>
+<text x="736.0" y="820.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="805" width="90" height="22" rx="3" class="c4"><title>ElevenLabs Scribe (family label; m · BYOK: yes</title></rect>
+<text x="828.0" y="820.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="805" width="90" height="22" rx="3" class="c4"><title>ElevenLabs Scribe (family label; m · Lifecycle: GA</title></rect>
+<text x="920.0" y="820.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="844.0" class="lbl" text-anchor="end">Scribe v1</text>
+<rect x="231" y="829" width="90" height="22" rx="3" class="c0"><title>Scribe v1 · Streaming: no</title></rect>
+<text x="276.0" y="844.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="323" y="829" width="90" height="22" rx="3" class="c4"><title>Scribe v1 · Batch diar.: yes</title></rect>
+<text x="368.0" y="844.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="415" y="829" width="90" height="22" rx="3" class="c0"><title>Scribe v1 · Live diar.: no</title></rect>
+<text x="460.0" y="844.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="507" y="829" width="90" height="22" rx="3" class="c4"><title>Scribe v1 · Word ts: word</title></rect>
+<text x="552.0" y="844.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="829" width="90" height="22" rx="3" class="c3"><title>Scribe v1 · Keyterms: yes</title></rect>
+<text x="644.0" y="844.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="829" width="90" height="22" rx="3" class="cn"><title>Scribe v1 · Code-switch: ?</title></rect>
+<text x="736.0" y="844.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="829" width="90" height="22" rx="3" class="c4"><title>Scribe v1 · BYOK: yes</title></rect>
+<text x="828.0" y="844.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="829" width="90" height="22" rx="3" class="c0"><title>Scribe v1 · Lifecycle: retired</title></rect>
+<text x="920.0" y="844.0" class="lbl k0" text-anchor="middle">retired</text>
+<text x="222" y="868.0" class="lbl" text-anchor="end">Scribe v2</text>
+<rect x="231" y="853" width="90" height="22" rx="3" class="c0"><title>Scribe v2 · Streaming: no</title></rect>
+<text x="276.0" y="868.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="323" y="853" width="90" height="22" rx="3" class="c4"><title>Scribe v2 · Batch diar.: yes</title></rect>
+<text x="368.0" y="868.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="415" y="853" width="90" height="22" rx="3" class="c3"><title>Scribe v2 · Live diar.: documented</title></rect>
+<text x="460.0" y="868.0" class="lbl k3" text-anchor="middle">documented</text>
+<rect x="507" y="853" width="90" height="22" rx="3" class="c4"><title>Scribe v2 · Word ts: word</title></rect>
+<text x="552.0" y="868.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="853" width="90" height="22" rx="3" class="c3"><title>Scribe v2 · Keyterms: yes</title></rect>
+<text x="644.0" y="868.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="853" width="90" height="22" rx="3" class="cn"><title>Scribe v2 · Code-switch: ?</title></rect>
+<text x="736.0" y="868.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="853" width="90" height="22" rx="3" class="c4"><title>Scribe v2 · BYOK: yes</title></rect>
+<text x="828.0" y="868.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="853" width="90" height="22" rx="3" class="c4"><title>Scribe v2 · Lifecycle: GA</title></rect>
+<text x="920.0" y="868.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="892.0" class="lbl" text-anchor="end">Scribe v2 Realtime</text>
+<rect x="231" y="877" width="90" height="22" rx="3" class="c4"><title>Scribe v2 Realtime · Streaming: native</title></rect>
+<text x="276.0" y="892.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="877" width="90" height="22" rx="3" class="c0"><title>Scribe v2 Realtime · Batch diar.: no</title></rect>
+<text x="368.0" y="892.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="415" y="877" width="90" height="22" rx="3" class="c0"><title>Scribe v2 Realtime · Live diar.: no</title></rect>
+<text x="460.0" y="892.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="507" y="877" width="90" height="22" rx="3" class="c4"><title>Scribe v2 Realtime · Word ts: word</title></rect>
+<text x="552.0" y="892.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="877" width="90" height="22" rx="3" class="c3"><title>Scribe v2 Realtime · Keyterms: yes</title></rect>
+<text x="644.0" y="892.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="877" width="90" height="22" rx="3" class="cn"><title>Scribe v2 Realtime · Code-switch: ?</title></rect>
+<text x="736.0" y="892.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="877" width="90" height="22" rx="3" class="c4"><title>Scribe v2 Realtime · BYOK: yes</title></rect>
+<text x="828.0" y="892.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="877" width="90" height="22" rx="3" class="c4"><title>Scribe v2 Realtime · Lifecycle: GA</title></rect>
+<text x="920.0" y="892.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="916.0" class="lbl" text-anchor="end">Scribe v3</text>
+<rect x="231" y="901" width="90" height="22" rx="3" class="c0"><title>Scribe v3 · Streaming: no</title></rect>
+<text x="276.0" y="916.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="323" y="901" width="90" height="22" rx="3" class="c4"><title>Scribe v3 · Batch diar.: yes</title></rect>
+<text x="368.0" y="916.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="415" y="901" width="90" height="22" rx="3" class="c3"><title>Scribe v3 · Live diar.: documented</title></rect>
+<text x="460.0" y="916.0" class="lbl k3" text-anchor="middle">documented</text>
+<rect x="507" y="901" width="90" height="22" rx="3" class="c4"><title>Scribe v3 · Word ts: word</title></rect>
+<text x="552.0" y="916.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="901" width="90" height="22" rx="3" class="c3"><title>Scribe v3 · Keyterms: yes</title></rect>
+<text x="644.0" y="916.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="901" width="90" height="22" rx="3" class="cn"><title>Scribe v3 · Code-switch: ?</title></rect>
+<text x="736.0" y="916.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="901" width="90" height="22" rx="3" class="c4"><title>Scribe v3 · BYOK: yes</title></rect>
+<text x="828.0" y="916.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="901" width="90" height="22" rx="3" class="c4"><title>Scribe v3 · Lifecycle: GA</title></rect>
+<text x="920.0" y="916.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="940.0" class="lbl" text-anchor="end">Scribe v3 Live</text>
+<rect x="231" y="925" width="90" height="22" rx="3" class="c4"><title>Scribe v3 Live · Streaming: native</title></rect>
+<text x="276.0" y="940.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="925" width="90" height="22" rx="3" class="c4"><title>Scribe v3 Live · Batch diar.: yes</title></rect>
+<text x="368.0" y="940.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="415" y="925" width="90" height="22" rx="3" class="c3"><title>Scribe v3 Live · Live diar.: documented</title></rect>
+<text x="460.0" y="940.0" class="lbl k3" text-anchor="middle">documented</text>
+<rect x="507" y="925" width="90" height="22" rx="3" class="c4"><title>Scribe v3 Live · Word ts: word</title></rect>
+<text x="552.0" y="940.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="925" width="90" height="22" rx="3" class="c3"><title>Scribe v3 Live · Keyterms: yes</title></rect>
+<text x="644.0" y="940.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="925" width="90" height="22" rx="3" class="cn"><title>Scribe v3 Live · Code-switch: ?</title></rect>
+<text x="736.0" y="940.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="925" width="90" height="22" rx="3" class="c4"><title>Scribe v3 Live · BYOK: yes</title></rect>
+<text x="828.0" y="940.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="925" width="90" height="22" rx="3" class="c4"><title>Scribe v3 Live · Lifecycle: GA</title></rect>
+<text x="920.0" y="940.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="964.0" class="lbl" text-anchor="end">Gladia Solaria-1</text>
+<rect x="231" y="949" width="90" height="22" rx="3" class="c4"><title>Gladia Solaria-1 · Streaming: native</title></rect>
+<text x="276.0" y="964.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="949" width="90" height="22" rx="3" class="c4"><title>Gladia Solaria-1 · Batch diar.: yes</title></rect>
+<text x="368.0" y="964.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="415" y="949" width="90" height="22" rx="3" class="c3"><title>Gladia Solaria-1 · Live diar.: documented</title></rect>
+<text x="460.0" y="964.0" class="lbl k3" text-anchor="middle">documented</text>
+<rect x="507" y="949" width="90" height="22" rx="3" class="c4"><title>Gladia Solaria-1 · Word ts: word</title></rect>
+<text x="552.0" y="964.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="949" width="90" height="22" rx="3" class="c3"><title>Gladia Solaria-1 · Keyterms: yes</title></rect>
+<text x="644.0" y="964.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="949" width="90" height="22" rx="3" class="c4"><title>Gladia Solaria-1 · Code-switch: documented</title></rect>
+<text x="736.0" y="964.0" class="lbl k4" text-anchor="middle">documented</text>
+<rect x="783" y="949" width="90" height="22" rx="3" class="c4"><title>Gladia Solaria-1 · BYOK: yes</title></rect>
+<text x="828.0" y="964.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="949" width="90" height="22" rx="3" class="c4"><title>Gladia Solaria-1 · Lifecycle: GA</title></rect>
+<text x="920.0" y="964.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="988.0" class="lbl" text-anchor="end">Gladia Solaria-3</text>
+<rect x="231" y="973" width="90" height="22" rx="3" class="c0"><title>Gladia Solaria-3 · Streaming: no</title></rect>
+<text x="276.0" y="988.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="323" y="973" width="90" height="22" rx="3" class="c4"><title>Gladia Solaria-3 · Batch diar.: yes</title></rect>
+<text x="368.0" y="988.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="415" y="973" width="90" height="22" rx="3" class="c3"><title>Gladia Solaria-3 · Live diar.: documented</title></rect>
+<text x="460.0" y="988.0" class="lbl k3" text-anchor="middle">documented</text>
+<rect x="507" y="973" width="90" height="22" rx="3" class="c4"><title>Gladia Solaria-3 · Word ts: word</title></rect>
+<text x="552.0" y="988.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="973" width="90" height="22" rx="3" class="c3"><title>Gladia Solaria-3 · Keyterms: yes</title></rect>
+<text x="644.0" y="988.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="973" width="90" height="22" rx="3" class="c0"><title>Gladia Solaria-3 · Code-switch: no</title></rect>
+<text x="736.0" y="988.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="783" y="973" width="90" height="22" rx="3" class="c4"><title>Gladia Solaria-3 · BYOK: yes</title></rect>
+<text x="828.0" y="988.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="973" width="90" height="22" rx="3" class="c4"><title>Gladia Solaria-3 · Lifecycle: GA</title></rect>
+<text x="920.0" y="988.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="1012.0" class="lbl" text-anchor="end">Gnani Prisma v2.5</text>
+<rect x="231" y="997" width="90" height="22" rx="3" class="c4"><title>Gnani Prisma v2.5 · Streaming: native</title></rect>
+<text x="276.0" y="1012.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="997" width="90" height="22" rx="3" class="c4"><title>Gnani Prisma v2.5 · Batch diar.: yes</title></rect>
+<text x="368.0" y="1012.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="415" y="997" width="90" height="22" rx="3" class="c0"><title>Gnani Prisma v2.5 · Live diar.: no</title></rect>
+<text x="460.0" y="1012.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="507" y="997" width="90" height="22" rx="3" class="cn"><title>Gnani Prisma v2.5 · Word ts: ?</title></rect>
+<text x="552.0" y="1012.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="599" y="997" width="90" height="22" rx="3" class="c3"><title>Gnani Prisma v2.5 · Keyterms: yes</title></rect>
+<text x="644.0" y="1012.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="997" width="90" height="22" rx="3" class="cn"><title>Gnani Prisma v2.5 · Code-switch: ?</title></rect>
+<text x="736.0" y="1012.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="997" width="90" height="22" rx="3" class="c4"><title>Gnani Prisma v2.5 · BYOK: yes</title></rect>
+<text x="828.0" y="1012.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="997" width="90" height="22" rx="3" class="c4"><title>Gnani Prisma v2.5 · Lifecycle: GA</title></rect>
+<text x="920.0" y="1012.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="1036.0" class="lbl" text-anchor="end">Gnani Prisma v3.0</text>
+<rect x="231" y="1021" width="90" height="22" rx="3" class="c4"><title>Gnani Prisma v3.0 · Streaming: native</title></rect>
+<text x="276.0" y="1036.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="1021" width="90" height="22" rx="3" class="c4"><title>Gnani Prisma v3.0 · Batch diar.: yes</title></rect>
+<text x="368.0" y="1036.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="415" y="1021" width="90" height="22" rx="3" class="c0"><title>Gnani Prisma v3.0 · Live diar.: no</title></rect>
+<text x="460.0" y="1036.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="507" y="1021" width="90" height="22" rx="3" class="c2"><title>Gnani Prisma v3.0 · Word ts: segment</title></rect>
+<text x="552.0" y="1036.0" class="lbl k2" text-anchor="middle">segment</text>
+<rect x="599" y="1021" width="90" height="22" rx="3" class="c3"><title>Gnani Prisma v3.0 · Keyterms: yes</title></rect>
+<text x="644.0" y="1036.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="1021" width="90" height="22" rx="3" class="c4"><title>Gnani Prisma v3.0 · Code-switch: documented</title></rect>
+<text x="736.0" y="1036.0" class="lbl k4" text-anchor="middle">documented</text>
+<rect x="783" y="1021" width="90" height="22" rx="3" class="c4"><title>Gnani Prisma v3.0 · BYOK: yes</title></rect>
+<text x="828.0" y="1036.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="1021" width="90" height="22" rx="3" class="c4"><title>Gnani Prisma v3.0 · Lifecycle: GA</title></rect>
+<text x="920.0" y="1036.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="1060.0" class="lbl" text-anchor="end">Chirp (Cloud Speech-to-Text V2, fi</text>
+<rect x="231" y="1045" width="90" height="22" rx="3" class="c0"><title>Chirp (Cloud Speech-to-Text V2, fi · Streaming: no</title></rect>
+<text x="276.0" y="1060.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="323" y="1045" width="90" height="22" rx="3" class="c0"><title>Chirp (Cloud Speech-to-Text V2, fi · Batch diar.: no</title></rect>
+<text x="368.0" y="1060.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="415" y="1045" width="90" height="22" rx="3" class="c0"><title>Chirp (Cloud Speech-to-Text V2, fi · Live diar.: no</title></rect>
+<text x="460.0" y="1060.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="507" y="1045" width="90" height="22" rx="3" class="c4"><title>Chirp (Cloud Speech-to-Text V2, fi · Word ts: word</title></rect>
+<text x="552.0" y="1060.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="1045" width="90" height="22" rx="3" class="c3"><title>Chirp (Cloud Speech-to-Text V2, fi · Keyterms: yes</title></rect>
+<text x="644.0" y="1060.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="1045" width="90" height="22" rx="3" class="cn"><title>Chirp (Cloud Speech-to-Text V2, fi · Code-switch: ?</title></rect>
+<text x="736.0" y="1060.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="1045" width="90" height="22" rx="3" class="c4"><title>Chirp (Cloud Speech-to-Text V2, fi · BYOK: yes</title></rect>
+<text x="828.0" y="1060.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="1045" width="90" height="22" rx="3" class="c4"><title>Chirp (Cloud Speech-to-Text V2, fi · Lifecycle: GA</title></rect>
+<text x="920.0" y="1060.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="1084.0" class="lbl" text-anchor="end">Chirp 2 (Cloud Speech-to-Text V2)</text>
+<rect x="231" y="1069" width="90" height="22" rx="3" class="c4"><title>Chirp 2 (Cloud Speech-to-Text V2) · Streaming: native</title></rect>
+<text x="276.0" y="1084.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="1069" width="90" height="22" rx="3" class="c0"><title>Chirp 2 (Cloud Speech-to-Text V2) · Batch diar.: no</title></rect>
+<text x="368.0" y="1084.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="415" y="1069" width="90" height="22" rx="3" class="c0"><title>Chirp 2 (Cloud Speech-to-Text V2) · Live diar.: no</title></rect>
+<text x="460.0" y="1084.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="507" y="1069" width="90" height="22" rx="3" class="c4"><title>Chirp 2 (Cloud Speech-to-Text V2) · Word ts: word</title></rect>
+<text x="552.0" y="1084.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="1069" width="90" height="22" rx="3" class="c3"><title>Chirp 2 (Cloud Speech-to-Text V2) · Keyterms: yes</title></rect>
+<text x="644.0" y="1084.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="1069" width="90" height="22" rx="3" class="cn"><title>Chirp 2 (Cloud Speech-to-Text V2) · Code-switch: ?</title></rect>
+<text x="736.0" y="1084.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="1069" width="90" height="22" rx="3" class="cn"><title>Chirp 2 (Cloud Speech-to-Text V2) · BYOK: ?</title></rect>
+<text x="828.0" y="1084.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="875" y="1069" width="90" height="22" rx="3" class="c4"><title>Chirp 2 (Cloud Speech-to-Text V2) · Lifecycle: GA</title></rect>
+<text x="920.0" y="1084.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="1108.0" class="lbl" text-anchor="end">Chirp 3: Transcription (Cloud Spee</text>
+<rect x="231" y="1093" width="90" height="22" rx="3" class="c4"><title>Chirp 3: Transcription (Cloud Spee · Streaming: native</title></rect>
+<text x="276.0" y="1108.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="1093" width="90" height="22" rx="3" class="c4"><title>Chirp 3: Transcription (Cloud Spee · Batch diar.: yes</title></rect>
+<text x="368.0" y="1108.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="415" y="1093" width="90" height="22" rx="3" class="c3"><title>Chirp 3: Transcription (Cloud Spee · Live diar.: documented</title></rect>
+<text x="460.0" y="1108.0" class="lbl k3" text-anchor="middle">documented</text>
+<rect x="507" y="1093" width="90" height="22" rx="3" class="c4"><title>Chirp 3: Transcription (Cloud Spee · Word ts: word</title></rect>
+<text x="552.0" y="1108.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="1093" width="90" height="22" rx="3" class="c3"><title>Chirp 3: Transcription (Cloud Spee · Keyterms: yes</title></rect>
+<text x="644.0" y="1108.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="1093" width="90" height="22" rx="3" class="cn"><title>Chirp 3: Transcription (Cloud Spee · Code-switch: ?</title></rect>
+<text x="736.0" y="1108.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="1093" width="90" height="22" rx="3" class="cn"><title>Chirp 3: Transcription (Cloud Spee · BYOK: ?</title></rect>
+<text x="828.0" y="1108.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="875" y="1093" width="90" height="22" rx="3" class="c4"><title>Chirp 3: Transcription (Cloud Spee · Lifecycle: GA</title></rect>
+<text x="920.0" y="1108.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="1132.0" class="lbl" text-anchor="end">Cloud Speech-to-Text V1, model fie</text>
+<rect x="231" y="1117" width="90" height="22" rx="3" class="c4"><title>Cloud Speech-to-Text V1, model fie · Streaming: native</title></rect>
+<text x="276.0" y="1132.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="1117" width="90" height="22" rx="3" class="c4"><title>Cloud Speech-to-Text V1, model fie · Batch diar.: yes</title></rect>
+<text x="368.0" y="1132.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="415" y="1117" width="90" height="22" rx="3" class="cn"><title>Cloud Speech-to-Text V1, model fie · Live diar.: ?</title></rect>
+<text x="460.0" y="1132.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="507" y="1117" width="90" height="22" rx="3" class="c4"><title>Cloud Speech-to-Text V1, model fie · Word ts: word</title></rect>
+<text x="552.0" y="1132.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="1117" width="90" height="22" rx="3" class="c3"><title>Cloud Speech-to-Text V1, model fie · Keyterms: yes</title></rect>
+<text x="644.0" y="1132.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="1117" width="90" height="22" rx="3" class="cn"><title>Cloud Speech-to-Text V1, model fie · Code-switch: ?</title></rect>
+<text x="736.0" y="1132.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="1117" width="90" height="22" rx="3" class="c4"><title>Cloud Speech-to-Text V1, model fie · BYOK: yes</title></rect>
+<text x="828.0" y="1132.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="1117" width="90" height="22" rx="3" class="c4"><title>Cloud Speech-to-Text V1, model fie · Lifecycle: GA</title></rect>
+<text x="920.0" y="1132.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="1156.0" class="lbl" text-anchor="end">Cloud Speech-to-Text latest_long (</text>
+<rect x="231" y="1141" width="90" height="22" rx="3" class="c4"><title>Cloud Speech-to-Text latest_long ( · Streaming: native</title></rect>
+<text x="276.0" y="1156.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="1141" width="90" height="22" rx="3" class="c4"><title>Cloud Speech-to-Text latest_long ( · Batch diar.: yes</title></rect>
+<text x="368.0" y="1156.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="415" y="1141" width="90" height="22" rx="3" class="c3"><title>Cloud Speech-to-Text latest_long ( · Live diar.: documented</title></rect>
+<text x="460.0" y="1156.0" class="lbl k3" text-anchor="middle">documented</text>
+<rect x="507" y="1141" width="90" height="22" rx="3" class="c4"><title>Cloud Speech-to-Text latest_long ( · Word ts: word</title></rect>
+<text x="552.0" y="1156.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="1141" width="90" height="22" rx="3" class="c3"><title>Cloud Speech-to-Text latest_long ( · Keyterms: yes</title></rect>
+<text x="644.0" y="1156.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="1141" width="90" height="22" rx="3" class="cn"><title>Cloud Speech-to-Text latest_long ( · Code-switch: ?</title></rect>
+<text x="736.0" y="1156.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="1141" width="90" height="22" rx="3" class="c4"><title>Cloud Speech-to-Text latest_long ( · BYOK: yes</title></rect>
+<text x="828.0" y="1156.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="1141" width="90" height="22" rx="3" class="c4"><title>Cloud Speech-to-Text latest_long ( · Lifecycle: GA</title></rect>
+<text x="920.0" y="1156.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="1180.0" class="lbl" text-anchor="end">Gemini 3.5 Transcribe (+ Live vari</text>
+<rect x="231" y="1165" width="90" height="22" rx="3" class="c4"><title>Gemini 3.5 Transcribe (+ Live vari · Streaming: native</title></rect>
+<text x="276.0" y="1180.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="1165" width="90" height="22" rx="3" class="c4"><title>Gemini 3.5 Transcribe (+ Live vari · Batch diar.: yes</title></rect>
+<text x="368.0" y="1180.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="415" y="1165" width="90" height="22" rx="3" class="cn"><title>Gemini 3.5 Transcribe (+ Live vari · Live diar.: ?</title></rect>
+<text x="460.0" y="1180.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="507" y="1165" width="90" height="22" rx="3" class="c4"><title>Gemini 3.5 Transcribe (+ Live vari · Word ts: word</title></rect>
+<text x="552.0" y="1180.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="1165" width="90" height="22" rx="3" class="c3"><title>Gemini 3.5 Transcribe (+ Live vari · Keyterms: yes</title></rect>
+<text x="644.0" y="1180.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="1165" width="90" height="22" rx="3" class="c4"><title>Gemini 3.5 Transcribe (+ Live vari · Code-switch: documented</title></rect>
+<text x="736.0" y="1180.0" class="lbl k4" text-anchor="middle">documented</text>
+<rect x="783" y="1165" width="90" height="22" rx="3" class="c4"><title>Gemini 3.5 Transcribe (+ Live vari · BYOK: yes</title></rect>
+<text x="828.0" y="1180.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="1165" width="90" height="22" rx="3" class="c4"><title>Gemini 3.5 Transcribe (+ Live vari · Lifecycle: GA</title></rect>
+<text x="920.0" y="1180.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="1204.0" class="lbl" text-anchor="end">Gemini Transcribe 1</text>
+<rect x="231" y="1189" width="90" height="22" rx="3" class="c0"><title>Gemini Transcribe 1 · Streaming: no</title></rect>
+<text x="276.0" y="1204.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="323" y="1189" width="90" height="22" rx="3" class="c4"><title>Gemini Transcribe 1 · Batch diar.: yes</title></rect>
+<text x="368.0" y="1204.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="415" y="1189" width="90" height="22" rx="3" class="cn"><title>Gemini Transcribe 1 · Live diar.: ?</title></rect>
+<text x="460.0" y="1204.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="507" y="1189" width="90" height="22" rx="3" class="c4"><title>Gemini Transcribe 1 · Word ts: word</title></rect>
+<text x="552.0" y="1204.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="1189" width="90" height="22" rx="3" class="c3"><title>Gemini Transcribe 1 · Keyterms: yes</title></rect>
+<text x="644.0" y="1204.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="1189" width="90" height="22" rx="3" class="c4"><title>Gemini Transcribe 1 · Code-switch: documented</title></rect>
+<text x="736.0" y="1204.0" class="lbl k4" text-anchor="middle">documented</text>
+<rect x="783" y="1189" width="90" height="22" rx="3" class="c4"><title>Gemini Transcribe 1 · BYOK: yes</title></rect>
+<text x="828.0" y="1204.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="1189" width="90" height="22" rx="3" class="c4"><title>Gemini Transcribe 1 · Lifecycle: GA</title></rect>
+<text x="920.0" y="1204.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="1228.0" class="lbl" text-anchor="end">Gemini Transcribe Live 1</text>
+<rect x="231" y="1213" width="90" height="22" rx="3" class="c4"><title>Gemini Transcribe Live 1 · Streaming: native</title></rect>
+<text x="276.0" y="1228.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="1213" width="90" height="22" rx="3" class="c0"><title>Gemini Transcribe Live 1 · Batch diar.: no</title></rect>
+<text x="368.0" y="1228.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="415" y="1213" width="90" height="22" rx="3" class="c0"><title>Gemini Transcribe Live 1 · Live diar.: no</title></rect>
+<text x="460.0" y="1228.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="507" y="1213" width="90" height="22" rx="3" class="c0"><title>Gemini Transcribe Live 1 · Word ts: none</title></rect>
+<text x="552.0" y="1228.0" class="lbl k0" text-anchor="middle">none</text>
+<rect x="599" y="1213" width="90" height="22" rx="3" class="c3"><title>Gemini Transcribe Live 1 · Keyterms: yes</title></rect>
+<text x="644.0" y="1228.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="1213" width="90" height="22" rx="3" class="c4"><title>Gemini Transcribe Live 1 · Code-switch: documented</title></rect>
+<text x="736.0" y="1228.0" class="lbl k4" text-anchor="middle">documented</text>
+<rect x="783" y="1213" width="90" height="22" rx="3" class="c4"><title>Gemini Transcribe Live 1 · BYOK: yes</title></rect>
+<text x="828.0" y="1228.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="1213" width="90" height="22" rx="3" class="c4"><title>Gemini Transcribe Live 1 · Lifecycle: GA</title></rect>
+<text x="920.0" y="1228.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="1252.0" class="lbl" text-anchor="end">Gemini 2.0 Flash</text>
+<rect x="231" y="1237" width="90" height="22" rx="3" class="c0"><title>Gemini 2.0 Flash · Streaming: no</title></rect>
+<text x="276.0" y="1252.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="323" y="1237" width="90" height="22" rx="3" class="c0"><title>Gemini 2.0 Flash · Batch diar.: no</title></rect>
+<text x="368.0" y="1252.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="415" y="1237" width="90" height="22" rx="3" class="c0"><title>Gemini 2.0 Flash · Live diar.: no</title></rect>
+<text x="460.0" y="1252.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="507" y="1237" width="90" height="22" rx="3" class="cn"><title>Gemini 2.0 Flash · Word ts: ?</title></rect>
+<text x="552.0" y="1252.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="599" y="1237" width="90" height="22" rx="3" class="c3"><title>Gemini 2.0 Flash · Keyterms: yes</title></rect>
+<text x="644.0" y="1252.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="1237" width="90" height="22" rx="3" class="cn"><title>Gemini 2.0 Flash · Code-switch: ?</title></rect>
+<text x="736.0" y="1252.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="1237" width="90" height="22" rx="3" class="cn"><title>Gemini 2.0 Flash · BYOK: ?</title></rect>
+<text x="828.0" y="1252.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="875" y="1237" width="90" height="22" rx="3" class="c0"><title>Gemini 2.0 Flash · Lifecycle: retired</title></rect>
+<text x="920.0" y="1252.0" class="lbl k0" text-anchor="middle">retired</text>
+<text x="222" y="1276.0" class="lbl" text-anchor="end">Gemini 2.5 Flash</text>
+<rect x="231" y="1261" width="90" height="22" rx="3" class="c0"><title>Gemini 2.5 Flash · Streaming: no</title></rect>
+<text x="276.0" y="1276.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="323" y="1261" width="90" height="22" rx="3" class="c0"><title>Gemini 2.5 Flash · Batch diar.: no</title></rect>
+<text x="368.0" y="1276.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="415" y="1261" width="90" height="22" rx="3" class="c0"><title>Gemini 2.5 Flash · Live diar.: no</title></rect>
+<text x="460.0" y="1276.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="507" y="1261" width="90" height="22" rx="3" class="c2"><title>Gemini 2.5 Flash · Word ts: segment</title></rect>
+<text x="552.0" y="1276.0" class="lbl k2" text-anchor="middle">segment</text>
+<rect x="599" y="1261" width="90" height="22" rx="3" class="c3"><title>Gemini 2.5 Flash · Keyterms: yes</title></rect>
+<text x="644.0" y="1276.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="1261" width="90" height="22" rx="3" class="cn"><title>Gemini 2.5 Flash · Code-switch: ?</title></rect>
+<text x="736.0" y="1276.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="1261" width="90" height="22" rx="3" class="c4"><title>Gemini 2.5 Flash · BYOK: yes</title></rect>
+<text x="828.0" y="1276.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="1261" width="90" height="22" rx="3" class="c0"><title>Gemini 2.5 Flash · Lifecycle: retired</title></rect>
+<text x="920.0" y="1276.0" class="lbl k0" text-anchor="middle">retired</text>
+<text x="222" y="1300.0" class="lbl" text-anchor="end">Gemini 2.5 Flash-Lite</text>
+<rect x="231" y="1285" width="90" height="22" rx="3" class="c0"><title>Gemini 2.5 Flash-Lite · Streaming: no</title></rect>
+<text x="276.0" y="1300.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="323" y="1285" width="90" height="22" rx="3" class="c0"><title>Gemini 2.5 Flash-Lite · Batch diar.: no</title></rect>
+<text x="368.0" y="1300.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="415" y="1285" width="90" height="22" rx="3" class="c0"><title>Gemini 2.5 Flash-Lite · Live diar.: no</title></rect>
+<text x="460.0" y="1300.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="507" y="1285" width="90" height="22" rx="3" class="c2"><title>Gemini 2.5 Flash-Lite · Word ts: segment</title></rect>
+<text x="552.0" y="1300.0" class="lbl k2" text-anchor="middle">segment</text>
+<rect x="599" y="1285" width="90" height="22" rx="3" class="c3"><title>Gemini 2.5 Flash-Lite · Keyterms: yes</title></rect>
+<text x="644.0" y="1300.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="1285" width="90" height="22" rx="3" class="cn"><title>Gemini 2.5 Flash-Lite · Code-switch: ?</title></rect>
+<text x="736.0" y="1300.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="1285" width="90" height="22" rx="3" class="c4"><title>Gemini 2.5 Flash-Lite · BYOK: yes</title></rect>
+<text x="828.0" y="1300.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="1285" width="90" height="22" rx="3" class="c4"><title>Gemini 2.5 Flash-Lite · Lifecycle: GA</title></rect>
+<text x="920.0" y="1300.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="1324.0" class="lbl" text-anchor="end">Gemini 2.5 Pro</text>
+<rect x="231" y="1309" width="90" height="22" rx="3" class="c0"><title>Gemini 2.5 Pro · Streaming: no</title></rect>
+<text x="276.0" y="1324.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="323" y="1309" width="90" height="22" rx="3" class="c0"><title>Gemini 2.5 Pro · Batch diar.: no</title></rect>
+<text x="368.0" y="1324.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="415" y="1309" width="90" height="22" rx="3" class="c0"><title>Gemini 2.5 Pro · Live diar.: no</title></rect>
+<text x="460.0" y="1324.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="507" y="1309" width="90" height="22" rx="3" class="c2"><title>Gemini 2.5 Pro · Word ts: segment</title></rect>
+<text x="552.0" y="1324.0" class="lbl k2" text-anchor="middle">segment</text>
+<rect x="599" y="1309" width="90" height="22" rx="3" class="c3"><title>Gemini 2.5 Pro · Keyterms: yes</title></rect>
+<text x="644.0" y="1324.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="1309" width="90" height="22" rx="3" class="cn"><title>Gemini 2.5 Pro · Code-switch: ?</title></rect>
+<text x="736.0" y="1324.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="1309" width="90" height="22" rx="3" class="c4"><title>Gemini 2.5 Pro · BYOK: yes</title></rect>
+<text x="828.0" y="1324.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="1309" width="90" height="22" rx="3" class="c0"><title>Gemini 2.5 Pro · Lifecycle: retired</title></rect>
+<text x="920.0" y="1324.0" class="lbl k0" text-anchor="middle">retired</text>
+<text x="222" y="1348.0" class="lbl" text-anchor="end">Gemini 3 Flash Preview</text>
+<rect x="231" y="1333" width="90" height="22" rx="3" class="c0"><title>Gemini 3 Flash Preview · Streaming: no</title></rect>
+<text x="276.0" y="1348.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="323" y="1333" width="90" height="22" rx="3" class="c0"><title>Gemini 3 Flash Preview · Batch diar.: no</title></rect>
+<text x="368.0" y="1348.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="415" y="1333" width="90" height="22" rx="3" class="c0"><title>Gemini 3 Flash Preview · Live diar.: no</title></rect>
+<text x="460.0" y="1348.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="507" y="1333" width="90" height="22" rx="3" class="c2"><title>Gemini 3 Flash Preview · Word ts: segment</title></rect>
+<text x="552.0" y="1348.0" class="lbl k2" text-anchor="middle">segment</text>
+<rect x="599" y="1333" width="90" height="22" rx="3" class="c3"><title>Gemini 3 Flash Preview · Keyterms: yes</title></rect>
+<text x="644.0" y="1348.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="1333" width="90" height="22" rx="3" class="cn"><title>Gemini 3 Flash Preview · Code-switch: ?</title></rect>
+<text x="736.0" y="1348.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="1333" width="90" height="22" rx="3" class="c4"><title>Gemini 3 Flash Preview · BYOK: yes</title></rect>
+<text x="828.0" y="1348.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="1333" width="90" height="22" rx="3" class="c2"><title>Gemini 3 Flash Preview · Lifecycle: preview</title></rect>
+<text x="920.0" y="1348.0" class="lbl k2" text-anchor="middle">preview</text>
+<text x="222" y="1372.0" class="lbl" text-anchor="end">Gemini 3 Pro (Preview)</text>
+<rect x="231" y="1357" width="90" height="22" rx="3" class="c0"><title>Gemini 3 Pro (Preview) · Streaming: no</title></rect>
+<text x="276.0" y="1372.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="323" y="1357" width="90" height="22" rx="3" class="c0"><title>Gemini 3 Pro (Preview) · Batch diar.: no</title></rect>
+<text x="368.0" y="1372.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="415" y="1357" width="90" height="22" rx="3" class="c0"><title>Gemini 3 Pro (Preview) · Live diar.: no</title></rect>
+<text x="460.0" y="1372.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="507" y="1357" width="90" height="22" rx="3" class="c2"><title>Gemini 3 Pro (Preview) · Word ts: segment</title></rect>
+<text x="552.0" y="1372.0" class="lbl k2" text-anchor="middle">segment</text>
+<rect x="599" y="1357" width="90" height="22" rx="3" class="c3"><title>Gemini 3 Pro (Preview) · Keyterms: yes</title></rect>
+<text x="644.0" y="1372.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="1357" width="90" height="22" rx="3" class="cn"><title>Gemini 3 Pro (Preview) · Code-switch: ?</title></rect>
+<text x="736.0" y="1372.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="1357" width="90" height="22" rx="3" class="c4"><title>Gemini 3 Pro (Preview) · BYOK: yes</title></rect>
+<text x="828.0" y="1372.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="1357" width="90" height="22" rx="3" class="c0"><title>Gemini 3 Pro (Preview) · Lifecycle: retired</title></rect>
+<text x="920.0" y="1372.0" class="lbl k0" text-anchor="middle">retired</text>
+<text x="222" y="1396.0" class="lbl" text-anchor="end">Gemini 3.1 Flash-Lite</text>
+<rect x="231" y="1381" width="90" height="22" rx="3" class="c0"><title>Gemini 3.1 Flash-Lite · Streaming: no</title></rect>
+<text x="276.0" y="1396.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="323" y="1381" width="90" height="22" rx="3" class="c0"><title>Gemini 3.1 Flash-Lite · Batch diar.: no</title></rect>
+<text x="368.0" y="1396.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="415" y="1381" width="90" height="22" rx="3" class="c0"><title>Gemini 3.1 Flash-Lite · Live diar.: no</title></rect>
+<text x="460.0" y="1396.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="507" y="1381" width="90" height="22" rx="3" class="c2"><title>Gemini 3.1 Flash-Lite · Word ts: segment</title></rect>
+<text x="552.0" y="1396.0" class="lbl k2" text-anchor="middle">segment</text>
+<rect x="599" y="1381" width="90" height="22" rx="3" class="c3"><title>Gemini 3.1 Flash-Lite · Keyterms: yes</title></rect>
+<text x="644.0" y="1396.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="1381" width="90" height="22" rx="3" class="cn"><title>Gemini 3.1 Flash-Lite · Code-switch: ?</title></rect>
+<text x="736.0" y="1396.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="1381" width="90" height="22" rx="3" class="c4"><title>Gemini 3.1 Flash-Lite · BYOK: yes</title></rect>
+<text x="828.0" y="1396.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="1381" width="90" height="22" rx="3" class="c4"><title>Gemini 3.1 Flash-Lite · Lifecycle: GA</title></rect>
+<text x="920.0" y="1396.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="1420.0" class="lbl" text-anchor="end">Gemini 3.1 Pro Preview</text>
+<rect x="231" y="1405" width="90" height="22" rx="3" class="c0"><title>Gemini 3.1 Pro Preview · Streaming: no</title></rect>
+<text x="276.0" y="1420.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="323" y="1405" width="90" height="22" rx="3" class="c0"><title>Gemini 3.1 Pro Preview · Batch diar.: no</title></rect>
+<text x="368.0" y="1420.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="415" y="1405" width="90" height="22" rx="3" class="c0"><title>Gemini 3.1 Pro Preview · Live diar.: no</title></rect>
+<text x="460.0" y="1420.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="507" y="1405" width="90" height="22" rx="3" class="c2"><title>Gemini 3.1 Pro Preview · Word ts: segment</title></rect>
+<text x="552.0" y="1420.0" class="lbl k2" text-anchor="middle">segment</text>
+<rect x="599" y="1405" width="90" height="22" rx="3" class="c3"><title>Gemini 3.1 Pro Preview · Keyterms: yes</title></rect>
+<text x="644.0" y="1420.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="1405" width="90" height="22" rx="3" class="cn"><title>Gemini 3.1 Pro Preview · Code-switch: ?</title></rect>
+<text x="736.0" y="1420.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="1405" width="90" height="22" rx="3" class="c4"><title>Gemini 3.1 Pro Preview · BYOK: yes</title></rect>
+<text x="828.0" y="1420.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="1405" width="90" height="22" rx="3" class="c2"><title>Gemini 3.1 Pro Preview · Lifecycle: preview</title></rect>
+<text x="920.0" y="1420.0" class="lbl k2" text-anchor="middle">preview</text>
+<text x="222" y="1444.0" class="lbl" text-anchor="end">Gemini 3.6 Flash (cited as &#x27;Gemini</text>
+<rect x="231" y="1429" width="90" height="22" rx="3" class="c0"><title>Gemini 3.6 Flash (cited as &#x27;Gemini · Streaming: no</title></rect>
+<text x="276.0" y="1444.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="323" y="1429" width="90" height="22" rx="3" class="c0"><title>Gemini 3.6 Flash (cited as &#x27;Gemini · Batch diar.: no</title></rect>
+<text x="368.0" y="1444.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="415" y="1429" width="90" height="22" rx="3" class="c0"><title>Gemini 3.6 Flash (cited as &#x27;Gemini · Live diar.: no</title></rect>
+<text x="460.0" y="1444.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="507" y="1429" width="90" height="22" rx="3" class="c2"><title>Gemini 3.6 Flash (cited as &#x27;Gemini · Word ts: segment</title></rect>
+<text x="552.0" y="1444.0" class="lbl k2" text-anchor="middle">segment</text>
+<rect x="599" y="1429" width="90" height="22" rx="3" class="c3"><title>Gemini 3.6 Flash (cited as &#x27;Gemini · Keyterms: yes</title></rect>
+<text x="644.0" y="1444.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="1429" width="90" height="22" rx="3" class="cn"><title>Gemini 3.6 Flash (cited as &#x27;Gemini · Code-switch: ?</title></rect>
+<text x="736.0" y="1444.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="1429" width="90" height="22" rx="3" class="c4"><title>Gemini 3.6 Flash (cited as &#x27;Gemini · BYOK: yes</title></rect>
+<text x="828.0" y="1444.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="1429" width="90" height="22" rx="3" class="c4"><title>Gemini 3.6 Flash (cited as &#x27;Gemini · Lifecycle: GA</title></rect>
+<text x="920.0" y="1444.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="1468.0" class="lbl" text-anchor="end">Gradium Speech-to-Text (model_name</text>
+<rect x="231" y="1453" width="90" height="22" rx="3" class="c4"><title>Gradium Speech-to-Text (model_name · Streaming: native</title></rect>
+<text x="276.0" y="1468.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="1453" width="90" height="22" rx="3" class="c0"><title>Gradium Speech-to-Text (model_name · Batch diar.: no</title></rect>
+<text x="368.0" y="1468.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="415" y="1453" width="90" height="22" rx="3" class="c0"><title>Gradium Speech-to-Text (model_name · Live diar.: no</title></rect>
+<text x="460.0" y="1468.0" class="lbl k0" text-anchor="middle">no</text>
+<rect x="507" y="1453" width="90" height="22" rx="3" class="c4"><title>Gradium Speech-to-Text (model_name · Word ts: word</title></rect>
+<text x="552.0" y="1468.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="1453" width="90" height="22" rx="3" class="c3"><title>Gradium Speech-to-Text (model_name · Keyterms: yes</title></rect>
+<text x="644.0" y="1468.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="1453" width="90" height="22" rx="3" class="cn"><title>Gradium Speech-to-Text (model_name · Code-switch: ?</title></rect>
+<text x="736.0" y="1468.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="1453" width="90" height="22" rx="3" class="c4"><title>Gradium Speech-to-Text (model_name · BYOK: yes</title></rect>
+<text x="828.0" y="1468.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="1453" width="90" height="22" rx="3" class="c4"><title>Gradium Speech-to-Text (model_name · Lifecycle: GA</title></rect>
+<text x="920.0" y="1468.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="222" y="1492.0" class="lbl" text-anchor="end">Guava Daytona STT</text>
+<rect x="231" y="1477" width="90" height="22" rx="3" class="c4"><title>Guava Daytona STT · Streaming: native</title></rect>
+<text x="276.0" y="1492.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="1477" width="90" height="22" rx="3" class="cn"><title>Guava Daytona STT · Batch diar.: ?</title></rect>
+<text x="368.0" y="1492.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="415" y="1477" width="90" height="22" rx="3" class="cn"><title>Guava Daytona STT · Live diar.: ?</title></rect>
+<text x="460.0" y="1492.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="507" y="1477" width="90" height="22" rx="3" class="cn"><title>Guava Daytona STT · Word ts: ?</title></rect>
+<text x="552.0" y="1492.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="599" y="1477" width="90" height="22" rx="3" class="c3"><title>Guava Daytona STT · Keyterms: yes</title></rect>
+<text x="644.0" y="1492.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="1477" width="90" height="22" rx="3" class="cn"><title>Guava Daytona STT · Code-switch: ?</title></rect>
+<text x="736.0" y="1492.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="1477" width="90" height="22" rx="3" class="cn"><title>Guava Daytona STT · BYOK: ?</title></rect>
+<text x="828.0" y="1492.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="875" y="1477" width="90" height="22" rx="3" class="cn"><title>Guava Daytona STT · Lifecycle: unknown</title></rect>
+<text x="920.0" y="1492.0" class="lbl t2" text-anchor="middle">unknown</text>
+<text x="222" y="1516.0" class="lbl" text-anchor="end">IBM Watson Speech to Text (service</text>
+<rect x="231" y="1501" width="90" height="22" rx="3" class="c4"><title>IBM Watson Speech to Text (service · Streaming: native</title></rect>
+<text x="276.0" y="1516.0" class="lbl k4" text-anchor="middle">native</text>
+<rect x="323" y="1501" width="90" height="22" rx="3" class="c4"><title>IBM Watson Speech to Text (service · Batch diar.: yes</title></rect>
+<text x="368.0" y="1516.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="415" y="1501" width="90" height="22" rx="3" class="cn"><title>IBM Watson Speech to Text (service · Live diar.: ?</title></rect>
+<text x="460.0" y="1516.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="507" y="1501" width="90" height="22" rx="3" class="c4"><title>IBM Watson Speech to Text (service · Word ts: word</title></rect>
+<text x="552.0" y="1516.0" class="lbl k4" text-anchor="middle">word</text>
+<rect x="599" y="1501" width="90" height="22" rx="3" class="c3"><title>IBM Watson Speech to Text (service · Keyterms: yes</title></rect>
+<text x="644.0" y="1516.0" class="lbl k3" text-anchor="middle">yes</text>
+<rect x="691" y="1501" width="90" height="22" rx="3" class="cn"><title>IBM Watson Speech to Text (service · Code-switch: ?</title></rect>
+<text x="736.0" y="1516.0" class="lbl t2" text-anchor="middle">?</text>
+<rect x="783" y="1501" width="90" height="22" rx="3" class="c4"><title>IBM Watson Speech to Text (service · BYOK: yes</title></rect>
+<text x="828.0" y="1516.0" class="lbl k4" text-anchor="middle">yes</text>
+<rect x="875" y="1501" width="90" height="22" rx="3" class="c4"><title>IBM Watson Speech to Text (service · Lifecycle: GA</title></rect>
+<text x="920.0" y="1516.0" class="lbl k4" text-anchor="middle">GA</text>
+<text x="16" y="1566" class="t2">Cells carry text labels so meaning never relies on colour. Source: data/model-catalog.json.</text>
+</svg>

@@ -1,0 +1,2 @@
+model_id,value,tier,evidence,note
+openmoss/moss-transcribe-diarize-pro,1,C,S-WS11CLOUD8-020;S-WS11CLOUD8-023,"Cloud-only: diarization runs only on the MOSS API (POST /v1/audio/transcriptions with diarize=true). No weights are published for the Pro model (the open 0.9B sibling is a separate record), so it cannot run on local hardware. Model page and model list re-read live 2026-12-14."

@@ -1,0 +1,4 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+mistral-vxrt-fleurs13-stream,openai/gpt-4o-mini-transcribe,True,7.95,7.95,10.0,10.0,1,B-WS07-130,realtime API,C,B-WS07-130
+mistral-vxrt-fleurs13-stream,elevenlabs/scribe_v2_realtime,True,8.34,7.95,9.5324,5.0,1,B-WS07-132,realtime API,C,B-WS07-132
+mistral-vxrt-fleurs13-stream,mistralai/voxtral-mini-4b-realtime-2602,True,8.72,7.95,9.117,0.0,1,B-WS07-122,"streaming, 480 ms delay",C,B-WS07-122

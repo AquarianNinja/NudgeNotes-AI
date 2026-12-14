@@ -1,0 +1,20 @@
+label,model_id,group,"Speed factor, × real time (log)","WDER (%, log) — lower is better",pareto_optimal,benchmark_ids
+nvidia-nemotron-3.5-transcribe-30b-a4b,nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b,open-weight (hosted),116.16,3.584,yes,B-WS03-1524;B-WS03-202
+voxtral-small-transcribe-3-0,mistralai/voxtral-small-transcribe-3-0,proprietary API,70.25,7.645,dominated,B-WS03-1525;B-WS03-040
+assemblyai-stt-3-7,assemblyai/assemblyai-stt-3-7,proprietary API,119.87,8.031,yes,B-WS03-1526;B-WS03-089
+universal-2,assemblyai/universal-2,proprietary API,90.04,8.635,dominated,B-WS03-1527;B-WS03-244
+mai-transcribe-2,microsoft/mai-transcribe-2,proprietary API,353.17,8.842,yes,B-WS03-1529;B-WS03-026
+voxtral-mini-transcribe-3-0,mistralai/voxtral-mini-transcribe-3-0,proprietary API,86.4,8.861,dominated,B-WS03-1530;B-WS03-061
+universal-3-5-pro,assemblyai/universal-3-5-pro,proprietary API,94.88,8.925,dominated,B-WS03-1531;B-WS03-153
+zoom-scribe-en-pro,zoom/zoom-scribe-en-pro,proprietary API,134.49,9.636,dominated,B-WS03-1532;B-WS03-117
+mai-transcribe-2.5,microsoft/mai-transcribe-2.5,proprietary API,339.07,10.098,dominated,B-WS03-1533;B-WS03-012
+scribe_v3,elevenlabs/scribe_v3,proprietary API,79.97,10.392,dominated,B-WS03-1534;B-WS03-019
+enhanced,speechmatics/enhanced,proprietary API,36.79,10.813,dominated,B-WS03-1537;B-WS03-274
+solaria-3,gladia/solaria-3,proprietary API,91.01,11.404,dominated,B-WS03-1538;B-WS03-167
+scribe_v2,elevenlabs/scribe_v2,proprietary API,87.32,11.494,dominated,B-WS03-1539;B-WS03-047
+voxtral-mini-2602,mistralai/voxtral-mini-2602,proprietary API,104.49,12.034,dominated,B-WS03-1540;B-WS03-230
+reverb,rev/reverb,proprietary API,7.42,12.073,dominated,B-WS03-1541;B-WS03-485
+pulse,smallest/pulse,proprietary API,202.42,12.455,dominated,B-WS03-1543;B-WS03-181
+melia-1,speechmatics/melia-1,proprietary API,147.03,12.497,dominated,B-WS03-1544;B-WS03-426
+gemini-3.5-transcribe,google/gemini-3.5-transcribe,proprietary API,116.92,14.575,dominated,B-WS03-1545;B-WS03-096
+stt-async-v5,soniox/stt-async-v5,proprietary API,72.81,20.115,dominated,B-WS03-1548;B-WS03-237

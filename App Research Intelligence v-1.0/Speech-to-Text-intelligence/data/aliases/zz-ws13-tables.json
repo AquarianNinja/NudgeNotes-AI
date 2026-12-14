@@ -1,0 +1,6 @@
+{
+ "aliases": {
+  "unknown/conformer-large-120m": "nvidia/stt_en_conformer_ctc_large"
+ },
+ "_note": "WS13 scoring-tables review (review-local.md), 2026-12-14: the Svarah authors' eval script (AI4Bharat/Svarah eval_scripts/eval_nvidia_conformer.py) loads nvidia/stt_en_conformer_ctc_large, so 'Conformer large 120M' is that checkpoint. Benchmark row B-WS07-092 re-keys to the canonical record; the duplicate table rows in T19 shards (identical to the canonical rows) were removed."
+}

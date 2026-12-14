@@ -1,0 +1,37 @@
+board,criterion,model_id,score,tier,source,s,weight,value,best,evidence,condition_or_note
+local-mobile,footprint,alphacephei/vosk-model-small-en-us-0.15,10.0,C,rubric:footprint,10.0,,,,S-WS02-064,footprint bands: disk 40 MB
+local-mobile,footprint,banafo/kroko-asr,10.0,C,rubric:footprint,10.0,,,,S-WS02-065;S-WS02-095,footprint bands: disk 156 MB
+local-mobile,footprint,cactus-compute/whistle,10.0,C,rubric:footprint,10.0,,,,S-WS02-067;S-WS02-097;S-WS02-107,footprint bands: disk 17 MB
+local-mobile,footprint,coherelabs/cohere-transcribe-2.0-nano,6.0,C,rubric:footprint,6.0,,,,S-WS01C-111;S-WS01C-112;S-WS01C-115;S-WS02-032,footprint bands: disk 912 MB
+local-mobile,footprint,distil-whisper/distil-small.en,8.0,C,rubric:footprint,8.0,,,,S-WS11OPEN5A-017;S-WS11OPEN5A-018;S-WS11OPEN5A-019;S-WS11OPEN5A-020,footprint bands: disk 332.3 MB
+local-mobile,footprint,edge0/audio8-asr-0.1b,6.0,C,rubric:footprint,6.0,,,,S-WS11OPEN2-035;S-WS11OPEN2-036;S-WS11OPEN2-037;S-WS11OPEN2-039,footprint bands: disk 648 MB
+local-mobile,footprint,fermionresearch/phonon-2,10.0,C,rubric:footprint,10.0,,,,S-WS11OPEN4-029;S-WS11OPEN4-028;S-WS11OPEN4-030;S-WS11OPEN4-018,footprint bands: disk 164 MB
+local-mobile,footprint,funaudiollm/sensevoicesmall,6.0,C,rubric:footprint,6.0,,,,S-WS02-050;S-WS02-051;S-WS02-025;S-WS02-095,footprint bands: disk 944 MB
+local-mobile,footprint,google/gemma-3n,3.5,C,rubric:footprint,3.5,,,,S-WS11OPEN6B-004;S-WS11OPEN6B-005;S-WS11OPEN6B-006;S-WS11OPEN6B-007,"footprint bands: RAM 3 GB, disk 15744 MB"
+local-mobile,footprint,google/gemma-4-e4b-it,1.0,C,rubric:footprint,1.0,,,,S-WS02-002;S-WS02-045;S-WS02-089;S-WS02-096,footprint bands: disk 16025 MB
+local-mobile,footprint,ibm-granite/granite-speech-5.0-2b,1.0,C,rubric:footprint,1.0,,,,S-WS02-002;S-WS02-036;S-WS02-109;S-WS02-094,footprint bands: disk 5051 MB
+local-mobile,footprint,ibm-granite/granite-speech-5.0-470m-turboctc,6.0,C,rubric:footprint,6.0,,,,S-WS02-032;S-WS02-037;S-WS02-034;S-WS02-081,footprint bands: disk 949 MB
+local-mobile,footprint,iic/speech_paraformer_asr_nat-zh-cn-16k-common-vocab8358-tensorflow1,10.0,C,rubric:footprint,10.0,,,,S-WS11OPEN5A-004;S-WS11OPEN5A-010;S-WS11OPEN5A-012;S-WS11OPEN5A-013,footprint bands: disk 81.8 MB
+local-mobile,footprint,kyutai/stt-1b-en_fr,2.0,C,rubric:footprint,2.0,,,,S-WS02-048;S-WS02-049;S-WS02-096;S-WS02-110,footprint bands: disk 2363 MB
+local-mobile,footprint,liquidai/lfm3-audio-2b,1.0,C,rubric:footprint,1.0,,,,S-WS11OPEN5B-011;S-WS11OPEN5B-013;S-WS11OPEN5B-014;S-WS11OPEN5B-015,footprint bands: disk 4152 MB
+local-mobile,footprint,liquidai/lfm3-omni-2b,1.0,C,rubric:footprint,1.0,,,,S-WS11OPEN5B-012;S-WS11OPEN5B-013;S-WS11OPEN5B-014;S-WS11OPEN5B-015,footprint bands: disk 4481 MB
+local-mobile,footprint,moonshine-ai/moonshine-base,10.0,C,rubric:footprint,10.0,,,,S-WS11OPEN3-007;S-WS11OPEN3-009;S-WS11OPEN3-011;S-WS11OPEN3-014,footprint bands: disk 246 MB
+local-mobile,footprint,moonshine-ai/moonshine-streaming-medium,4.0,C,rubric:footprint,4.0,,,,S-WS02-046;S-WS02-047;S-WS02-109;S-WS02-096,footprint bands: disk 1065 MB
+local-mobile,footprint,moonshine-ai/moonshine-streaming-small,6.0,C,rubric:footprint,6.0,,,,S-WS02-046;S-WS02-047;S-WS02-109;S-WS02-096,footprint bands: disk 562 MB
+local-mobile,footprint,moonshine-ai/moonshine-streaming-tiny,10.0,C,rubric:footprint,10.0,,,,S-WS02-046;S-WS02-047;S-WS02-109;S-WS02-096,footprint bands: disk 178 MB
+local-mobile,footprint,moonshine-ai/moonshine-tiny,10.0,C,rubric:footprint,10.0,,,,S-WS11OPEN3-008;S-WS11OPEN3-009;S-WS11OPEN3-011;S-WS11OPEN3-014,footprint bands: disk 108 MB
+local-mobile,footprint,nvidia/parakeet-tdt-0.6b-v2,5.0,C,rubric:footprint,5.0,,,,S-WS01C-061;S-WS01C-055;S-WS01C-058;S-WS01C-089,"footprint bands: RAM 2 GB, disk 2472 MB"
+local-mobile,footprint,nvidia/parakeet-tdt-0.6b-v3,5.0,C,rubric:footprint,5.0,,,,S-WS01C-022;S-WS01C-026;S-WS01C-077;S-WS01C-089,"footprint bands: RAM 2 GB, disk 2508 MB"
+local-mobile,footprint,openai/whisper-base,10.0,C,rubric:footprint,10.0,,,,S-WS11OPEN1-003;S-WS11OPEN1-004;S-WS11OPEN1-015;S-WS11OPEN1-016,"footprint bands: RAM 0.388 GB, disk 148 MB"
+local-mobile,footprint,openai/whisper-base.en,10.0,C,rubric:footprint,10.0,,,,S-WS11OPEN1-009;S-WS11OPEN1-010;S-WS11OPEN1-015;S-WS11OPEN1-016,"footprint bands: RAM 0.388 GB, disk 148 MB"
+local-mobile,footprint,openai/whisper-large-v3-turbo,4.0,C,rubric:footprint,4.0,,,,S-WS01C-020;S-WS01C-026;S-WS01C-077;S-WS01C-110,footprint bands: disk 1618 MB
+local-mobile,footprint,openai/whisper-medium,5.0,C,rubric:footprint,5.0,,,,S-WS11OPEN1-005;S-WS11OPEN1-006;S-WS11OPEN1-015;S-WS11OPEN1-016,"footprint bands: RAM 2.1 GB, disk 1533.8 MB"
+local-mobile,footprint,openai/whisper-medium.en,5.0,C,rubric:footprint,5.0,,,,S-WS11OPEN1-013;S-WS11OPEN1-014;S-WS11OPEN1-015;S-WS11OPEN1-016,"footprint bands: RAM 2.1 GB, disk 1533.8 MB"
+local-mobile,footprint,openai/whisper-small,9.0,C,rubric:footprint,9.0,,,,S-WS02-006;S-WS02-009;S-WS02-010;S-WS02-011,"footprint bands: RAM 0.852 GB, disk 488 MB"
+local-mobile,footprint,openai/whisper-small.en,9.0,C,rubric:footprint,9.0,,,,S-WS11OPEN1-011;S-WS11OPEN1-012;S-WS11OPEN1-015;S-WS11OPEN1-016,"footprint bands: RAM 0.852 GB, disk 487.6 MB"
+local-mobile,footprint,openai/whisper-tiny,10.0,C,rubric:footprint,10.0,,,,S-WS11OPEN1-001;S-WS11OPEN1-002;S-WS11OPEN1-015;S-WS11OPEN1-016,"footprint bands: RAM 0.273 GB, disk 77.7 MB"
+local-mobile,footprint,pfluo/k2fsa-zipformer-chinese-english-mixed,8.0,C,rubric:footprint,8.0,,,,S-WS11OPEN4-024;S-WS11OPEN4-022;S-WS11OPEN4-023;S-WS11OPEN4-021,footprint bands: disk 295 MB
+local-mobile,footprint,qwen/qwen3-asr-0.6b,4.0,C,rubric:footprint,4.0,,,,S-WS01C-029;S-WS01C-028;S-WS02-025;S-WS02-027,footprint bands: disk 1876 MB
+local-mobile,footprint,reazon-research/reazonspeech-k2-v2,6.0,C,rubric:footprint,6.0,,,,S-WS02-061;S-WS02-025;S-WS02-095,footprint bands: disk 775 MB
+local-mobile,footprint,voxnexusai/voxnexus-asr-en-24m-v1,10.0,C,rubric:footprint,10.0,,,,S-WS11OPEN5A-001;S-WS11OPEN5A-003;S-WS11OPEN5A-004;S-WS11OPEN5A-005,footprint bands: disk 25.7 MB
+local-mobile,footprint,voxnexusai/voxnexus-asr-zh-28m-v1,10.0,C,rubric:footprint,10.0,,,,S-WS11OPEN5A-002;S-WS11OPEN5A-003;S-WS11OPEN5A-004;S-WS11OPEN5A-005,"footprint bands: RAM 0.09 GB, disk 30.9 MB"

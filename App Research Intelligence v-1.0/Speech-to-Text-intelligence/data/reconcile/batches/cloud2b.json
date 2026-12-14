@@ -1,0 +1,55 @@
+{
+ "batch": "cloud2b",
+ "kind": "cloud",
+ "items": [
+  {
+   "orphan_id": "google/gemini-2.0-flash",
+   "klass": "cloud-api",
+   "vendor": "Google",
+   "suggested_name": "Gemini 2.0 Flash",
+   "note": "Deprecated; Google deprecations page gives shutdown date 2026-06-01, replacement gemini-3.6-flash (WS06 audit); historical evidence only."
+  },
+  {
+   "orphan_id": "google/gemini-3.6",
+   "klass": "cloud-api",
+   "vendor": "Google",
+   "suggested_name": "Gemini 3.6 (variant not stated)",
+   "note": "AfriSwitch paper names only 'Gemini 3.6'. Google lists gemini-3.6-flash (released 2026-07-21) as the only 3.6 model (WS07 audit), but the paper does not state the variant."
+  },
+  {
+   "orphan_id": "google/chirp",
+   "klass": "cloud-api",
+   "vendor": "Google",
+   "suggested_name": "Chirp (Cloud Speech-to-Text V2, first generation)",
+   "note": "AA hostApiId=chirp (release 2023-05-01); different generation from catalog google/chirp_2 and google/chirp_3."
+  },
+  {
+   "orphan_id": "google/latest-long",
+   "klass": "cloud-api",
+   "vendor": "Google",
+   "suggested_name": "Cloud Speech-to-Text latest_long",
+   "note": "Pipecat benchmark (2026-11); legacy latest_long recognition model."
+  },
+  {
+   "orphan_id": "google/speech-to-text",
+   "klass": "cloud-api",
+   "vendor": "Google",
+   "suggested_name": "Cloud Speech-to-Text V1 (default model)",
+   "note": "Picovoice engine calls V1 with model=None (service default); run date not stated."
+  },
+  {
+   "orphan_id": "google/speech-to-text-enhanced",
+   "klass": "cloud-api",
+   "vendor": "Google",
+   "suggested_name": "Cloud Speech-to-Text V1 enhanced 'video' model",
+   "note": "Picovoice engine uses model='video' (enhanced); run date unknown."
+  },
+  {
+   "orphan_id": "google/speech-to-text-legacy",
+   "klass": "cloud-api",
+   "vendor": "Google",
+   "suggested_name": "Cloud Speech-to-Text en-IN model (2023, pre-Chirp)",
+   "note": "Svarah paper (AI4Bharat, 2023-05); exact model not stated."
+  }
+ ]
+}

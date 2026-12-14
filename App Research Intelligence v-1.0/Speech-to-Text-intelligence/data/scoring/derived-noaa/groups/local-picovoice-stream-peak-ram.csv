@@ -1,0 +1,10 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+local-picovoice-stream-peak-ram,openai/whisper-tiny,True,150.0,150.0,10.0,10.0,1,B-WS03-2005,streaming engine 'Whisper.cpp Streaming Tiny',C,B-WS03-2005
+local-picovoice-stream-peak-ram,alphacephei/vosk-model-small-en-us-0.15,True,165.0,150.0,9.0909,8.75,1,B-WS03-2007,streaming engine 'Vosk Small',C,B-WS03-2007
+local-picovoice-stream-peak-ram,openai/whisper-base,True,240.0,150.0,6.25,7.5,1,B-WS03-2006,streaming engine 'Whisper.cpp Streaming Base',C,B-WS03-2006
+local-picovoice-stream-peak-ram,picovoice/cheetah,True,260.0,150.0,5.7692,6.25,1,B-WS03-2012,streaming engine 'Picovoice Cheetah',C,B-WS03-2012
+local-picovoice-stream-peak-ram,moonshine-ai/moonshine-streaming-tiny,True,295.0,150.0,5.0847,5.0,1,B-WS03-2009,streaming engine 'Moonshine Tiny',C,B-WS03-2009
+local-picovoice-stream-peak-ram,moonshine-ai/moonshine-streaming-small,True,640.0,150.0,2.3438,3.75,1,B-WS03-2010,streaming engine 'Moonshine Small',C,B-WS03-2010
+local-picovoice-stream-peak-ram,moonshine-ai/moonshine-streaming-medium,True,1085.0,150.0,1.3825,2.5,1,B-WS03-2011,streaming engine 'Moonshine Medium',C,B-WS03-2011
+local-picovoice-stream-peak-ram,nvidia/nemotron-3.5-asr-streaming-0.6b,True,5060.0,150.0,0.2964,1.25,1,B-WS03-2004,streaming engine 'Nemotron 3.5 ASR Streaming',C,B-WS03-2004
+local-picovoice-stream-peak-ram,alphacephei/vosk-model-en-us,True,7200.0,150.0,0.2083,0.0,1,B-WS03-2008,streaming engine 'Vosk Large',C,B-WS03-2008

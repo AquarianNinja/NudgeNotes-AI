@@ -1,0 +1,4 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+diar-nvidia-paper-notsofar-mhm-fa-der,nvidia/nemotron-3-diarization,True,6.77,6.77,10.0,10.0,1,B-WS05-068,collar=0s; overlap scored; forced-alignment reference; latency=30.4 s,B,B-WS05-068
+diar-nvidia-paper-notsofar-mhm-fa-der,but-fit/diarizen-wavlm-large-s80-md-v2,True,14.2,6.77,4.7676,5.0,1,B-WS05-116,collar=0s; overlap scored; forced-alignment reference; offline,B,B-WS05-116
+diar-nvidia-paper-notsofar-mhm-fa-der,nvidia/diar_streaming_sortformer_4spk-v2.1,True,21.77,6.77,3.1098,0.0,1,B-WS05-092,collar=0s; overlap scored; forced-alignment reference; latency=30.4 s,B,B-WS05-092

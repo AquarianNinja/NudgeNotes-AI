@@ -1,0 +1,13 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+assemblyai-batch-entity-dates-times,assemblyai/universal-3-5-pro,True,3.5,3.5,10.0,10.0,1,B-WS03-4341,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4341
+assemblyai-batch-entity-dates-times,mistralai/voxtral-mini-2602,True,3.6,3.5,9.7222,9.0909,1,B-WS03-4377,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4377
+assemblyai-batch-entity-dates-times,gladia/solaria-1,True,4.0,3.5,8.75,8.1818,1,B-WS03-4401,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4401
+assemblyai-batch-entity-dates-times,coherelabs/cohere-transcribe-03-2026,True,4.2,3.5,8.3333,7.2727,1,B-WS03-4389,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4389
+assemblyai-batch-entity-dates-times,speechmatics/enhanced,True,4.2,3.5,8.3333,6.3636,1,B-WS03-4437,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4437
+assemblyai-batch-entity-dates-times,google/gemini-3.5-transcribe,True,4.4,3.5,7.9545,5.4545,1,B-WS03-4329,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4329
+assemblyai-batch-entity-dates-times,amazon/transcribe,True,4.7,3.5,7.4468,4.5455,1,B-WS03-4365,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4365
+assemblyai-batch-entity-dates-times,microsoft/azure-transcribe,True,4.8,3.5,7.2917,3.6364,1,B-WS03-4449,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4449
+assemblyai-batch-entity-dates-times,soniox/stt-async-v5,True,5.1,3.5,6.8627,2.7273,1,B-WS03-4353,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4353
+assemblyai-batch-entity-dates-times,openai/gpt-4o-transcribe,True,7.8,3.5,4.4872,1.8182,1,B-WS03-4425,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4425
+assemblyai-batch-entity-dates-times,nvidia/parakeet-tdt-0.6b-v3,True,10.7,3.5,3.271,0.9091,1,B-WS03-4473,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4473
+assemblyai-batch-entity-dates-times,elevenlabs/scribe_v2,True,13.0,3.5,2.6923,0.0,1,B-WS03-4461,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4461

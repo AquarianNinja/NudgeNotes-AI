@@ -1,0 +1,41 @@
+board,criterion,model_id,score,tier,source,s,weight,value,best,evidence,condition_or_note
+local-mobile,attribution,alphacephei/vosk-model-small-en-us-0.15,1.0,C,rubric:attribution,1,,,,S-WS02-064,no native diarization; timestamps=unknown
+local-mobile,attribution,apple/speechtranscriber,2.0,C,rubric:attribution,2,,,,S-WS02-068;S-WS02-102,no native diarization; segment timestamps only
+local-mobile,attribution,banafo/kroko-asr,1.0,C,rubric:attribution,1,,,,S-WS02-065;S-WS02-095,no native diarization; timestamps=unknown
+local-mobile,attribution,cactus-compute/whistle,4.0,C,rubric:attribution,4,,,,S-WS02-067;S-WS02-097;S-WS02-107,no native diarization; word timestamps allow external diarization + alignment
+local-mobile,attribution,coherelabs/cohere-transcribe-2.0-nano,4.0,C,rubric:attribution,4,,,,S-WS01C-111;S-WS01C-112;S-WS01C-115;S-WS02-032,no native diarization; word timestamps allow external diarization + alignment
+local-mobile,attribution,distil-whisper/distil-small.en,2.0,C,rubric:attribution,2,,,,S-WS11OPEN5A-017;S-WS11OPEN5A-018;S-WS11OPEN5A-019;S-WS11OPEN5A-020,no native diarization; segment timestamps only
+local-mobile,attribution,edge0/audio8-asr-0.1b,1.0,C,rubric:attribution,1,,,,S-WS11OPEN2-035;S-WS11OPEN2-036;S-WS11OPEN2-037;S-WS11OPEN2-039,no native diarization; timestamps=unknown
+local-mobile,attribution,fermionresearch/phonon-2,4.0,C,rubric:attribution,4,,,,S-WS11OPEN4-029;S-WS11OPEN4-028;S-WS11OPEN4-030;S-WS11OPEN4-018,no native diarization; word timestamps allow external diarization + alignment
+local-mobile,attribution,funaudiollm/sensevoicesmall,1.0,C,rubric:attribution,1,,,,S-WS02-050;S-WS02-051;S-WS02-025;S-WS02-095,no native diarization; timestamps=unknown
+local-mobile,attribution,google/android-speechrecognizer,1.0,C,rubric:attribution,1,,,,S-WS02-070;S-WS02-100,no native diarization; timestamps=unknown
+local-mobile,attribution,google/gemma-3n,1.0,C,rubric:attribution,1,,,,S-WS11OPEN6B-004;S-WS11OPEN6B-005;S-WS11OPEN6B-006;S-WS11OPEN6B-007,no native diarization; timestamps=none
+local-mobile,attribution,google/gemma-4-e4b-it,1.0,C,rubric:attribution,1,,,,S-WS02-002;S-WS02-045;S-WS02-089;S-WS02-096,no native diarization; timestamps=none
+local-mobile,attribution,google/mlkit-genai-speech-recognition,4.0,C,rubric:attribution,4,,,,S-WS02-071;S-WS02-098;S-WS02-099,no native diarization; word timestamps allow external diarization + alignment
+local-mobile,attribution,ibm-granite/granite-speech-5.0-2b,1.0,C,rubric:attribution,1,,,,S-WS02-002;S-WS02-036;S-WS02-109;S-WS02-094,no native diarization; timestamps=unknown
+local-mobile,attribution,ibm-granite/granite-speech-5.0-470m-turboctc,4.0,C,rubric:attribution,4,,,,S-WS02-032;S-WS02-037;S-WS02-034;S-WS02-081,no native diarization; word timestamps allow external diarization + alignment
+local-mobile,attribution,iic/speech_paraformer_asr_nat-zh-cn-16k-common-vocab8358-tensorflow1,1.0,C,rubric:attribution,1,,,,S-WS11OPEN5A-004;S-WS11OPEN5A-010;S-WS11OPEN5A-012;S-WS11OPEN5A-013,no native diarization; timestamps=none
+local-mobile,attribution,kyutai/stt-1b-en_fr,4.0,C,rubric:attribution,4,,,,S-WS02-048;S-WS02-049;S-WS02-096;S-WS02-110,no native diarization; word timestamps allow external diarization + alignment
+local-mobile,attribution,liquidai/lfm3-audio-2b,1.0,C,rubric:attribution,1,,,,S-WS11OPEN5B-011;S-WS11OPEN5B-013;S-WS11OPEN5B-014;S-WS11OPEN5B-015,no native diarization; timestamps=none
+local-mobile,attribution,liquidai/lfm3-omni-2b,1.0,C,rubric:attribution,1,,,,S-WS11OPEN5B-012;S-WS11OPEN5B-013;S-WS11OPEN5B-014;S-WS11OPEN5B-015,no native diarization; timestamps=none
+local-mobile,attribution,moonshine-ai/moonshine-base,4.0,C,rubric:attribution,4,,,,S-WS11OPEN3-007;S-WS11OPEN3-009;S-WS11OPEN3-011;S-WS11OPEN3-014,no native diarization; word timestamps allow external diarization + alignment
+local-mobile,attribution,moonshine-ai/moonshine-streaming-medium,1.0,C,rubric:attribution,1,,,,S-WS02-046;S-WS02-047;S-WS02-109;S-WS02-096,no native diarization; timestamps=unknown
+local-mobile,attribution,moonshine-ai/moonshine-streaming-small,1.0,C,rubric:attribution,1,,,,S-WS02-046;S-WS02-047;S-WS02-109;S-WS02-096,no native diarization; timestamps=unknown
+local-mobile,attribution,moonshine-ai/moonshine-streaming-tiny,1.0,C,rubric:attribution,1,,,,S-WS02-046;S-WS02-047;S-WS02-109;S-WS02-096,no native diarization; timestamps=unknown
+local-mobile,attribution,moonshine-ai/moonshine-tiny,4.0,C,rubric:attribution,4,,,,S-WS11OPEN3-008;S-WS11OPEN3-009;S-WS11OPEN3-011;S-WS11OPEN3-014,no native diarization; word timestamps allow external diarization + alignment
+local-mobile,attribution,nvidia/parakeet-tdt-0.6b-v2,4.0,C,rubric:attribution,4,,,,S-WS01C-061;S-WS01C-055;S-WS01C-058;S-WS01C-089,no native diarization; word timestamps allow external diarization + alignment
+local-mobile,attribution,nvidia/parakeet-tdt-0.6b-v3,4.0,C,rubric:attribution,4,,,,S-WS01C-022;S-WS01C-026;S-WS01C-077;S-WS01C-089,no native diarization; word timestamps allow external diarization + alignment
+local-mobile,attribution,openai/whisper-base,4.0,C,rubric:attribution,4,,,,S-WS11OPEN1-003;S-WS11OPEN1-004;S-WS11OPEN1-015;S-WS11OPEN1-016,no native diarization; word timestamps allow external diarization + alignment
+local-mobile,attribution,openai/whisper-base.en,4.0,C,rubric:attribution,4,,,,S-WS11OPEN1-009;S-WS11OPEN1-010;S-WS11OPEN1-015;S-WS11OPEN1-016,no native diarization; word timestamps allow external diarization + alignment
+local-mobile,attribution,openai/whisper-large-v3-turbo,4.0,C,rubric:attribution,4,,,,S-WS01C-020;S-WS01C-026;S-WS01C-077;S-WS01C-110,no native diarization; word timestamps allow external diarization + alignment
+local-mobile,attribution,openai/whisper-medium,4.0,C,rubric:attribution,4,,,,S-WS11OPEN1-005;S-WS11OPEN1-006;S-WS11OPEN1-015;S-WS11OPEN1-016,no native diarization; word timestamps allow external diarization + alignment
+local-mobile,attribution,openai/whisper-medium.en,4.0,C,rubric:attribution,4,,,,S-WS11OPEN1-013;S-WS11OPEN1-014;S-WS11OPEN1-015;S-WS11OPEN1-016,no native diarization; word timestamps allow external diarization + alignment
+local-mobile,attribution,openai/whisper-small,2.0,C,rubric:attribution,2,,,,S-WS02-006;S-WS02-009;S-WS02-010;S-WS02-011,no native diarization; segment timestamps only
+local-mobile,attribution,openai/whisper-small.en,4.0,C,rubric:attribution,4,,,,S-WS11OPEN1-011;S-WS11OPEN1-012;S-WS11OPEN1-015;S-WS11OPEN1-016,no native diarization; word timestamps allow external diarization + alignment
+local-mobile,attribution,openai/whisper-tiny,4.0,C,rubric:attribution,4,,,,S-WS11OPEN1-001;S-WS11OPEN1-002;S-WS11OPEN1-015;S-WS11OPEN1-016,no native diarization; word timestamps allow external diarization + alignment
+local-mobile,attribution,pfluo/k2fsa-zipformer-chinese-english-mixed,1.0,C,rubric:attribution,1,,,,S-WS11OPEN4-024;S-WS11OPEN4-022;S-WS11OPEN4-023;S-WS11OPEN4-021,no native diarization; timestamps=unknown
+local-mobile,attribution,qwen/qwen3-asr-0.6b,4.0,C,rubric:attribution,4,,,,S-WS01C-029;S-WS01C-028;S-WS02-025;S-WS02-027,no native diarization; word timestamps allow external diarization + alignment
+local-mobile,attribution,reazon-research/reazonspeech-k2-v2,1.0,C,rubric:attribution,1,,,,S-WS02-061;S-WS02-025;S-WS02-095,no native diarization; timestamps=unknown
+local-mobile,attribution,thestageai/thewhisper-large-v3-turbo,4.0,C,rubric:attribution,4,,,,S-WS02-062;S-WS02-032;S-WS02-096;S-WS02-110,no native diarization; word timestamps allow external diarization + alignment
+local-mobile,attribution,voxnexusai/voxnexus-asr-en-24m-v1,1.0,C,rubric:attribution,1,,,,S-WS11OPEN5A-001;S-WS11OPEN5A-003;S-WS11OPEN5A-004;S-WS11OPEN5A-005,no native diarization; timestamps=unknown
+local-mobile,attribution,voxnexusai/voxnexus-asr-zh-28m-v1,1.0,C,rubric:attribution,1,,,,S-WS11OPEN5A-002;S-WS11OPEN5A-003;S-WS11OPEN5A-004;S-WS11OPEN5A-005,no native diarization; timestamps=unknown

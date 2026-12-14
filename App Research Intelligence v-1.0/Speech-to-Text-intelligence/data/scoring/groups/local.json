@@ -1,0 +1,374 @@
+{
+  "_doc": "Comparison groups curated by the 'local' evaluator family (on-device / runtime / hardware evidence and vendor-card relays). Attempt 1, 2026-12-13. Every group selects rows of data/model-benchmarks.csv from ONE harness, ONE dataset/subset, ONE metric definition and ONE configuration; see each rationale. Deliberately excluded keys are listed in the curator summary.",
+  "groups": [
+    {
+      "group_id": "local-picovoice-batch-ls-clean-wer",
+      "title": "Picovoice speech-to-text-benchmark - LibriSpeech test-clean WER, local batch engines",
+      "rationale": "One vendor-run harness (Picovoice repo, own normaliser) running local batch engines (Whisper tiny..large-v3, Picovoice Leopard) on the same LibriSpeech test-clean audio; measures accuracy of the deployable on-device engine. Cloud API rows of the same harness are left out so cloud scores do not anchor an on-device comparison. Read speech, so level 4.",
+      "direction": "lower",
+      "relevance_level": 4,
+      "expected_unit": "%",
+      "route_policy": "best",
+      "tags": ["wer-ondevice"],
+      "include": [
+        {"evaluator": "^Picovoice speech-to-text-benchmark", "dataset": "^LibriSpeech test-clean$", "metric": "^WER$", "condition": "^batch engine", "hardware": "^local"}
+      ]
+    },
+    {
+      "group_id": "local-picovoice-batch-ls-other-wer",
+      "title": "Picovoice speech-to-text-benchmark - LibriSpeech test-other WER, local batch engines",
+      "rationale": "Same harness, normaliser and engine set as local-picovoice-batch-ls-clean-wer on LibriSpeech test-other (harder read speech). Separate dataset = separate group; the repo's 'Average of 4' composite is not used to avoid double counting.",
+      "direction": "lower",
+      "relevance_level": 4,
+      "expected_unit": "%",
+      "route_policy": "best",
+      "tags": ["wer-ondevice"],
+      "include": [
+        {"evaluator": "^Picovoice speech-to-text-benchmark", "dataset": "^LibriSpeech test-other$", "metric": "^WER$", "condition": "^batch engine", "hardware": "^local"}
+      ]
+    },
+    {
+      "group_id": "local-picovoice-batch-tedlium-wer",
+      "title": "Picovoice speech-to-text-benchmark - TED-LIUM WER, local batch engines",
+      "rationale": "Same harness, normaliser and local batch engines on TED-LIUM (prepared talks, broadcast-like), level 4.",
+      "direction": "lower",
+      "relevance_level": 4,
+      "expected_unit": "%",
+      "route_policy": "best",
+      "tags": ["wer-ondevice"],
+      "include": [
+        {"evaluator": "^Picovoice speech-to-text-benchmark", "dataset": "^TED-LIUM$", "metric": "^WER$", "condition": "^batch engine", "hardware": "^local"}
+      ]
+    },
+    {
+      "group_id": "local-picovoice-batch-cv-en-wer",
+      "title": "Picovoice speech-to-text-benchmark - Common Voice (English) WER, local batch engines",
+      "rationale": "Same harness, normaliser and local batch engines on Common Voice English (crowd-sourced, many accents and microphones), level 3.",
+      "direction": "lower",
+      "relevance_level": 3,
+      "expected_unit": "%",
+      "route_policy": "best",
+      "tags": ["wer-ondevice"],
+      "include": [
+        {"evaluator": "^Picovoice speech-to-text-benchmark", "dataset": "^CommonVoice \\(English\\)$", "metric": "^WER$", "condition": "^batch engine", "hardware": "^local"}
+      ]
+    },
+    {
+      "group_id": "local-picovoice-stream-ls-clean-wer",
+      "title": "Picovoice speech-to-text-benchmark - LibriSpeech test-clean WER, local streaming engines",
+      "rationale": "Same Picovoice harness and normaliser, streaming configuration only (Nemotron 3.5 streaming, whisper.cpp streaming, Cheetah, Moonshine streaming, Vosk): final streaming transcript WER of on-device engines. Streaming and batch engines are separate configurations, so separate groups; cloud streaming APIs excluded (only one catalogued). Level 4.",
+      "direction": "lower",
+      "relevance_level": 4,
+      "expected_unit": "%",
+      "route_policy": "best",
+      "tags": ["wer-stream"],
+      "include": [
+        {"evaluator": "^Picovoice speech-to-text-benchmark", "dataset": "^LibriSpeech test-clean$", "metric": "^WER$", "condition": "^streaming engine", "hardware": "^local"}
+      ]
+    },
+    {
+      "group_id": "local-picovoice-stream-ls-other-wer",
+      "title": "Picovoice speech-to-text-benchmark - LibriSpeech test-other WER, local streaming engines",
+      "rationale": "As local-picovoice-stream-ls-clean-wer on LibriSpeech test-other.",
+      "direction": "lower",
+      "relevance_level": 4,
+      "expected_unit": "%",
+      "route_policy": "best",
+      "tags": ["wer-stream"],
+      "include": [
+        {"evaluator": "^Picovoice speech-to-text-benchmark", "dataset": "^LibriSpeech test-other$", "metric": "^WER$", "condition": "^streaming engine", "hardware": "^local"}
+      ]
+    },
+    {
+      "group_id": "local-picovoice-stream-tedlium-wer",
+      "title": "Picovoice speech-to-text-benchmark - TED-LIUM WER, local streaming engines",
+      "rationale": "As local-picovoice-stream-ls-clean-wer on TED-LIUM.",
+      "direction": "lower",
+      "relevance_level": 4,
+      "expected_unit": "%",
+      "route_policy": "best",
+      "tags": ["wer-stream"],
+      "include": [
+        {"evaluator": "^Picovoice speech-to-text-benchmark", "dataset": "^TED-LIUM$", "metric": "^WER$", "condition": "^streaming engine", "hardware": "^local"}
+      ]
+    },
+    {
+      "group_id": "local-picovoice-stream-cv-en-wer",
+      "title": "Picovoice speech-to-text-benchmark - Common Voice (English) WER, local streaming engines",
+      "rationale": "As local-picovoice-stream-ls-clean-wer on Common Voice English (accented crowd-sourced read speech), level 3.",
+      "direction": "lower",
+      "relevance_level": 3,
+      "expected_unit": "%",
+      "route_policy": "best",
+      "tags": ["wer-stream"],
+      "include": [
+        {"evaluator": "^Picovoice speech-to-text-benchmark", "dataset": "^CommonVoice \\(English\\)$", "metric": "^WER$", "condition": "^streaming engine", "hardware": "^local"}
+      ]
+    },
+    {
+      "group_id": "local-picovoice-batch-cpu-corehours",
+      "title": "Picovoice speech-to-text-benchmark - CPU core-hours per 100 h audio, local batch engines (Ryzen 9 5900X)",
+      "rationale": "CPU compute cost measured by one harness on one desktop CPU (AMD Ryzen 9 5900X, Ubuntu 22.04) over the full LibriSpeech test-clean for the batch engines (Whisper tiny/base/small/medium, Leopard). Lower = faster; kept in its own direction (not inverted). Streaming engines are a different configuration and get their own group.",
+      "direction": "lower",
+      "relevance_level": 4,
+      "expected_unit": "CPU core-hours per 100 h audio",
+      "route_policy": "best",
+      "tags": ["speed-local-cpu"],
+      "include": [
+        {"evaluator": "^Picovoice speech-to-text-benchmark", "metric": "^core_hours_per_100h_audio$", "condition": "^engine '(Whisper (Tiny|Base|Small|Medium|Large)|Picovoice Leopard)'"}
+      ]
+    },
+    {
+      "group_id": "local-picovoice-stream-cpu-corehours",
+      "title": "Picovoice speech-to-text-benchmark - CPU core-hours per 100 h audio, local streaming engines (Ryzen 9 5900X)",
+      "rationale": "Same harness and CPU as local-picovoice-batch-cpu-corehours, streaming engines only (whisper.cpp streaming, Nemotron 3.5 streaming, Cheetah, Moonshine streaming, Vosk): compute cost of live on-device transcription on a desktop CPU.",
+      "direction": "lower",
+      "relevance_level": 4,
+      "expected_unit": "CPU core-hours per 100 h audio",
+      "route_policy": "best",
+      "tags": ["speed-local-cpu"],
+      "include": [
+        {"evaluator": "^Picovoice speech-to-text-benchmark", "metric": "^core_hours_per_100h_audio$", "condition": "^engine '(Whisper\\.cpp Streaming|Nemotron|Moonshine|Picovoice Cheetah|Vosk)"}
+      ]
+    },
+    {
+      "group_id": "local-picovoice-stream-word-emission-latency",
+      "title": "Picovoice speech-to-text-benchmark - word emission latency (ms), local streaming engines",
+      "rationale": "Mean delay from the end of each spoken word (forced-aligned) to its emission, 100 LibriSpeech test-clean files, one harness, local streaming engines only: the closest on-device analogue of end-of-speech latency (not batch wall-clock, not RTFx). Cloud streaming APIs of the same harness are a different tag (network latency) and are left out. Hardware for the latency run is not stated by the repo.",
+      "direction": "lower",
+      "relevance_level": 4,
+      "expected_unit": "ms",
+      "route_policy": "best",
+      "tags": ["latency-stream-local"],
+      "include": [
+        {"evaluator": "^Picovoice speech-to-text-benchmark", "metric": "^word_emission_latency_ms$", "condition": "^streaming engine", "hardware": "^local"}
+      ]
+    },
+    {
+      "group_id": "local-picovoice-voxconverse-der",
+      "title": "Picovoice diarization benchmark - VoxConverse English test subset DER",
+      "rationale": "One vendor-run harness (Picovoice) scoring AWS, Azure, Google, Falcon and pyannote on the same VoxConverse English test subset with the same (unstated) collar. VoxConverse is spontaneous multi-party broadcast / debate audio used as a many-speaker diarization stress condition, so level 3 (review B 2026-12-13: was 4, justified by the '~94 % broadcast' figure, which describes the ETH 5+ speaker bin, not VoxConverse; aligned with the other VoxConverse groups in diar.json and assemblyai.json); down-weighted because run date and pyannote revision are not stated. JER of the same run is not used (same outputs, would double count).",
+      "direction": "lower",
+      "relevance_level": 3,
+      "weight_multiplier": 0.5,
+      "expected_unit": "%",
+      "route_policy": "best",
+      "tags": ["diar-quality-batch"],
+      "include": [
+        {"evaluator": "^Picovoice \\(vendor-run, competitor\\)$", "dataset": "^VoxConverse$", "subset": "^English test subset$", "metric": "^DER$"}
+      ]
+    },
+    {
+      "group_id": "local-fluidaudio-m5pro-ls-clean-wer",
+      "title": "FluidAudio Core ML (ANE), Apple M5 Pro / macOS 27 - LibriSpeech test-clean corpus WER",
+      "rationale": "One FluidAudio benchmark run (same section, same Apple M5 Pro / macOS 27 / ANE, corpus-level WER) of three Core ML conversions (Parakeet TDT v3, Parakeet Ultra, Phonon-2): accuracy of the shipped on-device build. Other FluidAudio sections (M4 Pro, M2, macOS 26, per-file-mean or HF normaliser, streaming tiers) use different metric definitions or hardware and are not pooled.",
+      "direction": "lower",
+      "relevance_level": 4,
+      "expected_unit": "%",
+      "route_policy": "best",
+      "tags": ["wer-ondevice"],
+      "include": [
+        {"evaluator": "^FluidInference \\(runtime vendor\\)$", "dataset": "^LibriSpeech$", "subset": "^test-clean$", "metric": "^WER$", "hardware": "M5 Pro, macOS 27", "normalization": "^corpus-level"}
+      ]
+    },
+    {
+      "group_id": "local-fluidaudio-m5pro-ls-other-wer",
+      "title": "FluidAudio Core ML (ANE), Apple M5 Pro / macOS 27 - LibriSpeech test-other corpus WER",
+      "rationale": "Same run, models and metric definition as local-fluidaudio-m5pro-ls-clean-wer on LibriSpeech test-other.",
+      "direction": "lower",
+      "relevance_level": 4,
+      "expected_unit": "%",
+      "route_policy": "best",
+      "tags": ["wer-ondevice"],
+      "include": [
+        {"evaluator": "^FluidInference \\(runtime vendor\\)$", "dataset": "^LibriSpeech$", "subset": "^test-other$", "metric": "^WER$", "hardware": "M5 Pro, macOS 27", "normalization": "^corpus-level"}
+      ]
+    },
+    {
+      "group_id": "local-fluidaudio-m5pro-earnings22-1h-wer",
+      "title": "FluidAudio Core ML (ANE), Apple M5 Pro / macOS 27 - Earnings-22 60-min long-form WER",
+      "rationale": "Same run and models as the LibriSpeech groups, on one 60-minute file of four concatenated Earnings-22 calls (corpus-level WER against the concatenated chunk references): long-form on-device accuracy on spontaneous multi-speaker earnings-call speech, level 2; also long-audio stability evidence.",
+      "direction": "lower",
+      "relevance_level": 2,
+      "expected_unit": "%",
+      "route_policy": "best",
+      "tags": ["wer-ondevice", "longform"],
+      "include": [
+        {"evaluator": "^FluidInference \\(runtime vendor\\)$", "dataset": "^Earnings-22$", "metric": "^WER$", "hardware": "M5 Pro, macOS 27"}
+      ]
+    },
+    {
+      "group_id": "local-fluidaudio-m5pro-earnings22-1h-rtfx",
+      "title": "FluidAudio Core ML (ANE), Apple M5 Pro / macOS 27 - Earnings-22 60-min long-form RTFx",
+      "rationale": "Throughput (RTFx, higher = faster, not inverted) of the same three Core ML builds in the same run on the same 60-minute long-form file and the same Apple M5 Pro ANE: one hardware class (Apple Silicon). The LibriSpeech RTFx rows of the same run are not added as extra groups (same run, and the Parakeet v3 test-clean value is a range).",
+      "direction": "higher",
+      "relevance_level": 2,
+      "expected_unit": "x",
+      "route_policy": "best",
+      "tags": ["speed-local-apple"],
+      "include": [
+        {"evaluator": "^FluidInference \\(runtime vendor\\)$", "dataset": "^Earnings-22$", "metric": "^RTFx$", "hardware": "M5 Pro, macOS 27"}
+      ]
+    },
+    {
+      "group_id": "local-feng-oal7-w8a8-wer",
+      "title": "Feng et al. (Qualcomm AI Research) - Open ASR 7-dataset average WER, simulated w8-a8 RTN integer PTQ",
+      "rationale": "One independent paper harness (standard OAL normalisation) reporting the 7-dataset average WER of Whisper tiny/base/small and Moonshine tiny/base after the same simulated 8-bit weight / 8-bit activation RTN quantisation: accuracy of an int8 on-device build. Only one quantisation config is used (no cherry-picking across configs); the float baselines duplicate leaderboard averages and are not used. Composite of mostly read/broadcast sets, so level 4; down-weighted because quantisation was simulated, not run on a device.",
+      "direction": "lower",
+      "relevance_level": 4,
+      "weight_multiplier": 0.7,
+      "expected_unit": "%",
+      "route_policy": "best",
+      "tags": ["wer-ondevice"],
+      "include": [
+        {"evaluator": "^Feng et al\\. \\(Qualcomm AI Research", "metric": "^WER$", "condition": "w8-a8 RTN"}
+      ]
+    },
+    {
+      "group_id": "local-suhler-ls-clean-quanto-int8-wer",
+      "title": "Suehler et al. - LibriSpeech test-clean WER, Transformers + Quanto dynamic int8 (H100 run)",
+      "rationale": "One independent harness, same quantisation recipe (Optimum-Quanto dynamic int8), same runtime and GPU, for Whisper tiny/base/small: accuracy of the int8 build. Within-family comparison on a server GPU rather than a device, so down-weighted; fp32/nf4/HQQ rows are other configurations and are not pooled.",
+      "direction": "lower",
+      "relevance_level": 4,
+      "weight_multiplier": 0.5,
+      "expected_unit": "%",
+      "route_policy": "best",
+      "tags": ["wer-ondevice"],
+      "include": [
+        {"evaluator": "hler et al\\. \\(independent, arXiv\\)", "dataset": "^LibriSpeech$", "subset": "^test-clean$", "metric": "^WER$", "condition": "Quanto dynamic int8", "hardware": "H100"}
+      ]
+    },
+    {
+      "group_id": "local-suhler-ls-other-quanto-int8-wer",
+      "title": "Suehler et al. - LibriSpeech test-other WER, Transformers + Quanto dynamic int8 (H100 run)",
+      "rationale": "As local-suhler-ls-clean-quanto-int8-wer on LibriSpeech test-other.",
+      "direction": "lower",
+      "relevance_level": 4,
+      "weight_multiplier": 0.5,
+      "expected_unit": "%",
+      "route_policy": "best",
+      "tags": ["wer-ondevice"],
+      "include": [
+        {"evaluator": "hler et al\\. \\(independent, arXiv\\)", "dataset": "^LibriSpeech$", "subset": "^test-other$", "metric": "^WER$", "condition": "Quanto dynamic int8", "hardware": "H100"}
+      ]
+    },
+    {
+      "group_id": "local-chakravarty-jetson-energy-fp16",
+      "title": "Chakravarty - energy (J) to transcribe a 328 s clean clip, WhisperX float16, Jetson Orin Nano",
+      "rationale": "One independent harness, one device (NVIDIA Jetson Orin Nano, idle baseline subtracted), one runtime and precision (WhisperX / CTranslate2 float16) for Whisper tiny/base/small/medium: energy per transcription, lower is better. fp32 and int8 rows are other configurations. Clean read clip, level 4.",
+      "direction": "lower",
+      "relevance_level": 4,
+      "expected_unit": "J",
+      "route_policy": "best",
+      "tags": ["energy-local"],
+      "include": [
+        {"evaluator": "^Chakravarty", "metric": "^energy$", "condition": "precision=float16"}
+      ]
+    },
+    {
+      "group_id": "local-voxnexus-camon40pro-rtf",
+      "title": "VoxNexus paper - RTF on a mid-range Android phone CPU (TECNO CAMON 40 Pro), sherpa-onnx offline, 7.7 s English utterance",
+      "rationale": "One vendor-paper harness, one phone CPU, one runtime and decoding mode (stock sherpa-onnx, offline) for Moonshine base, Whisper base.en and Whisper small: on-phone compute speed, RTF lower is better (not inverted). Whistle is run with Cactus sliding-window re-decoding (different configuration) and VoxNexus' own models are not catalogued. iPhone 16 Pro and TECNO POP 7 runs give the same ordering and are not added (same models, same paper). Down-weighted: a single 7.7 s utterance.",
+      "direction": "lower",
+      "relevance_level": 4,
+      "weight_multiplier": 0.5,
+      "expected_unit": "ratio",
+      "route_policy": "best",
+      "tags": ["speed-local-mobile"],
+      "include": [
+        {"evaluator": "^VoxNexus \\(vendor paper\\)$", "dataset": "^single 7\\.744 s English utterance$", "metric": "^RTF$", "condition": "sherpa-onnx; offline", "hardware": "^TECNO CAMON 40 Pro"}
+      ]
+    },
+    {
+      "group_id": "local-nvidia-nim-h100-32streams-rtfx",
+      "title": "NVIDIA ASR NIM performance page - offline RTFx, 32 concurrent streams, on-prem H100, no diarization",
+      "rationale": "One vendor performance page (self-hosted NIM containers, same H100, same 32-stream offline load, diarization off) for Canary-1B, Parakeet-CTC-0.6B and Whisper large-v3: self-hosted GPU server throughput (RTFx higher = faster). 1-stream and 64-stream rows and the with-diarization row are other configurations. Dataset not disclosed, so level 4.",
+      "direction": "higher",
+      "relevance_level": 4,
+      "expected_unit": "x real-time",
+      "route_policy": "best",
+      "tags": ["speed-local-gpu"],
+      "include": [
+        {"benchmark_ids": ["B-WS01C-035", "B-WS01C-036", "B-WS01C-032"]}
+      ]
+    },
+    {
+      "group_id": "local-openai-fleurs-en-wer",
+      "title": "OpenAI vendor chart - FLEURS English WER (gpt-4o-transcribe, gpt-4o-mini-transcribe, whisper-large-v2)",
+      "rationale": "All three values come from the same OpenAI release chart (same vendor harness, undisclosed normaliser), so the vendor-card rule is met; tier C down-weighting applies. FLEURS English is read speech listed at level 3. The 15-language averages cover only two models.",
+      "direction": "lower",
+      "relevance_level": 3,
+      "expected_unit": "%",
+      "route_policy": "best",
+      "tags": ["wer-batch"],
+      "include": [
+        {"evaluator": "^OpenAI \\(vendor\\)$", "dataset": "^FLEURS$", "subset": "^English$", "metric": "^WER$"}
+      ]
+    },
+    {
+      "group_id": "local-qualcomm-8elite-encoder-latency",
+      "title": "Qualcomm AI Hub - encoder latency for one 30 s window, float, Snapdragon 8 Elite (Galaxy) NPU (chart only)",
+      "rationale": "Same vendor profiler, same phone NPU, same precision (float) and same 30 s input window for Whisper tiny, small and large-v3-turbo. Encoder-only latency is not end-to-end speed (decoder cost excluded), so it is charted only and feeds no board.",
+      "direction": "lower",
+      "relevance_level": 4,
+      "expected_unit": "ms",
+      "route_policy": "best",
+      "tags": ["chart-only"],
+      "include": [
+        {"evaluator": "^Qualcomm \\(vendor\\)$", "metric": "^latency_encoder_ms$", "subset": "^30 s window", "condition": "; float;", "hardware": "^Snapdragon 8 Elite \\(Galaxy\\) NPU$"}
+      ]
+    },
+    {
+      "group_id": "local-qualcomm-8elite-token-latency",
+      "title": "Qualcomm AI Hub - decoder latency per token, float, Snapdragon 8 Elite (Galaxy) NPU (chart only)",
+      "rationale": "Same profiler, device and precision as local-qualcomm-8elite-encoder-latency; per-token decoder latency is a component, not end-to-end speed, so chart only.",
+      "direction": "lower",
+      "relevance_level": 4,
+      "expected_unit": "ms",
+      "route_policy": "best",
+      "tags": ["chart-only"],
+      "include": [
+        {"evaluator": "^Qualcomm \\(vendor\\)$", "metric": "^latency_per_token_ms$", "condition": "; float;", "hardware": "^Snapdragon 8 Elite \\(Galaxy\\) NPU$"}
+      ]
+    },
+    {
+      "group_id": "local-picovoice-stream-peak-ram",
+      "title": "Picovoice speech-to-text-benchmark - peak RSS (MB) during the streaming run (chart only)",
+      "rationale": "Peak memory of local streaming engines measured by one harness on one machine (Ryzen 9 5900X, 64 GB). RAM feeds the catalogue footprint rubric, not groups, so chart only.",
+      "direction": "lower",
+      "relevance_level": 4,
+      "expected_unit": "MB",
+      "route_policy": "best",
+      "tags": ["chart-only"],
+      "include": [
+        {"evaluator": "^Picovoice speech-to-text-benchmark", "metric": "^peak_ram_mb$"}
+      ]
+    },
+    {
+      "group_id": "local-ggml-whispercpp-ram",
+      "title": "ggml-org whisper.cpp README - memory (MB) per Whisper size, F16 ggml weights (chart only)",
+      "rationale": "Maintainer-published memory figures for one runtime and one weight format across Whisper tiny..large-v3. RAM feeds the catalogue footprint rubric, so chart only.",
+      "direction": "lower",
+      "relevance_level": 4,
+      "expected_unit": "MB",
+      "route_policy": "best",
+      "tags": ["chart-only"],
+      "include": [
+        {"evaluator": "^ggml-org \\(maintainer\\)$", "metric": "^ram_mb$"}
+      ]
+    },
+    {
+      "group_id": "local-chakravarty-jetson-processing-time",
+      "title": "Chakravarty - processing time (s) for a 328 s clean clip, WhisperX fp16, Jetson Orin Nano (chart only)",
+      "rationale": "Same paper, device and fp16 setting as the energy group; Whisper rows only, because the other models in the table ran on a different runtime (Hugging Face). Jetson is an embedded GPU that matches no board hardware class, so chart only.",
+      "direction": "lower",
+      "relevance_level": 4,
+      "expected_unit": "s",
+      "route_policy": "best",
+      "tags": ["chart-only"],
+      "include": [
+        {"evaluator": "^Chakravarty", "metric": "^processing_time_s$", "condition": "^fp16; Jetson", "model_id": "^openai/whisper-"}
+      ]
+    }
+  ]
+}

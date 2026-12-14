@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 966" width="860" height="966" role="img" aria-label="Leaderboard D — Speaker diarization systems — rank stability">
+
+<style>
+  svg { --surface:#ffffff; --ink:#191919; --ink2:#666666; --grid:#e7e7e7; --axis:#c2c2c2;
+        --s1:#257de0; --s2:#f47230; --s3:#00b894; --front:#191919; --seq0:#cce3fd; --seq1:#0e3d7e; }
+  @media not all {
+    svg { --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --grid:#303030; --axis:#474747;
+          --s1:#338ced; --s2:#e76624; --s3:#00a888; --front:#efefef; }
+  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); }
+  .t2 { fill: var(--ink2); font-size: 11px; }
+  .title { font-size: 15px; font-weight: 600; }
+  .sub { fill: var(--ink2); font-size: 11.5px; }
+  .grid { stroke: var(--grid); stroke-width: 1; }
+  .axis { stroke: var(--axis); stroke-width: 1; }
+  .lbl { font-size: 10.5px; }
+  .front { stroke: var(--front); stroke-width: 1.5; fill: none; stroke-dasharray: 4 3; opacity: .7; }
+  .ring { stroke: var(--surface); stroke-width: 2; }
+</style>
+
+<rect width="860" height="966" fill="var(--surface)"/>
+<text x="16" y="26" class="title">Leaderboard D — Speaker diarization systems — rank stability</text>
+<text x="16" y="45" class="sub">Sensitivity of each model&#x27;s rank to the weighting scheme</text>
+<line x1="306.8" x2="306.8" y1="72" y2="914" class="grid"/>
+<text x="306.8" y="68" class="t2" text-anchor="middle">1</text>
+<line x1="347.9" x2="347.9" y1="72" y2="914" class="grid"/>
+<text x="347.9" y="68" class="t2" text-anchor="middle">4</text>
+<line x1="388.9" x2="388.9" y1="72" y2="914" class="grid"/>
+<text x="388.9" y="68" class="t2" text-anchor="middle">7</text>
+<line x1="430.0" x2="430.0" y1="72" y2="914" class="grid"/>
+<text x="430.0" y="68" class="t2" text-anchor="middle">10</text>
+<line x1="471.1" x2="471.1" y1="72" y2="914" class="grid"/>
+<text x="471.1" y="68" class="t2" text-anchor="middle">13</text>
+<line x1="512.1" x2="512.1" y1="72" y2="914" class="grid"/>
+<text x="512.1" y="68" class="t2" text-anchor="middle">16</text>
+<line x1="553.2" x2="553.2" y1="72" y2="914" class="grid"/>
+<text x="553.2" y="68" class="t2" text-anchor="middle">19</text>
+<line x1="594.2" x2="594.2" y1="72" y2="914" class="grid"/>
+<text x="594.2" y="68" class="t2" text-anchor="middle">22</text>
+<line x1="635.3" x2="635.3" y1="72" y2="914" class="grid"/>
+<text x="635.3" y="68" class="t2" text-anchor="middle">25</text>
+<line x1="676.3" x2="676.3" y1="72" y2="914" class="grid"/>
+<text x="676.3" y="68" class="t2" text-anchor="middle">28</text>
+<line x1="717.4" x2="717.4" y1="72" y2="914" class="grid"/>
+<text x="717.4" y="68" class="t2" text-anchor="middle">31</text>
+<line x1="758.4" x2="758.4" y1="72" y2="914" class="grid"/>
+<text x="758.4" y="68" class="t2" text-anchor="middle">34</text>
+<line x1="799.5" x2="799.5" y1="72" y2="914" class="grid"/>
+<text x="799.5" y="68" class="t2" text-anchor="middle">37</text>
+<text x="290" y="93.0" class="lbl" text-anchor="end">Nemotron 3 Diarization</text>
+<line x1="306.8" x2="306.8" y1="89.0" y2="89.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="306.8" cy="89.0" r="5" fill="var(--s1)" class="ring"><title>Nemotron 3 Diarization: rank 1 (range 1–1), score 8.25</title></circle>
+<text x="290" y="115.0" class="lbl" text-anchor="end">Streaming Sortformer 4spk v2</text>
+<line x1="320.5" x2="361.6" y1="111.0" y2="111.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="320.5" cy="111.0" r="5" fill="var(--s1)" class="ring"><title>Streaming Sortformer 4spk v2: rank 2 (range 2–5), score 7.17</title></circle>
+<text x="290" y="137.0" class="lbl" text-anchor="end">NVIDIA Nemotron 3.5 Transcribe 30B-A4B</text>
+<line x1="320.5" x2="375.3" y1="133.0" y2="133.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="334.2" cy="133.0" r="5" fill="var(--s1)" class="ring"><title>NVIDIA Nemotron 3.5 Transcribe 30B-A4B: rank 3 (range 2–6), score 6.79</title></circle>
+<text x="290" y="159.0" class="lbl" text-anchor="end">pyannoteAI Precision-2</text>
+<line x1="320.5" x2="388.9" y1="155.0" y2="155.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="347.9" cy="155.0" r="5" fill="var(--s1)" class="ring"><title>pyannoteAI Precision-2: rank 4 (range 2–7), score 6.62</title></circle>
+<text x="290" y="181.0" class="lbl" text-anchor="end">pyannoteAI Precision-3</text>
+<line x1="334.2" x2="375.3" y1="177.0" y2="177.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="361.6" cy="177.0" r="5" fill="var(--s1)" class="ring"><title>pyannoteAI Precision-3: rank 5 (range 3–6), score 6.57</title></circle>
+<text x="290" y="203.0" class="lbl" text-anchor="end">Streaming Sortformer 4spk v2.1</text>
+<line x1="334.2" x2="388.9" y1="199.0" y2="199.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="375.3" cy="199.0" r="5" fill="var(--s1)" class="ring"><title>Streaming Sortformer 4spk v2.1: rank 6 (range 3–7), score 6.57</title></circle>
+<text x="290" y="225.0" class="lbl" text-anchor="end">DiariZen Large-s80 (v1)</text>
+<line x1="375.3" x2="402.6" y1="221.0" y2="221.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="388.9" cy="221.0" r="5" fill="var(--s1)" class="ring"><title>DiariZen Large-s80 (v1): rank 7 (range 6–8), score 6.25</title></circle>
+<text x="290" y="247.0" class="lbl" text-anchor="end">pyannote speaker-diarization community-1</text>
+<line x1="402.6" x2="443.7" y1="243.0" y2="243.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="402.6" cy="243.0" r="5" fill="var(--s1)" class="ring"><title>pyannote speaker-diarization community-1: rank 8 (range 8–11), score 5.78</title></circle>
+<text x="290" y="269.0" class="lbl" text-anchor="end">AssemblyAI-STT-3.7 (pre-recorded)</text>
+<line x1="402.6" x2="498.4" y1="265.0" y2="265.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="416.3" cy="265.0" r="5" fill="var(--s1)" class="ring"><title>AssemblyAI-STT-3.7 (pre-recorded): rank 9 (range 8–15), score 5.51</title></circle>
+<text x="290" y="291.0" class="lbl" text-anchor="end">Sortformer 4spk v1 (offline)</text>
+<line x1="416.3" x2="498.4" y1="287.0" y2="287.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="430.0" cy="287.0" r="5" fill="var(--s1)" class="ring"><title>Sortformer 4spk v1 (offline): rank 10 (range 9–15), score 5.48</title></circle>
+<text x="290" y="313.0" class="lbl" text-anchor="end">Picovoice Falcon Speaker Diarization</text>
+<line x1="388.9" x2="539.5" y1="309.0" y2="309.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="443.7" cy="309.0" r="5" fill="var(--s1)" class="ring"><title>Picovoice Falcon Speaker Diarization: rank 11 (range 7–18), score 5.43</title></circle>
+<text x="290" y="335.0" class="lbl" text-anchor="end">DiariZen Large-s80 v2</text>
+<line x1="430.0" x2="498.4" y1="331.0" y2="331.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="457.4" cy="331.0" r="5" fill="var(--s1)" class="ring"><title>DiariZen Large-s80 v2: rank 12 (range 10–15), score 5.41</title></circle>
+<text x="290" y="357.0" class="lbl" text-anchor="end">Amazon Transcribe (standard; batch, streamin</text>
+<line x1="402.6" x2="512.1" y1="353.0" y2="353.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="471.1" cy="353.0" r="5" fill="var(--s1)" class="ring"><title>Amazon Transcribe (standard; batch, streamin: rank 13 (range 8–16), score 5.38</title></circle>
+<text x="290" y="379.0" class="lbl" text-anchor="end">Speechmatics Enhanced</text>
+<line x1="402.6" x2="512.1" y1="375.0" y2="375.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="484.7" cy="375.0" r="5" fill="var(--s1)" class="ring"><title>Speechmatics Enhanced: rank 14 (range 8–16), score 5.37</title></circle>
+<text x="290" y="401.0" class="lbl" text-anchor="end">pyannote speaker-diarization 3.1 (legacy)</text>
+<line x1="443.7" x2="539.5" y1="397.0" y2="397.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="498.4" cy="397.0" r="5" fill="var(--s1)" class="ring"><title>pyannote speaker-diarization 3.1 (legacy): rank 15 (range 11–18), score 5.26</title></circle>
+<text x="290" y="423.0" class="lbl" text-anchor="end">Universal-3.5 Pro</text>
+<line x1="457.4" x2="539.5" y1="419.0" y2="419.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="512.1" cy="419.0" r="5" fill="var(--s1)" class="ring"><title>Universal-3.5 Pro: rank 16 (range 12–18), score 5.08</title></circle>
+<text x="290" y="445.0" class="lbl" text-anchor="end">Gladia Solaria-1</text>
+<line x1="498.4" x2="539.5" y1="441.0" y2="441.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="525.8" cy="441.0" r="5" fill="var(--s1)" class="ring"><title>Gladia Solaria-1: rank 17 (range 15–18), score 4.78</title></circle>
+<text x="290" y="467.0" class="lbl" text-anchor="end">Muse Voice Transcribe 1.0</text>
+<line x1="457.4" x2="553.2" y1="463.0" y2="463.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="539.5" cy="463.0" r="5" fill="var(--s1)" class="ring"><title>Muse Voice Transcribe 1.0: rank 18 (range 12–19), score 4.75</title></circle>
+<text x="290" y="489.0" class="lbl" text-anchor="end">Zoom Scribe API Pro High-Accuracy (zoom-scri</text>
+<line x1="553.2" x2="580.5" y1="485.0" y2="485.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="553.2" cy="485.0" r="5" fill="var(--s1)" class="ring"><title>Zoom Scribe API Pro High-Accuracy (zoom-scri: rank 19 (range 19–21), score 4.27</title></circle>
+<text x="290" y="511.0" class="lbl" text-anchor="end">Universal-2</text>
+<line x1="539.5" x2="594.2" y1="507.0" y2="507.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="566.8" cy="507.0" r="5" fill="var(--s1)" class="ring"><title>Universal-2: rank 20 (range 18–22), score 4.18</title></circle>
+<text x="290" y="533.0" class="lbl" text-anchor="end">Scribe v2</text>
+<line x1="553.2" x2="607.9" y1="529.0" y2="529.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="580.5" cy="529.0" r="5" fill="var(--s1)" class="ring"><title>Scribe v2: rank 21 (range 19–23), score 4.04</title></circle>
+<text x="290" y="555.0" class="lbl" text-anchor="end">Rev Reverb ASR (Rev.ai &#x27;machine&#x27; transcriber</text>
+<line x1="566.8" x2="662.6" y1="551.0" y2="551.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="594.2" cy="551.0" r="5" fill="var(--s1)" class="ring"><title>Rev Reverb ASR (Rev.ai &#x27;machine&#x27; transcriber: rank 22 (range 20–27), score 3.81</title></circle>
+<text x="290" y="577.0" class="lbl" text-anchor="end">MAI-Transcribe-2</text>
+<line x1="594.2" x2="662.6" y1="573.0" y2="573.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="607.9" cy="573.0" r="5" fill="var(--s1)" class="ring"><title>MAI-Transcribe-2: rank 23 (range 22–27), score 3.66</title></circle>
+<text x="290" y="599.0" class="lbl" text-anchor="end">Voxtral Small Transcribe 3</text>
+<line x1="594.2" x2="662.6" y1="595.0" y2="595.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="621.6" cy="595.0" r="5" fill="var(--s1)" class="ring"><title>Voxtral Small Transcribe 3: rank 24 (range 22–27), score 3.64</title></circle>
+<text x="290" y="621.0" class="lbl" text-anchor="end">Speechmatics Melia 1</text>
+<line x1="594.2" x2="731.1" y1="617.0" y2="617.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="635.3" cy="617.0" r="5" fill="var(--s1)" class="ring"><title>Speechmatics Melia 1: rank 25 (range 22–32), score 3.50</title></circle>
+<text x="290" y="643.0" class="lbl" text-anchor="end">MAI-Transcribe-2.5</text>
+<line x1="621.6" x2="703.7" y1="639.0" y2="639.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="648.9" cy="639.0" r="5" fill="var(--s1)" class="ring"><title>MAI-Transcribe-2.5: rank 26 (range 24–30), score 3.49</title></circle>
+<text x="290" y="665.0" class="lbl" text-anchor="end">Scribe v3</text>
+<line x1="635.3" x2="703.7" y1="661.0" y2="661.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="662.6" cy="661.0" r="5" fill="var(--s1)" class="ring"><title>Scribe v3: rank 27 (range 25–30), score 3.47</title></circle>
+<text x="290" y="687.0" class="lbl" text-anchor="end">Fun-ASR (file, flash and realtime API)</text>
+<line x1="607.9" x2="703.7" y1="683.0" y2="683.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="676.3" cy="683.0" r="5" fill="var(--s1)" class="ring"><title>Fun-ASR (file, flash and realtime API): rank 28 (range 23–30), score 3.46</title></circle>
+<text x="290" y="709.0" class="lbl" text-anchor="end">Pulse STT</text>
+<line x1="621.6" x2="731.1" y1="705.0" y2="705.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="690.0" cy="705.0" r="5" fill="var(--s1)" class="ring"><title>Pulse STT: rank 29 (range 24–32), score 3.35</title></circle>
+<text x="290" y="731.0" class="lbl" text-anchor="end">Gladia Solaria-3</text>
+<line x1="662.6" x2="744.7" y1="727.0" y2="727.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="703.7" cy="727.0" r="5" fill="var(--s1)" class="ring"><title>Gladia Solaria-3: rank 30 (range 27–33), score 3.26</title></circle>
+<text x="290" y="753.0" class="lbl" text-anchor="end">Voxtral Mini Transcribe 3</text>
+<line x1="662.6" x2="744.7" y1="749.0" y2="749.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="717.4" cy="749.0" r="5" fill="var(--s1)" class="ring"><title>Voxtral Mini Transcribe 3: rank 31 (range 27–33), score 3.25</title></circle>
+<text x="290" y="775.0" class="lbl" text-anchor="end">Voxtral Mini Transcribe 2</text>
+<line x1="676.3" x2="758.4" y1="771.0" y2="771.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="731.1" cy="771.0" r="5" fill="var(--s1)" class="ring"><title>Voxtral Mini Transcribe 2: rank 32 (range 28–34), score 3.16</title></circle>
+<text x="290" y="797.0" class="lbl" text-anchor="end">Cloud Speech-to-Text latest_long (V2 table n</text>
+<line x1="676.3" x2="772.1" y1="793.0" y2="793.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="744.7" cy="793.0" r="5" fill="var(--s1)" class="ring"><title>Cloud Speech-to-Text latest_long (V2 table n: rank 33 (range 28–35), score 3.00</title></circle>
+<text x="290" y="819.0" class="lbl" text-anchor="end">Gemini 3.5 Transcribe (+ Live variant)</text>
+<line x1="717.4" x2="785.8" y1="815.0" y2="815.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="758.4" cy="815.0" r="5" fill="var(--s1)" class="ring"><title>Gemini 3.5 Transcribe (+ Live variant): rank 34 (range 31–36), score 2.87</title></circle>
+<text x="290" y="841.0" class="lbl" text-anchor="end">GPT-4o Transcribe Diarize</text>
+<line x1="744.7" x2="772.1" y1="837.0" y2="837.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="772.1" cy="837.0" r="5" fill="var(--s1)" class="ring"><title>GPT-4o Transcribe Diarize: rank 35 (range 33–35), score 2.81</title></circle>
+<text x="290" y="863.0" class="lbl" text-anchor="end">Soniox stt-async-v5 (v5 async generation; de</text>
+<line x1="772.1" x2="799.5" y1="859.0" y2="859.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="785.8" cy="859.0" r="5" fill="var(--s1)" class="ring"><title>Soniox stt-async-v5 (v5 async generation; de: rank 36 (range 35–37), score 2.64</title></circle>
+<text x="290" y="885.0" class="lbl" text-anchor="end">Soniox STT async v6</text>
+<line x1="799.5" x2="813.2" y1="881.0" y2="881.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="799.5" cy="881.0" r="5" fill="var(--s1)" class="ring"><title>Soniox STT async v6: rank 37 (range 37–38), score 2.28</title></circle>
+<text x="290" y="907.0" class="lbl" text-anchor="end">Cloud Speech-to-Text V1, model field unset (</text>
+<line x1="785.8" x2="813.2" y1="903.0" y2="903.0" stroke="var(--s1)" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+<circle cx="813.2" cy="903.0" r="5" fill="var(--s1)" class="ring"><title>Cloud Speech-to-Text V1, model field unset (: rank 38 (range 36–38), score 2.13</title></circle>
+<text x="16" y="952" class="t2">Dot = rank under adopted weights (R1). Bar = 5th–95th percentile rank across 2,000 perturbed weight vectors.</text>
+</svg>

@@ -1,0 +1,5 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+local-chakravarty-jetson-processing-time,openai/whisper-tiny,True,64.3,64.3,10.0,10.0,1,B-WS08-330,fp16; Jetson; runtime per paper (WhisperX for whisper; HF for others),B,B-WS08-330
+local-chakravarty-jetson-processing-time,openai/whisper-base,True,78.0,64.3,8.2436,6.6667,1,B-WS08-332,fp16; Jetson; runtime per paper (WhisperX for whisper; HF for others),B,B-WS08-332
+local-chakravarty-jetson-processing-time,openai/whisper-small,True,151.7,64.3,4.2386,3.3333,1,B-WS08-334,fp16; Jetson; runtime per paper (WhisperX for whisper; HF for others),B,B-WS08-334
+local-chakravarty-jetson-processing-time,openai/whisper-medium,True,343.7,64.3,1.8708,0.0,1,B-WS08-336,fp16; Jetson; runtime per paper (WhisperX for whisper; HF for others),B,B-WS08-336

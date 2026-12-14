@@ -1,0 +1,491 @@
+{
+  "workstream": "WS07",
+  "lens": "numerical-claims-and-benchmark-traceability",
+  "auditor": "WS10 audit agent (numbers lens)",
+  "audit_date": "2026-12-13",
+  "status": "COMPLETE (2026-12-13): 62 report claim groups + 140 CSV rows traced; 18 findings (2 important, 16 minor); 0 CSV value mismatches",
+  "method": "Claims listed first (claims_planned), then each traced to the cited primary source: arXiv HTML full texts downloaded with curl and tables parsed locally (python -I, downloads kept in a separate untrusted folder), Hugging Face API / raw model cards, raw GitHub files. Random sample of >=25 CSV rows drawn with Python random.seed(20261213) from B-WS07-001..140, in addition to the headline rows.",
+  "claims_planned": [
+    "H01 Open ASR Leaderboard paper v4 multilingual table (comparison group M1): 11 rows Avg/DE/FR/IT/ES/PT/RTFx (B-WS07-057..067), dataset mix FLEURS + CoVoST-2 + MLS, paper date 2026-03-30, '86+ systems', tiers A (open) / B (API)",
+    "H02 Open ASR Leaderboard long-form averages: Scribe v2 7.32, AAI Universal-3-Pro 8.34, Speechmatics Enhanced 8.80, Parakeet-v3 10.7, Whisper-large-v3 11.2 (report 3.5)",
+    "H03 Short-form English: Canary-Qwen 5.63, Granite 5.52-6.00 (report C10)",
+    "H04 Perle CS (arXiv 2605.19069v3): scribe_v2 13.2, gpt-4o-transcribe 38.6, chirp_3 39.4, Azure 43.6, nova-3 5.0 German-En only; hardest quartile 20.0 vs 61.5; BERTScore 0.936/0.856/0.862/0.839; Azure Continuous vs AtStart 2.0 pts; 'WER exaggerates the gap about 3x relative to BERTScore'; Deepgram multi 10 languages (B-WS07-040..044)",
+    "H05 Indic DiarBench (arXiv 2607.23808): cpWER 38.8/43.7/58.3/58.9/60.8/63.2/83.1/88.6, DERs, WDERs; Hindi heatmap values 31/37/39/44/49/49/50; ~108 h, 2-9 speakers, overlap 12.8% (B-WS07-045..053)",
+    "H06 CS-Dialogue (arXiv 2502.18913): MER 6.71/9.65/9.76/11.70/15.29/15.88/22.18; fine-tuned Whisper-medium 7.53, SenseVoice FT 4.99; Paraformer CER 3.70 / WER 32.02; '2026 rev.'; 104.02 h / 200 speakers / 72% aged 18-25 (B-WS07-030..036)",
+    "H07 HiKE (arXiv 2509.24613v4): MER 21.8/26.1/31.3/32.5/76.6/80.7/83.6; PIER values; FT 31.3 -> 9.0; FLEURS controls 2.5/3.3, 3.2/4.4, 6.4/7.6; word-level 15.6 vs sentence-level 28.3 (B-WS07-001..012)",
+    "H08 SEAME Whisper-small (arXiv 2311.17382): dev_man 67.8/80.8/101.9; dev_sge 84.9/83.6/157.5; FT 14.3; FT dev_sge 20.4-21.5; Conformer 16.6; splits 93.6/7.5/3.9 h; '1-10 h saturates' (B-WS07-037..039)",
+    "H09 CS-FLEURS (arXiv 2509.14161): Whisper-large-v3 CER 7.32 vs 32.33 (read), 8.49 vs 37.17 (XTTS Test1), 28.26 vs 51.62 (MMS); '4.4x'; set sizes (B-WS07-026..029)",
+    "H10 AfriSwitch (arXiv 2608.26434): avg WER 35.93/51.46/55.05/56.48/59.90; '12-language average' vs 16 languages; 'best on 10/12'; Luganda 85.33, Igbo 75.52, Afrikaans 26.04, Akan 78.83; 61.36 h / 18,861 utt (B-WS07-013..017)",
+    "H11 English-Yoruba cap2000 (arXiv 2609.11786): WER 66.1/66.2/67.6/70.0/71.2/74.8/73.5/202.9; English/Yoruba token errors 34.4/99.0; SETER -2.09; insertions 64.9%; 9.54 h, 100 speakers, 1,785 of 9,966 rows lack audio (B-WS07-018..025)",
+    "H12 MLC-SLM 2026 (arXiv 2609.27514): MOSS 14.93 rank 1, VibeVoice+LoRA 15.84 rank 3, baseline dev 79.15; ~2,100 h; 14 languages / 21 variants; 91 teams (B-WS07-054..056)",
+    "H13 AfriSpeech-MultiBench (arXiv 2511.14255): Dialog 15 rows (11.23 ... 99.59) and AfriSpeech-200 9 rows (11.83 ... 35.03) (B-WS07-096..119)",
+    "H14 Voxtral Realtime report (arXiv 2602.11298v3): FLEURS/MCV pairs 5.90/8.07, 7.95/12.85, 8.23/14.25, 8.34/20.85, delays 240/480/960/2400 ms 10.80/19.22, 8.72/15.24, 7.70/11.99, 6.73/10.47; Hindi 8.39/10.33/28.87; Scribe zh CER 16.82 (B-WS07-120..135)",
+    "H15 Qwen3-ASR card + report: FLEURS-12 4.90 vs 5.27; FLEURS-30 12.60 vs 8.16; CV 9.18 vs 10.77; MLC-SLM 12.74 vs 15.68 (0.6B 15.84); LID 97.9 vs 94.1, MLC-SLM LID 94.1 vs 89.2; FLEURS en/zh, CV en competitor rows; WenetSpeech test_meeting 5.88/6.88/13.47/19.11/32.27; test_net 15.30/14.43/9.86/4.97 (B-WS07-076..086, 136..140)",
+    "H16 NVIDIA cards: FLEURS 25-language means canary-1b-v2 8.40 and parakeet-tdt-0.6b-v3 11.97 (recompute from model-index); per-language en/es/de; extremes sl 24.03, lv 22.84, mt 18.31, hu 12.90 (B-WS07-068..075)",
+    "H17 EdAcc (arXiv 2303.18110): test 18.7/19.7/36.1, dev 17.9/16.4/33.4; LibriSpeech 2.7/5.6; '~7x gap' (B-WS07-087..089)",
+    "H18 Svarah (arXiv 2305.15760): 7.2/8.3/14.6/20.7/20.9/24.9; ne 9.8 / brx 11.6; Azure en-IN 21.3; Google en-US 30.0; Azure extempore 10.1 vs read 24.0; use-case 11.2; SAA_L1 1.6 (B-WS07-090..095)",
+    "H19 Derived ratios in report: 1720/111 '~15x RTFx', 32.33/7.32 '4.4x', 74.8-71.2 '+3.6', 19.7/2.7 '~7x', 'Whisper beats Qwen3-ASR on FLEURS-30'",
+    "H20 Code-switching baselines: MUCS baseline CS WER 32.45; wav2vec2+LID 21.77/28.27; ASCEND baseline CER 22.69 / MER 27.05; Pham 2025 ASCEND 9.4 / SEAME 6 / 9.7",
+    "H21 Open ASR Leaderboard Space v1.19.0 dated 2026-12-12; multilingual track 11 languages (S-WS07-030)",
+    "R01 Random spot-check of >=25 CSV rows (seeded) not already covered above"
+  ],
+  "findings": [
+    {
+      "finding_id": "WS07-N-01",
+      "severity": "important",
+      "location": "WS07-datasets-multilingual.md section 3.6 (Perle CS row) and section 3.7 (Deepgram nova-3 row, 'Independent evidence' column); WS07-benchmarks.csv B-WS07-044",
+      "claim": "Perle CS results listed as 'ElevenLabs scribe_v2 13.2 · gpt-4o-transcribe 38.6 · Google chirp_3 39.4 · Azure (CLID) 43.6 · Deepgram nova-3 5.0 (German-En only)'; section 3.7 cites 'German-En WER 5.0 (B-WS07-044)' as Deepgram's independent code-switching evidence",
+      "issue_type": "misleading-comparison",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "All five values are correct (Perle Table 4: 13.2/38.6/39.4/43.6 over 4 pairs, Nova-3 5.0 over German-English only). But the paper also gives the like-for-like German-English values: 'ElevenLabs Scribe v2 achieves lower WER than Google Chirp 3 (1.8% vs 4.1%)' (section 6.3) and Azure 17.1% after Continuous LID (section 7). So on the only subset where Deepgram was scored, Nova-3 (5.0%) ranks behind Scribe v2 (1.8%) and Chirp 3 (4.1%), ahead of Azure (17.1%). OpenAI's German-English value appears only in Figure 2 (bar chart). The paper itself warns Nova-3 'should not be interpreted as an overall competitor to systems evaluated across all four pairs'. Listing 5.0 in the same results string as 4-pair means, and citing it alone as Deepgram's CS evidence, invites the false reading that Nova-3 beats Scribe v2 (5.0 vs 13.2).",
+      "evidence_url": "https://arxiv.org/pdf/2605.19069v3",
+      "proposed_correction": "In 3.6 and 3.7 report the German-English subset like-for-like: 'German-English only: Scribe v2 1.8, Chirp 3 4.1, Nova-3 5.0, Azure (CLID) 17.1 (OpenAI in Figure 2 only)'. Keep the 4-pair means separate. In the CSV add companion rows for Scribe v2 1.8, Chirp 3 4.1 and Azure 17.1 on 'German-English only (300 samples)' from S-WS07-006, so the B-WS07-044 row has a comparable peer group."
+    },
+    {
+      "finding_id": "WS07-N-02",
+      "severity": "minor",
+      "location": "WS07-datasets-multilingual.md section 3.4 (comparison group M1 lead-in: 'the only third-party, same-pipeline multilingual comparison'; Tier A for open models) and section 1 method; WS07-benchmarks.csv B-WS07-057..067; WS07-sources.csv S-WS07-018",
+      "claim": "Open ASR Leaderboard paper v4 is a third-party evaluation; open-model rows are Tier A and no conflict of interest is flagged",
+      "issue_type": "missing-source",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "The paper's author address block lists '1 Hugging Face, Inc., France 2 NVIDIA, United States of America 3 University of Cambridge, United Kingdom 4 Mistral AI, France 5 OpenAI, United States of America'. Vendors whose models appear in Table 4 (NVIDIA Canary/Parakeet, Mistral Voxtral Small, OpenAI Whisper) are co-authors. Voxtral Small 24B is the top open model in Table 4. The evaluation is still open-code and open-data (so the reproducibility basis for Tier A stands), but the report's own method says it flags COI 'when the authors' own product wins', and it did not here.",
+      "evidence_url": "https://arxiv.org/html/2510.06961v4",
+      "proposed_correction": "Keep Tier A for open-model rows (open code + open data + reproducible), but add a COI note to group M1 and to S-WS07-018: 'co-authored by Hugging Face with NVIDIA, Mistral AI and OpenAI staff; the leaderboard code is open, so results are reproducible, but the paper is not vendor-independent'. Change 'the only third-party' to 'the only open-code, same-pipeline'."
+    },
+    {
+      "finding_id": "WS07-N-03",
+      "severity": "minor",
+      "location": "WS07-datasets-multilingual.md section 3.4 table M1 ('Rank' column); B-WS07-062 notes",
+      "claim": "Rank 9= Whisper-large-v3 4.81 and Parakeet-tdt-0.6b-v3 4.81; rank 11 Qwen3-ASR-1.7B 5.11",
+      "issue_type": "misleading-comparison",
+      "verdict": "corrected",
+      "evidence": "Paper Table 4 also lists 'Meta Omnilingual ASR LLM 7B | Yes | 4.68 | 21.8' (v1) between Canary 1B v2 (4.60) and Whisper Large v3 (4.81), and 'Meta Omnilingual ASR CTC 7B v2 | 5.84 | 155' below Qwen3. The report drops these rows (they appear only in the B-WS07-062 notes) but keeps the paper-order rank numbers, so the ranks are not the paper's. On the printed Table 4, Whisper and Parakeet v3 are 10th equal and Qwen3-ASR is 12th. Table 4 is also itself a subset ('The full and latest table on Hugging Face'), so no rank here is a leaderboard rank.",
+      "evidence_url": "https://arxiv.org/html/2510.06961v4",
+      "proposed_correction": "Either add the Omnilingual LLM 7B (v1) row (4.68; DE 4.58 / FR 5.46 / IT 3.80 / ES 3.73 / PT 6.36; RTFx 21.8) and renumber (Whisper/Parakeet 10=, Qwen3 12), or rename the column 'Order in paper Table 4 (subset)'. Note that Table 4 is a printed subset of the live board."
+    },
+    {
+      "finding_id": "WS07-N-04",
+      "severity": "minor",
+      "location": "WS07-datasets-multilingual.md section 3.4 (M1 caveat i) and B-WS07-057..067 'dataset' field",
+      "claim": "Multilingual track = FLEURS + CoVoST-2 + MLS, macro-average over DE/FR/IT/ES/PT",
+      "issue_type": "other",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Paper Table 1: 'CoVoST-2 | Multilingual (de/fr/it/es/pt) | 5.3-23 h'; 'FLEURS | Multilingual (de/fr/it/es/pt) | 2.0-3.5 h'; 'MLS | Multilingual (fr/it/es/pt) | 0.8-6.3 h'. MLS has no German in this track, so the DE column averages two datasets while FR/IT/ES/PT average three. Test durations differ by up to ~10x across datasets. CoVoST-2 (derived from Common Voice) is CC-BY-NC-4.0, and S-WS07-187's note calls it 'MCV'.",
+      "evidence_url": "https://arxiv.org/html/2510.06961v4",
+      "proposed_correction": "Add to caveat (i): 'DE is averaged over FLEURS + CoVoST-2 only (no MLS German in this track); per-language test sets are 0.8-23 h, so a column average is not duration-weighted'."
+    },
+    {
+      "finding_id": "WS07-N-05",
+      "severity": "minor",
+      "location": "WS07-datasets-multilingual.md section 3.5 (AfriSpeech-Dialog row) and section 4 (no contradiction entry); WS07-benchmarks.csv B-WS07-096..110",
+      "claim": "AfriSpeech-Dialog WER: Parakeet-v2 11.23, Distil-Whisper-v3.5 11.50, ... Whisper-large-v3 13.49, ... Canary-1B-flash 48.50, Voxtral-Mini-3B 68.42, Phi-4-MM 88.91, Canary-Qwen-2.5B 96.64, Granite-3.3-2B 99.59; 'Transducer/CTC and Whisper-family models stay stable'",
+      "issue_type": "other",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "All 15 values match the 'Diag' column of the paper's main Table 3. But the paper's Table 4 (medical-domain subsets) has its own 'Diag' column with different values for several of the same models: Whisper-large-v3 17.22 (vs 13.49), Distil-Whisper-v3.5 16.77 (vs 11.50), Canary-1B-flash 72.23 (vs 48.50), Voxtral 56.32 (vs 68.42), Canary-Qwen-2.5B 93.08 (vs 96.64), Granite-3.3-2B 99.53 (vs 99.59), CrisperWhisper 78.92 (vs 72.72); Parakeet-v2, Sahara V2, GPT-4o, Gemini, AWS, Azure and Chirp are identical in both. With the Table 4 values, Distil-Whisper and Whisper-large-v3 fall behind every cloud API in the table, which weakens the 'Whisper-family models stay stable' reading. The brief (rule 8) requires such source contradictions to be preserved.",
+      "evidence_url": "https://arxiv.org/html/2511.14255v1",
+      "proposed_correction": "Add a section 4 contradiction entry: 'AfriSpeech-MultiBench Table 3 vs Table 4 give different AfriSpeech-Dialog WERs for 7 models (e.g. Whisper-large-v3 13.49 vs 17.22; Distil-Whisper 11.50 vs 16.77; Canary-1B-flash 48.50 vs 72.23); likely different Dialog subsets (full vs medical-only) or a table error; unexplained.' Note in B-WS07-097/102/106/108/109/110 that Table 4 reports a different value. Soften 'Whisper-family models stay stable' to 'Parakeet-v2 is best in both tables; Whisper-family results differ between the paper's tables'."
+    },
+    {
+      "finding_id": "WS07-N-06",
+      "severity": "minor",
+      "location": "WS07-datasets-multilingual.md section 3.5 (Svarah row: 'worst accents ne 9.8 / brx 11.6 for Whisper'); WS07-benchmarks.csv B-WS07-090 notes",
+      "claim": "Whisper-large worst accents on Svarah are ne (9.8) and brx (11.6)",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "Svarah Table 2 (column Wlarge): brx 11.6, as 10.1, ne 9.8, ml 8.1, doi 8.0. Assamese (10.1) is the second-worst L1 group for Whisper-large, and Nepali (9.8) the third.",
+      "evidence_url": "https://arxiv.org/abs/2305.15760",
+      "proposed_correction": "Write 'worst L1 groups for Whisper-large: brx 11.6, as 10.1, ne 9.8'."
+    },
+    {
+      "finding_id": "WS07-N-07",
+      "severity": "minor",
+      "location": "WS07-benchmarks.csv B-WS07-072 notes (canary-1b-v2 FLEURS range)",
+      "claim": "Range: es 2.90 / it 3.07 / pt 4.39 / de 4.40 / en 4.50 / fr 5.02 ... hu 12.90 / mt 18.31",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "Recomputed from the canary-1b-v2 model-index (25 FLEURS test configs): mean 8.3964 (matches 8.40); worst values mt_mt 18.31, sl_si 13.32, hu_hu 12.90, et_ee 12.55, lt_lt 12.36. The note's '... hu 12.90 / mt 18.31' omits Slovenian 13.32, which is the second-worst.",
+      "evidence_url": "https://huggingface.co/nvidia/canary-1b-v2/raw/main/README.md",
+      "proposed_correction": "Change the tail of the range to '... hu 12.90 / sl 13.32 / mt 18.31'."
+    },
+    {
+      "finding_id": "WS07-N-08",
+      "severity": "minor",
+      "location": "WS07-benchmarks.csv B-WS07-087 (model_id openai/whisper, model_revision 'Whisper (size not stated; 30 s chunking)')",
+      "claim": "EdAcc paper does not state the Whisper size",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "EdAcc paper section 4.1: 'For Whisper, we use the large model without conditioning on the previously decoded text.' Values themselves are correct (Table 1: Whisper dev 16.4 / test 19.7 / LS test-clean 2.7 / test-other 5.6; Company 17.9 / 18.7; W2V2.0 33.4 / 36.1).",
+      "evidence_url": "https://arxiv.org/abs/2303.18110",
+      "proposed_correction": "Set model_id to openai/whisper-large and model_revision to 'Whisper large (v1/v2 not stated), no conditioning on previous text, 30 s chunks'. Optionally note that the paper's abstract calls Whisper 'the best performing model' although the anonymised commercial engine has the lower test WER (18.7 vs 19.7); Whisper is best on dev (16.4 vs 17.9)."
+    },
+    {
+      "finding_id": "WS07-N-09",
+      "severity": "minor",
+      "location": "WS07-datasets-multilingual.md section 3.6 (MLC-SLM 2026 row); WS07-benchmarks.csv B-WS07-054 notes ('Rank 1 of 91 teams'), B-WS07-056 (model_id mlc-slm/baseline-2026, notes)",
+      "claim": "MOSS-Transcribe-Diarize 14.93 'Rank 1 of 91 teams'; baseline 79.15 (dev) 'shows the difficulty of joint multilingual diarization + ASR without system engineering'",
+      "issue_type": "misleading-comparison",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Values are correct (Table 1 Eval: MOSS 14.93 rank 1, Cake by VPBank 15.84 rank 3; baseline 'average tcpMER of 79.15% on the Dev set'). But (a) 'The challenge attracted 91 teams ... across the two tasks' - the Task 1 team count is not given; (b) the baseline is 'Microsoft's open-source VibeVoice-ASR' fine-tuned with LoRA (frozen speech encoder), i.e. the same base model as the rank-3 and rank-5 entries; (c) the baseline figure is on Dev while all team figures are on Eval, so 79.15 vs 14.93/15.84 compares different sets.",
+      "evidence_url": "https://arxiv.org/html/2609.27514v1",
+      "proposed_correction": "B-WS07-054: 'Rank 1 on Task 1 (91 teams across both tasks)'. B-WS07-056: model_id microsoft/vibevoice-asr, revision 'official baseline: VibeVoice-ASR + LoRA on challenge train set, frozen encoder'; note that it is a Dev-set figure not comparable with Eval rows. In section 3.6 mark the baseline as 'Dev set, not comparable'."
+    },
+    {
+      "finding_id": "WS07-N-10",
+      "severity": "minor",
+      "location": "WS07-datasets-multilingual.md section 3.2 (MUCS row, Speakers 'Not stated') and section 6 checklist ('speaker counts for ... MUCS are not stated at source')",
+      "claim": "MUCS 2021 sub-task 2 speaker count not stated at source",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "MUCS paper (arXiv 2104.00235) Table 2 gives Spkrs: Hindi-English 520 train / 30 test / 35 blind; Bengali-English 267 / 40 / 32, with the caveat 'Speaker information for both these datasets were not available ... We assumed that each tutorial comes from a different speaker'. Sizes 89.86 / 5.18 / 6.24 h and 46.11 / 7.02 / 5.53 h confirmed.",
+      "evidence_url": "https://arxiv.org/abs/2104.00235",
+      "proposed_correction": "Speakers: 'Proxy counts only (one speaker per tutorial assumed): Hi-En 520/30/35, Bn-En 267/40/32 (train/test/blind)'. Update the section 6 checklist gap list accordingly."
+    },
+    {
+      "finding_id": "WS07-N-11",
+      "severity": "minor",
+      "location": "WS07-datasets-multilingual.md section 4 C7 (and section 3.4 vendor table note 'Breadth vs depth trade-off')",
+      "claim": "Whisper-large-v3 beats Qwen3-ASR-1.7B on 30-language FLEURS (8.16 vs 12.60); hypothesis 'breadth (Whisper 99 languages) vs depth (Qwen 30 languages tuned)'; verdict 'explained'",
+      "issue_type": "unsupported",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Numbers confirmed on the Qwen3-ASR-1.7B card (Fleurs 12-lang: Whisper 5.27 / Qwen 4.90; Fleurs-double-dagger: Whisper 8.16 / Qwen 12.60). But the card defines Fleurs-double-dagger as the 12 + 8 + 10 languages {.., hi, id, ms, nl, pl, th, tr, vi, cs, da, el, fa, fi, fil, hu, mk, ro, sv} and the card's 'Supported Languages' list is exactly these 30. So Whisper wins on Qwen's own supported set; a breadth-of-coverage explanation does not fit.",
+      "evidence_url": "https://huggingface.co/Qwen/Qwen3-ASR-1.7B",
+      "proposed_correction": "C7 verdict: 'partly explained: Qwen3-ASR leads on its 12 high-resource languages but trails Whisper-large-v3 on its own long-tail supported languages (FLEURS 30-language average 12.60 vs 8.16, vendor-run); cause not stated by the vendor'."
+    },
+    {
+      "finding_id": "WS07-N-12",
+      "severity": "minor",
+      "location": "WS07-datasets-multilingual.md section 4 C10",
+      "claim": "'Speech-LLMs lead short-form English boards (Canary-Qwen 5.63, Granite 5.52-6.00)' and 'The same models score 88-100% WER on AfriSpeech-Dialog'",
+      "issue_type": "misleading-comparison",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Open ASR paper Table 3: Granite Speech 4.0 1B 5.52, Granite Speech 3.3 8B 5.76, Granite Speech 3.3 2B 6.00, Canary Qwen 2.5B 5.63; the top entries are Cohere Labs Transcribe 5.42 (FastConformer + Transformer, not a speech-LLM) and Zoom Scribe v1 5.47. AfriSpeech-MultiBench Table 2/3 evaluated only 'IBM Granite-3.3-2B' (99.59), so the 5.52 model (Granite 4.0 1B) was not tested; Phi-4 (88.91) and Voxtral-Mini-3B (68.42) are the other speech-LLMs.",
+      "evidence_url": "https://arxiv.org/html/2510.06961v4",
+      "proposed_correction": "Rewrite as 'Speech-LLMs rank high on short-form English (Canary-Qwen 2.5B 5.63, Granite Speech 3.3 2B 6.00); the same checkpoints score 96.64 and 99.59 on AfriSpeech-Dialog (Phi-4-MM 6.02 -> 88.91)'."
+    },
+    {
+      "finding_id": "WS07-N-13",
+      "severity": "important",
+      "location": "WS07-datasets-multilingual.md section 3.6 lead-in ('All Tier B (academic, third-party), except where the authors develop a competing system, which is flagged COI') and the section 3.5/3.6 rows built on these papers; WS07-benchmarks.csv tier field of B-WS07-013..017 (AfriSwitch, 5 rows), B-WS07-045..053 (Indic DiarBench, 9 rows), B-WS07-096..119 (AfriSpeech-MultiBench, 24 rows) = 38 rows; WS07-sources.csv tier of S-WS07-004, S-WS07-017, S-WS07-048 (all 'B')",
+      "claim": "Benchmarks written by Intron Health (AfriSwitch, AfriSpeech-MultiBench) and Sarvam AI (Indic DiarBench) are Tier B third-party evidence, with the conflict of interest flagged only in notes",
+      "issue_type": "wrong-tier",
+      "verdict": "corrected",
+      "evidence": "Author affiliations in the arXiv HTML: AfriSwitch (2608.26434v1) lists all three authors as 'Affiliation: Intron Health'; AfriSpeech-MultiBench (2511.14255v1) lists all five authors as '1 Intron Health'; Indic DiarBench (2607.23808v1) gives '1 Sarvam AI, India / 2 AI4Bharat, IIT Madras, India'. Each paper evaluates its authors' own commercial product, and the authors themselves ran the competitor APIs. On AfriSwitch, Sahara V2.5 has the lowest 12-language average (35.93 vs 51.46-59.90). On Indic DiarBench Table 3, Sarvam has the lowest DER (16.0) and cpWER (38.8). On AfriSpeech-MultiBench, Sahara V2 is first on the AfriSpeech-200 subset (11.83 vs 20.17-35.03) and tied third on Diag (12.02, behind Parakeet-v2 at 11.23 and Distil-Whisper at 11.50). Brief section 2 rule 6 says 'Vendor benchmarks are Tier C even when they look rigorous'. The report itself assigns Tier C to the Qwen3-ASR and Voxtral Realtime papers because each vendor ran its competitors, which is the same situation. The COI note is present in the CSV notes and source descriptions, but the tier field, which drives evidence weighting, is inconsistent with the contract and with the report's own handling of Qwen and Mistral.",
+      "evidence_url": "https://arxiv.org/html/2607.23808v1",
+      "proposed_correction": "Re-tier S-WS07-004, S-WS07-017 and S-WS07-048 as Tier C (vendor-authored benchmark in which the vendor ran its competitors), together with all 38 dependent CSV rows. At minimum, the authors' own-product rows (B-WS07-013, 014, 045, 053, 099, 111) should be Tier C. Reword the section 3.6 lead-in: 'Tier B except the vendor-authored benchmarks (Indic DiarBench: Sarvam AI; AfriSwitch and AfriSpeech-MultiBench: Intron Health), which are Tier C with COI'."
+    },
+    {
+      "finding_id": "WS07-N-14",
+      "severity": "minor",
+      "location": "WS07-datasets-multilingual.md section 3.4 M1 caveat (ii) ('FLEURS and MLS are in Canary-1B-v2 / Parakeet-v3 training data', citing S-WS07-186); WS07-benchmarks.csv B-WS07-068 notes ('FLEURS in training data')",
+      "claim": "FLEURS is in the training data of parakeet-tdt-0.6b-v3",
+      "issue_type": "unsupported",
+      "verdict": "corrected",
+      "evidence": "The parakeet-tdt-0.6b-v3 card's Training Dataset section lists '10,000 hours from human-transcribed NeMo ASR Set 3.0, including: LibriSpeech (960 hours), Fisher Corpus, National Speech Corpus Part 1, VCTK, Europarl-ASR, Multilingual LibriSpeech, Mozilla Common Voice (v7.0), AMI', plus Granary pseudo-labels (YTC, MOSEL, YODAS). FLEURS is not listed. The canary-1b-v2 card lists the same NeMo ASR Set 3.0 components plus 'Fleurs' and 'AMI (70 hrs)'. The cited S-WS07-186 is the Canary card only. Both cards name 'NeMo ASR Set 3.0', so FLEURS overlap for Parakeet is possible, but it is not documented. Contamination of Parakeet-v3 by MLS, MCV v7.0 and AMI is documented.",
+      "evidence_url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3/raw/main/README.md",
+      "proposed_correction": "Caveat (ii): 'MLS (and MCV v7.0, AMI) are in the training data of both Canary-1B-v2 and Parakeet-v3. FLEURS is listed only on the Canary-1B-v2 card (S-WS07-186); the Parakeet-v3 card (S-WS07-032) enumerates its NeMo ASR Set 3.0 subset without FLEURS, so overlap is possible but undocumented.' B-WS07-068 notes: replace 'FLEURS in training data' with 'MLS/MCV v7.0/AMI in training data; FLEURS not listed on the v3 card'."
+    },
+    {
+      "finding_id": "WS07-N-15",
+      "severity": "minor",
+      "location": "WS07-benchmarks.csv B-WS07-068 and B-WS07-072 (subset 'mean of 25 European languages (WS07-computed from card values)'; normalization 'NeMo card normalisation (not stated in index)') and per-language rows B-WS07-069..075; report section 3.4 NVIDIA row ('WS07-computed mean of card values')",
+      "claim": "The FLEURS 25-language means are WS07's own computations, and the card does not state its normalisation",
+      "issue_type": "missing-source",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Recomputing from the model-index YAML gives 8.3964 for Canary and 11.9696 for Parakeet, so WS07's arithmetic is right. However, both cards already state these averages in their prose performance tables. Canary: '| WER | Fleurs-25 Langs ... | Canary-1b-v2 | 8.40%'. Parakeet: '| Average WER | 11.97% |' in the Fleurs column. Both cards also state the normalisation. Canary: 'Presented WERs do not include Punctuation and Capitalization errors.' Parakeet: 'WERs are calculated after removing Punctuation and Capitalization from reference and predicted text', with 'a Transducer decoder with greedy decoding (without an external language model)'.",
+      "evidence_url": "https://huggingface.co/nvidia/canary-1b-v2/raw/main/README.md",
+      "proposed_correction": "Set normalization to 'punctuation and capitalisation removed (card note)' and, for Parakeet, add 'greedy TDT decoding, no external LM'. Set the subset to 'FLEURS 25 languages; card-stated average (8.40% / 11.97%), matches WS07 recomputation'."
+    },
+    {
+      "finding_id": "WS07-N-16",
+      "severity": "minor",
+      "location": "WS07-benchmarks.csv B-WS07-130 notes ('deprecated 2027-02-26 per S-WS07-044')",
+      "claim": "gpt-4o-mini-transcribe is deprecated on 2027-02-26",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "The OpenAI speech-to-text guide (WebFetch, 2026-12-13) says the legacy transcription models 'are deprecated and will shut down on February 26, 2027'. Deprecation is already in effect; 2027-02-26 is the shutdown date. The report's section 3.7 and the S-WS07-044 description already say 'deprecated, shutdown 2027-02-26', so only the CSV note conflates the two.",
+      "evidence_url": "https://developers.openai.com/api/docs/guides/speech-to-text",
+      "proposed_correction": "B-WS07-130 notes: 'deprecated; shutdown 2027-02-26 per S-WS07-044'."
+    },
+    {
+      "finding_id": "WS07-N-17",
+      "severity": "minor",
+      "location": "WS07-sources.csv S-WS07-018 published_or_updated (2025-10-08) for the v4 URL; WS07-benchmarks.csv eval_date of HiKE rows (2025-09) versus S-WS07-003 (v4, 2026-01-13)",
+      "claim": "Source and evaluation dates",
+      "issue_type": "outdated",
+      "verdict": "corrected",
+      "evidence": "The cited Open ASR Leaderboard version is 'arXiv:2510.06961v4 [cs.CL] 30 Mar 2026', with models 'as of 27 March 2026'. 2025-10-08 is the v1 date, and v1 tabulated fewer systems, so the date points to a different table than the one cited. Similarly, the HiKE values were checked against v4 (S-WS07-003 published_or_updated 2026-01-13), but the CSV rows give eval_date 2025-09, the v1 date. For a growing leaderboard paper, the version date determines which numbers are being cited.",
+      "evidence_url": "https://arxiv.org/abs/2510.06961v4",
+      "proposed_correction": "S-WS07-018 published_or_updated: 2026-03-30 (v4). HiKE rows: eval_date 2026-01 (v4), or add the note 'values as in v4 (2026-01-13)'."
+    },
+    {
+      "finding_id": "WS07-N-18",
+      "severity": "minor",
+      "location": "WS07-sources.csv S-WS07-013 (Pham, arXiv 2506.00291; tier B; description 'Fine-tuned Whisper: ASCEND MER 9.4%, SEAME devman 6%, devsge 9.7%'); claim plan item H20",
+      "claim": "Fine-tuned Whisper reaches ASCEND MER 9.4%, SEAME devman 6% and devsge 9.7% (Tier B)",
+      "issue_type": "incorrect",
+      "verdict": "refuted",
+      "evidence": "The arXiv abstract page lists the submission history '[v1] Fri, 30 May 2025 ... [v2] Fri, 1 Aug 2025 03:55:55 UTC (1 KB) (withdrawn)', with 'Comments: Incorrect results'. The HTML for the current version says 'This version of 2506.00291 has been withdrawn and is unavailable'. The arXiv API entry (2506.00291v2) carries arxiv:comment 'Incorrect results'. The three numbers survive only in the v1 abstract, and the author has disowned them. They are not used in the report body or the benchmark CSV (grep for S-WS07-013, 9.4% and devsge found no use), so the impact is limited to the source register. WS07-identity.json flags the same source; this entry records it under the numbers lens.",
+      "evidence_url": "https://arxiv.org/abs/2506.00291",
+      "proposed_correction": "Mark S-WS07-013 'withdrawn by author 2025-08-01 (v2 comment: Incorrect results)', downgrade it to Tier D or remove it, and drop the 9.4 / 6 / 9.7 values from the description so they cannot be reused as SEAME/ASCEND state of the art."
+    }
+  ],
+  "confirmed_samples": [
+    {
+      "claim": "H01 Open ASR Leaderboard paper v4 Table 4: all 11 reported rows (Avg/DE/FR/IT/ES/PT/RTFx) match exactly, e.g. Scribe v2 2.67 (2.27/3.28/2.58/2.33/2.83), Parakeet-tdt-0.6b-v3 4.81 RTFx 1720, Whisper-large-v3 4.81 RTFx 111, Qwen3-ASR-1.7B 5.11 RTFx 113; paper dated 'arXiv:2510.06961v4 [cs.CL] 30 Mar 2026'; 86 models as of 27 March 2026",
+      "evidence_url": "https://arxiv.org/html/2510.06961v4"
+    },
+    {
+      "claim": "H02 Long-form averages (paper Table 5): Scribe v2 7.32, AssemblyAI Universal 3 Pro 8.34, Speechmatics Enhanced 8.80, Parakeet TDT 0.6B v3 10.7, Whisper Large v3 11.2",
+      "evidence_url": "https://arxiv.org/html/2510.06961v4"
+    },
+    {
+      "claim": "H03 Short-form English (paper Table 3): Canary Qwen 2.5B 5.63; Granite Speech 4.0 1B 5.52, 3.3 8B 5.76, 3.3 2B 6.00",
+      "evidence_url": "https://arxiv.org/html/2510.06961v4"
+    },
+    {
+      "claim": "H04 Perle Table 4: Scribe v2 13.2% / BERTScore 0.936; gpt-4o-transcribe 38.6 / 0.856; Chirp 3 39.4 / 0.862; Azure (CLID) 43.6 / 0.839; Nova-3 5.0 / 0.959 (1 pair). Table 5 Q4: Scribe 20.0 vs Chirp 61.5. Azure Continuous improved mean WER by 2.0 pts. 'WER inflates the magnitude of quality gaps by approximately 3x'. Nova-3 multi 10 languages per Deepgram 2025b. Scribe lowest WER on all four pairs",
+      "evidence_url": "https://arxiv.org/pdf/2605.19069v3"
+    },
+    {
+      "claim": "H05 Indic DiarBench Table 3 (duration-weighted): Sarvam DER 16.0 / cpWER 38.8 / WDER 33.1; AWS 23.5/43.7/34.3; ElevenLabs 35.0/58.3/40.7; Azure 34.8/60.8/39.5; Deepgram 32.0/63.2/39.3; AssemblyAI 40.5/88.6/43.7; GPT-4o 36.2/83.1/40.4; Gemini 3 Pro 74.0/58.9/33.0. Figure 2a Hindi cpWER: Sarvam 31, AWS 37, Gemini 39, ElevenLabs 44, Azure 49, Deepgram 49, AssemblyAI 50. Hindi 10.7 h; total ~108 h; 2-9 speakers; overlap 12.8%; DER 'without a forgiveness collar and including overlapping speech'; models named 'AssemblyAI Universal-2' and 'GPT-4o Transcribe' in the text",
+      "evidence_url": "https://arxiv.org/html/2607.23808v1"
+    },
+    {
+      "claim": "H06 CS-Dialogue v3 (last revised 30 Nov 2026) Table 7: Whisper Large-V2 CER 10.70 / WER 31.11 / MER 15.29; Qwen2-Audio 7.15/19.82/9.76; Paraformer 3.70/32.02/9.65; SenseVoice-Small 4.42/15.57/6.71; Voxtral-Mini-4B-Realtime-2602 17.41/39.24/22.18 (D 12.36); Qwen3-Omni-30B-A3B 4.80/36.12/11.70. Table 8: Whisper-Medium 15.88 -> 7.53 fine-tuned; SenseVoice FT 4.99. 104.02 h, 200 speakers, smartphones (Android 102 / iOS 98), ages 18-25 = 72.5%",
+      "evidence_url": "https://arxiv.org/abs/2502.18913v3"
+    },
+    {
+      "claim": "H07 HiKE v4 Table 2: MER overall SenseVoice 32.5 (PIER 54.7), Whisper-Medium 31.3 (41.3), Whisper-Large 26.1 (36.0), SeamlessM4T-v2 83.6 (64.7), Gemma-3n 76.6 (54.8), Audio-Flamingo-3 80.7 (100.2), GPT-4o-transcribe 21.8 (28.8; word 15.6 / sentence 28.3); FLEURS KOR CER / ENG WER 2.5/3.3, 3.2/4.4, 6.4/7.6. Table 3: Whisper-Medium FT 9.0, Korean CER 3.4 -> 6.0. 1,121 utterances, ~2.2 h, 13 speakers, single run on RTX 6000 Ada",
+      "evidence_url": "https://arxiv.org/html/2509.24613v4"
+    },
+    {
+      "claim": "H08 SEAME (Yang et al.) Table 3 zero-shot Whisper-small: DevMan auto 67.8 / zh 80.8 / en 101.9; DevSge auto 84.9 / en 83.6 / zh 157.5; Conformer 16.6. Table 4 fine-tuned: DevMan 14.3-15.5, DevSge 20.4-21.5. Splits 93.6 / 7.5 / 3.9 h. Abstract: '1~10 hours to achieve saturation' on SEAME",
+      "evidence_url": "https://arxiv.org/html/2311.17382v1"
+    },
+    {
+      "claim": "H09 CS-FLEURS Table 8 Whisper-large-v3 CER: same-script 7.32 vs distinct 32.33 (read test; 4.4x), 8.49 vs 37.17 (XTTS Test1), 28.26 vs 51.62 (MMS); Table 3 sizes 17 / 128 / 15 / 36 / 42 / 56 h; read test 7 same + 7 distinct pairs; MMS 22 + 23 = 45 pairs incl. tgl; Table 1 lists SEAME 192 h",
+      "evidence_url": "https://arxiv.org/html/2509.14161"
+    },
+    {
+      "claim": "H10 AfriSwitch Table 2 averages: Sahara V2.5 35.93, Omnilingual LLM 7B 51.46, 'Gemini 3.6' 55.05, ElevenLabs 56.48, Sahara V2 59.90; 'lowest WER on 10 of the 12 benchmarked languages'; Omnilingual Igbo 75.52 / Luganda 85.33; ElevenLabs Afrikaans 26.04 / Akan 78.83; corpus 61.36 h, 18,861 utterances, 16 languages",
+      "evidence_url": "https://arxiv.org/html/2608.26434v1"
+    },
+    {
+      "claim": "H11 English-Yoruba Table II: Parakeet-TDT-0.6B-v2 66.1 (English error 34.4, Yoruba 99.0), Kimi-Audio-7B-Instruct 66.2, Qwen3-ASR-1.7B 67.6, Canary-Qwen-2.5B 70.0, Whisper-large-v3 71.2 / auto 74.8, Granite-Speech-4.1-2B 73.5, Qwen2.5-Omni-7B 202.9 (insertions 64.9%); SETER -2.09 p<0.001; 8,181 of 9,966 rows with audio (9.54 h), 1,785 missing; 100 speakers",
+      "evidence_url": "https://arxiv.org/html/2609.11786v1"
+    },
+    {
+      "claim": "H12 MLC-SLM 2026: ~2,100 h, 14 languages / 21 variants (adds Tagalog, Urdu, Turkish; English American/British/Filipino/Australian/Indian), mobile devices in quiet indoor rooms; tcpMER via MeetEval with 5 s collar, tcpCER for ja/ko/th; Eval MOSS 14.93 (rank 1), Cake by VPBank 15.84 (rank 3); baseline Dev 79.15",
+      "evidence_url": "https://arxiv.org/html/2609.27514v1"
+    },
+    {
+      "claim": "H13 AfriSpeech-MultiBench Table 3 'Diag' column: all 15 WS07 values (11.23 ... 99.59) and 'Afri' column: all 9 WS07 values (Sahara V2 11.83 ... Chirp V3 35.03); Table 2 names 'Mistral Voxtral-Mini-3B' and 'IBM Granite-3.3-2B'",
+      "evidence_url": "https://arxiv.org/html/2511.14255v1"
+    },
+    {
+      "claim": "H14 Voxtral Realtime report Table 3 FLEURS/MCV: Voxtral Mini Transcribe V2 5.90/8.07, GPT-4o mini Transcribe 7.95/12.85, Whisper 8.23/14.25, Scribe v2 Realtime 8.34/20.85, Voxtral Realtime 240/480/960/2400 ms 10.80/19.22, 8.72/15.24, 7.70/11.99, 6.73/10.47. Table 7 Hindi: GPT-4o mini 8.39 (lowest in table), Transcribe V2 10.33, Whisper 28.87; Scribe zh CER 16.82. Table 8 caption: Arabic omitted from MCV macro-average (all models >45%)",
+      "evidence_url": "https://arxiv.org/html/2602.11298v3"
+    },
+    {
+      "claim": "H15 Qwen3-ASR-1.7B card: Fleurs-12 Whisper 5.27 / Qwen 4.90; Fleurs-30 8.16 / 12.60; CommonVoice-13 10.77 / 9.18; MLC-SLM-11 15.68 / 0.6B 15.84 / 1.7B 12.74; LID avg 94.1 / 97.9 (MLC-SLM 89.2 / 94.1); Fleurs-en GPT-4o-Transcribe 2.40, Gemini-2.5-Pro 2.94, Whisper 4.08, Qwen 3.35; Fleurs-zh 2.44 / 2.71 / 4.09 / 2.41; CV-en 9.08 / 14.49 / Qwen 7.39; WenetSpeech net|meeting GPT-4o 15.30|32.27, Gemini 14.43|13.47, Doubao N/A, Whisper 9.86|19.11, Qwen-0.6B 5.97|6.88, Qwen-1.7B 4.97|5.88 (same values in technical report Table 3, competitors run by Qwen 'due to the absence of published numbers')",
+      "evidence_url": "https://huggingface.co/Qwen/Qwen3-ASR-1.7B"
+    },
+    {
+      "claim": "H16 NVIDIA model-index recomputation: canary-1b-v2 FLEURS 25-language mean 8.3964 (en 4.50, es 2.90, de 4.40, max mt 18.31); parakeet-tdt-0.6b-v3 mean 11.9696 (en 4.85, es 3.45, de 5.04, it 3.00, max sl 24.03, lv 22.84)",
+      "evidence_url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3/raw/main/README.md"
+    },
+    {
+      "claim": "H17 EdAcc Table 1: Company 17.9 dev / 18.7 test; Whisper 16.4 / 19.7 (LibriSpeech test-clean 2.7, test-other 5.6; 19.7/2.7 = 7.3x); W2V2.0 33.4 / 36.1; 'almost 40 hours' of dyadic Zoom calls, >40 accents, 51 L1s",
+      "evidence_url": "https://arxiv.org/abs/2303.18110"
+    },
+    {
+      "claim": "H18 Svarah Table 1: Whisper large 7.2 (SAA_L1 1.6), medium 8.3, Conformer large 14.6, Google IN 20.7 / US 30.0, Azure US 20.9 / IN 21.3, Wav2Vec2 large 24.9. Table 2: Whisper-large use-case split 11.2; Azure-US read 24.0 vs extempore 10.1; 9.6 h, 117 speakers, 65 districts, 19 L1s, 1.4 / 6.4 / 1.7 h",
+      "evidence_url": "https://arxiv.org/abs/2305.15760"
+    },
+    {
+      "claim": "H19 Derived ratios: 1720/111 = 15.5x ('about 15x' RTFx); 32.33/7.32 = 4.42x ('4.4x'); 74.8 - 71.2 = 3.6 pts; 19.7/2.7 = 7.3x ('~7x')",
+      "evidence_url": "https://arxiv.org/html/2510.06961v4"
+    },
+    {
+      "claim": "H20 Baselines: MUCS code-switching baseline WER 32.45% (multilingual 30.73%); Chadha et al. wav2vec 2.0 + LID 21.77 (Hi-En) / 28.27 (Bn-En); ASCEND 10.62 h, 23 speakers, wav2vec 2.0 CER 22.69 / MER 27.05; MUCS sizes Hi-En 89.86 / 5.18 h, Bn-En 46.11 / 7.02 h",
+      "evidence_url": "https://arxiv.org/abs/2104.00235"
+    },
+    {
+      "claim": "H21 Open ASR Leaderboard Space init.py: VERSIONS '12-12-2026' version 1.19.0 'Multilingual ranking now rewards broad coverage'; multilingual languages french, german, spanish, italian, portuguese, hindi, dutch, armenian, chinese, urdu, vietnamese (11); default English sets AMI-Cleaned, Earnings22-Cleaned-AA-chunked, Gigaspeech-Cleaned, SPGISpeech, URGENT24, Voice Arena Monsoon, Voxpopuli-AA-Cleaned + private scripted/conversational. Result datasets hf-audio/multilingual_evals, leaderboard_longform and open-asr-leaderboard-results still return HTTP 401 on 2026-12-13",
+      "evidence_url": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard/raw/main/init.py"
+    },
+    {
+      "claim": "NOTSOFAR-1 open release: 237 meetings, 30 rooms, 4-8 attendees, 35 unique speakers; eval_small 80 meetings, eval_full 129 meetings; data CC BY 4.0",
+      "evidence_url": "https://github.com/microsoft/NOTSOFAR1-Challenge"
+    },
+    {
+      "claim": "Contradiction C9 inputs: NOTSOFAR-1 paper v1 reports 315 meetings; the challenge summary (2501.17304v2) reports 280 meetings",
+      "evidence_url": "https://arxiv.org/abs/2401.08887v1"
+    },
+    {
+      "claim": "CHiME-6 train 40:33 h, dev 4:27 h, eval 5:12 h",
+      "evidence_url": "https://chimechallenge.github.io/chime6/track1_data.html"
+    },
+    {
+      "claim": "Common Voice Scripted Speech v28.0 (2026-12): 296 languages, 42,540 h total, 28,994 h validated; Spontaneous Speech v6.0 (89 languages)",
+      "evidence_url": "https://github.com/common-voice/cv-dataset"
+    },
+    {
+      "claim": "Earnings-21: 44 files, ~39 h; Earnings-22: 125 files, ~119 h; reference corrections in releases 202206 and 202408",
+      "evidence_url": "https://github.com/revdotcom/speech-datasets"
+    },
+    {
+      "claim": "EdAcc HF card: validation 9,848 rows, test 9,289 rows",
+      "evidence_url": "https://huggingface.co/datasets/edinburghcstr/edacc"
+    },
+    {
+      "claim": "AMI HF card (IHM config): test 12,643 examples (validation 13,098, train 108,502)",
+      "evidence_url": "https://huggingface.co/datasets/edinburghcstr/ami"
+    },
+    {
+      "claim": "MISP 2025 MISP-Meeting: 119 / 3 / 3 h and 72 / 9 / 9 sessions, 4-8 participants, 23 rooms; overlap given as a single figure '57.30%, respectively'",
+      "evidence_url": "https://mispchallenge.github.io/mispchallenge2025/data.html"
+    },
+    {
+      "claim": "DIHARD III: dev core 181 recordings / 23.94 h, full 254 / 34.15 h; eval core 184 / 22.73 h, full 259 / 33.01 h; overlap 8.75-10.70%; scored with no forgiveness collar and overlap included",
+      "evidence_url": "https://ar5iv.labs.arxiv.org/html/2012.01477"
+    },
+    {
+      "claim": "VoxConverse: dev 216 videos / 1,218 min; test ~232 videos / 2,612 min; overlap 3-4%; up to 21 speakers",
+      "evidence_url": "https://ar5iv.labs.arxiv.org/html/2007.01216"
+    },
+    {
+      "claim": "AliMeeting: 118.75 h in total (Train 104.75 h, Eval 4 h, Test 10 h); 2-4 participants per session",
+      "evidence_url": "https://arxiv.org/abs/2110.07393"
+    },
+    {
+      "claim": "AISHELL-4: 120 h, 211 sessions (191 train + 20 eval), 4-8 participants, 8-channel circular array",
+      "evidence_url": "https://arxiv.org/abs/2104.03603"
+    },
+    {
+      "claim": "SPGISpeech: 5,000 h, ~50,000 speakers",
+      "evidence_url": "https://ar5iv.labs.arxiv.org/html/2104.02014"
+    },
+    {
+      "claim": "TED-LIUM 3: 452 h, 2,028 unique speakers, 2,351 talks",
+      "evidence_url": "https://ar5iv.labs.arxiv.org/html/1805.04699"
+    },
+    {
+      "claim": "Switchboard 262 h + Fisher 1,698 h training; 36 of 40 SWB test speakers appear in training; human WER 5.1% (SWB) / 6.8% (CallHome)",
+      "evidence_url": "https://ar5iv.labs.arxiv.org/html/1703.02136"
+    },
+    {
+      "claim": "VoxPopuli: 1,791 h transcribed in total (table), and 29 h of transcribed accented (non-native) English covering 15 L2 accents",
+      "evidence_url": "https://github.com/facebookresearch/voxpopuli"
+    },
+    {
+      "claim": "GigaSpeech: 10,000 h transcribed; Dev 12 h, Test 40 h",
+      "evidence_url": "https://github.com/SpeechColab/GigaSpeech"
+    },
+    {
+      "claim": "AfriSpeech-200: 200 h, 120 accents, 13 countries, 2,463 speakers, cc-by-nc-sa-4.0, gated",
+      "evidence_url": "https://huggingface.co/datasets/intronhealth/afrispeech-200"
+    },
+    {
+      "claim": "IndicVoices: 23.7K h collected, 11.2K h transcribed (23 Dec 2025 update), 51K speakers, 22 languages, CC BY 4.0, gated",
+      "evidence_url": "https://huggingface.co/datasets/ai4bharat/IndicVoices"
+    },
+    {
+      "claim": "Section 3.3 newer benchmarks (arXiv API abstracts): AppTek Call-Center Dialogues 2604.27543 (14 accents, 16 scenarios); Omnilingual-MsASR 2610.29455 (6 languages, up to 30 min, up to 20 speakers); LongSpeech 2601.13539 (>100,000 segments of ~10 min); SI-cpWER 2609.39344 (129-meeting NOTSOFAR eval + CHiME-6); Nepali-English podcast benchmark 2610.30860 (15.45 h); CARB 2611.41260 (43 h, 2,244 pairs, 138 speakers, 54 countries); CoSE-E 2609.35645 (5 language pairs)",
+      "evidence_url": "https://arxiv.org/abs/2604.27543v1"
+    },
+    {
+      "claim": "Contradiction C1 inputs: CS-Dialogue Table 1 lists SEAME at 30 h / 157 speakers; CS-FLEURS Table 1 lists SEAME at 192 h; the SEAME splits in 2311.17382 sum to 93.6 + 7.5 + 3.9 = 105.0 h",
+      "evidence_url": "https://arxiv.org/html/2502.18913"
+    },
+    {
+      "claim": "Deepgram: 'Nova-3 multilingual supports 55 languages'; endpointing=100 recommended for code-switching; language_hint biases but does not restrict",
+      "evidence_url": "https://developers.deepgram.com/docs/multilingual-code-switching"
+    },
+    {
+      "claim": "Azure: up to 4 candidate languages for at-start LID and up to 10 for continuous LID; 'Continuous LID doesn't support changing languages within the same sentence'; billed duration can exceed audio length",
+      "evidence_url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-identification"
+    },
+    {
+      "claim": "AssemblyAI: STT-3.7 handles code switching across 32 languages, including mid-sentence; Universal-2 allows at most two language codes, one of which must be 'en'; code_switching_confidence_threshold defaults to 0.3",
+      "evidence_url": "https://www.assemblyai.com/docs/speech-to-text/pre-recorded-audio/code-switching"
+    },
+    {
+      "claim": "OpenAI: whisper-1, gpt-4o-transcribe, gpt-4o-mini-transcribe and gpt-4o-transcribe-diarize are 'deprecated and will shut down on February 26, 2027'; gpt-transcribe is recommended, with 'languages' replacing 'language'",
+      "evidence_url": "https://developers.openai.com/api/docs/guides/speech-to-text"
+    },
+    {
+      "claim": "Contamination notes: the canary-1b-v2 NeMo ASR Set 3.0 includes MLS, MCV v7.0, AMI (70 hrs), Fleurs, LibriSpeech, Fisher, NSC, VCTK and Europarl-ASR; parakeet-tdt-0.6b-v2 training includes LibriSpeech, Fisher, VoxPopuli (English), MLS English, MCV v7.0 and AMI",
+      "evidence_url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2"
+    }
+  ],
+  "csv_spot_checks": [
+    {
+      "method": "Seeded random sample: random.seed(20261213); random.sample(range(140), 30) over WS07-benchmarks.csv. For each row, value, subset, metric, normalisation, evaluator, hardware, eval_date, tier and source_id were checked against the downloaded primary source text.",
+      "rows": [
+        "B-WS07-002",
+        "B-WS07-005",
+        "B-WS07-006",
+        "B-WS07-008",
+        "B-WS07-009",
+        "B-WS07-013",
+        "B-WS07-014",
+        "B-WS07-027",
+        "B-WS07-030",
+        "B-WS07-031",
+        "B-WS07-035",
+        "B-WS07-045",
+        "B-WS07-054",
+        "B-WS07-066",
+        "B-WS07-073",
+        "B-WS07-074",
+        "B-WS07-080",
+        "B-WS07-082",
+        "B-WS07-089",
+        "B-WS07-091",
+        "B-WS07-096",
+        "B-WS07-099",
+        "B-WS07-100",
+        "B-WS07-113",
+        "B-WS07-116",
+        "B-WS07-119",
+        "B-WS07-121",
+        "B-WS07-125",
+        "B-WS07-132",
+        "B-WS07-135"
+      ],
+      "value_mismatches": 0,
+      "source_id_mismatches": 0,
+      "field_issues": "tier: B-WS07-013, 014, 045, 096, 099, 100, 113, 116, 119 are rows from vendor-authored benchmarks labelled B (WS07-N-13). B-WS07-054 note 'Rank 1 of 91 teams': the 91 teams span both tasks (WS07-N-09). B-WS07-073/074: normalisation is stated on the card (WS07-N-15). HiKE rows B-WS07-002..009: eval_date is the v1 date (WS07-N-17)."
+    },
+    {
+      "method": "Exhaustive value check beyond the sample: all 140 rows were compared with their source tables (HiKE T2/T3; AfriSwitch T2; English-Yoruba T2; CS-FLEURS T8; CS-Dialogue T7/T8; SEAME T3/T4; Perle T4; Indic DiarBench T3 and Fig 2a grid; MLC-SLM T1; Open ASR Leaderboard T3/T4/T5; NVIDIA model-index; Qwen3-ASR card and report T3; EdAcc T1; Svarah T1/T2; AfriSpeech-MultiBench T3; Voxtral Realtime T3/T7/T8)",
+      "rows_checked": 140,
+      "value_mismatches": 0,
+      "note_or_metadata_issues": "B-WS07-072: range note omits sl 13.32 (WS07-N-07). B-WS07-087: Whisper size is stated as large (WS07-N-08). B-WS07-090: worst L1 groups (WS07-N-06). B-WS07-056: baseline identity and set (WS07-N-09). B-WS07-068: FLEURS contamination (WS07-N-14). B-WS07-130: deprecation wording (WS07-N-16)."
+    }
+  ],
+  "counts": {
+    "claims_checked": 202,
+    "report_claim_groups": 62,
+    "report_claim_groups_breakdown": "21 headline groups H01-H21; 20 Part 1 dataset-statistics groups; 12 section 3.3 newer-benchmark abstracts; 4 section 3.7 API vendor groups; 3 training-data/contamination claims; 2 contradiction inputs (C1, C9)",
+    "csv_rows_traced": 140,
+    "csv_rows_in_seeded_random_sample": 30,
+    "csv_value_mismatches": 0,
+    "confirmed_count": 112,
+    "confirmed_definition": "claims confirmed with no finding attached: 47 of 62 report claim groups + 65 of 140 CSV rows. The other 75 CSV rows have correct values but carry a metadata or notes issue (tier, eval_date, notes, model_id or dataset field).",
+    "findings": 18,
+    "findings_by_severity": {
+      "critical": 0,
+      "important": 2,
+      "minor": 16
+    }
+  },
+  "limits": [
+    "Live Open ASR Leaderboard result CSVs (hf-audio/open-asr-leaderboard-results, multilingual_evals, leaderboard_longform) return HTTP 401, and the Space host (hf-audio-open-asr-leaderboard.hf.space) failed TLS. Leaderboard values were traced to paper v4 tables and to the Space source (init.py, VERSIONS v1.19.0), not to the live board.",
+    "openslr.org failed TLS from this environment. AliMeeting/AISHELL-4 figures were traced to the arXiv papers instead; the AliMeeting Test-set session count was not seen.",
+    "Perle (2605.19069v3) gives OpenAI's German-English value only in Figure 2 (bar chart), so it was not read numerically.",
+    "AssemblyAI and OpenAI docs were read through WebFetch (curl TLS failure), which returns model-summarised page text. The numbers (32 languages, two codes, threshold 0.3, shutdown 2027-02-26) are confirmed, but the quoted wording may not be verbatim.",
+    "Indic DiarBench Figure 2a values were read from the heatmap grid text, not from a table."
+  ]
+}

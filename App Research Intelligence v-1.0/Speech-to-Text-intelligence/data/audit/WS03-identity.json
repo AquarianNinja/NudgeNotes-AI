@@ -1,0 +1,475 @@
+{
+  "workstream": "WS03",
+  "lens": "identity-lifecycle-availability-categorisation",
+  "auditor": "WS10 independent audit (identity lens)",
+  "audit_date": "2026-12-13",
+  "status": "complete",
+  "scope_note": "WS03 has no models JSON; its 'records' are the 212 distinct model_id values in WS03-benchmarks.csv plus the model names used in the report tables. No record carries a confidence field, so the sampling rule degenerates to a >=50% sample; in practice every AA row (73 batch + 55 streaming) is re-checked in bulk against the live AA page payload, every HF-style id is checked on the HF API, and vendor/lifecycle pages are checked for every model that appears in a report ranking table, plus every deprecation-sensitive model.",
+  "planned_claims": [
+    "P01 AA batch page (live re-read 2026-12-13): 73 host x model rows; hostApiId -> CSV model_id mapping; AA model names, release dates, open-weights flags; report top-20 identities",
+    "P02 AA streaming page: 55 configurations; mapping; configuration labels (e.g. Voxtral Mini Transcribe Realtime 3 'lowest-latency setting'); Nemotron streaming mapping",
+    "P03 AA Diarization Index v1.1: system identities and mapping (gpt-4o-transcribe-diarize, speechmatics/enhanced, Nemotron 3.5 Transcribe, MAI, Muse, Zoom)",
+    "P04 Lifecycle of every model in report tables: Gemini 2.5 Pro/Flash/Flash-Lite, Gemini 3 Flash preview, Gemini 3.1 Pro preview, Gemini 3.1 Flash-Lite, gpt-4o-transcribe(-diarize), gpt-4o-mini-transcribe, whisper-1, Deepgram Nova-2, Google Chirp (v1), AssemblyAI Universal-2, Soniox v4/v5, Fun-ASR realtime preview, MAI-Transcribe-2.5 (aa-rc endpoint), Amazon Nova 2 Pro preview, Cartesia Ink preview",
+    "P05 Post-mid-2025 proprietary identities: Gemini Transcribe 1 (models/galleon) / Gemini Transcribe Live 1 (models/clipper), Gemini 3.5 Transcribe (+Live), MAI-Transcribe-1.5/2/2.5/2-Streaming, Scribe v3 / v3 Live, Voxtral Transcribe 3 family, Grok Voice Transcribe 2.0 (SpaceXAI), Meta Muse Voice Transcribe 1.0, StepAudio 3 ASR, AssemblyAI STT-3.7 (+RT agent), Universal-3.5/3.6 Pro, Zoom Scribe V2.1 Pro, Reson8 Rumble-2, Azure Speech 11-2026, GPT Transcribe / GPT Live Transcribe / GPT Realtime Whisper, Speechmatics Linden-1 / Melia-1, Cartesia Ink-2",
+    "P06 HF repo identity (exists, exact casing, createdAt) for every open-weight model_id in the CSV",
+    "P07 HF Open ASR Leaderboard Space claims: v1.19.0 dated 2026-12-12; latest additions (Cohere Transcribe 2.0 / 2.0 Nano 07-12-2026; SperoAI Odesa-1 09-12-2026 with canary-qwen-2.5b removed; GigaAM-Multilingual-v2 12-12-2026); TED-LIUM removal 20-05-2026; LibriSpeech removal 02-11-2026; H200 from 24-06-2026; benchmark-fitting tab v1.8.0 21-08-2026",
+    "P08 arXiv/blog source identities (11 arXiv ids, 5 HF blog slugs): title, authors, dates; model names in 2510.06961v4 tables (e.g. zoom/scribe_v1, assemblyai/universal-3-pro)",
+    "P09 Coval model-name mappings (realtime-global -> reson8/rumble-2-realtime, universal-3-5-pro, nari/qwen3-asr-fast, zoom/scribe, spacexai/grok-stt, krisp, polyai, guava, saidwire, aircaps, inworld 1.5)",
+    "P10 Pipecat model-name mappings (gemini-transcribe-live-1 = models/clipper, google/latest-long, rime/stt, nova-3 re-measure, zoom ids, AssemblyAI ids)",
+    "P11 Duplicate records inside WS03 (moonshine-ai vs usefulsensors; moss-transcribe-diarize vs hf-audio port; meta omniasr vs hf-audio v2; nemotron streaming ids; universal-streaming vs universal-streaming-english; 7 zoom ids; 4 azure ids; 2 grok ids)",
+    "P12 Category conflation (audio-LLMs vs dedicated ASR; services; aggregate pseudo-record; diarization-capable ASR)",
+    "P13 Picovoice engine identities and FFASR/HALAS/WildASR model identities (versions not pinned)"
+  ],
+  "findings": [
+    {
+      "finding_id": "WS03-ID-01",
+      "severity": "critical",
+      "location": "WS03 report §3.3 AA batch top-20 row #20 (google/gemini-2.5-pro); §3.5 WildASR table; CSV rows model_id=google/gemini-2.5-pro (AA S-WS03-008, WildASR S-WS03-022)",
+      "claim": "google/gemini-2.5-pro is listed as a current ranked batch STT option (#20, AA-WER 2.86%, speed 24x, $8.69/1,000 min) with no lifecycle note",
+      "issue_type": "deprecated",
+      "verdict": "corrected",
+      "evidence": "Gemini API deprecations page (read 2026-12-13): gemini-2.5-pro released 2025-06-17, shutdown date 2026-12-01, 'no longer available to select in Google AI Studio. Effective December 1, 2026, the endpoint automatically routes API requests to gemini-3.8-flash'. The live AA payload shows the Gemini 2.5 Pro speed series continuing after 2026-12-01 with a level shift (daily median ~12-21x through 30 Nov, ~18-51x from 2 Dec), so the 7-day-median speed shown in the report (24x) was measured on the auto-routed replacement model, not on Gemini 2.5 Pro. The report contains no deprecation/shutdown wording anywhere (grep 'deprecat|shutdown|retire|sunset' = 0 hits).",
+      "evidence_url": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "proposed_correction": "Mark google/gemini-2.5-pro as RETIRED (shut down 2026-12-01; endpoint now routes to gemini-3.8-flash). Remove it from the 'top 20' ranking or footnote it as historical; flag its AA speed factor as contaminated by the auto-route (speed rows after 2026-12-01 are not Gemini 2.5 Pro). Add a lifecycle column to every ranking table."
+    },
+    {
+      "finding_id": "WS03-ID-02",
+      "severity": "important",
+      "location": "CSV rows model_id=google/gemini-2.5-flash and google/gemini-2.5-flash-lite (AA S-WS03-008)",
+      "claim": "Gemini 2.5 Flash / Flash-Lite AA rows carry no lifecycle information",
+      "issue_type": "deprecated",
+      "verdict": "corrected",
+      "evidence": "Gemini API deprecations page: gemini-2.5-flash shutdown 2026-12-01, requests auto-route to gemini-3.5-flash-lite; AA speed series for 'Gemini 2.5 Flash' jumps from ~66-81x (to 1 Dec) to ~98-116x (from 2 Dec), consistent with the auto-route. gemini-2.5-flash-lite is NOT deprecated ('No shutdown date announced') but 'Access to gemini-2.5-flash-lite requires prior Gemini 2.5 model usage' (not available to new projects).",
+      "evidence_url": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "proposed_correction": "gemini-2.5-flash: lifecycle=retired (2026-12-01, auto-routed to gemini-3.5-flash-lite); note that AA speed after 2026-12-01 belongs to the replacement. gemini-2.5-flash-lite: lifecycle=GA but restricted to existing Gemini 2.5 users."
+    },
+    {
+      "finding_id": "WS03-ID-03",
+      "severity": "important",
+      "location": "WS03 report §3.3 Diarization table (openai/gpt-4o-transcribe-diarize), §3.5 WildASR table, §3.6 HER list, §3.7 cross-evaluator table and C10 (openai/gpt-4o-transcribe); CSV AA rows for openai/whisper-large-v2 via API whisper-1 and openai/gpt-4o-mini-transcribe",
+      "claim": "OpenAI gpt-4o-transcribe, gpt-4o-mini-transcribe, gpt-4o-transcribe-diarize and whisper-1 are presented as current options with no lifecycle note",
+      "issue_type": "deprecated",
+      "verdict": "corrected",
+      "evidence": "OpenAI deprecations page (read 2026-12-13), table rows: 'Feb 26, 2027 | whisper-1 | Deprecated | gpt-live-transcribe or gpt-transcribe | Aug 26, 2026'; same shutdown/notice dates and replacement for gpt-4o-transcribe, gpt-4o-mini-transcribe (+gpt-4o-mini-transcribe-2025-12-15) and gpt-4o-transcribe-diarize. Replacements GPT-Transcribe, GPT-Live-Transcribe and GPT-Realtime-Whisper exist on the live models page.",
+      "evidence_url": "https://developers.openai.com/api/docs/deprecations",
+      "proposed_correction": "Add 'deprecated (notice 2026-08-26), shutdown 2027-02-26, replacement gpt-transcribe / gpt-live-transcribe' to every WS03 table row for these four API models (incl. the Diarization Index row for gpt-4o-transcribe-diarize and the AA 'Whisper Large v2 (whisper-1)' row)."
+    },
+    {
+      "finding_id": "WS03-ID-04",
+      "severity": "important",
+      "location": "WS03 report §3.5 WildASR table and §3.6 HER list (google/gemini-3-pro); CSV 50 WildASR rows model_id=google/gemini-3-pro",
+      "claim": "'Gemini 3 Pro' results presented alongside current models; id google/gemini-3-pro (version listed only as an open gap)",
+      "issue_type": "deprecated",
+      "verdict": "corrected",
+      "evidence": "Gemini API deprecations page: gemini-3-pro-preview released 2025-11-18, shutdown 2026-03-09, replacement gemini-3.1-pro-preview. No GA 'gemini-3-pro' text model appears in the live models list. The WildASR paper (arXiv 2603.25727, submitted 2026-03-26) therefore evaluated a model that is already retired.",
+      "evidence_url": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "proposed_correction": "Rename to google/gemini-3-pro-preview (most likely checkpoint) with lifecycle=retired 2026-03-09; keep as historical evidence only."
+    },
+    {
+      "finding_id": "WS03-ID-05",
+      "severity": "minor",
+      "location": "WS03 report §4 C14 ('Gemini Transcribe 1' naming)",
+      "claim": "AA batch uses API models/galleon (released 2026-12-10); Pipecat 'Gemini Transcribe Live 1' is models/clipper",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "Pipecat services.py create_google_gemini_transcribe_live_1() calls model=\"gemini-transcribe-live-1\" (not models/clipper). models/galleon and models/clipper are AA hostApiIds (live AA payload) and do not appear in Google docs. Google's deprecations/models pages list public ids gemini-transcribe-1 (Audio models, released 2026-12-10, up to 8 h, word timestamps, 8-speaker diarization, up to 93 languages) and gemini-transcribe-live-1 (Live API, released 2026-12-10, 88 languages). They also mark gemini-3.5-transcribe / gemini-3.5-transcribe-live (Aug 2026) as previous-generation with these as recommended replacements.",
+      "evidence_url": "https://raw.githubusercontent.com/pipecat-ai/stt-benchmark/main/src/stt_benchmark/services.py",
+      "proposed_correction": "C14: 'AA benchmarks Gemini Transcribe 1 / Live 1 via codename endpoints models/galleon / models/clipper; public API ids are gemini-transcribe-1 and gemini-transcribe-live-1 (both 2026-12-10); Pipecat uses gemini-transcribe-live-1'. Add 'previous generation, superseded 2026-12-10' to gemini-3.5-transcribe(-live) rows."
+    },
+    {
+      "finding_id": "WS03-ID-06",
+      "severity": "minor",
+      "location": "WS03 report §3.3 AA streaming top-15, row #12 (mistral/voxtral-mini-transcribe-realtime-3 '(lowest-latency setting)')",
+      "claim": "The 3.35% / 1,119 ms row is the lowest-latency setting",
+      "issue_type": "incorrect",
+      "verdict": "refuted",
+      "evidence": "Live AA streaming payload: hostApiId mistral_voxtral_mini_transcribe_realtime_3_960ms -> final WER 3.34%, TTF 1,119 ms; hostApiId ..._480ms -> 3.57%, TTF 755 ms. The listed row is the 960 ms (higher-delay, higher-accuracy) configuration; the CSV model_revision already says 960ms.",
+      "evidence_url": "https://artificialanalysis.ai/speech-to-text/streaming",
+      "proposed_correction": "Relabel as '(960 ms delay setting; the 480 ms setting scores 3.57% / 755 ms)'."
+    },
+    {
+      "finding_id": "WS03-ID-07",
+      "severity": "important",
+      "location": "CSV WS03-benchmarks.csv: model_id=hf-audio/moss-transcribe-diarize-hf (9 rows) and model_id=openmoss-team/moss-transcribe-diarize (9 rows), both source S-WS03-018",
+      "claim": "Two distinct model records, each with its own Community-Evals results",
+      "issue_type": "duplicate",
+      "verdict": "corrected",
+      "evidence": "The 9 rows under each id are value-for-value identical (AMI 8.4, Earnings22 9.01, GigaSpeech 7.68, LibriSpeech 1.64 / 4.15, RTFx 294.02, ...). HF API: hf-audio/MOSS-Transcribe-Diarize-HF is a Transformers-format copy of OpenMOSS-Team/MOSS-Transcribe-Diarize (same 0.9B model; original released 2026-07-09), and its eval YAML was copied with the weights. One evaluation is counted twice, which double-weights this model in any Community-Evals aggregate or rank.",
+      "evidence_url": "https://huggingface.co/api/models/hf-audio/MOSS-Transcribe-Diarize-HF",
+      "proposed_correction": "Keep one record (model_id=openmoss-team/moss-transcribe-diarize). Delete the 9 hf-audio rows, or mark them duplicate_of=openmoss-team/moss-transcribe-diarize with notes 'Transformers port hf-audio/MOSS-Transcribe-Diarize-HF, same weights, YAML copied'."
+    },
+    {
+      "finding_id": "WS03-ID-08",
+      "severity": "minor",
+      "location": "CSV model_id=usefulsensors/moonshine-streaming-{tiny,small,medium} (S-WS03-012 Picovoice, 9 rows each) vs moonshine-ai/moonshine-streaming-{tiny,small,medium} (S-WS03-018, 10 rows each); usefulsensors/moonshine-streaming (S-WS03-021, 1 row)",
+      "claim": "Moonshine streaming models are recorded under two different organisation ids",
+      "issue_type": "duplicate",
+      "verdict": "corrected",
+      "evidence": "The HF API redirects usefulsensors/moonshine-streaming-tiny / -small / -medium to moonshine-ai/moonshine-streaming-tiny / -small / -medium, which are the same repositories as the S-WS03-018 ids. usefulsensors/moonshine-streaming redirects to moonshine-ai/moonshine-streaming, a stub card with 0 downloads that names no model size, so the S-WS03-021 row cannot be identified from its id.",
+      "evidence_url": "https://huggingface.co/api/models/usefulsensors/moonshine-streaming-tiny",
+      "proposed_correction": "Use moonshine-ai/* (the current organisation) for every row so that Picovoice and Community-Evals rows join on one id per size. For the S-WS03-021 row, take the size from the source paper or set model_revision to 'size not stated'."
+    },
+    {
+      "finding_id": "WS03-ID-09",
+      "severity": "minor",
+      "location": "CSV model_id=nyrahealth/crisperwhisper (S-WS03-011, 2 rows; S-WS03-019, 3 rows)",
+      "claim": "The HF repo id is nyrahealth/crisperwhisper",
+      "issue_type": "outdated",
+      "verdict": "corrected",
+      "evidence": "The HF API redirects nyrahealth/crisperwhisper to nyralabs/CrisperWhisper because the organisation was renamed. The old id resolves only through the redirect.",
+      "evidence_url": "https://huggingface.co/api/models/nyrahealth/crisperwhisper",
+      "proposed_correction": "Set model_id=nyralabs/crisperwhisper and keep nyrahealth/crisperwhisper as an alias in the notes."
+    },
+    {
+      "finding_id": "WS03-ID-10",
+      "severity": "minor",
+      "location": "CSV model_id=meta/omniasr_llm_7b (S-WS03-011, 7 rows); hf-audio/omniasr-ctc-7b-v2 (7 rows) and hf-audio/omniasr-llm-7b-v2 (9 rows), also S-WS03-011 (paper snapshot 27-03-2026)",
+      "claim": "The paper's Omnilingual ASR rows are meta/omniasr_llm_7b and hf-audio/omniasr-*-7b-v2",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "meta/omniasr_llm_7b does not resolve on HF (401). Meta's official repos are facebook/omniASR-LLM-7B, facebook/omniASR-CTC-7B and so on, created 2025-11-27 (HF API search, author=facebook). The hf-audio card says the repo is 'a Transformers-compatible conversion of omniASR_LLM_7B_v2' from facebookresearch/omnilingual-asr, converted by an HF staff member. Both hf-audio repos were created 2026-11-13 and joined the leaderboard on 20-11-2026 (v1.16.2). The paper rows come from the 27-03-2026 snapshot (arXiv 2510.06961v4, 2026-03-30), before these conversions existed, so they were measured on Meta's original v2 checkpoints and not on the hf-audio repos.",
+      "evidence_url": "https://huggingface.co/hf-audio/omniasr-llm-7b-v2",
+      "proposed_correction": "Change meta/omniasr_llm_7b to facebook/omniasr-llm-7b. For the v2 rows, use the Meta original ids (omniASR_LLM_7B_v2 / omniASR_CTC_7B_v2 from facebookresearch/omnilingual-asr) with the note 'hf-audio/omniasr-*-7b-v2 is the later Transformers conversion (2026-11-13)'. Do not join these paper rows to current-leaderboard hf-audio rows without that note."
+    },
+    {
+      "finding_id": "WS03-ID-11",
+      "severity": "minor",
+      "location": "CSV model_id=nvidia/nemotron-speech-streaming-en-0.6b (S-WS03-009; 5 AA configurations, 90 rows)",
+      "claim": "AA's five Nemotron streaming configurations are nvidia/nemotron-speech-streaming-en-0.6b",
+      "issue_type": "other",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "In the live AA streaming payload the model name is 'NVIDIA-Nemotron-3.5-ASR-Streaming-Multilingual-0.6b', but the hostApiIds are cache-aware-parakeet-rnnt-en-US-asr-streaming-{80,160,560,1120}ms and nvidia/nemotron-3-asr-streaming-0.6b-80ms, labelled 'Nemotron 3 ASR'. On HF, nvidia/nemotron-speech-streaming-en-0.6b is 'Nemotron ASR Streaming (English) (Nemotron 3 ASR)'. Its checkpoint was updated 2026-03-12, and the earlier one is kept as nemotron-speech-streaming-jan2026. nvidia/nemotron-3.5-asr-streaming-0.6b is the 40-locale 'Nemotron 3.5 ASR'. The CSV mapping follows the en-US endpoints and is the better reading. However, AA's own model name contradicts it, and AA does not say which English checkpoint it serves.",
+      "evidence_url": "https://artificialanalysis.ai/speech-to-text/streaming",
+      "proposed_correction": "Keep the mapping and add to the notes: 'AA labels this NVIDIA-Nemotron-3.5-ASR-Streaming-Multilingual-0.6b, but the endpoints are en-US Nemotron 3 ASR; AA does not state the checkpoint (2026-03-12 vs jan2026)'."
+    },
+    {
+      "finding_id": "WS03-ID-12",
+      "severity": "important",
+      "location": "WS03 report §3.3 AA streaming top-15 #2 (microsoft/mai-transcribe-2-streaming) and #8 (cartesia/ink-preview); AA batch top-20 #19 (google/gemini-3.1-pro-preview); CSV rows google/gemini-3-flash-preview, amazon/nova-2-pro (AA hostApiId us.amazon.nova-2-pro-preview-20251202-v1:0), google/gemini-3.1-flash-lite (AA label 'Preview (Minimal)')",
+      "claim": "Preview-status models appear in ranking tables with no lifecycle flag",
+      "issue_type": "other",
+      "verdict": "corrected",
+      "evidence": "Microsoft Learn, MAI-Transcribe-2-Streaming page: 'currently in public preview ... not recommended for production'. Cartesia STT models page: ink-preview (17 Nov 2026, 44 languages) has status 'Preview' and 'can change without notice, so use ink-2 for production traffic'; ink-2 (13 Oct 2026; en, fr, hi, ja, es) is 'Stable'. Gemini API models page: gemini-3.1-pro-preview and gemini-3-flash-preview are previews with no shutdown date. The earlier gemini-3-pro-preview was shut down 2026-03-09, so previews can be withdrawn quickly. The AA host id for Nova 2 Pro is a Bedrock preview id. In the other direction, AA labels gemini-3.1-flash-lite 'Preview (Minimal)', but Google lists gemini-3.1-flash-lite as GA (from 2026-05-07, shutdown 2027-05-07). The report has no preview/GA column.",
+      "evidence_url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/mai-transcribe-2-streaming",
+      "proposed_correction": "Add a lifecycle column (GA / preview / deprecated / retired, with dates) to the §3.3 tables and to §3.7. Flag MAI-Transcribe-2-Streaming (#2 streaming) and cartesia/ink-preview (#8) as preview and, per their vendors, not for production. Flag gemini-3.1-pro-preview, gemini-3-flash-preview and Amazon nova-2-pro-preview as preview. Record gemini-3.1-flash-lite as GA (shutdown 2027-05-07) even though AA labels it Preview."
+    },
+    {
+      "finding_id": "WS03-ID-13",
+      "severity": "minor",
+      "location": "WS03 report §3.3 AA batch top-20 #2 (microsoft/mai-transcribe-2.5); CSV rows with model_revision 'AA hostApiId=mai-transcribe-2p5-aa-rc; release=2026-12-03'",
+      "claim": "AA's #2 batch result is MAI-Transcribe-2.5",
+      "issue_type": "other",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "The live AA payload names the model MAI-Transcribe-2.5 (release 2026-12-03), but the endpoint id is mai-transcribe-2p5-aa-rc, which is an AA-specific release-candidate deployment. The Microsoft Learn MAI-Transcribe page (updated 2026-12-03) lists MAI-Transcribe-2.5 (65 languages) and MAI-Transcribe-2 (60 languages) as supported models, selected through fast-transcription enhancedMode.model, so the public model exists. Nothing states whether the RC endpoint AA measured is identical to the public deployment. Microsoft Q&A user posts call MAI-Transcribe-2.5 a public preview; the Learn page itself does not say preview.",
+      "evidence_url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/mai-transcribe",
+      "proposed_correction": "Footnote #2: 'measured by AA on a release-candidate endpoint (mai-transcribe-2p5-aa-rc), 2026-12-03; the public model is available through Azure fast-transcription enhancedMode; re-check once AA moves to the public endpoint'. Confirm preview/GA status before recommending."
+    },
+    {
+      "finding_id": "WS03-ID-14",
+      "severity": "minor",
+      "location": "WS03 report §3.3 AA batch top-20 #11 (microsoft/mai-transcribe-1.5); CSV rows with AA hostApiId=mai-transcribe-1.5 (release 2026-06-02)",
+      "claim": "MAI-Transcribe-1.5 is a current, callable option",
+      "issue_type": "outdated",
+      "verdict": "unverifiable",
+      "evidence": "AA still records speed for mai-transcribe-1.5 (7-day median about 80x up to 2026-12-12), so the endpoint answers AA. However, the current Microsoft Learn MAI-Transcribe page lists only MAI-Transcribe-2.5 and MAI-Transcribe-2 as supported models. The Azure Speech release notes mention only MAI-Transcribe-1 (public preview, March 2026) and the MAI-Transcribe-2 release. No MAI-Transcribe-1.5 entry or retirement notice was found, including through the Learn search API. microsoft.ai returned HTTP 503, so the route hosted by Microsoft AI could not be checked.",
+      "evidence_url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/releasenotes",
+      "proposed_correction": "Set lifecycle to 'unverified: not in the current Azure supported-model list (2026-12-03)'. State where it is callable (the AA host) and do not recommend it until availability is confirmed."
+    },
+    {
+      "finding_id": "WS03-ID-15",
+      "severity": "minor",
+      "location": "WS03 report §3.3 AA batch top-20 #15 (microsoft/azure-speech-11-2026); CSV AA hostApiId=azure-speech-11-2026",
+      "claim": "microsoft/azure-speech-11-2026 is a versioned model id",
+      "issue_type": "category-conflation",
+      "verdict": "corrected",
+      "evidence": "AA names this 'Azure AI Speech LLM 11-2026'. The Microsoft Learn Azure LLM Speech page says: 'The current release is Azure LLM Speech 11-2026 ... service-managed and roll out automatically ... it isn't a selectable API model identifier'. It is a multimodal, LLM-based transcription service, not a model that can be pinned. The HF leaderboard changelog also lists azure-speech-07-2026 and -09-2026, so the label changes with each release. The CSV id looks pinnable but cannot be pinned, and AA results will move to the next release without notice.",
+      "evidence_url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/llm-speech",
+      "proposed_correction": "Set model_id=microsoft/azure-llm-speech with model_revision='release 11-2026 (service-managed, auto-updating; not a selectable API id)' and category 'LLM-based managed transcription service'. Note in §3.3 that it cannot be pinned."
+    },
+    {
+      "finding_id": "WS03-ID-16",
+      "severity": "minor",
+      "location": "WS03 report §3.1 HF Open ASR Leaderboard table, rows 'Removed from default' and 'Latest additions'; §4 C5 ('Edge0 (ranked #1)'); CSV S-WS03-018 rows for removed models",
+      "claim": "Open models with >10% average WER were removed on 16-11-2026, and canary-qwen-2.5b is the only model removal mentioned",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "In the Space init.py VERSIONS (Space sha 219dc8a, lastModified 2026-12-12) there is no 16-11-2026 entry. The removal is v1.16.1, dated 18-11-2026: 'Remove open models above 10% average WER on the default public sets (futo-org/asr4all-m, asr4all-s, abr-ai/niagara-9m, 19m, 38m)'. The report does not mention these other removals: 20-11-2026 (v1.16.2) FermionResearch/Phonon-2 and distil-whisper/distil-large-v3.5; 25-11-2026 bosonai/higgs-audio-v3-stt, Edge0/ARK-ASR-3B and HojoAI/Hojo-ASR-V1; 09-12-2026 (v1.18.2) Edge0/Audio8-ASR-0.1B and FunAudioLLM/Fun-ASR-Nano-2512-hf, removed together with canary-qwen-2.5b. The CSV still has Community-Evals rows for edge0/ark-asr-3b, edge0/audio8-asr-0.1b, distil-whisper/distil-large-v3.5 (tier B) and abr-ai/niagara-* with no note that the leaderboard dropped them. C5 calls Edge0/ARK-ASR-3B 'ranked #1' without saying it was removed from the leaderboard on 25-11-2026.",
+      "evidence_url": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard/raw/main/init.py",
+      "proposed_correction": "Change '16-11-2026' to '18-11-2026 (v1.16.1)'. Add a removals list: Phonon-2 and distil-large-v3.5 (20-11); higgs-audio-v3-stt, Edge0/ARK-ASR-3B and Hojo-ASR-V1 (25-11); Audio8-ASR-0.1B, Fun-ASR-Nano-2512-hf and canary-qwen-2.5b (09-12). In C5, write 'ranked #1 by self-reported Community-Evals mean_wer; removed from the leaderboard 25-11-2026'. Add 'removed from OALB <date>' to the notes of the affected CSV rows."
+    },
+    {
+      "finding_id": "WS03-ID-17",
+      "severity": "important",
+      "location": "WS03 report §3.4 latency table (mistralai/voxtral-mini-4b-realtime-2602: AA 671 ms; Pipecat 616 / 783 / 938); CSV model_id=mistral/voxtral-mini-2602 (AA S-WS03-008 incl. diarization; AssemblyAI vendor S-WS03-031, 94 rows) and mistralai/voxtral-mini-4b-realtime-2602 (AA hostApiId voxtral-mini-transcribe-realtime-2602; Pipecat model voxtral-mini-transcribe-realtime-2602)",
+      "claim": "The Voxtral Mini Transcribe 2 and Realtime 26.02 API models are shown with no lifecycle note",
+      "issue_type": "deprecated",
+      "verdict": "corrected",
+      "evidence": "Mistral models page, 'Deprecated & retired models' table: Voxtral Mini Transcribe 2 26.02 (voxtral-mini-2602, voxtral-mini-latest) was deprecated Oct 31, 2026, retires Apr 30, 2027, and its alternative is Voxtral Mini Transcribe 3. Voxtral Mini Transcribe Realtime 26.02 (voxtral-mini-transcribe-realtime-2602) was deprecated Oct 31, 2026, retires Apr 30, 2027, and its alternative is Voxtral Mini Transcribe Realtime 3. The open weights (HF mistralai/Voxtral-Mini-4B-Realtime-2602) are not affected, but every AA and Pipecat measurement used the deprecated Mistral API route. Voxtral Mini Transcribe 25.07 (voxtral-mini-2507) was retired May 31, 2026. The AA row for mistralai/voxtral-mini-3b-2507 runs on DeepInfra (open weights), so it is still callable there.",
+      "evidence_url": "https://docs.mistral.ai/models/",
+      "proposed_correction": "Add 'API deprecated 2026-10-31, retires 2027-04-30; successor Voxtral Mini Transcribe 3 / Realtime 3' to the §3.4 row and to the notes of the CSV rows for mistral/voxtral-mini-2602 and the API-route rows of mistralai/voxtral-mini-4b-realtime-2602. Record the API route in model_revision so it is not confused with self-hosting the open weights."
+    },
+    {
+      "finding_id": "WS03-ID-18",
+      "severity": "important",
+      "location": "WS03 report §3.3 streaming note ('Lowest time-to-final in AA: AssemblyAI Universal Streaming English 34 ms'); §3.7 cross-evaluator row assemblyai/universal-3-5-pro; §3.1 multilingual table row assemblyai/universal-3-pro; CSV ids assemblyai/universal-3-5-pro, universal-3-pro, universal-streaming-english, universal-streaming, u3-rt-pro (18 AA streaming rows)",
+      "claim": "These AssemblyAI models are presented without lifecycle notes",
+      "issue_type": "deprecated",
+      "verdict": "corrected",
+      "evidence": "AssemblyAI 'Speech model versions and deprecations' page:\n- Pre-recorded universal-3-5-pro and universal-3-pro: deprecated November 17, 2026; retirement to be announced; replacement assemblyai-stt-3-7.\n- Real-time universal-3-5-pro, universal-streaming-english and universal-streaming-multilingual: deprecated November 17, 2026; tentative retirement February 1, 2027; replacements assemblyai-stt-3-7-realtime-agent / assemblyai-stt-3-7-realtime.\n- Retired: real-time u3-rt-pro and sync universal-3-5-pro, both routed to universal-3-6-pro.\n- From December 8, 2026, existing accounts that use the default model move to assemblyai-stt-3-7.\nThe Pipecat README also says universal-streaming-english 'has been superseded'. As a result:\n- the headline 34 ms result belongs to a model that retires in 7 weeks;\n- §3.7 anchors AssemblyAI on a deprecated model;\n- the 18 CSV u3-rt-pro rows describe an id that now serves universal-3-6-pro.",
+      "evidence_url": "https://www.assemblyai.com/docs/getting-started/model-versions-and-deprecations",
+      "proposed_correction": "Add lifecycle notes:\n- universal-3-5-pro and universal-3-pro: deprecated 2026-11-17 (real-time universal-3-5-pro retires 2027-02-01).\n- universal-streaming-english / -multilingual: deprecated, retire 2027-02-01.\n- u3-rt-pro: retired, routed to universal-3-6-pro.\nIn §3.7, anchor AssemblyAI on assemblyai-stt-3-7 (batch) and on assemblyai-stt-3-7-realtime(-agent) or universal-3-6-pro (streaming); keep universal-3-5-pro as historical. Qualify the 34 ms claim as 'deprecated model'."
+    },
+    {
+      "finding_id": "WS03-ID-19",
+      "severity": "important",
+      "location": "CSV model_id=soniox/stt-rt-v4: AA S-WS03-009 (18 rows, latency = 7-day median to 2026-12-12) and Pipecat S-WS03-027 (7 rows, run 23-26 Nov 2026, model 'stt-rt-v4')",
+      "claim": "These rows measure Soniox stt-rt-v4",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "Soniox models page: stt-rt-v4 was removed June 30, 2026, and the alias table now maps stt-rt-v4 to stt-rt-v5 ('requests using stt-rt-v4 will automatically route to stt-rt-v5'). Pipecat's November 'stt-rt-v4' run was therefore served by stt-rt-v5, and its scores almost match the v5 row (WER 1.02% vs 1.03%, turn-perfect 85.0% vs 84.5%, P50 280 vs 282 ms). AA's rolling latency for the stt-rt-v4 id (about 61-63 ms) is also v5 behind the alias, while AA's WER for that id (4.49 vs v5 4.50 on the index; sub-scores differ) may come from older runs. These rows are mislabelled v5 measurements, filed under a retired id. Not rated critical because v4 appears in no report ranking.",
+      "evidence_url": "https://soniox.com/docs/stt/models",
+      "proposed_correction": "Mark soniox/stt-rt-v4 as retired 2026-06-30 (alias to stt-rt-v5). Add duplicate_of=soniox/stt-rt-v5 to the Pipecat rows and to the AA latency rows. Note that the AA WER rows for this id have mixed or unknown provenance."
+    },
+    {
+      "finding_id": "WS03-ID-20",
+      "severity": "important",
+      "location": "WS03 report §3.3 streaming note ('... Soniox v5 54 ms'); CSV ids soniox/stt-rt-v5 (AA, Pipecat) and soniox/stt-async-v5 (AA batch, AssemblyAI vendor S-WS03-031)",
+      "claim": "Soniox v5 is a current low-latency option",
+      "issue_type": "deprecated",
+      "verdict": "corrected",
+      "evidence": "Soniox models page: stt-rt-v5 and stt-async-v5 are 'Deprecated - will be removed Dec 15, 2026'; after that date, requests route automatically to stt-rt-v6 / stt-async-v6, which have been Active since 3 Nov 2026. On AA, stt-rt-v6 has a time-to-final of 80 ms, compared with 54 ms for v5. The report's third-fastest latency figure therefore belongs to a model that disappears two days after this audit, and from then on any v5 measurement will silently be v6.",
+      "evidence_url": "https://soniox.com/docs/stt/models",
+      "proposed_correction": "Change the note to 'Soniox v5 54 ms (deprecated, removed 2026-12-15; v6 = 80 ms)'. Add the lifecycle to the notes of the stt-rt-v5 / stt-async-v5 CSV rows."
+    },
+    {
+      "finding_id": "WS03-ID-21",
+      "severity": "minor",
+      "location": "WS03 report §3.5 WildASR table (elevenlabs/scribe_v1 3.6 / 5.5); CSV model_id=elevenlabs/scribe_v1 (S-WS03-022, 50 rows)",
+      "claim": "scribe_v1 is shown with no lifecycle note",
+      "issue_type": "deprecated",
+      "verdict": "corrected",
+      "evidence": "The ElevenLabs models page lists scribe_v1 in its 'Deprecated models' table ('First generation speech recognition (outclassed by v2 models)', replacement scribe_v2), with no removal date. scribe_v2 is itself 'succeeded by scribe_v3' but 'remains available'.",
+      "evidence_url": "https://elevenlabs.io/docs/overview/models",
+      "proposed_correction": "Add 'deprecated (replacement scribe_v2; current flagship scribe_v3)' to the WildASR row and to the CSV notes."
+    },
+    {
+      "finding_id": "WS03-ID-22",
+      "severity": "minor",
+      "location": "CSV model_id=google/chirp (AA S-WS03-008, 8 rows; paper S-WS03-011) and google/latest-long (Pipecat S-WS03-027, 7 rows)",
+      "claim": "google/chirp (v1) and google/latest-long are current Google Cloud STT models",
+      "issue_type": "other",
+      "verdict": "unverifiable",
+      "evidence": "The Google Cloud Speech-to-Text V2 'Transcription models' page (updated 2026-12-11) lists only chirp_3, chirp_2 and telephony. Neither chirp nor latest_long appears there, and no deprecation notice for either was found in the release notes. Both still answer requests: AA's speed series for hostApiId 'chirp' (7-day median about 14.6x) runs to 2026-12-12, and Pipecat ran latest_long on 23-26 Nov 2026. Google's documentation does not confirm their lifecycle status.",
+      "evidence_url": "https://docs.cloud.google.com/speech-to-text/docs/transcription-model",
+      "proposed_correction": "Set lifecycle to 'legacy / not on the current V2 model list (2026-12-11); still callable per AA and Pipecat'. Prefer chirp_3 for any recommendation."
+    },
+    {
+      "finding_id": "WS03-ID-23",
+      "severity": "minor",
+      "location": "CSV ids assemblyai/universal-streaming (Coval S-WS03-026) vs assemblyai/universal-streaming-english (AA S-WS03-009); spacexai/grok-stt (Coval; AssemblyAI vendor S-WS03-031) vs spacexai/grok-voice-transcribe-2.0 (AA, Pipecat); Zoom ids (scribe, scribe-live, scribe_v1, zoom-scribe-en, zoom-scribe-en-pro, zoom-scribe-en-pro-v2.1, zoom-scribe-multilingual); Microsoft ids (azure-speech, azure-speech-realtime, azure-batch-transcription)",
+      "claim": "Each of these ids is a distinct model",
+      "issue_type": "duplicate",
+      "verdict": "unverifiable",
+      "evidence": "- AssemblyAI: Coval labels its row only 'universal-streaming' (provider assemblyai). AssemblyAI exposes universal-streaming-english and universal-streaming-multilingual (both deprecated 2026-11-17, retiring 2027-02-01), so the Coval row is one of those two.\n- xAI: the docs name one STT model ('The default is grok-voice-transcribe-2.0'), and AA uses hostApiId grok-voice-transcribe-2.0 for both batch and streaming. 'Grok STT' (Coval; AssemblyAI vendor runs Aug-Nov 2026) is therefore most likely the same default model. Its AA release date is 2026-09-18, so vendor runs before that date may have used a predecessor.\n- Zoom: Pipecat uses zoom-scribe-en / -en-pro / -multilingual, AA uses zoom-scribe-en-pro, zoom-scribe-en-pro-v2.1 and scribe-live, and Coval uses 'scribe'. The sources do not document how these ids map to each other.\n- The report already lists grok-stt vs grok-voice-transcribe-2.0 as an open gap.",
+      "evidence_url": "https://docs.grok.com/developers/model-capabilities/audio/speech-to-text",
+      "proposed_correction": "Add an alias table:\n- assemblyai/universal-streaming -> universal-streaming-english or -multilingual (say which, or 'unknown').\n- spacexai/grok-stt -> grok-voice-transcribe-2.0 (default since 2026-09-18; earlier runs unknown).\n- zoom/scribe (Coval) and zoom/scribe-live (AA) -> the underlying Zoom model.\n- microsoft/azure-speech (Picovoice) -> classic Azure STT batch / real-time.\nDo not join results across evaluators until these are resolved."
+    },
+    {
+      "finding_id": "WS03-ID-24",
+      "severity": "minor",
+      "location": "CSV model_id=aggregate/ffasr-15-leading-systems (S-WS03-020, 9 rows); service-level ids google/speech-to-text, microsoft/azure-speech, ibm/watson-speech-to-text, amazon/transcribe (Picovoice S-WS03-012), gradium/speech-to-text (AA hostApiId 'default')",
+      "claim": "These records are model records",
+      "issue_type": "category-conflation",
+      "verdict": "corrected",
+      "evidence": "aggregate/ffasr-15-leading-systems is a distribution across 15 unnamed systems (condition 'distribution across 15 leading evaluated systems (names in a figure)'), not a model, and it has no HF or API identity (HF API 401). The service-level ids name a product, not a model version. AA records Gradium's hostApiId as 'default' and Amazon Transcribe's batch hostApiId as 'N/A', so the model under test can change while the id stays the same.",
+      "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming",
+      "proposed_correction": "Move aggregate/ffasr-15-leading-systems out of the model rows, for example with record_type='aggregate' or into a separate summary table. For service-level ids, set model_revision='service default model at eval date (not pinned)'."
+    },
+    {
+      "finding_id": "WS03-ID-25",
+      "severity": "minor",
+      "location": "WS03 report §3.7 cross-evaluator table, row assemblyai/universal-3-5-pro; CSV model_id=assemblyai/universal-3-5-pro used for AA batch (hostApiId universal-3-5-pro), AA streaming (universal-3-5-pro-min-latency / -max-accuracy), Coval, Pipecat and AssemblyAI-vendor rows",
+      "claim": "One model record covers AA batch 2.99, AA streaming 4.02 and the Coval, Pipecat and vendor results",
+      "issue_type": "category-conflation",
+      "verdict": "corrected",
+      "evidence": "AssemblyAI documents universal-3-5-pro separately in its pre-recorded, real-time and sync APIs, with different statuses: pre-recorded deprecated (retirement to be announced), real-time deprecated (retires 2027-02-01), and sync retired (routed to universal-3-6-pro). AA streaming tests two configurations (min-latency and max-accuracy) with no release date, while the batch release date is 2026-06-23. The same id string therefore labels at least two deployed products with different lifecycles and settings.",
+      "evidence_url": "https://www.assemblyai.com/docs/getting-started/model-versions-and-deprecations",
+      "proposed_correction": "Either split the record into assemblyai/universal-3-5-pro (pre-recorded) and assemblyai/universal-3-5-pro-realtime (streaming; configs min-latency / max-accuracy), or add a product-mode column. Keep the §3.7 columns but label the row 'Universal-3.5 Pro (batch) / (real-time)'."
+    },
+    {
+      "finding_id": "WS03-ID-26",
+      "severity": "minor",
+      "location": "WS03 report §3.1a methodology table, AA batch row ('Speed factor = ... 7-day median on 10-minute files')",
+      "claim": "The AA speed factor is a 7-day median measured on 10-minute files",
+      "issue_type": "unsupported",
+      "verdict": "corrected",
+      "evidence": "AA STT methodology page: 'Points shown in Speed Factor Over Time are the median of four randomized measurements taken within a 24-hour period. Bars shown for Speed Factor are the median over the last 7 days.' The only '10 minutes' on the page is the worked example '2.0 means 10 minutes of audio can be transcribed in 5 minutes'. No test-file length is stated there or on the leaderboard pages. The rest of the AA rows in §3.1a are confirmed (see confirmed samples).",
+      "evidence_url": "https://artificialanalysis.ai/methodology/speech-to-text",
+      "proposed_correction": "Replace with: 'Speed factor = audio duration / API response time, including network; the bar is the median of the last 7 days of daily points, each the median of 4 randomized measurements; test-file length not published'."
+    }
+  ],
+  "confirmed": [
+    {
+      "claim": "AA batch top-20: model identities, AA-WER index and sub-scores (AgentTalk / VoxPopuli / Earnings22) and prices match the live payload re-read on 2026-12-13. Only speed factors drift, because they are a rolling 7-day median (e.g. Voxtral Small Transcribe 3 70 -> 72.9; Grok 178 -> 174)",
+      "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+    },
+    {
+      "claim": "All 73 AA batch host-model rows and all AA hostApiIds recorded in the CSV model_revision exist in the live AA payload and map to the CSV model_id",
+      "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+    },
+    {
+      "claim": "AA streaming: all 55 configurations are mapped; the top-15 identities and WER / latency values match",
+      "evidence_url": "https://artificialanalysis.ai/speech-to-text/streaming"
+    },
+    {
+      "claim": "AA streaming extremes: time-to-final 34 / 42 / 54 ms (AssemblyAI Universal Streaming English, Deepgram Flux, Soniox v5) and 1,523 / 1,276 ms (Gladia Solaria-1, Chirp 3)",
+      "evidence_url": "https://artificialanalysis.ai/speech-to-text/streaming"
+    },
+    {
+      "claim": "AA Diarization Index v1.1: the 25 systems map correctly to CSV ids. AssemblyAI Universal (universal-2) and Muse both score 8.64. Chirp 3 appears only in the speaker-count chart (5-8 band null)",
+      "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+    },
+    {
+      "claim": "AA methodology:\n- AA-AgentTalk: 469 samples, ~250 min.\n- VoxPopuli-Cleaned-AA: 628 samples.\n- Earnings22-Cleaned-AA: 6 calls, ~115 min.\n- Weighting 50/25/25; verbatim prompt; AA-WER v2.2 May 2026-current.\n- Streaming: 20 ms chunks; latency measured after SileroVAD end of speech.\n- Diarization Index v1.1 (Dec 2026): 97 conversations, ~6.8 h, incl. NOTSOFAR-1; cpWER uses a 5 s alignment window.",
+      "evidence_url": "https://artificialanalysis.ai/methodology/speech-to-text"
+    },
+    {
+      "claim": "All 95 HF-style open-weight model_ids in the CSV resolve on the HF API; the renames and redirects are in findings ID-08 / ID-09 / ID-10. The other 117 ids are API or service names, not HF repos",
+      "evidence_url": "https://huggingface.co/api/models/<repo>"
+    },
+    {
+      "claim": "HF Open ASR Leaderboard latest versions: v1.19.0 dated 12-12-2026 (GigaAM-Multilingual-v2); 09-12-2026 v1.18.2 (SperoAI Odesa-1, canary-qwen-2.5b removed); 07-12-2026 v1.18.1 (Cohere Transcribe 2.0 / 2.0 Nano)",
+      "evidence_url": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard/raw/main/init.py"
+    },
+    {
+      "claim": "HF OALB methodology history:\n- TED-LIUM removed 20-05-2026 (licence).\n- H200 and kaldialign normaliser from 24-06-2026 (v1.2.0).\n- Private data in the default average from 24-07-2026.\n- Benchmark-fitting tab and Earnings22-Cleaned-AA-chunked from 21-08-2026 (v1.8.0).\n- Long-form re-run on H200 26-10-2026 (v1.13.0).\n- LibriSpeech removed 02-11-2026 (v1.14.0).\n- Normaliser tag fix v1.15.0 (06-11-2026).\n- 9-set default dataset list as in §3.1a.",
+      "evidence_url": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard/raw/main/init.py"
+    },
+    {
+      "claim": "arXiv 2510.06961v4 (2026-03-30): A100-SXM4-80GB, batch 64, snapshot 'as of 27 March 2026', 86 models (74 open). Paper display names map to the CSV ids (Zoom Scribe v1, IBM Granite Speech 4.0 1B, RevAI Fusion, Google Chirp v2, ...)",
+      "evidence_url": "https://arxiv.org/html/2510.06961v4"
+    },
+    {
+      "claim": "All 11 cited arXiv papers exist with matching titles, first authors and dates",
+      "evidence_url": "https://export.arxiv.org/api/query?id_list=2510.06961,2606.23048,2609.38897,2608.19936,2603.25727,2510.16567,2609.21084,2601.13539,2603.06193,2511.14255,2606.07608"
+    },
+    {
+      "claim": "Pipecat stt-benchmark: AWS c7i.4xlarge, us-west-2, Pipecat 1.17.0, 25 services, 1000 samples per service, measured 23-26 Nov 2026; judge Claude Sonnet 5.5 (medium effort)",
+      "evidence_url": "https://raw.githubusercontent.com/pipecat-ai/stt-benchmark/main/results/2026-11/run.json"
+    },
+    {
+      "claim": "Pipecat model strings used for the CSV mapping: zoom-scribe-en / -en-pro / -multilingual, grok-voice-transcribe-2.0, muse-voice-transcribe-1.0, voxtral-mini-transcribe-realtime-2602, gemini-transcribe-live-1, stt-rt-v4 / v5 / v6, universal-3-5-pro / 3-6-pro",
+      "evidence_url": "https://raw.githubusercontent.com/pipecat-ai/stt-benchmark/main/src/stt_benchmark/services.py"
+    },
+    {
+      "claim": "Coval: 32 live leaderboard items; label mappings confirmed (realtime-global = Reson8 Rumble-2; realtime = Reson8 resonant-1; grok-stt = SpaceXAI Grok STT; scribe, scribe-pro-v2.1, qwen3-asr-fast (nari), qwen3-asr-1.7b (baseten))",
+      "evidence_url": "https://benchmarks.coval.ai/stt"
+    },
+    {
+      "claim": "Coval methodology: latency probe every 30 min, 100 ms chunks, connection setup excluded; whisper_normalizer EnglishTextNormalizer with NORM_VERSION '5'; jiwer 4.0.0; runs in us-east-1; images in GCP Artifact Registry us-east1, consistent with Cloud Run",
+      "evidence_url": "https://github.com/coval-ai/benchmarks/blob/HEAD/docs/methodology.md"
+    },
+    {
+      "claim": "OpenAI GPT-Transcribe, GPT-Live-Transcribe and GPT-Realtime-Whisper exist as current models",
+      "evidence_url": "https://developers.openai.com/api/docs/models/gpt-realtime-whisper"
+    },
+    {
+      "claim": "Gemini Transcribe 1 (gemini-transcribe-1) and Gemini Transcribe Live 1 (gemini-transcribe-live-1) were released 2026-12-10. Transcribe 1 handles up to 8 h of audio, with word timestamps, 8-speaker diarization and 93 languages",
+      "evidence_url": "https://ai.google.dev/gemini-api/docs/models"
+    },
+    {
+      "claim": "ElevenLabs scribe_v3 and scribe_v3_live exist; scribe_v2 and scribe_v2_realtime remain available",
+      "evidence_url": "https://elevenlabs.io/docs/overview/models"
+    },
+    {
+      "claim": "Deepgram Nova-3, Flux and Nova-2 are current models, not legacy",
+      "evidence_url": "https://developers.deepgram.com/docs/models-languages-overview"
+    },
+    {
+      "claim": "Microsoft MAI-Transcribe-2.5 (65 languages) and MAI-Transcribe-2 (60 languages) are supported models with diarization and word timestamps",
+      "evidence_url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/mai-transcribe"
+    },
+    {
+      "claim": "Mistral Voxtral Small Transcribe 3, Voxtral Mini Transcribe 3 and Voxtral Mini Transcribe Realtime 3 are current models",
+      "evidence_url": "https://docs.mistral.ai/models/"
+    },
+    {
+      "claim": "AssemblyAI assemblyai-stt-3-7, assemblyai-stt-3-7-realtime, assemblyai-stt-3-7-realtime-agent, universal-3-6-pro and universal-2 are GA",
+      "evidence_url": "https://www.assemblyai.com/docs/getting-started/model-versions-and-deprecations"
+    },
+    {
+      "claim": "Soniox stt-rt-v6 / stt-async-v6 are Active (released 3 Nov 2026)",
+      "evidence_url": "https://soniox.com/docs/stt/models"
+    },
+    {
+      "claim": "Cartesia ink-2 is Stable (released 13 Oct 2026)",
+      "evidence_url": "https://docs.cartesia.ai/build-with-cartesia/stt-models"
+    },
+    {
+      "claim": "xAI grok-voice-transcribe-2.0 is the default STT model (word timestamps, diarization, 38+ languages)",
+      "evidence_url": "https://docs.grok.com/developers/model-capabilities/audio/speech-to-text"
+    },
+    {
+      "claim": "Speechmatics linden-1 is the Agent STT API model; enhanced / standard / melia-1 / oak-1 are the Batch and Realtime models (consistent with the speechmatics/linden-1 and speechmatics/enhanced ids)",
+      "evidence_url": "https://docs.speechmatics.com/speech-to-text/models"
+    },
+    {
+      "claim": "Alibaba fun-asr-realtime-2026-02-28 (AA #1 batch) and qwen3-asr-flash-realtime are listed Model Studio ASR model ids. AA's display name 'Fun-Realtime-ASR-preview' is AA's own label; Alibaba does not mark the model as a preview",
+      "evidence_url": "https://www.alibabacloud.com/help/en/model-studio/asr-model"
+    }
+  ],
+  "urls_used": [
+    "https://artificialanalysis.ai/speech-to-text/non-streaming",
+    "https://artificialanalysis.ai/speech-to-text/streaming",
+    "https://ai.google.dev/gemini-api/docs/deprecations",
+    "https://ai.google.dev/gemini-api/docs/models",
+    "https://developers.openai.com/api/docs/deprecations",
+    "https://developers.openai.com/api/docs/models",
+    "https://developers.openai.com/api/docs/models/gpt-transcribe",
+    "https://developers.openai.com/api/docs/models/gpt-live-transcribe",
+    "https://developers.openai.com/api/docs/models/gpt-realtime-whisper",
+    "https://raw.githubusercontent.com/pipecat-ai/stt-benchmark/main/README.md",
+    "https://raw.githubusercontent.com/pipecat-ai/stt-benchmark/main/src/stt_benchmark/services.py",
+    "https://raw.githubusercontent.com/pipecat-ai/stt-benchmark/main/results/2026-11/run.json",
+    "https://benchmarks.coval.ai/stt",
+    "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard/raw/main/init.py",
+    "https://huggingface.co/api/spaces/hf-audio/open_asr_leaderboard",
+    "https://export.arxiv.org/api/query?id_list=2510.06961,2606.23048,2609.38897,2608.19936,2603.25727,2510.16567,2609.21084,2601.13539,2603.06193,2511.14255,2606.07608",
+    "https://arxiv.org/html/2510.06961v4",
+    "https://huggingface.co/api/models/<repo> (212 ids queried)",
+    "https://www.assemblyai.com/docs/getting-started/model-versions-and-deprecations",
+    "https://www.assemblyai.com/docs/getting-started/models",
+    "https://soniox.com/docs/stt/models",
+    "https://docs.cartesia.ai/build-with-cartesia/stt-models",
+    "https://docs.x.ai/docs/models",
+    "https://docs.grok.com/developers/model-capabilities/audio/voice",
+    "https://docs.grok.com/developers/model-capabilities/audio/speech-to-text",
+    "https://docs.speechmatics.com/speech-to-text/models",
+    "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/mai-transcribe",
+    "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/mai-transcribe-2-streaming",
+    "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/llm-speech",
+    "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/releasenotes",
+    "https://learn.microsoft.com/api/search?search=MAI-Transcribe-1.5&locale=en-us",
+    "https://elevenlabs.io/docs/overview/models",
+    "https://developers.deepgram.com/docs/models-languages-overview",
+    "https://docs.cloud.google.com/speech-to-text/docs/transcription-model",
+    "https://docs.cloud.google.com/speech-to-text/docs/release-notes",
+    "https://docs.cloud.google.com/speech-to-text/docs/models/chirp-3",
+    "https://docs.mistral.ai/models/",
+    "https://www.alibabacloud.com/help/en/model-studio/models",
+    "https://www.alibabacloud.com/help/en/model-studio/asr-model",
+    "https://artificialanalysis.ai/methodology/speech-to-text",
+    "https://github.com/coval-ai/benchmarks/blob/HEAD/docs/methodology.md",
+    "https://raw.githubusercontent.com/coval-ai/benchmarks/HEAD/.github/workflows/runner-release.yml",
+    "https://api.github.com/repos/coval-ai/benchmarks/git/trees/HEAD?recursive=1",
+    "https://huggingface.co/api/models?author=facebook&search=omniASR",
+    "https://huggingface.co/api/models?author=hf-audio&search=omniasr",
+    "https://huggingface.co/hf-audio/omniasr-llm-7b-v2/raw/main/README.md",
+    "https://huggingface.co/api/models/hf-audio/MOSS-Transcribe-Diarize-HF",
+    "https://huggingface.co/api/models/usefulsensors/moonshine-streaming-tiny",
+    "https://huggingface.co/api/models/nyrahealth/crisperwhisper"
+  ],
+  "claims_checked": 450,
+  "confirmed_count": 394,
+  "notes": "Scope: WS03 has no models JSON. The records are the 212 distinct model_id values in WS03-benchmarks.csv. None has a confidence field, so all that could be resolved were checked rather than sampled. Coverage: 95 HF ids (HF API), 117 API/service ids (AA payload, Coval, Pipecat, vendor docs), 128 AA host-model rows (73 batch + 55 streaming), 25 Diarization Index systems, ~47 methodology/version claims (HF Space init.py, arXiv v4, AA methodology, Coval methodology.md, Pipecat run.json), 11 arXiv sources, and ~60 lifecycle checks on vendor deprecation pages (OpenAI, Gemini, Azure/MAI, ElevenLabs, Deepgram, Google Cloud, Mistral, AssemblyAI, Soniox, Cartesia, xAI, Speechmatics, Alibaba). claims_checked (450) mixes row-level and claim-level checks and is approximate. Could not verify: MAI-Transcribe-1.5 availability (microsoft.ai returned 503), Google chirp v1 / latest_long lifecycle (not documented), how the Zoom, AssemblyAI universal-streaming and Grok STT ids map across evaluators, Amazon Nova 2 Pro preview status (the Bedrock docs page renders client-side), and Picovoice/WildASR/HALAS/FFASR engine versions (the sources do not pin them). Tools: WebSearch was unavailable (provider error); Bing results were poor and DuckDuckGo served a challenge page. Fallbacks were direct vendor docs, the HF API, raw GitHub, the arXiv export API and the Microsoft Learn search API. Rolling AA speed and latency values drift daily; differences of a few percent are not findings."
+}

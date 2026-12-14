@@ -1,0 +1,1764 @@
+{
+ "groups": [
+  {
+   "group_id": "assemblyai-batch-ami-ihm-wer",
+   "title": "AssemblyAI vendor benchmark — AMI headset (IHM), verbatim reference, batch WER",
+   "rationale": "AMI meetings recorded on individual headsets: conversational close-talk meeting speech (level 2). Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "wer-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^AMI \\(headset\\)$",
+     "subset": "^\\[Per-dataset WER, verbatim-reference datasets",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-earnings21-wer",
+   "title": "AssemblyAI vendor benchmark — Earnings-21, verbatim reference, batch WER",
+   "rationale": "Earnings-call speech (level 2). Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "wer-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Earnings-21$",
+     "subset": "^\\[Per-dataset WER, verbatim-reference datasets",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-earnings22-wer",
+   "title": "AssemblyAI vendor benchmark — Earnings-22 (segmented), verbatim reference, batch WER",
+   "rationale": "Earnings-call speech, segmented version (level 2); the full-call version is a separate longform group. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "wer-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Earnings-22$",
+     "subset": "^\\[Per-dataset WER, verbatim-reference datasets",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-webinars-clean-wer",
+   "title": "AssemblyAI vendor benchmark — Webinars, clean reference, batch WER",
+   "rationale": "Webinar recordings (online presentation / Q&A audio, close-talk; level 2). Clean-reference version chosen for scoring because the same set also appears with verbatim references (chart-only) and readable notes need clean text. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "wer-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Webinars$",
+     "subset": "^\\[Per-dataset WER, clean-reference datasets",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-primock57-wer",
+   "title": "AssemblyAI vendor benchmark — PriMock57 doctor-patient consultations, verbatim reference, batch WER",
+   "rationale": "Two-party mock primary-care consultations: conversational close-talk dialogue (level 2), medical domain so down-weighted (x0.5). Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "weight_multiplier": 0.5,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "wer-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^PriMock57$",
+     "subset": "^\\[Per-dataset WER, verbatim-reference datasets",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-respiratory-consult-wer",
+   "title": "AssemblyAI vendor benchmark — Respiratory Consultations, verbatim reference, batch WER",
+   "rationale": "Clinical consultation dialogues (conversational, level 2), medical domain so down-weighted (x0.5). Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "weight_multiplier": 0.5,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "wer-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Respiratory Consultations$",
+     "subset": "^\\[Per-dataset WER, verbatim-reference datasets",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-numbers-conversation-wer",
+   "title": "AssemblyAI vendor benchmark — Numbers in Conversation, verbatim reference, batch WER",
+   "rationale": "Conversational speech dense in numbers (dates, amounts) that notes must get right (level 2); a targeted probe, so down-weighted (x0.5). Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "weight_multiplier": 0.5,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "wer-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Numbers in Conversation$",
+     "subset": "^\\[Per-dataset WER, verbatim-reference datasets",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-commonvoice-clean-wer",
+   "title": "AssemblyAI vendor benchmark — Common Voice (English), clean reference, batch WER",
+   "rationale": "Crowd-sourced read speech with many accents (level 3). Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "wer-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Common Voice$",
+     "subset": "^\\[Per-dataset WER, clean-reference datasets",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-general-audio-clean-wer",
+   "title": "AssemblyAI vendor benchmark — General Audio, clean reference, batch WER",
+   "rationale": "Vendor's mixed 'General Audio' English set whose composition is not disclosed, so it is given the middle level 3 rather than claimed as conversational; clean-reference version (the verbatim version is chart-only). Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "wer-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^General Audio$",
+     "subset": "^\\[Per-dataset WER, clean-reference datasets",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-librispeech-clean-wer",
+   "title": "AssemblyAI vendor benchmark — LibriSpeech test-clean, batch WER",
+   "rationale": "Read audiobook speech (level 4). Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 4,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "wer-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^LibriSpeech \\(clean\\)$",
+     "subset": "^\\[Per-dataset WER, clean-reference datasets",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-librispeech-other-wer",
+   "title": "AssemblyAI vendor benchmark — LibriSpeech test-other, batch WER",
+   "rationale": "Read audiobook speech, harder split (level 4). Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 4,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "wer-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^LibriSpeech \\(other\\)$",
+     "subset": "^\\[Per-dataset WER, clean-reference datasets",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-broadcast-news-clean-wer",
+   "title": "AssemblyAI vendor benchmark — Broadcast News, clean reference, batch WER",
+   "rationale": "Broadcast news speech (level 4); clean-reference version (the verbatim version is chart-only). Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 4,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "wer-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Broadcast News$",
+     "subset": "^\\[Per-dataset WER, clean-reference datasets",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-meanwhile-wer",
+   "title": "AssemblyAI vendor benchmark — Meanwhile (late-night TV segments), clean reference, batch WER",
+   "rationale": "Broadcast TV monologue segments (level 4). Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 4,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "wer-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Meanwhile$",
+     "subset": "^\\[Per-dataset WER, clean-reference datasets",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-entity-names",
+   "title": "AssemblyAI vendor benchmark — missed-entity rate, Names (batch)",
+   "rationale": "Share of reference names entities not recovered (lexical / technical-vocabulary entity; formatting-sensitive types such as numbers, emails and URLs are chart-only). Entity mentions are pooled over the vendor's English sets (composition not disclosed) -> level 3; secondary to WER, so x0.5. AssemblyAI-STT-3.7 is not in this table. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "weight_multiplier": 0.5,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "wer-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Names$",
+     "subset": "^\\[Missed-entity error rate by entity type",
+     "metric": "^missed_entity_rate$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-entity-organizations",
+   "title": "AssemblyAI vendor benchmark — missed-entity rate, Organizations (batch)",
+   "rationale": "Share of reference organizations entities not recovered (lexical / technical-vocabulary entity; formatting-sensitive types such as numbers, emails and URLs are chart-only). Entity mentions are pooled over the vendor's English sets (composition not disclosed) -> level 3; secondary to WER, so x0.5. AssemblyAI-STT-3.7 is not in this table. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "weight_multiplier": 0.5,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "wer-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Organizations$",
+     "subset": "^\\[Missed-entity error rate by entity type",
+     "metric": "^missed_entity_rate$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-entity-locations",
+   "title": "AssemblyAI vendor benchmark — missed-entity rate, Locations (batch)",
+   "rationale": "Share of reference locations entities not recovered (lexical / technical-vocabulary entity; formatting-sensitive types such as numbers, emails and URLs are chart-only). Entity mentions are pooled over the vendor's English sets (composition not disclosed) -> level 3; secondary to WER, so x0.5. AssemblyAI-STT-3.7 is not in this table. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "weight_multiplier": 0.5,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "wer-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Locations$",
+     "subset": "^\\[Missed-entity error rate by entity type",
+     "metric": "^missed_entity_rate$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-entity-medical-terms",
+   "title": "AssemblyAI vendor benchmark — missed-entity rate, Medical terms (batch)",
+   "rationale": "Share of reference medical terms entities not recovered (lexical / technical-vocabulary entity; formatting-sensitive types such as numbers, emails and URLs are chart-only). Entity mentions are pooled over the vendor's English sets (composition not disclosed) -> level 3; secondary to WER, so x0.5. AssemblyAI-STT-3.7 is not in this table. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "weight_multiplier": 0.5,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "wer-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Medical terms$",
+     "subset": "^\\[Missed-entity error rate by entity type",
+     "metric": "^missed_entity_rate$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-noisy-speech-clean-wer",
+   "title": "AssemblyAI vendor benchmark — Noisy Speech, clean reference, batch WER",
+   "rationale": "Speech with background noise (stress condition, level 3); clean-reference version (the verbatim version is chart-only). Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "noise-robust"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Noisy Speech$",
+     "subset": "^\\[Per-dataset WER, clean-reference datasets",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-earnings22-full-wer",
+   "title": "AssemblyAI vendor benchmark — Earnings-22 full calls (long-form), verbatim reference, batch WER",
+   "rationale": "Full-length earnings calls submitted whole: long-audio stability on conversational call speech (level 2). Tagged longform only; the segmented Earnings-22 group carries wer-batch. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "longform"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Earnings-22 \\(full\\)$",
+     "subset": "^\\[Per-dataset WER, verbatim-reference datasets",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-rev16-wer",
+   "title": "AssemblyAI vendor benchmark — Rev16 podcasts (long-form), verbatim reference, batch WER",
+   "rationale": "Full podcast episodes: long-form multi-speaker conversational close-talk audio (level 2). Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "longform"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Rev16$",
+     "subset": "^\\[Per-dataset WER, verbatim-reference datasets",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-coraal-longform-wer",
+   "title": "AssemblyAI vendor benchmark — CORAAL long-form interviews, verbatim reference, batch WER",
+   "rationale": "Full-length sociolinguistic interviews in African American English: long-form stability on dialectal speech (level 3). Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "longform"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^CORAAL \\(long-form\\)$",
+     "subset": "^\\[Per-dataset WER, verbatim-reference datasets",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-coraal-wer",
+   "title": "AssemblyAI vendor benchmark — CORAAL (segmented), verbatim reference, batch WER",
+   "rationale": "Conversational interviews in African American English: dialect robustness (level 3). Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "accent"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^CORAAL$",
+     "subset": "^\\[Per-dataset WER, verbatim-reference datasets",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-accent-british-wer",
+   "title": "AssemblyAI vendor benchmark — British-accented English, batch WER",
+   "rationale": "English spoken with a British accent, from the vendor's accented-speech table (level 3). Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "accent"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^British$",
+     "subset": "^\\[Per-dataset accented-speech WER",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-accent-indian-wer",
+   "title": "AssemblyAI vendor benchmark — Indian-accented English, batch WER",
+   "rationale": "English spoken with a Indian accent, from the vendor's accented-speech table (level 3). Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "accent"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Indian$",
+     "subset": "^\\[Per-dataset accented-speech WER",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-accent-french-wer",
+   "title": "AssemblyAI vendor benchmark — French-accented English, batch WER",
+   "rationale": "English spoken with a French accent, from the vendor's accented-speech table (level 3). Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "accent"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^French$",
+     "subset": "^\\[Per-dataset accented-speech WER",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-accent-spanish-wer",
+   "title": "AssemblyAI vendor benchmark — Spanish-accented English, batch WER",
+   "rationale": "English spoken with a Spanish accent, from the vendor's accented-speech table (level 3). Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "accent"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Spanish$",
+     "subset": "^\\[Per-dataset accented-speech WER",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-lang-dutch-wer",
+   "title": "AssemblyAI vendor benchmark — Dutch, batch WER",
+   "rationale": "Non-English transcription accuracy for Dutch from the vendor's per-language table (dataset not named on the page; level 3). Language auto-detect at default settings, so language-ID failures count against a system. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "multilingual"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Dutch$",
+     "subset": "^\\[Per-language error rate",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-lang-french-wer",
+   "title": "AssemblyAI vendor benchmark — French, batch WER",
+   "rationale": "Non-English transcription accuracy for French from the vendor's per-language table (dataset not named on the page; level 3). Language auto-detect at default settings, so language-ID failures count against a system. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "multilingual"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^French$",
+     "subset": "^\\[Per-language error rate",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-lang-german-wer",
+   "title": "AssemblyAI vendor benchmark — German, batch WER",
+   "rationale": "Non-English transcription accuracy for German from the vendor's per-language table (dataset not named on the page; level 3). Language auto-detect at default settings, so language-ID failures count against a system. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "multilingual"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^German$",
+     "subset": "^\\[Per-language error rate",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-lang-italian-wer",
+   "title": "AssemblyAI vendor benchmark — Italian, batch WER",
+   "rationale": "Non-English transcription accuracy for Italian from the vendor's per-language table (dataset not named on the page; level 3). Language auto-detect at default settings, so language-ID failures count against a system. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "multilingual"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Italian$",
+     "subset": "^\\[Per-language error rate",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-lang-portuguese-wer",
+   "title": "AssemblyAI vendor benchmark — Portuguese, batch WER",
+   "rationale": "Non-English transcription accuracy for Portuguese from the vendor's per-language table (dataset not named on the page; level 3). Language auto-detect at default settings, so language-ID failures count against a system. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "multilingual"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Portuguese$",
+     "subset": "^\\[Per-language error rate",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-lang-spanish-wer",
+   "title": "AssemblyAI vendor benchmark — Spanish, batch WER",
+   "rationale": "Non-English transcription accuracy for Spanish from the vendor's per-language table (dataset not named on the page; level 3). Language auto-detect at default settings, so language-ID failures count against a system. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "multilingual"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Spanish$",
+     "subset": "^\\[Per-language error rate",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-lang-hindi-wer",
+   "title": "AssemblyAI vendor benchmark — Hindi, batch WER",
+   "rationale": "Non-English transcription accuracy for Hindi from the vendor's per-language table (dataset not named on the page; level 3). Language auto-detect at default settings, so language-ID failures count against a system. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "multilingual"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Hindi$",
+     "subset": "^\\[Per-language error rate",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-lang-chinese-cer",
+   "title": "AssemblyAI vendor benchmark — Chinese, batch CER",
+   "rationale": "Non-English transcription accuracy for Chinese from the vendor's per-language table (dataset not named on the page; level 3). Language auto-detect at default settings, so language-ID failures count against a system. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "multilingual"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Chinese$",
+     "subset": "^\\[Per-language error rate",
+     "metric": "^CER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-lang-japanese-cer",
+   "title": "AssemblyAI vendor benchmark — Japanese, batch CER",
+   "rationale": "Non-English transcription accuracy for Japanese from the vendor's per-language table (dataset not named on the page; level 3). Language auto-detect at default settings, so language-ID failures count against a system. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "multilingual"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Japanese$",
+     "subset": "^\\[Per-language error rate",
+     "metric": "^CER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-cs-conversational-en-es-wer",
+   "title": "AssemblyAI vendor benchmark — conversational Spanish-English code-switching, batch WER",
+   "rationale": "Real conversational Spanish-English code-switching (level 3); the only non-synthetic code-switching set in the table, so full weight. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "code-switching"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Conversational EN-ES$",
+     "subset": "^\\[Per-dataset code-switching WER",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-cs-long-en-de-wer",
+   "title": "AssemblyAI vendor benchmark — synthetic long EN-DE code-switching, batch WER",
+   "rationale": "Synthetic code-switching files built from joined Common Voice read sentences (long variant; level 3). Down-weighted x0.4: read speech, a vendor-designed construction on which the vendor's STT-3.7 is best for every pair, and five pairs from one construction (together about as much weight as the two real-conversation code-switching groups). Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "weight_multiplier": 0.4,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "code-switching"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Long EN-DE$",
+     "subset": "^\\[Per-dataset code-switching WER",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-cs-short-clean-en-de-wer",
+   "title": "AssemblyAI vendor benchmark — synthetic short EN-DE code-switching (cleaner subset), batch WER",
+   "rationale": "Synthetic short code-switching files from joined Common Voice read sentences, 'cleaner' reference subset (level 3). Chart-only: same construction and sentence pool as the scored long variant, so scoring it would count one synthetic set twice; the plain 'Short' subset is left out because it likely overlaps this one. Chart-only: feeds no board. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Short EN-DE \\(cleaner\\)$",
+     "subset": "^\\[Per-dataset code-switching WER",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-cs-long-en-es-wer",
+   "title": "AssemblyAI vendor benchmark — synthetic long EN-ES code-switching, batch WER",
+   "rationale": "Synthetic code-switching files built from joined Common Voice read sentences (long variant; level 3). Down-weighted x0.4: read speech, a vendor-designed construction on which the vendor's STT-3.7 is best for every pair, and five pairs from one construction (together about as much weight as the two real-conversation code-switching groups). Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "weight_multiplier": 0.4,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "code-switching"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Long EN-ES$",
+     "subset": "^\\[Per-dataset code-switching WER",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-cs-short-clean-en-es-wer",
+   "title": "AssemblyAI vendor benchmark — synthetic short EN-ES code-switching (cleaner subset), batch WER",
+   "rationale": "Synthetic short code-switching files from joined Common Voice read sentences, 'cleaner' reference subset (level 3). Chart-only: same construction and sentence pool as the scored long variant, so scoring it would count one synthetic set twice; the plain 'Short' subset is left out because it likely overlaps this one. Chart-only: feeds no board. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Short EN-ES \\(cleaner\\)$",
+     "subset": "^\\[Per-dataset code-switching WER",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-cs-long-en-fr-wer",
+   "title": "AssemblyAI vendor benchmark — synthetic long EN-FR code-switching, batch WER",
+   "rationale": "Synthetic code-switching files built from joined Common Voice read sentences (long variant; level 3). Down-weighted x0.4: read speech, a vendor-designed construction on which the vendor's STT-3.7 is best for every pair, and five pairs from one construction (together about as much weight as the two real-conversation code-switching groups). Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "weight_multiplier": 0.4,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "code-switching"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Long EN-FR$",
+     "subset": "^\\[Per-dataset code-switching WER",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-cs-short-clean-en-fr-wer",
+   "title": "AssemblyAI vendor benchmark — synthetic short EN-FR code-switching (cleaner subset), batch WER",
+   "rationale": "Synthetic short code-switching files from joined Common Voice read sentences, 'cleaner' reference subset (level 3). Chart-only: same construction and sentence pool as the scored long variant, so scoring it would count one synthetic set twice; the plain 'Short' subset is left out because it likely overlaps this one. Chart-only: feeds no board. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Short EN-FR \\(cleaner\\)$",
+     "subset": "^\\[Per-dataset code-switching WER",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-cs-long-en-it-wer",
+   "title": "AssemblyAI vendor benchmark — synthetic long EN-IT code-switching, batch WER",
+   "rationale": "Synthetic code-switching files built from joined Common Voice read sentences (long variant; level 3). Down-weighted x0.4: read speech, a vendor-designed construction on which the vendor's STT-3.7 is best for every pair, and five pairs from one construction (together about as much weight as the two real-conversation code-switching groups). Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "weight_multiplier": 0.4,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "code-switching"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Long EN-IT$",
+     "subset": "^\\[Per-dataset code-switching WER",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-cs-short-clean-en-it-wer",
+   "title": "AssemblyAI vendor benchmark — synthetic short EN-IT code-switching (cleaner subset), batch WER",
+   "rationale": "Synthetic short code-switching files from joined Common Voice read sentences, 'cleaner' reference subset (level 3). Chart-only: same construction and sentence pool as the scored long variant, so scoring it would count one synthetic set twice; the plain 'Short' subset is left out because it likely overlaps this one. Chart-only: feeds no board. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Short EN-IT \\(cleaner\\)$",
+     "subset": "^\\[Per-dataset code-switching WER",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-cs-long-en-pt-wer",
+   "title": "AssemblyAI vendor benchmark — synthetic long EN-PT code-switching, batch WER",
+   "rationale": "Synthetic code-switching files built from joined Common Voice read sentences (long variant; level 3). Down-weighted x0.4: read speech, a vendor-designed construction on which the vendor's STT-3.7 is best for every pair, and five pairs from one construction (together about as much weight as the two real-conversation code-switching groups). Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "weight_multiplier": 0.4,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "code-switching"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Long EN-PT$",
+     "subset": "^\\[Per-dataset code-switching WER",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-cs-short-clean-en-pt-wer",
+   "title": "AssemblyAI vendor benchmark — synthetic short EN-PT code-switching (cleaner subset), batch WER",
+   "rationale": "Synthetic short code-switching files from joined Common Voice read sentences, 'cleaner' reference subset (level 3). Chart-only: same construction and sentence pool as the scored long variant, so scoring it would count one synthetic set twice; the plain 'Short' subset is left out because it likely overlaps this one. Chart-only: feeds no board. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Short EN-PT \\(cleaner\\)$",
+     "subset": "^\\[Per-dataset code-switching WER",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-stream-cs-miami-es-en-wer",
+   "title": "AssemblyAI vendor benchmark — Miami Spanish-English conversations (10 h, 21 recordings), streaming WER",
+   "rationale": "Spontaneous Spanish-English code-switching conversations (Bangor Miami selection, third-party references; level 3). One table on the AssemblyAI benchmarks page (S-WS01A-035, 2026-11-14): every system streaming at default settings, Whisper normaliser for all; vendor row and competitor rows of the same table.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "code-switching"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI \\((vendor|competitor run)\\)$",
+     "dataset": "^Miami Spanish-English conversation corpus",
+     "metric": "^WER$",
+     "condition": "^streaming; default settings$"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-ami-der",
+   "title": "AssemblyAI vendor benchmark — AMI, batch DER",
+   "rationale": "AMI meetings (mic not stated; meeting corpus, level 1). Same AssemblyAI-run batch diarization table (S-WS03-031 / S-WS05-028, snapshot 2026-11-14: STT-3.7 Nov 2026, others Aug-Oct 2026), production pre-recorded APIs with default diarization; vendor scoring (0.25 s collar, overlap not scored per WS03) applied identically; tier C vendor harness.",
+   "direction": "lower",
+   "relevance_level": 1,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^AMI$",
+     "subset": "^\\[Per-dataset DER",
+     "metric": "^DER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-ami-cpwer",
+   "title": "AssemblyAI vendor benchmark — AMI, batch cpWER",
+   "rationale": "AMI meetings (mic not stated; meeting corpus, level 1); cpWER (speaker-attributed WER) on the same audio as the DER group, so x0.5 to avoid counting one dataset twice. Same AssemblyAI-run batch diarization table (S-WS03-031 / S-WS05-028, snapshot 2026-11-14: STT-3.7 Nov 2026, others Aug-Oct 2026), production pre-recorded APIs with default diarization; vendor scoring (0.25 s collar, overlap not scored per WS03) applied identically; tier C vendor harness.",
+   "direction": "lower",
+   "relevance_level": 1,
+   "weight_multiplier": 0.5,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^AMI$",
+     "subset": "^\\[Per-dataset cpWER",
+     "metric": "^cpWER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-callhome-der",
+   "title": "AssemblyAI vendor benchmark — CallHome, batch DER",
+   "rationale": "CallHome telephone conversations (level 2). Same AssemblyAI-run batch diarization table (S-WS03-031 / S-WS05-028, snapshot 2026-11-14: STT-3.7 Nov 2026, others Aug-Oct 2026), production pre-recorded APIs with default diarization; vendor scoring (0.25 s collar, overlap not scored per WS03) applied identically; tier C vendor harness.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^CallHome$",
+     "subset": "^\\[Per-dataset DER",
+     "metric": "^DER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-callhome-cpwer",
+   "title": "AssemblyAI vendor benchmark — CallHome, batch cpWER",
+   "rationale": "CallHome telephone conversations (level 2); cpWER (speaker-attributed WER) on the same audio as the DER group, so x0.5 to avoid counting one dataset twice. Same AssemblyAI-run batch diarization table (S-WS03-031 / S-WS05-028, snapshot 2026-11-14: STT-3.7 Nov 2026, others Aug-Oct 2026), production pre-recorded APIs with default diarization; vendor scoring (0.25 s collar, overlap not scored per WS03) applied identically; tier C vendor harness.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "weight_multiplier": 0.5,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^CallHome$",
+     "subset": "^\\[Per-dataset cpWER",
+     "metric": "^cpWER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-dipco-der",
+   "title": "AssemblyAI vendor benchmark — DiPCo, batch DER",
+   "rationale": "DiPCo far-field dinner-party sessions (level 1). Same AssemblyAI-run batch diarization table (S-WS03-031 / S-WS05-028, snapshot 2026-11-14: STT-3.7 Nov 2026, others Aug-Oct 2026), production pre-recorded APIs with default diarization; vendor scoring (0.25 s collar, overlap not scored per WS03) applied identically; tier C vendor harness.",
+   "direction": "lower",
+   "relevance_level": 1,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^DiPCo$",
+     "subset": "^\\[Per-dataset DER",
+     "metric": "^DER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-dipco-cpwer",
+   "title": "AssemblyAI vendor benchmark — DiPCo, batch cpWER",
+   "rationale": "DiPCo far-field dinner-party sessions (level 1); cpWER (speaker-attributed WER) on the same audio as the DER group, so x0.5 to avoid counting one dataset twice. Same AssemblyAI-run batch diarization table (S-WS03-031 / S-WS05-028, snapshot 2026-11-14: STT-3.7 Nov 2026, others Aug-Oct 2026), production pre-recorded APIs with default diarization; vendor scoring (0.25 s collar, overlap not scored per WS03) applied identically; tier C vendor harness.",
+   "direction": "lower",
+   "relevance_level": 1,
+   "weight_multiplier": 0.5,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^DiPCo$",
+     "subset": "^\\[Per-dataset cpWER",
+     "metric": "^cpWER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-notsofar-der",
+   "title": "AssemblyAI vendor benchmark — NOTSOFAR, batch DER",
+   "rationale": "NOTSOFAR-1 far-field office meetings (level 1). Same AssemblyAI-run batch diarization table (S-WS03-031 / S-WS05-028, snapshot 2026-11-14: STT-3.7 Nov 2026, others Aug-Oct 2026), production pre-recorded APIs with default diarization; vendor scoring (0.25 s collar, overlap not scored per WS03) applied identically; tier C vendor harness.",
+   "direction": "lower",
+   "relevance_level": 1,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^NOTSOFAR$",
+     "subset": "^\\[Per-dataset DER",
+     "metric": "^DER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-notsofar-cpwer",
+   "title": "AssemblyAI vendor benchmark — NOTSOFAR, batch cpWER",
+   "rationale": "NOTSOFAR-1 far-field office meetings (level 1); cpWER (speaker-attributed WER) on the same audio as the DER group, so x0.5 to avoid counting one dataset twice. Same AssemblyAI-run batch diarization table (S-WS03-031 / S-WS05-028, snapshot 2026-11-14: STT-3.7 Nov 2026, others Aug-Oct 2026), production pre-recorded APIs with default diarization; vendor scoring (0.25 s collar, overlap not scored per WS03) applied identically; tier C vendor harness.",
+   "direction": "lower",
+   "relevance_level": 1,
+   "weight_multiplier": 0.5,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^NOTSOFAR$",
+     "subset": "^\\[Per-dataset cpWER",
+     "metric": "^cpWER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-msdwild-der",
+   "title": "AssemblyAI vendor benchmark — MSDWild, batch DER",
+   "rationale": "MSDWild in-the-wild multi-speaker conversation videos: a stress condition, not meeting audio, so level 3 (review B 2026-12-13: was 2; aligned with every other MSDWild group - diar-openbench-msdwild-der/-spkcount, diar-pyannote-self-msdwild-der, diar-but-self-msdwild-der - so one dataset carries one relevance weight whichever evaluator published it). Same AssemblyAI-run batch diarization table (S-WS03-031 / S-WS05-028, snapshot 2026-11-14: STT-3.7 Nov 2026, others Aug-Oct 2026), production pre-recorded APIs with default diarization; vendor scoring (0.25 s collar, overlap not scored per WS03) applied identically; tier C vendor harness.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^MSDWild$",
+     "subset": "^\\[Per-dataset DER",
+     "metric": "^DER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-voxconverse-der",
+   "title": "AssemblyAI vendor benchmark — VoxConverse, batch DER",
+   "rationale": "VoxConverse broadcast / debate videos: spontaneous multi-party talk (up to 21 speakers) in the broadcast domain, used as a many-speaker diarization stress condition, so level 3 (review B 2026-12-13: was 4; aligned with diar-openbench-voxconverse-der/-spkcount, diar-pyannote-self-voxconverse-der and diar-but-self-voxconverse-der so one dataset carries one relevance weight across evaluators). Same AssemblyAI-run batch diarization table (S-WS03-031 / S-WS05-028, snapshot 2026-11-14: STT-3.7 Nov 2026, others Aug-Oct 2026), production pre-recorded APIs with default diarization; vendor scoring (0.25 s collar, overlap not scored per WS03) applied identically; tier C vendor harness.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^VoxConverse$",
+     "subset": "^\\[Per-dataset DER",
+     "metric": "^DER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-stream-ami-der",
+   "title": "AssemblyAI vendor benchmark — AMI, streaming DER",
+   "rationale": "AMI meetings, 24 sessions (mic not stated; level 1). Same AssemblyAI real-time diarization table (S-WS05-028, Table 25/19), every system on its public streaming API at default settings, same files and one shared normaliser; per-system run dates differ (2026-08-19..10-24) but the protocol is identical; tier C vendor harness. Deepgram's 'Nova-3 Multi' rows are excluded so every system is at its default configuration.",
+   "direction": "lower",
+   "relevance_level": 1,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-stream"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI \\(vendor-run, competitor\\)$",
+     "dataset": "^AMI$",
+     "subset": "^24 meetings",
+     "metric": "^DER$",
+     "condition": "^STREAMING;"
+    }
+   ],
+   "exclude": [
+    {
+     "model_revision": "Nova-3 Multi"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-stream-ami-cpwer",
+   "title": "AssemblyAI vendor benchmark — AMI, streaming cpWER",
+   "rationale": "AMI meetings, 24 sessions (mic not stated; level 1); cpWER on the same audio as the DER group, so x0.5. Same AssemblyAI real-time diarization table (S-WS05-028, Table 25/19), every system on its public streaming API at default settings, same files and one shared normaliser; per-system run dates differ (2026-08-19..10-24) but the protocol is identical; tier C vendor harness. Deepgram's 'Nova-3 Multi' rows are excluded so every system is at its default configuration.",
+   "direction": "lower",
+   "relevance_level": 1,
+   "weight_multiplier": 0.5,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-stream"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI \\(vendor-run, competitor\\)$",
+     "dataset": "^AMI$",
+     "subset": "^24 meetings",
+     "metric": "^cpWER$",
+     "condition": "^STREAMING;"
+    }
+   ],
+   "exclude": [
+    {
+     "model_revision": "Nova-3 Multi"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-stream-callhome-der",
+   "title": "AssemblyAI vendor benchmark — CALLHOME, streaming DER",
+   "rationale": "CALLHOME telephone conversations, 40 calls (level 2). Same AssemblyAI real-time diarization table (S-WS05-028, Table 25/19), every system on its public streaming API at default settings, same files and one shared normaliser; per-system run dates differ (2026-08-19..10-24) but the protocol is identical; tier C vendor harness. Deepgram's 'Nova-3 Multi' rows are excluded so every system is at its default configuration.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-stream"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI \\(vendor-run, competitor\\)$",
+     "dataset": "^CALLHOME$",
+     "subset": "^40 calls$",
+     "metric": "^DER$",
+     "condition": "^STREAMING;"
+    }
+   ],
+   "exclude": [
+    {
+     "model_revision": "Nova-3 Multi"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-stream-callhome-cpwer",
+   "title": "AssemblyAI vendor benchmark — CALLHOME, streaming cpWER",
+   "rationale": "CALLHOME telephone conversations, 40 calls (level 2); cpWER on the same audio as the DER group, so x0.5. Same AssemblyAI real-time diarization table (S-WS05-028, Table 25/19), every system on its public streaming API at default settings, same files and one shared normaliser; per-system run dates differ (2026-08-19..10-24) but the protocol is identical; tier C vendor harness. Deepgram's 'Nova-3 Multi' rows are excluded so every system is at its default configuration.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "weight_multiplier": 0.5,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-stream"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI \\(vendor-run, competitor\\)$",
+     "dataset": "^CALLHOME$",
+     "subset": "^40 calls$",
+     "metric": "^cpWER$",
+     "condition": "^STREAMING;"
+    }
+   ],
+   "exclude": [
+    {
+     "model_revision": "Nova-3 Multi"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-stream-dipco-der",
+   "title": "AssemblyAI vendor benchmark — DiPCo, streaming DER",
+   "rationale": "DiPCo far-field dinner-party sessions, 10 sessions (level 1). Same AssemblyAI real-time diarization table (S-WS05-028, Table 25/19), every system on its public streaming API at default settings, same files and one shared normaliser; per-system run dates differ (2026-08-19..10-24) but the protocol is identical; tier C vendor harness. Deepgram's 'Nova-3 Multi' rows are excluded so every system is at its default configuration.",
+   "direction": "lower",
+   "relevance_level": 1,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-stream"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI \\(vendor-run, competitor\\)$",
+     "dataset": "^DiPCo$",
+     "subset": "^10 sessions far-field$",
+     "metric": "^DER$",
+     "condition": "^STREAMING;"
+    }
+   ],
+   "exclude": [
+    {
+     "model_revision": "Nova-3 Multi"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-stream-dipco-cpwer",
+   "title": "AssemblyAI vendor benchmark — DiPCo, streaming cpWER",
+   "rationale": "DiPCo far-field dinner-party sessions, 10 sessions (level 1); cpWER on the same audio as the DER group, so x0.5. Same AssemblyAI real-time diarization table (S-WS05-028, Table 25/19), every system on its public streaming API at default settings, same files and one shared normaliser; per-system run dates differ (2026-08-19..10-24) but the protocol is identical; tier C vendor harness. Deepgram's 'Nova-3 Multi' rows are excluded so every system is at its default configuration.",
+   "direction": "lower",
+   "relevance_level": 1,
+   "weight_multiplier": 0.5,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-stream"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI \\(vendor-run, competitor\\)$",
+     "dataset": "^DiPCo$",
+     "subset": "^10 sessions far-field$",
+     "metric": "^cpWER$",
+     "condition": "^STREAMING;"
+    }
+   ],
+   "exclude": [
+    {
+     "model_revision": "Nova-3 Multi"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-stream-notsofar-der",
+   "title": "AssemblyAI vendor benchmark — NOTSOFAR-1, streaming DER",
+   "rationale": "NOTSOFAR-1 single-distant-mic meetings, 129 files (level 1). Same AssemblyAI real-time diarization table (S-WS05-028, Table 25/19), every system on its public streaming API at default settings, same files and one shared normaliser; per-system run dates differ (2026-08-19..10-24) but the protocol is identical; tier C vendor harness. Deepgram's 'Nova-3 Multi' rows are excluded so every system is at its default configuration.",
+   "direction": "lower",
+   "relevance_level": 1,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-stream"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI \\(vendor-run, competitor\\)$",
+     "dataset": "^NOTSOFAR-1$",
+     "subset": "^129 meetings single distant mic$",
+     "metric": "^DER$",
+     "condition": "^STREAMING;"
+    }
+   ],
+   "exclude": [
+    {
+     "model_revision": "Nova-3 Multi"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-stream-notsofar-cpwer",
+   "title": "AssemblyAI vendor benchmark — NOTSOFAR-1, streaming cpWER",
+   "rationale": "NOTSOFAR-1 single-distant-mic meetings, 129 files (level 1); cpWER on the same audio as the DER group, so x0.5. Same AssemblyAI real-time diarization table (S-WS05-028, Table 25/19), every system on its public streaming API at default settings, same files and one shared normaliser; per-system run dates differ (2026-08-19..10-24) but the protocol is identical; tier C vendor harness. Deepgram's 'Nova-3 Multi' rows are excluded so every system is at its default configuration.",
+   "direction": "lower",
+   "relevance_level": 1,
+   "weight_multiplier": 0.5,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-stream"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI \\(vendor-run, competitor\\)$",
+     "dataset": "^NOTSOFAR-1$",
+     "subset": "^129 meetings single distant mic$",
+     "metric": "^cpWER$",
+     "condition": "^STREAMING;"
+    }
+   ],
+   "exclude": [
+    {
+     "model_revision": "Nova-3 Multi"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-webinars-verbatim-wer",
+   "title": "AssemblyAI vendor benchmark — Webinars, verbatim reference, batch WER",
+   "rationale": "Same set as the scored clean-reference Webinars group, verbatim references; kept for charts so the audio is not counted twice. Chart-only: feeds no board. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Webinars$",
+     "subset": "^\\[Per-dataset WER, verbatim-reference datasets",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-broadcast-news-verbatim-wer",
+   "title": "AssemblyAI vendor benchmark — Broadcast News, verbatim reference, batch WER",
+   "rationale": "Same set as the scored clean-reference Broadcast News group, verbatim references. Chart-only: feeds no board. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 4,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Broadcast News$",
+     "subset": "^\\[Per-dataset WER, verbatim-reference datasets",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-general-audio-verbatim-wer",
+   "title": "AssemblyAI vendor benchmark — General Audio, verbatim reference, batch WER",
+   "rationale": "Same set as the scored clean-reference General Audio group, verbatim references. Chart-only: feeds no board. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^General Audio$",
+     "subset": "^\\[Per-dataset WER, verbatim-reference datasets",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-noisy-speech-verbatim-wer",
+   "title": "AssemblyAI vendor benchmark — Noisy Speech, verbatim reference, batch WER",
+   "rationale": "Same set as the scored clean-reference Noisy Speech group, verbatim references. Chart-only: feeds no board. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Noisy Speech$",
+     "subset": "^\\[Per-dataset WER, verbatim-reference datasets",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-verbatim-disfluent-wer",
+   "title": "AssemblyAI vendor benchmark — Verbatim Disfluent Speech, batch WER",
+   "rationale": "Rewards keeping disfluencies verbatim, which a notes product does not need. Chart-only: feeds no board. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Verbatim Disfluent Speech$",
+     "subset": "^\\[Per-dataset WER, verbatim-reference datasets",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-alphanumeric-codes-wer",
+   "title": "AssemblyAI vendor benchmark — Alphanumeric Codes, batch WER",
+   "rationale": "Dictated codes / IDs (voice-agent style probe, not meeting speech). Chart-only: feeds no board. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Alphanumeric Codes$",
+     "subset": "^\\[Per-dataset WER, verbatim-reference datasets",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-spoken-email-wer",
+   "title": "AssemblyAI vendor benchmark — Spoken Email Addresses, batch WER",
+   "rationale": "Dictated email addresses (formatting probe). Chart-only: feeds no board. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Spoken Email Addresses$",
+     "subset": "^\\[Per-dataset WER, verbatim-reference datasets",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-spoken-numbers-clean-wer",
+   "title": "AssemblyAI vendor benchmark — Spoken Numbers, clean reference, batch WER",
+   "rationale": "Dictated numbers (formatting probe); the conversational numbers set is scored instead. Chart-only: feeds no board. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Spoken Numbers$",
+     "subset": "^\\[Per-dataset WER, clean-reference datasets",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-medical-dialogue-clean-wer",
+   "title": "AssemblyAI vendor benchmark — Medical Dialogue (Specialist), clean reference, batch WER",
+   "rationale": "Specialist medical dialogue with near-floor WERs (0.8-4.5%), where the ratio transform would amplify sub-point differences; two other medical consultation sets are scored. Chart-only: feeds no board. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Medical Dialogue \\(Specialist\\)$",
+     "subset": "^\\[Per-dataset WER, clean-reference datasets",
+     "metric": "^WER$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-entity-credit-card-numbers",
+   "title": "AssemblyAI vendor benchmark — missed-entity rate, Credit card numbers (batch)",
+   "rationale": "Missed-entity rate for credit card numbers; formatting-sensitive or generic-vocabulary entity type (spread partly reflects output-format conventions), so not scored. Chart-only: feeds no board. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Credit card numbers$",
+     "subset": "^\\[Missed-entity error rate by entity type",
+     "metric": "^missed_entity_rate$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-entity-dates-times",
+   "title": "AssemblyAI vendor benchmark — missed-entity rate, Dates & times (batch)",
+   "rationale": "Missed-entity rate for dates & times; formatting-sensitive or generic-vocabulary entity type (spread partly reflects output-format conventions), so not scored. Chart-only: feeds no board. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Dates & times$",
+     "subset": "^\\[Missed-entity error rate by entity type",
+     "metric": "^missed_entity_rate$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-entity-email-addresses",
+   "title": "AssemblyAI vendor benchmark — missed-entity rate, Email addresses (batch)",
+   "rationale": "Missed-entity rate for email addresses; formatting-sensitive or generic-vocabulary entity type (spread partly reflects output-format conventions), so not scored. Chart-only: feeds no board. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Email addresses$",
+     "subset": "^\\[Missed-entity error rate by entity type",
+     "metric": "^missed_entity_rate$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-entity-monetary-amounts",
+   "title": "AssemblyAI vendor benchmark — missed-entity rate, Monetary amounts (batch)",
+   "rationale": "Missed-entity rate for monetary amounts; formatting-sensitive or generic-vocabulary entity type (spread partly reflects output-format conventions), so not scored. Chart-only: feeds no board. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Monetary amounts$",
+     "subset": "^\\[Missed-entity error rate by entity type",
+     "metric": "^missed_entity_rate$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-entity-phone-numbers",
+   "title": "AssemblyAI vendor benchmark — missed-entity rate, Phone numbers (batch)",
+   "rationale": "Missed-entity rate for phone numbers; formatting-sensitive or generic-vocabulary entity type (spread partly reflects output-format conventions), so not scored. Chart-only: feeds no board. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Phone numbers$",
+     "subset": "^\\[Missed-entity error rate by entity type",
+     "metric": "^missed_entity_rate$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-entity-urls",
+   "title": "AssemblyAI vendor benchmark — missed-entity rate, URLs (batch)",
+   "rationale": "Missed-entity rate for urls; formatting-sensitive or generic-vocabulary entity type (spread partly reflects output-format conventions), so not scored. Chart-only: feeds no board. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^URLs$",
+     "subset": "^\\[Missed-entity error rate by entity type",
+     "metric": "^missed_entity_rate$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  },
+  {
+   "group_id": "assemblyai-batch-entity-occupations",
+   "title": "AssemblyAI vendor benchmark — missed-entity rate, Occupations (batch)",
+   "rationale": "Missed-entity rate for occupations; formatting-sensitive or generic-vocabulary entity type (spread partly reflects output-format conventions), so not scored. Chart-only: feeds no board. Same AssemblyAI-run batch table (S-WS03-031, snapshot 2026-11-14: STT-3.7 run Nov 2026, the other systems Aug-Oct 2026), production pre-recorded APIs at default settings with language auto-detect, one Whisper normaliser for all systems; tier C vendor harness, never mixed with other evaluators.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^AssemblyAI Research \\(vendor self-benchmark\\)$",
+     "dataset": "^Occupations$",
+     "subset": "^\\[Missed-entity error rate by entity type",
+     "metric": "^missed_entity_rate$",
+     "condition": "^vendor-run batch API, default settings"
+    }
+   ]
+  }
+ ]
+}

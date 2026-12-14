@@ -1,0 +1,476 @@
+{
+ "abr-ai/niagara-19m-batch.en": {
+  "openness": "open-weight"
+ },
+ "abr-ai/niagara-38m-batch.en": {
+  "openness": "open-weight"
+ },
+ "abr-ai/niagara-84m-batch.en": {
+  "openness": "open-weight"
+ },
+ "abr-ai/niagara-9m-batch.en": {
+  "openness": "open-weight"
+ },
+ "ai-sage/gigaam-multilingual-v2": {
+  "openness": "open-source"
+ },
+ "ai-sage/gigaam-v4": {
+  "openness": "open-source"
+ },
+ "alphacephei/vosk-model-en-us": {
+  "openness": "open-source"
+ },
+ "alphacephei/vosk-model-small-en-us-0.15": {
+  "openness": "open-source"
+ },
+ "banafo/kroko-asr": {
+  "openness": "open-weight"
+ },
+ "bosonai/higgs-audio-v3-8b-stt": {
+  "openness": "open-source"
+ },
+ "bosonai/higgs-audio-v3-8b-stt-v2": {
+  "openness": "open-source"
+ },
+ "but-fit/diarizen-wavlm-base-s80-md": {
+  "openness": "open-weight"
+ },
+ "but-fit/diarizen-wavlm-large-s80-md": {
+  "openness": "open-weight"
+ },
+ "but-fit/diarizen-wavlm-large-s80-md-v2": {
+  "openness": "open-weight"
+ },
+ "but-fit/dicow_v3_3_large": {
+  "openness": "open-weight"
+ },
+ "but/chime9-mcorec-system": {
+  "openness": "open-weight"
+ },
+ "cactus-compute/whistle": {
+  "openness": "open-source"
+ },
+ "chime8/nemo-dasr-baseline": {
+  "openness": "open-weight"
+ },
+ "coherelabs/cohere-transcribe-03-2026": {
+  "openness": "open-source"
+ },
+ "coherelabs/cohere-transcribe-2.0": {
+  "openness": "open-source"
+ },
+ "coherelabs/cohere-transcribe-2.0-nano": {
+  "openness": "open-source"
+ },
+ "dataoceanai/dolphin-small": {
+  "openness": "open-source"
+ },
+ "diarizers-community/diarizationlm-gemma-4-e4b-v2": {
+  "openness": "open-source"
+ },
+ "distil-whisper/distil-large-v2": {
+  "openness": "open-source"
+ },
+ "distil-whisper/distil-large-v3.5": {
+  "openness": "open-source"
+ },
+ "distil-whisper/distil-small.en": {
+  "openness": "open-source"
+ },
+ "edge0/ark-asr-0.6b": {
+  "openness": "open-source"
+ },
+ "edge0/ark-asr-3b": {
+  "openness": "open-weight"
+ },
+ "edge0/audio8-asr-0.1b": {
+  "openness": "open-weight"
+ },
+ "espnet/owsm_ctc_v3.1_1b": {
+  "openness": "open-weight"
+ },
+ "espnet/owsm_ctc_v4_1b": {
+  "openness": "open-weight"
+ },
+ "facebook/data2vec-audio-base-960h": {
+  "openness": "open-source"
+ },
+ "facebook/data2vec-audio-large-960h": {
+  "openness": "open-source"
+ },
+ "facebook/hubert-large-ls960-ft": {
+  "openness": "open-source"
+ },
+ "facebook/hubert-xlarge-ls960-ft": {
+  "openness": "open-source"
+ },
+ "facebook/mms-1b-all": {
+  "openness": "open-weight"
+ },
+ "facebook/mms-1b-fl102": {
+  "openness": "open-weight"
+ },
+ "facebook/seamless-m4t-v2-large": {
+  "openness": "open-weight"
+ },
+ "facebook/wav2vec2-base-960h": {
+  "openness": "open-source"
+ },
+ "facebook/wav2vec2-conformer-rel-pos-large-960h-ft": {
+  "openness": "open-source"
+ },
+ "facebook/wav2vec2-conformer-rope-large-960h-ft": {
+  "openness": "open-source"
+ },
+ "facebook/wav2vec2-large": {
+  "openness": "open-source"
+ },
+ "facebook/wav2vec2-large-960h": {
+  "openness": "open-source"
+ },
+ "facebook/wav2vec2-large-960h-lv60-self": {
+  "openness": "open-source"
+ },
+ "facebook/wav2vec2-large-robust-ft-libri-960h": {
+  "openness": "open-source"
+ },
+ "fermionresearch/phonon-2": {
+  "openness": "open-weight"
+ },
+ "fireredteam/fireredasr2-aed": {
+  "openness": "open-source"
+ },
+ "fluidinference/ls-eend-coreml": {
+  "openness": "open-source"
+ },
+ "funasr/paraformer-zh": {
+  "openness": "open-weight"
+ },
+ "funaudiollm/fun-asr-nano-2512": {
+  "openness": "open-source"
+ },
+ "funaudiollm/sensevoicesmall": {
+  "openness": "open-weight"
+ },
+ "google/diarizationlm-8b-fisher-v2": {
+  "openness": "open-weight"
+ },
+ "google/gemma-3n": {
+  "openness": "open-weight"
+ },
+ "google/gemma-4-e4b-it": {
+  "openness": "open-source"
+ },
+ "hf-audio/omniasr-ctc-300m-v2": {
+  "openness": "open-source"
+ },
+ "hf-audio/omniasr-ctc-7b-v2": {
+  "openness": "open-source"
+ },
+ "hf-audio/omniasr-llm-7b-v2": {
+  "openness": "open-source"
+ },
+ "ibm-granite/granite-4.0-1b-speech": {
+  "openness": "open-source"
+ },
+ "ibm-granite/granite-speech-3.3-2b": {
+  "openness": "open-source"
+ },
+ "ibm-granite/granite-speech-3.3-8b": {
+  "openness": "open-source"
+ },
+ "ibm-granite/granite-speech-4.1-2b": {
+  "openness": "open-source"
+ },
+ "ibm-granite/granite-speech-5.0-2b": {
+  "openness": "open-source"
+ },
+ "ibm-granite/granite-speech-5.0-470m-turboctc": {
+  "openness": "open-source"
+ },
+ "iic/speech_paraformer_asr_nat-zh-cn-16k-common-vocab8358-tensorflow1": {
+  "openness": "open-weight"
+ },
+ "ishiki-labs/ishiki-asr-1.0": {
+  "openness": "open-weight"
+ },
+ "juanmc2005/diart": {
+  "openness": "open-source"
+ },
+ "k2-fsa/sherpa-onnx-speaker-diarization": {
+  "openness": "open-source"
+ },
+ "kotoba-tech/kotoba-whisper-v2.2": {
+  "openness": "open-source"
+ },
+ "kyutai/stt-1b-en_fr": {
+  "openness": "open-weight"
+ },
+ "kyutai/stt-2.6b-en": {
+  "openness": "open-weight"
+ },
+ "libricss/hybrid-asr-baseline-2020": {
+  "openness": "open-weight"
+ },
+ "liquidai/lfm3-audio-2b": {
+  "openness": "open-weight"
+ },
+ "liquidai/lfm3-omni-2b": {
+  "openness": "open-weight"
+ },
+ "m-bain/whisperx": {
+  "openness": "open-weight"
+ },
+ "meta/omniasr_llm_7b": {
+  "openness": "open-source"
+ },
+ "microsoft/notsofar1-baseline": {
+  "openness": "open-weight"
+ },
+ "microsoft/phi-4-multimodal-instruct": {
+  "openness": "open-source"
+ },
+ "microsoft/vibevoice-asr": {
+  "openness": "open-source"
+ },
+ "microsoft/vibevoice-asr-bitnet": {
+  "openness": "open-source"
+ },
+ "microsoft/vibevoice-asr-streaming-7b": {
+  "openness": "open-source"
+ },
+ "mistralai/voxtral-mini-3b-2507": {
+  "openness": "open-source"
+ },
+ "mistralai/voxtral-mini-4b-realtime-2602": {
+  "openness": "open-weight"
+ },
+ "mistralai/voxtral-small-24b-2507": {
+  "openness": "open-source"
+ },
+ "modelscope/3d-speaker-diarization": {
+  "openness": "open-weight"
+ },
+ "moondream/parakeet-redux": {
+  "openness": "open-weight"
+ },
+ "moondream/parakeet-ultra": {
+  "openness": "open-weight"
+ },
+ "moonshine-ai/moonshine-base": {
+  "openness": "open-source"
+ },
+ "moonshine-ai/moonshine-streaming-medium": {
+  "openness": "open-source"
+ },
+ "moonshine-ai/moonshine-streaming-small": {
+  "openness": "open-source"
+ },
+ "moonshine-ai/moonshine-streaming-tiny": {
+  "openness": "open-source"
+ },
+ "moonshine-ai/moonshine-tiny": {
+  "openness": "open-source"
+ },
+ "moonshotai/kimi-audio-7b": {
+  "openness": "open-weight"
+ },
+ "moonshotai/kimi-audio-7b-instruct": {
+  "openness": "open-weight"
+ },
+ "musci-research/musci-asr-qwen-1019-hf": {
+  "openness": "open-source"
+ },
+ "narcotic-sh/senko": {
+  "openness": "open-weight"
+ },
+ "nvidia/audio-flamingo-3": {
+  "openness": "open-weight"
+ },
+ "nvidia/canary-180m-flash": {
+  "openness": "open-weight"
+ },
+ "nvidia/canary-1b-flash": {
+  "openness": "open-weight"
+ },
+ "nvidia/canary-1b-v2": {
+  "openness": "open-weight"
+ },
+ "nvidia/canary-qwen-2.5b": {
+  "openness": "open-weight"
+ },
+ "nvidia/diar_sortformer_4spk-v1": {
+  "openness": "open-weight"
+ },
+ "nvidia/diar_streaming_sortformer_4spk-v2": {
+  "openness": "open-weight"
+ },
+ "nvidia/diar_streaming_sortformer_4spk-v2.1": {
+  "openness": "open-weight"
+ },
+ "nvidia/multitalker-parakeet-streaming-0.6b-v1": {
+  "openness": "open-weight"
+ },
+ "nvidia/nemotron-3-diarization": {
+  "openness": "open-weight"
+ },
+ "nvidia/nemotron-3.5-asr-streaming-0.6b": {
+  "openness": "open-weight"
+ },
+ "nvidia/nemotron-speech-streaming-en-0.6b": {
+  "openness": "open-weight"
+ },
+ "nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b": {
+  "openness": "open-weight"
+ },
+ "nvidia/parakeet-ctc-0.6b": {
+  "openness": "open-weight"
+ },
+ "nvidia/parakeet-ctc-1.1b": {
+  "openness": "open-weight"
+ },
+ "nvidia/parakeet-ctc-1.1b-asr": {
+  "openness": "open-weight"
+ },
+ "nvidia/parakeet-rnnt-0.6b": {
+  "openness": "open-weight"
+ },
+ "nvidia/parakeet-tdt-0.6b-v2": {
+  "openness": "open-weight"
+ },
+ "nvidia/parakeet-tdt-0.6b-v3": {
+  "openness": "open-weight"
+ },
+ "nvidia/parakeet-tdt-1.1b": {
+  "openness": "open-weight"
+ },
+ "nvidia/parakeet-tdt_ctc-110m": {
+  "openness": "open-weight"
+ },
+ "nvidia/parakeet-unified-en-0.6b": {
+  "openness": "open-weight"
+ },
+ "nvidia/parakeet_realtime_eou_120m-v1": {
+  "openness": "open-weight"
+ },
+ "nvidia/stt_en_conformer_ctc_large": {
+  "openness": "open-weight"
+ },
+ "nvidia/stt_en_conformer_ctc_small": {
+  "openness": "open-weight"
+ },
+ "nvidia/stt_en_fastconformer_ctc_large": {
+  "openness": "open-weight"
+ },
+ "nvidia/stt_en_fastconformer_transducer_large": {
+  "openness": "open-weight"
+ },
+ "nyralabs/crisperwhisper": {
+  "openness": "open-weight"
+ },
+ "openai/whisper-base": {
+  "openness": "open-source"
+ },
+ "openai/whisper-base.en": {
+  "openness": "open-source"
+ },
+ "openai/whisper-large": {
+  "openness": "open-source"
+ },
+ "openai/whisper-large-v2": {
+  "openness": "open-source"
+ },
+ "openai/whisper-large-v3": {
+  "openness": "open-source"
+ },
+ "openai/whisper-large-v3-turbo": {
+  "openness": "open-source"
+ },
+ "openai/whisper-medium": {
+  "openness": "open-source"
+ },
+ "openai/whisper-medium.en": {
+  "openness": "open-source"
+ },
+ "openai/whisper-small": {
+  "openness": "open-source"
+ },
+ "openai/whisper-small.en": {
+  "openness": "open-source"
+ },
+ "openai/whisper-tiny": {
+  "openness": "open-source"
+ },
+ "openmoss-team/moss-transcribe-diarize": {
+  "openness": "open-source"
+ },
+ "openmoss-team/moss-transcribe-preview-2b": {
+  "openness": "open-source"
+ },
+ "pfluo/k2fsa-zipformer-chinese-english-mixed": {
+  "openness": "open-source"
+ },
+ "pyannote/speaker-diarization": {
+  "openness": "open-source"
+ },
+ "pyannote/speaker-diarization-3.1": {
+  "openness": "open-weight"
+ },
+ "pyannote/speaker-diarization-community-1": {
+  "openness": "open-weight"
+ },
+ "qwen/qwen2-audio-7b": {
+  "openness": "open-source"
+ },
+ "qwen/qwen2.5-omni-7b": {
+  "openness": "open-source"
+ },
+ "qwen/qwen3-asr-0.6b": {
+  "openness": "open-source"
+ },
+ "qwen/qwen3-asr-1.7b": {
+  "openness": "open-source"
+ },
+ "qwen/qwen3-omni-30b-a3b": {
+  "openness": "open-source"
+ },
+ "reazon-research/reazonspeech-k2-v2": {
+  "openness": "open-source"
+ },
+ "reson8/rumble-2-flash": {
+  "openness": "open-source"
+ },
+ "revai/reverb-diarization-v2": {
+  "openness": "open-weight"
+ },
+ "soundsgoodai/zipformer-cr-ctc-transducer-xl-290m": {
+  "openness": "open-weight"
+ },
+ "soundsgoodai/zipformer-transducer-xl-290m": {
+  "openness": "open-weight"
+ },
+ "speechbrain/asr-conformer-loquacious": {
+  "openness": "open-source"
+ },
+ "speechbrain/asr-wav2vec2-librispeech": {
+  "openness": "open-source"
+ },
+ "speechbrain/ecapa-sc-ami": {
+  "openness": "open-source"
+ },
+ "thestageai/thewhisper-large-v3-turbo": {
+  "openness": "open-weight"
+ },
+ "trelis/streaming-transcription-1": {
+  "openness": "open-weight"
+ },
+ "voxnexusai/voxnexus-asr-en-24m-v1": {
+  "openness": "open-weight"
+ },
+ "voxnexusai/voxnexus-asr-zh-28m-v1": {
+  "openness": "open-weight"
+ },
+ "zai-org/glm-asr-nano-2512": {
+  "openness": "open-source"
+ }
+}

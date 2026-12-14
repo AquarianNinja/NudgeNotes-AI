@@ -1,0 +1,464 @@
+board,criterion,model_id,score,tier,source,s,weight,value,best,evidence,condition_or_note
+cloud-batch,accuracy,alibaba/qwen3.5-omni-flash,2.0327,B,aa-agenttalk-wer-batch,0.6639,0.68,22.081,1.466,B-WS03-520,non-streaming batch API via Alibaba Cloud; chunking=30-sec; display='Qwen3.5 Omni Flash'
+cloud-batch,accuracy,alibaba/qwen3.5-omni-flash,2.0327,B,aa-earnings22-wer-batch,3.095,0.68,5.803,1.796,B-WS03-522,non-streaming batch API via Alibaba Cloud; chunking=30-sec; display='Qwen3.5 Omni Flash'
+cloud-batch,accuracy,alibaba/qwen3.5-omni-flash,2.0327,B,aa-voxpopuli-wer-batch,2.8499,0.255,4.123,1.175,B-WS03-521,non-streaming batch API via Alibaba Cloud; chunking=30-sec; display='Qwen3.5 Omni Flash'
+cloud-batch,accuracy,amazon/nova-2-pro,3.1174,B,aa-agenttalk-wer-batch,3.6549,0.68,4.011,1.466,B-WS03-416,non-streaming batch API via Amazon Bedrock; chunking=9-min; display='Nova 2 Pro'
+cloud-batch,accuracy,amazon/nova-2-pro,3.1174,B,aa-earnings22-wer-batch,2.9104,0.68,6.171,1.796,B-WS03-418,non-streaming batch API via Amazon Bedrock; chunking=9-min; display='Nova 2 Pro'
+cloud-batch,accuracy,amazon/nova-2-pro,3.1174,B,aa-voxpopuli-wer-batch,2.236,0.255,5.255,1.175,B-WS03-417,non-streaming batch API via Amazon Bedrock; chunking=9-min; display='Nova 2 Pro'
+cloud-batch,accuracy,amazon/transcribe,6.391,C,aa-agenttalk-wer-batch,4.824,0.68,3.039,1.466,B-WS03-310,non-streaming batch API via Amazon Bedrock; chunking=none/unspecified; display='Amazon Transcribe'
+cloud-batch,accuracy,amazon/transcribe,6.391,C,aa-earnings22-wer-batch,2.9755,0.68,6.036,1.796,B-WS03-312,non-streaming batch API via Amazon Bedrock; chunking=none/unspecified; display='Amazon Transcribe'
+cloud-batch,accuracy,amazon/transcribe,6.391,C,aa-voxpopuli-wer-batch,2.7018,0.255,4.349,1.175,B-WS03-311,non-streaming batch API via Amazon Bedrock; chunking=none/unspecified; display='Amazon Transcribe'
+cloud-batch,accuracy,amazon/transcribe,6.391,C,assemblyai-batch-ami-ihm-wer,8.2,0.48,10.0,8.2,B-WS03-4038,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,amazon/transcribe,6.391,C,assemblyai-batch-earnings21-wer,8.6667,0.48,7.5,6.5,B-WS03-4041,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,amazon/transcribe,6.391,C,assemblyai-batch-earnings22-wer,5.3125,0.48,9.6,5.1,B-WS03-4042,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,amazon/transcribe,6.391,C,assemblyai-batch-webinars-clean-wer,5.9596,0.48,9.9,5.9,B-WS03-3927,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,amazon/transcribe,6.391,C,assemblyai-batch-primock57-wer,10.0,0.24,7.9,7.9,B-WS03-4044,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,amazon/transcribe,6.391,C,assemblyai-batch-respiratory-consult-wer,9.8592,0.24,7.1,7.0,B-WS03-4051,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,amazon/transcribe,6.391,C,assemblyai-batch-numbers-conversation-wer,6.3077,0.24,6.5,4.1,B-WS03-4050,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,amazon/transcribe,6.391,C,assemblyai-batch-commonvoice-clean-wer,6.8421,0.36,5.7,3.9,B-WS03-3918,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,amazon/transcribe,6.391,C,assemblyai-batch-general-audio-clean-wer,7.6852,0.36,10.8,8.3,B-WS03-3923,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,amazon/transcribe,6.391,C,assemblyai-batch-librispeech-clean-wer,7.6471,0.18,1.7,1.3,B-WS03-3919,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,amazon/transcribe,6.391,C,assemblyai-batch-librispeech-other-wer,7.2727,0.18,3.3,2.4,B-WS03-3920,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,amazon/transcribe,6.391,C,assemblyai-batch-broadcast-news-clean-wer,8.1132,0.18,5.3,4.3,B-WS03-3922,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,amazon/transcribe,6.391,C,assemblyai-batch-meanwhile-wer,5.8,0.18,5.0,2.9,B-WS03-3921,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,amazon/transcribe,6.391,C,assemblyai-batch-entity-names,6.8072,0.18,16.6,11.3,B-WS03-4360,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,amazon/transcribe,6.391,C,assemblyai-batch-entity-organizations,5.4545,0.18,23.1,12.6,B-WS03-4361,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,amazon/transcribe,6.391,C,assemblyai-batch-entity-locations,8.4416,0.18,7.7,6.5,B-WS03-4362,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,amazon/transcribe,6.391,C,assemblyai-batch-entity-medical-terms,5.9589,0.18,14.6,8.7,B-WS03-4364,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,assemblyai/assemblyai-stt-3-7,8.1477,C,aa-agenttalk-wer-batch,8.7679,0.68,1.672,1.466,B-WS03-086,non-streaming batch API via AssemblyAI; chunking=none; display='AssemblyAI-STT-3.7'
+cloud-batch,accuracy,assemblyai/assemblyai-stt-3-7,8.1477,C,aa-earnings22-wer-batch,3.4779,0.68,5.164,1.796,B-WS03-088,non-streaming batch API via AssemblyAI; chunking=none; display='AssemblyAI-STT-3.7'
+cloud-batch,accuracy,assemblyai/assemblyai-stt-3-7,8.1477,C,aa-voxpopuli-wer-batch,7.5369,0.255,1.559,1.175,B-WS03-087,non-streaming batch API via AssemblyAI; chunking=none; display='AssemblyAI-STT-3.7'
+cloud-batch,accuracy,assemblyai/assemblyai-stt-3-7,8.1477,C,assemblyai-batch-ami-ihm-wer,10.0,0.48,8.2,8.2,B-WS03-3984,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,assemblyai/assemblyai-stt-3-7,8.1477,C,assemblyai-batch-earnings21-wer,9.7015,0.48,6.7,6.5,B-WS03-3987,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,assemblyai/assemblyai-stt-3-7,8.1477,C,assemblyai-batch-earnings22-wer,9.1071,0.48,5.6,5.1,B-WS03-3988,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,assemblyai/assemblyai-stt-3-7,8.1477,C,assemblyai-batch-webinars-clean-wer,6.413,0.48,9.2,5.9,B-WS03-3850,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,assemblyai/assemblyai-stt-3-7,8.1477,C,assemblyai-batch-primock57-wer,8.0612,0.24,9.8,7.9,B-WS03-3990,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,assemblyai/assemblyai-stt-3-7,8.1477,C,assemblyai-batch-respiratory-consult-wer,8.046,0.24,8.7,7.0,B-WS03-3997,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,assemblyai/assemblyai-stt-3-7,8.1477,C,assemblyai-batch-numbers-conversation-wer,10.0,0.24,4.1,4.1,B-WS03-3996,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,assemblyai/assemblyai-stt-3-7,8.1477,C,assemblyai-batch-commonvoice-clean-wer,10.0,0.36,3.9,3.9,B-WS03-3841,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,assemblyai/assemblyai-stt-3-7,8.1477,C,assemblyai-batch-general-audio-clean-wer,8.7368,0.36,9.5,8.3,B-WS03-3846,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,assemblyai/assemblyai-stt-3-7,8.1477,C,assemblyai-batch-librispeech-clean-wer,8.125,0.18,1.6,1.3,B-WS03-3842,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,assemblyai/assemblyai-stt-3-7,8.1477,C,assemblyai-batch-librispeech-other-wer,8.8889,0.18,2.7,2.4,B-WS03-3843,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,assemblyai/assemblyai-stt-3-7,8.1477,C,assemblyai-batch-broadcast-news-clean-wer,8.2692,0.18,5.2,4.3,B-WS03-3845,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,assemblyai/assemblyai-stt-3-7,8.1477,C,assemblyai-batch-meanwhile-wer,9.3548,0.18,3.1,2.9,B-WS03-3844,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,assemblyai/universal-2,3.8771,B,aa-agenttalk-wer-batch,4.3958,0.68,3.335,1.466,B-WS03-241,"non-streaming batch API via AssemblyAI; chunking=none/unspecified; display='Universal, AssemblyAI'"
+cloud-batch,accuracy,assemblyai/universal-2,3.8771,B,aa-earnings22-wer-batch,2.7975,0.68,6.42,1.796,B-WS03-243,"non-streaming batch API via AssemblyAI; chunking=none/unspecified; display='Universal, AssemblyAI'"
+cloud-batch,accuracy,assemblyai/universal-2,3.8771,B,aa-voxpopuli-wer-batch,5.3727,0.255,2.187,1.175,B-WS03-242,"non-streaming batch API via AssemblyAI; chunking=none/unspecified; display='Universal, AssemblyAI'"
+cloud-batch,accuracy,assemblyai/universal-3-5-pro,7.5604,C,aa-agenttalk-wer-batch,7.5645,0.68,1.938,1.466,B-WS03-150,non-streaming batch API via AssemblyAI; chunking=none; display='Universal-3.5 Pro'
+cloud-batch,accuracy,assemblyai/universal-3-5-pro,7.5604,C,aa-earnings22-wer-batch,3.0175,0.68,5.952,1.796,B-WS03-152,non-streaming batch API via AssemblyAI; chunking=none; display='Universal-3.5 Pro'
+cloud-batch,accuracy,assemblyai/universal-3-5-pro,7.5604,C,aa-voxpopuli-wer-batch,5.5242,0.255,2.127,1.175,B-WS03-151,non-streaming batch API via AssemblyAI; chunking=none; display='Universal-3.5 Pro'
+cloud-batch,accuracy,assemblyai/universal-3-5-pro,7.5604,C,assemblyai-batch-ami-ihm-wer,6.4062,0.48,12.8,8.2,B-WS03-4020,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,assemblyai/universal-3-5-pro,7.5604,C,assemblyai-batch-earnings21-wer,7.4713,0.48,8.7,6.5,B-WS03-4023,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,assemblyai/universal-3-5-pro,7.5604,C,assemblyai-batch-earnings22-wer,7.8462,0.48,6.5,5.1,B-WS03-4024,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,assemblyai/universal-3-5-pro,7.5604,C,assemblyai-batch-webinars-clean-wer,9.8333,0.48,6.0,5.9,B-WS03-3828,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,assemblyai/universal-3-5-pro,7.5604,C,assemblyai-batch-primock57-wer,7.1818,0.24,11.0,7.9,B-WS03-4026,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,assemblyai/universal-3-5-pro,7.5604,C,assemblyai-batch-respiratory-consult-wer,7.9545,0.24,8.8,7.0,B-WS03-4033,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,assemblyai/universal-3-5-pro,7.5604,C,assemblyai-batch-numbers-conversation-wer,9.5349,0.24,4.3,4.1,B-WS03-4032,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,assemblyai/universal-3-5-pro,7.5604,C,assemblyai-batch-commonvoice-clean-wer,7.2222,0.36,5.4,3.9,B-WS03-3819,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,assemblyai/universal-3-5-pro,7.5604,C,assemblyai-batch-general-audio-clean-wer,9.5402,0.36,8.7,8.3,B-WS03-3824,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,assemblyai/universal-3-5-pro,7.5604,C,assemblyai-batch-librispeech-clean-wer,8.125,0.18,1.6,1.3,B-WS03-3820,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,assemblyai/universal-3-5-pro,7.5604,C,assemblyai-batch-librispeech-other-wer,8.8889,0.18,2.7,2.4,B-WS03-3821,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,assemblyai/universal-3-5-pro,7.5604,C,assemblyai-batch-broadcast-news-clean-wer,9.5556,0.18,4.5,4.3,B-WS03-3823,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,assemblyai/universal-3-5-pro,7.5604,C,assemblyai-batch-meanwhile-wer,6.9048,0.18,4.2,2.9,B-WS03-3822,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,assemblyai/universal-3-5-pro,7.5604,C,assemblyai-batch-entity-names,8.626,0.18,13.1,11.3,B-WS03-4336,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,assemblyai/universal-3-5-pro,7.5604,C,assemblyai-batch-entity-organizations,10.0,0.18,12.6,12.6,B-WS03-4337,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,assemblyai/universal-3-5-pro,7.5604,C,assemblyai-batch-entity-locations,10.0,0.18,6.5,6.5,B-WS03-4338,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,assemblyai/universal-3-5-pro,7.5604,C,assemblyai-batch-entity-medical-terms,8.9691,0.18,9.7,8.7,B-WS03-4340,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,assemblyai/universal-3-pro,6.5657,B,aa-agenttalk-wer-batch,6.9184,0.68,2.119,1.466,B-WS03-157,non-streaming batch API via AssemblyAI; chunking=none/unspecified; display='Universal-3 Pro'
+cloud-batch,accuracy,assemblyai/universal-3-pro,6.5657,B,aa-earnings22-wer-batch,2.8986,0.68,6.196,1.796,B-WS03-159,non-streaming batch API via AssemblyAI; chunking=none/unspecified; display='Universal-3 Pro'
+cloud-batch,accuracy,assemblyai/universal-3-pro,6.5657,B,aa-voxpopuli-wer-batch,5.8284,0.255,2.016,1.175,B-WS03-158,non-streaming batch API via AssemblyAI; chunking=none/unspecified; display='Universal-3 Pro'
+cloud-batch,accuracy,assemblyai/universal-3-pro,6.5657,B,oal-arxiv-v4-shortform-avg-wer,8.8084,0.3,6.21,5.47,B-WS03-1719,paper Table 3 entry 'AssemblyAI Universal 3 Pro'
+cloud-batch,accuracy,assemblyai/universal-3-pro,6.5657,B,oal-arxiv-v4-longform-avg-wer,8.777,0.8,8.34,7.32,B-WS03-1834,"paper Table 5 entry 'AssemblyAI Universal 3 Pro'; full recordings, model-specific chunking"
+cloud-batch,accuracy,coherelabs/cohere-transcribe-03-2026,7.5747,C,aa-agenttalk-wer-batch,4.7367,0.68,3.095,1.466,B-WS03-379,non-streaming batch API via Cohere; chunking=none/unspecified; display='transcribe-03-2026'
+cloud-batch,accuracy,coherelabs/cohere-transcribe-03-2026,7.5747,C,aa-earnings22-wer-batch,2.6698,0.68,6.727,1.796,B-WS03-381,non-streaming batch API via Cohere; chunking=none/unspecified; display='transcribe-03-2026'
+cloud-batch,accuracy,coherelabs/cohere-transcribe-03-2026,7.5747,C,aa-voxpopuli-wer-batch,2.1926,0.255,5.359,1.175,B-WS03-380,non-streaming batch API via Cohere; chunking=none/unspecified; display='transcribe-03-2026'
+cloud-batch,accuracy,coherelabs/cohere-transcribe-03-2026,7.5747,C,assemblyai-batch-ami-ihm-wer,9.1111,0.48,9.0,8.2,B-WS03-4146,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,coherelabs/cohere-transcribe-03-2026,7.5747,C,assemblyai-batch-earnings21-wer,6.3725,0.48,10.2,6.5,B-WS03-4149,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,coherelabs/cohere-transcribe-03-2026,7.5747,C,assemblyai-batch-earnings22-wer,5.2041,0.48,9.8,5.1,B-WS03-4150,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,coherelabs/cohere-transcribe-03-2026,7.5747,C,assemblyai-batch-webinars-clean-wer,10.0,0.48,5.9,5.9,B-WS03-3839,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,coherelabs/cohere-transcribe-03-2026,7.5747,C,assemblyai-batch-primock57-wer,3.7981,0.24,20.8,7.9,B-WS03-4152,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,coherelabs/cohere-transcribe-03-2026,7.5747,C,assemblyai-batch-respiratory-consult-wer,6.7308,0.24,10.4,7.0,B-WS03-4159,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,coherelabs/cohere-transcribe-03-2026,7.5747,C,assemblyai-batch-numbers-conversation-wer,8.5417,0.24,4.8,4.1,B-WS03-4158,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,coherelabs/cohere-transcribe-03-2026,7.5747,C,assemblyai-batch-commonvoice-clean-wer,6.2903,0.36,6.2,3.9,B-WS03-3830,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,coherelabs/cohere-transcribe-03-2026,7.5747,C,assemblyai-batch-general-audio-clean-wer,9.3258,0.36,8.9,8.3,B-WS03-3835,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,coherelabs/cohere-transcribe-03-2026,7.5747,C,assemblyai-batch-librispeech-clean-wer,10.0,0.18,1.3,1.3,B-WS03-3831,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,coherelabs/cohere-transcribe-03-2026,7.5747,C,assemblyai-batch-librispeech-other-wer,10.0,0.18,2.4,2.4,B-WS03-3832,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,coherelabs/cohere-transcribe-03-2026,7.5747,C,assemblyai-batch-broadcast-news-clean-wer,10.0,0.18,4.3,4.3,B-WS03-3834,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,coherelabs/cohere-transcribe-03-2026,7.5747,C,assemblyai-batch-meanwhile-wer,7.4359,0.18,3.9,2.9,B-WS03-3833,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,coherelabs/cohere-transcribe-03-2026,7.5747,C,assemblyai-batch-entity-names,7.6351,0.18,14.8,11.3,B-WS03-4384,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,coherelabs/cohere-transcribe-03-2026,7.5747,C,assemblyai-batch-entity-organizations,6.7742,0.18,18.6,12.6,B-WS03-4385,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,coherelabs/cohere-transcribe-03-2026,7.5747,C,assemblyai-batch-entity-locations,9.0278,0.18,7.2,6.5,B-WS03-4386,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,coherelabs/cohere-transcribe-03-2026,7.5747,C,assemblyai-batch-entity-medical-terms,5.4037,0.18,16.1,8.7,B-WS03-4388,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,coherelabs/cohere-transcribe-03-2026,7.5747,C,oal-ce-ami-esb-wer,10.0,0.68,8.13,8.13,B-WS03-2056,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,coherelabs/cohere-transcribe-03-2026,7.5747,C,oal-ce-earnings22-esb-wer,9.3554,0.68,10.86,10.16,B-WS03-2057,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,coherelabs/cohere-transcribe-03-2026,7.5747,C,oal-ce-gigaspeech-wer,9.3576,0.255,9.34,8.74,B-WS03-2058,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,coherelabs/cohere-transcribe-03-2026,7.5747,C,oal-ce-librispeech-clean-wer,10.0,0.255,1.25,1.25,B-WS03-2059,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,coherelabs/cohere-transcribe-03-2026,7.5747,C,oal-ce-librispeech-other-wer,10.0,0.255,2.37,2.37,B-WS03-2060,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,coherelabs/cohere-transcribe-03-2026,7.5747,C,oal-ce-spgispeech-wer,6.3312,0.255,3.08,1.95,B-WS03-2063,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,coherelabs/cohere-transcribe-03-2026,7.5747,C,oal-ce-tedlium3-wer,9.1566,0.255,2.49,2.28,B-WS03-2064,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,coherelabs/cohere-transcribe-03-2026,7.5747,C,oal-ce-voxpopuli-wer,9.2675,0.255,5.87,5.44,B-WS03-2065,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,coherelabs/cohere-transcribe-03-2026,7.5747,C,oal-arxiv-v4-longform-avg-wer,7.5231,0.8,9.73,7.32,B-WS03-1837,"paper Table 5 entry 'Cohere Labs Transcribe'; full recordings, model-specific chunking"
+cloud-batch,accuracy,coherelabs/cohere-transcribe-03-2026,7.5747,C,oal-v1180-relay-ami-cleaned-wer,8.7037,0.48,7.02,6.11,B-WS02-091,short-form
+cloud-batch,accuracy,coherelabs/cohere-transcribe-03-2026,7.5747,C,oal-v1180-relay-private-conversational-wer,8.7556,0.48,13.42,11.75,B-WS02-092,short-form
+cloud-batch,accuracy,elevenlabs/scribe_v2,8.0295,C,aa-agenttalk-wer-batch,9.715,0.68,1.509,1.466,B-WS03-044,non-streaming batch API via ElevenLabs; chunking=none/unspecified; display='Scribe v2'
+cloud-batch,accuracy,elevenlabs/scribe_v2,8.0295,C,aa-earnings22-wer-batch,4.5411,0.68,3.955,1.796,B-WS03-046,non-streaming batch API via ElevenLabs; chunking=none/unspecified; display='Scribe v2'
+cloud-batch,accuracy,elevenlabs/scribe_v2,8.0295,C,aa-voxpopuli-wer-batch,6.7374,0.255,1.744,1.175,B-WS03-045,non-streaming batch API via ElevenLabs; chunking=none/unspecified; display='Scribe v2'
+cloud-batch,accuracy,elevenlabs/scribe_v2,8.0295,C,assemblyai-batch-ami-ihm-wer,8.1188,0.48,10.1,8.2,B-WS03-4002,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,elevenlabs/scribe_v2,8.0295,C,assemblyai-batch-earnings21-wer,10.0,0.48,6.5,6.5,B-WS03-4005,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,elevenlabs/scribe_v2,8.0295,C,assemblyai-batch-earnings22-wer,7.1831,0.48,7.1,5.1,B-WS03-4006,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,elevenlabs/scribe_v2,8.0295,C,assemblyai-batch-webinars-clean-wer,5.9596,0.48,9.9,5.9,B-WS03-3905,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,elevenlabs/scribe_v2,8.0295,C,assemblyai-batch-primock57-wer,7.5962,0.24,10.4,7.9,B-WS03-4008,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,elevenlabs/scribe_v2,8.0295,C,assemblyai-batch-respiratory-consult-wer,6.7308,0.24,10.4,7.0,B-WS03-4015,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,elevenlabs/scribe_v2,8.0295,C,assemblyai-batch-numbers-conversation-wer,6.8333,0.24,6.0,4.1,B-WS03-4014,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,elevenlabs/scribe_v2,8.0295,C,assemblyai-batch-commonvoice-clean-wer,7.6471,0.36,5.1,3.9,B-WS03-3896,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,elevenlabs/scribe_v2,8.0295,C,assemblyai-batch-general-audio-clean-wer,7.4107,0.36,11.2,8.3,B-WS03-3901,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,elevenlabs/scribe_v2,8.0295,C,assemblyai-batch-librispeech-clean-wer,8.6667,0.18,1.5,1.3,B-WS03-3897,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,elevenlabs/scribe_v2,8.0295,C,assemblyai-batch-librispeech-other-wer,8.5714,0.18,2.8,2.4,B-WS03-3898,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,elevenlabs/scribe_v2,8.0295,C,assemblyai-batch-broadcast-news-clean-wer,6.6154,0.18,6.5,4.3,B-WS03-3900,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,elevenlabs/scribe_v2,8.0295,C,assemblyai-batch-meanwhile-wer,10.0,0.18,2.9,2.9,B-WS03-3899,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,elevenlabs/scribe_v2,8.0295,C,assemblyai-batch-entity-names,10.0,0.18,11.3,11.3,B-WS03-4456,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,elevenlabs/scribe_v2,8.0295,C,assemblyai-batch-entity-organizations,9.7674,0.18,12.9,12.6,B-WS03-4457,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,elevenlabs/scribe_v2,8.0295,C,assemblyai-batch-entity-locations,6.4356,0.18,10.1,6.5,B-WS03-4458,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,elevenlabs/scribe_v2,8.0295,C,assemblyai-batch-entity-medical-terms,10.0,0.18,8.7,8.7,B-WS03-4460,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,elevenlabs/scribe_v2,8.0295,C,oal-arxiv-v4-shortform-avg-wer,9.3825,0.3,5.83,5.47,B-WS03-1712,paper Table 3 entry 'ElevenLabs Scribe v2'
+cloud-batch,accuracy,elevenlabs/scribe_v2,8.0295,C,oal-arxiv-v4-longform-avg-wer,10.0,0.8,7.32,7.32,B-WS03-1833,"paper Table 5 entry 'ElevenLabs Scribe v2'; full recordings, model-specific chunking"
+cloud-batch,accuracy,elevenlabs/scribe_v3,7.6848,B,aa-agenttalk-wer-batch,9.9728,0.68,1.47,1.466,B-WS03-016,"non-streaming batch API via ElevenLabs; chunking=none; display='Scribe v3, ElevenLabs'"
+cloud-batch,accuracy,elevenlabs/scribe_v3,7.6848,B,aa-earnings22-wer-batch,5.374,0.68,3.342,1.796,B-WS03-018,"non-streaming batch API via ElevenLabs; chunking=none; display='Scribe v3, ElevenLabs'"
+cloud-batch,accuracy,elevenlabs/scribe_v3,7.6848,B,aa-voxpopuli-wer-batch,7.7456,0.255,1.517,1.175,B-WS03-017,"non-streaming batch API via ElevenLabs; chunking=none; display='Scribe v3, ElevenLabs'"
+cloud-batch,accuracy,gladia/solaria-1,5.6168,C,aa-agenttalk-wer-batch,4.1994,0.68,3.491,1.466,B-WS03-295,"non-streaming batch API via Gladia; chunking=none/unspecified; display='Solaria-1, Gladia'"
+cloud-batch,accuracy,gladia/solaria-1,5.6168,C,aa-earnings22-wer-batch,2.5464,0.68,7.053,1.796,B-WS03-297,"non-streaming batch API via Gladia; chunking=none/unspecified; display='Solaria-1, Gladia'"
+cloud-batch,accuracy,gladia/solaria-1,5.6168,C,aa-voxpopuli-wer-batch,5.2083,0.255,2.256,1.175,B-WS03-296,"non-streaming batch API via Gladia; chunking=none/unspecified; display='Solaria-1, Gladia'"
+cloud-batch,accuracy,gladia/solaria-1,5.6168,C,assemblyai-batch-ami-ihm-wer,4.4565,0.48,18.4,8.2,B-WS03-4164,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,gladia/solaria-1,5.6168,C,assemblyai-batch-earnings21-wer,6.4356,0.48,10.1,6.5,B-WS03-4167,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,gladia/solaria-1,5.6168,C,assemblyai-batch-earnings22-wer,4.6789,0.48,10.9,5.1,B-WS03-4168,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,gladia/solaria-1,5.6168,C,assemblyai-batch-webinars-clean-wer,8.6765,0.48,6.8,5.9,B-WS03-3971,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,gladia/solaria-1,5.6168,C,assemblyai-batch-primock57-wer,5.7664,0.24,13.7,7.9,B-WS03-4170,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,gladia/solaria-1,5.6168,C,assemblyai-batch-respiratory-consult-wer,6.9307,0.24,10.1,7.0,B-WS03-4177,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,gladia/solaria-1,5.6168,C,assemblyai-batch-numbers-conversation-wer,6.9492,0.24,5.9,4.1,B-WS03-4176,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,gladia/solaria-1,5.6168,C,assemblyai-batch-commonvoice-clean-wer,3.578,0.36,10.9,3.9,B-WS03-3962,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,gladia/solaria-1,5.6168,C,assemblyai-batch-general-audio-clean-wer,7.757,0.36,10.7,8.3,B-WS03-3967,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,gladia/solaria-1,5.6168,C,assemblyai-batch-librispeech-clean-wer,6.8421,0.18,1.9,1.3,B-WS03-3963,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,gladia/solaria-1,5.6168,C,assemblyai-batch-librispeech-other-wer,6.0,0.18,4.0,2.4,B-WS03-3964,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,gladia/solaria-1,5.6168,C,assemblyai-batch-broadcast-news-clean-wer,8.6,0.18,5.0,4.3,B-WS03-3966,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,gladia/solaria-1,5.6168,C,assemblyai-batch-meanwhile-wer,2.8713,0.18,10.1,2.9,B-WS03-3965,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,gladia/solaria-1,5.6168,C,assemblyai-batch-entity-names,7.8472,0.18,14.4,11.3,B-WS03-4396,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,gladia/solaria-1,5.6168,C,assemblyai-batch-entity-organizations,6.9613,0.18,18.1,12.6,B-WS03-4397,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,gladia/solaria-1,5.6168,C,assemblyai-batch-entity-locations,8.6667,0.18,7.5,6.5,B-WS03-4398,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,gladia/solaria-1,5.6168,C,assemblyai-batch-entity-medical-terms,6.0,0.18,14.5,8.7,B-WS03-4400,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,gladia/solaria-3,4.8124,B,aa-agenttalk-wer-batch,6.7248,0.68,2.18,1.466,B-WS03-164,"non-streaming batch API via Gladia; chunking=none/unspecified; display='Solaria-3, Gladia'"
+cloud-batch,accuracy,gladia/solaria-3,4.8124,B,aa-earnings22-wer-batch,3.1884,0.68,5.633,1.796,B-WS03-166,"non-streaming batch API via Gladia; chunking=none/unspecified; display='Solaria-3, Gladia'"
+cloud-batch,accuracy,gladia/solaria-3,4.8124,B,aa-voxpopuli-wer-batch,4.0434,0.255,2.906,1.175,B-WS03-165,"non-streaming batch API via Gladia; chunking=none/unspecified; display='Solaria-3, Gladia'"
+cloud-batch,accuracy,google/chirp,3.2464,B,aa-agenttalk-wer-batch,2.1809,0.68,6.722,1.466,B-WS03-527,non-streaming batch API via Google; chunking=none/unspecified; display='Chirp'
+cloud-batch,accuracy,google/chirp,3.2464,B,aa-earnings22-wer-batch,1.5067,0.68,11.92,1.796,B-WS03-529,non-streaming batch API via Google; chunking=none/unspecified; display='Chirp'
+cloud-batch,accuracy,google/chirp,3.2464,B,oal-arxiv-v4-longform-avg-wer,5.6308,0.8,13.0,7.32,B-WS03-1851,"paper Table 5 entry 'Google Chirp'; full recordings, model-specific chunking"
+cloud-batch,accuracy,google/chirp_2,8.5202,A,oal-arxiv-v4-shortform-avg-wer,8.5202,0.3,6.42,5.47,B-WS03-1722,paper Table 3 entry 'Google Chirp v2'
+cloud-batch,accuracy,google/chirp_3,3.8568,B,aa-agenttalk-wer-batch,5.8828,0.68,2.492,1.466,B-WS03-341,"non-streaming batch API via Google; chunking=none/unspecified; display='Chirp 3, Google'"
+cloud-batch,accuracy,google/chirp_3,3.8568,B,aa-earnings22-wer-batch,2.0741,0.68,8.659,1.796,B-WS03-343,"non-streaming batch API via Google; chunking=none/unspecified; display='Chirp 3, Google'"
+cloud-batch,accuracy,google/chirp_3,3.8568,B,aa-voxpopuli-wer-batch,3.2078,0.255,3.663,1.175,B-WS03-342,"non-streaming batch API via Google; chunking=none/unspecified; display='Chirp 3, Google'"
+cloud-batch,accuracy,google/gemini-2.5-flash-lite,3.0827,B,aa-agenttalk-wer-batch,4.1249,0.68,3.554,1.466,B-WS03-452,non-streaming batch API via Google; chunking=9-min; display='Gemini 2.5 Flash Lite'
+cloud-batch,accuracy,google/gemini-2.5-flash-lite,3.0827,B,aa-earnings22-wer-batch,1.6875,0.68,10.643,1.796,B-WS03-454,non-streaming batch API via Google; chunking=9-min; display='Gemini 2.5 Flash Lite'
+cloud-batch,accuracy,google/gemini-2.5-flash-lite,3.0827,B,aa-voxpopuli-wer-batch,4.024,0.255,2.92,1.175,B-WS03-453,non-streaming batch API via Google; chunking=9-min; display='Gemini 2.5 Flash Lite'
+cloud-batch,accuracy,google/gemini-3-flash-preview,5.1986,B,aa-agenttalk-wer-batch,7.0345,0.68,2.084,1.466,B-WS03-143,non-streaming batch API via Google; chunking=none/unspecified; display='Gemini 3 Flash (High)'
+cloud-batch,accuracy,google/gemini-3-flash-preview,5.1986,B,aa-earnings22-wer-batch,3.4347,0.68,5.229,1.796,B-WS03-145,non-streaming batch API via Google; chunking=none/unspecified; display='Gemini 3 Flash (High)'
+cloud-batch,accuracy,google/gemini-3-flash-preview,5.1986,B,aa-voxpopuli-wer-batch,5.0064,0.255,2.347,1.175,B-WS03-144,non-streaming batch API via Google; chunking=none/unspecified; display='Gemini 3 Flash (High)'
+cloud-batch,accuracy,google/gemini-3.1-flash-lite,4.4661,B,aa-agenttalk-wer-batch,5.8013,0.68,2.527,1.466,B-WS03-206,non-streaming batch API via Google; chunking=none/unspecified; display='Gemini 3.1 Flash-Lite Preview (Minimal)'
+cloud-batch,accuracy,google/gemini-3.1-flash-lite,4.4661,B,aa-earnings22-wer-batch,2.7639,0.68,6.498,1.796,B-WS03-208,non-streaming batch API via Google; chunking=none/unspecified; display='Gemini 3.1 Flash-Lite Preview (Minimal)'
+cloud-batch,accuracy,google/gemini-3.1-flash-lite,4.4661,B,aa-voxpopuli-wer-batch,5.4449,0.255,2.158,1.175,B-WS03-207,non-streaming batch API via Google; chunking=none/unspecified; display='Gemini 3.1 Flash-Lite Preview (Minimal)'
+cloud-batch,accuracy,google/gemini-3.1-pro-preview,6.2714,B,aa-agenttalk-wer-batch,9.6894,0.68,1.513,1.466,B-WS03-129,non-streaming batch API via Google; chunking=none/unspecified; display='Gemini 3.1 Pro Preview (High)'
+cloud-batch,accuracy,google/gemini-3.1-pro-preview,6.2714,B,aa-earnings22-wer-batch,2.7828,0.68,6.454,1.796,B-WS03-131,non-streaming batch API via Google; chunking=none/unspecified; display='Gemini 3.1 Pro Preview (High)'
+cloud-batch,accuracy,google/gemini-3.1-pro-preview,6.2714,B,aa-voxpopuli-wer-batch,6.4596,0.255,1.819,1.175,B-WS03-130,non-streaming batch API via Google; chunking=none/unspecified; display='Gemini 3.1 Pro Preview (High)'
+cloud-batch,accuracy,google/gemini-3.5-transcribe,6.9093,C,aa-agenttalk-wer-batch,7.2899,0.68,2.011,1.466,B-WS03-093,non-streaming batch API via Google; chunking=none/unspecified; display='Gemini 3.5 Transcribe'
+cloud-batch,accuracy,google/gemini-3.5-transcribe,6.9093,C,aa-earnings22-wer-batch,3.8148,0.68,4.708,1.796,B-WS03-095,non-streaming batch API via Google; chunking=none/unspecified; display='Gemini 3.5 Transcribe'
+cloud-batch,accuracy,google/gemini-3.5-transcribe,6.9093,C,aa-voxpopuli-wer-batch,7.0401,0.255,1.669,1.175,B-WS03-094,non-streaming batch API via Google; chunking=none/unspecified; display='Gemini 3.5 Transcribe'
+cloud-batch,accuracy,google/gemini-3.5-transcribe,6.9093,C,assemblyai-batch-ami-ihm-wer,7.069,0.48,11.6,8.2,B-WS03-4217,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,google/gemini-3.5-transcribe,6.9093,C,assemblyai-batch-earnings21-wer,6.6327,0.48,9.8,6.5,B-WS03-4220,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,google/gemini-3.5-transcribe,6.9093,C,assemblyai-batch-earnings22-wer,10.0,0.48,5.1,5.1,B-WS03-4221,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,google/gemini-3.5-transcribe,6.9093,C,assemblyai-batch-webinars-clean-wer,6.3441,0.48,9.3,5.9,B-WS03-3916,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,google/gemini-3.5-transcribe,6.9093,C,assemblyai-batch-primock57-wer,7.4528,0.24,10.6,7.9,B-WS03-4223,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,google/gemini-3.5-transcribe,6.9093,C,assemblyai-batch-respiratory-consult-wer,7.6923,0.24,9.1,7.0,B-WS03-4229,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,google/gemini-3.5-transcribe,6.9093,C,assemblyai-batch-numbers-conversation-wer,8.0392,0.24,5.1,4.1,B-WS03-4228,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,google/gemini-3.5-transcribe,6.9093,C,assemblyai-batch-commonvoice-clean-wer,4.875,0.36,8.0,3.9,B-WS03-3907,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,google/gemini-3.5-transcribe,6.9093,C,assemblyai-batch-general-audio-clean-wer,6.9748,0.36,11.9,8.3,B-WS03-3912,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,google/gemini-3.5-transcribe,6.9093,C,assemblyai-batch-librispeech-clean-wer,6.1905,0.18,2.1,1.3,B-WS03-3908,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,google/gemini-3.5-transcribe,6.9093,C,assemblyai-batch-librispeech-other-wer,5.1064,0.18,4.7,2.4,B-WS03-3909,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,google/gemini-3.5-transcribe,6.9093,C,assemblyai-batch-broadcast-news-clean-wer,8.4314,0.18,5.1,4.3,B-WS03-3911,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,google/gemini-3.5-transcribe,6.9093,C,assemblyai-batch-meanwhile-wer,8.7879,0.18,3.3,2.9,B-WS03-3910,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,google/gemini-3.5-transcribe,6.9093,C,assemblyai-batch-entity-names,7.5839,0.18,14.9,11.3,B-WS03-4324,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,google/gemini-3.5-transcribe,6.9093,C,assemblyai-batch-entity-organizations,7.2832,0.18,17.3,12.6,B-WS03-4325,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,google/gemini-3.5-transcribe,6.9093,C,assemblyai-batch-entity-locations,7.8313,0.18,8.3,6.5,B-WS03-4326,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,google/gemini-3.5-transcribe,6.9093,C,assemblyai-batch-entity-medical-terms,8.3654,0.18,10.4,8.7,B-WS03-4328,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,google/gemini-transcribe-1,6.9874,B,aa-agenttalk-wer-batch,9.2551,0.68,1.584,1.466,B-WS03-051,non-streaming batch API via Google; chunking=none; display='Gemini Transcribe 1'
+cloud-batch,accuracy,google/gemini-transcribe-1,6.9874,B,aa-earnings22-wer-batch,4.4258,0.68,4.058,1.796,B-WS03-053,non-streaming batch API via Google; chunking=none; display='Gemini Transcribe 1'
+cloud-batch,accuracy,google/gemini-transcribe-1,6.9874,B,aa-voxpopuli-wer-batch,7.7712,0.255,1.512,1.175,B-WS03-052,non-streaming batch API via Google; chunking=none; display='Gemini Transcribe 1'
+cloud-batch,accuracy,gradium/default,2.2274,B,aa-agenttalk-wer-batch,2.0085,0.68,7.299,1.466,B-WS03-505,non-streaming batch API via Gradium; chunking=30-sec; display='Gradium Speech-to-Text'
+cloud-batch,accuracy,gradium/default,2.2274,B,aa-earnings22-wer-batch,1.9262,0.68,9.324,1.796,B-WS03-507,non-streaming batch API via Gradium; chunking=30-sec; display='Gradium Speech-to-Text'
+cloud-batch,accuracy,gradium/default,2.2274,B,aa-voxpopuli-wer-batch,3.6143,0.255,3.251,1.175,B-WS03-506,non-streaming batch API via Gradium; chunking=30-sec; display='Gradium Speech-to-Text'
+cloud-batch,accuracy,ibm-granite/granite-speech-3.3-8b,9.4965,A,oal-arxiv-v4-shortform-avg-wer,9.4965,0.3,5.76,5.47,B-WS03-1708,paper Table 3 entry 'IBM Granite Speech 3.3 8B'
+cloud-batch,accuracy,microsoft/azure-llm-speech,5.7208,B,aa-agenttalk-wer-batch,7.1442,0.68,2.052,1.466,B-WS03-100,non-streaming batch API via Microsoft Azure; chunking=none/unspecified; display='Azure Speech 11-2026'
+cloud-batch,accuracy,microsoft/azure-llm-speech,5.7208,B,aa-earnings22-wer-batch,3.6556,0.68,4.913,1.796,B-WS03-102,non-streaming batch API via Microsoft Azure; chunking=none/unspecified; display='Azure Speech 11-2026'
+cloud-batch,accuracy,microsoft/azure-llm-speech,5.7208,B,aa-voxpopuli-wer-batch,7.432,0.255,1.581,1.175,B-WS03-101,non-streaming batch API via Microsoft Azure; chunking=none/unspecified; display='Azure Speech 11-2026'
+cloud-batch,accuracy,microsoft/azure-transcribe,5.865,C,assemblyai-batch-ami-ihm-wer,5.0932,0.48,16.1,8.2,B-WS03-4092,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,microsoft/azure-transcribe,5.865,C,assemblyai-batch-earnings21-wer,8.125,0.48,8.0,6.5,B-WS03-4095,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,microsoft/azure-transcribe,5.865,C,assemblyai-batch-earnings22-wer,4.359,0.48,11.7,5.1,B-WS03-4096,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,microsoft/azure-transcribe,5.865,C,assemblyai-batch-webinars-clean-wer,5.6731,0.48,10.4,5.9,B-WS03-3960,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,microsoft/azure-transcribe,5.865,C,assemblyai-batch-primock57-wer,8.6813,0.24,9.1,7.9,B-WS03-4098,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,microsoft/azure-transcribe,5.865,C,assemblyai-batch-respiratory-consult-wer,10.0,0.24,7.0,7.0,B-WS03-4105,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,microsoft/azure-transcribe,5.865,C,assemblyai-batch-numbers-conversation-wer,5.942,0.24,6.9,4.1,B-WS03-4104,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,microsoft/azure-transcribe,5.865,C,assemblyai-batch-commonvoice-clean-wer,2.5161,0.36,15.5,3.9,B-WS03-3951,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,microsoft/azure-transcribe,5.865,C,assemblyai-batch-general-audio-clean-wer,7.2807,0.36,11.4,8.3,B-WS03-3956,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,microsoft/azure-transcribe,5.865,C,assemblyai-batch-librispeech-clean-wer,5.4167,0.18,2.4,1.3,B-WS03-3952,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,microsoft/azure-transcribe,5.865,C,assemblyai-batch-librispeech-other-wer,4.6154,0.18,5.2,2.4,B-WS03-3953,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,microsoft/azure-transcribe,5.865,C,assemblyai-batch-broadcast-news-clean-wer,7.0492,0.18,6.1,4.3,B-WS03-3955,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,microsoft/azure-transcribe,5.865,C,assemblyai-batch-meanwhile-wer,4.1429,0.18,7.0,2.9,B-WS03-3954,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,microsoft/azure-transcribe,5.865,C,assemblyai-batch-entity-names,6.3128,0.18,17.9,11.3,B-WS03-4444,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,microsoft/azure-transcribe,5.865,C,assemblyai-batch-entity-organizations,5.5263,0.18,22.8,12.6,B-WS03-4445,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,microsoft/azure-transcribe,5.865,C,assemblyai-batch-entity-locations,3.8235,0.18,17.0,6.5,B-WS03-4446,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,microsoft/azure-transcribe,5.865,C,assemblyai-batch-entity-medical-terms,5.0877,0.18,17.1,8.7,B-WS03-4448,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,microsoft/mai-transcribe-1.5,6.2047,B,aa-agenttalk-wer-batch,7.4758,0.68,1.961,1.466,B-WS03-072,non-streaming batch API via Microsoft AI; chunking=none/unspecified; display='MAI-Transcribe-1.5'
+cloud-batch,accuracy,microsoft/mai-transcribe-1.5,6.2047,B,aa-earnings22-wer-batch,4.5388,0.68,3.957,1.796,B-WS03-074,non-streaming batch API via Microsoft AI; chunking=none/unspecified; display='MAI-Transcribe-1.5'
+cloud-batch,accuracy,microsoft/mai-transcribe-1.5,6.2047,B,aa-voxpopuli-wer-batch,7.2576,0.255,1.619,1.175,B-WS03-073,non-streaming batch API via Microsoft AI; chunking=none/unspecified; display='MAI-Transcribe-1.5'
+cloud-batch,accuracy,microsoft/mai-transcribe-2,7.1419,B,aa-agenttalk-wer-batch,8.0197,0.68,1.828,1.466,B-WS03-023,non-streaming batch API via Microsoft AI; chunking=none/unspecified; display='MAI-Transcribe-2'
+cloud-batch,accuracy,microsoft/mai-transcribe-2,7.1419,B,aa-earnings22-wer-batch,6.0127,0.68,2.987,1.796,B-WS03-025,non-streaming batch API via Microsoft AI; chunking=none/unspecified; display='MAI-Transcribe-2'
+cloud-batch,accuracy,microsoft/mai-transcribe-2,7.1419,B,aa-voxpopuli-wer-batch,7.8125,0.255,1.504,1.175,B-WS03-024,non-streaming batch API via Microsoft AI; chunking=none/unspecified; display='MAI-Transcribe-2'
+cloud-batch,accuracy,microsoft/mai-transcribe-2.5,7.5397,B,aa-agenttalk-wer-batch,9.0943,0.68,1.612,1.466,B-WS03-009,non-streaming batch API via Microsoft AI; chunking=none/unspecified; display='MAI-Transcribe-2.5'
+cloud-batch,accuracy,microsoft/mai-transcribe-2.5,7.5397,B,aa-earnings22-wer-batch,5.6853,0.68,3.159,1.796,B-WS03-011,non-streaming batch API via Microsoft AI; chunking=none/unspecified; display='MAI-Transcribe-2.5'
+cloud-batch,accuracy,microsoft/mai-transcribe-2.5,7.5397,B,aa-voxpopuli-wer-batch,8.3392,0.255,1.409,1.175,B-WS03-010,non-streaming batch API via Microsoft AI; chunking=none/unspecified; display='MAI-Transcribe-2.5'
+cloud-batch,accuracy,microsoft/phi-4-multimodal-instruct,8.1457,B,oal-ce-ami-esb-wer,7.3309,0.68,11.09,8.13,B-WS03-2348,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,microsoft/phi-4-multimodal-instruct,8.1457,B,oal-ce-earnings22-esb-wer,10.0,0.68,10.16,10.16,B-WS03-2349,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,microsoft/phi-4-multimodal-instruct,8.1457,B,oal-ce-gigaspeech-wer,9.3676,0.255,9.33,8.74,B-WS03-2350,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,microsoft/phi-4-multimodal-instruct,8.1457,B,oal-ce-librispeech-clean-wer,7.3964,0.255,1.69,1.25,B-WS03-2351,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,microsoft/phi-4-multimodal-instruct,8.1457,B,oal-ce-librispeech-other-wer,6.2042,0.255,3.82,2.37,B-WS03-2352,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,microsoft/phi-4-multimodal-instruct,8.1457,B,oal-ce-spgispeech-wer,6.3725,0.255,3.06,1.95,B-WS03-2355,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,microsoft/phi-4-multimodal-instruct,8.1457,B,oal-ce-tedlium3-wer,7.7551,0.255,2.94,2.28,B-WS03-2356,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,microsoft/phi-4-multimodal-instruct,8.1457,B,oal-ce-voxpopuli-wer,9.0066,0.255,6.04,5.44,B-WS03-2357,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,mistralai/voxtral-mini-2602,6.4135,C,aa-agenttalk-wer-batch,4.9561,0.68,2.958,1.466,B-WS03-227,non-streaming batch API via Mistral; chunking=none/unspecified; display='Voxtral Mini Transcribe 2'
+cloud-batch,accuracy,mistralai/voxtral-mini-2602,6.4135,C,aa-earnings22-wer-batch,2.8608,0.68,6.278,1.796,B-WS03-229,non-streaming batch API via Mistral; chunking=none/unspecified; display='Voxtral Mini Transcribe 2'
+cloud-batch,accuracy,mistralai/voxtral-mini-2602,6.4135,C,aa-voxpopuli-wer-batch,5.4298,0.255,2.164,1.175,B-WS03-228,non-streaming batch API via Mistral; chunking=none/unspecified; display='Voxtral Mini Transcribe 2'
+cloud-batch,accuracy,mistralai/voxtral-mini-2602,6.4135,C,assemblyai-batch-ami-ihm-wer,5.9854,0.48,13.7,8.2,B-WS03-4110,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,mistralai/voxtral-mini-2602,6.4135,C,assemblyai-batch-earnings21-wer,6.6327,0.48,9.8,6.5,B-WS03-4113,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,mistralai/voxtral-mini-2602,6.4135,C,assemblyai-batch-earnings22-wer,4.9515,0.48,10.3,5.1,B-WS03-4114,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,mistralai/voxtral-mini-2602,6.4135,C,assemblyai-batch-webinars-clean-wer,8.806,0.48,6.7,5.9,B-WS03-3861,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,mistralai/voxtral-mini-2602,6.4135,C,assemblyai-batch-primock57-wer,5.5634,0.24,14.2,7.9,B-WS03-4116,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,mistralai/voxtral-mini-2602,6.4135,C,assemblyai-batch-respiratory-consult-wer,6.7308,0.24,10.4,7.0,B-WS03-4123,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,mistralai/voxtral-mini-2602,6.4135,C,assemblyai-batch-numbers-conversation-wer,8.5417,0.24,4.8,4.1,B-WS03-4122,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,mistralai/voxtral-mini-2602,6.4135,C,assemblyai-batch-commonvoice-clean-wer,5.8209,0.36,6.7,3.9,B-WS03-3852,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,mistralai/voxtral-mini-2602,6.4135,C,assemblyai-batch-general-audio-clean-wer,10.0,0.36,8.3,8.3,B-WS03-3857,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,mistralai/voxtral-mini-2602,6.4135,C,assemblyai-batch-librispeech-clean-wer,8.125,0.18,1.6,1.3,B-WS03-3853,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,mistralai/voxtral-mini-2602,6.4135,C,assemblyai-batch-librispeech-other-wer,7.2727,0.18,3.3,2.4,B-WS03-3854,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,mistralai/voxtral-mini-2602,6.4135,C,assemblyai-batch-broadcast-news-clean-wer,10.0,0.18,4.3,4.3,B-WS03-3856,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,mistralai/voxtral-mini-2602,6.4135,C,assemblyai-batch-meanwhile-wer,7.4359,0.18,3.9,2.9,B-WS03-3855,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,mistralai/voxtral-mini-2602,6.4135,C,assemblyai-batch-entity-names,6.9325,0.18,16.3,11.3,B-WS03-4372,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,mistralai/voxtral-mini-2602,6.4135,C,assemblyai-batch-entity-organizations,7.9747,0.18,15.8,12.6,B-WS03-4373,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,mistralai/voxtral-mini-2602,6.4135,C,assemblyai-batch-entity-locations,8.125,0.18,8.0,6.5,B-WS03-4374,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,mistralai/voxtral-mini-2602,6.4135,C,assemblyai-batch-entity-medical-terms,5.7237,0.18,15.2,8.7,B-WS03-4376,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,mistralai/voxtral-mini-3b-2507,3.8778,B,aa-agenttalk-wer-batch,4.6972,0.68,3.121,1.466,B-WS03-249,non-streaming batch API via DeepInfra; chunking=9-min; display='Voxtral Mini'
+cloud-batch,accuracy,mistralai/voxtral-mini-3b-2507,3.8778,B,aa-earnings22-wer-batch,2.6667,0.68,6.735,1.796,B-WS03-251,non-streaming batch API via DeepInfra; chunking=9-min; display='Voxtral Mini'
+cloud-batch,accuracy,mistralai/voxtral-mini-3b-2507,3.8778,B,aa-voxpopuli-wer-batch,4.9225,0.255,2.387,1.175,B-WS03-250,non-streaming batch API via DeepInfra; chunking=9-min; display='Voxtral Mini'
+cloud-batch,accuracy,mistralai/voxtral-mini-transcribe-3-0,6.5529,B,aa-agenttalk-wer-batch,7.2431,0.68,2.024,1.466,B-WS03-058,non-streaming batch API via Mistral; chunking=none/unspecified; display='Voxtral Mini Transcribe 3'
+cloud-batch,accuracy,mistralai/voxtral-mini-transcribe-3-0,6.5529,B,aa-earnings22-wer-batch,5.2792,0.68,3.402,1.796,B-WS03-060,non-streaming batch API via Mistral; chunking=none/unspecified; display='Voxtral Mini Transcribe 3'
+cloud-batch,accuracy,mistralai/voxtral-mini-transcribe-3-0,6.5529,B,aa-voxpopuli-wer-batch,8.109,0.255,1.449,1.175,B-WS03-059,non-streaming batch API via Mistral; chunking=none/unspecified; display='Voxtral Mini Transcribe 3'
+cloud-batch,accuracy,mistralai/voxtral-small-24b-2507,5.5767,C,aa-agenttalk-wer-batch,5.6613,0.68,2.5895,1.466,B-WS03-213,non-streaming batch API via DeepInfra; chunking=none/unspecified; display='Voxtral Small'
+cloud-batch,accuracy,mistralai/voxtral-small-24b-2507,5.5767,C,aa-earnings22-wer-batch,3.3646,0.68,5.338,1.796,B-WS03-123,non-streaming batch API via Mistral; chunking=none/unspecified; display='Voxtral Small'
+cloud-batch,accuracy,mistralai/voxtral-small-24b-2507,5.5767,C,aa-voxpopuli-wer-batch,6.0976,0.255,1.927,1.175,B-WS03-122,non-streaming batch API via Mistral; chunking=none/unspecified; display='Voxtral Small'
+cloud-batch,accuracy,mistralai/voxtral-small-24b-2507,5.5767,C,oal-arxiv-v4-shortform-avg-wer,8.2628,0.3,6.62,5.47,B-WS03-1725,paper Table 3 entry 'Mistral AI Voxtral Small 24B'
+cloud-batch,accuracy,mistralai/voxtral-small-24b-2507,5.5767,C,oal-v1180-relay-ami-cleaned-wer,4.6113,0.48,13.25,6.11,B-WS02-095,short-form
+cloud-batch,accuracy,mistralai/voxtral-small-24b-2507,5.5767,C,oal-v1180-relay-private-conversational-wer,7.6003,0.48,15.46,11.75,B-WS02-096,short-form
+cloud-batch,accuracy,mistralai/voxtral-small-transcribe-3-0,7.1068,B,aa-agenttalk-wer-batch,8.8956,0.68,1.648,1.466,B-WS03-037,non-streaming batch API via Mistral; chunking=none/unspecified; display='Voxtral Small Transcribe 3'
+cloud-batch,accuracy,mistralai/voxtral-small-transcribe-3-0,7.1068,B,aa-earnings22-wer-batch,5.0649,0.68,3.546,1.796,B-WS03-039,non-streaming batch API via Mistral; chunking=none/unspecified; display='Voxtral Small Transcribe 3'
+cloud-batch,accuracy,mistralai/voxtral-small-transcribe-3-0,7.1068,B,aa-voxpopuli-wer-batch,7.7815,0.255,1.51,1.175,B-WS03-038,non-streaming batch API via Mistral; chunking=none/unspecified; display='Voxtral Small Transcribe 3'
+cloud-batch,accuracy,modulate/velma-2-stt-batch-english-vfast,3.6817,B,aa-agenttalk-wer-batch,5.1894,0.68,2.825,1.466,B-WS03-326,non-streaming batch API via Modulate; chunking=none/unspecified; display='Modulate STT Batch English VFast'
+cloud-batch,accuracy,modulate/velma-2-stt-batch-english-vfast,3.6817,B,aa-earnings22-wer-batch,2.4205,0.68,7.42,1.796,B-WS03-328,non-streaming batch API via Modulate; chunking=none/unspecified; display='Modulate STT Batch English VFast'
+cloud-batch,accuracy,modulate/velma-2-stt-batch-english-vfast,3.6817,B,aa-voxpopuli-wer-batch,3.0245,0.255,3.885,1.175,B-WS03-327,non-streaming batch API via Modulate; chunking=none/unspecified; display='Modulate STT Batch English VFast'
+cloud-batch,accuracy,moondream/parakeet-ultra,8.1371,C,oal-v1180-relay-ami-cleaned-wer,7.2565,0.48,8.42,6.11,B-WS02-111,short-form
+cloud-batch,accuracy,moondream/parakeet-ultra,8.1371,C,oal-v1180-relay-private-conversational-wer,9.0177,0.48,13.03,11.75,B-WS02-112,short-form
+cloud-batch,accuracy,nvidia/canary-qwen-2.5b,5.1113,B,aa-agenttalk-wer-batch,4.5713,0.68,3.207,1.466,B-WS03-333,"non-streaming batch API via Replicate; chunking=30-sec; display='Canary Qwen 2.5B, NVIDIA'"
+cloud-batch,accuracy,nvidia/canary-qwen-2.5b,5.1113,B,aa-earnings22-wer-batch,2.8467,0.68,6.309,1.796,B-WS03-335,"non-streaming batch API via Replicate; chunking=30-sec; display='Canary Qwen 2.5B, NVIDIA'"
+cloud-batch,accuracy,nvidia/canary-qwen-2.5b,5.1113,B,aa-voxpopuli-wer-batch,2.7049,0.255,4.344,1.175,B-WS03-334,"non-streaming batch API via Replicate; chunking=30-sec; display='Canary Qwen 2.5B, NVIDIA'"
+cloud-batch,accuracy,nvidia/canary-qwen-2.5b,5.1113,B,oal-arxiv-v4-shortform-avg-wer,9.7158,0.3,5.63,5.47,B-WS03-1706,paper Table 3 entry 'NVIDIA Canary Qwen 2.5B'
+cloud-batch,accuracy,nvidia/canary-qwen-2.5b,5.1113,B,oal-arxiv-v4-longform-avg-wer,6.5357,0.8,11.2,7.32,B-WS03-1843,"paper Table 5 entry 'NVIDIA Canary Qwen 2.5B'; full recordings, model-specific chunking"
+cloud-batch,accuracy,nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b,5.965,C,aa-agenttalk-wer-batch,6.0255,0.68,2.433,1.466,B-WS03-199,non-streaming batch API via DeepInfra; chunking=none/unspecified; display='Nemotron 3.5 Transcribe'
+cloud-batch,accuracy,nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b,5.965,C,aa-earnings22-wer-batch,2.7993,0.68,6.416,1.796,B-WS03-201,non-streaming batch API via DeepInfra; chunking=none/unspecified; display='Nemotron 3.5 Transcribe'
+cloud-batch,accuracy,nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b,5.965,C,aa-voxpopuli-wer-batch,4.9184,0.255,2.389,1.175,B-WS03-200,non-streaming batch API via DeepInfra; chunking=none/unspecified; display='Nemotron 3.5 Transcribe'
+cloud-batch,accuracy,nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b,5.965,C,oal-v1180-relay-ami-cleaned-wer,7.8535,0.48,7.78,6.11,B-WS02-083,short-form
+cloud-batch,accuracy,nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b,5.965,C,oal-v1180-relay-private-conversational-wer,9.0315,0.48,13.01,11.75,B-WS02-084,short-form
+cloud-batch,accuracy,nvidia/parakeet-ctc-0.6b,5.3431,A,oal-arxiv-v4-longform-avg-wer,5.3431,0.8,13.7,7.32,B-WS03-1852,"paper Table 5 entry 'NVIDIA Parakeet CTC 0.6B'; full recordings, model-specific chunking"
+cloud-batch,accuracy,nvidia/parakeet-rnnt-1.1b,7.2112,B,oal-ce-ami-esb-wer,4.7795,0.68,17.01,8.13,B-WS03-2506,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,nvidia/parakeet-rnnt-1.1b,7.2112,B,oal-ce-earnings22-esb-wer,7.2884,0.68,13.94,10.16,B-WS03-2507,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,nvidia/parakeet-rnnt-1.1b,7.2112,B,oal-ce-gigaspeech-wer,8.8372,0.255,9.89,8.74,B-WS03-2508,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,nvidia/parakeet-rnnt-1.1b,7.2112,B,oal-ce-librispeech-clean-wer,8.6207,0.255,1.45,1.25,B-WS03-2509,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,nvidia/parakeet-rnnt-1.1b,7.2112,B,oal-ce-librispeech-other-wer,9.48,0.255,2.5,2.37,B-WS03-2510,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,nvidia/parakeet-rnnt-1.1b,7.2112,B,oal-ce-spgispeech-wer,6.6553,0.255,2.93,1.95,B-WS03-2513,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,nvidia/parakeet-rnnt-1.1b,7.2112,B,oal-ce-tedlium3-wer,5.953,0.255,3.83,2.28,B-WS03-2514,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,nvidia/parakeet-rnnt-1.1b,7.2112,B,oal-ce-voxpopuli-wer,10.0,0.255,5.44,5.44,B-WS03-2515,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,nvidia/parakeet-tdt-0.6b-v2,6.0411,B,aa-agenttalk-wer-batch,2.5086,0.68,5.844,1.466,B-WS03-497,"non-streaming batch API via NVIDIA; chunking=none/unspecified; display='Parakeet TDT 0.6B V2, NVIDIA'"
+cloud-batch,accuracy,nvidia/parakeet-tdt-0.6b-v2,6.0411,B,aa-earnings22-wer-batch,1.9064,0.68,9.421,1.796,B-WS03-499,"non-streaming batch API via NVIDIA; chunking=none/unspecified; display='Parakeet TDT 0.6B V2, NVIDIA'"
+cloud-batch,accuracy,nvidia/parakeet-tdt-0.6b-v2,6.0411,B,aa-voxpopuli-wer-batch,2.5538,0.255,4.601,1.175,B-WS03-498,"non-streaming batch API via NVIDIA; chunking=none/unspecified; display='Parakeet TDT 0.6B V2, NVIDIA'"
+cloud-batch,accuracy,nvidia/parakeet-tdt-0.6b-v2,6.0411,B,oal-ce-ami-esb-wer,7.2849,0.68,11.16,8.13,B-WS03-2516,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,nvidia/parakeet-tdt-0.6b-v2,6.0411,B,oal-ce-earnings22-esb-wer,9.1121,0.68,11.15,10.16,B-WS03-2517,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,nvidia/parakeet-tdt-0.6b-v2,6.0411,B,oal-ce-gigaspeech-wer,8.9733,0.255,9.74,8.74,B-WS03-2518,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,nvidia/parakeet-tdt-0.6b-v2,6.0411,B,oal-ce-librispeech-clean-wer,7.3964,0.255,1.69,1.25,B-WS03-2519,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,nvidia/parakeet-tdt-0.6b-v2,6.0411,B,oal-ce-librispeech-other-wer,7.4295,0.255,3.19,2.37,B-WS03-2520,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,nvidia/parakeet-tdt-0.6b-v2,6.0411,B,oal-ce-spgispeech-wer,8.9862,0.255,2.17,1.95,B-WS03-2523,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,nvidia/parakeet-tdt-0.6b-v2,6.0411,B,oal-ce-tedlium3-wer,6.7456,0.255,3.38,2.28,B-WS03-2524,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,nvidia/parakeet-tdt-0.6b-v2,6.0411,B,oal-ce-voxpopuli-wer,9.1429,0.255,5.95,5.44,B-WS03-2525,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.4641,C,assemblyai-batch-ami-ihm-wer,7.7358,0.48,10.6,8.2,B-WS03-4074,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.4641,C,assemblyai-batch-earnings21-wer,6.6327,0.48,9.8,6.5,B-WS03-4077,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.4641,C,assemblyai-batch-earnings22-wer,4.2857,0.48,11.9,5.1,B-WS03-4078,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.4641,C,assemblyai-batch-webinars-clean-wer,5.0862,0.48,11.6,5.9,B-WS03-3938,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.4641,C,assemblyai-batch-primock57-wer,6.124,0.24,12.9,7.9,B-WS03-4080,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.4641,C,assemblyai-batch-respiratory-consult-wer,7.0,0.24,10.0,7.0,B-WS03-4087,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.4641,C,assemblyai-batch-numbers-conversation-wer,6.4062,0.24,6.4,4.1,B-WS03-4086,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.4641,C,assemblyai-batch-commonvoice-clean-wer,5.3425,0.36,7.3,3.9,B-WS03-3929,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.4641,C,assemblyai-batch-general-audio-clean-wer,6.8033,0.36,12.2,8.3,B-WS03-3934,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.4641,C,assemblyai-batch-librispeech-clean-wer,6.8421,0.18,1.9,1.3,B-WS03-3930,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.4641,C,assemblyai-batch-librispeech-other-wer,6.6667,0.18,3.6,2.4,B-WS03-3931,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.4641,C,assemblyai-batch-broadcast-news-clean-wer,4.433,0.18,9.7,4.3,B-WS03-3933,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.4641,C,assemblyai-batch-meanwhile-wer,5.9184,0.18,4.9,2.9,B-WS03-3932,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.4641,C,assemblyai-batch-entity-names,6.5318,0.18,17.3,11.3,B-WS03-4468,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.4641,C,assemblyai-batch-entity-organizations,5.2282,0.18,24.1,12.6,B-WS03-4469,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.4641,C,assemblyai-batch-entity-locations,6.7708,0.18,9.6,6.5,B-WS03-4470,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.4641,C,assemblyai-batch-entity-medical-terms,4.0278,0.18,21.6,8.7,B-WS03-4472,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.4641,C,oal-arxiv-v4-shortform-avg-wer,8.6551,0.3,6.32,5.47,B-WS03-1720,paper Table 3 entry 'NVIDIA Parakeet TDT 0.6B v3'
+cloud-batch,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.4641,C,oal-arxiv-v4-longform-avg-wer,6.8411,0.8,10.7,7.32,B-WS03-1839,"paper Table 5 entry 'NVIDIA Parakeet TDT 0.6B v3'; full recordings, model-specific chunking"
+cloud-batch,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.4641,C,oal-v1180-relay-ami-cleaned-wer,6.7814,0.48,9.01,6.11,B-WS02-119,short-form
+cloud-batch,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.4641,C,oal-v1180-relay-private-conversational-wer,8.7687,0.48,13.4,11.75,B-WS02-120,short-form
+cloud-batch,accuracy,openai/gpt-4o-mini-transcribe,4.3321,C,aa-agenttalk-wer-batch,3.9772,0.68,3.686,1.466,B-WS03-348,non-streaming batch API via OpenAI; chunking=9-min; display='GPT-4o Mini Transcribe'
+cloud-batch,accuracy,openai/gpt-4o-mini-transcribe,4.3321,C,aa-earnings22-wer-batch,2.217,0.68,8.101,1.796,B-WS03-350,non-streaming batch API via OpenAI; chunking=9-min; display='GPT-4o Mini Transcribe'
+cloud-batch,accuracy,openai/gpt-4o-mini-transcribe,4.3321,C,aa-voxpopuli-wer-batch,4.8918,0.255,2.402,1.175,B-WS03-349,non-streaming batch API via OpenAI; chunking=9-min; display='GPT-4o Mini Transcribe'
+cloud-batch,accuracy,openai/gpt-4o-mini-transcribe,4.3321,C,local-openai-fleurs-en-wer,8.6014,0.36,2.86,2.46,B-WS01A-061,batch
+cloud-batch,accuracy,openai/gpt-4o-transcribe,6.1173,C,aa-agenttalk-wer-batch,5.4763,0.68,2.677,1.466,B-WS03-263,non-streaming batch API via OpenAI; chunking=9-min; display='GPT-4o Transcribe'
+cloud-batch,accuracy,openai/gpt-4o-transcribe,6.1173,C,aa-earnings22-wer-batch,2.3195,0.68,7.743,1.796,B-WS03-265,non-streaming batch API via OpenAI; chunking=9-min; display='GPT-4o Transcribe'
+cloud-batch,accuracy,openai/gpt-4o-transcribe,6.1173,C,aa-voxpopuli-wer-batch,4.2526,0.255,2.763,1.175,B-WS03-264,non-streaming batch API via OpenAI; chunking=9-min; display='GPT-4o Transcribe'
+cloud-batch,accuracy,openai/gpt-4o-transcribe,6.1173,C,assemblyai-batch-ami-ihm-wer,2.2222,0.48,36.9,8.2,B-WS03-4182,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,openai/gpt-4o-transcribe,6.1173,C,assemblyai-batch-earnings21-wer,6.3725,0.48,10.2,6.5,B-WS03-4185,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,openai/gpt-4o-transcribe,6.1173,C,assemblyai-batch-earnings22-wer,5.0495,0.48,10.1,5.1,B-WS03-4186,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,openai/gpt-4o-transcribe,6.1173,C,assemblyai-batch-webinars-clean-wer,9.0769,0.48,6.5,5.9,B-WS03-3872,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,openai/gpt-4o-transcribe,6.1173,C,assemblyai-batch-primock57-wer,5.5245,0.24,14.3,7.9,B-WS03-4188,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,openai/gpt-4o-transcribe,6.1173,C,assemblyai-batch-respiratory-consult-wer,6.25,0.24,11.2,7.0,B-WS03-4195,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,openai/gpt-4o-transcribe,6.1173,C,assemblyai-batch-numbers-conversation-wer,9.3182,0.24,4.4,4.1,B-WS03-4194,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,openai/gpt-4o-transcribe,6.1173,C,assemblyai-batch-commonvoice-clean-wer,4.6988,0.36,8.3,3.9,B-WS03-3863,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,openai/gpt-4o-transcribe,6.1173,C,assemblyai-batch-general-audio-clean-wer,9.1209,0.36,9.1,8.3,B-WS03-3868,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,openai/gpt-4o-transcribe,6.1173,C,assemblyai-batch-librispeech-clean-wer,8.6667,0.18,1.5,1.3,B-WS03-3864,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,openai/gpt-4o-transcribe,6.1173,C,assemblyai-batch-librispeech-other-wer,6.1538,0.18,3.9,2.4,B-WS03-3865,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,openai/gpt-4o-transcribe,6.1173,C,assemblyai-batch-broadcast-news-clean-wer,9.7727,0.18,4.4,4.3,B-WS03-3867,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,openai/gpt-4o-transcribe,6.1173,C,assemblyai-batch-meanwhile-wer,7.6316,0.18,3.8,2.9,B-WS03-3866,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,openai/gpt-4o-transcribe,6.1173,C,assemblyai-batch-entity-names,5.8854,0.18,19.2,11.3,B-WS03-4420,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,openai/gpt-4o-transcribe,6.1173,C,assemblyai-batch-entity-organizations,6.9231,0.18,18.2,12.6,B-WS03-4421,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,openai/gpt-4o-transcribe,6.1173,C,assemblyai-batch-entity-locations,6.0748,0.18,10.7,6.5,B-WS03-4422,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,openai/gpt-4o-transcribe,6.1173,C,assemblyai-batch-entity-medical-terms,7.3109,0.18,11.9,8.7,B-WS03-4424,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,openai/gpt-4o-transcribe,6.1173,C,local-openai-fleurs-en-wer,10.0,0.36,2.46,2.46,B-WS01A-059,batch
+cloud-batch,accuracy,openai/gpt-transcribe,4.7011,B,aa-agenttalk-wer-batch,6.5977,0.68,2.222,1.466,B-WS03-171,"non-streaming batch API via OpenAI; chunking=none/unspecified; display='GPT Transcribe, OpenAI'"
+cloud-batch,accuracy,openai/gpt-transcribe,4.7011,B,aa-earnings22-wer-batch,2.9457,0.68,6.097,1.796,B-WS03-173,"non-streaming batch API via OpenAI; chunking=none/unspecified; display='GPT Transcribe, OpenAI'"
+cloud-batch,accuracy,openai/gpt-transcribe,4.7011,B,aa-voxpopuli-wer-batch,4.3246,0.255,2.717,1.175,B-WS03-172,"non-streaming batch API via OpenAI; chunking=none/unspecified; display='GPT Transcribe, OpenAI'"
+cloud-batch,accuracy,openai/whisper-large-v2,4.0896,C,aa-agenttalk-wer-batch,4.4103,0.68,3.324,1.466,B-WS03-279,non-streaming batch API via OpenAI; chunking=none/unspecified; display='Whisper Large v2'
+cloud-batch,accuracy,openai/whisper-large-v2,4.0896,C,aa-earnings22-wer-batch,2.5098,0.68,7.156000000000001,1.796,B-WS03-320,non-streaming batch API via Replicate; chunking=none/unspecified; display='Whisper Large v2'
+cloud-batch,accuracy,openai/whisper-large-v2,4.0896,C,aa-voxpopuli-wer-batch,4.4508,0.255,2.64,1.175,B-WS03-280,non-streaming batch API via OpenAI; chunking=none/unspecified; display='Whisper Large v2'
+cloud-batch,accuracy,openai/whisper-large-v2,4.0896,C,local-openai-fleurs-en-wer,6.2121,0.36,3.96,2.46,B-WS01A-063,batch
+cloud-batch,accuracy,openai/whisper-large-v3,5.6807,C,aa-agenttalk-wer-batch,4.0559,0.68,3.6145,1.466,B-WS03-287,non-streaming batch API via fal.ai; chunking=none/unspecified; display='Whisper Large v3'
+cloud-batch,accuracy,openai/whisper-large-v3,5.6807,C,aa-earnings22-wer-batch,2.025,0.68,8.869,1.796,B-WS03-358,non-streaming batch API via Groq; chunking=none/unspecified; display='Whisper Large v3'
+cloud-batch,accuracy,openai/whisper-large-v3,5.6807,C,aa-voxpopuli-wer-batch,3.4498,0.255,3.4059999999999997,1.175,B-WS03-490,non-streaming batch API via DeepInfra; chunking=none/unspecified; display='Whisper Large v3'
+cloud-batch,accuracy,openai/whisper-large-v3,5.6807,C,oal-ce-ami-esb-wer,5.0972,0.68,15.95,8.13,B-WS03-2616,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,openai/whisper-large-v3,5.6807,C,oal-ce-earnings22-esb-wer,8.9991,0.68,11.29,10.16,B-WS03-2617,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,openai/whisper-large-v3,5.6807,C,oal-ce-gigaspeech-wer,8.7226,0.255,10.02,8.74,B-WS03-2618,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,openai/whisper-large-v3,5.6807,C,oal-ce-librispeech-clean-wer,6.2189,0.255,2.01,1.25,B-WS03-2619,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,openai/whisper-large-v3,5.6807,C,oal-ce-librispeech-other-wer,6.0614,0.255,3.91,2.37,B-WS03-2620,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,openai/whisper-large-v3,5.6807,C,oal-ce-spgispeech-wer,6.6327,0.255,2.94,1.95,B-WS03-2623,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,openai/whisper-large-v3,5.6807,C,oal-ce-tedlium3-wer,5.9067,0.255,3.86,2.28,B-WS03-2624,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,openai/whisper-large-v3,5.6807,C,oal-ce-voxpopuli-wer,5.7023,0.255,9.54,5.44,B-WS03-2625,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,openai/whisper-large-v3,5.6807,C,oal-arxiv-v4-longform-avg-wer,6.5357,0.8,11.2,7.32,B-WS03-1845,"paper Table 5 entry 'OpenAI Whisper Large v3'; full recordings, model-specific chunking"
+cloud-batch,accuracy,openai/whisper-large-v3,5.6807,C,oal-v1180-relay-ami-cleaned-wer,4.4828,0.48,13.63,6.11,B-WS02-099,short-form
+cloud-batch,accuracy,openai/whisper-large-v3,5.6807,C,oal-v1180-relay-private-conversational-wer,7.5032,0.48,15.66,11.75,B-WS02-100,short-form
+cloud-batch,accuracy,openai/whisper-large-v3-turbo,4.5405,B,aa-agenttalk-wer-batch,4.2054,0.68,3.4859999999999998,1.466,B-WS03-467,"non-streaming batch API via Telnyx; chunking=none; display='Whisper Large v3 Turbo, Telnyx'"
+cloud-batch,accuracy,openai/whisper-large-v3-turbo,4.5405,B,aa-earnings22-wer-batch,1.9816,0.68,9.063500000000001,1.796,B-WS03-469,"non-streaming batch API via Telnyx; chunking=none; display='Whisper Large v3 Turbo, Telnyx'"
+cloud-batch,accuracy,openai/whisper-large-v3-turbo,4.5405,B,aa-voxpopuli-wer-batch,2.7485,0.255,4.275,1.175,B-WS03-468,"non-streaming batch API via Telnyx; chunking=none; display='Whisper Large v3 Turbo, Telnyx'"
+cloud-batch,accuracy,openai/whisper-large-v3-turbo,4.5405,B,oal-arxiv-v4-shortform-avg-wer,6.986,0.3,7.83,5.47,B-WS03-1739,paper Table 3 entry 'OpenAI Whisper Large v3 Turbo'
+cloud-batch,accuracy,openai/whisper-large-v3-turbo,4.5405,B,oal-arxiv-v4-longform-avg-wer,6.6545,0.8,11.0,7.32,B-WS03-1841,"paper Table 5 entry 'OpenAI Whisper Large v3 Turbo'; full recordings, model-specific chunking"
+cloud-batch,accuracy,qwen/qwen3-asr-0.6b,7.6359,C,oal-v1180-relay-ami-cleaned-wer,6.5488,0.48,9.33,6.11,B-WS02-123,short-form
+cloud-batch,accuracy,qwen/qwen3-asr-0.6b,7.6359,C,oal-v1180-relay-private-conversational-wer,8.7231,0.48,13.47,11.75,B-WS02-124,short-form
+cloud-batch,accuracy,qwen/qwen3-asr-1.7b,8.5357,C,oal-ce-ami-esb-wer,7.6989,0.68,10.56,8.13,B-WS03-2125,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,qwen/qwen3-asr-1.7b,8.5357,C,oal-ce-earnings22-esb-wer,9.9122,0.68,10.25,10.16,B-WS03-2126,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,qwen/qwen3-asr-1.7b,8.5357,C,oal-ce-gigaspeech-wer,10.0,0.255,8.74,8.74,B-WS03-2127,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,qwen/qwen3-asr-1.7b,8.5357,C,oal-ce-librispeech-clean-wer,7.6687,0.255,1.63,1.25,B-WS03-2128,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,qwen/qwen3-asr-1.7b,8.5357,C,oal-ce-librispeech-other-wer,6.9706,0.255,3.4,2.37,B-WS03-2129,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,qwen/qwen3-asr-1.7b,8.5357,C,oal-ce-spgispeech-wer,6.8662,0.255,2.84,1.95,B-WS03-2132,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,qwen/qwen3-asr-1.7b,8.5357,C,oal-ce-tedlium3-wer,10.0,0.255,2.28,2.28,B-WS03-2133,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,qwen/qwen3-asr-1.7b,8.5357,C,oal-ce-voxpopuli-wer,8.5669,0.255,6.35,5.44,B-WS03-2134,"short-form (<=30 s segments), batch"
+cloud-batch,accuracy,qwen/qwen3-asr-1.7b,8.5357,C,oal-v1180-relay-ami-cleaned-wer,7.3526,0.48,8.31,6.11,B-WS02-087,short-form
+cloud-batch,accuracy,qwen/qwen3-asr-1.7b,8.5357,C,oal-v1180-relay-private-conversational-wer,9.5606,0.48,12.29,11.75,B-WS02-088,short-form
+cloud-batch,accuracy,reson8/resonant-1,4.7711,B,aa-agenttalk-wer-batch,6.9976,0.68,2.095,1.466,B-WS03-185,non-streaming batch API via Reson8; chunking=none/unspecified; display='Resonant-1'
+cloud-batch,accuracy,reson8/resonant-1,4.7711,B,aa-earnings22-wer-batch,2.6474,0.68,6.784,1.796,B-WS03-187,non-streaming batch API via Reson8; chunking=none/unspecified; display='Resonant-1'
+cloud-batch,accuracy,reson8/resonant-1,4.7711,B,aa-voxpopuli-wer-batch,4.4967,0.255,2.613,1.175,B-WS03-186,non-streaming batch API via Reson8; chunking=none/unspecified; display='Resonant-1'
+cloud-batch,accuracy,reson8/rumble-2,5.6439,B,aa-agenttalk-wer-batch,7.5179,0.68,1.95,1.466,B-WS03-107,non-streaming batch API via Reson8; chunking=none; display='Rumble-2'
+cloud-batch,accuracy,reson8/rumble-2,5.6439,B,aa-earnings22-wer-batch,4.0287,0.68,4.458,1.796,B-WS03-109,non-streaming batch API via Reson8; chunking=none; display='Rumble-2'
+cloud-batch,accuracy,reson8/rumble-2,5.6439,B,aa-voxpopuli-wer-batch,4.9536,0.255,2.372,1.175,B-WS03-108,non-streaming batch API via Reson8; chunking=none; display='Rumble-2'
+cloud-batch,accuracy,rev/fusion,7.6756,A,oal-arxiv-v4-shortform-avg-wer,7.6826,0.3,7.12,5.47,B-WS03-1730,paper Table 3 entry 'RevAI Fusion'
+cloud-batch,accuracy,rev/fusion,7.6756,A,oal-arxiv-v4-longform-avg-wer,7.673,0.8,9.54,7.32,B-WS03-1836,"paper Table 5 entry 'RevAI Fusion'; full recordings, model-specific chunking"
+cloud-batch,accuracy,rev/reverb,2.4766,B,aa-agenttalk-wer-batch,2.5081,0.68,5.845,1.466,B-WS03-482,non-streaming batch API via Rev AI; chunking=none/unspecified; display='Rev AI'
+cloud-batch,accuracy,rev/reverb,2.4766,B,aa-earnings22-wer-batch,2.1378,0.68,8.401,1.796,B-WS03-484,non-streaming batch API via Rev AI; chunking=none/unspecified; display='Rev AI'
+cloud-batch,accuracy,rev/reverb,2.4766,B,aa-voxpopuli-wer-batch,3.2959,0.255,3.565,1.175,B-WS03-483,non-streaming batch API via Rev AI; chunking=none/unspecified; display='Rev AI'
+cloud-batch,accuracy,smallest/pulse,4.3747,B,aa-agenttalk-wer-batch,4.9377,0.68,2.969,1.466,B-WS03-178,non-streaming batch API via Smallest.ai; chunking=none/unspecified; display='Smallest AI Pulse'
+cloud-batch,accuracy,smallest/pulse,4.3747,B,aa-earnings22-wer-batch,3.7277,0.68,4.818,1.796,B-WS03-180,non-streaming batch API via Smallest.ai; chunking=none/unspecified; display='Smallest AI Pulse'
+cloud-batch,accuracy,smallest/pulse,4.3747,B,aa-voxpopuli-wer-batch,4.5988,0.255,2.555,1.175,B-WS03-179,non-streaming batch API via Smallest.ai; chunking=none/unspecified; display='Smallest AI Pulse'
+cloud-batch,accuracy,smallest/pulse-pro,4.5785,B,aa-agenttalk-wer-batch,6.4753,0.68,2.264,1.466,B-WS03-192,non-streaming batch API via Smallest.ai; chunking=none/unspecified; display='Smallest AI Pulse Pro'
+cloud-batch,accuracy,smallest/pulse-pro,4.5785,B,aa-earnings22-wer-batch,3.0312,0.68,5.925,1.796,B-WS03-194,non-streaming batch API via Smallest.ai; chunking=none/unspecified; display='Smallest AI Pulse Pro'
+cloud-batch,accuracy,smallest/pulse-pro,4.5785,B,aa-voxpopuli-wer-batch,3.6468,0.255,3.222,1.175,B-WS03-193,non-streaming batch API via Smallest.ai; chunking=none/unspecified; display='Smallest AI Pulse Pro'
+cloud-batch,accuracy,soniox/stt-async-v5,5.9121,C,aa-agenttalk-wer-batch,4.7138,0.68,3.11,1.466,B-WS03-234,non-streaming batch API via Soniox; chunking=none/unspecified; display='Soniox v5 Async'
+cloud-batch,accuracy,soniox/stt-async-v5,5.9121,C,aa-earnings22-wer-batch,2.6822,0.68,6.696,1.796,B-WS03-236,non-streaming batch API via Soniox; chunking=none/unspecified; display='Soniox v5 Async'
+cloud-batch,accuracy,soniox/stt-async-v5,5.9121,C,aa-voxpopuli-wer-batch,5.0822,0.255,2.312,1.175,B-WS03-235,non-streaming batch API via Soniox; chunking=none/unspecified; display='Soniox v5 Async'
+cloud-batch,accuracy,soniox/stt-async-v5,5.9121,C,assemblyai-batch-ami-ihm-wer,3.6444,0.48,22.5,8.2,B-WS03-4056,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,soniox/stt-async-v5,5.9121,C,assemblyai-batch-earnings21-wer,6.6327,0.48,9.8,6.5,B-WS03-4059,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,soniox/stt-async-v5,5.9121,C,assemblyai-batch-earnings22-wer,4.9038,0.48,10.4,5.1,B-WS03-4060,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,soniox/stt-async-v5,5.9121,C,assemblyai-batch-webinars-clean-wer,9.0769,0.48,6.5,5.9,B-WS03-3894,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,soniox/stt-async-v5,5.9121,C,assemblyai-batch-primock57-wer,6.5289,0.24,12.1,7.9,B-WS03-4062,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,soniox/stt-async-v5,5.9121,C,assemblyai-batch-respiratory-consult-wer,7.3684,0.24,9.5,7.0,B-WS03-4069,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,soniox/stt-async-v5,5.9121,C,assemblyai-batch-numbers-conversation-wer,10.0,0.24,4.1,4.1,B-WS03-4068,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,soniox/stt-async-v5,5.9121,C,assemblyai-batch-commonvoice-clean-wer,2.8261,0.36,13.8,3.9,B-WS03-3885,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,soniox/stt-async-v5,5.9121,C,assemblyai-batch-general-audio-clean-wer,9.5402,0.36,8.7,8.3,B-WS03-3890,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,soniox/stt-async-v5,5.9121,C,assemblyai-batch-librispeech-clean-wer,4.6429,0.18,2.8,1.3,B-WS03-3886,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,soniox/stt-async-v5,5.9121,C,assemblyai-batch-librispeech-other-wer,3.75,0.18,6.4,2.4,B-WS03-3887,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,soniox/stt-async-v5,5.9121,C,assemblyai-batch-broadcast-news-clean-wer,9.3478,0.18,4.6,4.3,B-WS03-3889,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,soniox/stt-async-v5,5.9121,C,assemblyai-batch-meanwhile-wer,6.5909,0.18,4.4,2.9,B-WS03-3888,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,soniox/stt-async-v5,5.9121,C,assemblyai-batch-entity-names,8.0142,0.18,14.1,11.3,B-WS03-4348,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,soniox/stt-async-v5,5.9121,C,assemblyai-batch-entity-organizations,6.5625,0.18,19.2,12.6,B-WS03-4349,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,soniox/stt-async-v5,5.9121,C,assemblyai-batch-entity-locations,7.7381,0.18,8.4,6.5,B-WS03-4350,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,soniox/stt-async-v5,5.9121,C,assemblyai-batch-entity-medical-terms,7.6316,0.18,11.4,8.7,B-WS03-4352,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,speechmatics/enhanced,6.3402,C,aa-agenttalk-wer-batch,4.3411,0.68,3.377,1.466,B-WS03-271,non-streaming batch API via Speechmatics; chunking=none/unspecified; display='Speechmatics Enhanced'
+cloud-batch,accuracy,speechmatics/enhanced,6.3402,C,aa-earnings22-wer-batch,2.7274,0.68,6.585,1.796,B-WS03-273,non-streaming batch API via Speechmatics; chunking=none/unspecified; display='Speechmatics Enhanced'
+cloud-batch,accuracy,speechmatics/enhanced,6.3402,C,aa-voxpopuli-wer-batch,4.1098,0.255,2.859,1.175,B-WS03-272,non-streaming batch API via Speechmatics; chunking=none/unspecified; display='Speechmatics Enhanced'
+cloud-batch,accuracy,speechmatics/enhanced,6.3402,C,assemblyai-batch-earnings21-wer,8.3333,0.48,7.8,6.5,B-WS03-4202,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,speechmatics/enhanced,6.3402,C,assemblyai-batch-earnings22-wer,4.7664,0.48,10.7,5.1,B-WS03-4203,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,speechmatics/enhanced,6.3402,C,assemblyai-batch-webinars-clean-wer,7.284,0.48,8.1,5.9,B-WS03-3883,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,speechmatics/enhanced,6.3402,C,assemblyai-batch-primock57-wer,7.1818,0.24,11.0,7.9,B-WS03-4205,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,speechmatics/enhanced,6.3402,C,assemblyai-batch-respiratory-consult-wer,7.7778,0.24,9.0,7.0,B-WS03-4212,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,speechmatics/enhanced,6.3402,C,assemblyai-batch-numbers-conversation-wer,6.8333,0.24,6.0,4.1,B-WS03-4211,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,speechmatics/enhanced,6.3402,C,assemblyai-batch-commonvoice-clean-wer,5.6522,0.36,6.9,3.9,B-WS03-3874,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,speechmatics/enhanced,6.3402,C,assemblyai-batch-general-audio-clean-wer,8.6458,0.36,9.6,8.3,B-WS03-3879,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,speechmatics/enhanced,6.3402,C,assemblyai-batch-librispeech-clean-wer,5.9091,0.18,2.2,1.3,B-WS03-3875,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,speechmatics/enhanced,6.3402,C,assemblyai-batch-librispeech-other-wer,5.0,0.18,4.8,2.4,B-WS03-3876,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,speechmatics/enhanced,6.3402,C,assemblyai-batch-broadcast-news-clean-wer,8.6,0.18,5.0,4.3,B-WS03-3878,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,speechmatics/enhanced,6.3402,C,assemblyai-batch-meanwhile-wer,6.4444,0.18,4.5,2.9,B-WS03-3877,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,speechmatics/enhanced,6.3402,C,assemblyai-batch-entity-names,6.7262,0.18,16.8,11.3,B-WS03-4432,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,speechmatics/enhanced,6.3402,C,assemblyai-batch-entity-organizations,5.9155,0.18,21.3,12.6,B-WS03-4433,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,speechmatics/enhanced,6.3402,C,assemblyai-batch-entity-locations,7.0652,0.18,9.2,6.5,B-WS03-4434,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,speechmatics/enhanced,6.3402,C,assemblyai-batch-entity-medical-terms,7.4359,0.18,11.7,8.7,B-WS03-4436,"vendor-run batch API, default settings, language auto-detect unless noted"
+cloud-batch,accuracy,speechmatics/enhanced,6.3402,C,oal-arxiv-v4-shortform-avg-wer,7.9161,0.3,6.91,5.47,B-WS03-1729,paper Table 3 entry 'Speechmatics Enhanced'
+cloud-batch,accuracy,speechmatics/enhanced,6.3402,C,oal-arxiv-v4-longform-avg-wer,8.3182,0.8,8.8,7.32,B-WS03-1835,"paper Table 5 entry 'Speechmatics Enhanced'; full recordings, model-specific chunking"
+cloud-batch,accuracy,speechmatics/melia-1,2.9969,B,aa-agenttalk-wer-batch,3.4955,0.68,4.194,1.466,B-WS03-423,non-streaming batch API via Speechmatics; chunking=none/unspecified; display='Speechmatics Melia'
+cloud-batch,accuracy,speechmatics/melia-1,2.9969,B,aa-earnings22-wer-batch,2.499,0.68,7.187,1.796,B-WS03-425,non-streaming batch API via Speechmatics; chunking=none/unspecified; display='Speechmatics Melia'
+cloud-batch,accuracy,speechmatics/melia-1,2.9969,B,aa-voxpopuli-wer-batch,2.9952,0.255,3.923,1.175,B-WS03-424,non-streaming batch API via Speechmatics; chunking=none/unspecified; display='Speechmatics Melia'
+cloud-batch,accuracy,speechmatics/standard,2.8548,B,aa-agenttalk-wer-batch,3.2592,0.68,4.498,1.466,B-WS03-437,non-streaming batch API via Speechmatics; chunking=none/unspecified; display='Speechmatics Standard'
+cloud-batch,accuracy,speechmatics/standard,2.8548,B,aa-earnings22-wer-batch,2.2355,0.68,8.034,1.796,B-WS03-439,non-streaming batch API via Speechmatics; chunking=none/unspecified; display='Speechmatics Standard'
+cloud-batch,accuracy,speechmatics/standard,2.8548,B,aa-voxpopuli-wer-batch,3.4277,0.255,3.428,1.175,B-WS03-438,non-streaming batch API via Speechmatics; chunking=none/unspecified; display='Speechmatics Standard'
+cloud-batch,accuracy,stepfun/stepaudio-2.5-asr,3.2039,B,aa-agenttalk-wer-batch,3.6341,0.68,4.034,1.466,B-WS03-394,"non-streaming batch API via StepFun; chunking=30-sec; display='StepAudio 2.5 ASR, StepFun'"
+cloud-batch,accuracy,stepfun/stepaudio-2.5-asr,3.2039,B,aa-earnings22-wer-batch,2.2113,0.68,8.122,1.796,B-WS03-396,"non-streaming batch API via StepFun; chunking=30-sec; display='StepAudio 2.5 ASR, StepFun'"
+cloud-batch,accuracy,stepfun/stepaudio-2.5-asr,3.2039,B,aa-voxpopuli-wer-batch,4.7038,0.255,2.498,1.175,B-WS03-395,"non-streaming batch API via StepFun; chunking=30-sec; display='StepAudio 2.5 ASR, StepFun'"
+cloud-batch,accuracy,stepfun/stepaudio-3-asr-max,5.9239,B,aa-agenttalk-wer-batch,7.2502,0.68,2.022,1.466,B-WS03-079,"non-streaming batch API via StepFun; chunking=none; display='StepAudio 3 ASR, StepFun'"
+cloud-batch,accuracy,stepfun/stepaudio-3-asr-max,5.9239,B,aa-earnings22-wer-batch,4.1468,0.68,4.331,1.796,B-WS03-081,"non-streaming batch API via StepFun; chunking=none; display='StepAudio 3 ASR, StepFun'"
+cloud-batch,accuracy,stepfun/stepaudio-3-asr-max,5.9239,B,aa-voxpopuli-wer-batch,7.1255,0.255,1.649,1.175,B-WS03-080,"non-streaming batch API via StepFun; chunking=none; display='StepAudio 3 ASR, StepFun'"
+cloud-batch,accuracy,zoom/scribe_v1,10.0,A,oal-arxiv-v4-shortform-avg-wer,10.0,0.3,5.47,5.47,B-WS03-1703,paper Table 3 entry 'Zoom Scribe v1'
+cloud-batch,accuracy,zoom/zoom-scribe-en-pro,5.7919,B,aa-agenttalk-wer-batch,8.1084,0.68,1.808,1.466,B-WS03-114,non-streaming batch API via Zoom; chunking=none; display='Zoom Scribe V2 Pro'
+cloud-batch,accuracy,zoom/zoom-scribe-en-pro,5.7919,B,aa-earnings22-wer-batch,4.2469,0.68,4.229,1.796,B-WS03-116,non-streaming batch API via Zoom; chunking=none; display='Zoom Scribe V2 Pro'
+cloud-batch,accuracy,zoom/zoom-scribe-en-pro,5.7919,B,aa-voxpopuli-wer-batch,3.7349,0.255,3.146,1.175,B-WS03-115,non-streaming batch API via Zoom; chunking=none; display='Zoom Scribe V2 Pro'
+cloud-batch,accuracy,zoom/zoom-scribe-en-pro-v2.1,7.4045,B,aa-agenttalk-wer-batch,10.0,0.68,1.466,1.466,B-WS03-030,non-streaming batch API via Zoom; chunking=none; display='Zoom Scribe V2.1 Pro'
+cloud-batch,accuracy,zoom/zoom-scribe-en-pro-v2.1,7.4045,B,aa-earnings22-wer-batch,4.9613,0.68,3.62,1.796,B-WS03-032,non-streaming batch API via Zoom; chunking=none; display='Zoom Scribe V2.1 Pro'
+cloud-batch,accuracy,zoom/zoom-scribe-en-pro-v2.1,7.4045,B,aa-voxpopuli-wer-batch,6.9982,0.255,1.679,1.175,B-WS03-031,non-streaming batch API via Zoom; chunking=none; display='Zoom Scribe V2.1 Pro'

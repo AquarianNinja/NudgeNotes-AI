@@ -1,0 +1,1161 @@
+{
+  "workstream": "WS06",
+  "lens": "commercial-legal-privacy-platform",
+  "auditor": "WS10 independent audit (commercial/legal/privacy/platform lens)",
+  "audit_date": "2026-12-13",
+  "status": "complete",
+  "planned_claims": [
+    "L01 Silero VAD MIT licence (code+weights), v6.3 2026-11-23",
+    "L02 TEN VAD Apache-2.0 with additional conditions (no competing with Agora; own benefit/direct end users) -> restricted",
+    "L03 pyannote/segmentation-3.0 MIT, gated",
+    "L04 pyannote/speech-separation-ami-1.0 MIT, gated",
+    "L05 pyannote/speaker-diarization-community-1 CC-BY-4.0, gated (WhisperX default diarizer)",
+    "L06 nvidia/Frame_VAD_Multilingual_MarbleNet_v2.0 NVIDIA Open Model License, commercial yes",
+    "L07 FireRedVAD Apache-2.0",
+    "L08 funasr/fsmn-vad Apache-2.0",
+    "L09 Picovoice Cobra proprietary engine, AccessKey, commercial restricted",
+    "L10 RNNoise BSD-3-Clause",
+    "L11 DeepFilterNet MIT OR Apache-2.0; last PyPI release 0.5.6 2023-08-31",
+    "L12 GTCRN MIT",
+    "L13 MossFormer2_SE_48K Apache-2.0",
+    "L14 resemble-enhance MIT",
+    "L15 Meta denoiser CC-BY-NC-4.0, archived",
+    "L16 Demucs MIT, archived",
+    "L17 NVIDIA AFX/Maxine licence unknown",
+    "L18 Krisp SDK proprietary",
+    "L19 WebRTC BSD-3-Clause; py-webrtcvad MIT",
+    "L20 SpeexDSP licence unknown",
+    "L21 nara_wpe MIT; SepFormer Apache-2.0; Asteroid MIT; GSS MIT",
+    "L22 WhisperX BSD-2-Clause",
+    "L23 ctc-forced-aligner code BSD-2-Clause; default model CC-BY-NC-4.0",
+    "L24 torchaudio MMS_FA CC-BY-NC-4.0; torchaudio code licence unverified",
+    "L25 NeMo Apache-2.0 / NFA",
+    "L26 Qwen3-ForcedAligner-0.6B Apache-2.0",
+    "L27 MFA MIT; pretrained model licences unverified",
+    "L28 stable-ts MIT archived 2026-05-30",
+    "L29 whisper-timestamped AGPL-3.0",
+    "L30 Gentle MIT",
+    "P01 iOS NSMicrophoneUsageDescription required; requestRecordPermission iOS17+; silence without permission",
+    "P02 iOS .record background requires UIBackgroundModes audio",
+    "P03 iOS setPrefersEchoCancelledInput iOS 18.2+ certain 2024+ iPhones",
+    "P04 iOS mic modes user-selected; preferredMicrophoneMode read-only",
+    "P05 iOS bluetoothHighQualityRecording iOS 26 not in EU; farFieldInput iOS 26.2",
+    "P06 iOS 27 ScreenCaptureKit capturesAudio + screen-capture background mode",
+    "P07 iPhone Phone-app call recording: audio notice to both; not in EU + others",
+    "P08 App Review Guideline 2.5.14 quote",
+    "P09 Android 14 microphone FGS type + while-in-use restriction",
+    "P10 Android 15 dataSync/mediaProcessing 6h/24h cap",
+    "P11 Android sharing audio input: call always receives audio",
+    "P12 Android CAPTURE_AUDIO_OUTPUT not for third-party apps; VOICE_CALL etc.",
+    "P13 Android AudioPlaybackCapture rules",
+    "P14 Google Phone app call recording disclosure + all-party statement",
+    "P15 Google Play: Accessibility API cannot be requested for remote call audio recording",
+    "P16 Android 17 (API 37) background audio hardening",
+    "P17 Android 12+ privacy indicators",
+    "P18 Windows desktop apps cannot be individually toggled",
+    "P19 Windows WASAPI loopback / process loopback build 20348",
+    "P20 Windows Deep Noise Suppression effect 24H2",
+    "P21 macOS Core Audio taps 14.2+, NSAudioCaptureUsageDescription, audio-only permission",
+    "P22 macOS periodic screen-recording re-consent not on Apple pages",
+    "P23 getDisplayMedia audio Chromium-only; tab-only on macOS/Linux; Safari iOS 27",
+    "P24 Chrome intensive timer throttling",
+    "P25 Permissions-Policy microphone default self",
+    "M01 Google Meet Media API discontinued; endpoints shut down 2027-01-15",
+    "M02 Zoom RTMS separated audio; credits",
+    "M03 Teams Graph updateRecordingStatus required before persisting media; policy-based recording",
+    "M04 Teams real-time media platform developer preview",
+    "M05 Teams recording notification enforced; consent only convenience recording",
+    "M06 Twilio RecordingChannels dual; consent duty on customer",
+    "G01 18 USC 2511(2)(d) one-party consent",
+    "G02 RCFP ~11 all-party states list and splits",
+    "G03 RCW 9.73.030 announcement rule and recorded announcement",
+    "G04 GDPR Art 9 biometric / Recital 51 / Art 35",
+    "G05 ePrivacy Art 5(1) scope",
+    "G06 ICO biometric guidance under review after DUAA",
+    "G07 California PC 632 (gap)",
+    "G08 47 CFR 64.501 labelled beep rule (gap)",
+    "G09 Not-legal-advice hedging present"
+  ],
+  "results": [
+    {
+      "claim_id": "M01",
+      "claim": "Google Meet Media API Developer Preview discontinued, will not reach GA; endpoints shut down 2027-01-15",
+      "verdict": "confirmed",
+      "evidence": "Page note: 'The Google Meet Media API Developer Preview Program is discontinued and will not proceed to General Availability (GA).' 'New signups are now closed.' 'Existing participants will retain access until endpoints shut down on January 15, 2027.'",
+      "url": "https://developers.google.com/workspace/meet",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "L02",
+      "claim": "TEN VAD licence = Apache-2.0 with additional conditions (no deployment competing with Agora; solely for own benefit and direct End Users; derivatives stay under licence) -> commercial 'restricted'",
+      "verdict": "confirmed",
+      "evidence": "LICENSE: 'You may not Deploy the ten-vad in a way that competes with Agora's offerings and/or that allows others to compete with Agora's offerings'; 'solely for your benefit and the benefit of your direct End Users'; 'Derivative Works of the ten-vad remain subject to this Open Source License.'",
+      "url": "https://raw.githubusercontent.com/TEN-framework/ten-vad/main/LICENSE",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "L06",
+      "claim": "nvidia/Frame_VAD_Multilingual_MarbleNet_v2.0 under NVIDIA Open Model License; ready for commercial use; 91.5K params; 6 languages",
+      "verdict": "confirmed",
+      "evidence": "Card: 'GOVERNING TERMS: Your use of this model is governed by the NVIDIA Open Model License Agreement'; 'This model is ready for commercial use.' HF API license tag is 'other' (custom licence), not gated.",
+      "url": "https://huggingface.co/nvidia/Frame_VAD_Multilingual_MarbleNet_v2.0/raw/main/README.md",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "P08",
+      "claim": "App Review 2.5.14 requires explicit user consent and a clear visual and/or audible indication when recording; 2.5.4 background services only for intended purposes",
+      "verdict": "confirmed",
+      "evidence": "2.5.14 verbatim: 'Apps must request explicit user consent and provide a clear visual and/or audible indication when recording, logging, or otherwise making a record of user activity. This includes any use of the device camera, microphone, screen recordings, or other user inputs.' 2.5.4: 'Multitasking apps may only use background services for their intended purposes: VoIP, audio playback, location, task completion, local notifications, etc.'",
+      "url": "https://developer.apple.com/app-store/review/guidelines/",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "P07",
+      "claim": "iPhone Phone-app call recording: both participants hear an audio notice; saved to Notes; not available in the EU and ~18 other countries; on by default",
+      "verdict": "confirmed",
+      "evidence": "'Both call participants hear an audio notice that the call is being recorded.' Saved to 'Call Recordings folder in the Notes app'. Not available in: Azerbaijan, Bahrain, Egypt, the European Union, Iran, Iraq, Jordan, Kuwait, Morocco, Nigeria, Oman, Pakistan, Qatar, Russia, Saudi Arabia, South Africa, Turkey, United Arab Emirates, and Yemen (EU + 18). 'Call Recording is on by default, but you can turn it off.'",
+      "url": "https://support.apple.com/guide/iphone/record-and-transcribe-a-call-iph57c6590e9/ios",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "M03",
+      "claim": "Graph Media Access API may not record/persist media without first calling updateRecordingStatus, which requires Teams policy-based recording; app permission Calls.AccessMedia.All",
+      "verdict": "confirmed",
+      "evidence": "'This requires the use of the Teams policy-based recording solution.' 'You may NOT use the Media Access API to record or otherwise persist media content ... without first calling the updateRecordingStatus API'. Application permission Calls.AccessMedia.All; delegated not supported. updated_at 2025-12-03.",
+      "url": "https://learn.microsoft.com/en-us/graph/api/call-updaterecordingstatus",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "M04",
+      "claim": "Teams Real-time Media Platform for bots is in developer preview; Windows Server in Azure; library <= 3 months old",
+      "verdict": "confirmed",
+      "evidence": "'As the Microsoft Real-time Media Platform for bots is in developer preview, the guidance in this document is subject to change.' Production bots 'must be deployed on a Windows Server guest Operating System (OS) in Azure'; library 'isn't more than three months old'. updated_at 2026-07-22.",
+      "url": "https://learn.microsoft.com/en-us/microsoftteams/platform/bots/calls-and-meetings/requirements-considerations-application-hosted-media-bots",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "M05",
+      "claim": "Teams recording: participant notification enforced for convenience and compliance recording; participant consent supported only for convenience recording; audio announcements off by default",
+      "verdict": "confirmed",
+      "evidence": "Table: 'Participant notification enforced: Yes | Yes'; 'Participant consent supported: Yes | No'; 'These policy-controlled announcements are off by default.' Compliance recording initiator 'Admin (system)'. updated_at 2026-11-17.",
+      "url": "https://learn.microsoft.com/en-us/microsoftteams/teams-recording-policy",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "G01",
+      "claim": "18 U.S.C. 2511(2)(d) one-party consent unless criminal or tortious purpose",
+      "verdict": "confirmed",
+      "evidence": "'It shall not be unlawful under this chapter for a person not acting under color of law to intercept ... where such person is a party to the communication or where one of the parties to the communication has given prior consent ... unless such communication is intercepted for the purpose of committing any criminal or tortious act'",
+      "url": "https://www.law.cornell.edu/uscode/text/18/2511",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "G02",
+      "claim": "RCFP: about 11 states primarily all-party (CA, DE, FL, IL, MD, MA, MI caveat, MT, NH, PA, WA); MO/OR, CT/NV, HI/ME splits; interstate assume stricter law",
+      "verdict": "confirmed",
+      "evidence": "'About 11 states primarily have all-party consent requirements' with the 11 states as listed; Michigan '(at least for recordings made by a third party...)'; MO & OR all-party in person / one-party phone; CT & NV all-party phone / one-party in person; HI & ME all-party 'in particularly private places'; 'assume that the stricter state law will apply'. Guide disclaims: 'should not take the place of legal advice from a lawyer.'",
+      "url": "https://reporterscommittee.org/introduction-to-reporters-recording-guide/",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "G03",
+      "claim": "RCW 9.73.030: all-participant consent; consent obtained by announcement 'in any reasonably effective manner'; announcement must itself be recorded",
+      "verdict": "confirmed",
+      "evidence": "(1) 'without first obtaining the consent of all the participants in the communication'; (3) 'consent shall be considered obtained whenever one party has announced to all other parties'... PROVIDED 'if the conversation is to be recorded that said announcement shall also be recorded.' (WS06 source note said the proviso was 'not quoted in fetched text' - it is in the statute.)",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=9.73.030",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "G04",
+      "claim": "GDPR Art 9(1) biometric data for uniquely identifying a natural person is special category; Art 9(2)(a) explicit consent; Art 4(14) specific technical processing; Recital 51",
+      "verdict": "confirmed",
+      "evidence": "Art 4(14) ''biometric data' means personal data resulting from specific technical processing'; Art 9(1) 'biometric data for the purpose of uniquely identifying a natural person'; Art 9(2)(a) 'the data subject has given explicit consent ... for one or more specified purposes'; Recital 51 'only when processed through a specific technical means'.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "G06",
+      "claim": "ICO biometric recognition guidance under review after the Data (Use and Access) Act",
+      "verdict": "confirmed",
+      "evidence": "'Due to changes made by the Data (Use and Access) Act, this guidance is under review and may be subject to change.'",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/biometric-data-guidance-biometric-recognition/",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "G05",
+      "claim": "ePrivacy Art 5(1): interception or storage of communications without consent of the users concerned is prohibited",
+      "verdict": "corrected",
+      "evidence": "Art 5(1) applies to communications 'by means of a public communications network and publicly available electronic communications services' and prohibits interception 'by persons other than users, without the consent of the users concerned'; Art 5(2) business-record exception. The report summary drops both qualifiers.",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002L0058",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "P23",
+      "claim": "getDisplayMedia audio capture is Chromium-only: system audio on Windows/ChromeOS; tab audio only on macOS/Linux; Safari iOS 27 adds getDisplayMedia; not Chrome Android",
+      "verdict": "corrected",
+      "evidence": "BCD (main) still notes 'On Linux and macOS, only the audio of a tab can be captured' and lists safari_ios 27, chrome_android false, Firefox/Safari audio_capture_support false - so the WS06 claim matches BCD. But current Chromium source (main) DesktopMediaPickerController::IsSystemAudioCaptureSupported returns media::IsMacCatapSystemLoopbackCaptureSupported() on macOS, i.e. macOS >= 14.2 (media_switches.cc), with no feature flag; Linux system audio stays behind kPulseaudioLoopbackForScreenShare (DISABLED_BY_DEFAULT). addpipe blog (2026-02-19, Tier D) reports system-audio sharing via getDisplayMedia 'starting with Chrome 141 on macOS 14.2 or newer' for window or entire-screen shares. BCD's macOS note is stale.",
+      "url": "https://chromium.googlesource.com/chromium/src/+/refs/heads/main/chrome/browser/media/webrtc/desktop_media_picker_controller.cc",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "L01",
+      "claim": "Silero VAD LICENSE is MIT",
+      "verdict": "confirmed",
+      "evidence": "LICENSE: 'MIT License Copyright (c) 2020-present Silero Team'",
+      "url": "https://raw.githubusercontent.com/snakers4/silero-vad/master/LICENSE",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "L03",
+      "claim": "pyannote/segmentation-3.0 MIT, gated",
+      "verdict": "confirmed",
+      "evidence": "HF API: license tag 'license:mit', gated 'auto'.",
+      "url": "https://huggingface.co/api/models/pyannote/segmentation-3.0",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "L04",
+      "claim": "pyannote/speech-separation-ami-1.0 MIT, gated",
+      "verdict": "confirmed",
+      "evidence": "HF API: license 'mit', gated 'auto'.",
+      "url": "https://huggingface.co/api/models/pyannote/speech-separation-ami-1.0",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "L05",
+      "claim": "pyannote/speaker-diarization-community-1 CC-BY-4.0, gated (WhisperX default diarizer)",
+      "verdict": "confirmed",
+      "evidence": "HF API: license 'cc-by-4.0', gated 'auto'.",
+      "url": "https://huggingface.co/api/models/pyannote/speaker-diarization-community-1",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "L07",
+      "claim": "FireRedVAD Apache-2.0",
+      "verdict": "confirmed",
+      "evidence": "GitHub LICENSE is Apache License 2.0; HF FireRedTeam/FireRedVAD license 'apache-2.0' (HF repo exists, created 2026-02-11 - WS06 said 'HF repo id not verified').",
+      "url": "https://huggingface.co/api/models/FireRedTeam/FireRedVAD",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "L13",
+      "claim": "alibabasglab/MossFormer2_SE_48K Apache-2.0; ClearerVoice-Studio Apache-2.0",
+      "verdict": "confirmed",
+      "evidence": "HF API license 'apache-2.0'; repo LICENSE Apache 2.0.",
+      "url": "https://huggingface.co/api/models/alibabasglab/MossFormer2_SE_48K",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "L23",
+      "claim": "ctc-forced-aligner code BSD-2-Clause; default model MahmoudAshraf/mms-300m-1130-forced-aligner CC-BY-NC-4.0",
+      "verdict": "confirmed",
+      "evidence": "Repo LICENSE 'BSD 2-Clause License'; HF API license 'cc-by-nc-4.0'.",
+      "url": "https://huggingface.co/api/models/MahmoudAshraf/mms-300m-1130-forced-aligner",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "L26",
+      "claim": "Qwen3-ForcedAligner-0.6B Apache-2.0",
+      "verdict": "confirmed",
+      "evidence": "HF API license 'apache-2.0', not gated; safetensors total 917,728,896 params (0.9B, consistent with WS06 note).",
+      "url": "https://huggingface.co/api/models/Qwen/Qwen3-ForcedAligner-0.6B",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "L21",
+      "claim": "nara_wpe MIT; SepFormer models Apache-2.0; Asteroid MIT; GSS MIT",
+      "verdict": "confirmed",
+      "evidence": "nara_wpe LICENSE MIT (Paderborn 2018); speechbrain/sepformer-whamr and -wham16k-enhancement HF license apache-2.0; asteroid LICENSE MIT; desh2608/gss LICENSE MIT.",
+      "url": "https://raw.githubusercontent.com/fgnt/nara_wpe/master/LICENSE",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "P01",
+      "claim": "iOS: NSMicrophoneUsageDescription required (app exits without it); AVAudioApplication.requestRecordPermission iOS 17+; without permission app captures only silence",
+      "verdict": "confirmed",
+      "evidence": "requestRecordPermission: iOS 17.0+/macOS 14.0+; 'Unless a user grants your app permission to record audio, it captures only silence (zeroed out audio samples).' 'If an application attempts to access any of the device's microphones without a corresponding purpose string, the app exits.' NSMicrophoneUsageDescription: 'This key is required if your app uses APIs that access the device's microphone.'",
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudioapplication/requestrecordpermission(completionhandler:)",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "P02",
+      "claim": "iOS .record category: background recording needs 'audio' in UIBackgroundModes; calls/alarms/nonmixable sessions still interrupt",
+      "verdict": "confirmed",
+      "evidence": "'To continue recording audio when your app transitions to the background (for example, when the screen locks), add the audio value to the UIBackgroundModes key' and 'Using this category doesn't prevent phone calls, alarms, or other nonmixable audio sessions from interrupting the audio session.'",
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudiosession/category-swift.struct/record",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "P03",
+      "claim": "setPrefersEchoCancelledInput iOS 18.2+, playAndRecord + default mode, certain 2024+ iPhones",
+      "verdict": "confirmed",
+      "evidence": "Platforms iOS 18.2; 'valid only when used with playAndRecord category and default mode, and is only available on certain 2024 or later iPhone models.'",
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudiosession/setprefersechocancelledinput(_:)",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "P04",
+      "claim": "Mic modes are user-selected in Control Center; preferredMicrophoneMode is read-only to apps",
+      "verdict": "confirmed",
+      "evidence": "preferredMicrophoneMode (iOS 15+/macOS 12+): 'The microphone mode that the user selects in Control Center.' Apps observe via KVO.",
+      "url": "https://developer.apple.com/documentation/avfoundation/avcapturedevice/preferredmicrophonemode",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "P05",
+      "claim": ".bluetoothHighQualityRecording iOS 26, not in EU; .farFieldInput iOS 26.2 (Bluetooth, requires allowBluetoothHFP)",
+      "verdict": "confirmed",
+      "evidence": "bluetoothHighQualityRecording iOS 26.0: 'Bluetooth high-quality recording isn't currently supported in the European Union.' default mode only; may increase input latency. farFieldInput iOS 26.2: 'requires AVAudioSessionCategoryOptionAllowBluetoothHFP'.",
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudiosession/categoryoptions-swift.struct/bluetoothhighqualityrecording",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "P06",
+      "claim": "ScreenCaptureKit available on iOS/iPadOS 27 with capturesAudio",
+      "verdict": "confirmed",
+      "evidence": "ScreenCaptureKit platforms: iOS 27.0, iPadOS 27.0, macOS 12.3, Mac Catalyst 18.2, tvOS 27.0, visionOS 27.0. capturesAudio: iOS 27.0, macOS 13.0; 'A stream doesn't capture audio by default.'",
+      "url": "https://developer.apple.com/documentation/screencapturekit/scstreamconfiguration/capturesaudio",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "P06b",
+      "claim": "setPrefersNoInterruptionsFromSystemAlerts iOS 14.5: banner-style calls interrupt only if user accepts",
+      "verdict": "confirmed",
+      "evidence": "iOS 14.5+; 'The system only interrupts the audio session if the user accepts the call.' No effect with full-screen call style.",
+      "url": "https://developer.apple.com/documentation/avfaudio/avaudiosession/setprefersnointerruptionsfromsystemalerts(_:)",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "P21",
+      "claim": "macOS Core Audio process taps (AudioHardwareCreateProcessTap) macOS 14.2+; NSAudioCaptureUsageDescription; 'Screen & System Audio Recording' allows audio-only",
+      "verdict": "confirmed",
+      "evidence": "AudioHardwareCreateProcessTap: macOS 14.2. NSAudioCaptureUsageDescription: macOS 14.2, 'why your app is requesting access to capture system audio on macOS'. macOS User Guide: 'You can allow apps to record both your screen and audio, or just your audio.' Version selector shows 'macOS 27 Golden Gate', 'macOS Tahoe 26'.",
+      "url": "https://support.apple.com/guide/mac-help/control-access-screen-system-audio-recording-mchld6aa7d23/mac",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "P22",
+      "claim": "macOS 15+ periodic weekly/monthly screen-recording re-prompt widely reported but not found on Apple pages",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Apple's Restrictions MDM payload documents forceBypassScreenCaptureAlert ('If true, then the system bypasses the presentation of a screen capture alert.' Available: macOS 15.1+), so the alert and an MDM bypass are officially documented; periodicity itself is still only community-reported (Jamf community 'Monthly TCC Prompts - macOS v15', Apple Developer Forums thread 762532 - no Apple staff answer). Apple 'Manage privacy consent' page (published 2026-11-03) adds managed consent defaults for supervised iOS 27/iPadOS 27/macOS 27 devices shown in one consolidated user prompt.",
+      "url": "https://developer.apple.com/documentation/devicemanagement/restrictions",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "P07b",
+      "claim": "iPhone Local Capture records video calls to Files; Voice Isolation/Wide Spectrum not applied",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "'Local Capture records high-quality audio and video directly to your iPhone'; saved 'in the Downloads folder in the Files app'; 'Voice Isolation and Wide Spectrum don't apply to a Local Capture recording.' The page does not say whether other call participants are notified (privacy-relevant gap not flagged by WS06).",
+      "url": "https://support.apple.com/guide/iphone/improve-audio-and-record-video-calls-iph8dc8a5c3c/ios",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "P09",
+      "claim": "Android 14+ microphone FGS type + FOREGROUND_SERVICE_MICROPHONE; cannot create mic FGS from background or BOOT_COMPLETED (exemptions)",
+      "verdict": "confirmed",
+      "evidence": "'The RECORD_AUDIO runtime permission is subject to while-in-use restrictions. For this reason, you cannot create a microphone foreground service while your app is in the background and you cannot launch a microphone foreground service from a BOOT_COMPLETED receiver, with a few exceptions.'",
+      "url": "https://developer.android.com/develop/background-work/services/fgs/service-types",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "P10",
+      "claim": "Android 15: dataSync and mediaProcessing FGS limited to 6 h per 24 h; no mic FGS cap",
+      "verdict": "confirmed",
+      "evidence": "'The system permits an app's dataSync services to run for a total of 6 hours in a 24-hour period'; same for mediaProcessing; timer resets when user foregrounds app. Microphone mentioned only for BOOT_COMPLETED restriction ('in place for microphone since Android 14'); no microphone time limit stated.",
+      "url": "https://developer.android.com/about/versions/15/behavior-changes-15",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "P11",
+      "claim": "Android: two ordinary apps never capture at once; during MODE_IN_CALL/MODE_IN_COMMUNICATION 'The call always receives audio'; exceptions accessibility service or privileged app with CAPTURE_AUDIO_OUTPUT; Android 9 background apps receive silence; isClientSilenced()",
+      "verdict": "confirmed",
+      "evidence": "'Two ordinary apps can never capture audio at the same time.' 'The call always receives audio.' 'The app can capture audio if it is an accessibility service.' privileged pre-installed app with CAPTURE_AUDIO_OUTPUT for VOICE_UPLINK/DOWNLINK. Android 9: app without FGS/foreground UI 'received silence'. isClientSilenced() documented.",
+      "url": "https://developer.android.com/media/platform/sharing-audio-input",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "P13",
+      "claim": "AudioPlaybackCapture Android 10+: RECORD_AUDIO + MediaProjection prompt; only USAGE_MEDIA/GAME/UNKNOWN with ALLOW_CAPTURE_BY_ALL; apps can opt out",
+      "verdict": "confirmed",
+      "evidence": "'introduced in Android 10'; requirements RECORD_AUDIO, user-approved createScreenCaptureIntent prompt, same user profile; player usage must be USAGE_MEDIA, USAGE_GAME or USAGE_UNKNOWN; policy ALLOW_CAPTURE_BY_ALL; opt-out via allowAudioPlaybackCapture=false / ALLOW_CAPTURE_BY_SYSTEM/NONE. (Voice-communication exclusion is an inference from the usage list - correctly worded.)",
+      "url": "https://developer.android.com/media/platform/av-capture",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "P14",
+      "claim": "Google Phone app call recording: both parties notified with disclosure; region-limited; 'Many jurisdictions require consent by all parties'; stored on device",
+      "verdict": "confirmed",
+      "evidence": "'both parties are notified with a disclosure that the call is being recorded'; 'Many jurisdictions require consent by all parties to record the call.'; 'stored on your device. Calls aren't saved or backed up off-device.' Non-Pixel Android 9+, Pixel 6+ Android 14+. Also offers 'Always record' for unknown numbers/selected contacts.",
+      "url": "https://support.google.com/phoneapp/answer/9803950",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "P15",
+      "claim": "Google Play: Accessibility API cannot be requested for remote call audio recording",
+      "verdict": "confirmed",
+      "evidence": "'The Accessibility API is not designed and cannot be requested for: ... remote call audio recording'; 'Don't ... bypass privacy controls, or record remote call audio.'",
+      "url": "https://support.google.com/googleplay/android-developer/answer/9888170",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "P16",
+      "claim": "Android 17 (API 37): app memory limits by device RAM; background audio hardening restricts playback/focus/volume (not capture)",
+      "verdict": "confirmed",
+      "evidence": "'Android 17 (API level 37)'; 'app memory limits based on the device's total RAM'; hardening covers 'audio playback, audio focus requests, and volume change APIs'; impacted API table lists no capture APIs; VoIP apps 'must already meet the requirements ... to successfully record audio'.",
+      "url": "https://developer.android.com/about/versions/17/changes/bg-audio",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "P17",
+      "claim": "Android 12+ status-bar mic indicator",
+      "verdict": "confirmed",
+      "evidence": "'Status bar icons show each time an app has ongoing user-sensitive microphone, camera, or location access.' 'In Android 12 or higher...'; recent access 15 s.",
+      "url": "https://source.android.com/docs/core/permissions/privacy-indicators",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "P18",
+      "claim": "Windows: desktop apps cannot be individually toggled for microphone",
+      "verdict": "confirmed",
+      "evidence": "'Desktop apps cannot be individually toggled'; 'Let desktop apps access your microphone'; desktop apps 'might still be able to access your camera or microphone even when these settings are turned off'; taskbar mic icon.",
+      "url": "https://support.microsoft.com/en-us/windows/windows-camera-microphone-and-privacy-a83257bc-e990-d54a-d212-b5e41beba857",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "P19",
+      "claim": "Windows WASAPI loopback (AUDCLNT_STREAMFLAGS_LOOPBACK, shared mode, DRM blocked by trusted drivers); process loopback min Windows 10 Build 20348; no consent prompt described",
+      "verdict": "confirmed",
+      "evidence": "Loopback page (updated 2025-04-16): StreamFlags AUDCLNT_STREAMFLAGS_LOOPBACK; 'only for a shared-mode stream'; 'a trusted audio driver does not permit a loopback device to capture digital streams that contain protected content'; no consent/prompt text. AUDIOCLIENT_PROCESS_LOOPBACK_PARAMS: 'Minimum supported client Windows 10 Build 20348' (updated 2024-02-22).",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/coreaudio/loopback-recording",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "P20",
+      "claim": "Windows RAW mode has no AEC/AGC/NS; Deep Noise Suppression effect GUID from Windows 11 24H2",
+      "verdict": "confirmed",
+      "evidence": "'Raw capture streams must not include any time varying or adaptive processing, such as echo control, automatic gain control, or noise suppression.' 'Starting in Windows 11, version 24H2, a new GUID is available to enable Deep Noise Suppression.' updated 2025-08-08.",
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/audio-signal-processing-modes",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "M02",
+      "claim": "Zoom RTMS: live audio/video/transcript without bots; separated audio for individual and merged tracks; consent mechanics Not Verified",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "RTMS overview: 'To use RTMS, you'll need credits on your account'; WebSocket default, SRT in V2; no participant bots. RTMS for Meetings: 'Separated audio for individual and merged tracks'; 'you'll need Zoom Developer Pack credits'. Participant UX page: disclosure 'The content of this meeting is being sent to one or more apps.'; app name shown in video tiles; participant requests need host approval; admins can set auto-start. Developer pricing page gives no per-minute RTMS rate (only 'Flexible credit usage ... Realtime Media Streams'). Tier D partner (Recall.ai) forum reply: 0.01 credit/min without transcription, 0.02 with.",
+      "url": "https://developers.zoom.us/docs/rtms/meetings/ux-participant/",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "M06",
+      "claim": "Twilio RecordingChannels dual records each party of a 2-party call separately ('per-party channels'); customer must comply with consent laws",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "'mono or dual and the default is mono'; 'dual records each party of a 2-party call into separate channels'; 'you need to comply with certain laws and regulations ... including those regarding obtaining consent to record'; 'Twilio recommends that you consult with your legal counsel.' For conferences only the first participant who joins with recording enabled gets its own channel and everyone else is mixed on the other (requires 'Dual-channel Recording for Conference'); recordings are stored at Twilio in dual-channel format by default and metadata is kept 40 days after deletion. 'Per-party channels' overstates the multi-party case.",
+      "url": "https://www.twilio.com/docs/voice/api/recording",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "L15",
+      "claim": "Meta denoiser CC-BY-NC-4.0, archived 2023-10-31",
+      "verdict": "confirmed",
+      "evidence": "Banner: 'This repository was archived by the owner on Oct 31, 2023. It is now read-only.' LICENSE: Attribution-NonCommercial 4.0 International.",
+      "url": "https://github.com/facebookresearch/denoiser",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "L16",
+      "claim": "Demucs MIT, archived 2025-01-01, fork adefossez/demucs for important bug fixes",
+      "verdict": "confirmed",
+      "evidence": "Banner: 'archived by the owner on Jan 1, 2025'; README: not maintained; fork github.com/adefossez/demucs; MIT licence.",
+      "url": "https://github.com/facebookresearch/demucs",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "L28",
+      "claim": "stable-ts MIT, archived 2026-05-30, development indefinitely paused",
+      "verdict": "confirmed",
+      "evidence": "Banner: 'This repository was archived by the owner on May 30, 2026. It is now read-only.'; 'Development on this repository is indefinitely paused.'; MIT.",
+      "url": "https://github.com/jianfch/stable-ts",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "L10",
+      "claim": "RNNoise BSD-3-Clause",
+      "verdict": "confirmed",
+      "evidence": "COPYING: 3-clause BSD text (Jean-Marc Valin, Amazon, Mozilla, Xiph.Org, Mark Borgerding).",
+      "url": "https://raw.githubusercontent.com/xiph/rnnoise/main/COPYING",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "L11",
+      "claim": "DeepFilterNet MIT OR Apache-2.0",
+      "verdict": "confirmed",
+      "evidence": "LICENSE: 'Licensed under either of Apache License, Version 2.0 ... MIT license ... at your option.'",
+      "url": "https://raw.githubusercontent.com/Rikorose/DeepFilterNet/main/LICENSE",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "L12",
+      "claim": "GTCRN MIT",
+      "verdict": "confirmed",
+      "evidence": "LICENSE: 'MIT License Copyright (c) 2024 Rong Xiaobin'.",
+      "url": "https://raw.githubusercontent.com/Xiaobin-Rong/gtcrn/main/LICENSE",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "L14",
+      "claim": "resemble-enhance MIT",
+      "verdict": "confirmed",
+      "evidence": "LICENSE: 'MIT License Copyright (c) 2023 Resemble AI'.",
+      "url": "https://raw.githubusercontent.com/resemble-ai/resemble-enhance/main/LICENSE",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "L19",
+      "claim": "py-webrtcvad MIT (+ WebRTC BSD-3)",
+      "verdict": "confirmed",
+      "evidence": "LICENSE: 'The MIT License (MIT) Copyright (c) 2016 John Wiseman'.",
+      "url": "https://raw.githubusercontent.com/wiseman/py-webrtcvad/master/LICENSE",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "L20",
+      "claim": "SpeexDSP licence unknown (COPYING 403), commercial_use unknown",
+      "verdict": "corrected",
+      "evidence": "COPYING on the official xiph GitHub mirror is a 3-clause BSD licence (Xiph.org Foundation, Jean-Marc Valin, Analog Devices, CSIRO, David Rowe, EpicGames, Jutta Degener/Carsten Bormann): redistribution and use in source and binary forms permitted with notice retention and no-endorsement clause.",
+      "url": "https://raw.githubusercontent.com/xiph/speexdsp/main/COPYING",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "L22",
+      "claim": "WhisperX code BSD-2-Clause",
+      "verdict": "confirmed",
+      "evidence": "LICENSE: 'BSD 2-Clause License Copyright (c) 2024, Max Bain'.",
+      "url": "https://raw.githubusercontent.com/m-bain/whisperX/main/LICENSE",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "L24",
+      "claim": "torchaudio code licence not verified (record license_code null)",
+      "verdict": "corrected",
+      "evidence": "pytorch/audio LICENSE: 'BSD 2-Clause License Copyright (c) 2017 Facebook Inc. (Soumith Chintala)'. MMS_FA weights remain CC-BY-NC-4.0 per WS06.",
+      "url": "https://raw.githubusercontent.com/pytorch/audio/main/LICENSE",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "L25",
+      "claim": "NeMo (NFA) Apache-2.0",
+      "verdict": "confirmed",
+      "evidence": "NVIDIA/NeMo LICENSE: Apache License 2.0.",
+      "url": "https://raw.githubusercontent.com/NVIDIA/NeMo/main/LICENSE",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "L27",
+      "claim": "MFA code MIT; pretrained model licences unverified -> commercial_use unknown",
+      "verdict": "corrected",
+      "evidence": "MFA LICENSE is MIT-style text (Copyright 2016 Montreal Corpus Tools). mfa-models repo LICENSE is 'Attribution 4.0 International' (CC BY 4.0); the English MFA acoustic model v3.1.0 page states 'License: CC BY 4.0'. CC BY 4.0 permits commercial use with attribution; per-model pages should still be checked.",
+      "url": "https://mfa-models.readthedocs.io/en/latest/acoustic/English/English%20MFA%20acoustic%20model%20v3_1_0.html",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "L29",
+      "claim": "whisper-timestamped AGPL-3.0",
+      "verdict": "confirmed",
+      "evidence": "LICENSE: GNU AFFERO GENERAL PUBLIC LICENSE Version 3.",
+      "url": "https://raw.githubusercontent.com/linto-ai/whisper-timestamped/master/LICENSE",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "L30",
+      "claim": "Gentle MIT",
+      "verdict": "confirmed",
+      "evidence": "COPYING: 'The MIT License (MIT) Copyright (c) 2015 Robert M Ochshorn'.",
+      "url": "https://raw.githubusercontent.com/lowerquality/gentle/master/COPYING",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "L09",
+      "claim": "Picovoice Cobra: SDK repo Apache-2.0; engine proprietary (AccessKey); commercial restricted",
+      "verdict": "unverifiable",
+      "evidence": "Repo LICENSE is Apache 2.0 (confirmed). picovoice.ai/pricing/ returned no text to WebFetch (JavaScript); DuckDuckGo shows its title as 'Contact Picovoice Sales - On-Device AI for Enterprises'. Commercial terms of the AccessKey-gated engine could not be read.",
+      "url": "https://raw.githubusercontent.com/Picovoice/cobra/main/LICENSE",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "L17",
+      "claim": "NVIDIA AFX (Maxine) SDK licence unknown; developer page 503",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "developer.nvidia.com/maxine still HTTP 503 on 2026-12-13; AFX User Guide (updated 2026-09-22) has no licence text. NGC 'Windows Audio Effects SDK Collection' (updated 2026-10-05) is shown as premium content: 'Subscribe to the product below to access this premium content' (NVIDIA AI Enterprise) plus Developer Program and Licensing Portal links. DuckDuckGo also surfaces a 'Maxine SDK License (1Apr2021)' PDF (not read).",
+      "url": "https://catalog.ngc.nvidia.com/orgs/nvidia/teams/maxine/collections/maxine_windows_audio_effects_sdk_collection",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "L08",
+      "claim": "funasr/fsmn-vad weights Apache-2.0, commercial yes; FunASR toolkit licence not checked (license_code null)",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "HF card for funasr/fsmn-vad carries licence tag apache-2.0 and does not link the FunASR model licence. The FunASR toolkit repo LICENSE is MIT. The FunASR README says pretrained weights are licensed separately and that model cards linking the FunASR Model Open Source License Agreement are governed by it; MODEL_LICENSE v1.1 adds attribution, a non-denigration clause with automatic forfeiture of the licence, and revisions that take effect automatically. So the HF copy is Apache-2.0, but other FunASR checkpoints (e.g. ModelScope copies) may carry the stricter model licence.",
+      "url": "https://raw.githubusercontent.com/modelscope/FunASR/main/MODEL_LICENSE",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "L06b",
+      "claim": "NVIDIA Open Model License permits commercial use (MarbleNet v2.0 commercial_use yes)",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "NVIDIA Open Model License Agreement (Last Modified Oct 24, 2025): 'Models are commercially usable.' Distribution must include a copy of the Agreement and a 'Licensed by NVIDIA Corporation under the NVIDIA Open Model License' notice; rights terminate automatically if the model's guardrails are bypassed or disabled without a substantially similar replacement, and on patent/copyright litigation against NVIDIA over the model. WS06 records only 'yes' with no conditions.",
+      "url": "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "L18",
+      "claim": "Krisp SDK proprietary, commercial restricted; vendor claims -46% WER (-70% under background speech), baseline undisclosed",
+      "verdict": "confirmed",
+      "evidence": "krisp.ai/developers/: 'Request SDK Access' (no public SDK price on the page); VIVA 2.5 Voice Isolation 'cutting word error rate by 46% on average and 70% on background speech conditions' with no baseline, engine or dataset described. The claim applies to the server-side VIVA SDK for voice AI agents, not specifically the RTC SDK.",
+      "url": "https://krisp.ai/developers/",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "L19b",
+      "claim": "webrtc/aec3 and WebRTC VAD code BSD-3-Clause, commercial yes",
+      "verdict": "confirmed",
+      "evidence": "WebRTC LICENSE (main): 3-clause BSD text, 'Copyright (c) 2011, The WebRTC project authors. All rights reserved.'",
+      "url": "https://webrtc.googlesource.com/src/+/refs/heads/main/LICENSE",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "L22b",
+      "claim": "WhisperX is a permissive option for commercial alignment 'after checking the licence of each per-language wav2vec2 alignment model' (licences 'not checked individually')",
+      "verdict": "corrected",
+      "evidence": "whisperx/alignment.py (main) DEFAULT_ALIGN_MODELS_TORCH: en WAV2VEC2_ASR_BASE_960H; fr/de/es/it VOXPOPULI_ASR_BASE_10K_FR/DE/ES/IT. torchaudio docs: VoxPopuli bundles 'Originally published by the authors of VoxPopuli ... under CC BY-NC 4.0 and redistributed with the same license'; WAV2VEC2_ASR_BASE_960H 'under MIT License'. HF API for DEFAULT_ALIGN_MODELS_HF: vi nguyenvulebinh/wav2vec2-base-vi-vlsp2020 cc-by-nc-4.0; da saattrupdan/wav2vec2-xls-r-300m-ftspeech 'other'; hi theainerd/Wav2Vec2-large-xlsr-hindi and hr classla/wav2vec2-xls-r-parlaspeech-hr no licence declared; sv KBLab cc0-1.0; ja jonatasgrosman, ko kresnik, no NbAiLab apache-2.0. So out of the box, French, German, Spanish, Italian and Vietnamese alignment is non-commercial.",
+      "url": "https://raw.githubusercontent.com/m-bain/whisperX/main/whisperx/alignment.py",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "L24b",
+      "claim": "torchaudio MMS_FA weights CC-BY-NC-4.0",
+      "verdict": "confirmed",
+      "evidence": "'Published by the authors of Scaling Speech Technology to 1,000+ Languages [Pratap et al., 2023] under CC-BY-NC 4.0 License.'",
+      "url": "https://docs.pytorch.org/audio/main/generated/torchaudio.pipelines.MMS_FA.html",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "P12",
+      "claim": "Android VOICE_CALL, VOICE_UPLINK, VOICE_DOWNLINK and REMOTE_SUBMIX need CAPTURE_AUDIO_OUTPUT, 'not available to third-party applications'",
+      "verdict": "confirmed",
+      "evidence": "MediaRecorder.AudioSource: 'Capturing from VOICE_CALL source requires the Manifest.permission.CAPTURE_AUDIO_OUTPUT permission'; for remote submix, VOICE_DOWNLINK and VOICE_UPLINK: 'This permission is reserved for use by system components and is not available to third-party applications.'",
+      "url": "https://developer.android.com/reference/android/media/MediaRecorder.AudioSource",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "P12b",
+      "claim": "Android 16: JobScheduler quotas also apply alongside an FGS",
+      "verdict": "confirmed",
+      "evidence": "Android 16 behaviour changes (all apps): 'jobs that are executing concurrently with a foreground service will adhere to the job runtime quota'; impacts WorkManager, JobScheduler and DownloadManager; suggests user-initiated data transfer jobs instead.",
+      "url": "https://developer.android.com/about/versions/16/behavior-changes-all",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "P24",
+      "claim": "Chrome intensive throttling (hidden >5 min, silent >=30 s, no WebRTC) runs timers once per minute; pages that played audio in the last 30 s or use WebRTC are exempt",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Chrome 88 timer-throttling post: intensive throttling applies when 'The page has been hidden for more than 5 minutes', 'The chain count is 5 or greater', 'The page has been silent for at least 30 seconds', 'WebRTC is not in use'; timers checked 'once per minute'. Also 'a silent audio track doesn't count'. WS06 omits the chain-count condition and the silent-audio caveat.",
+      "url": "https://developer.chrome.com/blog/timer-throttling-in-chrome-88",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "P25",
+      "claim": "Permissions-Policy microphone defaults to 'self'",
+      "verdict": "confirmed",
+      "evidence": "MDN: 'The default allowlist for microphone is self.' Blocked use makes getUserMedia() reject with NotAllowedError. (The iframe allow attribute and secure-context points are general Permissions-Policy/getUserMedia behaviour, not restated on this page.)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy/microphone",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "M07",
+      "claim": "Recommend Teams policy-based recording as an official meeting-platform API path for the product (step 5)",
+      "verdict": "corrected",
+      "evidence": "Teams compliance recording (updated 2026-11-12): 'This solution is designed specifically to turn on policy-based compliance recording with Teams. Any other use of this solution isn't supported.' Eligible user licences: Microsoft 365 A3/A5/E3/E5/G3/G5/Business Premium/Business Standard, Office 365 A3/A5/E3/E5, Teams Rooms, Teams Shared Device. 'Recorder bot must run on a Windows Virtual Machine and be deployed in Azure'. 'Microsoft only supports compliance recording solutions from the listed, certified partners' and 'reserves the right to reject support cases where a non-certified Compliance Recording solution is used.' Not supported for 'Public Switched Telephone Network (PSTN) Calls for India users'. Recording policy page: compliance recording has 'Participant consent supported: No'.",
+      "url": "https://learn.microsoft.com/en-us/microsoftteams/teams-recording-compliance",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "M09",
+      "claim": "Gap: Google Meet REST artefacts as a replacement for the Media API not verified",
+      "verdict": "corrected",
+      "evidence": "Meet REST API artifacts guide: recordings, transcripts, transcript entries and smart notes; 'To produce artifacts, participants must configure them in Meet before the conference ends'; 'After a conference ends, Meet saves recordings, transcripts, and smart notes to the meeting organizer's Google Drive'; 'Transcript entries provided by the Meet REST API are deleted 30 days after the conference ends.' Post-meeting only; no live audio.",
+      "url": "https://developers.google.com/workspace/meet/api/guides/artifacts",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "G07",
+      "claim": "California PC 632 all-party consent (primary text not retrieved, Not Independently Verified)",
+      "verdict": "unverifiable",
+      "evidence": "leginfo.legislature.ca.gov codes_displaySection (PEN 632) returned HTTP 403 and law.justia.com returned 403 on 2026-12-13. RCFP guide (secondary) lists California among the about 11 primarily all-party states, so the all-party default stands on a secondary source only.",
+      "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PEN&sectionNum=632",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "G08",
+      "claim": "47 CFR 64.501 labelled 'beep rule' as a recording-consent requirement (primary text not retrieved)",
+      "verdict": "corrected",
+      "evidence": "govinfo CFR text of 47 CFR 64.501 ('Recording of telephone conversations with telephone companies'): it bars a telephone common carrier from using a recording device on interstate or foreign conversations between a member of the public and the carrier's own staff unless (a) all parties consent, (b) a verbal notification is given at the start and recorded, or (c) an automatic tone warning device is used. It governs carriers, not apps or their users.",
+      "url": "https://www.govinfo.gov/link/cfr/47/64?sectionnum=501&year=mostrecent&link-type=xml",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "G09",
+      "claim": "Consent section flagged as not legal advice, with primary or authoritative sources",
+      "verdict": "confirmed",
+      "evidence": "Report line 8: 'Part 4 is a high-level summary of primary legal sources and is not legal advice'; section 3.4 heading '(not legal advice)'. Primary sources it cites (18 USC 2511, RCW 9.73.030, EUR-Lex GDPR/ePrivacy, ICO) were re-read; RCFP guide itself says it 'should not take the place of legal advice from a lawyer.'",
+      "url": "https://reporterscommittee.org/introduction-to-reporters-recording-guide/",
+      "accessed": "2026-12-13"
+    },
+    {
+      "claim_id": "G10",
+      "claim": "India DPDP Act/Rules: primary text not retrieved (Not Independently Verified)",
+      "verdict": "corrected",
+      "evidence": "PIB backgrounder (2025-11-17): DPDP Rules, 2025 notified on 14 November 2025; 18-month phased compliance; each Data Fiduciary must issue a separate consent notice; Consent Managers must be India-based companies; personal-data breaches must be reported to affected individuals without delay; rights requests answered within 90 days; penalties up to Rs 250 crore. MeitY Rules PDF itself not fetched.",
+      "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf",
+      "accessed": "2026-12-13"
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "WS06-COM-F01",
+      "severity": "important",
+      "location": "workstreams/WS06-real-world-audio-platforms.md section 3.3.5 'getDisplayMedia audio' row and section 3.3.6 'Web' row, column (b); source S-WS06-255",
+      "claim": "Audio capture is Chromium-only: system audio on Windows/ChromeOS when sharing a screen; tab audio only on macOS/Linux. Web (b): tab audio (all desktop OS) or system audio (Windows/ChromeOS) via getDisplayMedia.",
+      "issue_type": "outdated",
+      "verdict": "corrected",
+      "evidence": "Chromium main: DesktopMediaPickerController::IsSystemAudioCaptureSupported() returns media::IsMacCatapSystemLoopbackCaptureSupported() on macOS for getDisplayMedia requests; media/base/media_switches.cc gates that on macOS 14.2 or later (Core Audio tap). Linux screen-share system audio stays behind kPulseaudioLoopbackForScreenShare (DISABLED_BY_DEFAULT). addpipe test write-up (2026-02-19, Tier D) reports system-audio capture via getDisplayMedia starting with Chrome 141 on macOS 14.2 or newer, for window or full-screen shares. MDN browser-compat-data (main) still says 'On Linux and macOS, only the audio of a tab can be captured'. WS06 copied that stale note. The rest of the row (Firefox/Safari no audio capture, not on Chrome Android, Safari iOS 27 adds getDisplayMedia) matches BCD. Also https://chromium.googlesource.com/chromium/src/+/refs/heads/main/media/base/media_switches.cc and https://blog.addpipe.com/getdisplaymedia-allows-capturing-the-screen-with-system-sounds-on-chrome-on-macos/ (accessed 2026-12-13).",
+      "evidence_url": "https://chromium.googlesource.com/chromium/src/+/refs/heads/main/chrome/browser/media/webrtc/desktop_media_picker_controller.cc",
+      "proposed_correction": "Change to: 'Audio capture is Chromium-only. System audio when sharing a screen on Windows, ChromeOS and, in current Chrome (about version 141+), macOS 14.2+ (Chromium source, Tier C; addpipe test, Tier D; MDN BCD still says tab-only, so log it as a contradiction). Linux: tab audio only by default. Firefox and Safari: no audio capture.' In section 3.3.6 Web (b): 'tab audio (all desktop OS) or system audio (Windows, ChromeOS, macOS 14.2+ in recent Chrome), prompted each time'. This opens a browser route to capture desktop meeting-app audio on Macs.",
+      "related_claim_ids": [
+        "P23"
+      ]
+    },
+    {
+      "finding_id": "WS06-COM-F02",
+      "severity": "important",
+      "location": "workstreams/WS06-real-world-audio-platforms.md section 3.2.5 'Licences' bullet ('Permissive options ... WhisperX code (BSD-2), after checking the licence of each per-language wav2vec2 alignment model'); WS06-models.json m-bain/whisperx license_weights/notes",
+      "claim": "WhisperX is a permissive alignment option for a commercial product once per-language model licences are checked; per-language licences 'vary and were not checked individually'.",
+      "issue_type": "license",
+      "verdict": "corrected",
+      "evidence": "whisperx/alignment.py (main): DEFAULT_ALIGN_MODELS_TORCH maps en to WAV2VEC2_ASR_BASE_960H and fr/de/es/it to VOXPOPULI_ASR_BASE_10K_*. torchaudio docs: the VoxPopuli bundles were published 'under CC BY-NC 4.0 and redistributed with the same license'; WAV2VEC2_ASR_BASE_960H is 'under MIT License'. HF API on DEFAULT_ALIGN_MODELS_HF: vi nguyenvulebinh/wav2vec2-base-vi-vlsp2020 cc-by-nc-4.0; da saattrupdan/wav2vec2-xls-r-300m-ftspeech 'other'; hi theainerd/Wav2Vec2-large-xlsr-hindi and hr classla/wav2vec2-xls-r-parlaspeech-hr declare no licence; ja/ko/no apache-2.0; sv cc0-1.0. So French, German, Spanish, Italian and Vietnamese defaults are non-commercial. Also https://docs.pytorch.org/audio/main/generated/torchaudio.pipelines.VOXPOPULI_ASR_BASE_10K_FR.html (accessed 2026-12-13).",
+      "evidence_url": "https://raw.githubusercontent.com/m-bain/whisperX/main/whisperx/alignment.py",
+      "proposed_correction": "In section 3.2.5 add: 'WhisperX default aligners for French, German, Spanish and Italian (torchaudio VoxPopuli) and Vietnamese are CC BY-NC 4.0. Danish is a custom licence; Hindi and Croatian declare none; English (wav2vec2 base 960h) is MIT. Commercial use must pass an explicitly licensed --align_model per language, or use NFA or Qwen3-ForcedAligner.' Put the same list in the whisperx record's license_weights/notes and keep commercial_use 'restricted'.",
+      "related_claim_ids": [
+        "L22b"
+      ]
+    },
+    {
+      "finding_id": "WS06-COM-F03",
+      "severity": "important",
+      "location": "workstreams/WS06-real-world-audio-platforms.md section 3.4 workflow step 5; section 3.3.6 'Server-side' row and column (c)",
+      "claim": "Prefer official meeting-platform APIs (Zoom RTMS, Teams policy-based recording) that show platform-native notices.",
+      "issue_type": "unsupported",
+      "verdict": "corrected",
+      "evidence": "Teams compliance recording (updated 2026-11-12): 'This solution is designed specifically to turn on policy-based compliance recording with Teams. Any other use of this solution isn't supported.' Needs eligible user licences (M365 A3/A5/E3/E5/G3/G5/Business Premium/Business Standard; O365 A3/A5/E3/E5; Teams Rooms; Shared Device). Tenant admins assign recording policies. 'Recorder bot must run on a Windows Virtual Machine and be deployed in Azure'. 'Microsoft only supports compliance recording solutions from the listed, certified partners' and may reject support cases for non-certified ones. Not supported for PSTN calls of India users. Recording page (updated 2026-11-17): compliance recording 'Participant consent supported: No'. Graph callTranscript (updated 2026-10-01) is a documented post-meeting route: OnlineMeetingTranscript.Read.All (delegated or application) or RSC OnlineMeetingTranscript.Read.Chat. Application use needs a tenant application access policy, and admins can turn off Graph transcript access (403) or speaker attribution (https://learn.microsoft.com/en-us/graph/api/calltranscript-get, accessed 2026-12-13).",
+      "evidence_url": "https://learn.microsoft.com/en-us/microsoftteams/teams-recording-compliance",
+      "proposed_correction": "Change step 5 to: 'Prefer platform APIs with platform-native notices: Zoom RTMS (paid credits; in-meeting disclosure) and, for Teams, post-meeting Graph transcripts/recordings under tenant-admin consent. Teams policy-based (compliance) recording is supported only for compliance use by certified partners. It needs eligible licences, tenant-assigned policies and Azure Windows bots, and offers notification but not participant consent. Use it only for enterprise compliance customers.' Make the section 3.3.6 Teams note match.",
+      "related_claim_ids": [
+        "M07",
+        "M03",
+        "M05"
+      ]
+    },
+    {
+      "finding_id": "WS06-COM-F04",
+      "severity": "minor",
+      "location": "workstreams/WS06-real-world-audio-platforms.md section 3.4 table, 'EU ePrivacy' row; S-WS06-270",
+      "claim": "Art. 5(1): interception or storage of communications without consent of the users concerned is prohibited (national transpositions vary).",
+      "issue_type": "other",
+      "verdict": "corrected",
+      "evidence": "Directive 2002/58/EC Art 5(1) covers communications 'by means of a public communications network and publicly available electronic communications services'. It requires Member States to prohibit listening, tapping, storage or other interception 'by persons other than users, without the consent of the users concerned', unless legally authorised. Art 5(2) keeps legally authorised recording in lawful business practice. The WS06 summary drops the network/service scope, the 'persons other than users' qualifier and the Art 5(2) exception.",
+      "evidence_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32002L0058",
+      "proposed_correction": "Change to: 'Art. 5(1): Member States must prohibit listening, tapping, storage or other interception of communications over public electronic communications services by persons other than users, without the users' consent (except as legally authorised). Art. 5(2) allows legally authorised business-record recording. Whether a participant's own recording is caught depends on national law, and GDPR applies regardless.'",
+      "related_claim_ids": [
+        "G05"
+      ]
+    },
+    {
+      "finding_id": "WS06-COM-F05",
+      "severity": "minor",
+      "location": "WS06-models.json xiph/speexdsp (license_code null, commercial_use unknown); report section 3.2.1 'AEC / DSP xiph/speexdsp' row; section 1 coverage table",
+      "claim": "SpeexDSP licence unknown (licence file 403); commercial use unknown.",
+      "issue_type": "license",
+      "verdict": "corrected",
+      "evidence": "COPYING on the xiph/speexdsp GitHub mirror (main) is a 3-clause BSD licence (Xiph.Org Foundation, Jean-Marc Valin and other contributors). It permits source and binary redistribution if the notice is kept and the no-endorsement clause is respected.",
+      "evidence_url": "https://raw.githubusercontent.com/xiph/speexdsp/main/COPYING",
+      "proposed_correction": "Set license_code 'BSD-3-Clause' and commercial_use 'yes'. Add the COPYING URL as a Tier C source and remove SpeexDSP from the unknown-licence lists.",
+      "related_claim_ids": [
+        "L20"
+      ]
+    },
+    {
+      "finding_id": "WS06-COM-F06",
+      "severity": "minor",
+      "location": "WS06-models.json torchaudio/mms_fa license_code (null; notes 'torchaudio code licence not verified'); report section 3.2.1 row 'torchaudio/mms_fa' ('— / CC-BY-NC-4.0')",
+      "claim": "torchaudio code licence not verified.",
+      "issue_type": "license",
+      "verdict": "corrected",
+      "evidence": "pytorch/audio LICENSE: 'BSD 2-Clause License, Copyright (c) 2017 Facebook Inc. (Soumith Chintala)'. MMS_FA weights confirmed CC-BY-NC 4.0 on the torchaudio docs page (https://docs.pytorch.org/audio/main/generated/torchaudio.pipelines.MMS_FA.html).",
+      "evidence_url": "https://raw.githubusercontent.com/pytorch/audio/main/LICENSE",
+      "proposed_correction": "Set license_code 'BSD-2-Clause' and keep license_weights 'CC-BY-NC-4.0' and commercial_use 'restricted'. The forced_align function can be used commercially with a permissively licensed acoustic model.",
+      "related_claim_ids": [
+        "L24"
+      ]
+    },
+    {
+      "finding_id": "WS06-COM-F07",
+      "severity": "minor",
+      "location": "WS06-models.json montrealcorpustools/montreal-forced-aligner (license_weights null, commercial_use unknown); report section 3.2.5 'MFA (MIT code; pretrained-model licences unverified)'",
+      "claim": "MFA pretrained-model licences unverified, so commercial use unknown.",
+      "issue_type": "license",
+      "verdict": "corrected",
+      "evidence": "The MontrealCorpusTools/mfa-models repository LICENSE is Creative Commons Attribution 4.0 International. The English MFA acoustic model v3.1.0 page states 'License: CC BY 4.0'. CC BY 4.0 allows commercial use with attribution. Each model page lists its own licence and corpora.",
+      "evidence_url": "https://mfa-models.readthedocs.io/en/latest/acoustic/English/English%20MFA%20acoustic%20model%20v3_1_0.html",
+      "proposed_correction": "Set license_weights 'CC-BY-4.0 (mfa-models; confirm per model page)' and commercial_use 'yes (attribution required)'. Change section 3.2.5 to 'MFA (MIT code; CC BY 4.0 pretrained models, attribution required)'.",
+      "related_claim_ids": [
+        "L27"
+      ]
+    },
+    {
+      "finding_id": "WS06-COM-F08",
+      "severity": "minor",
+      "location": "workstreams/WS06-real-world-audio-platforms.md section 3.3.6 'Server-side' row ('Zoom RTMS ... consent mechanics Not Verified'); section 5 gap 8; section 3.4 step 5",
+      "claim": "Zoom RTMS: per-participant and merged audio, no bot (consent mechanics Not Verified); preferred official API path.",
+      "issue_type": "pricing",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "RTMS overview: 'To use RTMS, you'll need credits on your account'; RTMS for Meetings: 'Separated audio for individual and merged tracks' and 'you'll need Zoom Developer Pack credits'. Participant UX page: Zoom shows 'The content of this meeting is being sent to one or more apps.', app names appear in video tiles, participant requests to start RTMS need host approval, and admins can set auto-start (https://developers.zoom.us/docs/rtms/meetings/ux-participant/). zoom.us/pricing/developer gives no per-minute RTMS rate. A Zoom developer-forum reply from a Recall.ai staff member (a Zoom RTMS partner, not Zoom staff; 2026-08-10; Tier D) gives 0.01 credit/min without transcription and 0.02 with (https://devforum.zoom.us/t/rtms-credit-consumption-per-minute-and-whether-the-initiating-participant-needs-a-paid-plan/145391). WS06 does not mention that RTMS is paid.",
+      "evidence_url": "https://developers.zoom.us/docs/rtms/meetings/",
+      "proposed_correction": "Add: 'RTMS is credit-metered (Zoom Developer Pack credits; per-minute rate not on Zoom's pricing page, Tier D forum figure 0.01-0.02 credit/min). Zoom shows an in-meeting disclosure and per-app indicators, and participant-started streams need host approval.' Change 'consent mechanics Not Verified' to 'platform disclosure verified; legal consent remains the customer's duty'.",
+      "related_claim_ids": [
+        "M02"
+      ]
+    },
+    {
+      "finding_id": "WS06-COM-F09",
+      "severity": "minor",
+      "location": "workstreams/WS06-real-world-audio-platforms.md section 3.3.4 'Re-consent prompts' row; section 5 gap list",
+      "claim": "A periodic weekly/monthly re-prompt on macOS 15+ is widely reported but not found on Apple pages.",
+      "issue_type": "platform",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Apple's Restrictions MDM payload documents forceBypassScreenCaptureAlert: 'If true, then the system bypasses the presentation of a screen capture alert.' (macOS 15.1+). So Apple documents the alert and an MDM bypass, though not its cadence. The cadence is still only community-reported (Jamf community, Apple Developer Forums thread 762532). Apple's 'Manage privacy consent' deployment page (published 2026-11-03) adds managed consent defaults for supervised iOS 27/iPadOS 27/macOS 27 devices, presented in one consolidated prompt (https://support.apple.com/guide/deployment/manage-privacy-consent-dep1b0132508/web). It is not documented whether the alert covers audio-only Core Audio tap permission.",
+      "evidence_url": "https://developer.apple.com/documentation/devicemanagement/restrictions",
+      "proposed_correction": "Change to: 'macOS 15.1+ shows a screen-capture alert that MDM can bypass (forceBypassScreenCaptureAlert, Apple docs); its weekly/monthly cadence is community-reported only (Tier D); applicability to audio-only taps undocumented. macOS 27 adds managed privacy-consent defaults for supervised devices.' Cite the Restrictions page and the Manage privacy consent page.",
+      "related_claim_ids": [
+        "P22"
+      ]
+    },
+    {
+      "finding_id": "WS06-COM-F10",
+      "severity": "minor",
+      "location": "workstreams/WS06-real-world-audio-platforms.md section 3.4 table row 'California PC 632, 47 CFR 64.501 (beep rule), India DPDP'; section 5 gap 9",
+      "claim": "47 CFR 64.501 (beep rule): primary text not retrieved, Not Independently Verified.",
+      "issue_type": "other",
+      "verdict": "corrected",
+      "evidence": "govinfo CFR text of 47 CFR 64.501 'Recording of telephone conversations with telephone companies': no telephone common carrier may record interstate or foreign telephone conversations between a member of the public and the carrier's own personnel except with (a) consent of all parties, (b) verbal notification at the start that is recorded, or (c) an automatic tone warning device. The rule binds carriers, not app users. The 'beep rule' label suggests a general recording requirement it does not create.",
+      "evidence_url": "https://www.govinfo.gov/link/cfr/47/64?sectionnum=501&year=mostrecent&link-type=xml",
+      "proposed_correction": "Mark as retrieved (Tier C) and add: '47 CFR 64.501 applies to telephone common carriers recording their own calls with the public (all-party consent, recorded verbal notice, or tone warning). It is not a general requirement for meeting-notes apps, but it is a useful design pattern for audible notice.' Drop the unqualified 'beep rule' label.",
+      "related_claim_ids": [
+        "G08"
+      ]
+    },
+    {
+      "finding_id": "WS06-COM-F11",
+      "severity": "minor",
+      "location": "workstreams/WS06-real-world-audio-platforms.md section 3.4 table (India DPDP 'not retrieved'); section 5 gap 9",
+      "claim": "India DPDP Act/Rules primary text not retrieved, so Not Independently Verified.",
+      "issue_type": "missing-source",
+      "verdict": "corrected",
+      "evidence": "PIB backgrounder (2025-11-17): DPDP Rules, 2025 notified on 14 November 2025; 18-month phased compliance; each Data Fiduciary must issue a separate consent notice; Consent Managers must be India-based companies; breaches must be reported to affected individuals without delay; rights requests answered within 90 days; penalties up to Rs 250 crore. The MeitY Rules PDF was not fetched (PIB press page returned 403).",
+      "evidence_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf",
+      "proposed_correction": "Add an India row: 'DPDP Act 2023 + DPDP Rules 2025 (notified 2025-11-14; 18-month phase-in). Standalone consent notice, breach notice to affected individuals, 90-day response to rights requests, India-based Consent Managers. Summary from the PIB government backgrounder; not legal advice.' Keep the Rules PDF as a follow-up primary source.",
+      "related_claim_ids": [
+        "G10"
+      ]
+    },
+    {
+      "finding_id": "WS06-COM-F12",
+      "severity": "minor",
+      "location": "workstreams/WS06-real-world-audio-platforms.md section 3.4 table row 'California PC 632'",
+      "claim": "California PC 632 requires all-party consent (primary text not retrieved).",
+      "issue_type": "missing-source",
+      "verdict": "unverifiable",
+      "evidence": "Tried leginfo.legislature.ca.gov codes_displaySection (PEN 632), HTTP 403, and law.justia.com, HTTP 403, on 2026-12-13. The RCFP guide (secondary) lists California among the about 11 primarily all-party states (https://reporterscommittee.org/introduction-to-reporters-recording-guide/).",
+      "evidence_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PEN&sectionNum=632",
+      "proposed_correction": "Keep Not Independently Verified and cite RCFP as the secondary basis for treating California as all-party. Retrieve PC 632 from leginfo in a non-blocked environment before quoting its terms (e.g. 'confidential communication').",
+      "related_claim_ids": [
+        "G07"
+      ]
+    },
+    {
+      "finding_id": "WS06-COM-F13",
+      "severity": "minor",
+      "location": "WS06-models.json funasr/fsmn-vad (license_code null; notes 'FunASR toolkit licence not checked')",
+      "claim": "fsmn-vad weights Apache-2.0, commercial yes; toolkit licence unchecked.",
+      "issue_type": "license",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "FunASR toolkit LICENSE is MIT. The README says weights are licensed separately: model cards that link the FunASR Model Open Source License Agreement are governed by it. MODEL_LICENSE v1.1 requires attribution, has a non-denigration clause with automatic forfeiture, and lets the licensor revise terms with automatic effect. The HF funasr/fsmn-vad card is tagged apache-2.0 and does not link MODEL_LICENSE (https://huggingface.co/funasr/fsmn-vad/raw/main/README.md).",
+      "evidence_url": "https://raw.githubusercontent.com/modelscope/FunASR/main/MODEL_LICENSE",
+      "proposed_correction": "Set license_code 'MIT (FunASR toolkit)' and keep license_weights Apache-2.0 for the HF copy. Add a note: 'Other FunASR checkpoints (e.g. ModelScope) may carry the FunASR Model License v1.1 (attribution, conduct clause, unilateral revisions). Verify the exact artefact shipped.'",
+      "related_claim_ids": [
+        "L08"
+      ]
+    },
+    {
+      "finding_id": "WS06-COM-F14",
+      "severity": "minor",
+      "location": "WS06-models.json nvidia/frame_vad_multilingual_marblenet_v2.0 (commercial_use 'yes'); report section 3.2.1 VAD row",
+      "claim": "NVIDIA Open Model License; commercial use yes.",
+      "issue_type": "license",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "NVIDIA Open Model License Agreement (Last Modified Oct 24, 2025): 'Models are commercially usable.' Redistribution must include the Agreement and a 'Licensed by NVIDIA Corporation under the NVIDIA Open Model License' notice. Rights terminate automatically if guardrails are bypassed or disabled without a substantially similar replacement, and on IP litigation against NVIDIA. The HF licence tag shows 'other'.",
+      "evidence_url": "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/",
+      "proposed_correction": "Keep commercial_use 'yes' and add to notes: 'NVIDIA OML conditions: include licence and attribution notice on redistribution; licence terminates on guardrail bypass or IP litigation; HF tag shows other.'",
+      "related_claim_ids": [
+        "L06b",
+        "L06"
+      ]
+    },
+    {
+      "finding_id": "WS06-COM-F15",
+      "severity": "minor",
+      "location": "WS06-models.json nvidia/afx-sdk (commercial_use unknown); report section 3.2.1 NS (proprietary) row; section 5 gap 7",
+      "claim": "NVIDIA AFX/Maxine licence: proprietary, EULA not read (developer page 503); commercial use unknown.",
+      "issue_type": "license",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "developer.nvidia.com/maxine still returned HTTP 503 on 2026-12-13. The AFX User Guide (updated 2026-09-22) has no licence text. The NGC 'Windows Audio Effects SDK Collection' (updated 2026-10-05) is labelled premium content ('Subscribe to the product below to access this premium content', NVIDIA AI Enterprise), with Developer Program and Licensing Portal links. A 'Maxine SDK License' PDF found via search was not read. Commercial terms could not be confirmed.",
+      "evidence_url": "https://catalog.ngc.nvidia.com/orgs/nvidia/teams/maxine/collections/maxine_windows_audio_effects_sdk_collection",
+      "proposed_correction": "Keep commercial_use 'unknown' and add: 'SDK downloads on NGC are gated as NVIDIA AI Enterprise premium content; production use likely needs a paid NVIDIA AI Enterprise subscription (Not Independently Verified; EULA unread).'",
+      "related_claim_ids": [
+        "L17"
+      ]
+    },
+    {
+      "finding_id": "WS06-COM-F16",
+      "severity": "minor",
+      "location": "WS06-models.json picovoice/cobra (commercial_use 'restricted')",
+      "claim": "Picovoice Cobra: SDK repo Apache-2.0; engine proprietary (AccessKey); commercial restricted.",
+      "issue_type": "license",
+      "verdict": "unverifiable",
+      "evidence": "Repo LICENSE is Apache 2.0 (confirmed). picovoice.ai/pricing/ returned no readable text (JavaScript-rendered); a search result shows its title as 'Contact Picovoice Sales - On-Device AI for Enterprises'. The commercial terms of the AccessKey-gated engine could not be read, so 'restricted' is plausible but unverified.",
+      "evidence_url": "https://raw.githubusercontent.com/Picovoice/cobra/main/LICENSE",
+      "proposed_correction": "Keep 'restricted' with the note 'engine terms not readable (pricing page JS-only; sales contact); verify Picovoice terms of use before shipping'.",
+      "related_claim_ids": [
+        "L09"
+      ]
+    },
+    {
+      "finding_id": "WS06-COM-F17",
+      "severity": "minor",
+      "location": "workstreams/WS06-real-world-audio-platforms.md section 3.3.1 'Local Capture' row; section 3.4 workflow step 1",
+      "claim": "Local Capture records audio/video of video calls to Files; Voice Isolation/Wide Spectrum not applied.",
+      "issue_type": "privacy",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Apple: 'Local Capture records high-quality audio and video directly to your iPhone'; saved 'in the Downloads folder in the Files app'; 'Voice Isolation and Wide Spectrum don't apply to a Local Capture recording.' Unlike Phone-app call recording, which plays an audio notice to both parties (https://support.apple.com/guide/iphone/record-and-transcribe-a-call-iph57c6590e9/ios), the page does not say other participants are notified.",
+      "evidence_url": "https://support.apple.com/guide/iphone/improve-audio-and-record-video-calls-iph8dc8a5c3c/ios",
+      "proposed_correction": "Add: 'Apple does not document any notice to other participants for Local Capture. If the product imports Local Capture files, it needs its own all-party consent step.' Do not list it with platform recordings that notify participants.",
+      "related_claim_ids": [
+        "P07b"
+      ]
+    },
+    {
+      "finding_id": "WS06-COM-F18",
+      "severity": "minor",
+      "location": "WS06-sources.csv S-WS06-268 notes",
+      "claim": "RCW 9.73.030: announcement must itself be recorded per statute, 'not quoted in fetched text'.",
+      "issue_type": "other",
+      "verdict": "corrected",
+      "evidence": "RCW 9.73.030(3) contains the proviso: 'PROVIDED, That if the conversation is to be recorded that said announcement shall also be recorded.' The substance in WS06 is right, but the source note wrongly says the text was not found.",
+      "evidence_url": "https://app.leg.wa.gov/RCW/default.aspx?cite=9.73.030",
+      "proposed_correction": "Replace the parenthetical with the quoted proviso and drop 'not quoted in fetched text'.",
+      "related_claim_ids": [
+        "G03"
+      ]
+    },
+    {
+      "finding_id": "WS06-COM-F19",
+      "severity": "minor",
+      "location": "workstreams/WS06-real-world-audio-platforms.md section 3.3.6 'Server-side' row ('Twilio: per-party channels'); section 3.6 test P10 ('RTMS/Twilio dual-channel')",
+      "claim": "Twilio: per-party channels.",
+      "issue_type": "other",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Twilio Recordings resource: 'dual records each party of a 2-party call into separate channels'. For conferences, the first participant to join with recording enabled is on one channel and all other audio is mixed on the second; this needs 'Dual-channel Recording for Conference' enabled. Recordings are stored at Twilio in dual-channel format by default, and metadata is kept 40 days after deletion.",
+      "evidence_url": "https://www.twilio.com/docs/voice/api/recording",
+      "proposed_correction": "Change to: 'Twilio: two-party calls get one channel per party. Conferences get one channel for the first recorded participant plus one mixed channel for everyone else (not per participant). Recordings are stored by Twilio, and metadata is kept 40 days after deletion.' For test P10, use Twilio only for two-party calls.",
+      "related_claim_ids": [
+        "M06"
+      ]
+    },
+    {
+      "finding_id": "WS06-COM-F20",
+      "severity": "minor",
+      "location": "workstreams/WS06-real-world-audio-platforms.md section 5 gap 8 ('Google Meet REST artefacts as a replacement'); section 3.3.6 Server-side row",
+      "claim": "Google Meet REST artefacts as a replacement for the discontinued Media API: not verified.",
+      "issue_type": "missing-source",
+      "verdict": "corrected",
+      "evidence": "Meet REST API artifacts guide: recordings, transcripts, transcript entries and smart notes; 'To produce artifacts, participants must configure them in Meet before the conference ends'; 'After a conference ends, Meet saves recordings, transcripts, and smart notes to the meeting organizer's Google Drive'; 'Transcript entries provided by the Meet REST API are deleted 30 days after the conference ends.' No live media.",
+      "evidence_url": "https://developers.google.com/workspace/meet/api/guides/artifacts",
+      "proposed_correction": "Close the gap: 'Google Meet: after the Media API shutdown (2027-01-15), the official route is post-meeting artefacts via the Meet REST API: recordings and transcripts in the organiser's Drive, transcript entries kept 30 days, and recording/transcription must be turned on in Meet. No live audio.'",
+      "related_claim_ids": [
+        "M09"
+      ]
+    },
+    {
+      "finding_id": "WS06-COM-F21",
+      "severity": "minor",
+      "location": "workstreams/WS06-real-world-audio-platforms.md section 3.3.5 'Background tabs' row; S-WS06-256",
+      "claim": "Chrome intensive throttling (hidden >5 min, silent >=30 s, no WebRTC) runs timers once per minute; pages that played audio in the last 30 s, or that use WebRTC, are exempt.",
+      "issue_type": "platform",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Chrome 88 timer-throttling post lists four conditions: 'The page has been hidden for more than 5 minutes', 'The chain count is 5 or greater', 'The page has been silent for at least 30 seconds', 'WebRTC is not in use'; timers are checked 'once per minute'. It also says 'a silent audio track doesn't count' as making noise. WS06 omits the chain-count condition and the fact that silent audio does not exempt a page.",
+      "evidence_url": "https://developer.chrome.com/blog/timer-throttling-in-chrome-88",
+      "proposed_correction": "Add 'chain count >= 5' to the conditions and the note 'playing a silent audio track does not exempt a page'. Keep the advice to drive uploads from MediaRecorder/AudioWorklet events rather than timers.",
+      "related_claim_ids": [
+        "P24"
+      ]
+    }
+  ],
+  "confirmed_samples": [
+    {
+      "claim": "[M01] Google Meet Media API Developer Preview discontinued, will not reach GA; endpoints shut down 2027-01-15",
+      "evidence_url": "https://developers.google.com/workspace/meet"
+    },
+    {
+      "claim": "[L02] TEN VAD licence = Apache-2.0 with additional conditions (no deployment competing with Agora; solely for own benefit and direct End Users; derivatives stay under licence) -> commercial 'restricted'",
+      "evidence_url": "https://raw.githubusercontent.com/TEN-framework/ten-vad/main/LICENSE"
+    },
+    {
+      "claim": "[P08] App Review 2.5.14 requires explicit user consent and a clear visual and/or audible indication when recording; 2.5.4 background services only for intended purposes",
+      "evidence_url": "https://developer.apple.com/app-store/review/guidelines/"
+    },
+    {
+      "claim": "[P07] iPhone Phone-app call recording: both participants hear an audio notice; saved to Notes; not available in the EU and ~18 other countries; on by default",
+      "evidence_url": "https://support.apple.com/guide/iphone/record-and-transcribe-a-call-iph57c6590e9/ios"
+    },
+    {
+      "claim": "[M03] Graph Media Access API may not record/persist media without first calling updateRecordingStatus, which requires Teams policy-based recording; app permission Calls.AccessMedia.All",
+      "evidence_url": "https://learn.microsoft.com/en-us/graph/api/call-updaterecordingstatus"
+    },
+    {
+      "claim": "[M05] Teams recording: participant notification enforced for convenience and compliance recording; participant consent supported only for convenience recording; audio announcements off by default",
+      "evidence_url": "https://learn.microsoft.com/en-us/microsoftteams/teams-recording-policy"
+    },
+    {
+      "claim": "[M04] Teams Real-time Media Platform for bots is in developer preview; Windows Server in Azure; library <= 3 months old",
+      "evidence_url": "https://learn.microsoft.com/en-us/microsoftteams/platform/bots/calls-and-meetings/requirements-considerations-application-hosted-media-bots"
+    },
+    {
+      "claim": "[G01] 18 U.S.C. 2511(2)(d) one-party consent unless criminal or tortious purpose",
+      "evidence_url": "https://www.law.cornell.edu/uscode/text/18/2511"
+    },
+    {
+      "claim": "[G02] RCFP: about 11 states primarily all-party (CA, DE, FL, IL, MD, MA, MI caveat, MT, NH, PA, WA); MO/OR, CT/NV, HI/ME splits; interstate assume stricter law",
+      "evidence_url": "https://reporterscommittee.org/introduction-to-reporters-recording-guide/"
+    },
+    {
+      "claim": "[G03] RCW 9.73.030: all-participant consent; consent obtained by announcement 'in any reasonably effective manner'; announcement must itself be recorded",
+      "evidence_url": "https://app.leg.wa.gov/RCW/default.aspx?cite=9.73.030"
+    },
+    {
+      "claim": "[G04] GDPR Art 9(1) biometric data for uniquely identifying a natural person is special category; Art 9(2)(a) explicit consent; Art 4(14) specific technical processing; Recital 51",
+      "evidence_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng"
+    },
+    {
+      "claim": "[G06] ICO biometric recognition guidance under review after the Data (Use and Access) Act",
+      "evidence_url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/biometric-data-guidance-biometric-recognition/"
+    },
+    {
+      "claim": "[P01] iOS: NSMicrophoneUsageDescription required (app exits without it); AVAudioApplication.requestRecordPermission iOS 17+; without permission app captures only silence",
+      "evidence_url": "https://developer.apple.com/documentation/avfaudio/avaudioapplication/requestrecordpermission(completionhandler:)"
+    },
+    {
+      "claim": "[P05] .bluetoothHighQualityRecording iOS 26, not in EU; .farFieldInput iOS 26.2 (Bluetooth, requires allowBluetoothHFP)",
+      "evidence_url": "https://developer.apple.com/documentation/avfaudio/avaudiosession/categoryoptions-swift.struct/bluetoothhighqualityrecording"
+    },
+    {
+      "claim": "[P06] ScreenCaptureKit available on iOS/iPadOS 27 with capturesAudio",
+      "evidence_url": "https://developer.apple.com/documentation/screencapturekit/scstreamconfiguration/capturesaudio"
+    },
+    {
+      "claim": "[P09] Android 14+ microphone FGS type + FOREGROUND_SERVICE_MICROPHONE; cannot create mic FGS from background or BOOT_COMPLETED (exemptions)",
+      "evidence_url": "https://developer.android.com/develop/background-work/services/fgs/service-types"
+    },
+    {
+      "claim": "[P10] Android 15: dataSync and mediaProcessing FGS limited to 6 h per 24 h; no mic FGS cap",
+      "evidence_url": "https://developer.android.com/about/versions/15/behavior-changes-15"
+    },
+    {
+      "claim": "[P11] Android: two ordinary apps never capture at once; during MODE_IN_CALL/MODE_IN_COMMUNICATION 'The call always receives audio'; exceptions accessibility service or privileged app with CAPTURE_AUDIO_OUTPUT; Android 9 background apps receive silence; isClientSilenced()",
+      "evidence_url": "https://developer.android.com/media/platform/sharing-audio-input"
+    },
+    {
+      "claim": "[P13] AudioPlaybackCapture Android 10+: RECORD_AUDIO + MediaProjection prompt; only USAGE_MEDIA/GAME/UNKNOWN with ALLOW_CAPTURE_BY_ALL; apps can opt out",
+      "evidence_url": "https://developer.android.com/media/platform/av-capture"
+    },
+    {
+      "claim": "[P15] Google Play: Accessibility API cannot be requested for remote call audio recording",
+      "evidence_url": "https://support.google.com/googleplay/android-developer/answer/9888170"
+    },
+    {
+      "claim": "[P18] Windows: desktop apps cannot be individually toggled for microphone",
+      "evidence_url": "https://support.microsoft.com/en-us/windows/windows-camera-microphone-and-privacy-a83257bc-e990-d54a-d212-b5e41beba857"
+    },
+    {
+      "claim": "[P19] Windows WASAPI loopback (AUDCLNT_STREAMFLAGS_LOOPBACK, shared mode, DRM blocked by trusted drivers); process loopback min Windows 10 Build 20348; no consent prompt described",
+      "evidence_url": "https://learn.microsoft.com/en-us/windows/win32/coreaudio/loopback-recording"
+    },
+    {
+      "claim": "[P21] macOS Core Audio process taps (AudioHardwareCreateProcessTap) macOS 14.2+; NSAudioCaptureUsageDescription; 'Screen & System Audio Recording' allows audio-only",
+      "evidence_url": "https://support.apple.com/guide/mac-help/control-access-screen-system-audio-recording-mchld6aa7d23/mac"
+    },
+    {
+      "claim": "[L01] Silero VAD LICENSE is MIT",
+      "evidence_url": "https://raw.githubusercontent.com/snakers4/silero-vad/master/LICENSE"
+    },
+    {
+      "claim": "[L15] Meta denoiser CC-BY-NC-4.0, archived 2023-10-31",
+      "evidence_url": "https://github.com/facebookresearch/denoiser"
+    },
+    {
+      "claim": "[L23] ctc-forced-aligner code BSD-2-Clause; default model MahmoudAshraf/mms-300m-1130-forced-aligner CC-BY-NC-4.0",
+      "evidence_url": "https://huggingface.co/api/models/MahmoudAshraf/mms-300m-1130-forced-aligner"
+    },
+    {
+      "claim": "[L24b] torchaudio MMS_FA weights CC-BY-NC-4.0",
+      "evidence_url": "https://docs.pytorch.org/audio/main/generated/torchaudio.pipelines.MMS_FA.html"
+    },
+    {
+      "claim": "[L29] whisper-timestamped AGPL-3.0",
+      "evidence_url": "https://raw.githubusercontent.com/linto-ai/whisper-timestamped/master/LICENSE"
+    },
+    {
+      "claim": "[L05] pyannote/speaker-diarization-community-1 CC-BY-4.0, gated (WhisperX default diarizer)",
+      "evidence_url": "https://huggingface.co/api/models/pyannote/speaker-diarization-community-1"
+    },
+    {
+      "claim": "[L26] Qwen3-ForcedAligner-0.6B Apache-2.0",
+      "evidence_url": "https://huggingface.co/api/models/Qwen/Qwen3-ForcedAligner-0.6B"
+    }
+  ],
+  "summary_counts": {
+    "claims_checked": 80,
+    "verdicts": {
+      "confirmed": 60,
+      "corrected": 10,
+      "confirmed-with-caveat": 8,
+      "unverifiable": 2
+    },
+    "findings": 21,
+    "findings_by_severity": {
+      "important": 3,
+      "minor": 18
+    },
+    "findings_by_verdict": {
+      "corrected": 11,
+      "confirmed-with-caveat": 8,
+      "unverifiable": 2
+    }
+  }
+}

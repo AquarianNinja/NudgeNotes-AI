@@ -1,0 +1,24 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+pipecat-semwer-pooled-stream,google/gemini-transcribe-live-1,True,0.35,0.35,10.0,10.0,1,B-WS03-3349,streaming via Pipecat Google integration defaults (co-tuned with vendor); model 'Gemini Transcribe Live 1',B,B-WS03-3349
+pipecat-semwer-pooled-stream,zoom/zoom-scribe-en-pro,True,0.43,0.35,8.1395,9.5455,1,B-WS03-3328,streaming via Pipecat Zoom integration defaults (co-tuned with vendor); model 'zoom-scribe-en-pro',B,B-WS03-3328
+pipecat-semwer-pooled-stream,zoom/zoom-scribe-en,True,0.48,0.35,7.2917,9.0909,1,B-WS03-3321,streaming via Pipecat Zoom integration defaults (co-tuned with vendor); model 'zoom-scribe-en',B,B-WS03-3321
+pipecat-semwer-pooled-stream,assemblyai/assemblyai-stt-3-7-realtime-agent,True,0.6,0.35,5.8333,8.6364,1,B-WS01A-019,streaming inside a Pipecat pipeline; local VAD ends each turn; Pipecat defaults tuned with each vendor,B,B-WS01A-019
+pipecat-semwer-pooled-stream,assemblyai/universal-3-6-pro,True,0.62,0.35,5.6452,8.1818,1,B-WS03-3181,streaming via Pipecat AssemblyAI integration defaults (co-tuned with vendor); model 'universal-3-6-pro',B,B-WS03-3181
+pipecat-semwer-pooled-stream,assemblyai/universal-3-5-pro,True,0.66,0.35,5.303,7.7273,1,B-WS03-3174,streaming via Pipecat AssemblyAI integration defaults (co-tuned with vendor); model 'universal-3-5-pro',B,B-WS03-3174
+pipecat-semwer-pooled-stream,zoom/zoom-scribe-multilingual,True,0.71,0.35,4.9296,7.2727,1,B-WS03-3335,streaming via Pipecat Zoom integration defaults (co-tuned with vendor); model 'zoom-scribe-multilingual',B,B-WS03-3335
+pipecat-semwer-pooled-stream,cartesia/ink-2,True,0.72,0.35,4.8611,6.8182,1,B-WS03-3202,streaming via Pipecat Cartesia integration defaults (co-tuned with vendor); model 'ink-2',B,B-WS03-3202
+pipecat-semwer-pooled-stream,soniox/stt-rt-v6,True,0.73,0.35,4.7945,6.3636,1,B-WS03-3286,streaming via Pipecat Soniox integration defaults (co-tuned with vendor); model 'stt-rt-v6',B,B-WS03-3286
+pipecat-semwer-pooled-stream,meta/muse-voice-transcribe-1.0,True,0.74,0.35,4.7297,5.9091,1,B-WS03-3244,streaming via Pipecat Meta integration defaults (co-tuned with vendor); model 'muse-voice-transcribe-1.0',B,B-WS03-3244
+pipecat-semwer-pooled-stream,speechmatics/linden-1,True,0.84,0.35,4.1667,5.4545,1,B-WS03-3307,streaming via Pipecat Speechmatics integration defaults (co-tuned with vendor); model 'linden-1',B,B-WS03-3307
+pipecat-semwer-pooled-stream,microsoft/azure-transcribe,True,1.03,0.35,3.3981,5.0,1,B-WS01A-056,streaming inside a Pipecat pipeline; local VAD ends each turn; Pipecat defaults tuned with each vendor,B,B-WS01A-056
+pipecat-semwer-pooled-stream,soniox/stt-rt-v5,True,1.03,0.35,3.3981,4.5455,1,B-WS03-3300,streaming via Pipecat Soniox integration defaults (co-tuned with vendor); model 'stt-rt-v5',B,B-WS03-3300
+pipecat-semwer-pooled-stream,rime/stt,True,1.1,0.35,3.1818,4.0909,1,B-WS03-3272,streaming via Pipecat Rime integration defaults (co-tuned with vendor); model 'N/A',B,B-WS03-3272
+pipecat-semwer-pooled-stream,google/gemini-3.5-transcribe,True,1.28,0.35,2.7344,3.6364,1,B-WS01A-049,streaming inside a Pipecat pipeline; local VAD ends each turn; Pipecat defaults tuned with each vendor,B,B-WS01A-049
+pipecat-semwer-pooled-stream,elevenlabs/scribe_v2_realtime,True,1.31,0.35,2.6718,3.1818,1,B-WS03-3216,streaming via Pipecat ElevenLabs integration defaults (co-tuned with vendor); model 'scribe_v2_realtime',B,B-WS03-3216
+pipecat-semwer-pooled-stream,amazon/transcribe,True,1.32,0.35,2.6515,2.7273,1,B-WS03-3188,streaming via Pipecat AWS integration defaults (co-tuned with vendor); model 'N/A',B,B-WS03-3188
+pipecat-semwer-pooled-stream,smallest/pulse,True,1.32,0.35,2.6515,2.2727,1,B-WS03-3279,streaming via Pipecat Smallest AI integration defaults (co-tuned with vendor); model 'pulse',B,B-WS03-3279
+pipecat-semwer-pooled-stream,openai/gpt-realtime-whisper,True,1.51,0.35,2.3179,1.8182,1,B-WS03-3265,streaming via Pipecat OpenAI integration defaults (co-tuned with vendor); model 'gpt-realtime-whisper',B,B-WS03-3265
+pipecat-semwer-pooled-stream,openai/gpt-4o-transcribe,True,2.05,0.35,1.7073,1.3636,1,B-WS03-3258,streaming via Pipecat OpenAI integration defaults (co-tuned with vendor); model 'gpt-4o-transcribe',B,B-WS03-3258
+pipecat-semwer-pooled-stream,gradium/default,True,2.06,0.35,1.699,0.9091,1,B-WS03-3237,streaming via Pipecat Gradium integration defaults (co-tuned with vendor); model 'default',B,B-WS03-3237
+pipecat-semwer-pooled-stream,google/latest-long,True,2.52,0.35,1.3889,0.4545,1,B-WS03-3230,streaming via Pipecat Google integration defaults (co-tuned with vendor); model 'latest-long',B,B-WS03-3230
+pipecat-semwer-pooled-stream,mistralai/voxtral-mini-4b-realtime-2602,True,2.97,0.35,1.1785,0.0,1,B-WS03-3251,streaming via Pipecat Mistral integration defaults (co-tuned with vendor); model 'voxtral-mini-transcribe-realtime-2602',B,B-WS03-3251

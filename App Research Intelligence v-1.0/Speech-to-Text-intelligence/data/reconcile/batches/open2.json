@@ -1,0 +1,90 @@
+{
+ "batch": "open2",
+ "kind": "open",
+ "items": [
+  {
+   "orphan_id": "nvidia/parakeet-ctc-0.6b",
+   "klass": "open-weight",
+   "vendor": "NVIDIA",
+   "suggested_name": "Parakeet CTC 0.6B",
+   "note": "Different size from catalog nvidia/parakeet-ctc-1.1b."
+  },
+  {
+   "orphan_id": "nvidia/canary-1b-flash",
+   "klass": "open-weight",
+   "vendor": "NVIDIA",
+   "suggested_name": "Canary 1B Flash",
+   "note": "Not catalog canary-1b, canary-1b-v2 or canary-180m-flash."
+  },
+  {
+   "orphan_id": "nvidia/parakeet-tdt-1.1b",
+   "klass": "open-weight",
+   "vendor": "NVIDIA",
+   "suggested_name": "Parakeet TDT 1.1B",
+   "note": "Different size from catalog parakeet-tdt-0.6b-v2/v3."
+  },
+  {
+   "orphan_id": "nvidia/parakeet-rnnt-0.6b",
+   "klass": "open-weight",
+   "vendor": "NVIDIA",
+   "suggested_name": "Parakeet RNNT 0.6B",
+   "note": "Different size from catalog nvidia/parakeet-rnnt-1.1b."
+  },
+  {
+   "orphan_id": "nvidia/parakeet-tdt_ctc-110m",
+   "klass": "open-weight",
+   "vendor": "NVIDIA",
+   "suggested_name": "Parakeet TDT-CTC 110M",
+   "note": "HF nvidia/parakeet-tdt_ctc-110m."
+  },
+  {
+   "orphan_id": "nvidia/parakeet-unified-en-0.6b",
+   "klass": "open-weight",
+   "vendor": "NVIDIA",
+   "suggested_name": "Parakeet Unified EN 0.6B",
+   "note": "HF repo created 2026-04; the rows were measured on FluidInference/parakeet-unified-en-0.6b-coreml (format conversion)."
+  },
+  {
+   "orphan_id": "nvidia/audio-flamingo-3",
+   "klass": "open-weight",
+   "vendor": "NVIDIA",
+   "suggested_name": "Audio Flamingo 3",
+   "note": "Audio-language model (HiKE paper)."
+  },
+  {
+   "orphan_id": "nvidia/nemotron-asr-streaming",
+   "klass": "open-weight",
+   "vendor": "NVIDIA",
+   "suggested_name": "NVIDIA ASR NIM nemotron-asr-streaming (en-US)",
+   "note": "NIM model name (INT8, self-hosted container). NVIDIA does not state which checkpoint it packages; catalog candidates nvidia/nemotron-speech-streaming-en-0.6b and nvidia/nemotron-3-asr-streaming-0.6b are unverified, so not aliased."
+  },
+  {
+   "orphan_id": "trelis/streaming-transcription-1",
+   "klass": "open-weight",
+   "vendor": "Trelis Research",
+   "suggested_name": "Trelis Streaming Transcription 1",
+   "note": "HF Trelis/streaming-transcription-1 (created 2026-12-10, Apache-2.0); also served as a hosted API."
+  },
+  {
+   "orphan_id": "edge0/ark-asr-0.6b",
+   "klass": "open-weight",
+   "vendor": "Edge0",
+   "suggested_name": "ARK-ASR 0.6B",
+   "note": "HF Edge0/ARK-ASR-0.6B."
+  },
+  {
+   "orphan_id": "edge0/ark-asr-3b",
+   "klass": "open-weight",
+   "vendor": "Edge0",
+   "suggested_name": "ARK-ASR 3B",
+   "note": "HF Edge0/ARK-ASR-3B."
+  },
+  {
+   "orphan_id": "edge0/audio8-asr-0.1b",
+   "klass": "open-weight",
+   "vendor": "Edge0",
+   "suggested_name": "Audio8-ASR 0.1B",
+   "note": "HF Edge0/Audio8-ASR-0.1B; removed from the Open ASR Leaderboard in its '09-12-2026' version (WS07 audit)."
+  }
+ ]
+}

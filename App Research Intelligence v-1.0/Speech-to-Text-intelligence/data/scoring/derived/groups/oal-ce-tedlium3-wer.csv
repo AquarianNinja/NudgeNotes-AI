@@ -1,0 +1,15 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+oal-ce-tedlium3-wer,qwen/qwen3-asr-1.7b,True,2.28,2.28,10.0,10.0,1,B-WS03-2133,"short-form (<=30 s segments), batch",B,B-WS03-2133
+oal-ce-tedlium3-wer,coherelabs/cohere-transcribe-03-2026,True,2.49,2.28,9.1566,9.2308,1,B-WS03-2064,"short-form (<=30 s segments), batch",B,B-WS03-2064
+oal-ce-tedlium3-wer,microsoft/phi-4-multimodal-instruct,True,2.94,2.28,7.7551,8.4615,1,B-WS03-2356,"short-form (<=30 s segments), batch",B,B-WS03-2356
+oal-ce-tedlium3-wer,zai-org/glm-asr-nano-2512,True,3.1,2.28,7.3548,7.6923,1,B-WS03-2701,"short-form (<=30 s segments), batch",B,B-WS03-2701
+oal-ce-tedlium3-wer,nvidia/canary-1b-flash,True,3.12,2.28,7.3077,6.9231,1,B-WS03-2474,"short-form (<=30 s segments), batch",B,B-WS03-2474
+oal-ce-tedlium3-wer,nvidia/parakeet-tdt-0.6b-v2,True,3.38,2.28,6.7456,6.1538,1,B-WS03-2524,"short-form (<=30 s segments), batch",B,B-WS03-2524
+oal-ce-tedlium3-wer,nvidia/canary-1b,True,3.56,2.28,6.4045,5.3846,1,B-WS03-2464,"short-form (<=30 s segments), batch",B,B-WS03-2464
+oal-ce-tedlium3-wer,distil-whisper/distil-large-v3.5,True,3.64,2.28,6.2637,4.6154,1,B-WS03-2187,"short-form (<=30 s segments), batch",B,B-WS03-2187
+oal-ce-tedlium3-wer,nvidia/parakeet-rnnt-1.1b,True,3.83,2.28,5.953,3.8462,1,B-WS03-2514,"short-form (<=30 s segments), batch",B,B-WS03-2514
+oal-ce-tedlium3-wer,openai/whisper-large-v3,True,3.86,2.28,5.9067,3.0769,1,B-WS03-2624,"short-form (<=30 s segments), batch",B,B-WS03-2624
+oal-ce-tedlium3-wer,nvidia/canary-1b-v2,True,4.29,2.28,5.3147,2.3077,1,B-WS03-2484,"short-form (<=30 s segments), batch",B,B-WS03-2484
+oal-ce-tedlium3-wer,espnet/owsm_ctc_v4_1b,True,4.43,2.28,5.1467,1.5385,1,B-WS03-2207,"short-form (<=30 s segments), batch",B,B-WS03-2207
+oal-ce-tedlium3-wer,nvidia/stt_en_fastconformer_ctc_large,True,4.76,2.28,4.7899,0.7692,1,B-WS03-2574,"short-form (<=30 s segments), batch",B,B-WS03-2574
+oal-ce-tedlium3-wer,espnet/owsm_ctc_v3.1_1b,True,4.92,2.28,4.6341,0.0,1,B-WS03-2197,"short-form (<=30 s segments), batch",B,B-WS03-2197

@@ -1,0 +1,5 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+silero-vad-multidomain-rocauc,snakers4/silero-vad,True,0.97,0.97,10.0,10.0,1,B-WS06-300,16 kHz; 31.25 ms frames,C,B-WS06-300
+silero-vad-multidomain-rocauc,fireredteam/fireredvad,True,0.94,0.97,9.6907,6.6667,1,B-WS06-304,16 kHz; 31.25 ms frames,C,B-WS06-304
+silero-vad-multidomain-rocauc,ten-framework/ten-vad,True,0.93,0.97,9.5876,3.3333,1,B-WS06-303,16 kHz; 31.25 ms frames,C,B-WS06-303
+silero-vad-multidomain-rocauc,webrtc/webrtc-vad,True,0.73,0.97,7.5258,0.0,1,B-WS06-302,16 kHz; 31.25 ms frames,C,B-WS06-302

@@ -1,0 +1,1659 @@
+{
+ "workstream": "WS01C",
+ "lens": "numerical claims and benchmark traceability",
+ "auditor": "WS10 (independent audit stage)",
+ "audit_date": "2026-12-13",
+ "status": "COMPLETE",
+ "planned_claims": [
+  {
+   "id": "C01",
+   "claim": "Headline 3.2/3.6#1: same Whisper large-v3 weights score 4.07-10.06% AA-WER Index (x2.5) and 6.93-29.18% Earnings22 (x4.2) across hosts",
+   "rows": "B-046..093",
+   "source": "S-WS01C-077"
+  },
+  {
+   "id": "C02",
+   "claim": "Replicate openai/whisper (v3): 10.06 / 3.79 / 29.18 / 3.48; 2.9x (2.1-5.3); $0.1824 (3.04 per 1k min)",
+   "rows": "B-076..081",
+   "source": "S-WS01C-077"
+  },
+  {
+   "id": "C03",
+   "claim": "fal-ai/whisper: 4.07 / 3.44 / 7.00 / 2.41; 86.2x (19.3-138.6); $0.4068",
+   "rows": "B-058..063",
+   "source": "S-WS01C-077"
+  },
+  {
+   "id": "C04",
+   "claim": "Groq whisper-large-v3: 4.49 / 3.33 / 8.02 / 3.27; 309.9x (247.5-327.3); $0.111",
+   "rows": "B-046..051",
+   "source": "S-WS01C-077"
+  },
+  {
+   "id": "C05",
+   "claim": "Together whisper-large-v3: 4.53 / 3.34 / 7.85 / 3.58; 296.8x (237.0-342.6); $0.09",
+   "rows": "B-052..057",
+   "source": "S-WS01C-077"
+  },
+  {
+   "id": "C06",
+   "claim": "DeepInfra whisper-large-v3: 6.41 / 6.30 / 9.71 / 3.34; 164.6x; $0.027 (0.45 per 1k min)",
+   "rows": "B-070..075",
+   "source": "S-WS01C-077"
+  },
+  {
+   "id": "C07",
+   "claim": "fal wizper: 4.69 / 3.05 / 7.38 / 5.27; 36.7x (16.3-183.1); $0.0702",
+   "rows": "B-064..069",
+   "source": "S-WS01C-077"
+  },
+  {
+   "id": "C08",
+   "claim": "Replicate incredibly-fast-whisper 5.65/4.44/10.20/3.50, 82.9x, $0.1662; whisperx 4.11/3.27/6.93/2.95, 69.7x, $0.6354",
+   "rows": "B-082..093",
+   "source": "S-WS01C-077"
+  },
+  {
+   "id": "C09",
+   "claim": "Whisper v3 turbo: Groq 4.62%, 432.5x, $0.04 vs Telnyx 5.53%, 31.8x, $0.90 (x22.5 price)",
+   "rows": "B-094..105",
+   "source": "S-WS01C-077"
+  },
+  {
+   "id": "C10",
+   "claim": "Parakeet TDT 0.6B v3 on Together: 4.55%, 595.4x, $0.09; 'fastest open-weight entry in AA'",
+   "rows": "B-106..111",
+   "source": "S-WS01C-077"
+  },
+  {
+   "id": "C11",
+   "claim": "Nemotron 3.5 Transcribe on DeepInfra: 3.42% (2.43/6.42/2.39), 117.4x, $0.12; 'best open-weight batch entry in AA'",
+   "rows": "B-117..122",
+   "source": "S-WS01C-077"
+  },
+  {
+   "id": "C12",
+   "claim": "Voxtral Small 24B: Mistral 2.77%, 60.5x, $0.24 vs DeepInfra 3.45%, 14.9x, $0.18; Voxtral Mini 3B DeepInfra 3.84%, 50.4x, $0.06, 9-min chunking",
+   "rows": "B-123..140",
+   "source": "S-WS01C-077"
+  },
+  {
+   "id": "C13",
+   "claim": "Best open-weight batch accuracy reachable as cloud API ranking: Voxtral Small/Mistral 2.77 > Nemotron 3.5/DeepInfra 3.42 > Voxtral Small/DeepInfra 3.45 > Voxtral Mini 3B 3.84",
+   "rows": "B-117, 123, 129, 135",
+   "source": "S-WS01C-077"
+  },
+  {
+   "id": "C14",
+   "claim": "Canary-Qwen 2.5B Replicate 4.27%, 5.8x, $0.321, 30-s chunking; Cohere own API 4.57%, 264.5x, price 0; Parakeet TDT v2 NVIDIA 6.43%, 153.1x",
+   "rows": "B-112..116, 141..151",
+   "source": "S-WS01C-077"
+  },
+  {
+   "id": "C15",
+   "claim": "whisper-1 (large-v2 per AA) 4.06%, 31.9x, $0.36 vs Replicate v2 4.16%, 2.2x, $0.1596",
+   "rows": "B-152..163",
+   "source": "S-WS01C-077"
+  },
+  {
+   "id": "C16",
+   "claim": "Deepgram Nova-3: direct 5.18%, 641.8x, $0.258 vs Telnyx 4.82%, 355.6x, $0.30",
+   "rows": "B-201..206",
+   "source": "S-WS01C-077"
+  },
+  {
+   "id": "C17",
+   "claim": "Streaming: Voxtral Mini Realtime 2602 4.48%, final 671.2 ms, first partial 299.6 ms, $0.36",
+   "rows": "B-164..170",
+   "source": "S-WS01C-079"
+  },
+  {
+   "id": "C18",
+   "claim": "NVIDIA streaming 80/160/560/1120 ms: WER 8.38/7.61/5.96/5.36; final 73.0/97.5/251.7/418.1 ms; first partial 40.9/73.3/215.0/362.0 ms",
+   "rows": "B-171..194",
+   "source": "S-WS01C-079"
+  },
+  {
+   "id": "C19",
+   "claim": "Together nemotron-3 80 ms streaming 7.03%, final 69.9 ms, first partial 62.0 ms, AA price 0",
+   "rows": "B-195..200",
+   "source": "S-WS01C-079"
+  },
+  {
+   "id": "C20",
+   "claim": "Deepgram streaming: Nova-3 6.59%, 66.1 ms, $0.462; Flux 5.91%, 42.2 ms, $0.462",
+   "rows": "B-207..212",
+   "source": "S-WS01C-079"
+  },
+  {
+   "id": "C21",
+   "claim": "AA methodology: 50/25/25 weighting; AgentTalk 469 clips ~250 min; VoxPopuli 628 clips; Earnings22 14-22 min; chunking 9 min then 30 s; speed = median last 7 days; latency from SileroVAD end of speech",
+   "rows": "all AA rows",
+   "source": "S-WS01C-078"
+  },
+  {
+   "id": "C22",
+   "claim": "Groq docs: v3 $0.111/h, 189x, WER 10.3%; turbo $0.04/h, 216x, WER 12%; 10 s minimum billed",
+   "rows": "B-001..006",
+   "source": "S-WS01C-001"
+  },
+  {
+   "id": "C23",
+   "claim": "Groq limits: 25 MB free / 100 MB dev; free 20 RPM 7.2K ASH; dev v3 300 RPM 200K ASH; dev turbo 400 RPM 400K ASH",
+   "rows": "report 3.1",
+   "source": "S-WS01C-002/004"
+  },
+  {
+   "id": "C24",
+   "claim": "Cloudflare: turbo 46.63 neurons/min -> $0.0308/h; whisper 41.14 neurons/min -> $0.0272/h; $0.011 per 1k neurons; 10K free neurons/day; 720 RPM ASR",
+   "rows": "B-007, B-008",
+   "source": "S-WS01C-006/007/008/012"
+  },
+  {
+   "id": "C25",
+   "claim": "Cloudflare Deepgram partner: nova-3 $0.0052/min HTTP ($0.312/h), $0.0092/min WS ($0.552/h); flux $0.0077/min ($0.462/h); ~20% markup on Nova-3 vs Deepgram direct",
+   "rows": "B-009..011",
+   "source": "S-WS01C-006/010/011"
+  },
+  {
+   "id": "C26",
+   "claim": "Together: whisper-large-v3 + parakeet v3 $0.0015/min ($0.09/h) standard, $0.0035/min ($0.21/h) realtime; nemotron streaming $0.0045/min ($0.27/h)",
+   "rows": "B-012..017",
+   "source": "S-WS01C-018"
+  },
+  {
+   "id": "C27",
+   "claim": "fal cohere-transcribe $0.00006944444/s -> $0.25/h",
+   "rows": "B-018",
+   "source": "S-WS01C-042"
+  },
+  {
+   "id": "C28",
+   "claim": "Nemotron 3.5 Transcribe card: cpWER 15.80 (next 16.83); OAL 4.71 (Qwen3 4.94); long-form 10.98 (parakeet v3 13.37); multilingual 4.62 (Qwen3 6.49); RTFx 2238 RTX PRO 6000 NVFP4; 130 ms for 30 s",
+   "rows": "B-019..024",
+   "source": "S-WS01C-027"
+  },
+  {
+   "id": "C29",
+   "claim": "Moondream parakeet-ultra: OAL 5.80 vs 6.26; FLEURS 9.55 vs 11.62; MUSAN 5.82 vs 6.72; business 5.79 vs 6.15",
+   "rows": "B-026..030",
+   "source": "S-WS01C-031"
+  },
+  {
+   "id": "C30",
+   "claim": "NIM performance (H100): whisper 90x/370x; parakeet-tdt-0.6b-v2 208.9/2601; canary-1b 1255 (110); parakeet-ctc-0.6b 3707.4 -> 170 with Sortformer; 12.439 ms; nemotron streaming 6.6 ms",
+   "rows": "B-031..039",
+   "source": "S-WS01C-055"
+  },
+  {
+   "id": "C31",
+   "claim": "Lemonfox $0.1667/h ($0.50 per 3 h; $5 incl 30 h); EU +20% = $0.20/h; OVH v3 $0.1626/h, turbo $0.05087/h",
+   "rows": "B-040..042",
+   "source": "S-WS01C-049/050/068/069"
+  },
+  {
+   "id": "C32",
+   "claim": "Baseten Whisper 1800x (1 h in 2 s); Qwen3-ASR 64 streams P90 <1 s on RTX PRO 6000; RTX PRO 6000 $4.00/h",
+   "rows": "B-043, B-044",
+   "source": "S-WS01C-063/065/067"
+  },
+  {
+   "id": "C33",
+   "claim": "Phi-4-multimodal 6.14% Open ASR as of 2025-02-18 (then-best 6.5%)",
+   "rows": "B-045",
+   "source": "S-WS01C-060"
+  },
+  {
+   "id": "C34",
+   "claim": "incredibly-fast-whisper README: 150 min in 1 min 38 s -> 91.8x",
+   "rows": "B-025",
+   "source": "S-WS01C-035"
+  },
+  {
+   "id": "C35",
+   "claim": "OpenAI whisper-1 $0.006/min -> $0.36/h; Deprecated",
+   "rows": "B-157 / report 3.1",
+   "source": "S-WS01C-088"
+  },
+  {
+   "id": "C36",
+   "claim": "AA legacy wordErrorRate field = 10.3 (v3, all hosts) and 12.0 (turbo)",
+   "rows": "B-213, B-214",
+   "source": "S-WS01C-077"
+  },
+  {
+   "id": "C37",
+   "claim": "Derived: Voxtral Realtime ~10x time-to-final of Nemotron 80 ms; Nemotron streaming WER 8.38 -> 5.36 as chunk 80 -> 1120; AA entry counts 73 batch / 55 streaming; '20 batch and 6 streaming open-weight routes'",
+   "rows": "report 3.3, 6",
+   "source": "S-WS01C-077/079"
+  },
+  {
+   "id": "C38",
+   "claim": "Random spot-check of >=25 benchmark CSV rows (all AA rows checked programmatically where page data is reachable; vendor rows individually)",
+   "rows": "random sample",
+   "source": "various"
+  }
+ ],
+ "checked": [
+  {
+   "id": "C01-C16,C36",
+   "result": "CONFIRMED (values)",
+   "detail": "Live AA batch page (redirects to /speech-to-text/non-streaming) decoded 2026-12-13: 73 host-model entries. Programmatic cross-check of every CSV row with source S-WS01C-077 (B-046..163, B-201..206, B-213/214): all values match to the reported precision, incl. p05/p95 in notes, pricePer1kMinutes and chunkingApproach. 20 batch entries carry openWeights=true (matches report's '20 batch')."
+  },
+  {
+   "id": "C17-C20",
+   "result": "CONFIRMED (values)",
+   "detail": "Live AA streaming page decoded: 55 entries; all CSV rows with source S-WS01C-079 (B-164..200, B-207..212) match (WER index + subsets, time-to-final, first-partial, price). 6 streaming entries carry openWeights=true (matches '6 streaming'). NVIDIA entries: host label 'Nemotron 3 ASR {80..1120}ms', model label 'NVIDIA-Nemotron-3.5-ASR-Streaming-Multilingual-0.6b {..}ms', API id cache-aware-parakeet-rnnt-en-US-asr-streaming-*ms (identity caveat C6 accurately reported)."
+  },
+  {
+   "id": "C21",
+   "result": "CONFIRMED with caveat",
+   "detail": "AA methodology (live): AgentTalk 469 samples 8-109 s ~250 min; VoxPopuli English 628 samples 5-38 s ~119 min; Earnings22 6 samples ~14-22 min ~115 min; within-dataset time-weighted then 50/25/25; Whisper normalizer + extra rules; v2.2 'May 2026-current'; batch chunking ~9 min then ~30 s only if needed; streaming Earnings22 mostly ~30 s chunks; speed bar = median of last 7 days; latency from SileroVAD end of speech, sample-weighted within dataset (headline = 50/25/25 composite, reproduced numerically for all 9 WS01C streaming entries). Caveat: Earnings22 subset is only 6 calls (not stated in report)."
+  },
+  {
+   "id": "C22",
+   "result": "CONFIRMED",
+   "detail": "console.groq.com/docs/speech-to-text: whisper-large-v3 $0.111/h, speed factor 189, WER 10.3%; whisper-large-v3-turbo $0.04/h, 216, 12%; max file 25 MB free / 100MB dev; minimum billed length 10 s; prompt limited to 224 tokens. B-001..006 exact."
+  },
+  {
+   "id": "C23",
+   "result": "CONFIRMED",
+   "detail": "Groq rate-limits page (free plan): whisper-large-v3 and -turbo 20 RPM, 2K RPD, 7.2K ASH, 28.8K ASD. Models page (developer plan): v3 $0.111 per hour, 200K ASH 300 RPM, 100 MB; turbo $0.04 per hour, 400K ASH 400 RPM, 100 MB."
+  },
+  {
+   "id": "C24",
+   "result": "CONFIRMED",
+   "detail": "Cloudflare pricing: @cf/openai/whisper 41.14 neurons/audio-min, @cf/openai/whisper-large-v3-turbo 46.63 neurons/audio-min (table rounds both to $0.0005/min); $0.011/1,000 neurons; 10,000 free neurons/day. Model pages: turbo $0.000513/min (=> $0.0308/h), whisper $0.000453/min (=> $0.0272/h). Limits: ASR 720 requests/min."
+  },
+  {
+   "id": "C25",
+   "result": "CONFIRMED",
+   "detail": "Cloudflare: @cf/deepgram/nova-3 $0.0052/audio-min HTTP (472.73 neurons), $0.0092/min WebSocket (836.36 neurons) => $0.312/h and $0.552/h; @cf/deepgram/flux $0.0077/min WebSocket (700 neurons) => $0.462/h; mip_opt_out default false. Markup vs AA Deepgram direct: 0.312/0.258 = +20.9%, 0.552/0.462 = +19.5% (report '~20%' correct)."
+  },
+  {
+   "id": "C26",
+   "result": "PARTIAL - contradiction",
+   "detail": "docs.together.ai/docs/serverless/models: whisper-large-v3 and parakeet-tdt-0.6b-v3 $0.0015/min standard, $0.0035/min realtime; nemotron-3 and nemotron-3.5 streaming $0.0045/min realtime only -> matches B-012..017. BUT together.ai/pricing and together.ai/models/nemotron-3-asr-streaming-0-6b and /models/nvidia-nemotron-35-asr state $0.0015 per min for both Nemotron streaming models (streaming-only endpoints). STT limits 80 MB / 1 GB / 4 h confirmed. 'Billed per second of audio' not found on S-018 or the STT overview."
+  },
+  {
+   "id": "C27",
+   "result": "CONFIRMED with caveat",
+   "detail": "fal-ai/cohere-transcribe llms.txt: 'Price: $0.00006944444 per seconds'; model page: 'Your request will cost $0.00006944444 per second'; embedded endpointBilling billing_unit 'seconds' (fal-ai/whisper and wizper use 'compute seconds'). x3600 = $0.25000/h exactly. Audio-second basis is inferred, not stated."
+  },
+  {
+   "id": "C28",
+   "result": "CONFIRMED",
+   "detail": "NVIDIA-Nemotron-3.5-Transcribe-30B-A4B README: 'Results captured on October 12, 2026'; Multi-speaker mean cpWER 15.80 vs DiCoW v3.3 + DiariZen 16.83; OAL 9 public sets 4.71 vs Qwen3-ASR-1.7B 4.94; long-form 10.98 vs Parakeet-TDT-0.6B-v3 13.37; Multilingual OAL 7 languages 4.62 vs Qwen3-ASR-1.7B 6.49; 'up to 2,238 seconds of audio per second (NVFP4 with DFlash2 speculative decoding)' on one RTX PRO 6000 Blackwell Server Edition; 30-s recording in 0.13 s; open vLLM 'roughly two times slower'; release 10/28/2026 (HF, GitHub, build.nvidia.com); L40S FP8 only."
+  },
+  {
+   "id": "C29",
+   "result": "CONFIRMED",
+   "detail": "moondream/parakeet-ultra README: OAL 7 English sets 6.26 -> 5.80; FLEURS 25 languages 11.62 -> 9.55; business speech AA-WER style 6.15 -> 5.79; 9 MUSAN conditions 6.72 -> 5.82; baseline run in NeMo 3.0 bf16; OAL pipeline as of September 2026; Photon on NVIDIA GPU (unspecified)."
+  },
+  {
+   "id": "C30",
+   "result": "CONFIRMED",
+   "detail": "NVIDIA ASR NIM performance (last updated Nov 30, 2026; on-prem H100): Whisper-Large offline 1 stream 90, 32 streams 370; Canary-1B 110 / 1255; Parakeet-TDT-0.6b-v2 offline 1 stream 208.9 (avg latency 272.85 ms), 64 streams 2601 (810.1 ms); Parakeet-0.6B-CTC English (US) offline diarization False 32 streams 3707.4, True 32 streams 170 (21.8x lower); 0.6B-CTC streaming 160 ms 1 stream avg 12.439 ms, p99 30.242 ms; Nemotron ASR Streaming en-US batch 32, 160 ms, 1 stream avg 6.6031 ms; 2048 streams avg 63.832 ms."
+  },
+  {
+   "id": "C31",
+   "result": "CONFIRMED",
+   "detail": "Lemonfox: $5/month incl. 10M credits = 30 h STT; $0.50 per extra 1M credits = 3 h -> $0.1667/h; EU 20% surcharge ($0.60 per 3 h -> $0.20/h); upload 100MB, URL 1GB; speaker_labels max 4 speakers; 'All data is deleted immediately after processing'. OVHcloud: whisper-large-v3 $0.1626 / hour of audio, max 3h (10800 s), 2048 MB; whisper-large-v3-turbo $0.05087 / hour of audio."
+  },
+  {
+   "id": "C32",
+   "result": "CONFIRMED",
+   "detail": "Baseten: Whisper Large V3 '1800x real-time factor (1 hour of audio transcribed in 2 seconds)'; Qwen3-ASR-1.7B 'keep real-time through up to 64 concurrent streams on NVIDIA RTX PRO 6000, with P90 finalization latency under 1 second'; pricing RTX-PRO-6000 $0.06667/min, approx $4.00/h; L4 $0.8484/h; H100 $6.50/h; B200 $9.98/h."
+  },
+  {
+   "id": "C33",
+   "result": "CONFIRMED",
+   "detail": "Microsoft Foundry Phi-4-multimodal-instruct page: '6.14% compared to the current best model at 6.5% as of February 18, 2025.' (HF card states the same claim 'as of March 04, 2025')."
+  },
+  {
+   "id": "C34",
+   "result": "CONFIRMED with caveat",
+   "detail": "Replicate vaibhavs10/incredibly-fast-whisper readme table: 'Transformers (fp16 + batching [24] + Flash Attention 2) ~2 (1 min 38 sec)' for 150 min -> 9000/98 = 91.8x; same page TL;DR says '150 minutes of audio in 100 seconds' (90x). Upstream GitHub README states benchmarks on 'Nvidia A100 - 80GB' while the Replicate route runs on L40S."
+  },
+  {
+   "id": "C35",
+   "result": "CONFIRMED (date omission)",
+   "detail": "OpenAI whisper-1 page (platform.openai.com redirects to developers.openai.com/api/docs/models/whisper-1): Deprecated; transcription $0.006/minute; Free 3 RPM/200 RPD, Build 2,500, Launch 7,500, Grow 10,000 RPM. Deprecations page: shutdown date Feb 26, 2027, notice Aug 26, 2026, replacement gpt-live-transcribe or gpt-transcribe (WS01C records 'no shutdown date captured')."
+  },
+  {
+   "id": "C36",
+   "result": "CONFIRMED with caveat",
+   "detail": "AA legacy wordErrorRate: 0.103 on Groq/Together/DeepInfra/fal whisper/fal wizper/Replicate v3/IFW; 0.12 Groq turbo; but WhisperX (large-v3) 0.109, OpenAI whisper-1 0.106, Replicate v2 0.112 (see WS01C-N-03)."
+  },
+  {
+   "id": "lifecycle-dates",
+   "result": "CONFIRMED",
+   "detail": "Groq deprecations: distil-whisper-large-v3-en shutdown 08/23/25 -> whisper-large-v3-turbo. Cloudflare whisper-tiny-en: Beta, Deprecated 11/20/2026."
+  },
+  {
+   "id": "C38-integrity",
+   "result": "PARTIAL",
+   "detail": "CSV: 214 rows, exact header, no duplicate ids, all source_ids exist in sources.csv. Empty dataset on 17 list-price rows (acceptable) and empty eval_date on B-WS01C-025. Tiers: B 167 (all AA), C 44, D 3 - tier labels consistent with brief (AA = independent but non-reproducible -> B; vendor -> C; community wrapper/legacy field -> D)."
+  },
+  {
+   "id": "C37",
+   "result": "CONFIRMED with caveat",
+   "detail": "Voxtral Mini Transcribe Realtime time-to-final 671.2 ms / Nemotron 3 ASR 80 ms 73.0 ms = 9.2x (report: 'about 10x'). Nemotron streaming WER 8.38/7.61/5.96/5.36 at 80/160/560/1120 ms (monotonic). 73 batch / 55 streaming entries; 20 / 6 openWeights=true. Streaming headline latencies reproduce as 0.5*AgentTalk + 0.25*VoxPopuli + 0.25*Earnings22 for all 9 WS01C entries (e.g. 0.5*788.0 + 0.25*316.1 + 0.25*792.9 = 671.2)."
+  },
+  {
+   "id": "replicate",
+   "result": "CONFIRMED (one outdated note)",
+   "detail": "replicate.com/openai/whisper: large-v3 only, Nvidia T4, ~$0.0025/run (400 runs/$1). incredibly-fast-whisper: L40S, ~$0.0037/run. victor-upmeet/whisperx: A100 80GB, '70x realtime', ~$0.012/run. nvidia/canary-qwen-2.5b: L40S. Pricing: T4 $0.000225/s ($0.81/h), L40S $0.000975/s ($3.51/h), A100-80GB $5.04/h, H100 $0.001525/s. Data retention: API predictions removed after an hour by default; web predictions kept. Per-run notes in S-034/035/036 outdated (WS01C-N-12)."
+  },
+  {
+   "id": "policy-numbers",
+   "result": "CONFIRMED (one unverifiable)",
+   "detail": "Groq your-data: inference logs retained up to 30 days. Together: ZDR on by default, training opt-in off by default, batch input/output files kept 7 days, 'hosted at full precision'. Replicate: API data removed after 1 h by default. Lemonfox: 'All data is deleted immediately after processing'. Cloudflare flux mip_opt_out default false. Together 'per-second billing' not found on any Together page (WS01C-N-11)."
+  },
+  {
+   "id": "hub-params",
+   "result": "CONFIRMED",
+   "detail": "Hub API safetensors totals / licence / created date for 14 repos consistent with WS01C-models.json (27 records, 71 routes): cohere-transcribe 2.066B; MOSS-Transcribe-Diarize 0.909B; Qwen3-ASR-0.6B 0.938B; Qwen3-ASR-1.7B 2.349B; granite-speech-4.1-2b 2.313B; Voxtral Mini 3B 4.676B; Voxtral Mini 4B Realtime 4.430B; Voxtral Small 24.26B; Nemotron 3.5 Transcribe 33.70B (record '34B total, ~4.3B active'); Nemotron-3-Diarization 99.2M; canary-qwen-2.5b 2.559B; whisper-large-v2 1.543B; v3-turbo 0.809B (MIT); v3 1.543B (Apache-2.0)."
+  },
+  {
+   "id": "open-weight-ranking-validity",
+   "result": "CONFIRMED",
+   "detail": "Entries that beat 2.77% in AA batch are not open-weight: Mistral Voxtral Small Transcribe 3 (2.09%) and Mini Transcribe 3 (2.22%) openWeights=false; StepFun StepAudio 3 ASR (2.50%, api stepaudio-3-asr-max) openWeights=null and none of stepfun-ai's 54 Hub repos is a StepAudio 3/2.5 ASR checkpoint; mistralai Voxtral Hub repos are only Mini-4B-Realtime-2602, Mini-4B-Realtime-Arabic, Small-24B-2507, Mini-3B-2507, 4B-TTS. So the report's open-weight ranking 2.77 > 3.42 > 3.45 > 3.84 holds."
+  },
+  {
+   "id": "nemotron35-card-extra",
+   "result": "CONFIRMED",
+   "detail": "Card: 'transcription in 40 languages, with support for recordings up to one hour and a 65,536-token context'; ~4.3B active params incl. audio encoder; BF16/FP8/NVFP4 releases; licence OpenMDW-1.1 (Hub cardData license other / license_name openmdw-1.1); language list has 40 codes. NIM performance page additionally lists NIM FP8 4.78 / NVFP4 4.84 OAL averages (as of Oct 28, 2026) vs the card's 4.71 - CSV B-020 correctly cites the card value."
+  },
+  {
+   "id": "hf-provider-mappings",
+   "result": "CONFIRMED",
+   "detail": "Hub API (pipeline_tag=automatic-speech-recognition, inference_provider=all): 9 models live - whisper-large-v3 (deepinfra, fal-ai, hf-inference, together), v3-turbo (deepinfra, hf-inference, primeintellect), parakeet-tdt-0.6b-v3 (primeintellect, together), Qwen3-ASR-1.7B and 0.6B (deepinfra, primeintellect), cohere-transcribe (fal-ai), Nemotron 3.5 Transcribe (deepinfra, primeintellect), nemotron-3.5-asr-streaming-0.6b (deepinfra, fal-ai), parakeet-ultra (primeintellect). DeepInfra 6, Prime Intellect 6 (matches report 2.1). audio-text-to-text and any-to-any return 0."
+  },
+  {
+   "id": "csv-population-check",
+   "result": "PARTIAL",
+   "detail": "All 214 CSV rows checked: 169 AA rows (S-077/079) programmatically vs live page data (169/169 values match; B-213 framing wrong), 45 vendor rows individually vs live pages. Not fully confirmed: B-WS01C-012, B-WS01C-016, B-WS01C-017, B-WS01C-018, B-WS01C-024, B-WS01C-025, B-WS01C-038, B-WS01C-039, B-WS01C-044, B-WS01C-213."
+  },
+  {
+   "id": "nvidia-build",
+   "result": "CONFIRMED (one date omission)",
+   "detail": "build.nvidia.com pages reachable (not on the blocked list). parakeet-tdt-0_6b-v2 (S-089): 'Record or upload audio (max 5 minutes)', 'Your API requests may be rate limited. Traffic from other users may cause throttling.', 'NVIDIA AI Foundation Models Community License'. openai/whisper-large-v3 (S-052): 'Your audio input will not be stored by NVIDIA and will only be used to generate the output', rate-limited trial. parakeet-ctc-1_1b-asr (S-051): Downloadable, tags Streaming + batch, NVIDIA API Trial Service Terms of Use, NVIDIA Community Model License. canary-1b-asr (S-053): Deprecated; notice 'deprecated on 11/22/2026 ... no longer be supported from 11/23/2026 09:00 UTC' (dates not captured, WS01C-N-13)."
+  },
+  {
+   "id": "C38-random-spot-check",
+   "result": "29/30 rows confirmed",
+   "detail": "Seeded random sample (random.Random(20261213).sample, n=30) drawn from all 214 rows, on top of the full-population check.",
+   "rows": [
+    {
+     "row": "B-WS01C-003",
+     "model_id": "openai/whisper-large-v3",
+     "model_revision": "Groq-hosted (revision not disclosed)",
+     "metric": "WER",
+     "value": "10.3",
+     "unit": "%",
+     "tier": "C",
+     "source_id": "S-WS01C-001",
+     "outcome": "OK: value present on live source page",
+     "evidence_url": "https://console.groq.com/docs/speech-to-text"
+    },
+    {
+     "row": "B-WS01C-006",
+     "model_id": "openai/whisper-large-v3-turbo",
+     "model_revision": "Groq-hosted (revision not disclosed)",
+     "metric": "WER",
+     "value": "12",
+     "unit": "%",
+     "tier": "C",
+     "source_id": "S-WS01C-001",
+     "outcome": "OK: value present on live source page",
+     "evidence_url": "https://console.groq.com/docs/speech-to-text"
+    },
+    {
+     "row": "B-WS01C-010",
+     "model_id": "deepgram/nova-3",
+     "model_revision": "@cf/deepgram/nova-3",
+     "metric": "price_usd_per_hour",
+     "value": "0.552",
+     "unit": "USD/hour",
+     "tier": "C",
+     "source_id": "S-WS01C-006",
+     "outcome": "OK: value present on live source page",
+     "evidence_url": "https://developers.cloudflare.com/workers-ai/platform/pricing/"
+    },
+    {
+     "row": "B-WS01C-013",
+     "model_id": "openai/whisper-large-v3",
+     "model_revision": "together:openai/whisper-large-v3",
+     "metric": "price_usd_per_hour",
+     "value": "0.21",
+     "unit": "USD/hour",
+     "tier": "C",
+     "source_id": "S-WS01C-018",
+     "outcome": "OK: value present on live source page",
+     "evidence_url": "https://docs.together.ai/docs/serverless/models"
+    },
+    {
+     "row": "B-WS01C-015",
+     "model_id": "nvidia/parakeet-tdt-0.6b-v3",
+     "model_revision": "together:nvidia/parakeet-tdt-0.6b-v3",
+     "metric": "price_usd_per_hour",
+     "value": "0.21",
+     "unit": "USD/hour",
+     "tier": "C",
+     "source_id": "S-WS01C-018",
+     "outcome": "OK: value present on live source page",
+     "evidence_url": "https://docs.together.ai/docs/serverless/models"
+    },
+    {
+     "row": "B-WS01C-018",
+     "model_id": "coherelabs/cohere-transcribe-03-2026",
+     "model_revision": "fal-ai/cohere-transcribe",
+     "metric": "price_usd_per_hour",
+     "value": "0.25",
+     "unit": "USD/hour",
+     "tier": "C",
+     "source_id": "S-WS01C-042",
+     "outcome": "CAVEAT: fal says 'per seconds', audio-second basis inferred (WS01C-N-10)",
+     "evidence_url": "https://fal.ai/models/fal-ai/cohere-transcribe/llms.txt"
+    },
+    {
+     "row": "B-WS01C-027",
+     "model_id": "nvidia/parakeet-tdt-0.6b-v3",
+     "model_revision": "v3",
+     "metric": "WER",
+     "value": "6.26",
+     "unit": "%",
+     "tier": "C",
+     "source_id": "S-WS01C-031",
+     "outcome": "OK: value present on live source page",
+     "evidence_url": "https://huggingface.co/moondream/parakeet-ultra"
+    },
+    {
+     "row": "B-WS01C-030",
+     "model_id": "moondream/parakeet-ultra",
+     "model_revision": "HF 2026-09-23",
+     "metric": "WER",
+     "value": "5.79",
+     "unit": "%",
+     "tier": "C",
+     "source_id": "S-WS01C-031",
+     "outcome": "OK: value present on live source page",
+     "evidence_url": "https://huggingface.co/moondream/parakeet-ultra"
+    },
+    {
+     "row": "B-WS01C-031",
+     "model_id": "openai/whisper-large-v3",
+     "model_revision": "NVIDIA ASR NIM whisper-large-v3 container",
+     "metric": "RTFx",
+     "value": "90",
+     "unit": "x real-time",
+     "tier": "C",
+     "source_id": "S-WS01C-055",
+     "outcome": "OK: value present on live source page",
+     "evidence_url": "https://docs.nvidia.com/nim/speech/latest/reference/performances/asr/performance.html"
+    },
+    {
+     "row": "B-WS01C-034",
+     "model_id": "nvidia/parakeet-tdt-0.6b-v2",
+     "model_revision": "NVIDIA ASR NIM parakeet-0.6b-tdt",
+     "metric": "RTFx",
+     "value": "2601",
+     "unit": "x real-time",
+     "tier": "C",
+     "source_id": "S-WS01C-055",
+     "outcome": "OK: value present on live source page",
+     "evidence_url": "https://docs.nvidia.com/nim/speech/latest/reference/performances/asr/performance.html"
+    },
+    {
+     "row": "B-WS01C-054",
+     "model_id": "openai/whisper-large-v3",
+     "model_revision": "Host-managed (undisclosed)",
+     "metric": "WER",
+     "value": "7.85",
+     "unit": "%",
+     "tier": "B",
+     "source_id": "S-WS01C-077",
+     "outcome": "OK: CSV 7.85 vs live AA 7.8521",
+     "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+    },
+    {
+     "row": "B-WS01C-070",
+     "model_id": "openai/whisper-large-v3",
+     "model_revision": "Host-managed (undisclosed; precision not verifiable - host docs blocked in this environmen",
+     "metric": "WER",
+     "value": "6.41",
+     "unit": "%",
+     "tier": "B",
+     "source_id": "S-WS01C-077",
+     "outcome": "OK: CSV 6.41 vs live AA 6.41",
+     "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+    },
+    {
+     "row": "B-WS01C-073",
+     "model_id": "openai/whisper-large-v3",
+     "model_revision": "Host-managed (undisclosed; precision not verifiable - host docs blocked in this environmen",
+     "metric": "WER",
+     "value": "3.34",
+     "unit": "%",
+     "tier": "B",
+     "source_id": "S-WS01C-077",
+     "outcome": "OK: CSV 3.34 vs live AA 3.3363",
+     "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+    },
+    {
+     "row": "B-WS01C-074",
+     "model_id": "openai/whisper-large-v3",
+     "model_revision": "Host-managed (undisclosed; precision not verifiable - host docs blocked in this environmen",
+     "metric": "RTFx",
+     "value": "164.6",
+     "unit": "x realtime",
+     "tier": "B",
+     "source_id": "S-WS01C-077",
+     "outcome": "OK: CSV 164.6 vs live AA 164.6152",
+     "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+    },
+    {
+     "row": "B-WS01C-082",
+     "model_id": "openai/whisper-large-v3",
+     "model_revision": "Replicate version c6433aab18b7318bbae316495f1a097fc067deef7d59dc2f33e45077ae5956c7 (Transf",
+     "metric": "WER",
+     "value": "5.65",
+     "unit": "%",
+     "tier": "B",
+     "source_id": "S-WS01C-077",
+     "outcome": "OK: CSV 5.65 vs live AA 5.65",
+     "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+    },
+    {
+     "row": "B-WS01C-089",
+     "model_id": "openai/whisper-large-v3",
+     "model_revision": "Replicate version f36b64c16208a759a1f51eb5d3b0bfc66086f49273a117c236fbca0a5d0f74aa (Whispe",
+     "metric": "WER",
+     "value": "3.27",
+     "unit": "%",
+     "tier": "B",
+     "source_id": "S-WS01C-077",
+     "outcome": "OK: CSV 3.27 vs live AA 3.2666",
+     "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+    },
+    {
+     "row": "B-WS01C-090",
+     "model_id": "openai/whisper-large-v3",
+     "model_revision": "Replicate version f36b64c16208a759a1f51eb5d3b0bfc66086f49273a117c236fbca0a5d0f74aa (Whispe",
+     "metric": "WER",
+     "value": "6.93",
+     "unit": "%",
+     "tier": "B",
+     "source_id": "S-WS01C-077",
+     "outcome": "OK: CSV 6.93 vs live AA 6.9301",
+     "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+    },
+    {
+     "row": "B-WS01C-091",
+     "model_id": "openai/whisper-large-v3",
+     "model_revision": "Replicate version f36b64c16208a759a1f51eb5d3b0bfc66086f49273a117c236fbca0a5d0f74aa (Whispe",
+     "metric": "WER",
+     "value": "2.95",
+     "unit": "%",
+     "tier": "B",
+     "source_id": "S-WS01C-077",
+     "outcome": "OK: CSV 2.95 vs live AA 2.9526",
+     "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+    },
+    {
+     "row": "B-WS01C-119",
+     "model_id": "nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b",
+     "model_revision": "Host-managed (undisclosed; precision not verifiable)",
+     "metric": "WER",
+     "value": "6.42",
+     "unit": "%",
+     "tier": "B",
+     "source_id": "S-WS01C-077",
+     "outcome": "OK: CSV 6.42 vs live AA 6.416",
+     "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+    },
+    {
+     "row": "B-WS01C-121",
+     "model_id": "nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b",
+     "model_revision": "Host-managed (undisclosed; precision not verifiable)",
+     "metric": "RTFx",
+     "value": "117.4",
+     "unit": "x realtime",
+     "tier": "B",
+     "source_id": "S-WS01C-077",
+     "outcome": "OK: CSV 117.4 vs live AA 117.3709",
+     "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+    },
+    {
+     "row": "B-WS01C-132",
+     "model_id": "mistralai/voxtral-small-24b-2507",
+     "model_revision": "voxtral-small-2507 (Mistral API name)",
+     "metric": "WER",
+     "value": "1.75",
+     "unit": "%",
+     "tier": "B",
+     "source_id": "S-WS01C-077",
+     "outcome": "OK: CSV 1.75 vs live AA 1.7463",
+     "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+    },
+    {
+     "row": "B-WS01C-135",
+     "model_id": "mistralai/voxtral-mini-3b-2507",
+     "model_revision": "Host-managed (undisclosed)",
+     "metric": "WER",
+     "value": "3.84",
+     "unit": "%",
+     "tier": "B",
+     "source_id": "S-WS01C-077",
+     "outcome": "OK: CSV 3.84 vs live AA 3.84",
+     "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+    },
+    {
+     "row": "B-WS01C-152",
+     "model_id": "openai/whisper-large-v2",
+     "model_revision": "whisper-1 (AA metadata: large-v2; OpenAI page does not name checkpoint)",
+     "metric": "WER",
+     "value": "4.06",
+     "unit": "%",
+     "tier": "B",
+     "source_id": "S-WS01C-077",
+     "outcome": "OK: CSV 4.06 vs live AA 4.06",
+     "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+    },
+    {
+     "row": "B-WS01C-159",
+     "model_id": "openai/whisper-large-v2",
+     "model_revision": "Replicate version e39e354773466b955265e969568deb7da217804d8e771ea8c9cd0cef6591f8bc",
+     "metric": "WER",
+     "value": "3.46",
+     "unit": "%",
+     "tier": "B",
+     "source_id": "S-WS01C-077",
+     "outcome": "OK: CSV 3.46 vs live AA 3.4613",
+     "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+    },
+    {
+     "row": "B-WS01C-178",
+     "model_id": "nvidia/nemotron-3.5-asr-streaming-0.6b",
+     "model_revision": "AA host label 'Nemotron 3 ASR 160ms'; API id cache-aware-parakeet-rnnt-en-US-asr-streaming",
+     "metric": "WER",
+     "value": "8.04",
+     "unit": "%",
+     "tier": "B",
+     "source_id": "S-WS01C-079",
+     "outcome": "OK: CSV 8.04 vs live AA 8.0406",
+     "evidence_url": "https://artificialanalysis.ai/speech-to-text/streaming"
+    },
+    {
+     "row": "B-WS01C-191",
+     "model_id": "nvidia/nemotron-3.5-asr-streaming-0.6b",
+     "model_revision": "AA host label 'Nemotron 3 ASR 1120ms'; API id cache-aware-parakeet-rnnt-en-US-asr-streamin",
+     "metric": "WER",
+     "value": "2.62",
+     "unit": "%",
+     "tier": "B",
+     "source_id": "S-WS01C-079",
+     "outcome": "OK: CSV 2.62 vs live AA 2.6219",
+     "evidence_url": "https://artificialanalysis.ai/speech-to-text/streaming"
+    },
+    {
+     "row": "B-WS01C-200",
+     "model_id": "nvidia/nemotron-3-asr-streaming-0.6b",
+     "model_revision": "nvidia/nemotron-3-asr-streaming-0.6b-80ms (Together id; no public HF repo found)",
+     "metric": "latency_first_partial_ms",
+     "value": "62.0",
+     "unit": "ms",
+     "tier": "B",
+     "source_id": "S-WS01C-079",
+     "outcome": "OK: CSV 62.0 vs live AA 62.0028",
+     "evidence_url": "https://artificialanalysis.ai/speech-to-text/streaming"
+    },
+    {
+     "row": "B-WS01C-202",
+     "model_id": "deepgram/nova-3",
+     "model_revision": "nova-3 (Deepgram direct API)",
+     "metric": "RTFx",
+     "value": "641.8",
+     "unit": "x realtime",
+     "tier": "B",
+     "source_id": "S-WS01C-077",
+     "outcome": "OK: CSV 641.8 vs live AA 641.8137",
+     "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+    },
+    {
+     "row": "B-WS01C-206",
+     "model_id": "deepgram/nova-3",
+     "model_revision": "deepgram/nova-3 (Telnyx)",
+     "metric": "price_usd_per_hour",
+     "value": "0.3",
+     "unit": "USD/hour",
+     "tier": "B",
+     "source_id": "S-WS01C-077",
+     "outcome": "OK: CSV 0.3 vs live AA 0.3",
+     "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+    },
+    {
+     "row": "B-WS01C-209",
+     "model_id": "deepgram/nova-3",
+     "model_revision": "nova-3 realtime (Deepgram direct)",
+     "metric": "price_usd_per_hour",
+     "value": "0.462",
+     "unit": "USD/hour",
+     "tier": "B",
+     "source_id": "S-WS01C-079",
+     "outcome": "OK: CSV 0.462 vs live AA 0.462",
+     "evidence_url": "https://artificialanalysis.ai/speech-to-text/streaming"
+    }
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "finding_id": "WS01C-N-01",
+   "severity": "minor",
+   "location": "WS01C report 3.1 NVIDIA table, Nemotron 3.5 Transcribe row, Notes column",
+   "claim": "'Best open-weight batch entry in AA' (3.42% on DeepInfra)",
+   "issue_type": "misleading-comparison",
+   "verdict": "corrected",
+   "evidence": "Live AA batch data: Mistral voxtral-small-2507 (openWeights=true) AA-WER Index 2.77% < 3.42%. The report's own 3.2 list ranks Voxtral Small/Mistral first. Claim is true only if qualified as 'on a third-party host' (DeepInfra Nemotron 3.42 < DeepInfra Voxtral Small 3.45 < others).",
+   "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming",
+   "proposed_correction": "Change to 'Best open-weight batch entry on a third-party host in AA (Voxtral Small on Mistral's own API is 2.77%)'."
+  },
+  {
+   "finding_id": "WS01C-N-02",
+   "severity": "minor",
+   "location": "WS01C report 3.6 item 2",
+   "claim": "'Groq ($0.04/h, fastest in AA)' for Whisper v3 turbo",
+   "issue_type": "incorrect",
+   "verdict": "corrected",
+   "evidence": "Live AA batch medians: Groq turbo 432.5x; Together Parakeet TDT v3 595.4x (open-weight) and Deepgram Nova-3 641.8x are faster. Report 3.1 itself calls Parakeet v3 the 'fastest open-weight entry in AA'. Groq turbo is the fastest Whisper route in AA.",
+   "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming",
+   "proposed_correction": "Change to 'fastest Whisper route in AA (432.5x)'."
+  },
+  {
+   "finding_id": "WS01C-N-03",
+   "severity": "minor",
+   "location": "WS01C report C7; benchmarks CSV B-WS01C-213 condition/notes",
+   "claim": "AA legacy wordErrorRate is a 'model-level' field 'identical on every large-v3 host entry' (10.3%)",
+   "issue_type": "incorrect",
+   "verdict": "corrected",
+   "evidence": "Live AA batch data: 7 of 8 entries with whisperModel=large-v3 carry wordErrorRate=0.103, but Replicate victor-upmeet/whisperx (whisperModel=large-v3) carries 0.109; the two large-v2 entries differ (OpenAI whisper-1 0.106, Replicate v2 0.112). The field is per host-model entry, not model-level. The value 10.3% for Groq is confirmed.",
+   "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming",
+   "proposed_correction": "Reword: 'AA's legacy per-entry wordErrorRate field shows 10.3% on 7 of 8 large-v3 host entries (WhisperX 10.9%); dataset undocumented'. Keep the hypothesis that Groq's 10.3% is not a Groq-specific measurement as plausible/unconfirmed."
+  },
+  {
+   "finding_id": "WS01C-N-04",
+   "severity": "important",
+   "location": "WS01C report 3.1 NVIDIA table, 3.3 table, 3.6 item 4, C5; benchmarks CSV B-WS01C-016/017; models.json routes Together for nvidia/nemotron-3-asr-streaming-0.6b and nvidia/nemotron-3.5-asr-streaming-0.6b (price_stream_usd_per_hour 0.27)",
+   "claim": "Together Nemotron 3 / 3.5 ASR Streaming 0.6B cost $0.0045/audio-min = $0.27/h (realtime only); C5 verdict 'AA data gap; use Together's page'",
+   "issue_type": "pricing",
+   "verdict": "confirmed-with-caveat",
+   "evidence": "The cited docs catalogue (docs.together.ai/docs/serverless/models) does list $0.0045 per audio min (realtime only) for both. However Together's own pricing page (together.ai/pricing, 'Price per audio minute' table) lists 'NVIDIA Nemotron 3 ASR Streaming 0.6B $0.0015' and 'NVIDIA Nemotron 3.5 ASR $0.0015', and both per-model pages say 'On Together AI it costs $0.0015 per min' (Price $0.0015 / min, endpoint nvidia/nemotron-3(.5)-asr-streaming-0.6b, streaming-only). Two first-party sources disagree by 3x ($0.09/h vs $0.27/h); the report presents $0.27/h as fact and does not record the conflict. At $0.09/h Nemotron would be the cheapest open-weight streaming route on Together (vs $0.21/h for Whisper/Parakeet realtime), which bears on any best-value streaming ranking.",
+   "evidence_url": "https://www.together.ai/models/nemotron-3-asr-streaming-0-6b",
+   "proposed_correction": "Record both first-party prices ($0.0015/min = $0.09/h on together.ai/pricing and model pages; $0.0045/min = $0.27/h on docs serverless catalogue), mark the Together Nemotron streaming price as unresolved ($0.09-0.27/h), add to C5, and avoid ranking Nemotron streaming by price until confirmed (e.g. via invoice or Together support)."
+  },
+  {
+   "finding_id": "WS01C-N-05",
+   "severity": "important",
+   "location": "WS01C report 3.1 'Other Whisper routes' + 3.4 table row 'OpenAI whisper-1'; models.json openai/whisper-large-v2 deprecation_notes and lifecycle 'GA'",
+   "claim": "whisper-1 'marked Deprecated'; deprecation_notes 'no shutdown date captured'",
+   "issue_type": "deprecated",
+   "verdict": "corrected",
+   "evidence": "OpenAI deprecations page (Upcoming deprecations table, columns Shutdown date | Affected model | Status | Recommended replacement | Notice date): 'Feb 26, 2027 | whisper-1 | Deprecated | gpt-live-transcribe or gpt-transcribe | Aug 26, 2026'. The route shuts down ~2.5 months after the audit date; any price/benchmark comparison using whisper-1 (B-152..157, $0.36/h) is for an endpoint with a fixed end date.",
+   "evidence_url": "https://developers.openai.com/api/docs/deprecations",
+   "proposed_correction": "Add 'shutdown 2027-02-26 (notice 2026-08-26; replacement gpt-live-transcribe or gpt-transcribe)' to the whisper-1 route and report text; keep the model record lifecycle separate from the route lifecycle."
+  },
+  {
+   "finding_id": "WS01C-N-06",
+   "severity": "important",
+   "location": "benchmarks CSV B-WS01C-024, B-WS01C-038, B-WS01C-039 (metric latency_final_ms)",
+   "claim": "NIM offline request latency (130 ms for a 30-s file) and NIM per-chunk server processing latency (12.439 ms, 6.6 ms) recorded under metric latency_final_ms",
+   "issue_type": "misleading-comparison",
+   "verdict": "corrected",
+   "evidence": "Values match the sources (Nemotron card: 30-s recording returned in 0.13 s; NIM perf: avg per-chunk latency 12.439 ms / 6.6031 ms), but these are not time-to-final after end of speech. The 8 other latency_final_ms rows are AA end-of-speech-to-final measurements incl. network (42-671 ms). The brief (rule 7) requires batch/compute figures to be kept apart from live latency; pooling by metric would make NIM Nemotron ASR Streaming (6.6 ms) look ~6x faster than any AA-measured streamer.",
+   "evidence_url": "https://docs.nvidia.com/nim/speech/latest/reference/performances/asr/performance.html",
+   "proposed_correction": "Re-label: B-024 -> metric 'latency_offline_request_ms' (or RTF-type), B-038/B-039 -> 'latency_chunk_processing_ms'; keep notes. Exclude from any real-time latency ranking."
+  },
+  {
+   "finding_id": "WS01C-N-07",
+   "severity": "minor",
+   "location": "benchmarks CSV B-WS01C-044",
+   "claim": "metric latency_p95_ms, value 1000",
+   "issue_type": "incorrect",
+   "verdict": "corrected",
+   "evidence": "Baseten page: 'up to 64 concurrent streams on NVIDIA RTX PRO 6000, with P90 finalization latency under 1 second' - a P90 upper bound, not a measured p95 value (notes acknowledge 'metric is p90 not p95').",
+   "evidence_url": "https://www.baseten.co/library/qwen3-asr-1-7b/",
+   "proposed_correction": "Use metric 'latency_p90_ms' (or a bound field) with value '<1000' and mark as vendor upper bound."
+  },
+  {
+   "finding_id": "WS01C-N-08",
+   "severity": "minor",
+   "location": "WS01C report 1 (AA-WER Index v2.2 description), 3.2 'How far apart the hosts are', 3.6 item 1",
+   "claim": "'Earnings22: 6.93-29.18%, a factor of 4.2' and long-form host differences, with Earnings22-Cleaned-AA described only as 'calls of 14-22 min'",
+   "issue_type": "other",
+   "verdict": "confirmed-with-caveat",
+   "evidence": "AA methodology: Earnings22-Cleaned-AA 'Number of samples: 6', ~14-22 minutes, total ~115 minutes. The per-host Earnings22 values match AA exactly, but the long-form spread rests on 6 calls (~1.9 h); one or two failed files could drive the 29.18% (Replicate openai/whisper).",
+   "evidence_url": "https://artificialanalysis.ai/methodology/speech-to-text",
+   "proposed_correction": "State 'Earnings22-Cleaned-AA = 6 calls (~115 min)' wherever Earnings22 spreads/factors are quoted; treat the x4.2 factor as indicative."
+  },
+  {
+   "finding_id": "WS01C-N-09",
+   "severity": "minor",
+   "location": "WS01C report 6 self-verification row 'Numerical claims traceable to source and conditions'",
+   "claim": "'All 214 rows carry source, dataset, condition, evaluator, tier and date' (PASS)",
+   "issue_type": "incorrect",
+   "verdict": "corrected",
+   "evidence": "Programmatic check of WS01C-benchmarks.csv: B-WS01C-025 has an empty eval_date; 17 list-price rows (B-001, 004, 007-018, 040-042) have an empty dataset field (acceptable for prices but contradicts 'all').",
+   "evidence_url": "",
+   "proposed_correction": "Change to 'PASS with caveats: all rows carry source, condition, evaluator and tier; price rows have no dataset; B-025 lacks a date (Replicate page undated)'."
+  },
+  {
+   "finding_id": "WS01C-N-10",
+   "severity": "minor",
+   "location": "WS01C-benchmarks.csv B-WS01C-018 notes; WS01C-sources.csv S-WS01C-042 notes; WS01C-models.json coherelabs/cohere-transcribe-03-2026 fal route (0.25 $/h); report 3.1 Cohere row and 2.3 fal-ai/speech-to-text row",
+   "claim": "fal-ai/cohere-transcribe costs '$0.00006944444 per second of audio' = $0.25/h",
+   "issue_type": "pricing",
+   "verdict": "confirmed-with-caveat",
+   "evidence": "fal llms.txt: 'Price: $0.00006944444 per seconds'; model page: 'Your request will cost $0.00006944444 per second'. Neither says 'of audio'. Page billing metadata uses billing_unit 'seconds' for cohere-transcribe, whereas fal-ai/whisper and fal-ai/wizper are '$0 per compute seconds', so audio-second billing is plausible but inferred. x3600 = $0.25000/h is exact. The report rejects fal-ai/speech-to-text partly because its identically worded price (live llms.txt: 'Price: $0.0008 per seconds') has a basis 'not stated' (S-085) yet accepts the cohere-transcribe wording as audio-seconds: inconsistent standard.",
+   "evidence_url": "https://fal.ai/models/fal-ai/cohere-transcribe/llms.txt",
+   "proposed_correction": "Keep $0.25/h but label it 'assumes billing per second of input audio; fal states only \"per seconds\"'. Change S-042 notes to the verbatim wording. Apply one rule to both fal endpoints (either both basis-unstated, or both converted as audio-seconds: fal-ai/speech-to-text would be $2.88/h)."
+  },
+  {
+   "finding_id": "WS01C-N-11",
+   "severity": "minor",
+   "location": "report 3.1 Together whisper-large-v3 row ('Per-second billing'); WS01C-benchmarks.csv B-WS01C-012 notes ('billed per second of audio'); WS01C-sources.csv S-WS01C-018 notes",
+   "claim": "Together STT is billed per second of audio",
+   "issue_type": "unsupported",
+   "verdict": "unverifiable",
+   "evidence": "Searched the cited page (docs.together.ai/docs/serverless/models, audio section), the STT overview (docs.together.ai/docs/inference/transcription/overview), both Nemotron model pages and together.ai/pricing for 'per second', 'per audio second', 'billed per' and 'rounded'. Only per-minute prices ($/min) appear; the only 'billed per' hits refer to tokens and post-training compute. Prices themselves (B-012..015) are confirmed.",
+   "evidence_url": "https://docs.together.ai/docs/serverless/models",
+   "proposed_correction": "Cite a Together page that states per-second billing, or replace with 'priced per audio minute; billing granularity not stated'."
+  },
+  {
+   "finding_id": "WS01C-N-12",
+   "severity": "minor",
+   "location": "WS01C-sources.csv notes for S-WS01C-034 (openai/whisper), S-WS01C-035 (incredibly-fast-whisper), S-WS01C-036 (whisperx)",
+   "claim": "Per-run costs ~$0.0013 (769 runs per $1), ~$0.0046/run and ~$0.014/run",
+   "issue_type": "outdated",
+   "verdict": "corrected",
+   "evidence": "Live Replicate pages (2026-12-13): openai/whisper about $0.0025 per run (400 runs per $1, Nvidia T4); vaibhavs10/incredibly-fast-whisper about $0.0037 (270 runs per $1, L40S); victor-upmeet/whisperx about $0.012 (83 runs per $1, A100 80GB). These are rolling, input-dependent estimates; the report's $/h comparisons use AA prices, so no ranking changes.",
+   "evidence_url": "https://replicate.com/openai/whisper",
+   "proposed_correction": "Update the three notes to the current estimates with access date, or describe them as rolling per-run estimates that are not comparable with $/h list prices."
+  },
+  {
+   "finding_id": "WS01C-N-13",
+   "severity": "minor",
+   "location": "WS01C-models.json nvidia/canary-1b (lifecycle 'deprecated', deprecation_notes; route 'NVIDIA API Catalog (build.nvidia.com) - deprecated'); WS01C-sources.csv S-WS01C-053 notes; report 2.1 NVIDIA row and 3.1 Canary 1B row ('Endpoint deprecated')",
+   "claim": "canary-1b-asr hosted endpoint is 'deprecated' (no dates captured)",
+   "issue_type": "deprecated",
+   "verdict": "corrected",
+   "evidence": "build.nvidia.com/nvidia/canary-1b-asr page data: deprecationNotice 'This API will be deprecated on 11/22/2026. It will no longer be supported from 11/23/2026 at 1:00 AM PT (09:00 UTC).' plus banner 'This NIM Endpoint has been deprecated'. By the audit date (2026-12-13) the hosted endpoint is past end of support, i.e. effectively retired, not merely deprecated. The report does not present it as available, so no ranking is affected; the self-hosted NIM (B-035, Canary-1B 1255x) is a separate artefact.",
+   "evidence_url": "https://build.nvidia.com/nvidia/canary-1b-asr",
+   "proposed_correction": "Record 'deprecated 2026-11-22; unsupported from 2026-11-23 09:00 UTC' on the route and in S-053 notes, and set the hosted route lifecycle to retired/unsupported as of 2026-12-13 (keep the self-hosted NIM entry separate)."
+  }
+ ],
+ "confirmed_samples": [
+  {
+   "claim": "Groq whisper-large-v3 AA: 4.49% AA-WER (AgentTalk 3.33, Earnings22 8.02, VoxPopuli 3.27), 309.9x (247.5-327.3), $1.85/1k min = $0.111/h (B-046..051)",
+   "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+  },
+  {
+   "claim": "Replicate openai/whisper (v3) AA: 10.06% AA-WER, Earnings22 29.18%, 2.9x (B-076..081)",
+   "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+  },
+  {
+   "claim": "Nemotron 3.5 Transcribe on DeepInfra AA: 3.42% (2.43/6.42/2.39), 117.4x, $2/1k min = $0.12/h (B-117..122)",
+   "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+  },
+  {
+   "claim": "Voxtral Small 24B on Mistral AA: 2.77%, 60.5x, $0.24/h; best open-weight batch entry",
+   "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+  },
+  {
+   "claim": "Parakeet TDT 0.6B v3 on Together AA: 4.55%, 595.4x, fastest open-weight entry",
+   "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+  },
+  {
+   "claim": "Voxtral Mini Transcribe Realtime AA streaming: 4.48%, time-to-final 671.2 ms, first partial 299.6 ms (B-164..170)",
+   "evidence_url": "https://artificialanalysis.ai/speech-to-text/streaming"
+  },
+  {
+   "claim": "NVIDIA Nemotron 3 ASR streaming 80/160/560/1120 ms: WER 8.38/7.61/5.96/5.36; final 73.0/97.5/251.7/418.1 ms (B-171..194)",
+   "evidence_url": "https://artificialanalysis.ai/speech-to-text/streaming"
+  },
+  {
+   "claim": "AA-WER Index v2.2: 50% AgentTalk (469 samples), 25% VoxPopuli (628), 25% Earnings22 (6 files); Whisper normalizer + extra rules",
+   "evidence_url": "https://artificialanalysis.ai/methodology/speech-to-text"
+  },
+  {
+   "claim": "Groq docs: whisper-large-v3 $0.111/h, 189x, 10.3% WER; turbo $0.04/h, 216x, 12% (B-001..006)",
+   "evidence_url": "https://console.groq.com/docs/speech-to-text"
+  },
+  {
+   "claim": "Groq free plan 20 RPM / 2K RPD / 7.2K ASH / 28.8K ASD for v3 and turbo",
+   "evidence_url": "https://console.groq.com/docs/rate-limits"
+  },
+  {
+   "claim": "Cloudflare whisper-large-v3-turbo 46.63 neurons/min = $0.0308/h; whisper 41.14 neurons/min = $0.0272/h (B-007/008)",
+   "evidence_url": "https://developers.cloudflare.com/workers-ai/platform/pricing/"
+  },
+  {
+   "claim": "Cloudflare @cf/deepgram/nova-3 $0.0052/min HTTP ($0.312/h), $0.0092/min WebSocket ($0.552/h) (B-009/010)",
+   "evidence_url": "https://developers.cloudflare.com/workers-ai/models/nova-3/"
+  },
+  {
+   "claim": "Together whisper-large-v3 and parakeet-tdt-0.6b-v3 $0.0015/min standard, $0.0035/min realtime (B-012..015 values)",
+   "evidence_url": "https://docs.together.ai/docs/serverless/models"
+  },
+  {
+   "claim": "Nemotron 3.5 Transcribe card: cpWER 15.80 vs 16.83; OAL 4.71 vs 4.94; long-form 10.98 vs 13.37; multilingual 4.62 vs 6.49; 2,238x on RTX PRO 6000 NVFP4 (B-019..023)",
+   "evidence_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B"
+  },
+  {
+   "claim": "parakeet-ultra: OAL 6.26 -> 5.80; FLEURS 11.62 -> 9.55; business 6.15 -> 5.79; MUSAN 6.72 -> 5.82 (B-026..030)",
+   "evidence_url": "https://huggingface.co/moondream/parakeet-ultra"
+  },
+  {
+   "claim": "NIM H100: Whisper 90x/370x; Parakeet TDT v2 208.9x/2601x; Canary-1B 1255x; Parakeet CTC 3707.4x -> 170x with Sortformer (B-031..037)",
+   "evidence_url": "https://docs.nvidia.com/nim/speech/latest/reference/performances/asr/performance.html"
+  },
+  {
+   "claim": "Lemonfox $0.50 per 3 h = $0.1667/h (B-040)",
+   "evidence_url": "https://www.lemonfox.ai/"
+  },
+  {
+   "claim": "OVHcloud whisper-large-v3 $0.1626 per hour of audio (B-041)",
+   "evidence_url": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/whisper-large-v3/"
+  },
+  {
+   "claim": "Baseten Whisper 1800x real-time (1 h of audio in 2 s) (B-043)",
+   "evidence_url": "https://www.baseten.co/library/whisper/"
+  },
+  {
+   "claim": "Phi-4-multimodal 6.14% vs 6.5% as of 2025-02-18 (B-045)",
+   "evidence_url": "https://ai.azure.com/catalog/models/Phi-4-multimodal-instruct"
+  },
+  {
+   "claim": "OpenAI whisper-1 Deprecated, $0.006/min ($0.36/h)",
+   "evidence_url": "https://developers.openai.com/api/docs/models/whisper-1"
+  },
+  {
+   "claim": "Replicate GPU prices T4 $0.81/h, L40S $3.51/h, A100-80GB $5.04/h",
+   "evidence_url": "https://replicate.com/pricing"
+  },
+  {
+   "claim": "Replicate API prediction data removed after 1 h by default",
+   "evidence_url": "https://replicate.com/docs/topics/predictions/data-retention"
+  },
+  {
+   "claim": "Groq distil-whisper-large-v3-en shut down 2025-08-23",
+   "evidence_url": "https://console.groq.com/docs/deprecations"
+  },
+  {
+   "claim": "9 ASR models with live HF provider mappings; DeepInfra 6, Prime Intellect 6",
+   "evidence_url": "https://huggingface.co/api/models?pipeline_tag=automatic-speech-recognition&inference_provider=all&expand[]=inferenceProviderMapping"
+  },
+  {
+   "claim": "Nemotron 3.5 Transcribe: 40 languages, up to 1 h, OpenMDW-1.1, 33.70B total params",
+   "evidence_url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B"
+  },
+  {
+   "claim": "StepAudio 3 ASR (2.50%) not open-weight: openWeights null in AA; no stepfun-ai Hub checkpoint",
+   "evidence_url": "https://huggingface.co/api/models?author=stepfun-ai&sort=lastModified&limit=100"
+  },
+  {
+   "claim": "NVIDIA build parakeet-tdt-0.6b-v2 playground 'max 5 minutes'; trial API rate limited",
+   "evidence_url": "https://build.nvidia.com/nvidia/parakeet-tdt-0_6b-v2"
+  }
+ ],
+ "urls_used": [
+  "https://artificialanalysis.ai/speech-to-text (redirects to /speech-to-text/non-streaming)",
+  "https://artificialanalysis.ai/speech-to-text/streaming",
+  "https://artificialanalysis.ai/speech-to-text/methodology (redirects to /methodology/speech-to-text)",
+  "https://console.groq.com/docs/speech-to-text",
+  "https://console.groq.com/docs/rate-limits",
+  "https://console.groq.com/docs/models",
+  "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+  "https://developers.cloudflare.com/workers-ai/models/whisper-large-v3-turbo/",
+  "https://developers.cloudflare.com/workers-ai/models/whisper/",
+  "https://developers.cloudflare.com/workers-ai/models/nova-3/",
+  "https://developers.cloudflare.com/workers-ai/models/flux/",
+  "https://developers.cloudflare.com/workers-ai/platform/limits/",
+  "https://docs.together.ai/docs/serverless/models",
+  "https://docs.together.ai/docs/speech-to-text (redirects to /docs/inference/transcription/overview)",
+  "https://www.together.ai/pricing",
+  "https://www.together.ai/models/nemotron-3-asr-streaming-0-6b",
+  "https://www.together.ai/models/nvidia-nemotron-35-asr",
+  "https://fal.ai/models/fal-ai/cohere-transcribe/llms.txt",
+  "https://fal.ai/models/fal-ai/cohere-transcribe",
+  "https://fal.ai/models/fal-ai/whisper/llms.txt",
+  "https://fal.ai/models/fal-ai/wizper/llms.txt",
+  "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/raw/main/README.md",
+  "https://huggingface.co/moondream/parakeet-ultra/raw/main/README.md",
+  "https://docs.nvidia.com/nim/speech/latest/reference/performances/asr/performance.html",
+  "https://www.lemonfox.ai/",
+  "https://www.lemonfox.ai/apis/speech-to-text",
+  "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/whisper-large-v3/",
+  "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/whisper-large-v3-turbo/",
+  "https://www.baseten.co/library/whisper/",
+  "https://www.baseten.co/library/qwen3-asr-1-7b/",
+  "https://www.baseten.co/pricing/",
+  "https://ai.azure.com/catalog/models/Phi-4-multimodal-instruct",
+  "https://huggingface.co/microsoft/Phi-4-multimodal-instruct/raw/main/README.md",
+  "https://replicate.com/vaibhavs10/incredibly-fast-whisper",
+  "https://raw.githubusercontent.com/Vaibhavs10/insanely-fast-whisper/main/README.md",
+  "https://platform.openai.com/docs/models/whisper-1 (redirects to developers.openai.com/api/docs/models/whisper-1)",
+  "https://developers.openai.com/api/docs/deprecations",
+  "https://console.groq.com/docs/deprecations",
+  "https://developers.cloudflare.com/workers-ai/models/whisper-tiny-en/",
+  "https://replicate.com/openai/whisper",
+  "https://replicate.com/victor-upmeet/whisperx",
+  "https://replicate.com/nvidia/canary-qwen-2.5b",
+  "https://replicate.com/pricing",
+  "https://replicate.com/docs/topics/predictions/data-retention",
+  "https://console.groq.com/docs/your-data",
+  "https://docs.together.ai/docs/privacy-and-security",
+  "https://docs.together.ai/docs/zero-data-retention",
+  "https://docs.together.ai/docs/inference/batch/overview",
+  "https://fal.ai/pricing.md",
+  "https://huggingface.co/api/models/<repo> (14 repos listed under checked/hub-params)",
+  "https://huggingface.co/api/models?author=stepfun-ai&sort=lastModified&limit=100",
+  "https://huggingface.co/api/models?author=mistralai&search=voxtral&limit=100",
+  "https://huggingface.co/api/models?pipeline_tag=automatic-speech-recognition&inference_provider=all&expand[]=inferenceProviderMapping",
+  "https://huggingface.co/api/models?pipeline_tag=audio-text-to-text&inference_provider=all&expand[]=inferenceProviderMapping",
+  "https://huggingface.co/api/models?pipeline_tag=any-to-any&inference_provider=all&expand[]=inferenceProviderMapping",
+  "https://fal.ai/models/fal-ai/speech-to-text/llms.txt",
+  "https://build.nvidia.com/nvidia/parakeet-tdt-0_6b-v2",
+  "https://build.nvidia.com/openai/whisper-large-v3",
+  "https://build.nvidia.com/nvidia/parakeet-ctc-1_1b-asr",
+  "https://build.nvidia.com/nvidia/canary-1b-asr"
+ ],
+ "report_level_claims": [
+  {
+   "id": "R01",
+   "claim": "AA batch page lists 73 host-model entries",
+   "result": "confirmed",
+   "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+  },
+  {
+   "id": "R02",
+   "claim": "AA streaming page lists 55 entries",
+   "result": "confirmed",
+   "evidence_url": "https://artificialanalysis.ai/speech-to-text/streaming"
+  },
+  {
+   "id": "R03",
+   "claim": "20 batch open-weight routes in AA",
+   "result": "confirmed",
+   "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+  },
+  {
+   "id": "R04",
+   "claim": "6 streaming open-weight routes in AA",
+   "result": "confirmed",
+   "evidence_url": "https://artificialanalysis.ai/speech-to-text/streaming"
+  },
+  {
+   "id": "R05",
+   "claim": "Same Whisper large-v3 weights span 4.07-10.06% AA-WER (x2.5) across hosts",
+   "result": "confirmed",
+   "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+  },
+  {
+   "id": "R06",
+   "claim": "Earnings22 spread 6.93-29.18% (x4.2) across hosts",
+   "result": "NOT CONFIRMED (WS01C-N-08, caveat)",
+   "evidence_url": "https://artificialanalysis.ai/methodology/speech-to-text"
+  },
+  {
+   "id": "R07",
+   "claim": "Nemotron 3.5 Transcribe 'Best open-weight batch entry in AA'",
+   "result": "NOT CONFIRMED (WS01C-N-01)",
+   "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+  },
+  {
+   "id": "R08",
+   "claim": "Groq whisper-large-v3-turbo 'fastest in AA'",
+   "result": "NOT CONFIRMED (WS01C-N-02)",
+   "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+  },
+  {
+   "id": "R09",
+   "claim": "Parakeet TDT 0.6B v3 on Together is the fastest open-weight AA entry (595.4x)",
+   "result": "confirmed",
+   "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+  },
+  {
+   "id": "R10",
+   "claim": "Open-weight cloud accuracy ranking 2.77 (Voxtral Small/Mistral) > 3.42 (Nemotron 3.5/DeepInfra) > 3.45 (Voxtral Small/DeepInfra) > 3.84 (Voxtral Mini 3B/DeepInfra); StepAudio 3 ASR (2.50, openWeights null, no HF weights) and Voxtral Transcribe 3 (openWeights false) correctly excluded",
+   "result": "confirmed",
+   "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+  },
+  {
+   "id": "R11",
+   "claim": "Voxtral Realtime time-to-final 'about 10x' Nemotron 80 ms",
+   "result": "confirmed with caveat (671.2/73.0 = 9.2x)",
+   "evidence_url": "https://artificialanalysis.ai/speech-to-text/streaming"
+  },
+  {
+   "id": "R12",
+   "claim": "Nemotron streaming WER falls 8.38 -> 5.36 as chunk grows 80 -> 1120 ms",
+   "result": "confirmed",
+   "evidence_url": "https://artificialanalysis.ai/speech-to-text/streaming"
+  },
+  {
+   "id": "R13",
+   "claim": "Whisper turbo price spread Groq $0.04/h vs Telnyx $0.90/h (x22.5)",
+   "result": "confirmed",
+   "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+  },
+  {
+   "id": "R14",
+   "claim": "Cloudflare Nova-3 ~20% markup vs Deepgram direct (+20.9% HTTP, +19.5% WS); Flux same $0.462/h",
+   "result": "confirmed",
+   "evidence_url": "https://developers.cloudflare.com/workers-ai/models/nova-3/"
+  },
+  {
+   "id": "R15",
+   "claim": "Groq documented 189x/216x vs AA end-to-end 310x/432x",
+   "result": "confirmed",
+   "evidence_url": "https://console.groq.com/docs/speech-to-text"
+  },
+  {
+   "id": "R16",
+   "claim": "fal Wizper median 36.7x vs fal whisper 86.2x; p95 183x vs 139x",
+   "result": "confirmed",
+   "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+  },
+  {
+   "id": "R17",
+   "claim": "C7: legacy wordErrorRate is a model-level field identical on every large-v3 host",
+   "result": "NOT CONFIRMED (WS01C-N-03)",
+   "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+  },
+  {
+   "id": "R18",
+   "claim": "C2: Nemotron 3.5 NIM 2238x vs 117x DeepInfra flagged as different quantities (not ranked together)",
+   "result": "confirmed",
+   "evidence_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B"
+  },
+  {
+   "id": "R19",
+   "claim": "AA AgentTalk 469 samples ~250 min",
+   "result": "confirmed",
+   "evidence_url": "https://artificialanalysis.ai/methodology/speech-to-text"
+  },
+  {
+   "id": "R20",
+   "claim": "AA VoxPopuli-Cleaned 628 samples",
+   "result": "confirmed",
+   "evidence_url": "https://artificialanalysis.ai/methodology/speech-to-text"
+  },
+  {
+   "id": "R21",
+   "claim": "AA Earnings22 files ~14-22 min",
+   "result": "confirmed (subset size 6 files not stated in report; see WS01C-N-08)",
+   "evidence_url": "https://artificialanalysis.ai/methodology/speech-to-text"
+  },
+  {
+   "id": "R22",
+   "claim": "AA-WER Index weighting 50/25/25",
+   "result": "confirmed",
+   "evidence_url": "https://artificialanalysis.ai/methodology/speech-to-text"
+  },
+  {
+   "id": "R23",
+   "claim": "AA batch chunking ~9 min, then ~30 s only if needed",
+   "result": "confirmed",
+   "evidence_url": "https://artificialanalysis.ai/methodology/speech-to-text"
+  },
+  {
+   "id": "R24",
+   "claim": "AA speed factor = audio duration / API response time incl. network; median",
+   "result": "confirmed",
+   "evidence_url": "https://artificialanalysis.ai/methodology/speech-to-text"
+  },
+  {
+   "id": "R25",
+   "claim": "Streaming latency from end of speech; headline = 50/25/25 composite (reproduced for all 9 WS01C streaming entries)",
+   "result": "confirmed",
+   "evidence_url": "https://artificialanalysis.ai/speech-to-text/streaming"
+  },
+  {
+   "id": "R26",
+   "claim": "Groq file limit 25 MB free / 100 MB developer",
+   "result": "confirmed",
+   "evidence_url": "https://console.groq.com/docs/speech-to-text"
+  },
+  {
+   "id": "R27",
+   "claim": "Groq minimum billed length 10 s",
+   "result": "confirmed",
+   "evidence_url": "https://console.groq.com/docs/speech-to-text"
+  },
+  {
+   "id": "R28",
+   "claim": "Groq prompt limited to 224 tokens",
+   "result": "confirmed",
+   "evidence_url": "https://console.groq.com/docs/speech-to-text"
+  },
+  {
+   "id": "R29",
+   "claim": "Groq free plan v3/turbo 20 RPM, 2K RPD, 7.2K ASH, 28.8K ASD",
+   "result": "confirmed",
+   "evidence_url": "https://console.groq.com/docs/rate-limits"
+  },
+  {
+   "id": "R30",
+   "claim": "Groq developer plan v3 300 RPM/200K ASH; turbo 400 RPM/400K ASH",
+   "result": "confirmed",
+   "evidence_url": "https://console.groq.com/docs/models"
+  },
+  {
+   "id": "R31",
+   "claim": "Groq distil-whisper-large-v3-en retired 2025-08-23",
+   "result": "confirmed",
+   "evidence_url": "https://console.groq.com/docs/deprecations"
+  },
+  {
+   "id": "R32",
+   "claim": "Groq inference logs retained up to 30 days",
+   "result": "confirmed",
+   "evidence_url": "https://console.groq.com/docs/your-data"
+  },
+  {
+   "id": "R33",
+   "claim": "Cloudflare $0.011 per 1,000 neurons; 10,000 free neurons/day",
+   "result": "confirmed",
+   "evidence_url": "https://developers.cloudflare.com/workers-ai/platform/pricing/"
+  },
+  {
+   "id": "R34",
+   "claim": "Cloudflare whisper 41.14 and turbo 46.63 neurons per audio minute",
+   "result": "confirmed",
+   "evidence_url": "https://developers.cloudflare.com/workers-ai/platform/pricing/"
+  },
+  {
+   "id": "R35",
+   "claim": "Cloudflare ASR task limit 720 RPM",
+   "result": "confirmed",
+   "evidence_url": "https://developers.cloudflare.com/workers-ai/platform/limits/"
+  },
+  {
+   "id": "R36",
+   "claim": "Cloudflare whisper-tiny-en deprecated (2026-11-20)",
+   "result": "confirmed",
+   "evidence_url": "https://developers.cloudflare.com/workers-ai/models/whisper-tiny-en/"
+  },
+  {
+   "id": "R37",
+   "claim": "Cloudflare flux mip_opt_out defaults to false",
+   "result": "confirmed",
+   "evidence_url": "https://developers.cloudflare.com/workers-ai/models/flux/"
+  },
+  {
+   "id": "R38",
+   "claim": "Together limits 80 MB upload / 1 GB URL / 4 h",
+   "result": "confirmed",
+   "evidence_url": "https://docs.together.ai/docs/inference/transcription/overview"
+  },
+  {
+   "id": "R39",
+   "claim": "Together ZDR on by default; training opt-in off by default",
+   "result": "confirmed",
+   "evidence_url": "https://docs.together.ai/docs/zero-data-retention"
+  },
+  {
+   "id": "R40",
+   "claim": "Together models 'hosted at full precision'",
+   "result": "confirmed",
+   "evidence_url": "https://docs.together.ai/docs/privacy-and-security"
+  },
+  {
+   "id": "R41",
+   "claim": "Together batch files retained 7 days",
+   "result": "confirmed",
+   "evidence_url": "https://docs.together.ai/docs/inference/batch/overview"
+  },
+  {
+   "id": "R42",
+   "claim": "Report 3.1 Together row 'Per-second billing'",
+   "result": "NOT CONFIRMED (WS01C-N-11, unverifiable)",
+   "evidence_url": "https://docs.together.ai/docs/serverless/models"
+  },
+  {
+   "id": "R43",
+   "claim": "Report 3.3/3.6#4: Nemotron streaming on Together at $0.27/h (no price conflict recorded in C5)",
+   "result": "NOT CONFIRMED (WS01C-N-04)",
+   "evidence_url": "https://www.together.ai/models/nemotron-3-asr-streaming-0-6b"
+  },
+  {
+   "id": "R44",
+   "claim": "fal Cohere Transcribe: 14 languages; max_new_tokens 1-1014",
+   "result": "confirmed",
+   "evidence_url": "https://fal.ai/models/fal-ai/cohere-transcribe/llms.txt"
+  },
+  {
+   "id": "R45",
+   "claim": "fal Wizper '[Experimental] ... Same WER, double the performance!' quoted correctly",
+   "result": "confirmed",
+   "evidence_url": "https://fal.ai/models/fal-ai/wizper/llms.txt"
+  },
+  {
+   "id": "R46",
+   "claim": "Nemotron 3.5 Transcribe: 40 languages; recordings up to 1 h; 65,536-token context",
+   "result": "confirmed",
+   "evidence_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B"
+  },
+  {
+   "id": "R47",
+   "claim": "Nemotron 3.5 Transcribe ~4.3B active params incl. audio encoder; 34B total (safetensors 33.70B)",
+   "result": "confirmed",
+   "evidence_url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B"
+  },
+  {
+   "id": "R48",
+   "claim": "Nemotron 3.5 Transcribe licence OpenMDW-1.1",
+   "result": "confirmed",
+   "evidence_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B"
+  },
+  {
+   "id": "R49",
+   "claim": "Nemotron 3.5 Transcribe release 2026-10-28; L40S FP8 only; open vLLM ~2x slower than NIM",
+   "result": "confirmed",
+   "evidence_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B"
+  },
+  {
+   "id": "R50",
+   "claim": "NIM Sortformer diarization drops Parakeet CTC throughput 3707x -> 170x",
+   "result": "confirmed",
+   "evidence_url": "https://docs.nvidia.com/nim/speech/latest/reference/performances/asr/performance.html"
+  },
+  {
+   "id": "R51",
+   "claim": "NIM performance data: page updated Nov 30, 2026, on-prem H100",
+   "result": "confirmed",
+   "evidence_url": "https://docs.nvidia.com/nim/speech/latest/reference/performances/asr/performance.html"
+  },
+  {
+   "id": "R52",
+   "claim": "Lemonfox $5/month incl. 30 h; EU +20%",
+   "result": "confirmed",
+   "evidence_url": "https://www.lemonfox.ai/"
+  },
+  {
+   "id": "R53",
+   "claim": "Lemonfox 100 MB upload / 1 GB URL; <=4 speakers; data deleted immediately",
+   "result": "confirmed",
+   "evidence_url": "https://www.lemonfox.ai/apis/speech-to-text"
+  },
+  {
+   "id": "R54",
+   "claim": "OVH 3 h (10,800 s) / 2048 MB max; turbo 0.81B; OVH lists Apache 2.0 for turbo (conflict with HF MIT)",
+   "result": "confirmed",
+   "evidence_url": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/whisper-large-v3-turbo/"
+  },
+  {
+   "id": "R55",
+   "claim": "Baseten RTX PRO 6000 $0.06667/min (~$4.00/h)",
+   "result": "confirmed",
+   "evidence_url": "https://www.baseten.co/pricing/"
+  },
+  {
+   "id": "R56",
+   "claim": "Phi-4-multimodal 6.14% vs then-best 6.5% as of 2025-02-18",
+   "result": "confirmed with caveat (HF card says 2025-03-04)",
+   "evidence_url": "https://ai.azure.com/catalog/models/Phi-4-multimodal-instruct"
+  },
+  {
+   "id": "R57",
+   "claim": "OpenAI whisper-1 rate tiers 3 / 2,500 / 7,500 / 10,000 RPM; $0.006/min",
+   "result": "confirmed",
+   "evidence_url": "https://developers.openai.com/api/docs/models/whisper-1"
+  },
+  {
+   "id": "R58",
+   "claim": "whisper-1 lifecycle: deprecated, no shutdown date captured",
+   "result": "NOT CONFIRMED (WS01C-N-05)",
+   "evidence_url": "https://developers.openai.com/api/docs/deprecations"
+  },
+  {
+   "id": "R59",
+   "claim": "AA maps OpenAI whisper-1 to Whisper large-v2 (whisperModel field)",
+   "result": "confirmed",
+   "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+  },
+  {
+   "id": "R60",
+   "claim": "Replicate openai/whisper runs large-v3 only, on Nvidia T4",
+   "result": "confirmed",
+   "evidence_url": "https://replicate.com/openai/whisper"
+  },
+  {
+   "id": "R61",
+   "claim": "Replicate whisperx on A100 80GB; '70x realtime'",
+   "result": "confirmed",
+   "evidence_url": "https://replicate.com/victor-upmeet/whisperx"
+  },
+  {
+   "id": "R62",
+   "claim": "Replicate canary-qwen-2.5b on L40S",
+   "result": "confirmed",
+   "evidence_url": "https://replicate.com/nvidia/canary-qwen-2.5b"
+  },
+  {
+   "id": "R63",
+   "claim": "Replicate GPU prices T4 $0.000225/s ($0.81/h), L40S $0.000975/s ($3.51/h), A100-80GB $5.04/h",
+   "result": "confirmed",
+   "evidence_url": "https://replicate.com/pricing"
+  },
+  {
+   "id": "R64",
+   "claim": "Replicate API prediction data removed after 1 h by default",
+   "result": "confirmed",
+   "evidence_url": "https://replicate.com/docs/topics/predictions/data-retention"
+  },
+  {
+   "id": "R65",
+   "claim": "Replicate per-run costs ~$0.0013 / ~$0.0046 / ~$0.014 (S-034/035/036 notes)",
+   "result": "NOT CONFIRMED (WS01C-N-12)",
+   "evidence_url": "https://replicate.com/openai/whisper"
+  },
+  {
+   "id": "R66",
+   "claim": "Model record params/licence/date for CohereLabs/cohere-transcribe-03-2026 consistent with Hub (2.066B, apache-2.0, created 2026-03-24, gated=auto)",
+   "result": "confirmed",
+   "evidence_url": "https://huggingface.co/api/models/CohereLabs/cohere-transcribe-03-2026"
+  },
+  {
+   "id": "R67",
+   "claim": "Model record params/licence/date for OpenMOSS-Team/MOSS-Transcribe-Diarize consistent with Hub (0.909B, apache-2.0, 2026-05)",
+   "result": "confirmed",
+   "evidence_url": "https://huggingface.co/api/models/OpenMOSS-Team/MOSS-Transcribe-Diarize"
+  },
+  {
+   "id": "R68",
+   "claim": "Model record params/licence/date for Qwen/Qwen3-ASR-0.6B consistent with Hub (0.938B (named 0.6B), apache-2.0, 2026-01)",
+   "result": "confirmed",
+   "evidence_url": "https://huggingface.co/api/models/Qwen/Qwen3-ASR-0.6B"
+  },
+  {
+   "id": "R69",
+   "claim": "Model record params/licence/date for Qwen/Qwen3-ASR-1.7B consistent with Hub (2.349B (named 1.7B), apache-2.0, 2026-01)",
+   "result": "confirmed",
+   "evidence_url": "https://huggingface.co/api/models/Qwen/Qwen3-ASR-1.7B"
+  },
+  {
+   "id": "R70",
+   "claim": "Model record params/licence/date for ibm-granite/granite-speech-4.1-2b consistent with Hub (2.313B, apache-2.0, 2026-04)",
+   "result": "confirmed",
+   "evidence_url": "https://huggingface.co/api/models/ibm-granite/granite-speech-4.1-2b"
+  },
+  {
+   "id": "R71",
+   "claim": "Model record params/licence/date for mistralai/Voxtral-Mini-3B-2507 consistent with Hub (4.676B tensors (marketed 3B), apache-2.0, 2025-07)",
+   "result": "confirmed",
+   "evidence_url": "https://huggingface.co/api/models/mistralai/Voxtral-Mini-3B-2507"
+  },
+  {
+   "id": "R72",
+   "claim": "Model record params/licence/date for mistralai/Voxtral-Mini-4B-Realtime-2602 consistent with Hub (4.430B, apache-2.0, 2026-01)",
+   "result": "confirmed",
+   "evidence_url": "https://huggingface.co/api/models/mistralai/Voxtral-Mini-4B-Realtime-2602"
+  },
+  {
+   "id": "R73",
+   "claim": "Model record params/licence/date for mistralai/Voxtral-Small-24B-2507 consistent with Hub (24.26B, apache-2.0, 2025-07)",
+   "result": "confirmed",
+   "evidence_url": "https://huggingface.co/api/models/mistralai/Voxtral-Small-24B-2507"
+  },
+  {
+   "id": "R74",
+   "claim": "Model record params/licence/date for nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B consistent with Hub (33.70B total (record '34B'), OpenMDW-1.1, created 2026-10-07)",
+   "result": "confirmed",
+   "evidence_url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B"
+  },
+  {
+   "id": "R75",
+   "claim": "Model record params/licence/date for nvidia/Nemotron-3-Diarization consistent with Hub (99.2M, openmdw-1.1, 2026-09)",
+   "result": "confirmed",
+   "evidence_url": "https://huggingface.co/api/models/nvidia/Nemotron-3-Diarization"
+  },
+  {
+   "id": "R76",
+   "claim": "Model record params/licence/date for nvidia/canary-qwen-2.5b consistent with Hub (2.559B, cc-by-4.0, 2025-06/07)",
+   "result": "confirmed",
+   "evidence_url": "https://huggingface.co/api/models/nvidia/canary-qwen-2.5b"
+  },
+  {
+   "id": "R77",
+   "claim": "Model record params/licence/date for openai/whisper-large-v2 consistent with Hub (1.543B, apache-2.0, 2022-12)",
+   "result": "confirmed",
+   "evidence_url": "https://huggingface.co/api/models/openai/whisper-large-v2"
+  },
+  {
+   "id": "R78",
+   "claim": "Model record params/licence/date for openai/whisper-large-v3-turbo consistent with Hub (0.809B, mit, 2024-10)",
+   "result": "confirmed",
+   "evidence_url": "https://huggingface.co/api/models/openai/whisper-large-v3-turbo"
+  },
+  {
+   "id": "R79",
+   "claim": "Model record params/licence/date for openai/whisper-large-v3 consistent with Hub (1.543B, apache-2.0, 2023-11)",
+   "result": "confirmed",
+   "evidence_url": "https://huggingface.co/api/models/openai/whisper-large-v3"
+  },
+  {
+   "id": "R80",
+   "claim": "S-026: 9 ASR models with live HF Inference Provider mappings; audio-text-to-text and any-to-any return 0",
+   "result": "confirmed",
+   "evidence_url": "https://huggingface.co/api/models?pipeline_tag=automatic-speech-recognition&inference_provider=all&expand[]=inferenceProviderMapping"
+  },
+  {
+   "id": "R81",
+   "claim": "DeepInfra: 6 models via HF mappings",
+   "result": "confirmed",
+   "evidence_url": "https://huggingface.co/api/models?pipeline_tag=automatic-speech-recognition&inference_provider=all&expand[]=inferenceProviderMapping"
+  },
+  {
+   "id": "R82",
+   "claim": "Prime Intellect: 6 models via HF mappings",
+   "result": "confirmed",
+   "evidence_url": "https://huggingface.co/api/models?pipeline_tag=automatic-speech-recognition&inference_provider=all&expand[]=inferenceProviderMapping"
+  },
+  {
+   "id": "R83",
+   "claim": "hf-inference live for Whisper v3 and v3-turbo",
+   "result": "confirmed",
+   "evidence_url": "https://huggingface.co/api/models?pipeline_tag=automatic-speech-recognition&inference_provider=all&expand[]=inferenceProviderMapping"
+  },
+  {
+   "id": "R84",
+   "claim": "fal Nemotron 3.5 streaming route exists only as an HF mapping",
+   "result": "confirmed (mapping live; fal page not re-checked)",
+   "evidence_url": "https://huggingface.co/api/models?pipeline_tag=automatic-speech-recognition&inference_provider=all&expand[]=inferenceProviderMapping"
+  },
+  {
+   "id": "R85",
+   "claim": "Report 6: 'All 214 rows carry source, dataset, condition, evaluator, tier and date'",
+   "result": "NOT CONFIRMED (WS01C-N-09)",
+   "evidence_url": ""
+  },
+  {
+   "id": "R86",
+   "claim": "Report 2.3: fal-ai/speech-to-text price '$0.0008 per seconds', basis not stated; schema names only 'Canary'",
+   "result": "confirmed",
+   "evidence_url": "https://fal.ai/models/fal-ai/speech-to-text/llms.txt"
+  },
+  {
+   "id": "R87",
+   "claim": "NVIDIA build parakeet-tdt-0.6b-v2 playground upload max 5 min; trial API rate limited",
+   "result": "confirmed",
+   "evidence_url": "https://build.nvidia.com/nvidia/parakeet-tdt-0_6b-v2"
+  },
+  {
+   "id": "R88",
+   "claim": "NVIDIA build whisper-large-v3 playground: audio not stored by NVIDIA",
+   "result": "confirmed",
+   "evidence_url": "https://build.nvidia.com/openai/whisper-large-v3"
+  },
+  {
+   "id": "R89",
+   "claim": "NVIDIA build parakeet-ctc-1.1b: downloadable NIM, streaming + batch, NVIDIA Community Model License",
+   "result": "confirmed",
+   "evidence_url": "https://build.nvidia.com/nvidia/parakeet-ctc-1_1b-asr"
+  },
+  {
+   "id": "R90",
+   "claim": "NVIDIA build canary-1b-asr endpoint 'deprecated' with no dates",
+   "result": "NOT CONFIRMED (WS01C-N-13)",
+   "evidence_url": "https://build.nvidia.com/nvidia/canary-1b-asr"
+  }
+ ],
+ "counts": {
+  "csv_rows_checked": 214,
+  "csv_rows_not_fully_confirmed": [
+   "B-WS01C-012",
+   "B-WS01C-016",
+   "B-WS01C-017",
+   "B-WS01C-018",
+   "B-WS01C-024",
+   "B-WS01C-025",
+   "B-WS01C-038",
+   "B-WS01C-039",
+   "B-WS01C-044",
+   "B-WS01C-213"
+  ],
+  "report_level_claims_checked": 90,
+  "report_level_not_confirmed": [
+   "R06",
+   "R07",
+   "R08",
+   "R17",
+   "R42",
+   "R43",
+   "R58",
+   "R65",
+   "R85",
+   "R90"
+  ],
+  "claims_checked": 304,
+  "confirmed_count": 284,
+  "random_spot_check_rows": 30,
+  "findings": 13,
+  "findings_by_severity": {
+   "critical": 0,
+   "important": 3,
+   "minor": 10
+  }
+ },
+ "not_verified": [
+  "DeepInfra, Prime Intellect, Fireworks, Novita and groq.com marketing pages: blocked by the corporate web filter and not attempted. DeepInfra prices/WER are confirmed only as AA listings (Tier B), not first-party; DeepInfra/Prime Intellect model lists confirmed only via HF provider mappings.",
+  "Telnyx docs: not checked (the report also relies on AA only for Telnyx).",
+  "Together Nemotron streaming price: two first-party values ($0.0015 vs $0.0045/min) - unresolved (WS01C-N-04).",
+  "Together per-second billing: not stated on any Together page found (WS01C-N-11).",
+  "AA values are rolling (median of last 7 days for speed); snapshot reproduced 2026-12-13 only."
+ ],
+ "notes": "Method: AA batch/streaming/methodology pages fetched with curl and the embedded Next.js flight payload parsed; all 169 AA-sourced CSV rows reproduce the live values (incl. p05/p95, pricePer1kMinutes, chunking). All 45 vendor rows checked individually on live pages. 30-row seeded random spot-check: 29/30 confirmed. curl used --ssl-no-revoke (skips certificate-revocation lookup only; no filter circumvention). No WebSearch used. Caveats recorded without findings: Voxtral RT vs Nemotron 80 ms is 9.2x (report 'about 10x'); B-025 TL;DR says 100 s (90x) vs table 98 s (91.8x); Phi-4 Foundry date 2025-02-18 vs HF card 2025-03-04; several cited URLs now redirect (AA, Together docs, OpenAI). Overall: the numbers are highly accurate and traceable; issues are a Together first-party price conflict, a missing whisper-1 shutdown date, mislabelled NIM latency metrics, two overstated superlatives, and small wording/date gaps. No critical findings."
+}

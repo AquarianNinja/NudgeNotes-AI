@@ -1,0 +1,3839 @@
+[
+  {
+    "model_id": "openai/whisper-large-v3",
+    "name": "Whisper large-v3",
+    "developer": "OpenAI",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "large-v3 (HF repo last modified 2024-08-12)",
+    "release_date": "2023-11",
+    "architecture": "encoder-decoder transformer",
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/openai/whisper-large-v3",
+    "license_weights": "MIT per OpenAI's GitHub README, which covers code and model weights (S-WS01C-110); HF card metadata says Apache-2.0. Both are permissive.",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-hosted-open-weight"
+    ],
+    "languages": "Multilingual (per host docs; count not verified here)",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "prompt (Groq: limited to 224 tokens; Together: prompt supported on Whisper-family only)",
+    "timestamps": "word",
+    "streaming": "simulated",
+    "batch": true,
+    "long_form": "Host-dependent: Groq 25 MB free / 100 MB dev tier per request (chunk larger files); Together 80 MB upload, 1 GB via URL, 4 h per request",
+    "native_diarization": "no",
+    "diarization_notes": "Model has no native diarization. Together exposes diarize=true with min_speakers/max_speakers on its transcription endpoint (host-side pipeline, implementation undisclosed).",
+    "max_speakers": null,
+    "hallucination_notes": "Cloudflare exposes hallucination_silence_threshold/no_speech_threshold/compression_ratio_threshold knobs on the turbo variant, indicating host runs a faster-whisper/OpenAI-style decoding loop; no host publishes hallucination rates.",
+    "routes": [
+      {
+        "provider": "Groq",
+        "model_identifier": "whisper-large-v3",
+        "endpoint": "https://api.groq.com/openai/v1/audio/transcriptions (also /audio/translations)",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": 0.111,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "$0.111 per hour of audio as listed; minimum billed length 10 s per request. OpenAI-compatible /audio/transcriptions. AA independent measurement (S-WS01C-077): AA-WER Index 4.49%, Earnings22 8.02%, end-to-end median speed factor 309.9x (p05 247.5x) - B-WS01C-046..051.",
+        "free_tier": "Free plan: 20 RPM, 2K RPD, 7.2K audio-seconds/hour, 28.8K audio-seconds/day",
+        "max_file_size": "Maximum file size 25 MB (free tier) / 100 MB (dev tier); direct upload (attachment) is limited to 25 MB on all tiers, so larger files must be passed with the url parameter (S-WS01C-001).",
+        "max_duration": null,
+        "formats": "flac, mp3, mp4, mpeg, mpga, m4a, ogg, wav, webm; downsampled to 16 kHz mono; first audio track only",
+        "rate_limits": "Developer plan base: 300 RPM, 200K audio-seconds/hour",
+        "regions_residency": "Retained customer data (logs, batch files) is stored in GCP buckets in the United States; transfers rely on SCCs; processing region not stated (S-WS01C-003).",
+        "data_retention": "Not retained by default; inputs/outputs may be logged up to 30 days for reliability/abuse unless Zero Data Retention enabled (ZDR eligible)",
+        "training_use": "Not Independently Verified: Groq's your-data page has no statement on training use, and Groq's legal pages were unreachable on 2026-12-13.",
+        "byok": "unknown",
+        "auth": "API key (Bearer). BYOK (WS10 COM-012): Groq legal terms unreachable from this environment - credential-sharing terms Not Independently Verified",
+        "sdks": "groq Python/JS SDKs; OpenAI SDK compatible",
+        "source_ids": [
+          "S-WS01C-001",
+          "S-WS01C-002",
+          "S-WS01C-003",
+          "S-WS01C-004",
+          "S-WS01C-077"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "Together AI",
+        "model_identifier": "openai/whisper-large-v3",
+        "endpoint": "https://api.together.ai/v1/audio/transcriptions; realtime wss://api.together.ai/v1/realtime?model=openai/whisper-large-v3&input_audio_format=pcm_s16le_16000",
+        "api_types": [
+          "REST",
+          "WebSocket",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": 0.09,
+        "price_stream_usd_per_hour": 0.21,
+        "price_notes": "$0.0015/audio-min standard, $0.0035/audio-min realtime (x60). Priced per audio minute; billing granularity not stated (an earlier per-second billing claim was withdrawn in the WS10 audit). Serverless and dedicated deployments available. Realtime is server-VAD-segmented Whisper (Whisper itself is not a streaming architecture). AA: AA-WER Index 4.53%, Earnings22 7.85%, speed 296.8x (B-WS01C-052..057). Precision caveat: Together's privacy page says models are hosted at full precision and not distilled, but its serverless table lists NVFP4 for some chat models and gives no precision for ASR models - treat as a vendor claim (S-WS01C-080, S-WS01C-018).",
+        "free_tier": null,
+        "max_file_size": "80 MB direct upload; 1 GB via HTTPS URL",
+        "max_duration": "4 hours per request",
+        "formats": ".wav, .mp3, .m4a, .webm, .flac, .ogg, .opus, .aac; realtime 16 kHz mono 16-bit PCM",
+        "rate_limits": null,
+        "regions_residency": "Serving region not stated per model. Together's US-only option (us-api.together.ai, select serverless models) covers only where requests are processed, not where data is stored, logged or routed (S-WS01C-080).",
+        "data_retention": "Together: new organizations start with zero data retention (prompt storage off by default; if switched on, prompts/responses are stored and may be used for product improvement); batch-job files kept 7 days (S-WS01C-080, S-WS01C-081).",
+        "training_use": "Opt-in only; organization 'Model training' toggle is off by default (S-WS01C-080).",
+        "byok": "yes",
+        "auth": "API key (Bearer). BYOK (WS10 COM-012): technically feasible; no API-key sharing clause found in Together's ToS, which bars transferring or reselling the Services (S-WS01C-106). Not legal advice",
+        "sdks": "together Python (realtime SDK beta) / TypeScript",
+        "source_ids": [
+          "S-WS01C-015",
+          "S-WS01C-016",
+          "S-WS01C-017",
+          "S-WS01C-018",
+          "S-WS01C-077",
+          "S-WS01C-080",
+          "S-WS01C-081"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "fal.ai",
+        "model_identifier": "fal-ai/whisper",
+        "endpoint": "https://fal.run/fal-ai/whisper (queue API also available)",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Billed per compute second (GPU time), not per audio second; public page/llms.txt displays '$0 per compute seconds' (value not populated) - price Not Independently Verified. HF Inference Providers maps openai/whisper-large-v3 -> fal-ai/whisper (live). AA-normalised effective cost $6.78 per 1,000 min = ~$0.407/h (AA estimate from compute-second billing; list price not populated on fal page). AA-WER Index 4.07% (best of the large-v3 hosts), median speed 86.2x but p05 only 19.3x (B-WS01C-058..063). diarize=true adds charges proportional to diarization inference time (S-WS01C-040), so cost per audio hour with diarization is higher than the AA estimate for plain transcription.",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": "audio_url input (mp3, ogg, wav, m4a, aac accepted in playground)",
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "fal docs: request inputs and outputs are stored for 90 days by default (request history); header X-Fal-Store-IO: 0 stops storage per request; CDN file expiry is configurable (X-Fal-Object-Lifecycle-Preference); Zero Data Retention only by arrangement, not default; application logs are controlled by the deployment owner (S-WS01C-122). For meeting audio send X-Fal-Store-IO: 0 and a short expiry.",
+        "training_use": "Not stated in fal Privacy Policy (last updated 2026-07-22) - Not Independently Verified.",
+        "byok": "unknown",
+        "auth": "fal API key (Key header); also via HF token through HF Inference Providers router. BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": "fal-client Python/JS; huggingface_hub InferenceClient",
+        "source_ids": [
+          "S-WS01C-040",
+          "S-WS01C-026",
+          "S-WS01C-077",
+          "S-WS01C-083",
+          "S-WS01C-122"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "fal.ai (Wizper - fal-optimized variant)",
+        "model_identifier": "fal-ai/wizper",
+        "endpoint": "https://fal.run/fal-ai/wizper",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Marked [Experimental]; 'Whisper v3 Large -- but optimized by our inference wizards. Same WER, double the performance!' (vendor claim, no evidence published). Billed per compute second; displayed price $0 (not populated). MODIFIED SERVING STACK - accuracy parity not independently verified. AA-normalised effective cost $1.17 per 1,000 min = ~$0.070/h. AA-WER Index 4.69% (VoxPopuli 5.27% vs 2.41% on fal-ai/whisper); median speed 36.7x (p05 16.3x, p95 183.1x) - fal's 'same WER, double the performance' claim is not reflected in AA's medians (B-WS01C-064..069).",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": "audio_url; max_segment_len 10-29 s; merge_chunks default true",
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "fal docs: request inputs and outputs are stored for 90 days by default (request history); header X-Fal-Store-IO: 0 stops storage per request; CDN file expiry is configurable (X-Fal-Object-Lifecycle-Preference); Zero Data Retention only by arrangement, not default; application logs are controlled by the deployment owner (S-WS01C-122). For meeting audio send X-Fal-Store-IO: 0 and a short expiry.",
+        "training_use": "Not stated in fal Privacy Policy (last updated 2026-07-22) - Not Independently Verified.",
+        "byok": "unknown",
+        "auth": "fal API key. BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": "fal-client",
+        "source_ids": [
+          "S-WS01C-041",
+          "S-WS01C-077",
+          "S-WS01C-083",
+          "S-WS01C-122"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "Replicate (openai/whisper, non-official listing)",
+        "model_identifier": "openai/whisper (runs large-v3 only)",
+        "endpoint": "https://api.replicate.com/v1/predictions (model openai/whisper)",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Per GPU-second billing on Nvidia T4 ($0.000225/s = $0.81 per GPU-hour). The per-run estimate is dynamic (~$0.0013 on 2026-12-12; ~$0.0025, 400 runs per $1, predictions ~12 s on 2026-12-13) and audio length per run is undisclosed, so $/audio-hour cannot be derived. AA-normalised ~$3.04 per 1,000 min = ~$0.182/h. AA-WER Index 10.06%, driven by Earnings22 29.18% on long files; median speed only 2.9x (B-WS01C-076..081). Replicate marks this model is_official false (listed under the openai namespace, not an official Replicate model).",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "API predictions: inputs, outputs, output files and logs are auto-deleted after 1 hour by default; predictions created in the web UI are kept indefinitely (S-WS01C-082).",
+        "training_use": "Replicate Terms s5.2 license Customer Data only to provide the Output, train and generate Customer Derivative Models (customer-requested fine-tunes), provide the Services, and create aggregated/anonymised Resultant Data; no general-model training grant found (S-WS01C-124). Output use is subject to the model's third-party terms (s5.1).",
+        "byok": "unknown",
+        "auth": "Replicate API token. BYOK caution (WS10 COM-012): Replicate Terms bar sharing or disclosing Login Credentials (incl. security keys and tokens) to anyone other than the Authorized User (S-WS01C-124); legal review needed. Not legal advice",
+        "sdks": "replicate Python/JS",
+        "source_ids": [
+          "S-WS01C-034",
+          "S-WS01C-039",
+          "S-WS01C-077",
+          "S-WS01C-082",
+          "S-WS01C-124"
+        ],
+        "verified_on": "2026-12-13"
+      },
+      {
+        "provider": "Replicate (vaibhavs10/incredibly-fast-whisper, community)",
+        "model_identifier": "vaibhavs10/incredibly-fast-whisper",
+        "endpoint": "https://api.replicate.com/v1/predictions",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "L40S $0.000975/s. ~$0.0046 per typical run on 2026-12-12 (~$0.0037, 270 runs per $1, on 2026-12-13; dynamic estimate). README claims 150 min of audio in ~1 min 38 s with fp16 + batch 24 + Flash Attention 2 (hardware for that claim not stated on page). Batched chunked long-form decoding (Transformers pipeline) - known to differ from sequential OpenAI decoding. AA-normalised ~$2.77 per 1,000 min = ~$0.166/h. AA-WER Index 5.65% (Earnings22 10.20%); speed 82.9x (B-WS01C-082..087).",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "API predictions: inputs, outputs, output files and logs are auto-deleted after 1 hour by default; predictions created in the web UI are kept indefinitely (S-WS01C-082).",
+        "training_use": "Replicate Terms s5.2 license Customer Data only to provide the Output, train and generate Customer Derivative Models (customer-requested fine-tunes), provide the Services, and create aggregated/anonymised Resultant Data; no general-model training grant found (S-WS01C-124). Output use is subject to the model's third-party terms (s5.1).",
+        "byok": "unknown",
+        "auth": "Replicate API token. BYOK caution (WS10 COM-012): Replicate Terms bar sharing or disclosing Login Credentials (incl. security keys and tokens) to anyone other than the Authorized User (S-WS01C-124); legal review needed. Not legal advice",
+        "sdks": "replicate",
+        "source_ids": [
+          "S-WS01C-035",
+          "S-WS01C-039",
+          "S-WS01C-077",
+          "S-WS01C-082",
+          "S-WS01C-124"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "Replicate (victor-upmeet/whisperx, community; Whisper large-v3 + diarization pipeline)",
+        "model_identifier": "victor-upmeet/whisperx",
+        "endpoint": "https://api.replicate.com/v1/predictions",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "A100 80GB $0.0014/s; ~$0.014 per typical run on 2026-12-12 (~$0.012, 83 runs per $1, on 2026-12-13; dynamic estimate). Intended for files up to a few hours / a couple hundred MB; larger files -> victor-upmeet/whisperx-a40-large. Word timestamps + speaker diarization via WhisperX pipeline (host-side add-on, not a model capability). AA-normalised ~$10.59 per 1,000 min = ~$0.635/h. AA-WER Index 4.11% (Earnings22 6.93%, best long-form among large-v3 hosts); speed 69.7x (B-WS01C-088..093). Version caveat: AA's measurements (B-WS01C-088..093) used version f36b64c16208 (created 2024-03-04); the current default version 655845d6190e (created 2026-05-13) is not benchmarked (S-WS01C-125).",
+        "free_tier": null,
+        "max_file_size": "'a couple 100 MB' (README)",
+        "max_duration": "'a few hours' (README)",
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "API predictions: inputs, outputs, output files and logs are auto-deleted after 1 hour by default; predictions created in the web UI are kept indefinitely (S-WS01C-082).",
+        "training_use": "Replicate Terms s5.2 license Customer Data only to provide the Output, train and generate Customer Derivative Models (customer-requested fine-tunes), provide the Services, and create aggregated/anonymised Resultant Data; no general-model training grant found (S-WS01C-124). Output use is subject to the model's third-party terms (s5.1).",
+        "byok": "unknown",
+        "auth": "Replicate API token. BYOK caution (WS10 COM-012): Replicate Terms bar sharing or disclosing Login Credentials (incl. security keys and tokens) to anyone other than the Authorized User (S-WS01C-124); legal review needed. Not legal advice",
+        "sdks": "replicate",
+        "source_ids": [
+          "S-WS01C-036",
+          "S-WS01C-039",
+          "S-WS01C-077",
+          "S-WS01C-082",
+          "S-WS01C-125",
+          "S-WS01C-124"
+        ],
+        "verified_on": "2026-12-13"
+      },
+      {
+        "provider": "DeepInfra",
+        "model_identifier": "openai/whisper-large-v3",
+        "endpoint": "Not verified (deepinfra.com blocked by corporate web filter in this environment)",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": null,
+        "price_batch_usd_per_hour": 0.027,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Existence verified only via HF Inference Providers mapping (status live). Price, limits and policies Not Independently Verified. Price as listed by Artificial Analysis: $0.45 per 1,000 min (= $0.027/h). AA-reported only; DeepInfra's own page is not reachable in this environment. AA-WER Index 6.41% (AA-AgentTalk 6.30% vs 3.33% on Groq); speed 164.6x (B-WS01C-070..075). DeepInfra price, data retention, training use and terms are unverified (host blocked) - check before adoption.",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "Not Independently Verified (host site blocked by corporate web filter in this environment).",
+        "training_use": "Not Independently Verified (host site blocked by corporate web filter in this environment).",
+        "byok": "unknown",
+        "auth": "DeepInfra API key; or HF token via router. BYOK (WS10 COM-012): host terms blocked by the corporate filter - credential-sharing terms Not Independently Verified",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01C-019",
+          "S-WS01C-026",
+          "S-WS01C-077"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "Hugging Face (hf-inference serverless)",
+        "model_identifier": "openai/whisper-large-v3",
+        "endpoint": "https://router.huggingface.co/hf-inference/models/openai/whisper-large-v3",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "HF provider mapping status live; pricing see HF Inference Providers pricing (compute-time based for hf-inference)",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "HF Inference Providers: HF does not store request bodies or responses when routing; debug logs are kept up to 30 days without user data or tokens (S-WS01C-128); the serving provider's own policy then applies.",
+        "training_use": "HF: 'does not store any user data for training purposes' (S-WS01C-128); the serving provider's own policy then applies.",
+        "byok": "yes",
+        "auth": "HF user access token. BYOK (WS10 COM-012): technically feasible; HF ToS has no clause on sharing API tokens (S-WS01C-127). Not legal advice",
+        "sdks": "huggingface_hub InferenceClient; @huggingface/inference",
+        "source_ids": [
+          "S-WS01C-019",
+          "S-WS01C-026",
+          "S-WS01C-128"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "Lemonfox.ai",
+        "model_identifier": "(single model; no model parameter needed - service states it runs Whisper large-v3)",
+        "endpoint": "https://api.lemonfox.ai/v1/audio/transcriptions; EU: https://eu-api.lemonfox.ai/v1/audio/transcriptions",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": 0.1667,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "$5/month subscription includes 10M credits = 30 h STT; $0.50 per extra 1M credits = 3 h ($0.1667/h). EU processing +20% ($0.60 per 3 h = $0.20/h). 1-month free trial.",
+        "free_tier": "1-month free trial",
+        "max_file_size": "100 MB upload; 1 GB via URL",
+        "max_duration": null,
+        "formats": "mp3, wav, flac, aac, opus, ogg, m4a, mp4, mpeg, mov, webm and more; outputs json, text, srt, verbose_json, vtt",
+        "rate_limits": null,
+        "regions_residency": "Global by default; EU-only processing via eu-api.lemonfox.ai",
+        "data_retention": "'All data is deleted immediately after processing' (marketing page)",
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "API key (Bearer). BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": "OpenAI SDK compatible (except speaker_labels)",
+        "source_ids": [
+          "S-WS01C-049",
+          "S-WS01C-050"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "NVIDIA API Catalog (build.nvidia.com) - trial",
+        "model_identifier": "openai/whisper-large-v3",
+        "endpoint": "NVIDIA hosted NIM (Riva gRPC/HTTP via NVCF); exact function endpoint shown only after login",
+        "api_types": [
+          "gRPC",
+          "REST"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "'Free APIs for development' - rate limited, throttled by other users' traffic; governed by NVIDIA API Trial Service Terms. Trial ToS s1.4: internal testing and evaluation only, not production; production needs a paid Subscription from NVIDIA or a Service Provider, or a self-hosted NIM (self-host licence terms not verified here) (S-WS01C-123). The page also states that use of this model is governed by the NVIDIA AI Foundation Models Community License, in addition to the trial terms (S-WS01C-052).",
+        "free_tier": "Free development API",
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": "Unspecified trial rate limiting",
+        "regions_residency": null,
+        "data_retention": "NVIDIA API Trial ToS (v. 2025-09-19) s2.3: NVIDIA will not store or use User Content or Generated Content at the end of each API session (except s2.4 services such as fine-tuning); s3.3: use of the API is logged for security, fraud and abuse monitoring and shared with third-party service providers for that purpose (S-WS01C-123). Playground note: 'Your audio input will not be stored by NVIDIA and will only be used to generate the output on this page' (S-WS01C-052).",
+        "training_use": "NVIDIA API Trial ToS s3.3(iv): NVIDIA collects User Content and Generated Content, without identifying specific users, to improve NVIDIA products and services, including AI models. s2.6(a)/s4.3: do not upload personal data unless the API Service expressly permits it - do not send real meeting audio to this trial route (S-WS01C-123).",
+        "byok": "unknown",
+        "auth": "NVIDIA API key. BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": "nvidia-riva-client",
+        "source_ids": [
+          "S-WS01C-052",
+          "S-WS01C-054",
+          "S-WS01C-055",
+          "S-WS01C-123"
+        ],
+        "verified_on": "2026-12-13"
+      },
+      {
+        "provider": "OVHcloud AI Endpoints",
+        "model_identifier": "whisper-large-v3",
+        "endpoint": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/audio/transcriptions (OpenAI-compatible)",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": 0.1626,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "$0.1626 per hour of audio (USD view of catalogue). Added to catalogue 2025-07-15. Playground without sign-up.",
+        "free_tier": "Playground (no sign-up)",
+        "max_file_size": "2048 MB",
+        "max_duration": "3 h",
+        "formats": "mp3, mp4, aac, m4a, wav, flac, ogg, opus, webm, mpeg, mpga; output json, verbose_json, text",
+        "rate_limits": "400 requests per minute per project (vendor page, S-WS01C-134).",
+        "regions_residency": "Vendor statement: AI Endpoints are 'hosted and run in the European Union' (data centre not named; marketing page, no DPA checked) (S-WS01C-134).",
+        "data_retention": "Vendor statement: zero data retention, keeping only the data required for billing (marketing page, Tier C) (S-WS01C-134).",
+        "training_use": "Vendor statement: 'Your data is never used to train our models' (marketing page, Tier C) (S-WS01C-134).",
+        "byok": "unknown",
+        "auth": "OVH AI Endpoints access token (Bearer). BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": "OpenAI SDK compatible",
+        "source_ids": [
+          "S-WS01C-068",
+          "S-WS01C-070",
+          "S-WS01C-134"
+        ],
+        "verified_on": "2026-12-13"
+      },
+      {
+        "provider": "Baseten (dedicated deployment, optimised pipeline)",
+        "model_identifier": "openai/whisper-large-v3 (library model 'whisper'; per-deployment model id)",
+        "endpoint": "Dedicated deployment: real-time WebSocket or batch endpoint on model-{id}.api.baseten.co",
+        "api_types": [
+          "REST",
+          "WebSocket"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Billed per GPU-minute for dedicated hardware (RTX PRO 6000 $4.00/h; H100 $6.50/h). Cost per audio hour depends on concurrency/utilisation (Baseten publishes charts, values not extractable). Vendor claims 1800x RTF - if fully utilised on one RTX PRO 6000 that would be ~$0.0022 per audio hour (derived upper-bound arithmetic, not a quote). MODIFIED/optimised serving pipeline; 'live transcription' with configurable partial cadence.",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": "Dedicated (capacity = provisioned GPUs)",
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "Baseten API key. BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": "truss / REST / WebSocket",
+        "source_ids": [
+          "S-WS01C-063",
+          "S-WS01C-067"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "Amazon SageMaker JumpStart (self-managed endpoint)",
+        "model_identifier": "huggingface-asr-whisper-large-v3",
+        "endpoint": "SageMaker real-time/async endpoint in customer AWS account",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Billed per instance-hour (supported instances ml.g4dn.2xlarge, ml.g5.2xlarge-8xlarge, ml.p3.2xlarge); instance prices not captured",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": "Customer-selected AWS region (JumpStart availability per region not checked)",
+        "data_retention": "Runs in customer account (no third-party retention)",
+        "training_use": "n/a (customer-controlled)",
+        "byok": "unknown",
+        "auth": "AWS IAM (SigV4). BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": "SageMaker Python SDK, boto3",
+        "source_ids": [
+          "S-WS01C-061"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "Microsoft Foundry (managed compute)",
+        "model_identifier": "openai-whisper-large-v3 (version 8)",
+        "endpoint": "Azure ML managed online endpoint (real-time); batch 'coming soon'",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Managed compute: billed per VM-hour of the deployed SKU; not a per-minute API",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": "Sample input: audio URL list + language",
+        "rate_limits": null,
+        "regions_residency": "Customer-selected Azure region",
+        "data_retention": "Customer-controlled deployment",
+        "training_use": "n/a",
+        "byok": "unknown",
+        "auth": "Azure key or Entra ID. BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": "azure-ai-ml",
+        "source_ids": [
+          "S-WS01C-059"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "Most widely hosted open-weight ASR; OpenAI-compatible endpoints on many hosts make it easy to swap providers",
+      "Cheapest verified list price Together $0.09/h batch; AA-reported DeepInfra $0.027/h; Groq $0.111/h with ~310x end-to-end speed (AA)"
+    ],
+    "weaknesses": [
+      "No native diarization or true streaming; host-specific chunking/VAD changes behaviour",
+      "Same weights, different hosts: AA-WER Index ranges 4.07% (fal-ai/whisper) to 10.06% (Replicate openai/whisper); Earnings22 ranges 6.93%-29.18% (Earnings22-Cleaned-AA is only 6 calls, ~115 min, so treat as indicative). The host pipeline (long-form chunking, decoding settings, possibly precision) changes accuracy (B-WS01C-046..093)"
+    ],
+    "source_ids": [
+      "S-WS01C-019",
+      "S-WS01C-026",
+      "S-WS01C-077",
+      "S-WS01C-078",
+      "S-WS01C-110"
+    ],
+    "confidence": "medium",
+    "notes": "Most-hosted open-weight ASR in this survey (15 routes). Independent AA data (S-WS01C-077) shows the same weights scoring AA-WER Index 4.07%-10.06% depending on host pipeline. WS10 (2026-12-13): licence corrected - OpenAI states MIT for code and weights, so Baseten's 'MIT' is consistent with OpenAI. commercial_use 'yes' reflects the checkpoint licence only (WS10 COM-009); hosted use is also governed by each route's terms and any model licence the host attaches (report C3). Not legal advice.",
+    "local": {
+      "runtimes": [
+        "NVIDIA ASR NIM (whisper-large-v3 container, FP16)",
+        "Transformers",
+        "faster-whisper/CTranslate2 (host-dependent)"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "FP16 on NIM",
+      "devices": "server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": null
+    }
+  },
+  {
+    "model_id": "openai/whisper-large-v3-turbo",
+    "name": "Whisper large-v3-turbo",
+    "developer": "OpenAI",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "large-v3-turbo (HF repo last modified 2024-10-04)",
+    "release_date": "2024-10",
+    "architecture": "encoder-decoder transformer (pruned decoder; Groq describes it as fine-tuned pruned large-v3)",
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/openai/whisper-large-v3-turbo",
+    "license_weights": "MIT (OpenAI's GitHub README covers code and weights, S-WS01C-110; HF card metadata also MIT). OVH's 'Apache 2.0' label conflicts with both.",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-hosted-open-weight"
+    ],
+    "languages": "Multilingual",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "prompt / initial_prompt",
+    "timestamps": "word",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "Host-dependent; Groq 100 MB per request on dev tier",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Groq",
+        "model_identifier": "whisper-large-v3-turbo",
+        "endpoint": "https://api.groq.com/openai/v1/audio/transcriptions",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": 0.04,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "$0.04 per hour of audio; minimum billed length 10 s; translation not supported on turbo AA: AA-WER Index 4.62%, Earnings22 7.49%, median speed 432.5x (fastest Whisper route in AA) (B-WS01C-094..099).",
+        "free_tier": "Free plan: 20 RPM, 2K RPD, 7.2K ASH, 28.8K ASD",
+        "max_file_size": "Maximum file size 25 MB (free tier) / 100 MB (dev tier); direct upload (attachment) is limited to 25 MB on all tiers, so larger files must be passed with the url parameter (S-WS01C-001).",
+        "max_duration": null,
+        "formats": "flac, mp3, mp4, mpeg, mpga, m4a, ogg, wav, webm",
+        "rate_limits": "Developer plan base: 400 RPM, 400K audio-seconds/hour",
+        "regions_residency": "Retained customer data (logs, batch files) is stored in GCP buckets in the United States; transfers rely on SCCs; processing region not stated (S-WS01C-003).",
+        "data_retention": "Not retained by default; up to 30-day reliability/abuse logs unless ZDR enabled",
+        "training_use": "Not Independently Verified: Groq's your-data page has no statement on training use, and Groq's legal pages were unreachable on 2026-12-13.",
+        "byok": "unknown",
+        "auth": "API key (Bearer). BYOK (WS10 COM-012): Groq legal terms unreachable from this environment - credential-sharing terms Not Independently Verified",
+        "sdks": "groq SDKs; OpenAI SDK compatible",
+        "source_ids": [
+          "S-WS01C-001",
+          "S-WS01C-002",
+          "S-WS01C-003",
+          "S-WS01C-004",
+          "S-WS01C-077"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "Cloudflare Workers AI",
+        "model_identifier": "@cf/openai/whisper-large-v3-turbo",
+        "endpoint": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/@cf/openai/whisper-large-v3-turbo (or Workers AI binding)",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": 0.0308,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "46.63 neurons per audio minute at $0.011/1000 neurons = $0.000513/min = $0.0308/h. 10,000 neurons/day free on Free and Paid plans.",
+        "free_tier": "10,000 neurons/day (approx. 214 audio-minutes/day of this model by conversion)",
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": "Automatic Speech Recognition task: 720 requests per minute",
+        "regions_residency": null,
+        "data_retention": "Zero data retention for standard inference",
+        "training_use": "Cloudflare does not use Customer Content to train models",
+        "byok": "yes",
+        "auth": "Cloudflare API token. BYOK (WS10 COM-012): Cloudflare Self-Serve Subscription Agreement s2.3 contemplates third-party account access via API token 'at your sole risk' (S-WS01C-126); use scoped tokens. Not legal advice",
+        "sdks": "Workers AI binding; REST",
+        "source_ids": [
+          "S-WS01C-006",
+          "S-WS01C-007",
+          "S-WS01C-012",
+          "S-WS01C-013"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "DeepInfra",
+        "model_identifier": "openai/whisper-large-v3-turbo",
+        "endpoint": "Not verified (host blocked by corporate web filter)",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": null,
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Existence via HF provider mapping (live) only DeepInfra price, data retention, training use and terms are unverified (host blocked) - check before adoption.",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "Not Independently Verified (host site blocked by corporate web filter in this environment).",
+        "training_use": "Not Independently Verified (host site blocked by corporate web filter in this environment).",
+        "byok": "unknown",
+        "auth": "API key. BYOK (WS10 COM-012): host terms blocked by the corporate filter - credential-sharing terms Not Independently Verified",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01C-020",
+          "S-WS01C-026"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "Hugging Face (hf-inference serverless)",
+        "model_identifier": "openai/whisper-large-v3-turbo",
+        "endpoint": "https://router.huggingface.co/hf-inference/models/openai/whisper-large-v3-turbo",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "HF mapping live",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "HF Inference Providers: HF does not store request bodies or responses when routing; debug logs are kept up to 30 days without user data or tokens (S-WS01C-128); the serving provider's own policy then applies.",
+        "training_use": "HF: 'does not store any user data for training purposes' (S-WS01C-128); the serving provider's own policy then applies.",
+        "byok": "yes",
+        "auth": "HF token. BYOK (WS10 COM-012): technically feasible; HF ToS has no clause on sharing API tokens (S-WS01C-127). Not legal advice",
+        "sdks": "huggingface_hub",
+        "source_ids": [
+          "S-WS01C-020",
+          "S-WS01C-026",
+          "S-WS01C-128"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "Prime Intellect",
+        "model_identifier": "openai/whisper-large-v3-turbo",
+        "endpoint": "Via HF Inference Providers router (provider=primeintellect); direct endpoint Not Independently Verified (primeintellect.ai / docs.primeintellect.ai blocked by corporate web filter in this environment)",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": null,
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "HF mapping live; price Not Independently Verified (host site blocked in this environment; not listed by Artificial Analysis) Prime Intellect price, data retention, training use and terms are unverified (host blocked) - check before adoption.",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "Not Independently Verified (host site blocked by corporate web filter in this environment).",
+        "training_use": "Not Independently Verified (host site blocked by corporate web filter in this environment).",
+        "byok": "unknown",
+        "auth": "API key / HF token. BYOK (WS10 COM-012): host terms blocked by the corporate filter - credential-sharing terms Not Independently Verified",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01C-020",
+          "S-WS01C-026"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "OVHcloud AI Endpoints",
+        "model_identifier": "whisper-large-v3-turbo",
+        "endpoint": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/audio/transcriptions",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": 0.05087,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "$0.05087 per hour of audio. OVH page lists licence 'Apache 2.0' (HF card: MIT) - host metadata error",
+        "free_tier": "Playground",
+        "max_file_size": "2048 MB",
+        "max_duration": "3 h",
+        "formats": "mp3, mp4, aac, m4a, wav, flac, ogg, opus, ...",
+        "rate_limits": "400 requests per minute per project (vendor page, S-WS01C-134).",
+        "regions_residency": "Vendor statement: AI Endpoints are 'hosted and run in the European Union' (data centre not named; marketing page, no DPA checked) (S-WS01C-134).",
+        "data_retention": "Vendor statement: zero data retention, keeping only the data required for billing (marketing page, Tier C) (S-WS01C-134).",
+        "training_use": "Vendor statement: 'Your data is never used to train our models' (marketing page, Tier C) (S-WS01C-134).",
+        "byok": "unknown",
+        "auth": "OVH AI Endpoints token. BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": "OpenAI SDK compatible",
+        "source_ids": [
+          "S-WS01C-069",
+          "S-WS01C-134"
+        ],
+        "verified_on": "2026-12-13"
+      },
+      {
+        "provider": "Amazon SageMaker JumpStart (self-managed endpoint)",
+        "model_identifier": "huggingface-asr-whisper-large-v3-turbo",
+        "endpoint": "SageMaker endpoint in customer account",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Instance-hour billing",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": "Customer-selected AWS region",
+        "data_retention": "Customer-controlled",
+        "training_use": "n/a",
+        "byok": "unknown",
+        "auth": "AWS IAM. BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": "SageMaker SDK",
+        "source_ids": [
+          "S-WS01C-061"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "Amazon Bedrock Marketplace",
+        "model_identifier": "Whisper Large V3 Turbo (marketplace listing; model ARN not captured)",
+        "endpoint": "Bedrock InvokeModel against a marketplace endpoint (deployed on SageMaker-managed instances)",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Marketplace models are billed by provisioned instance; Converse API not supported; table marks response streaming supported (not audio streaming)",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": "Customer-selected AWS region",
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "AWS IAM. BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": "boto3 bedrock-runtime",
+        "source_ids": [
+          "S-WS01C-062"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "Telnyx",
+        "model_identifier": "openai/whisper-large-v3-turbo",
+        "endpoint": "Telnyx speech-to-text REST API (exact URL not captured); whisper-large-v3-turbo is the default REST model and Telnyx runs Whisper on its own network (S-WS01C-116, S-WS01C-118)",
+        "api_types": [],
+        "streaming": null,
+        "price_batch_usd_per_hour": 0.9,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "AA lists $15 per 1,000 min = $0.90/h (22x Groq's turbo price; Telnyx's own price not re-checked). Telnyx docs: this model 'Returns text only - no timestamps regardless of response_format' (S-WS01C-116). AA-WER Index 5.53% (Earnings22 10.64%), speed 31.8x (B-WS01C-100..105).",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "Telnyx API key (presumed). BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01C-077",
+          "S-WS01C-116",
+          "S-WS01C-118"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [
+      "Cheapest widely-hosted Whisper-class route (Cloudflare ~$0.03/h, Groq $0.04/h)"
+    ],
+    "weaknesses": [
+      "Groq's own table shows higher WER than large-v3 (12% vs 10.3%, dataset undisclosed)"
+    ],
+    "source_ids": [
+      "S-WS01C-020",
+      "S-WS01C-026",
+      "S-WS01C-077",
+      "S-WS01C-110"
+    ],
+    "confidence": "medium",
+    "notes": "Routes list being extended. commercial_use 'yes' reflects the checkpoint licence only (WS10 COM-009); hosted use is also governed by each route's terms and any model licence the host attaches (report C3). Not legal advice."
+  },
+  {
+    "model_id": "openai/whisper-tiny.en",
+    "name": "Whisper tiny.en",
+    "developer": "OpenAI",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "tiny.en",
+    "release_date": "2022-09",
+    "architecture": "encoder-decoder transformer",
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/openai/whisper-tiny.en",
+    "license_weights": "MIT per OpenAI's GitHub README, which covers code and model weights (S-WS01C-110); HF card metadata says Apache-2.0. Both are permissive.",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "retired",
+    "deprecation_notes": "Hosted availability retired: Cloudflare removed @cf/openai/whisper-tiny-en on 2026-11-20 - requests fail with HTTP 410 Gone, error code 5028; Cloudflare's suggested replacement is @cf/deepgram/nova-3 (proprietary) (S-WS01C-101). This record exists only for that route, so lifecycle 'retired' describes hosted availability; the open weights remain downloadable on Hugging Face.",
+    "deployment": [
+      "cloud-hosted-open-weight"
+    ],
+    "languages": "English only",
+    "language_detection": "no",
+    "code_switching": "not-supported",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "word",
+    "streaming": "none",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Cloudflare Workers AI (retired)",
+        "model_identifier": "@cf/openai/whisper-tiny-en",
+        "endpoint": "Retired 2026-11-20: returns HTTP 410 Gone (error code 5028)",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Retired 2026-11-20 (S-WS01C-101); was a Beta model not listed in the Workers AI audio pricing table",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": "720 RPM (ASR task)",
+        "regions_residency": null,
+        "data_retention": "Zero data retention",
+        "training_use": "Not used for training",
+        "byok": "n/a",
+        "auth": "Cloudflare API token. BYOK (WS10 COM-012): Cloudflare Self-Serve Subscription Agreement s2.3 contemplates third-party account access via API token 'at your sole risk' (S-WS01C-126); use scoped tokens. Not legal advice",
+        "sdks": "Workers AI binding; REST",
+        "source_ids": [
+          "S-WS01C-009",
+          "S-WS01C-013",
+          "S-WS01C-101"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [],
+    "weaknesses": [
+      "Only cloud route retired on 2026-11-20 (HTTP 410); no callable hosted route remains; not suitable for meetings"
+    ],
+    "source_ids": [
+      "S-WS01C-021",
+      "S-WS01C-101",
+      "S-WS01C-110"
+    ],
+    "confidence": "high",
+    "notes": "Listed for completeness only. Excluded from hosted-availability counts (lifecycle retired; WS10 ID-004). commercial_use 'yes' reflects the checkpoint licence only (WS10 COM-009); hosted use is also governed by each route's terms and any model licence the host attaches (report C3). Not legal advice."
+  },
+  {
+    "model_id": "openai/whisper",
+    "name": "Whisper (Cloudflare @cf/openai/whisper; undisclosed checkpoint - route alias, not a distinct model)",
+    "developer": "OpenAI",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "Not disclosed by host",
+    "release_date": null,
+    "architecture": "encoder-decoder transformer",
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://github.com/openai/whisper",
+    "license_weights": "Undisclosed checkpoint; OpenAI's README states all Whisper code and weights are MIT (S-WS01C-110)",
+    "license_code": null,
+    "commercial_use": "unknown",
+    "lifecycle": "unknown",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-hosted-open-weight"
+    ],
+    "languages": "Multilingual (host description)",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "word",
+    "streaming": "none",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Cloudflare Workers AI",
+        "model_identifier": "@cf/openai/whisper",
+        "endpoint": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/@cf/openai/whisper",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": 0.0272,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "41.14 neurons/audio-min x $0.011/1000 = $0.000453/min = $0.0272/h",
+        "free_tier": "10,000 neurons/day",
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": "720 RPM (ASR task)",
+        "regions_residency": null,
+        "data_retention": "Zero data retention",
+        "training_use": "Not used for training",
+        "byok": "yes",
+        "auth": "Cloudflare API token. BYOK (WS10 COM-012): Cloudflare Self-Serve Subscription Agreement s2.3 contemplates third-party account access via API token 'at your sole risk' (S-WS01C-126); use scoped tokens. Not legal advice",
+        "sdks": "Workers AI binding; REST",
+        "source_ids": [
+          "S-WS01C-006",
+          "S-WS01C-008",
+          "S-WS01C-013"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [],
+    "weaknesses": [
+      "Exact checkpoint not identified; cannot be mapped to a specific HF repo or benchmark"
+    ],
+    "source_ids": [
+      "S-WS01C-008",
+      "S-WS01C-110"
+    ],
+    "confidence": "low",
+    "notes": "Unresolved-checkpoint route alias (WS10 ID-019): Cloudflare links only to openai.com/research/whisper and does not say which Whisper checkpoint it serves. Do not count this record as a distinct underlying model, and do not merge it with the large-v3/turbo records without evidence."
+  },
+  {
+    "model_id": "distil-whisper/distil-large-v3",
+    "name": "Distil-Whisper distil-large-v3",
+    "developer": "Hugging Face (distil-whisper)",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "distil-large-v3",
+    "release_date": "2024-03",
+    "architecture": "distilled encoder-decoder transformer",
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/distil-whisper/distil-large-v3",
+    "license_weights": "MIT (model card metadata)",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "unknown",
+    "deprecation_notes": "Groq retired distil-whisper-large-v3-en on 2025-08-23 (replacement whisper-large-v3-turbo)",
+    "deployment": [
+      "cloud-hosted-open-weight"
+    ],
+    "languages": "English",
+    "language_detection": "no",
+    "code_switching": "not-supported",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "unknown",
+    "streaming": "none",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Groq (retired)",
+        "model_identifier": "distil-whisper-large-v3-en",
+        "endpoint": "https://api.groq.com/openai/v1/audio/transcriptions",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Route shut down 2025-08-23",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "n/a",
+        "auth": "API key. BYOK (WS10 COM-012): Groq legal terms unreachable from this environment - credential-sharing terms Not Independently Verified",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01C-005"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [],
+    "weaknesses": [
+      "Major serverless host retired it"
+    ],
+    "source_ids": [
+      "S-WS01C-005",
+      "S-WS01C-025"
+    ],
+    "confidence": "medium",
+    "notes": "Kept to document the retirement; check other hosts. commercial_use 'yes' reflects the checkpoint licence only (WS10 COM-009); hosted use is also governed by each route's terms and any model licence the host attaches (report C3). Not legal advice."
+  },
+  {
+    "model_id": "nvidia/parakeet-tdt-0.6b-v3",
+    "name": "Parakeet TDT 0.6B v3",
+    "developer": "NVIDIA",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "v3 (HF repo last modified 2026-08-05)",
+    "release_date": "2025-08",
+    "architecture": "FastConformer-TDT",
+    "parameters": "600M",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3",
+    "license_weights": "CC-BY-4.0 (model card metadata)",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-hosted-open-weight"
+    ],
+    "languages": "25 European languages (bg, hr, cs, da, nl, en, et, fi, fr, de, el, hu, it, lv, lt, mt, pl, pt, ro, sk, sl, es, sv, ru, uk) (HF card)",
+    "language_detection": "yes",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "none (Together: prompt field accepted but ignored for non-Whisper models)",
+    "timestamps": "word",
+    "streaming": "unknown",
+    "batch": true,
+    "long_form": "Card: up to 24 min with full attention (A100 80GB) or up to 3 h with local attention; Together: 4 h per request",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Together AI",
+        "model_identifier": "nvidia/parakeet-tdt-0.6b-v3",
+        "endpoint": "https://api.together.ai/v1/audio/transcriptions; realtime wss://api.together.ai/v1/realtime",
+        "api_types": [
+          "REST",
+          "WebSocket",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": 0.09,
+        "price_stream_usd_per_hour": 0.21,
+        "price_notes": "$0.0015/audio-min standard; $0.0035/audio-min realtime; billing granularity not stated. AA: AA-WER Index 4.55%, Earnings22 6.30%, median speed 595.4x - fastest open-weight batch entry in AA (B-WS01C-106..111). Precision caveat: Together's privacy page says models are hosted at full precision and not distilled, but its serverless table lists NVFP4 for some chat models and gives no precision for ASR models - treat as a vendor claim (S-WS01C-080, S-WS01C-018).",
+        "free_tier": null,
+        "max_file_size": "80 MB upload; 1 GB via URL",
+        "max_duration": "4 hours per request",
+        "formats": ".wav, .mp3, .m4a, .webm, .flac, .ogg, .opus, .aac",
+        "rate_limits": null,
+        "regions_residency": "Serving region not stated per model. Together's US-only option (us-api.together.ai, select serverless models) covers only where requests are processed, not where data is stored, logged or routed (S-WS01C-080).",
+        "data_retention": "Together: new organizations start with zero data retention (prompt storage off by default; if switched on, prompts/responses are stored and may be used for product improvement); batch-job files kept 7 days (S-WS01C-080, S-WS01C-081).",
+        "training_use": "Opt-in only; organization 'Model training' toggle is off by default (S-WS01C-080).",
+        "byok": "yes",
+        "auth": "API key (Bearer). BYOK (WS10 COM-012): technically feasible; no API-key sharing clause found in Together's ToS, which bars transferring or reselling the Services (S-WS01C-106). Not legal advice",
+        "sdks": "together Python / TypeScript",
+        "source_ids": [
+          "S-WS01C-015",
+          "S-WS01C-018",
+          "S-WS01C-077",
+          "S-WS01C-080"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "Prime Intellect",
+        "model_identifier": "nvidia/parakeet-tdt-0.6b-v3",
+        "endpoint": "Via HF Inference Providers router (provider=primeintellect); direct endpoint Not Independently Verified (primeintellect.ai / docs.primeintellect.ai blocked by corporate web filter in this environment)",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": null,
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "HF mapping live; price Not Independently Verified (host site blocked in this environment; not listed by Artificial Analysis) Prime Intellect price, data retention, training use and terms are unverified (host blocked) - check before adoption.",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "Not Independently Verified (host site blocked by corporate web filter in this environment).",
+        "training_use": "Not Independently Verified (host site blocked by corporate web filter in this environment).",
+        "byok": "unknown",
+        "auth": "API key / HF token. BYOK (WS10 COM-012): host terms blocked by the corporate filter - credential-sharing terms Not Independently Verified",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01C-022",
+          "S-WS01C-026"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "NVIDIA API Catalog (build.nvidia.com) - trial",
+        "model_identifier": "nvidia/parakeet-tdt-0.6b-v3 (v3 profile of the parakeet-tdt-0_6b-v2 NIM page)",
+        "endpoint": "NVIDIA-hosted NIM via build.nvidia.com/nvidia/parakeet-tdt-0_6b-v2 (exact endpoint not captured)",
+        "api_types": [],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Free development API. The page states 'This NIM contains 2 profiles': nvidia/parakeet-tdt-0.6b-v2 (English only) and nvidia/parakeet-tdt-0.6b-v3 (25 European languages) (S-WS01C-089). Trial ToS s1.4: internal testing and evaluation only, not production; production needs a paid Subscription from NVIDIA or a Service Provider, or a self-hosted NIM (self-host licence terms not verified here) (S-WS01C-123).",
+        "free_tier": "Free development API (rate-limited)",
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "NVIDIA API Trial ToS (v. 2025-09-19) s2.3: NVIDIA will not store or use User Content or Generated Content at the end of each API session (except s2.4 services such as fine-tuning); s3.3: use of the API is logged for security, fraud and abuse monitoring and shared with third-party service providers for that purpose (S-WS01C-123).",
+        "training_use": "NVIDIA API Trial ToS s3.3(iv): NVIDIA collects User Content and Generated Content, without identifying specific users, to improve NVIDIA products and services, including AI models. s2.6(a)/s4.3: do not upload personal data unless the API Service expressly permits it - do not send real meeting audio to this trial route (S-WS01C-123).",
+        "byok": "unknown",
+        "auth": "NVIDIA API key. BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01C-089",
+          "S-WS01C-123"
+        ],
+        "verified_on": "2026-12-13"
+      },
+      {
+        "provider": "Telnyx",
+        "model_identifier": "nvidia/parakeet-v3",
+        "endpoint": "Telnyx STT REST API and WebSocket streaming (exact URLs not captured)",
+        "api_types": [
+          "REST",
+          "WebSocket"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Telnyx calls it 'Self-hosted NVIDIA Parakeet': multilingual with automatic language detection; diarization (up to 8 speakers) and word timestamps via model_config; the WebSocket engine returns final results only (S-WS01C-116, S-WS01C-117). Telnyx does not name the exact checkpoint, so the mapping to parakeet-tdt-0.6b-v3 is by name. Price not captured.",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "API key. BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01C-116",
+          "S-WS01C-117"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [
+      "Same price as Whisper large-v3 on Together",
+      "AA: 595x end-to-end speed on Together at $0.09/h with AA-WER Index 4.55% (comparable to Whisper large-v3 on Groq/Together)"
+    ],
+    "weaknesses": [],
+    "source_ids": [
+      "S-WS01C-022",
+      "S-WS01C-026",
+      "S-WS01C-077",
+      "S-WS01C-089",
+      "S-WS01C-116",
+      "S-WS01C-117"
+    ],
+    "confidence": "medium",
+    "notes": "HF card (re-checked 2026-12-13): word- and segment-level timestamps, automatic language detection, punctuation and capitalisation, CC BY 4.0. WS10 added the NVIDIA API Catalog route (v3 profile of the parakeet-tdt-0_6b-v2 NIM) and the Telnyx route (nvidia/parakeet-v3; Telnyx does not name the checkpoint). commercial_use 'yes' reflects the checkpoint licence only (WS10 COM-009); hosted use is also governed by each route's terms and any model licence the host attaches (report C3). Not legal advice."
+  },
+  {
+    "model_id": "deepgram/nova-3",
+    "name": "Deepgram Nova-3 (partner routes only; base record owned by proprietary-API workstream)",
+    "developer": "Deepgram",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": null,
+    "release_date": null,
+    "architecture": null,
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "unknown",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "unknown",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": "Cloudflare route exposes diarize boolean (speaker number per word).",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Cloudflare Workers AI (partner)",
+        "model_identifier": "@cf/deepgram/nova-3",
+        "endpoint": "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/@cf/deepgram/nova-3 (HTTP and WebSocket)",
+        "api_types": [
+          "REST",
+          "WebSocket"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": 0.312,
+        "price_stream_usd_per_hour": 0.552,
+        "price_notes": "$0.0052/audio-min HTTP; $0.0092/audio-min WebSocket Comparators from AA (S-WS01C-077/079): Deepgram direct batch $0.258/h, Telnyx $0.30/h, Deepgram direct streaming $0.462/h. Cloudflare's WebSocket price ($0.552/h) is ~19% above Deepgram direct streaming; HTTP ($0.312/h) ~21% above Deepgram direct batch (B-WS01C-201..209). Deepgram direct prices are AA figures (Tier B), not first-party verified (deepgram.com unreachable); Deepgram plan tiers and any MIP opt-out pricing impact could change the markup.",
+        "free_tier": "10,000 neurons/day shared allocation",
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": "encoding enum: linear16, flac, mulaw, amr-nb, amr-wb, opus, speex, g729",
+        "rate_limits": "720 RPM (ASR task)",
+        "regions_residency": null,
+        "data_retention": "Cloudflare marks Zero data retention: Yes",
+        "training_use": "Cloudflare: no training on Customer Content (S-WS01C-013). The partner route exposes mip_opt_out ('Opts out requests from the Deepgram Model Improvement Program. Refer to our Docs for pricing impacts before setting this to true'; default not shown), so requests appear to enter Deepgram's Model Improvement Program unless opted out, and opting out may change the price (S-WS01C-010, S-WS01C-121).",
+        "byok": "yes",
+        "auth": "Cloudflare API token. BYOK (WS10 COM-012): Cloudflare Self-Serve Subscription Agreement s2.3 contemplates third-party account access via API token 'at your sole risk' (S-WS01C-126); use scoped tokens. Not legal advice",
+        "sdks": "Workers AI binding; REST",
+        "source_ids": [
+          "S-WS01C-006",
+          "S-WS01C-010",
+          "S-WS01C-013",
+          "S-WS01C-077",
+          "S-WS01C-079",
+          "S-WS01C-121"
+        ],
+        "verified_on": "2026-12-13"
+      },
+      {
+        "provider": "Together AI (dedicated only)",
+        "model_identifier": "deepgram/nova-3-en; deepgram/nova-3-multi",
+        "endpoint": "Together dedicated endpoint",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": null,
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Dedicated only, not serverless; pricing via dedicated catalog (not captured)",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": "Serving region not stated per model. Together's US-only option (us-api.together.ai, select serverless models) covers only where requests are processed, not where data is stored, logged or routed (S-WS01C-080).",
+        "data_retention": "Together: new organizations start with zero data retention (prompt storage off by default; if switched on, prompts/responses are stored and may be used for product improvement); batch-job files kept 7 days (S-WS01C-080, S-WS01C-081).",
+        "training_use": "Opt-in only; organization 'Model training' toggle is off by default (S-WS01C-080).",
+        "byok": "yes",
+        "auth": "API key. BYOK (WS10 COM-012): technically feasible; no API-key sharing clause found in Together's ToS, which bars transferring or reselling the Services (S-WS01C-106). Not legal advice",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01C-015",
+          "S-WS01C-080"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "Telnyx (partner host)",
+        "model_identifier": "deepgram/nova-3",
+        "endpoint": "Telnyx STT REST API (exact URL not captured); Telnyx docs list deepgram/nova-3 and nova-3-medical (S-WS01C-116)",
+        "api_types": [],
+        "streaming": null,
+        "price_batch_usd_per_hour": 0.3,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "AA lists $5 per 1,000 min = $0.30/h (Telnyx's own price not re-checked). Telnyx passes diarization and word timestamps through model_config (per WS10 verifier). AA-WER Index 4.82% vs 5.18% on Deepgram direct; speed 355.6x vs 641.8x (B-WS01C-201..206).",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "Telnyx API key (presumed). BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01C-077",
+          "S-WS01C-116"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [],
+    "weaknesses": [],
+    "source_ids": [
+      "S-WS01C-010",
+      "S-WS01C-015",
+      "S-WS01C-077",
+      "S-WS01C-079"
+    ],
+    "confidence": "medium",
+    "notes": "Routes-only record for merge; capability fields should come from the proprietary-API workstream."
+  },
+  {
+    "model_id": "deepgram/flux-general-en",
+    "name": "Deepgram Flux (flux-general-en; partner routes only)",
+    "developer": "Deepgram",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "flux-general-en",
+    "release_date": null,
+    "architecture": null,
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "unknown",
+    "lifecycle": "unknown",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "English (flux-general-en). Sibling model flux-general-multi covers 10 languages (en, es, fr, de, hi, ru, pt, ja, it, nl) with language detection (S-WS01C-119, S-WS01C-120)",
+    "language_detection": "no",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "keyterm",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": false,
+    "long_form": null,
+    "native_diarization": "no",
+    "diarization_notes": "Not in Deepgram's Flux feature list (S-WS01C-120); per the WS10 verifier, Cloudflare's flux route exposes no diarize parameter.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Cloudflare Workers AI (partner)",
+        "model_identifier": "@cf/deepgram/flux",
+        "endpoint": "Workers AI WebSocket",
+        "api_types": [
+          "WebSocket"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": 0.462,
+        "price_notes": "$0.0077/audio-min (WebSocket) AA lists Deepgram direct Flux streaming at $7.7 per 1,000 min = $0.462/h, the same as Cloudflare's $0.0077/min. AA streaming WER Index 5.91% on the direct API, time-to-final 42 ms (B-WS01C-210..212). Cloudflare does not state which Flux variant it serves (assumed flux-general-en).",
+        "free_tier": "10,000 neurons/day shared allocation",
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": "linear16 PCM only",
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "Cloudflare marks Zero data retention: Yes",
+        "training_use": "Exposes mip_opt_out (string, default false) for Deepgram's Model Improvement Program, so requests appear to enter the program unless opted out; Cloudflare's own no-training statement covers Cloudflare, and partner models may carry the provider's own terms (S-WS01C-011, S-WS01C-013, S-WS01C-121).",
+        "byok": "yes",
+        "auth": "Cloudflare API token. BYOK (WS10 COM-012): Cloudflare Self-Serve Subscription Agreement s2.3 contemplates third-party account access via API token 'at your sole risk' (S-WS01C-126); use scoped tokens. Not legal advice",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01C-006",
+          "S-WS01C-011",
+          "S-WS01C-013",
+          "S-WS01C-079",
+          "S-WS01C-121"
+        ],
+        "verified_on": "2026-12-13"
+      },
+      {
+        "provider": "Together AI (dedicated only)",
+        "model_identifier": "deepgram/flux",
+        "endpoint": "Together dedicated endpoint",
+        "api_types": [
+          "WebSocket"
+        ],
+        "streaming": null,
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Dedicated only",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": "Serving region not stated per model. Together's US-only option (us-api.together.ai, select serverless models) covers only where requests are processed, not where data is stored, logged or routed (S-WS01C-080).",
+        "data_retention": "Together: new organizations start with zero data retention (prompt storage off by default; if switched on, prompts/responses are stored and may be used for product improvement); batch-job files kept 7 days (S-WS01C-080, S-WS01C-081).",
+        "training_use": "Opt-in only; organization 'Model training' toggle is off by default (S-WS01C-080).",
+        "byok": "yes",
+        "auth": "API key. BYOK (WS10 COM-012): technically feasible; no API-key sharing clause found in Together's ToS, which bars transferring or reselling the Services (S-WS01C-106). Not legal advice",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01C-015",
+          "S-WS01C-080"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [],
+    "weaknesses": [],
+    "source_ids": [
+      "S-WS01C-011",
+      "S-WS01C-079",
+      "S-WS01C-119",
+      "S-WS01C-120",
+      "S-WS01C-121"
+    ],
+    "confidence": "medium",
+    "notes": "Routes-only record for merge; re-keyed from deepgram/flux to deepgram/flux-general-en in the WS10 audit (ID-016) to match WS01A. flux-general-multi is a separate Deepgram model; Telnyx also exposes 'flux' and 'flux-multi' on its WebSocket API (S-WS01C-117)."
+  },
+  {
+    "model_id": "nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b",
+    "name": "NVIDIA Nemotron 3.5 Transcribe 30B-A4B",
+    "developer": "NVIDIA",
+    "category": "audio-llm",
+    "openness": "open-weight",
+    "version": "HF repo NVIDIA-Nemotron-3.5-Transcribe-30B-A4B (last modified 2026-12-04)",
+    "release_date": "2026-10-28",
+    "architecture": "Speech-augmented LM: hybrid Mamba-2-Transformer MoE LM (Nemotron 3.5 Lightning 30B-A3B base) + Transformer ASR encoder + Sortformer speaker encoder, CTC timestamp head",
+    "parameters": "34B total (~4.3B active incl. ~800M audio encoder)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+    "license_weights": "OpenMDW-1.1 (model card)",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-hosted-open-weight",
+      "local-server"
+    ],
+    "languages": "40 (language support matrix on card); audio understanding/reasoning evaluated in English only",
+    "language_detection": "yes",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "text context / vocabulary hints in prompt (contextual transcription)",
+    "timestamps": "word",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "Recordings up to one hour; 65,536-token context; encoder uses internal 30 s chunks (card: not a streaming claim)",
+    "native_diarization": "yes",
+    "diarization_notes": "Speaker-attributed transcription via prompt (<spk:N> tags), using integrated Sortformer-based speaker encoder. Vendor-reported mean cpWER 15.80 on AMI/CALLHOME/Mixer 6/NOTSOFAR-1 full sessions (Tier C). Speaker labels are within-recording only.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "DeepInfra",
+        "model_identifier": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+        "endpoint": "Not verified (host blocked by corporate web filter)",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": null,
+        "price_batch_usd_per_hour": 0.12,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Existence via HF provider mapping (live) only; quantization (BF16/FP8/NVFP4) used by host unknown Price as listed by Artificial Analysis: $2 per 1,000 min (= $0.12/h); DeepInfra page not reachable here. AA-WER Index 3.42% - lowest open-weight batch entry on a third-party host in AA (Voxtral Small on Mistral's own API: 2.77%); Earnings22 6.42%; speed 117.4x (B-WS01C-117..122). The precision DeepInfra serves (BF16/FP8/NVFP4) is not disclosed. DeepInfra price, data retention, training use and terms are unverified (host blocked) - check before adoption.",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "Not Independently Verified (host site blocked by corporate web filter in this environment).",
+        "training_use": "Not Independently Verified (host site blocked by corporate web filter in this environment).",
+        "byok": "unknown",
+        "auth": "API key. BYOK (WS10 COM-012): host terms blocked by the corporate filter - credential-sharing terms Not Independently Verified",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01C-026",
+          "S-WS01C-077"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "Prime Intellect",
+        "model_identifier": "nvidia/nemotron-3.5-transcribe",
+        "endpoint": "Via HF Inference Providers router (provider=primeintellect); direct endpoint Not Independently Verified (primeintellect.ai / docs.primeintellect.ai blocked by corporate web filter in this environment)",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": null,
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "HF mapping live; price Not Independently Verified (host site blocked in this environment; not listed by Artificial Analysis) Prime Intellect price, data retention, training use and terms are unverified (host blocked) - check before adoption.",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "Not Independently Verified (host site blocked by corporate web filter in this environment).",
+        "training_use": "Not Independently Verified (host site blocked by corporate web filter in this environment).",
+        "byok": "unknown",
+        "auth": "API key / HF token. BYOK (WS10 COM-012): host terms blocked by the corporate filter - credential-sharing terms Not Independently Verified",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01C-026"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "Hugging Face Inference Providers router (aggregator)",
+        "model_identifier": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B (optionally :deepinfra or :primeintellect suffix)",
+        "endpoint": "https://router.huggingface.co/v1/audio/transcriptions",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Pass-through of underlying provider price, no HF markup; routing by OpenRouter. Used as the example model in HF's STT guide.",
+        "free_tier": "PRO $2/month compute credits",
+        "max_file_size": "Depends on provider",
+        "max_duration": null,
+        "formats": ".wav, .mp3, .flac etc.",
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "HF Inference Providers: HF does not store request bodies or responses when routing; debug logs are kept up to 30 days without user data or tokens (S-WS01C-128); the serving provider's own policy then applies. Speech provider selection is delegated to OpenRouter ('For language models, speech and embeddings, OpenRouter picks a provider serving the model', S-WS01C-043); the data handling of that hop is not documented - pin the provider with a :provider suffix for meeting audio. HF routing page (re-checked 2026-12-13): OpenRouter can also route to providers the user's settings do not list, all with Zero Data Retention; turn off 'Other OpenRouter providers' to prevent that (S-WS01C-043).",
+        "training_use": "HF: 'does not store any user data for training purposes' (S-WS01C-128); the serving provider's own policy then applies.",
+        "byok": "yes",
+        "auth": "HF fine-grained token with Inference Providers permission. BYOK (WS10 COM-012): technically feasible; HF ToS has no clause on sharing API tokens (S-WS01C-127). Not legal advice",
+        "sdks": "OpenAI SDK (base_url router.huggingface.co/v1); huggingface_hub",
+        "source_ids": [
+          "S-WS01C-043",
+          "S-WS01C-044",
+          "S-WS01C-045",
+          "S-WS01C-128"
+        ],
+        "verified_on": "2026-12-13"
+      },
+      {
+        "provider": "NVIDIA API Catalog (build.nvidia.com) - trial",
+        "model_identifier": "nvidia/nemotron-transcribe",
+        "endpoint": "NVIDIA-hosted NIM at build.nvidia.com/nvidia/nemotron-transcribe (NVCF function c36a684f-0d4b-4e1e-90f2-d702f5937dc2; page marks it not deprecated)",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Free trial API under the NVIDIA API Trial ToS, with model use under OpenMDW-1.1 (S-WS01C-097). Trial ToS s1.4: internal testing and evaluation only, not production; production needs a paid Subscription from NVIDIA or a Service Provider, or a self-hosted NIM (self-host licence terms not verified here) (S-WS01C-123). NIM container nvcr.io/nim/nvidia/nemotron-transcribe:1.0.0 serves an OpenAI-compatible HTTP API; decoder precision BF16/FP8/NVFP4 depends on GPU.",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": "Up to 1 hour recordings (model)",
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "NVIDIA API Trial ToS (v. 2025-09-19) s2.3: NVIDIA will not store or use User Content or Generated Content at the end of each API session (except s2.4 services such as fine-tuning); s3.3: use of the API is logged for security, fraud and abuse monitoring and shared with third-party service providers for that purpose (S-WS01C-123).",
+        "training_use": "NVIDIA API Trial ToS s3.3(iv): NVIDIA collects User Content and Generated Content, without identifying specific users, to improve NVIDIA products and services, including AI models. s2.6(a)/s4.3: do not upload personal data unless the API Service expressly permits it - do not send real meeting audio to this trial route (S-WS01C-123).",
+        "byok": "unknown",
+        "auth": "NVIDIA API key. BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01C-027",
+          "S-WS01C-054",
+          "S-WS01C-056",
+          "S-WS01C-097",
+          "S-WS01C-123"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "local": {
+      "runtimes": [
+        "NVIDIA ASR NIM nemotron-transcribe:1.0.0 (OpenAI-compatible HTTP)",
+        "NeMo Speech",
+        "vLLM 0.32.0",
+        "Transformers",
+        "SGLang-Omni 0.2.0",
+        "GGML (GGUF)"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "BF16, FP8, NVFP4 (HF repos -FP8, -NVFP4), GGUF",
+      "devices": "server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": null
+    },
+    "strengths": [
+      "Open-weight model with integrated speaker-attributed transcription and word timestamps - directly relevant to meetings",
+      "Vendor reports best open-weight Open ASR Leaderboard mean WER (4.71) and long-form WER (10.98)",
+      "Independent AA-WER Index 3.42% on DeepInfra at ~$0.12/h (AA-listed price) - the best open-weight batch result on a third-party host in AA (Voxtral Small on Mistral's own API scores 2.77%)"
+    ],
+    "weaknesses": [
+      "Offline only (not streaming)",
+      "Serving throughput depends heavily on host stack: NIM-optimised vLLM path not yet upstreamed; open-source vLLM ~2x slower per card",
+      "OpenMDW-1.1 is permissive (use, modify and distribute without restriction; keep the licence and notices when distributing; terminates on patent or copyright litigation; the user must clear third-party rights) - not legal advice"
+    ],
+    "source_ids": [
+      "S-WS01C-027",
+      "S-WS01C-026",
+      "S-WS01C-077",
+      "S-WS01C-057",
+      "S-WS01C-097"
+    ],
+    "confidence": "medium",
+    "notes": "Released 2026-10-28 on build.nvidia.com, GitHub (NeMo), HF and NGC. All performance figures are vendor-reported (Tier C). commercial_use 'yes' reflects the checkpoint licence only (WS10 COM-009); hosted use is also governed by each route's terms and any model licence the host attaches (report C3). Not legal advice."
+  },
+  {
+    "model_id": "nvidia/nemotron-3.5-asr-streaming-0.6b",
+    "name": "NVIDIA Nemotron 3.5 ASR Streaming 0.6B (multilingual)",
+    "developer": "NVIDIA",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "HF repo last modified 2026-09-10",
+    "release_date": "2026-06-04",
+    "architecture": "Cache-aware FastConformer-RNNT with prompt (multilingual), 600M; chunk options 80/160/320/560/1120 ms",
+    "parameters": "600M",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b",
+    "license_weights": "OpenMDW-1.1 (model card metadata 'openmdw-1.1')",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-hosted-open-weight"
+    ],
+    "languages": "40 language-locales across three tiers; 32 usable out of the box (HF card, S-WS01C-023)",
+    "language_detection": "yes",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "unknown",
+    "streaming": "native",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Together AI",
+        "model_identifier": "nvidia/nemotron-3.5-asr-streaming-0.6b",
+        "endpoint": "wss://api.together.ai/v1/realtime?model=nvidia/nemotron-3.5-asr-streaming-0.6b&input_audio_format=pcm_s16le_16000",
+        "api_types": [
+          "WebSocket",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Conflicting first-party prices (unresolved): $0.0015 per audio minute = $0.09/h on together.ai/pricing and the model page (S-WS01C-102, S-WS01C-104) vs $0.0045 per audio minute = $0.27/h, realtime only, in the docs serverless catalogue (S-WS01C-018); AA lists $0. Billing granularity not stated. Confirm with Together (quote or invoice) before relying on either.",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": "16 kHz mono 16-bit PCM",
+        "rate_limits": null,
+        "regions_residency": "Serving region not stated per model. Together's US-only option (us-api.together.ai, select serverless models) covers only where requests are processed, not where data is stored, logged or routed (S-WS01C-080).",
+        "data_retention": "Together: new organizations start with zero data retention (prompt storage off by default; if switched on, prompts/responses are stored and may be used for product improvement); batch-job files kept 7 days (S-WS01C-080, S-WS01C-081).",
+        "training_use": "Opt-in only; organization 'Model training' toggle is off by default (S-WS01C-080).",
+        "byok": "yes",
+        "auth": "API key. BYOK (WS10 COM-012): technically feasible; no API-key sharing clause found in Together's ToS, which bars transferring or reselling the Services (S-WS01C-106). Not legal advice",
+        "sdks": "together Python realtime (beta)",
+        "source_ids": [
+          "S-WS01C-015",
+          "S-WS01C-017",
+          "S-WS01C-018",
+          "S-WS01C-080",
+          "S-WS01C-102",
+          "S-WS01C-104"
+        ],
+        "verified_on": "2026-12-13"
+      },
+      {
+        "provider": "DeepInfra",
+        "model_identifier": "nvidia/Nemotron-3.5-ASR-Streaming-Multilingual-0.6b",
+        "endpoint": "Not verified (host blocked by corporate web filter)",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": null,
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Existence via HF provider mapping (live) only DeepInfra price, data retention, training use and terms are unverified (host blocked) - check before adoption.",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "Not Independently Verified (host site blocked by corporate web filter in this environment).",
+        "training_use": "Not Independently Verified (host site blocked by corporate web filter in this environment).",
+        "byok": "unknown",
+        "auth": "API key. BYOK (WS10 COM-012): host terms blocked by the corporate filter - credential-sharing terms Not Independently Verified",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01C-023",
+          "S-WS01C-026"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "fal.ai",
+        "model_identifier": "nvidia/nemotron-asr-multilingual/asr",
+        "endpoint": "fal endpoint per HF mapping; fal model page/llms.txt not resolvable at https://fal.ai/models/nvidia/nemotron-asr-multilingual/asr (llms.txt 404)",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": null,
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "HF mapping live; fal pricing not verified",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "fal docs: request inputs and outputs are stored for 90 days by default (request history); header X-Fal-Store-IO: 0 stops storage per request; CDN file expiry is configurable (X-Fal-Object-Lifecycle-Preference); Zero Data Retention only by arrangement, not default; application logs are controlled by the deployment owner (S-WS01C-122). For meeting audio send X-Fal-Store-IO: 0 and a short expiry.",
+        "training_use": "Not stated in fal Privacy Policy (last updated 2026-07-22) - Not Independently Verified.",
+        "byok": "unknown",
+        "auth": "fal key / HF token. BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": "fal-client",
+        "source_ids": [
+          "S-WS01C-023",
+          "S-WS01C-026",
+          "S-WS01C-083",
+          "S-WS01C-122"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "Multilingual cache-aware streaming ASR (40 language-locales) with open weights (OpenMDW-1.1); realtime API on Together ($0.09/h or $0.27/h - Together's first-party sources conflict)"
+    ],
+    "weaknesses": [
+      "No independent streaming accuracy or latency measurement of this multilingual model in WS01C: the NVIDIA-catalogue AA rows belong to the English Nemotron 3 ASR model (WS10 ID-003)"
+    ],
+    "source_ids": [
+      "S-WS01C-023",
+      "S-WS01C-096",
+      "S-WS01C-102",
+      "S-WS01C-104"
+    ],
+    "confidence": "medium",
+    "notes": "Multilingual extension of nvidia/nemotron-speech-streaming-en-0.6b (card). NVIDIA's nemotron-asr-streaming NIM serves this model only with type=multi; its default en-US profile is the English model (S-WS01C-096). Together's other id nvidia/nemotron-3-asr-streaming-0.6b is the English model (record nvidia/nemotron-speech-streaming-en-0.6b). commercial_use 'yes' reflects the checkpoint licence only (WS10 COM-009); hosted use is also governed by each route's terms and any model licence the host attaches (report C3). Not legal advice."
+  },
+  {
+    "model_id": "nvidia/nemotron-speech-streaming-en-0.6b",
+    "name": "NVIDIA Nemotron Speech Streaming EN 0.6B (Nemotron 3 ASR, English)",
+    "developer": "NVIDIA",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "Current checkpoint 2026-03-12 (card); first checkpoint 2026-01-05 kept on branch nemotron-speech-streaming-jan2026",
+    "release_date": "2026-01-05",
+    "architecture": "Cache-aware FastConformer-RNNT, 24 encoder layers; chunk options 80/160/560/1120 ms",
+    "parameters": "600M",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/nvidia/nemotron-speech-streaming-en-0.6b",
+    "license_weights": "NVIDIA Open Model License (HF card). Licence text: 'Models are commercially usable'; attribution notice required when distributing; rights terminate if guardrails are bypassed or on infringement litigation (S-WS01C-024, S-WS01C-135)",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-hosted-open-weight"
+    ],
+    "languages": "English (en-US)",
+    "language_detection": "no",
+    "code_switching": null,
+    "punctuation_casing": "yes",
+    "keyword_prompting": null,
+    "timestamps": null,
+    "streaming": "native",
+    "batch": null,
+    "long_form": null,
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Together AI",
+        "model_identifier": "nvidia/nemotron-3-asr-streaming-0.6b",
+        "endpoint": "wss://api.together.ai/v1/realtime?model=nvidia/nemotron-3-asr-streaming-0.6b&input_audio_format=pcm_s16le_16000",
+        "api_types": [
+          "WebSocket",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Together alias for NVIDIA Nemotron 3 ASR Streaming 0.6B, which Together's model page describes as 'NVIDIA's 600-million-parameter English speech recognition model' (S-WS01C-103); NVIDIA names this model nvidia/nemotron-speech-streaming-en-0.6b (S-WS01C-096); the served checkpoint revision is not disclosed. Conflicting first-party prices (unresolved): $0.0015 per audio minute = $0.09/h (together.ai/pricing and model page, S-WS01C-102, S-WS01C-103) vs $0.0045 per audio minute = $0.27/h, realtime only (docs serverless catalogue, S-WS01C-018); AA lists $0. AA streaming (80 ms): WER Index 7.03%, time-to-final 69.9 ms, first partial 62.0 ms (B-WS01C-195..200).",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": "16 kHz mono 16-bit PCM",
+        "rate_limits": null,
+        "regions_residency": "Serving region not stated per model. Together's US-only option (us-api.together.ai, select serverless models) covers only where requests are processed, not where data is stored, logged or routed (S-WS01C-080).",
+        "data_retention": "Together: new organizations start with zero data retention (prompt storage off by default; if switched on, prompts/responses are stored and may be used for product improvement); batch-job files kept 7 days (S-WS01C-080, S-WS01C-081).",
+        "training_use": "Opt-in only; organization 'Model training' toggle is off by default (S-WS01C-080).",
+        "byok": "yes",
+        "auth": "API key. BYOK (WS10 COM-012): technically feasible; no API-key sharing clause found in Together's ToS, which bars transferring or reselling the Services (S-WS01C-106). Not legal advice",
+        "sdks": "together",
+        "source_ids": [
+          "S-WS01C-015",
+          "S-WS01C-018",
+          "S-WS01C-079",
+          "S-WS01C-080",
+          "S-WS01C-102",
+          "S-WS01C-103"
+        ],
+        "verified_on": "2026-12-13"
+      },
+      {
+        "provider": "NVIDIA API Catalog (build.nvidia.com) - nemotron-asr-streaming NIM, en-US profile",
+        "model_identifier": "cache-aware-parakeet-rnnt-en-US-asr-streaming-{80,160,560,1120}ms (AA API ids)",
+        "endpoint": "NVIDIA-hosted Riva/NIM streaming (endpoint not captured)",
+        "api_types": [
+          "gRPC"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "AA price field 0 (free trial). NVIDIA's nemotron-asr-streaming page lists two profiles: nvidia/nemotron-speech-streaming-en-0.6b (Nemotron 3 ASR - English, the default en-US profile) and nvidia/nemotron-3.5-asr-streaming-0.6b (type=multi) (S-WS01C-096). AA's host label 'Nemotron 3 ASR', the en-US API ids and the 80/160/560/1120 ms chunk set (the English card's options; the 3.5 card adds 320 ms) point to this English model, but AA's model label says NVIDIA-Nemotron-3.5-ASR-Streaming-Multilingual-0.6b (label conflict noted). AA streaming WER Index 8.38% (80 ms), 7.61% (160 ms), 5.96% (560 ms), 5.36% (1120 ms); time-to-final 73/98/252/418 ms (B-WS01C-171..194). Trial ToS s1.4: internal testing and evaluation only, not production; production needs a paid Subscription from NVIDIA or a Service Provider, or a self-hosted NIM (self-host licence terms not verified here) (S-WS01C-123).",
+        "free_tier": "Free development API (rate-limited)",
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "NVIDIA API Trial ToS (v. 2025-09-19) s2.3: NVIDIA will not store or use User Content or Generated Content at the end of each API session (except s2.4 services such as fine-tuning); s3.3: use of the API is logged for security, fraud and abuse monitoring and shared with third-party service providers for that purpose (S-WS01C-123).",
+        "training_use": "NVIDIA API Trial ToS s3.3(iv): NVIDIA collects User Content and Generated Content, without identifying specific users, to improve NVIDIA products and services, including AI models. s2.6(a)/s4.3: do not upload personal data unless the API Service expressly permits it - do not send real meeting audio to this trial route (S-WS01C-123).",
+        "byok": "unknown",
+        "auth": "NVIDIA API key. BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01C-079",
+          "S-WS01C-096",
+          "S-WS01C-123"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [
+      "English cache-aware streaming ASR with open weights (NVIDIA Open Model License, commercially usable); configurable chunk sizes 80/160/560/1120 ms"
+    ],
+    "weaknesses": [
+      "Accuracy depends heavily on chunk size on the NVIDIA catalogue endpoint: AA streaming WER Index 8.38% at 80 ms vs 5.36% at 1120 ms (B-WS01C-171, B-WS01C-189)",
+      "English only"
+    ],
+    "source_ids": [
+      "S-WS01C-024",
+      "S-WS01C-096",
+      "S-WS01C-103",
+      "S-WS01C-135",
+      "S-WS01C-079"
+    ],
+    "confidence": "medium",
+    "notes": "Re-keyed in the WS10 audit (ID-002, ID-003) from nvidia/nemotron-3-asr-streaming-0.6b, a Together API id with no public HF repo (Hub API 401 on 2026-12-13). NVIDIA's NIM page names the English 'Nemotron 3 ASR' model nvidia/nemotron-speech-streaming-en-0.6b (S-WS01C-096), and Together describes its endpoint as NVIDIA's 600M English model (S-WS01C-103). The NVIDIA-catalogue streaming route and its AA rows moved here from the 3.5 record. Merge with WS02's record of the same id. commercial_use 'yes' reflects the checkpoint licence only (WS10 COM-009); hosted use is also governed by each route's terms and any model licence the host attaches (report C3). Not legal advice."
+  },
+  {
+    "model_id": "qwen/qwen3-asr-1.7b",
+    "name": "Qwen3-ASR-1.7B",
+    "developer": "Alibaba Qwen",
+    "category": "audio-llm",
+    "openness": "open-weight",
+    "version": "HF repo last modified 2026-01-30",
+    "release_date": "2026-01",
+    "architecture": "LLM-based ASR (Qwen3 foundation + audio encoder); details on card",
+    "parameters": "~2.35B in safetensors (named 1.7B)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/Qwen/Qwen3-ASR-1.7B",
+    "license_weights": "Apache-2.0 (model card metadata)",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-hosted-open-weight",
+      "local-server"
+    ],
+    "languages": "30 languages + 22 Chinese dialects (52) with language ID",
+    "language_detection": "yes",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "no",
+    "diarization_notes": "Not in model; Baseten offers Nemotron 3 Diarization as add-on pipeline",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "DeepInfra",
+        "model_identifier": "Qwen/Qwen3-ASR-1.7B",
+        "endpoint": "Not verified (host blocked by corporate web filter)",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": null,
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Existence via HF provider mapping (live) only DeepInfra price, data retention, training use and terms are unverified (host blocked) - check before adoption.",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "Not Independently Verified (host site blocked by corporate web filter in this environment).",
+        "training_use": "Not Independently Verified (host site blocked by corporate web filter in this environment).",
+        "byok": "unknown",
+        "auth": "API key. BYOK (WS10 COM-012): host terms blocked by the corporate filter - credential-sharing terms Not Independently Verified",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01C-026"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "Prime Intellect",
+        "model_identifier": "qwen/qwen3-asr-1.7b",
+        "endpoint": "Via HF Inference Providers router; direct endpoint Not Independently Verified (primeintellect.ai / docs.primeintellect.ai blocked by corporate web filter in this environment)",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": null,
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "HF mapping live; price Not Independently Verified (host site blocked in this environment; not listed by Artificial Analysis) Prime Intellect price, data retention, training use and terms are unverified (host blocked) - check before adoption.",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "Not Independently Verified (host site blocked by corporate web filter in this environment).",
+        "training_use": "Not Independently Verified (host site blocked by corporate web filter in this environment).",
+        "byok": "unknown",
+        "auth": "API key / HF token. BYOK (WS10 COM-012): host terms blocked by the corporate filter - credential-sharing terms Not Independently Verified",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01C-026"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "Baseten (dedicated deployment)",
+        "model_identifier": "Qwen/Qwen3-ASR-1.7B (library model qwen3-asr-1-7b)",
+        "endpoint": "Dedicated deployment: WebSocket streaming harness or batch",
+        "api_types": [
+          "WebSocket",
+          "REST"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Per GPU-minute dedicated billing (RTX PRO 6000 $4.00/h); vendor claims real-time for up to 64 concurrent streams per RTX PRO 6000 (P90 finalization <1 s) -> ~$0.0625 per stream-hour at full 64-stream load (derived). Optional Nemotron 3 Diarization add-on.",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": "16 kHz PCM (streaming)",
+        "rate_limits": "Dedicated",
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "Baseten API key. BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01C-065",
+          "S-WS01C-067"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "Amazon SageMaker JumpStart (self-managed endpoint)",
+        "model_identifier": "huggingface-asr-qwen3-asr-1-7b",
+        "endpoint": "SageMaker endpoint (ml.g6.xlarge, ml.g6.2xlarge)",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Instance-hour billing",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": "Customer-selected AWS region",
+        "data_retention": "Customer-controlled",
+        "training_use": "n/a",
+        "byok": "unknown",
+        "auth": "AWS IAM. BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": "SageMaker SDK",
+        "source_ids": [
+          "S-WS01C-061"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "local": {
+      "runtimes": [
+        "qwen-asr (transformers backend)",
+        "qwen-asr[vllm]"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "gpu-workstation",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": null
+    },
+    "strengths": [
+      "Apache-2.0 metadata; 52 languages/dialects; streaming via vLLM backend"
+    ],
+    "weaknesses": [
+      "Streaming mode does not support timestamps or batching (card)"
+    ],
+    "source_ids": [
+      "S-WS01C-028",
+      "S-WS01C-076"
+    ],
+    "confidence": "medium",
+    "notes": "Timestamps require separate Qwen3-ForcedAligner-0.6B (11 languages, up to 5 min). Distinct from proprietary Qwen3-ASR-Flash API (not covered here). WS10 ID-018 caveat: 'word' timestamps need the separate Qwen3-ForcedAligner-0.6B (11 languages, up to 5 min) and are not available in streaming mode; streaming is native only on the vLLM backend. WS10 pass B correction: Baseten's dedicated deployment does document WebSocket streaming (up to 64 concurrent streams per RTX PRO 6000, P90 finalization under 1 s; S-WS01C-065, re-checked 2026-12-13); no serverless streaming route was verified. commercial_use 'yes' reflects the checkpoint licence only (WS10 COM-009); hosted use is also governed by each route's terms and any model licence the host attaches (report C3). Not legal advice."
+  },
+  {
+    "model_id": "qwen/qwen3-asr-0.6b",
+    "name": "Qwen3-ASR-0.6B",
+    "developer": "Alibaba Qwen",
+    "category": "audio-llm",
+    "openness": "open-weight",
+    "version": "HF repo last modified 2026-01-30",
+    "release_date": "2026-01",
+    "architecture": "LLM-based ASR (same family as Qwen3-ASR-1.7B)",
+    "parameters": "~0.94B in safetensors (named 0.6B)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/Qwen/Qwen3-ASR-0.6B",
+    "license_weights": "Apache-2.0 (model card metadata)",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-hosted-open-weight",
+      "local-server"
+    ],
+    "languages": "30 languages + 22 Chinese dialects",
+    "language_detection": "yes",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "DeepInfra",
+        "model_identifier": "Qwen/Qwen3-ASR-0.6B",
+        "endpoint": "Not verified (host blocked by corporate web filter)",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": null,
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Existence via HF provider mapping (live) only DeepInfra price, data retention, training use and terms are unverified (host blocked) - check before adoption.",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "Not Independently Verified (host site blocked by corporate web filter in this environment).",
+        "training_use": "Not Independently Verified (host site blocked by corporate web filter in this environment).",
+        "byok": "unknown",
+        "auth": "API key. BYOK (WS10 COM-012): host terms blocked by the corporate filter - credential-sharing terms Not Independently Verified",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01C-026"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "Prime Intellect",
+        "model_identifier": "qwen/qwen3-asr-0.6b",
+        "endpoint": "Via HF Inference Providers router; direct endpoint Not Independently Verified (primeintellect.ai / docs.primeintellect.ai blocked by corporate web filter in this environment)",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": null,
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "HF mapping live; price Not Independently Verified (host site blocked in this environment; not listed by Artificial Analysis) Prime Intellect price, data retention, training use and terms are unverified (host blocked) - check before adoption.",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "Not Independently Verified (host site blocked by corporate web filter in this environment).",
+        "training_use": "Not Independently Verified (host site blocked by corporate web filter in this environment).",
+        "byok": "unknown",
+        "auth": "API key / HF token. BYOK (WS10 COM-012): host terms blocked by the corporate filter - credential-sharing terms Not Independently Verified",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01C-026"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "local": {
+      "runtimes": [
+        "qwen-asr",
+        "qwen-asr[vllm]"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "gpu-workstation",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": null
+    },
+    "strengths": [],
+    "weaknesses": [],
+    "source_ids": [
+      "S-WS01C-029",
+      "S-WS01C-028"
+    ],
+    "confidence": "medium",
+    "notes": "WS10 ID-018 caveat: 'word' timestamps need the separate Qwen3-ForcedAligner-0.6B (11 languages, up to 5 min) and are not available in streaming mode; streaming is native only on the vLLM backend, and no hosted streaming route was verified. commercial_use 'yes' reflects the checkpoint licence only (WS10 COM-009); hosted use is also governed by each route's terms and any model licence the host attaches (report C3). Not legal advice."
+  },
+  {
+    "model_id": "coherelabs/cohere-transcribe-03-2026",
+    "name": "Cohere Transcribe (03-2026)",
+    "developer": "Cohere Labs",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "cohere-transcribe-03-2026 (HF repo last modified 2026-12-07)",
+    "release_date": "2026-03",
+    "architecture": "Conformer encoder + lightweight Transformer decoder (Cohere docs)",
+    "parameters": "~2.07B (BF16 safetensors)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/CohereLabs/cohere-transcribe-03-2026",
+    "license_weights": "Apache-2.0 (HF metadata; repo is gated - card text not readable without login)",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "Not deprecated: Cohere's models page lists it as Live and its deprecations page has no Transcribe entry (S-WS01C-112, S-WS01C-113). Superseded: Cohere calls it 'Our first-generation transcription model' and recommends Transcribe 2 (cohere-transcribe-2.0) for new projects (S-WS01C-111).",
+    "deployment": [
+      "cloud-hosted-open-weight"
+    ],
+    "languages": "14 (ar, de, el, en, es, fr, it, ja, ko, nl, pl, pt, vi, zh)",
+    "language_detection": "no",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "unknown",
+    "timestamps": "none",
+    "streaming": "unknown",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "no",
+    "diarization_notes": "Cohere docs: 'The models don't identify individual speakers' (S-WS01C-111).",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "fal.ai",
+        "model_identifier": "fal-ai/cohere-transcribe",
+        "endpoint": "https://fal.run/fal-ai/cohere-transcribe",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": 0.25,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "fal states 'Price: $0.00006944444 per seconds' without naming the unit basis; assuming billing per second of input audio, x 3600 = $0.25/h (basis Not Independently Verified). HF mapping CohereLabs/cohere-transcribe-03-2026 -> fal-ai/cohere-transcribe (live).",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": "audio_url",
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "fal docs: request inputs and outputs are stored for 90 days by default (request history); header X-Fal-Store-IO: 0 stops storage per request; CDN file expiry is configurable (X-Fal-Object-Lifecycle-Preference); Zero Data Retention only by arrangement, not default; application logs are controlled by the deployment owner (S-WS01C-122). For meeting audio send X-Fal-Store-IO: 0 and a short expiry.",
+        "training_use": "Not stated in fal Privacy Policy (last updated 2026-07-22) - Not Independently Verified.",
+        "byok": "unknown",
+        "auth": "fal API key / HF token. BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": "fal-client; huggingface_hub",
+        "source_ids": [
+          "S-WS01C-042",
+          "S-WS01C-026",
+          "S-WS01C-083",
+          "S-WS01C-122"
+        ],
+        "verified_on": "2026-12-13"
+      },
+      {
+        "provider": "Cohere (developer's own API)",
+        "model_identifier": "cohere-transcribe-03-2026",
+        "endpoint": "Cohere API (Transcribe; exact endpoint URL not captured) (S-WS01C-111)",
+        "api_types": [],
+        "streaming": null,
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Cohere docs: free API for experimentation, subject to rate limits (consistent with AA's $0 price field); production use via Model Vault, priced per GPU per hour (S-WS01C-111). AA-WER Index 4.57%, speed 264.5x (B-WS01C-147..151).",
+        "free_tier": "Free, rate-limited API for experimentation",
+        "max_file_size": "25 MB per request",
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "Cohere API key. BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01C-077",
+          "S-WS01C-111",
+          "S-WS01C-112"
+        ],
+        "verified_on": "2026-12-13"
+      },
+      {
+        "provider": "Microsoft Foundry (vendor-stated; not verified on Foundry)",
+        "model_identifier": "coherelabs-cohere-transcribe-03-2026",
+        "endpoint": "Not verified (Cohere's models page states availability on Microsoft Foundry under this name)",
+        "api_types": [],
+        "streaming": null,
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Availability stated by Cohere (S-WS01C-112); Foundry catalogue entry, deployment type and price not checked",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01C-112"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [
+      "Apache-2.0 open weights; free rate-limited Cohere API for experimentation"
+    ],
+    "weaknesses": [
+      "No timestamps, no diarization and no automatic language detection (Cohere docs); superseded by cohere-transcribe-2.0, which Cohere recommends for new projects"
+    ],
+    "source_ids": [
+      "S-WS01C-030",
+      "S-WS01C-077",
+      "S-WS01C-111",
+      "S-WS01C-112",
+      "S-WS01C-113"
+    ],
+    "confidence": "medium",
+    "notes": "fal is a verified third-party host; Microsoft Foundry availability is vendor-stated only (WS10 COM-020). Successors cohere-transcribe-2.0 and -2.0-nano are separate records. commercial_use 'yes' reflects the checkpoint licence only (WS10 COM-009); hosted use is also governed by each route's terms and any model licence the host attaches (report C3). Not legal advice."
+  },
+  {
+    "model_id": "coherelabs/cohere-transcribe-2.0",
+    "name": "Cohere Transcribe 2",
+    "developer": "Cohere Labs",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "cohere-transcribe-2.0",
+    "release_date": null,
+    "architecture": null,
+    "parameters": "~2.15B (Hub safetensors; Cohere docs: 2B)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+    "license_weights": "Apache-2.0 (Hub metadata; ungated) (S-WS01C-114)",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-hosted-open-weight"
+    ],
+    "languages": "14 (Cohere docs)",
+    "language_detection": "yes",
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": "word",
+    "streaming": null,
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "no",
+    "diarization_notes": "Cohere docs: 'The models don't identify individual speakers' (S-WS01C-111).",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Cohere (developer's own API)",
+        "model_identifier": "cohere-transcribe-2.0",
+        "endpoint": "Cohere API (Transcribe; exact endpoint URL not captured) (S-WS01C-111)",
+        "api_types": [],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Cohere docs: free API for experimentation, subject to rate limits; production via Model Vault, priced per GPU per hour (S-WS01C-111). Not in the AA snapshot.",
+        "free_tier": "Free, rate-limited API for experimentation",
+        "max_file_size": "25 MB per request",
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "API key. BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01C-111",
+          "S-WS01C-112"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [
+      "Successor to cohere-transcribe-03-2026 with word-level timestamps and automatic language detection; Apache-2.0 weights"
+    ],
+    "weaknesses": [
+      "No diarization; no independent benchmark in WS01C"
+    ],
+    "source_ids": [
+      "S-WS01C-111",
+      "S-WS01C-112",
+      "S-WS01C-114"
+    ],
+    "confidence": "medium",
+    "notes": "Added in the WS10 audit (ID-006) for the Cohere own-API route; merge with WS02's record. Cohere: 'Transcribe 2 and Transcribe 2 Nano are coming soon to OpenRouter' (not yet a route). Hub repo created 2026-12-04. commercial_use 'yes' reflects the checkpoint licence only (WS10 COM-009); hosted use is also governed by each route's terms and any model licence the host attaches (report C3). Not legal advice."
+  },
+  {
+    "model_id": "coherelabs/cohere-transcribe-2.0-nano",
+    "name": "Cohere Transcribe 2 Nano",
+    "developer": "Cohere Labs",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "cohere-transcribe-2.0-nano",
+    "release_date": null,
+    "architecture": null,
+    "parameters": "~456M (Hub safetensors; Cohere docs: 450M)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+    "license_weights": "Apache-2.0 (Hub metadata; ungated) (S-WS01C-115)",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-hosted-open-weight"
+    ],
+    "languages": "14 (Cohere docs)",
+    "language_detection": "yes",
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": "word",
+    "streaming": null,
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "no",
+    "diarization_notes": "Cohere docs: 'The models don't identify individual speakers' (S-WS01C-111).",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Cohere (developer's own API)",
+        "model_identifier": "cohere-transcribe-2.0-nano",
+        "endpoint": "Cohere API (Transcribe; exact endpoint URL not captured) (S-WS01C-111)",
+        "api_types": [],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Cohere docs: free API for experimentation, subject to rate limits; production via Model Vault, priced per GPU per hour (S-WS01C-111). Not in the AA snapshot.",
+        "free_tier": "Free, rate-limited API for experimentation",
+        "max_file_size": "25 MB per request",
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "API key. BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01C-111",
+          "S-WS01C-112"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [
+      "Successor to cohere-transcribe-03-2026 with word-level timestamps and automatic language detection; Apache-2.0 weights"
+    ],
+    "weaknesses": [
+      "No diarization; no independent benchmark in WS01C"
+    ],
+    "source_ids": [
+      "S-WS01C-111",
+      "S-WS01C-112",
+      "S-WS01C-115"
+    ],
+    "confidence": "medium",
+    "notes": "Added in the WS10 audit (ID-006) for the Cohere own-API route; merge with WS02's record. Cohere: 'Transcribe 2 and Transcribe 2 Nano are coming soon to OpenRouter' (not yet a route). Hub repo created 2026-12-04. commercial_use 'yes' reflects the checkpoint licence only (WS10 COM-009); hosted use is also governed by each route's terms and any model licence the host attaches (report C3). Not legal advice."
+  },
+  {
+    "model_id": "moondream/parakeet-ultra",
+    "name": "Parakeet-Ultra (Moondream fine-tune of Parakeet TDT 0.6B v3)",
+    "developer": "Moondream",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "HF repo last modified 2026-09-23",
+    "release_date": "2026-09",
+    "architecture": "FastConformer-TDT (based on nvidia/parakeet-tdt-0.6b-v3)",
+    "parameters": "~627M",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/moondream/parakeet-ultra",
+    "license_weights": "CC-BY-4.0 (model card)",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-hosted-open-weight",
+      "local-server"
+    ],
+    "languages": "25 European languages (same set as parakeet-tdt-0.6b-v3)",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "word",
+    "streaming": "unknown",
+    "batch": true,
+    "long_form": "TED-LIUM long-form evaluated via Photon runtime",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Prime Intellect",
+        "model_identifier": "moondream/parakeet-ultra",
+        "endpoint": "Via HF Inference Providers router; direct endpoint Not Independently Verified (primeintellect.ai / docs.primeintellect.ai blocked by corporate web filter in this environment)",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": null,
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "HF mapping live; price Not Independently Verified (host site blocked in this environment; not listed by Artificial Analysis) Prime Intellect price, data retention, training use and terms are unverified (host blocked) - check before adoption.",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "Not Independently Verified (host site blocked by corporate web filter in this environment).",
+        "training_use": "Not Independently Verified (host site blocked by corporate web filter in this environment).",
+        "byok": "unknown",
+        "auth": "API key / HF token. BYOK (WS10 COM-012): host terms blocked by the corporate filter - credential-sharing terms Not Independently Verified",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01C-026"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "local": {
+      "runtimes": [
+        "Moondream Photon"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "gpu-workstation",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": null
+    },
+    "strengths": [
+      "Vendor-reported WER improvements over parakeet-tdt-0.6b-v3 on same files (Tier C)"
+    ],
+    "weaknesses": [
+      "Vendor comparison runs the two models in different runtimes (NeMo vs Photon)"
+    ],
+    "source_ids": [
+      "S-WS01C-031"
+    ],
+    "confidence": "medium",
+    "notes": "commercial_use 'yes' reflects the checkpoint licence only (WS10 COM-009); hosted use is also governed by each route's terms and any model licence the host attaches (report C3). Not legal advice."
+  },
+  {
+    "model_id": "ibm-granite/granite-speech-4.1-2b",
+    "name": "IBM Granite Speech 4.1 2B",
+    "developer": "IBM",
+    "category": "audio-llm",
+    "openness": "open-weight",
+    "version": "HF repo last modified 2026-10-26",
+    "release_date": "2026-04",
+    "architecture": "Speech-language model: speech encoder modality-aligned to granite-4.0-1b-base",
+    "parameters": "~2.31B",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/ibm-granite/granite-speech-4.1-2b",
+    "license_weights": "Apache-2.0 (model card metadata)",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-hosted-open-weight",
+      "local-server"
+    ],
+    "languages": "6 for ASR (en, fr, de, es, pt, ja) + speech translation",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "keyword list biasing (KWB)",
+    "timestamps": "none",
+    "streaming": "none",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "no",
+    "diarization_notes": "Base 2b model has none; separate granite-speech-4.1-2b-plus variant adds speaker-attributed ASR and word timestamps (not verified as hosted).",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Replicate (ibm-granite official listing)",
+        "model_identifier": "ibm-granite/granite-speech-4.1-2b",
+        "endpoint": "https://api.replicate.com/v1/models/ibm-granite/granite-speech-4.1-2b/predictions",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Replicate billing configuration: $0.03 per million input tokens and $0.25 per million output tokens (official model, is_official true; L40S hardware). No $/audio-hour can be derived without the audio tokens-per-second rate (S-WS01C-038).",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "API predictions: inputs, outputs, output files and logs are auto-deleted after 1 hour by default; predictions created in the web UI are kept indefinitely (S-WS01C-082).",
+        "training_use": "Replicate Terms s5.2 license Customer Data only to provide the Output, train and generate Customer Derivative Models (customer-requested fine-tunes), provide the Services, and create aggregated/anonymised Resultant Data; no general-model training grant found (S-WS01C-124). Output use is subject to the model's third-party terms (s5.1).",
+        "byok": "unknown",
+        "auth": "Replicate API token. BYOK caution (WS10 COM-012): Replicate Terms bar sharing or disclosing Login Credentials (incl. security keys and tokens) to anyone other than the Authorized User (S-WS01C-124); legal review needed. Not legal advice",
+        "sdks": "replicate",
+        "source_ids": [
+          "S-WS01C-038",
+          "S-WS01C-033",
+          "S-WS01C-082",
+          "S-WS01C-124"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "local": {
+      "runtimes": [
+        "transformers>=4.52.1"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "gpu-workstation",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": null
+    },
+    "strengths": [
+      "Apache-2.0; keyword biasing; translation"
+    ],
+    "weaknesses": [
+      "Only 6 ASR languages"
+    ],
+    "source_ids": [
+      "S-WS01C-032",
+      "S-WS01C-038",
+      "S-WS01C-131"
+    ],
+    "confidence": "medium",
+    "notes": "Superseded by ibm-granite/granite-speech-5.0-2b (card release date 2026-10-20; Hub created 2026-10-07; no hosted route found on 2026-12-13, S-WS01C-131); a granite-speech-4.1-2b-plus variant also exists (no hosted route). commercial_use 'yes' reflects the checkpoint licence only (WS10 COM-009); hosted use is also governed by each route's terms and any model licence the host attaches (report C3). Not legal advice."
+  },
+  {
+    "model_id": "nvidia/parakeet-rnnt-1.1b",
+    "name": "Parakeet RNNT 1.1B",
+    "developer": "NVIDIA + Suno.ai",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "parakeet-rnnt-1.1b",
+    "release_date": null,
+    "architecture": "FastConformer-RNNT",
+    "parameters": "1.1B",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/nvidia/parakeet-rnnt-1.1b",
+    "license_weights": "CC-BY-4.0 (Hub API, S-WS01C-100)",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "unknown",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-hosted-open-weight"
+    ],
+    "languages": "English",
+    "language_detection": "no",
+    "code_switching": "not-supported",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "unknown",
+    "streaming": "none",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Replicate (community Cog port)",
+        "model_identifier": "nvidia/parakeet-rnnt-1.1b",
+        "endpoint": "https://api.replicate.com/v1/predictions",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "L40S $0.000975/s; ~$0.00098 per typical run (1020 runs per $1 on 2026-12-13; dynamic estimate); audio length per run undisclosed",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "API predictions: inputs, outputs, output files and logs are auto-deleted after 1 hour by default; predictions created in the web UI are kept indefinitely (S-WS01C-082).",
+        "training_use": "Replicate Terms s5.2 license Customer Data only to provide the Output, train and generate Customer Derivative Models (customer-requested fine-tunes), provide the Services, and create aggregated/anonymised Resultant Data; no general-model training grant found (S-WS01C-124). Output use is subject to the model's third-party terms (s5.1).",
+        "byok": "unknown",
+        "auth": "Replicate API token. BYOK caution (WS10 COM-012): Replicate Terms bar sharing or disclosing Login Credentials (incl. security keys and tokens) to anyone other than the Authorized User (S-WS01C-124); legal review needed. Not legal advice",
+        "sdks": "replicate",
+        "source_ids": [
+          "S-WS01C-037",
+          "S-WS01C-039",
+          "S-WS01C-082",
+          "S-WS01C-124"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [],
+    "weaknesses": [
+      "Low-usage community port (28.9K runs)"
+    ],
+    "source_ids": [
+      "S-WS01C-037",
+      "S-WS01C-100"
+    ],
+    "confidence": "low",
+    "notes": "Licence checked in the WS10 audit (CC-BY-4.0). commercial_use 'yes' reflects the checkpoint licence only (WS10 COM-009); hosted use is also governed by each route's terms and any model licence the host attaches (report C3). Not legal advice."
+  },
+  {
+    "model_id": "nvidia/parakeet-ctc-1.1b",
+    "name": "Parakeet CTC 1.1B (English; HF checkpoint)",
+    "developer": "NVIDIA",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "HF repo last modified 2026-08-05",
+    "release_date": null,
+    "architecture": "FastConformer-CTC",
+    "parameters": "1.1B",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/nvidia/parakeet-ctc-1.1b",
+    "license_weights": "CC-BY-4.0 (HF card and Hub API, S-WS01C-098)",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-server"
+    ],
+    "languages": "English (en-US)",
+    "language_detection": "no",
+    "code_switching": "not-supported",
+    "punctuation_casing": "no",
+    "keyword_prompting": "unknown",
+    "timestamps": "unknown",
+    "streaming": "none",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "NeMo"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": null
+    },
+    "strengths": [
+      "CC-BY-4.0 open weights (commercial use with attribution)"
+    ],
+    "weaknesses": [
+      "Lower-case English output without punctuation (card); no verified hosted route for this checkpoint"
+    ],
+    "source_ids": [
+      "S-WS01C-098"
+    ],
+    "confidence": "medium",
+    "notes": "Split in the WS10 audit (ID-007). The HF card says the model outputs lower-case English, was developed by NVIDIA NeMo and Suno.ai, and 'isn't supported yet by Riva'. The NVIDIA-hosted and JumpStart NIM routes serve the NIM model Parakeet-1.1b-ctc-en-us-asr-set-6.0 under the NVIDIA Community Model License, which NVIDIA does not identify with this checkpoint; those routes now sit on record nvidia/parakeet-ctc-1.1b-asr. commercial_use 'yes' reflects the checkpoint licence only (WS10 COM-009); hosted use is also governed by each route's terms and any model licence the host attaches (report C3). Not legal advice."
+  },
+  {
+    "model_id": "nvidia/parakeet-ctc-1.1b-asr",
+    "name": "NVIDIA Parakeet CTC 1.1B ASR NIM (en-US, Riva ASR set 6.0)",
+    "developer": "NVIDIA",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "Parakeet-1.1b-ctc-en-us-asr-set-6.0 (NIM; Riva 2.15.0 or higher)",
+    "release_date": null,
+    "architecture": "FastConformer-CTC",
+    "parameters": "1.1B",
+    "weights_available": true,
+    "weights_url": null,
+    "license_weights": "NVIDIA Community Model License (per build.nvidia.com; licence text not reviewed) (S-WS01C-051)",
+    "license_code": null,
+    "commercial_use": "unknown",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-hosted-open-weight",
+      "local-server"
+    ],
+    "languages": "English (en-US)",
+    "language_detection": "no",
+    "code_switching": "not-supported",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "no",
+    "diarization_notes": "NIM container offers optional diarizer=sortformer profiles (separate Sortformer model in pipeline)",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "NVIDIA API Catalog (build.nvidia.com) - trial",
+        "model_identifier": "nvidia/parakeet-ctc-1.1b-asr",
+        "endpoint": "NVIDIA hosted NIM (Riva gRPC streaming + batch)",
+        "api_types": [
+          "gRPC",
+          "REST"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Free development API, rate limited; NVIDIA API Trial Service Terms, with model use under the NVIDIA Community Model License (S-WS01C-051). Trial ToS s1.4: internal testing and evaluation only, not production; production needs a paid Subscription from NVIDIA or a Service Provider, or a self-hosted NIM (self-host licence terms not verified here) (S-WS01C-123).",
+        "free_tier": "Free development API",
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": "Unspecified trial limits",
+        "regions_residency": null,
+        "data_retention": "NVIDIA API Trial ToS (v. 2025-09-19) s2.3: NVIDIA will not store or use User Content or Generated Content at the end of each API session (except s2.4 services such as fine-tuning); s3.3: use of the API is logged for security, fraud and abuse monitoring and shared with third-party service providers for that purpose (S-WS01C-123).",
+        "training_use": "NVIDIA API Trial ToS s3.3(iv): NVIDIA collects User Content and Generated Content, without identifying specific users, to improve NVIDIA products and services, including AI models. s2.6(a)/s4.3: do not upload personal data unless the API Service expressly permits it - do not send real meeting audio to this trial route (S-WS01C-123).",
+        "byok": "unknown",
+        "auth": "NVIDIA API key. BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": "nvidia-riva-client",
+        "source_ids": [
+          "S-WS01C-051",
+          "S-WS01C-054",
+          "S-WS01C-123"
+        ],
+        "verified_on": "2026-12-13"
+      },
+      {
+        "provider": "Amazon SageMaker JumpStart (NVIDIA NIM listing)",
+        "model_identifier": "nvidia-parakeet-1-1b-ctc-en-us-asr",
+        "endpoint": "SageMaker endpoint (ml.g5/g6/g6e families)",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": null,
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Instance-hour billing; listed as 'Audio2Text Generation'",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": "Customer-selected AWS region",
+        "data_retention": "Customer-controlled",
+        "training_use": "n/a",
+        "byok": "unknown",
+        "auth": "AWS IAM. BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": "SageMaker SDK",
+        "source_ids": [
+          "S-WS01C-061"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "local": {
+      "runtimes": [
+        "NVIDIA ASR NIM (parakeet-1-1b-ctc-en-us)"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "FP16 (NIM)",
+      "devices": "server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": null
+    },
+    "strengths": [
+      "True streaming via Riva/NIM gRPC; output text with timestamps (NVIDIA page)"
+    ],
+    "weaknesses": [
+      "English only; hosted API is trial-grade (internal evaluation only)",
+      "NVIDIA does not state that this NIM model is the HF checkpoint nvidia/parakeet-ctc-1.1b"
+    ],
+    "source_ids": [
+      "S-WS01C-051",
+      "S-WS01C-054",
+      "S-WS01C-061",
+      "S-WS01C-123"
+    ],
+    "confidence": "medium",
+    "notes": "Created in the WS10 audit (ID-007) by splitting nvidia/parakeet-ctc-1.1b. build.nvidia.com: model version Parakeet-1.1b-ctc-en-us-asr-set-6.0, Riva 2.15.0 or higher, output 'Text String in English with Timestamps', streaming and batch; weights only inside the downloadable NIM container (no standalone weight repo). model_id uses the NVIDIA API name."
+  },
+  {
+    "model_id": "nvidia/canary-1b",
+    "name": "Canary 1B (multilingual)",
+    "developer": "NVIDIA",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "NIM container canary-1b",
+    "release_date": null,
+    "architecture": "FastConformer encoder + Transformer decoder (AED)",
+    "parameters": "1B",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/nvidia/canary-1b",
+    "license_weights": "CC-BY-NC-4.0 (HF card and Hub API; non-commercial) (S-WS01C-099). The retired NVIDIA-hosted artefact was instead governed by the NVIDIA AI Foundation Models Community License, and the NIM container by the NVIDIA Software License Agreement and Product-Specific Terms for AI Products; that page said 'This model is ready for commercial use' (S-WS01C-053), which conflicts with the HF licence - get legal review before any commercial use.",
+    "license_code": null,
+    "commercial_use": "no",
+    "lifecycle": "retired",
+    "deprecation_notes": "Hosted endpoint retired: build.nvidia.com canary-1b-asr notice 'This API will be deprecated on 11/22/2026. It will no longer be supported from 11/23/2026 at 1:00 AM PT (09:00 UTC)' (S-WS01C-053). Lifecycle 'retired' describes hosted availability in this workstream; the self-hosted NIM is still listed in the NIM support matrix (S-WS01C-054) and the HF weights remain downloadable (non-commercial).",
+    "deployment": [
+      "cloud-hosted-open-weight",
+      "local-server"
+    ],
+    "languages": "en, de, es, fr (Hub API; ASR + translation)",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "unknown",
+    "streaming": "none",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "NVIDIA API Catalog (build.nvidia.com) - retired",
+        "model_identifier": "nvidia/canary-1b-asr",
+        "endpoint": "Retired: unsupported since 2026-11-23 09:00 UTC",
+        "api_types": [
+          "gRPC"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Deprecated 2026-11-22; unsupported from 2026-11-23 09:00 UTC (NVIDIA notice, S-WS01C-053)",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "n/a",
+        "auth": "NVIDIA API key. BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": "nvidia-riva-client",
+        "source_ids": [
+          "S-WS01C-053"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [],
+    "weaknesses": [
+      "Hosted endpoint retired 2026-11-23; HF checkpoint is CC-BY-NC-4.0 (non-commercial)"
+    ],
+    "source_ids": [
+      "S-WS01C-053",
+      "S-WS01C-054",
+      "S-WS01C-099"
+    ],
+    "confidence": "medium",
+    "notes": "Newer canary-1b-v2 / canary-qwen-2.5b exist on HF (CC-BY-4.0) but no hosted route was verified. WS10: licence and retirement dates added (ID-005, COM-008, N-13)."
+  },
+  {
+    "model_id": "nvidia/parakeet-tdt-0.6b-v2",
+    "name": "Parakeet TDT 0.6B v2 (English)",
+    "developer": "NVIDIA",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "v2 (HF repo last modified 2026-11-19)",
+    "release_date": "2025-04",
+    "architecture": "FastConformer-TDT",
+    "parameters": "600M",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2",
+    "license_weights": "CC-BY-4.0 (HF model card metadata). NVIDIA API catalog says use of the hosted model is governed by the NVIDIA AI Foundation Models Community License (S-WS01C-089) - different artefact/terms",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-hosted-open-weight",
+      "local-server"
+    ],
+    "languages": "English",
+    "language_detection": "no",
+    "code_switching": "not-supported",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "unknown",
+    "timestamps": "word",
+    "streaming": "none",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Amazon SageMaker JumpStart (NVIDIA NIM listing)",
+        "model_identifier": "nvidia-parakeetvtdt-0-6b-v2",
+        "endpoint": "SageMaker endpoint (ml.g6 / ml.g6e families)",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": null,
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Instance-hour billing",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": "Customer-selected AWS region",
+        "data_retention": "Customer-controlled",
+        "training_use": "n/a",
+        "byok": "unknown",
+        "auth": "AWS IAM. BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": "SageMaker SDK",
+        "source_ids": [
+          "S-WS01C-061"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "NVIDIA API Catalog (build.nvidia.com) - free development API",
+        "model_identifier": "nvidia/parakeet-tdt-0.6b-v2 (AA records NVIDIA function id d3fe9151-442b-4204-a70d-5fcc597fd610)",
+        "endpoint": "NVIDIA-hosted NIM via build.nvidia.com (exact endpoint not captured; page is client-rendered)",
+        "api_types": [],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Free development API, rate-limited ('traffic from other users may cause throttling'); AA price field 0. Trial ToS s1.4: internal testing and evaluation only, not production; production needs a paid Subscription from NVIDIA or a Service Provider, or a self-hosted NIM (self-host licence terms not verified here) (S-WS01C-123). The page lists two profiles: nvidia/parakeet-tdt-0.6b-v2 (English only) and nvidia/parakeet-tdt-0.6b-v3 (25 European languages).",
+        "free_tier": "Free development API (rate-limited)",
+        "max_file_size": null,
+        "max_duration": "Playground upload max 5 min (API limit not stated)",
+        "formats": "wav (playground)",
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "NVIDIA API Trial ToS (v. 2025-09-19) s2.3: NVIDIA will not store or use User Content or Generated Content at the end of each API session (except s2.4 services such as fine-tuning); s3.3: use of the API is logged for security, fraud and abuse monitoring and shared with third-party service providers for that purpose (S-WS01C-123).",
+        "training_use": "NVIDIA API Trial ToS s3.3(iv): NVIDIA collects User Content and Generated Content, without identifying specific users, to improve NVIDIA products and services, including AI models. s2.6(a)/s4.3: do not upload personal data unless the API Service expressly permits it - do not send real meeting audio to this trial route (S-WS01C-123).",
+        "byok": "unknown",
+        "auth": "NVIDIA API key. BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01C-089",
+          "S-WS01C-077",
+          "S-WS01C-123"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "local": {
+      "runtimes": [
+        "NVIDIA ASR NIM (parakeet-0.6b-tdt)",
+        "NeMo"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "FP16 (NIM)",
+      "devices": "server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": null
+    },
+    "strengths": [
+      "NIM H100 offline RTFx 208.9 (1 stream) to 2601 (64 streams) - vendor"
+    ],
+    "weaknesses": [
+      "English only; no serverless per-minute host verified",
+      "AA-WER Index 6.43% on the NVIDIA catalog endpoint vs 4.55% for v3 on Together (B-WS01C-112, B-WS01C-106)"
+    ],
+    "source_ids": [
+      "S-WS01C-061",
+      "S-WS01C-055",
+      "S-WS01C-058",
+      "S-WS01C-089",
+      "S-WS01C-077"
+    ],
+    "confidence": "medium",
+    "notes": "commercial_use 'yes' reflects the checkpoint licence only (WS10 COM-009); hosted use is also governed by each route's terms and any model licence the host attaches (report C3). Not legal advice."
+  },
+  {
+    "model_id": "mistralai/voxtral-mini-4b-realtime-2602",
+    "name": "Voxtral Mini 4B Realtime 2602",
+    "developer": "Mistral AI",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "2602 (HF repo last modified 2026-03-11)",
+    "release_date": "2026-02-04",
+    "architecture": null,
+    "parameters": "~4.43B (safetensors)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602",
+    "license_weights": "Apache-2.0 (model card metadata)",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "Mistral's hosted API version (voxtral-mini-transcribe-realtime-2602, alias voxtral-mini-realtime-latest) has been deprecated since 2026-10-31 and retires 2027-04-30; Mistral says to use Voxtral Mini Transcribe Realtime 3 (voxtral-mini-transcribe-realtime-3-0: Public Preview, licence listed as 'Premier', no open weights listed, $0.008/min = $0.48/h) for new integrations (S-WS01C-090, S-WS01C-091, S-WS01C-092). The Apache-2.0 HF weights and the Baseten and SageMaker JumpStart routes are not affected.",
+    "deployment": [
+      "cloud-hosted-open-weight",
+      "local-server"
+    ],
+    "languages": "13 (HF card: 'It supports 13 languages'; FLEURS table covers ar, de, en, es, fr, hi, it, nl, pt, zh, ja, ko, ru) - re-checked by WS10 fixer 2026-12-13 (S-WS01C-075)",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "unknown",
+    "streaming": "native",
+    "batch": false,
+    "long_form": null,
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Baseten (dedicated deployment)",
+        "model_identifier": "mistralai/Voxtral-Mini-4B-Realtime-2602",
+        "endpoint": "wss://model-{model_id}.api.baseten.co/environments/production/websocket",
+        "api_types": [
+          "WebSocket"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Dedicated GPU billing (RTX PRO 6000 $4.00/h recommended at concurrency 32 -> ~$0.125 per stream-hour at full load, derived)",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": "16 kHz PCM16 base64 chunks (100 ms in example)",
+        "rate_limits": "Dedicated",
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "Baseten API key. BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": "websockets (example)",
+        "source_ids": [
+          "S-WS01C-064",
+          "S-WS01C-067"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "Amazon SageMaker JumpStart (self-managed endpoint)",
+        "model_identifier": "huggingface-asr-voxtral-mini-4b-realtime-2602",
+        "endpoint": "SageMaker endpoint (ml.g6 / g6e / g7e families)",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": null,
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Instance-hour billing; JumpStart task label 'Text Generation'",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": "Customer-selected AWS region",
+        "data_retention": "Customer-controlled",
+        "training_use": "n/a",
+        "byok": "unknown",
+        "auth": "AWS IAM. BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": "SageMaker SDK",
+        "source_ids": [
+          "S-WS01C-061"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "Mistral (developer's own API)",
+        "model_identifier": "voxtral-mini-transcribe-realtime-2602",
+        "endpoint": "Mistral /v1/audio/transcriptions (Mistral lists this model under that endpoint; realtime connection URL not captured) (S-WS01C-090)",
+        "api_types": [
+          "WebSocket"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": 0.36,
+        "price_notes": "DEPRECATED route: deprecated 2026-10-31, retires 2027-04-30; replacement voxtral-mini-transcribe-realtime-3-0 lists no open weights (S-WS01C-090, S-WS01C-091). Mistral's model page links this API model to the HF checkpoint Voxtral-Mini-4B-Realtime-2602 (Apache 2.0, 4B) (S-WS01C-090). Price: AA lists $6 per 1,000 min = $0.36/h (historical; Mistral's pricing page no longer lists this model, S-WS01C-093). AA streaming: WER Index 4.48%, time-to-final 671 ms, first partial 300 ms (B-WS01C-164..170), measured on a now-deprecated API version.",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "Mistral API key. BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01C-079",
+          "S-WS01C-090",
+          "S-WS01C-091",
+          "S-WS01C-093"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [
+      "Apache-2.0 open-weight streaming ASR with two independent managed routes (Baseten, SageMaker JumpStart)",
+      "AA streaming WER Index 4.48% measured on Mistral's own realtime API (now deprecated, retiring 2027-04-30) - the best open-weight streaming accuracy in the AA snapshot, but 671 ms time-to-final"
+    ],
+    "weaknesses": [
+      "No serverless per-minute third-party host verified",
+      "The developer's hosted API version is deprecated (retires 2027-04-30) and its successor lists no open weights"
+    ],
+    "source_ids": [
+      "S-WS01C-075",
+      "S-WS01C-064",
+      "S-WS01C-061",
+      "S-WS01C-079",
+      "S-WS01C-090",
+      "S-WS01C-091",
+      "S-WS01C-092"
+    ],
+    "confidence": "medium",
+    "notes": "HF also lists mistralai/Voxtral-Mini-4B-Realtime-Arabic. Mistral's own API route is kept here for the AA measurements; that API version is deprecated (WS10 ID-001, COM-018). commercial_use 'yes' reflects the checkpoint licence only (WS10 COM-009); hosted use is also governed by each route's terms and any model licence the host attaches (report C3). Not legal advice."
+  },
+  {
+    "model_id": "mistralai/voxtral-small-24b-2507",
+    "name": "Voxtral Small 24B 2507",
+    "developer": "Mistral AI",
+    "category": "audio-llm",
+    "openness": "open-weight",
+    "version": "2507 (HF repo last modified 2025-12-20)",
+    "release_date": "2025-07",
+    "architecture": null,
+    "parameters": "24B",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/mistralai/Voxtral-Small-24B-2507",
+    "license_weights": "Apache-2.0 (model card metadata)",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-api",
+      "local-server"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "prompt (chat)",
+    "timestamps": "unknown",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "OpenRouter context 32,768 tokens",
+    "native_diarization": "unknown",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "OpenRouter -> Mistral (developer's own API)",
+        "model_identifier": "mistralai/voxtral-small-24b-2507",
+        "endpoint": "https://openrouter.ai/api/v1/chat/completions (audio input)",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "OpenRouter pricing fields: prompt $0.0000001/token; 'audio' field 0.0001 (unit not stated in API response - cannot convert reliably). Only provider endpoint is Mistral (tag mistral/zdr).",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "OpenRouter endpoint tag 'zdr' (zero data retention) on Mistral endpoint",
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "OpenRouter API key (OpenRouter provider-BYOK feature not verified in this workstream). BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": "OpenAI SDK compatible",
+        "source_ids": [
+          "S-WS01C-047",
+          "S-WS01C-048"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "DeepInfra",
+        "model_identifier": "mistralai/Voxtral-Small-24B-2507",
+        "endpoint": "Not verified (deepinfra.com blocked by corporate web filter); route known from Artificial Analysis",
+        "api_types": [],
+        "streaming": null,
+        "price_batch_usd_per_hour": 0.18,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "AA lists $3 per 1,000 min = $0.18/h. AA-WER Index 3.45%, median speed 14.9x (B-WS01C-123..128). Route known only from AA (no HF provider mapping); low confidence. DeepInfra price, data retention, training use and terms are unverified (host blocked) - check before adoption.",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "Not Independently Verified (host site blocked by corporate web filter in this environment).",
+        "training_use": "Not Independently Verified (host site blocked by corporate web filter in this environment).",
+        "byok": "unknown",
+        "auth": "DeepInfra API key. BYOK (WS10 COM-012): host terms blocked by the corporate filter - credential-sharing terms Not Independently Verified",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01C-077"
+        ],
+        "verified_on": "2026-12-13"
+      },
+      {
+        "provider": "Mistral (developer's own API)",
+        "model_identifier": "voxtral-small-2507",
+        "endpoint": "Mistral /v1/chat/completions with audio input (S-WS01C-094)",
+        "api_types": [],
+        "streaming": "none",
+        "price_batch_usd_per_hour": 0.24,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Mistral docs: $0.004 per minute = $0.24/h, matching AA's $4 per 1,000 min (S-WS01C-094). AA-WER Index 2.77%, speed 60.5x (B-WS01C-129..134).",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "Mistral API key. BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01C-077",
+          "S-WS01C-094"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [],
+    "weaknesses": [
+      "Only third-party host found (DeepInfra) is known from AA alone; there it scores AA-WER Index 3.45% vs 2.77% on Mistral's own API and runs 14.9x vs 60.5x (B-WS01C-123, B-WS01C-129)"
+    ],
+    "source_ids": [
+      "S-WS01C-058",
+      "S-WS01C-047",
+      "S-WS01C-077",
+      "S-WS01C-087",
+      "S-WS01C-094"
+    ],
+    "confidence": "medium",
+    "notes": "Voxtral-Mini-3B-2507 is a separate record (DeepInfra via AA). Mistral lists voxtral-small-2507 as GA (not deprecated) on 2026-12-13 (S-WS01C-094). commercial_use 'yes' reflects the checkpoint licence only (WS10 COM-009); hosted use is also governed by each route's terms and any model licence the host attaches (report C3). Not legal advice."
+  },
+  {
+    "model_id": "openmoss-team/moss-transcribe-diarize",
+    "name": "MOSS-Transcribe-Diarize",
+    "developer": "OpenMOSS",
+    "category": "audio-llm",
+    "openness": "open-weight",
+    "version": "HF repo last modified 2026-10-31",
+    "release_date": "2026-07-09",
+    "architecture": "End-to-end audio model (transcription + diarization + timestamps)",
+    "parameters": "~0.91B",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize",
+    "license_weights": "Apache-2.0 (HF metadata; Baseten page agrees)",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-hosted-open-weight"
+    ],
+    "languages": "50+ (model card and Baseten page)",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "custom hotword prompting (Baseten page)",
+    "timestamps": "segment",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "Single-pass inference up to 90 minutes (model card and Baseten page)",
+    "native_diarization": "yes",
+    "diarization_notes": "Card: 'Assigns anonymous speaker labels such as [S01] and [S02] without a separate diarization pipeline' (S-WS01C-074); no DER/cpWER captured",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Baseten (dedicated deployment)",
+        "model_identifier": "OpenMOSS-Team/MOSS-Transcribe-Diarize",
+        "endpoint": "OpenAI-compatible /v1/audio/transcriptions on dedicated deployment",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Dedicated GPU billing; recommended RTX PRO 6000 concurrency 16. Diarization + timestamps on by default; verbose_json returns speaker segments.",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": "90 min",
+        "formats": null,
+        "rate_limits": "Dedicated",
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "Baseten API key. BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": "OpenAI SDK",
+        "source_ids": [
+          "S-WS01C-066",
+          "S-WS01C-067"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "Open-weight single-pass ASR + diarization + timestamps, OpenAI-compatible on Baseten"
+    ],
+    "weaknesses": [
+      "Only one (dedicated) route; no independent accuracy evidence captured"
+    ],
+    "source_ids": [
+      "S-WS01C-074",
+      "S-WS01C-066"
+    ],
+    "confidence": "medium",
+    "notes": "commercial_use 'yes' reflects the checkpoint licence only (WS10 COM-009); hosted use is also governed by each route's terms and any model licence the host attaches (report C3). Not legal advice."
+  },
+  {
+    "model_id": "microsoft/phi-4-multimodal-instruct",
+    "name": "Phi-4-multimodal-instruct",
+    "developer": "Microsoft",
+    "category": "audio-llm",
+    "openness": "open-weight",
+    "version": "Foundry version 2; HF repo last modified 2025-12-10",
+    "release_date": "2025-02",
+    "architecture": "Multimodal SLM (text, image, audio inputs)",
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct",
+    "license_weights": "MIT (HF metadata)",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-hosted-open-weight",
+      "local-server"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "prompt",
+    "timestamps": "none",
+    "streaming": "none",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Microsoft Foundry (Serverless API or Managed Compute)",
+        "model_identifier": "Phi-4-multimodal-instruct (version 2)",
+        "endpoint": "Foundry serverless endpoint (chat completions with audio input) or managed online endpoint",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Serverless per-token pricing not captured (pricing page dynamic)",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": "Serverless: processed within the deployment's geography, possibly across regions within it (S-WS01C-129); managed compute: customer-selected Azure region",
+        "data_retention": "Serverless: Microsoft is the data processor; models are stateless; prompts and outputs are not shared with the model provider (Microsoft may share customer contact and transaction details with the publisher) (S-WS01C-129). Managed compute: customer-managed infrastructure.",
+        "training_use": "Serverless: Microsoft does not use prompts and outputs to train models (S-WS01C-129).",
+        "byok": "unknown",
+        "auth": "Azure key / Entra ID. BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": "azure-ai-inference",
+        "source_ids": [
+          "S-WS01C-060",
+          "S-WS01C-129"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [],
+    "weaknesses": [
+      "General multimodal SLM; ASR claims from Feb 2025 are superseded"
+    ],
+    "source_ids": [
+      "S-WS01C-060",
+      "S-WS01C-058"
+    ],
+    "confidence": "low",
+    "notes": "commercial_use 'yes' reflects the checkpoint licence only (WS10 COM-009); hosted use is also governed by each route's terms and any model licence the host attaches (report C3). Not legal advice."
+  },
+  {
+    "model_id": "mistralai/voxtral-mini-3b-2507",
+    "name": "Voxtral Mini 3B 2507",
+    "developer": "Mistral AI",
+    "category": "audio-llm",
+    "openness": "open-weight",
+    "version": "2507 (HF repo last modified 2025-07-28)",
+    "release_date": "2025-07",
+    "architecture": null,
+    "parameters": "~4.7B tensors (3B LLM decoder + audio encoder; marketed as 3B)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/mistralai/Voxtral-Mini-3B-2507",
+    "license_weights": "Apache-2.0 (model card metadata)",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "Developer API: Mistral lists voxtral-mini-2507 (Voxtral Mini 25.07) as deprecated 2026-02-27 and retired 2026-05-31 (S-WS01C-095, S-WS01C-092); Together removed Voxtral-Mini-3B-2507 from serverless on 2026-06-11, dedicated column 'No' (S-WS01C-105). The HF weights remain available (Apache-2.0).",
+    "deployment": [
+      "cloud-hosted-open-weight",
+      "local-server"
+    ],
+    "languages": "en, fr, de, es, it, pt, nl, hi (card metadata)",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "prompt (chat)",
+    "timestamps": "unknown",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "AA had to chunk Earnings22 into ~9-min pieces on DeepInfra",
+    "native_diarization": "unknown",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "DeepInfra",
+        "model_identifier": "mistralai/Voxtral-Mini-3B-2507",
+        "endpoint": "Not verified (deepinfra.com blocked by corporate web filter); route known from Artificial Analysis",
+        "api_types": [],
+        "streaming": null,
+        "price_batch_usd_per_hour": 0.06,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "AA lists $1 per 1,000 min = $0.06/h. AA-WER Index 3.84%, speed 50.4x, ~9-min chunking needed (B-WS01C-135..140). Low confidence: AA-only route, host not verifiable here. DeepInfra price, data retention, training use and terms are unverified (host blocked) - check before adoption.",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "Not Independently Verified (host site blocked by corporate web filter in this environment).",
+        "training_use": "Not Independently Verified (host site blocked by corporate web filter in this environment).",
+        "byok": "unknown",
+        "auth": "DeepInfra API key. BYOK (WS10 COM-012): host terms blocked by the corporate filter - credential-sharing terms Not Independently Verified",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01C-077"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [
+      "AA-WER Index 3.84% at ~$0.06/h on DeepInfra (AA-reported)"
+    ],
+    "weaknesses": [
+      "Only route known from AA; host docs not verifiable here; no HF Inference Provider mapping"
+    ],
+    "source_ids": [
+      "S-WS01C-087",
+      "S-WS01C-077",
+      "S-WS01C-092",
+      "S-WS01C-095",
+      "S-WS01C-105"
+    ],
+    "confidence": "low",
+    "notes": "Lifecycle context added in the WS10 audit (ID-022); the Together changelog entry was not re-checked. commercial_use 'yes' reflects the checkpoint licence only (WS10 COM-009); hosted use is also governed by each route's terms and any model licence the host attaches (report C3). Not legal advice."
+  },
+  {
+    "model_id": "nvidia/canary-qwen-2.5b",
+    "name": "Canary-Qwen 2.5B",
+    "developer": "NVIDIA",
+    "category": "audio-llm",
+    "openness": "open-weight",
+    "version": "HF repo last modified 2026-04-21",
+    "release_date": "2025-07",
+    "architecture": "FastConformer encoder + Qwen LLM decoder (SALM)",
+    "parameters": "~2.56B",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/nvidia/canary-qwen-2.5b",
+    "license_weights": "CC-BY-4.0 (model card metadata)",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-hosted-open-weight",
+      "local-server"
+    ],
+    "languages": "English (card metadata)",
+    "language_detection": "no",
+    "code_switching": "not-supported",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "unknown",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "AA had to chunk Earnings22 into ~30-s pieces on Replicate",
+    "native_diarization": "unknown",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Replicate (nvidia/canary-qwen-2.5b listing)",
+        "model_identifier": "nvidia/canary-qwen-2.5b:afba731fc7a4082730943a246233b09c7fa3dfb2c24b07fe199c1408a7c8cb2f",
+        "endpoint": "https://api.replicate.com/v1/predictions (version pinned)",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Per-GPU-second billing; AA-normalised ~$5.35 per 1,000 min = ~$0.321/h. AA-WER Index 4.27%, speed only 5.8x, ~30-s chunking needed (B-WS01C-141..146). Listing page not separately fetched.",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "API predictions: inputs, outputs, output files and logs are auto-deleted after 1 hour by default; predictions created in the web UI are kept indefinitely (S-WS01C-082).",
+        "training_use": "Replicate Terms s5.2 license Customer Data only to provide the Output, train and generate Customer Derivative Models (customer-requested fine-tunes), provide the Services, and create aggregated/anonymised Resultant Data; no general-model training grant found (S-WS01C-124). Output use is subject to the model's third-party terms (s5.1).",
+        "byok": "unknown",
+        "auth": "Replicate API token. BYOK caution (WS10 COM-012): Replicate Terms bar sharing or disclosing Login Credentials (incl. security keys and tokens) to anyone other than the Authorized User (S-WS01C-124); legal review needed. Not legal advice",
+        "sdks": "replicate (Python/JS)",
+        "source_ids": [
+          "S-WS01C-077",
+          "S-WS01C-082",
+          "S-WS01C-124"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [
+      "AA-WER Index 4.27% (English)"
+    ],
+    "weaknesses": [
+      "English only; slow on Replicate (5.8x) and needs 30-s chunking; no HF Inference Provider mapping"
+    ],
+    "source_ids": [
+      "S-WS01C-087",
+      "S-WS01C-077"
+    ],
+    "confidence": "low",
+    "notes": "Route known from AA host list; Replicate listing page itself not fetched. commercial_use 'yes' reflects the checkpoint licence only (WS10 COM-009); hosted use is also governed by each route's terms and any model licence the host attaches (report C3). Not legal advice."
+  },
+  {
+    "model_id": "openai/whisper-large-v2",
+    "name": "Whisper large-v2",
+    "developer": "OpenAI",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "large-v2 (HF repo last modified 2024-02-29)",
+    "release_date": "2022-12",
+    "architecture": "encoder-decoder transformer",
+    "parameters": "~1.54B",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/openai/whisper-large-v2",
+    "license_weights": "MIT per OpenAI's GitHub README, which covers code and model weights (S-WS01C-110); HF card metadata says Apache-2.0. Both are permissive.",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "OpenAI's whisper-1 API (this model) is deprecated: notice 2026-08-26, shutdown 2027-02-26, replacements gpt-live-transcribe or gpt-transcribe (proprietary) (S-WS01C-107). This applies to the OpenAI route only; the open weights and the Replicate and SageMaker JumpStart routes are unaffected.",
+    "deployment": [
+      "cloud-api",
+      "cloud-hosted-open-weight",
+      "local-server"
+    ],
+    "languages": "Multilingual (99 languages listed in card metadata)",
+    "language_detection": "yes",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "prompt",
+    "timestamps": "segment",
+    "streaming": "none",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "OpenAI (developer's own API)",
+        "model_identifier": "whisper-1",
+        "endpoint": "https://api.openai.com/v1/audio/transcriptions",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": 0.36,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "$0.006/min x 60 = $0.36/h (S-WS01C-088). DEPRECATED: shutdown 2027-02-26 (S-WS01C-107). OpenAI's 2023 API launch post says 'We've now made the large-v2 model available through our API' as whisper-1 (S-WS01C-108); AA also labels it Whisper Large v2. AA-WER Index 4.06%, speed 31.9x (B-WS01C-152..157).",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": "Free 3 RPM / 200 RPD; Build 2,500 RPM; Launch 7,500 RPM; Grow 10,000 RPM",
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "OpenAI API key. BYOK caution (WS10 COM-012): OpenAI Services Agreement s3.3(g) bars buying, selling or transferring API keys from, to or with a third party, and s3.1 bars sharing account credentials between users (S-WS01C-109); an app should have users call OpenAI directly or get legal review. Not legal advice",
+        "sdks": "openai",
+        "source_ids": [
+          "S-WS01C-088",
+          "S-WS01C-077",
+          "S-WS01C-107",
+          "S-WS01C-108"
+        ],
+        "verified_on": "2026-12-13"
+      },
+      {
+        "provider": "Replicate (openai/whisper, large-v2 version)",
+        "model_identifier": "openai/whisper:e39e354773466b955265e969568deb7da217804d8e771ea8c9cd0cef6591f8bc",
+        "endpoint": "https://api.replicate.com/v1/predictions (version pinned)",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Per-GPU-second billing; AA-normalised ~$2.66 per 1,000 min = ~$0.160/h. AA-WER Index 4.16%, speed 2.2x (B-WS01C-158..163).",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "API predictions: inputs, outputs, output files and logs are auto-deleted after 1 hour by default; predictions created in the web UI are kept indefinitely (S-WS01C-082).",
+        "training_use": "Replicate Terms s5.2 license Customer Data only to provide the Output, train and generate Customer Derivative Models (customer-requested fine-tunes), provide the Services, and create aggregated/anonymised Resultant Data; no general-model training grant found (S-WS01C-124). Output use is subject to the model's third-party terms (s5.1).",
+        "byok": "unknown",
+        "auth": "Replicate API token. BYOK caution (WS10 COM-012): Replicate Terms bar sharing or disclosing Login Credentials (incl. security keys and tokens) to anyone other than the Authorized User (S-WS01C-124); legal review needed. Not legal advice",
+        "sdks": "replicate (Python/JS)",
+        "source_ids": [
+          "S-WS01C-077",
+          "S-WS01C-082",
+          "S-WS01C-034",
+          "S-WS01C-124"
+        ],
+        "verified_on": "2026-12-13"
+      },
+      {
+        "provider": "Amazon SageMaker JumpStart (self-managed endpoint)",
+        "model_identifier": "huggingface-asr-whisper-large-v2",
+        "endpoint": "SageMaker endpoint (instance families not captured)",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Instance-hour billing; listed in the JumpStart foundation-model table (S-WS01C-061)",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": "Customer-selected AWS region (JumpStart availability per region not checked)",
+        "data_retention": "Runs in customer account (no third-party retention)",
+        "training_use": "n/a (customer-controlled)",
+        "byok": "unknown",
+        "auth": "AWS IAM (SigV4). BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+        "sdks": "SageMaker Python SDK, boto3",
+        "source_ids": [
+          "S-WS01C-061"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [
+      "Long-established; AA-WER Index ~4.1% on both routes"
+    ],
+    "weaknesses": [
+      "Superseded by large-v3/turbo; OpenAI's whisper-1 API shuts down 2027-02-26"
+    ],
+    "source_ids": [
+      "S-WS01C-087",
+      "S-WS01C-088",
+      "S-WS01C-077",
+      "S-WS01C-107",
+      "S-WS01C-108",
+      "S-WS01C-110"
+    ],
+    "confidence": "medium",
+    "notes": "Included because whisper-1 remains a commonly used hosted Whisper route until its 2027-02-26 shutdown; whisper-1 = large-v2 per OpenAI's 2023 launch post (S-WS01C-108). WS10 added the SageMaker JumpStart route (ID-023). commercial_use 'yes' reflects the checkpoint licence only (WS10 COM-009); hosted use is also governed by each route's terms and any model licence the host attaches (report C3). Not legal advice."
+  }
+]

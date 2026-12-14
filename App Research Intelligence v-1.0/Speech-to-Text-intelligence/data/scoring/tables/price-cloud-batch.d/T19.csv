@@ -1,0 +1,2 @@
+model_id,value,tier,evidence,note
+rev/reverb,0.20,C,S-WS13TABT19-022;S-WS11CLOUD8-014,"Pricing page re-read 2026-12-14: 'Reverb Transcription $0.20 per hour', English, per second with a 15 s minimum, pay-as-you-go. Word timestamps are on every word and diarization runs by default at no listed surcharge (features page), so the effective price is $0.20/h. Premium diarization has no listed price. The help article quoting $0.035/min ($2.10/h, S-WS13TABT19-033) contradicts the live page and is treated as outdated."

@@ -1,0 +1,42 @@
+board,criterion,model_id,score,tier,source,s,weight,value,best,evidence,condition_or_note
+local-realtime,footprint,ai-sage/gigaam-multilingual-v2,4.0,C,rubric:footprint,4.0,,,,S-WS02-057;S-WS02-096,footprint bands: disk 1580 MB
+local-realtime,footprint,ai-sage/gigaam-v4,8.0,C,rubric:footprint,8.0,,,,S-WS02-056;S-WS02-024;S-WS02-096;S-WS02-095,footprint bands: disk 492 MB
+local-realtime,footprint,alphacephei/vosk-model-en-us,4.0,C,rubric:footprint,4.0,,,,S-WS11OPEN6B-011;S-WS11OPEN6B-012;S-WS11OPEN6B-013;S-WS11OPEN6B-014,"footprint bands: RAM 7.2 GB, disk 1913 MB"
+local-realtime,footprint,banafo/kroko-asr,10.0,C,rubric:footprint,10.0,,,,S-WS02-065;S-WS02-095,footprint bands: disk 156 MB
+local-realtime,footprint,coherelabs/cohere-transcribe-2.0,1.0,C,rubric:footprint,1.0,,,,S-WS01C-111;S-WS01C-112;S-WS01C-114;S-WS02-032,footprint bands: disk 4295 MB
+local-realtime,footprint,coherelabs/cohere-transcribe-2.0-nano,6.0,C,rubric:footprint,6.0,,,,S-WS01C-111;S-WS01C-112;S-WS01C-115;S-WS02-032,footprint bands: disk 912 MB
+local-realtime,footprint,distil-whisper/distil-large-v3.5,2.0,C,rubric:footprint,2.0,,,,S-WS02-001;S-WS02-002;S-WS02-007;S-WS02-096,footprint bands: disk 3026 MB
+local-realtime,footprint,funaudiollm/sensevoicesmall,6.0,C,rubric:footprint,6.0,,,,S-WS02-050;S-WS02-051;S-WS02-025;S-WS02-095,footprint bands: disk 944 MB
+local-realtime,footprint,kyutai/stt-1b-en_fr,2.0,C,rubric:footprint,2.0,,,,S-WS02-048;S-WS02-049;S-WS02-096;S-WS02-110,footprint bands: disk 2363 MB
+local-realtime,footprint,kyutai/stt-2.6b-en,1.0,C,rubric:footprint,1.0,,,,S-WS02-048;S-WS02-049;S-WS02-079;S-WS02-096,footprint bands: disk 5619 MB
+local-realtime,footprint,liquidai/lfm3-audio-2b,1.0,C,rubric:footprint,1.0,,,,S-WS11OPEN5B-011;S-WS11OPEN5B-013;S-WS11OPEN5B-014;S-WS11OPEN5B-015,footprint bands: disk 4152 MB
+local-realtime,footprint,microsoft/vibevoice-asr-streaming-7b,1.0,C,rubric:footprint,1.0,,,,S-WS02-042;S-WS02-109;S-WS02-093;S-WS02-096,footprint bands: disk 17361 MB
+local-realtime,footprint,mistralai/voxtral-mini-4b-realtime-2602,1.0,C,rubric:footprint,1.0,,,,S-WS01B-031;S-WS01B-035;S-WS01B-046;S-WS01B-047,footprint bands: disk 8860 MB
+local-realtime,footprint,moondream/parakeet-redux,10.0,C,rubric:footprint,10.0,,,,S-WS11OPEN4-013;S-WS11OPEN4-014;S-WS11OPEN4-015;S-WS11OPEN4-016,footprint bands: disk 179 MB
+local-realtime,footprint,moonshine-ai/moonshine-base,10.0,C,rubric:footprint,10.0,,,,S-WS11OPEN3-007;S-WS11OPEN3-009;S-WS11OPEN3-011;S-WS11OPEN3-014,footprint bands: disk 246 MB
+local-realtime,footprint,moonshine-ai/moonshine-streaming-medium,4.0,C,rubric:footprint,4.0,,,,S-WS02-046;S-WS02-047;S-WS02-109;S-WS02-096,footprint bands: disk 1065 MB
+local-realtime,footprint,moonshine-ai/moonshine-streaming-small,6.0,C,rubric:footprint,6.0,,,,S-WS02-046;S-WS02-047;S-WS02-109;S-WS02-096,footprint bands: disk 562 MB
+local-realtime,footprint,moonshine-ai/moonshine-streaming-tiny,10.0,C,rubric:footprint,10.0,,,,S-WS02-046;S-WS02-047;S-WS02-109;S-WS02-096,footprint bands: disk 178 MB
+local-realtime,footprint,moonshine-ai/moonshine-tiny,10.0,C,rubric:footprint,10.0,,,,S-WS11OPEN3-008;S-WS11OPEN3-009;S-WS11OPEN3-011;S-WS11OPEN3-014,footprint bands: disk 108 MB
+local-realtime,footprint,nvidia/multitalker-parakeet-streaming-0.6b-v1,2.0,C,rubric:footprint,2.0,,,,S-WS02-020;S-WS02-096;S-WS02-104;S-WS05-008,footprint bands: disk 2490 MB
+local-realtime,footprint,nvidia/nemotron-3.5-asr-streaming-0.6b,2.0,C,rubric:footprint,2.0,,,,S-WS01C-023;S-WS01C-096;S-WS01C-102;S-WS01C-104,footprint bands: disk 2552 MB
+local-realtime,footprint,nvidia/nemotron-speech-streaming-en-0.6b,2.0,C,rubric:footprint,2.0,,,,S-WS01C-024;S-WS01C-096;S-WS01C-103;S-WS01C-135,footprint bands: disk 2472 MB
+local-realtime,footprint,nvidia/parakeet-tdt-0.6b-v3,5.0,C,rubric:footprint,5.0,,,,S-WS01C-022;S-WS01C-026;S-WS01C-077;S-WS01C-089,"footprint bands: RAM 2 GB, disk 2508 MB"
+local-realtime,footprint,nvidia/parakeet-unified-en-0.6b,2.0,C,rubric:footprint,2.0,,,,S-WS11OPEN2-012;S-WS11OPEN2-013;S-WS11OPEN2-014;S-WS11OPEN2-015,footprint bands: disk 2474 MB
+local-realtime,footprint,nvidia/parakeet_realtime_eou_120m-v1,8.0,C,rubric:footprint,8.0,,,,S-WS11OPEN4-032;S-WS11OPEN4-031;S-WS11OPEN4-030,footprint bands: disk 460 MB
+local-realtime,footprint,openai/whisper-base,10.0,C,rubric:footprint,10.0,,,,S-WS11OPEN1-003;S-WS11OPEN1-004;S-WS11OPEN1-015;S-WS11OPEN1-016,"footprint bands: RAM 0.388 GB, disk 148 MB"
+local-realtime,footprint,openai/whisper-base.en,10.0,C,rubric:footprint,10.0,,,,S-WS11OPEN1-009;S-WS11OPEN1-010;S-WS11OPEN1-015;S-WS11OPEN1-016,"footprint bands: RAM 0.388 GB, disk 148 MB"
+local-realtime,footprint,openai/whisper-large,4.0,C,rubric:footprint,4.0,,,,S-WS11OPEN1-007;S-WS11OPEN1-008;S-WS11OPEN1-015;S-WS11OPEN1-016,"footprint bands: RAM 3.9 GB, disk 3094.6 MB"
+local-realtime,footprint,openai/whisper-large-v3,4.0,C,rubric:footprint,4.0,,,,S-WS01C-019;S-WS01C-026;S-WS01C-077;S-WS01C-078,"footprint bands: RAM 3.9 GB, disk 3087 MB"
+local-realtime,footprint,openai/whisper-large-v3-turbo,4.0,C,rubric:footprint,4.0,,,,S-WS01C-020;S-WS01C-026;S-WS01C-077;S-WS01C-110,footprint bands: disk 1618 MB
+local-realtime,footprint,openai/whisper-medium,5.0,C,rubric:footprint,5.0,,,,S-WS11OPEN1-005;S-WS11OPEN1-006;S-WS11OPEN1-015;S-WS11OPEN1-016,"footprint bands: RAM 2.1 GB, disk 1533.8 MB"
+local-realtime,footprint,openai/whisper-medium.en,5.0,C,rubric:footprint,5.0,,,,S-WS11OPEN1-013;S-WS11OPEN1-014;S-WS11OPEN1-015;S-WS11OPEN1-016,"footprint bands: RAM 2.1 GB, disk 1533.8 MB"
+local-realtime,footprint,openai/whisper-small,9.0,C,rubric:footprint,9.0,,,,S-WS02-006;S-WS02-009;S-WS02-010;S-WS02-011,"footprint bands: RAM 0.852 GB, disk 488 MB"
+local-realtime,footprint,openai/whisper-small.en,9.0,C,rubric:footprint,9.0,,,,S-WS11OPEN1-011;S-WS11OPEN1-012;S-WS11OPEN1-015;S-WS11OPEN1-016,"footprint bands: RAM 0.852 GB, disk 487.6 MB"
+local-realtime,footprint,openai/whisper-tiny,10.0,C,rubric:footprint,10.0,,,,S-WS11OPEN1-001;S-WS11OPEN1-002;S-WS11OPEN1-015;S-WS11OPEN1-016,"footprint bands: RAM 0.273 GB, disk 77.7 MB"
+local-realtime,footprint,pfluo/k2fsa-zipformer-chinese-english-mixed,8.0,C,rubric:footprint,8.0,,,,S-WS11OPEN4-024;S-WS11OPEN4-022;S-WS11OPEN4-023;S-WS11OPEN4-021,footprint bands: disk 295 MB
+local-realtime,footprint,qwen/qwen3-asr-0.6b,4.0,C,rubric:footprint,4.0,,,,S-WS01C-029;S-WS01C-028;S-WS02-025;S-WS02-027,footprint bands: disk 1876 MB
+local-realtime,footprint,qwen/qwen3-asr-1.7b,1.0,C,rubric:footprint,1.0,,,,S-WS01C-028;S-WS01C-076;S-WS02-001;S-WS02-027,footprint bands: disk 4699 MB
+local-realtime,footprint,trelis/streaming-transcription-1,1.0,C,rubric:footprint,1.0,,,,S-WS11OPEN2-028;S-WS11OPEN2-029;S-WS11OPEN2-030;S-WS11OPEN2-044,footprint bands: disk 4699 MB
+local-realtime,footprint,voxnexusai/voxnexus-asr-en-24m-v1,10.0,C,rubric:footprint,10.0,,,,S-WS11OPEN5A-001;S-WS11OPEN5A-003;S-WS11OPEN5A-004;S-WS11OPEN5A-005,footprint bands: disk 25.7 MB
+local-realtime,footprint,voxnexusai/voxnexus-asr-zh-28m-v1,10.0,C,rubric:footprint,10.0,,,,S-WS11OPEN5A-002;S-WS11OPEN5A-003;S-WS11OPEN5A-004;S-WS11OPEN5A-005,"footprint bands: RAM 0.09 GB, disk 30.9 MB"
