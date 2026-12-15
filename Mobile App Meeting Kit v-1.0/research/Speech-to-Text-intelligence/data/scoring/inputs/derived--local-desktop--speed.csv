@@ -1,0 +1,14 @@
+board,model_id,criterion,score,tier,evidence,rationale
+local-desktop,alphacephei/vosk-model-en-us,speed,8.0506,C,B-WS03-1988,log2 over 1 group(s): local-picovoice-stream-cpu-corehours=33.6 (best 8.7) s=8.05
+local-desktop,alphacephei/vosk-model-small-en-us-0.15,speed,9.5726,C,B-WS03-1990,log2 over 1 group(s): local-picovoice-stream-cpu-corehours=11.7 (best 8.7) s=9.57
+local-desktop,fermionresearch/phonon-2,speed,10.0,C,B-WS08-068,log2 over 1 group(s): local-fluidaudio-m5pro-earnings22-1h-rtfx=480 (best 480) s=10.00
+local-desktop,moondream/parakeet-ultra,speed,9.9292,C,B-WS08-061,log2 over 1 group(s): local-fluidaudio-m5pro-earnings22-1h-rtfx=457 (best 480) s=9.93
+local-desktop,moonshine-ai/moonshine-streaming-medium,speed,4.7287,C,B-WS03-1996,log2 over 1 group(s): local-picovoice-stream-cpu-corehours=336 (best 8.7) s=4.73
+local-desktop,moonshine-ai/moonshine-streaming-small,speed,5.3266,C,B-WS03-1994,log2 over 1 group(s): local-picovoice-stream-cpu-corehours=222 (best 8.7) s=5.33
+local-desktop,moonshine-ai/moonshine-streaming-tiny,speed,6.4345,C,B-WS03-1992,log2 over 1 group(s): local-picovoice-stream-cpu-corehours=103 (best 8.7) s=6.43
+local-desktop,nvidia/nemotron-3.5-asr-streaming-0.6b,speed,5.1962,C,B-WS03-1998,log2 over 1 group(s): local-picovoice-stream-cpu-corehours=243 (best 8.7) s=5.20
+local-desktop,nvidia/parakeet-tdt-0.6b-v3,speed,9.4811,C,B-WS08-054,log2 over 1 group(s): local-fluidaudio-m5pro-earnings22-1h-rtfx=335 (best 480) s=9.48
+local-desktop,openai/whisper-base,speed,6.052,C,B-WS03-1980;B-WS03-1984,"log2 over 2 group(s): local-picovoice-batch-cpu-corehours=32.3 (best 2.6) s=6.37, local-picovoice-stream-cpu-corehours=166.8 (best 8.7) s=5.74"
+local-desktop,openai/whisper-medium,speed,4.1287,C,B-WS03-1976,log2 over 1 group(s): local-picovoice-batch-cpu-corehours=152.2 (best 2.6) s=4.13
+local-desktop,openai/whisper-small,speed,4.7521,C,B-WS03-1978,log2 over 1 group(s): local-picovoice-batch-cpu-corehours=98.8 (best 2.6) s=4.75
+local-desktop,openai/whisper-tiny,speed,7.1283,C,B-WS03-1982;B-WS03-1986,"log2 over 2 group(s): local-picovoice-batch-cpu-corehours=15.8 (best 2.6) s=7.40, local-picovoice-stream-cpu-corehours=76.7 (best 8.7) s=6.86"

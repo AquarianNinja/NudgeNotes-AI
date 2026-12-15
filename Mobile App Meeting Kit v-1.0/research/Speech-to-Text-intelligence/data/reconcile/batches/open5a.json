@@ -1,0 +1,47 @@
+{
+ "batch": "open5a",
+ "kind": "open",
+ "items": [
+  {
+   "orphan_id": "voxnexusai/voxnexus-asr-zh-28m-v1",
+   "klass": "open-weight",
+   "vendor": "VoxNexus (Cybernexus Technology)",
+   "suggested_name": "VoxNexus-ASR zh 28M v1",
+   "note": "Gated HF repo; VoxNexus ASR Community License 1.0 (WS08 audit)."
+  },
+  {
+   "orphan_id": "voxnexusai/voxnexus-asr-en-24m-v1",
+   "klass": "open-weight",
+   "vendor": "VoxNexus (Cybernexus Technology)",
+   "suggested_name": "VoxNexus-ASR en 24M v1",
+   "note": "Gated HF repo; VoxNexus ASR Community License 1.0 (WS08 audit)."
+  },
+  {
+   "orphan_id": "funasr/paraformer-zh-small",
+   "klass": "open-weight",
+   "vendor": "Alibaba FunASR",
+   "suggested_name": "Paraformer-zh small",
+   "note": "Approximate id from the VoxNexus paper; not found on HF (nearest: csukuangfj sherpa-onnx paraformer-zh-small export)."
+  },
+  {
+   "orphan_id": "funasr/paraformer",
+   "klass": "open-weight",
+   "vendor": "Alibaba FunASR",
+   "suggested_name": "Paraformer (variant not stated)",
+   "note": "CS-Dialogue family label; HF funasr/paraformer-zh exists; not catalog alibaba/paraformer-v2 (cloud API)."
+  },
+  {
+   "orphan_id": "distil-whisper/distil-large-v2",
+   "klass": "open-weight",
+   "vendor": "Hugging Face (distil-whisper)",
+   "suggested_name": "Distil-Whisper distil-large-v2",
+   "note": "Not catalog distil-large-v3 / v3.5."
+  },
+  {
+   "orphan_id": "distil-whisper/distil-small.en",
+   "klass": "open-weight",
+   "vendor": "Hugging Face (distil-whisper)",
+   "suggested_name": "Distil-Whisper distil-small.en"
+  }
+ ]
+}

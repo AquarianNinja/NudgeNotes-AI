@@ -1,0 +1,14 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+assemblyai-batch-coraal-wer,elevenlabs/scribe_v2,True,7.0,7.0,10.0,10.0,1,B-WS03-4003,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4003
+assemblyai-batch-coraal-wer,assemblyai/assemblyai-stt-3-7,True,7.5,7.0,9.3333,9.1667,1,B-WS03-3985,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3985
+assemblyai-batch-coraal-wer,nvidia/parakeet-tdt-0.6b-v3,True,8.3,7.0,8.4337,8.3333,1,B-WS03-4075,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4075
+assemblyai-batch-coraal-wer,amazon/transcribe,True,8.6,7.0,8.1395,7.5,1,B-WS03-4039,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4039
+assemblyai-batch-coraal-wer,google/gemini-3.5-transcribe,True,9.4,7.0,7.4468,6.6667,1,B-WS03-4218,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4218
+assemblyai-batch-coraal-wer,assemblyai/universal-3-5-pro,True,10.2,7.0,6.8627,5.8333,1,B-WS03-4021,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4021
+assemblyai-batch-coraal-wer,speechmatics/enhanced,True,10.4,7.0,6.7308,5.0,1,B-WS03-4200,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4200
+assemblyai-batch-coraal-wer,soniox/stt-async-v5,True,11.4,7.0,6.1404,4.1667,1,B-WS03-4057,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4057
+assemblyai-batch-coraal-wer,microsoft/azure-transcribe,True,11.9,7.0,5.8824,3.3333,1,B-WS03-4093,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4093
+assemblyai-batch-coraal-wer,coherelabs/cohere-transcribe-03-2026,True,12.3,7.0,5.6911,2.5,1,B-WS03-4147,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4147
+assemblyai-batch-coraal-wer,mistralai/voxtral-mini-2602,True,12.7,7.0,5.5118,1.6667,1,B-WS03-4111,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4111
+assemblyai-batch-coraal-wer,gladia/solaria-1,True,13.1,7.0,5.3435,0.8333,1,B-WS03-4165,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4165
+assemblyai-batch-coraal-wer,openai/gpt-4o-transcribe,True,34.4,7.0,2.0349,0.0,1,B-WS03-4183,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4183

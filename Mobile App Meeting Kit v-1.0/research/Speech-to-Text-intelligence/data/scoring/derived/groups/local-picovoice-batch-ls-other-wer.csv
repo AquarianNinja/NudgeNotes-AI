@@ -1,0 +1,7 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+local-picovoice-batch-ls-other-wer,openai/whisper-large-v3,True,5.4,5.4,10.0,10.0,1,B-WS03-1875,batch engine 'Whisper Large V3',C,B-WS03-1875
+local-picovoice-batch-ls-other-wer,openai/whisper-medium,True,6.2,5.4,8.7097,8.0,1,B-WS03-1880,batch engine 'Whisper Medium',C,B-WS03-1880
+local-picovoice-batch-ls-other-wer,openai/whisper-small,True,7.2,5.4,7.5,6.0,1,B-WS03-1885,batch engine 'Whisper Small',C,B-WS03-1885
+local-picovoice-batch-ls-other-wer,openai/whisper-base,True,10.4,5.4,5.1923,4.0,1,B-WS03-1890,batch engine 'Whisper Base',C,B-WS03-1890
+local-picovoice-batch-ls-other-wer,picovoice/leopard,True,11.1,5.4,4.8649,2.0,1,B-WS03-1900,batch engine 'Picovoice Leopard',C,B-WS03-1900
+local-picovoice-batch-ls-other-wer,openai/whisper-tiny,True,13.8,5.4,3.913,0.0,1,B-WS03-1895,batch engine 'Whisper Tiny',C,B-WS03-1895

@@ -1,0 +1,7 @@
+Speech-to-Text Intelligence & Model Selection report (2026-12-14)
+
+1. Open stt-intelligence/report/index.html in a browser for the styled report (works offline; fonts and Mermaid diagrams load from the web when online).
+2. The same content as Markdown: stt-intelligence/README.md and 01-13 *.md.
+3. Machine-readable data: stt-intelligence/data/model-catalog.json, model-benchmarks.csv, source-registry.csv.
+
+Contains Artificial Analysis data (artificialanalysis.ai): internal decision material only. Use the no-AA variant before any external use.

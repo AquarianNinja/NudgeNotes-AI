@@ -1,0 +1,14 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+oal-v1180-relay-ami-cleaned-wer,ishiki-labs/ishiki-asr-1.0,True,6.11,6.11,10.0,10.0,1,B-WS02-079,short-form,C,B-WS02-079
+oal-v1180-relay-ami-cleaned-wer,musci-research/musci-asr-qwen-1019-hf,True,6.53,6.11,9.3568,9.1667,1,B-WS02-172,short-form,C,B-WS02-172
+oal-v1180-relay-ami-cleaned-wer,thestageai/thewhisper-large-v3-turbo,True,7.01,6.11,8.7161,8.3333,1,B-WS02-107,short-form,C,B-WS02-107
+oal-v1180-relay-ami-cleaned-wer,coherelabs/cohere-transcribe-03-2026,True,7.02,6.11,8.7037,7.5,1,B-WS02-091,short-form,C,B-WS02-091
+oal-v1180-relay-ami-cleaned-wer,ibm-granite/granite-speech-5.0-470m-turboctc,True,7.71,6.11,7.9248,6.6667,1,B-WS02-127,short-form,C,B-WS02-127
+oal-v1180-relay-ami-cleaned-wer,nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b,True,7.78,6.11,7.8535,5.8333,1,B-WS02-083,short-form,C,B-WS02-083
+oal-v1180-relay-ami-cleaned-wer,qwen/qwen3-asr-1.7b,True,8.31,6.11,7.3526,5.0,1,B-WS02-087,short-form,C,B-WS02-087
+oal-v1180-relay-ami-cleaned-wer,moondream/parakeet-ultra,True,8.42,6.11,7.2565,4.1667,1,B-WS02-111,short-form,C,B-WS02-111
+oal-v1180-relay-ami-cleaned-wer,nvidia/parakeet-tdt-0.6b-v3,True,9.01,6.11,6.7814,3.3333,1,B-WS02-119,short-form,C,B-WS02-119
+oal-v1180-relay-ami-cleaned-wer,reson8/rumble-2-flash,True,9.24,6.11,6.6126,2.5,1,B-WS02-115,short-form,C,B-WS02-115
+oal-v1180-relay-ami-cleaned-wer,qwen/qwen3-asr-0.6b,True,9.33,6.11,6.5488,1.6667,1,B-WS02-123,short-form,C,B-WS02-123
+oal-v1180-relay-ami-cleaned-wer,mistralai/voxtral-small-24b-2507,True,13.25,6.11,4.6113,0.8333,1,B-WS02-095,short-form,C,B-WS02-095
+oal-v1180-relay-ami-cleaned-wer,openai/whisper-large-v3,True,13.63,6.11,4.4828,0.0,1,B-WS02-099,short-form,C,B-WS02-099

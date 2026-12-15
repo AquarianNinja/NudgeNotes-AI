@@ -1,0 +1,89 @@
+{
+ "batch": "open3",
+ "kind": "open",
+ "items": [
+  {
+   "orphan_id": "espnet/owsm_ctc_v3.1_1b",
+   "klass": "open-weight",
+   "vendor": "ESPnet (CMU WAVLab)",
+   "suggested_name": "OWSM-CTC v3.1 1B",
+   "note": "HF espnet/owsm_ctc_v3.1_1B."
+  },
+  {
+   "orphan_id": "espnet/owsm_ctc_v4_1b",
+   "klass": "open-weight",
+   "vendor": "ESPnet (CMU WAVLab)",
+   "suggested_name": "OWSM-CTC v4 1B",
+   "note": "HF espnet/owsm_ctc_v4_1B."
+  },
+  {
+   "orphan_id": "moonshine-ai/moonshine-base",
+   "klass": "open-weight",
+   "vendor": "Moonshine AI (Useful Sensors)",
+   "suggested_name": "Moonshine Base (v1)",
+   "note": "Same repo as usefulsensors/moonshine-base (HF redirect); catalog has only the streaming sizes."
+  },
+  {
+   "orphan_id": "moonshine-ai/moonshine-tiny",
+   "klass": "open-weight",
+   "vendor": "Moonshine AI (Useful Sensors)",
+   "suggested_name": "Moonshine Tiny (v1)",
+   "note": "Same repo as usefulsensors/moonshine-tiny (HF redirect); catalog has only the streaming sizes."
+  },
+  {
+   "orphan_id": "usefulsensors/moonshine-base",
+   "klass": "open-weight",
+   "vendor": "Moonshine AI (Useful Sensors)",
+   "suggested_name": "Moonshine Base",
+   "note": "HF redirects to moonshine-ai/moonshine-base; consolidate with that id. 3 of 8 rows are 'Moonshine Base-EN v2 (sherpa-onnx)', a later release than the v1 repo (WS08 audit), so the id mixes revisions."
+  },
+  {
+   "orphan_id": "usefulsensors/moonshine-tiny",
+   "klass": "open-weight",
+   "vendor": "Moonshine AI (Useful Sensors)",
+   "suggested_name": "Moonshine Tiny (v1)",
+   "note": "HF redirects to moonshine-ai/moonshine-tiny; consolidate with that id (Qualcomm quantization study, 2025-07)."
+  },
+  {
+   "orphan_id": "usefulsensors/moonshine-streaming",
+   "klass": "open-weight",
+   "vendor": "Moonshine AI (Useful Sensors)",
+   "suggested_name": "Moonshine Streaming (size not stated)",
+   "note": "Family label (Lebryk et al.); not aliased to a specific streaming size."
+  },
+  {
+   "orphan_id": "speechbrain/asr-conformer-loquacious",
+   "klass": "open-weight",
+   "vendor": "SpeechBrain",
+   "suggested_name": "SpeechBrain Conformer (Loquacious Set)"
+  },
+  {
+   "orphan_id": "abr-ai/niagara-9m-batch.en",
+   "klass": "open-weight",
+   "vendor": "Applied Brain Research",
+   "suggested_name": "Niagara 9M batch.en",
+   "note": "HF abr-ai/niagara-9m-batch.en."
+  },
+  {
+   "orphan_id": "abr-ai/niagara-19m-batch.en",
+   "klass": "open-weight",
+   "vendor": "Applied Brain Research",
+   "suggested_name": "Niagara 19M batch.en",
+   "note": "HF abr-ai/niagara-19m-batch.en."
+  },
+  {
+   "orphan_id": "abr-ai/niagara-38m-batch.en",
+   "klass": "open-weight",
+   "vendor": "Applied Brain Research",
+   "suggested_name": "Niagara 38M batch.en",
+   "note": "HF abr-ai/niagara-38m-batch.en."
+  },
+  {
+   "orphan_id": "abr-ai/niagara-84m-batch.en",
+   "klass": "open-weight",
+   "vendor": "Applied Brain Research",
+   "suggested_name": "Niagara 84M batch.en",
+   "note": "HF abr-ai/niagara-84m-batch.en."
+  }
+ ]
+}

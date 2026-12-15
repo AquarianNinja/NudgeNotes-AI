@@ -1,0 +1,7 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+local-picovoice-batch-tedlium-wer,openai/whisper-large-v3,True,4.6,4.6,10.0,10.0,1,B-WS03-1876,batch engine 'Whisper Large V3',C,B-WS03-1876
+local-picovoice-batch-tedlium-wer,openai/whisper-medium,True,4.6,4.6,10.0,8.0,1,B-WS03-1881,batch engine 'Whisper Medium',C,B-WS03-1881
+local-picovoice-batch-tedlium-wer,openai/whisper-small,True,4.8,4.6,9.5833,6.0,1,B-WS03-1886,batch engine 'Whisper Small',C,B-WS03-1886
+local-picovoice-batch-tedlium-wer,openai/whisper-base,True,5.4,4.6,8.5185,4.0,1,B-WS03-1891,batch engine 'Whisper Base',C,B-WS03-1891
+local-picovoice-batch-tedlium-wer,picovoice/leopard,True,6.4,4.6,7.1875,2.0,1,B-WS03-1901,batch engine 'Picovoice Leopard',C,B-WS03-1901
+local-picovoice-batch-tedlium-wer,openai/whisper-tiny,True,6.6,4.6,6.9697,0.0,1,B-WS03-1896,batch engine 'Whisper Tiny',C,B-WS03-1896

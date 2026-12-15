@@ -1,0 +1,483 @@
+{
+  "workstream": "WS03",
+  "lens": "commercial-legal-privacy-platform",
+  "auditor": "WS10 independent audit (commercial/legal/privacy/platform lens)",
+  "audit_date": "2026-12-13",
+  "status": "complete",
+  "method_notes": "Live primary sources fetched 2026-12-13. Artificial Analysis non-streaming, streaming, methodology and terms-of-use pages fetched once each (curl, --ssl-no-revoke) into isolated folders; embedded Next.js flight payload decoded locally with a read-only parser (python -I). Vendor pricing pages, HF model API (https://huggingface.co/api/models/<repo>), raw model cards and GitHub raw files used for licence/price checks. WebSearch not used for confirmation. Additional sources read 2026-12-13: AA Data Platform Terms v1.1 PDF (text decoded locally via its ToUnicode maps, stdlib only), AssemblyAI llms/models.md, Gemini API pricing, xAI models page, Groq STT docs, Microsoft Learn MAI-Transcribe page, Mistral docs pricing/models. Blocked by the corporate proxy (HTTP 503): deepgram.com, groq.com/pricing (console.groq.com docs used instead), deepinfra.com, microsoft.ai. Disclosure: this audit itself fetched each AA page once with curl and parsed it locally to verify WS03; AA ToU 3.3 restricts scripted access, so future refreshes should use a registered AA account/API. Nothing here is legal advice.",
+  "planned_claims": [
+    "P01 All 128 AA price pairs: USD/hour = USD/1000 min x 0.06 (CSV conversion)",
+    "P02 AA batch top-20 $/1000 min in report section 3.3 match live AA page",
+    "P03 AA streaming top-15 $/1000 min in report section 3.3 match live AA page",
+    "P04 CSV label subset='list price' / notes 'AA-normalised entry-level price' matches AA price methodology",
+    "P05 Gemini 3.1 Pro Preview $18.15 row: configuration (reasoning level) labelled",
+    "P06 $0.00 AA prices (Cohere Transcribe 03-2026 via Cohere; Parakeet TDT 0.6B v2 via NVIDIA; Nemotron streaming via NVIDIA/Together) recorded as real 0 USD prices",
+    "P07 'AA reports no price for Nemotron' (diarization section)",
+    "P08 Diarization-inclusive prices / diarization surcharges captured",
+    "P09 Vendor list-price cross-checks for AA figures (Deepgram, AssemblyAI, OpenAI, ElevenLabs, Amazon Transcribe, Azure, Google Chirp 3, Speechmatics, Soniox, Groq, Mistral, Gladia, Together, DeepInfra, Microsoft MAI)",
+    "P10 Lifecycle/availability of AA entries with release-candidate style API ids (mai-transcribe-2p5-aa-rc, mai-transcribe-2-streaming-aa-g4) and Gemini Transcribe 1 (models/galleon)",
+    "L01-L12 Licences/gating of open-weight models named in report tables (Nemotron 3.5 Transcribe, Voxtral Mini 3B, Voxtral Small 24B, Canary-Qwen 2.5B, Parakeet v2/v3, Cohere Transcribe 03-2026, Granite 4.0 1B speech, Granite speech 3.3 8B, Qwen3-ASR-1.7B, Phi-4-multimodal, Whisper large-v3, CrisperWhisper, Kimi-Audio, Higgs Audio v3 STT, Moonshine streaming)",
+    "T01 Leaderboard code licences: Picovoice benchmark Apache-2.0; Coval repo licence; Pipecat stt-benchmark BSD-2",
+    "T02 Artificial Analysis Terms of Use permit the scripted extraction / reuse of AA data in the research CSV",
+    "T03 HF OALB PR template: 'API must not retain audio' rule",
+    "T04 HF OALB api/README: OpenAI uploads chunked to ~10 min (25 MB limit); OpenAI 25 MB upload limit",
+    "T05 TED-LIUM v3 removed from HF default for licence reasons; TED-LIUM is NC-licensed",
+    "T06 hf-audio/open-asr-leaderboard-results is private (HTTP 401)",
+    "T07 AssemblyAI benchmark: vendors whose terms prohibit benchmarking excluded",
+    "T08 Coval latency region 'Cloud Run, us-east-1'",
+    "T09 Pipecat: AWS c7i.4xlarge us-west-2; Azure measured eastus from us-west-2",
+    "T10 HF private-data blog: comment that Appen/DataoceanAI also sell training data to ASR providers",
+    "T11 Voice Code Bench dataset besimple-ai/voice-code-bench public; pipecat-ai/stt-benchmark-data access/licence"
+  ],
+  "findings": [
+    {
+      "finding_id": "WS03-COM-01",
+      "severity": "important",
+      "location": "WS03-leaderboards-performance.md section 3.3 streaming table row 15; WS03-benchmarks.csv B-WS03-856 / B-WS03-857 (elevenlabs/scribe_v2_realtime)",
+      "claim": "ElevenLabs Scribe v2 Realtime costs $6.50 per 1,000 min ($0.39/hour).",
+      "issue_type": "pricing",
+      "verdict": "corrected",
+      "evidence": "Live AA streaming payload (2026-12-13) does show pricePer1kMinutes 6.5 for 'ElevenLabs Scribe v2 Realtime', so WS03 transcribed AA correctly. But ElevenLabs' own API pricing page (https://elevenlabs.io/pricing/api, raw HTML read 2026-12-13) lists 'Scribe v2 Realtime ... $0.22 Price per hour', with the same $0.22 per-hour rate on every plan (Free through Business). $0.22/hour = $3.67 per 1,000 min. AA's figure is about 77% above the vendor list price. It is probably stale.",
+      "evidence_url": "https://elevenlabs.io/pricing/api",
+      "proposed_correction": "Keep the AA value labelled 'AA-reported (2026-12-12)'. Add the vendor list price $0.22/hour ($3.67 per 1,000 min, verified 2026-12-13) and flag the discrepancy. Any value or price ranking should use the vendor list price."
+    },
+    {
+      "finding_id": "WS03-COM-02",
+      "severity": "minor",
+      "location": "WS03 report section 3.3 batch table row 7; CSV B-WS03-048 / B-WS03-049 (elevenlabs/scribe_v2)",
+      "claim": "ElevenLabs Scribe v2 (batch) costs $3.67 per 1,000 min ($0.22/hour).",
+      "issue_type": "pricing",
+      "verdict": "corrected",
+      "evidence": "AA payload shows 3.67 (transcribed correctly). ElevenLabs' API pricing page lists 'Scribe v2 Speech to Text $0.20 Price per hour' (batch, same rate on all plans). $0.20/hour = $3.33 per 1,000 min, so AA is about 10% high. Scribe v3 ($0.20/hour) and Scribe v3 Live ($0.22/hour) do match AA.",
+      "evidence_url": "https://elevenlabs.io/pricing/api",
+      "proposed_correction": "Add the vendor list price $0.20/hour ($3.33 per 1,000 min) alongside the AA figure and note that the AA figure is stale."
+    },
+    {
+      "finding_id": "WS03-COM-03",
+      "severity": "important",
+      "location": "WS03 report section 3.3 batch table rows 2 and 4 (microsoft/mai-transcribe-2.5, microsoft/mai-transcribe-2, $1.67 per 1,000 min); CSV B-WS03-013/014 and B-WS03-027/028",
+      "claim": "MAI-Transcribe-2 and MAI-Transcribe-2.5 cost $1.67 per 1,000 min ($0.10/hour).",
+      "issue_type": "pricing",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "The Azure Speech pricing page (raw HTML data-amount, us-east, read 2026-12-13) lists 'MAI Transcribe-2: $0.1 per hour' with footnote 10: 'Limited-time promotional offer till 12/31/2026'. The Azure Retail Prices API (prices.azure.com, filter meterName contains 'Transcribe') lists the meters 'MAI-Transcribe-2 AzSp Audio' and 'MAI-Transcribe-2 ADM Audio' at $0.54 per hour, effective 2026-10-01. The Azure pricing page has no MAI-Transcribe-2.5 line, so no public price for 2.5 was found; AA's host API id for it is 'mai-transcribe-2p5-aa-rc'. Microsoft Learn documents MAI-Transcribe-2.5 as available in 9 regions, with a default limit of 600 RPM and 100 audio hours per day per Speech resource. These are the cheapest top-5 accuracy entries in WS03, so a 5x price change after the promotion would change any value ranking.",
+      "evidence_url": "https://azure.microsoft.com/en-us/pricing/details/cognitive-services/speech-services/",
+      "proposed_correction": "Label MAI-Transcribe-2 at $0.10/hour as 'promotional until 2026-12-31' and record the $0.54/hour Azure retail meter as the likely post-promotion rate, to be re-verified in Jan 2027. Mark the MAI-Transcribe-2.5 price 'not published by Microsoft; AA figure only'. Add the 100 audio-hours/day default quota for 2.5."
+    },
+    {
+      "finding_id": "WS03-COM-04",
+      "severity": "important",
+      "location": "WS03 report section 3.3 Diarization Index table (no price column); CSV has no diarization-inclusive price rows (all 128 price pairs come from the batch/streaming STT tables)",
+      "claim": "The price data covers the AA leaderboards; diarization is reported only as WDER/cpWER.",
+      "issue_type": "pricing",
+      "verdict": "corrected",
+      "evidence": "The live AA Diarization Index payload carries diarization-inclusive prices that differ from the plain STT prices:\n- AssemblyAI-STT-3.7: $3.83 vs $3.50\n- Universal-3.5 Pro: $3.83 vs $3.50\n- Universal: $2.83 vs $2.50\n- Zoom Scribe V2 Pro: $6.63 vs $5.83\n- Gemini 3.5 Transcribe: $5.61 vs $5.00\n- GPT-4o Transcribe Diarize: $22.21 per 1,000 min, against OpenAI's own estimate of $0.006/min ($6.00 per 1,000 min) on its pricing page\n- Nemotron 3.5 Transcribe: null\nVendor add-ons confirm the surcharges. AssemblyAI pricing.md lists diarization at +$0.02/hour async standard, +$0.065/hour experimental and +$0.12/hour streaming. The Azure Speech pricing page lists the real-time diarization add-on at $0.30 per hour per feature. A meeting product almost always needs diarization, so the CSV's STT-only prices understate cost.",
+      "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming",
+      "proposed_correction": "Add the AA diarization-inclusive prices as separate rows (metric price_usd_per_1000_min, condition 'with diarization', source S-WS03-008). Note the vendor add-on prices. Preserve the OpenAI contradiction: AA's observed $22.21 against the vendor estimate of $6.00 per 1,000 min, likely because the diarize model's billed output tokens are higher than in the vendor estimate."
+    },
+    {
+      "finding_id": "WS03-COM-05",
+      "severity": "critical",
+      "location": "WS03 report section 1 (method: AA pages 'decoded from their embedded RSC/JSON-LD payloads'); WS03-sources.csv S-WS03-008/009/010; the 1,700 Artificial Analysis rows in WS03-benchmarks.csv (34% of the file); WS03 checklist row '§11: no commercial-redistribution claim without a licence check: PASS'",
+      "claim": "Artificial Analysis data can be scraped into the research dataset and used downstream with no licence or ToS caveat (licence check marked PASS).",
+      "issue_type": "license",
+      "verdict": "corrected",
+      "evidence": "AA website Terms of Use (https://artificialanalysis.ai/terms-of-use, read 2026-12-13):\n- 2.1: access 'solely for your own personal, noncommercial use'.\n- 2.2: (a) no 'distribute, host, or otherwise commercially exploit ... any content displayed on the Site'; (d) 'no part of the Site may be copied, reproduced, distributed, republished, downloaded ...'.\n- 3.3: forbids 'software or automated agents or scripts ... to strip, scrape, or mine data from' the Site.\nAA Data Platform Terms v1.1, last revised Aug 19, 2026 (https://artificialanalysiscdn.com/legal/ProDataPlatformTerms.pdf, linked from the AA API docs; they also govern the free API tier):\n- 1.4: 'Data' includes 'pricing data, latency, throughput'.\n- 1.7: 'Internal Use' covers use 'within Customer's own organization ... for ... internal business operations, research, and decision-making' and excludes anything 'for the direct benefit of, any third party'.\n- 2.3: all tiers may use Data for Internal Use and make 'brief citations of individual Data points' with attribution 'Source: Artificial Analysis (artificialanalysis.ai)' that 'do not reproduce Data in a structured, tabular, or machine-readable format'.\n- 2.4(c): no 'Embed or otherwise make raw Data available through any customer-facing product, API, dashboard, or service'.\n- 2.4(d): no 'Combine Data with data from third-party sources to create a product, dataset, or service that is made available to any third party'.\n- 2.5: no use of the Data 'to develop, operate, or improve any product or service made available to third parties whose primary purpose is benchmarking, ranking, comparison, competitive intelligence, or model/provider selection guidance, without Company's prior written consent'.\n- 2.6(d): no AI/ML training on the Data.\n- 3.2: no selective presentation that misleads while implying AA endorsement.\n- 5.1: attribution mandatory.\n- 7.1: AA owns the Data.\nThe AA docs say the free API is 'focused on model benchmarks'; whether it carries STT data could not be confirmed.\nThe programme spec section 16 plans a user-facing model catalog with 'Accuracy indicators', 'Pricing estimates', 'Benchmark sources' and presets such as 'Lowest Cost'. That is the use 2.4(c) and 2.5 restrict.\nThis is not legal advice: counsel must decide what internal use is permitted and what consent is needed.",
+      "evidence_url": "https://artificialanalysiscdn.com/legal/ProDataPlatformTerms.pdf",
+      "proposed_correction": "1. Change the checklist row from PASS to FLAG.\n2. Add a terms note to S-WS03-008/009/010 and report section 1: 'AA website ToU: personal non-commercial use, no scraping. AA Data Platform Terms: Internal Use (research, decision-making) allowed for registered customers with attribution; no customer-facing display, no third-party-facing combined datasets, no ranking/model-selection product without AA written consent.'\n3. Tag the 1,700 AA rows 'internal-use only; not for spec section 16 user-facing catalog or Leaderboards A-G output without AA consent / Order Form'.\n4. Refresh AA data through a registered AA account/API rather than page scraping.\n5. Use AA's mandatory attribution wording.\n6. Refer to counsel before any external use."
+    },
+    {
+      "finding_id": "WS03-COM-06",
+      "severity": "minor",
+      "location": "WS03-benchmarks.csv: all 128 AA price rows have subset='list price' or 'streaming list price' and notes 'AA-normalised entry-level price'; report section 3.1a 'Price normalised per 1,000 min'",
+      "claim": "Every AA price is a provider list price (entry-level).",
+      "issue_type": "misleading-comparison",
+      "verdict": "corrected",
+      "evidence": "AA methodology (https://artificialanalysis.ai/methodology/speech-to-text, read 2026-12-13), 'Price per 1,000 Minutes': 'Represents the estimated cost ... normalized across providers with different billing models.'\n- Duration-billed: 'Uses the provider's published duration-based transcription price'.\n- Processing-time-billed: 'converts processing-time charges'.\n- Token-billed: 'Benchmarks billed token usage on a representative audio sample and converts observed spend ... reasoning tokens ... included'.\n- Subscription: 'lowest-upfront plan'.\nGoogle's own pricing page confirms that the Gemini figures are estimates: Gemini Transcribe 1 is billed per token ($1.25/1M audio-input tokens, $7.50/1M text-output tokens), and its '$0.0032 per min ($0.19 per hour)' is labelled 'Estimated pricing is based on 25 audio tokens per second for input and 175 text tokens per minute for output'.\nToken- and compute-billed rows are therefore estimates, not list prices. Examples: Gemini Transcribe 1 $3.20, Gemini Transcribe Live 1 $6.40, Gemini 2.5 Pro $8.688465, Gemini 3.1 Pro Preview (High) $18.15 vs (Low) $7.72, the Replicate and fal Whisper routes, and Canary-Qwen on Replicate.",
+      "evidence_url": "https://artificialanalysis.ai/methodology/speech-to-text",
+      "proposed_correction": "Relabel token- and compute-billed rows 'AA-estimated cost (token-billed)' or '(processing-time-billed)' instead of 'list price'. Keep 'list price' only for duration-billed vendor APIs. Drop 'entry-level', which AA does not state."
+    },
+    {
+      "finding_id": "WS03-COM-07",
+      "severity": "minor",
+      "location": "WS03 report section 3.3 batch table row 19 (google/gemini-3.1-pro-preview, 2.82%, $18.15)",
+      "claim": "google/gemini-3.1-pro-preview: AA-WER 2.82%, speed 8.7x, $18.15 per 1,000 min.",
+      "issue_type": "other",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Live AA shows two configurations of the same API id: 'Gemini 3.1 Pro Preview (High)' at 2.82% and $18.15, and '(Low)' at 3.58% and $7.72. The CSV labels them (B-WS03-133 'display=Gemini 3.1 Pro Preview (High)'; B-WS03-224 '(Low)'), but the report table omits the reasoning level. The reasoning level drives 2.3x of the cost.",
+      "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming",
+      "proposed_correction": "Label row 19 'google/gemini-3.1-pro-preview (High reasoning)' and note the Low configuration (3.58%, $7.72)."
+    },
+    {
+      "finding_id": "WS03-COM-08",
+      "severity": "minor",
+      "location": "WS03 report section 3.3 batch row 15 (microsoft/azure-speech-11-2026, $6.00 per 1,000 min); CSV B-WS03-104/105",
+      "claim": "Azure Speech (11-2026) costs $6.00 per 1,000 min ($0.36/hour) for batch transcription.",
+      "issue_type": "pricing",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "The Azure Speech pricing page (us-east) lists Fast Transcription at $0.36/hour, Batch Transcription at $0.18/hour and Real-time at $1.00/hour. AA's $0.36/hour is the synchronous Fast Transcription API price, not the asynchronous Batch Transcription price. For an upload pipeline that can wait, Azure's batch route costs half as much. Microsoft Learn quotas list Fast Transcription at <500 MB and <5 h per file, and Batch at 1 GB per file with 240 min maximum when diarization is enabled.",
+      "evidence_url": "https://azure.microsoft.com/en-us/pricing/details/cognitive-services/speech-services/",
+      "proposed_correction": "Annotate the row 'Fast Transcription API ($0.36/h); Azure Batch Transcription is $0.18/h (not benchmarked by AA)'."
+    },
+    {
+      "finding_id": "WS03-COM-09",
+      "severity": "minor",
+      "location": "WS03 report section 3.3, diarization commentary: 'Nemotron's low WDER comes with the highest cpWER in this list. AA reports no price for it.'",
+      "claim": "AA reports no price for Nemotron 3.5 Transcribe.",
+      "issue_type": "other",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "The live AA Diarization Index row for 'Nemotron 3.5 Transcribe' has pricePer1kMinutes null, so the claim is accurate in the diarization context. The AA batch STT table does price the same model at $2.00 per 1,000 min via DeepInfra (hostApiId nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B; CSV B-WS03-203/204).",
+      "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming",
+      "proposed_correction": "Reword to 'AA's Diarization Index lists no price for its Nemotron entry; AA's STT table prices Nemotron 3.5 Transcribe at $2.00 per 1,000 min via DeepInfra (transcription; diarization pricing not shown).'"
+    },
+    {
+      "finding_id": "WS03-COM-10",
+      "severity": "critical",
+      "location": "WS03 report:\n- section 3.7 cross-evaluator table row 'assemblyai/universal-3-5-pro' (AA streaming 4.02; Pipecat semantic 0.66, the best in the table)\n- HF multilingual snapshot row 'assemblyai/universal-3-pro 3.23'\n- section 3.3 streaming row 14 'assemblyai/universal-3-6-pro'\n- section 3.3 batch row 14 'google/gemini-3.5-transcribe'\n- latency tables 'google/gemini-3.5-transcribe-live' and 'mistralai/voxtral-mini-4b-realtime-2602'\nCSV:\n- assemblyai/universal-3-pro B-WS03-161\n- assemblyai/universal-3-5-pro B-WS03-154, streaming 'U3.5 Realtime' B-WS03-982/1000\n- assemblyai/universal-streaming-english B-WS03-1468\n- assemblyai/u3-rt-pro B-WS03-1018\n- mistral/voxtral-mini-2602 B-WS03-226..232\n- mistralai/voxtral-mini-4b-realtime-2602 B-WS03-1056..\n- google/gemini-3.5-transcribe B-WS03-097, -live B-WS03-964\nThe report and CSV have 0 deprecation or retirement mentions.",
+      "claim": "These API models are presented with no lifecycle status (implicitly current and available for a new build).",
+      "issue_type": "deprecated",
+      "verdict": "corrected",
+      "evidence": "AssemblyAI model reference (https://www.assemblyai.com/llms/models.md, 'Last updated: 2026-11-25'):\n- 'Universal-3 Pro and Universal-3.5 Pro are deprecated with a retirement date to be announced, and will route to AssemblyAI-STT-3.7 after retirement.'\n- 'Universal-3.5 Pro Realtime (universal-3-5-pro), Universal-Streaming English and Universal-Streaming Multilingual are deprecated and retire on February 1, 2027 ... Don't start a new build on them.'\n- 'Universal-3.6 Pro Realtime (universal-3-6-pro) still runs and has been replaced by AssemblyAI-STT-3.7-Realtime-Agent.'\n- 'u3-rt-pro' is not listed in the rate card or model reference, so its lifecycle is unverifiable.\nAssemblyAI pricing.md (2026-11-10) labels the same models 'deprecated', 'previous generation' and 'replaced'.\nMistral docs models page (https://docs.mistral.ai/getting-started/models/, 2026-12-13):\n- voxtral-mini-2602 (Voxtral Mini Transcribe 2) and voxtral-mini-transcribe-realtime-2602: deprecated Oct 31, 2026; retire Apr 30, 2027; successors Voxtral Mini Transcribe 3 / Realtime 3.\n- voxtral-mini-2507 on the API: retired May 31, 2026. The open weights stay Apache-2.0.\nGemini API pricing (https://ai.google.dev/gemini-api/docs/pricing): Gemini 3.5 Transcribe 'Previous-generation speech-to-text model. We recommend upgrading to Gemini Transcribe 1'; 3.5 Transcribe Live is likewise 'Previous-generation'.\nSpec section 16 requires 'Availability and lifecycle status'. A team shortlisting from section 3.7 would pick U3.5 Pro, whose realtime route retires in about 7 weeks.",
+      "evidence_url": "https://www.assemblyai.com/llms/models.md",
+      "proposed_correction": "Add a lifecycle column or notes (verified 2026-12-13):\n- AssemblyAI U3 Pro and U3.5 Pro (batch): deprecated, retirement TBA, routes to STT-3.7.\n- AssemblyAI U3.5 Pro Realtime and Universal-Streaming English/Multilingual: deprecated, retire 2027-02-01.\n- AssemblyAI U3.6 Pro Realtime: previous generation, replaced by STT-3.7-Realtime-Agent.\n- u3-rt-pro: status not published.\n- Mistral voxtral-mini-2602 and voxtral-mini-transcribe-realtime-2602 (API): deprecated 2026-10-31, retire 2027-04-30. The open weights Voxtral-Mini-4B-Realtime-2602 (Apache-2.0) stay self-hostable.\n- Gemini 3.5 Transcribe / Transcribe Live: previous generation, superseded by Gemini Transcribe 1 / Live 1.\nExclude retiring routes from recommendations and point to the successors (note that AA does not benchmark AssemblyAI-STT-3.7-Realtime)."
+    },
+    {
+      "finding_id": "WS03-COM-11",
+      "severity": "minor",
+      "location": "WS03 report section 3.3 streaming table row 12 'mistral/voxtral-mini-transcribe-realtime-3 (lowest-latency setting)'",
+      "claim": "The 3.35% / 1,119 ms Voxtral Mini Transcribe Realtime 3 row is the lowest-latency setting.",
+      "issue_type": "incorrect",
+      "verdict": "refuted",
+      "evidence": "Live AA streaming payload: 'Voxtral Mini Transcribe RT 3 960ms' has WER 3.34%, first-partial WER 7.67%, TTF 1,119 ms, TTP 230 ms and $8.00. 'Voxtral Mini Transcribe RT 3 480ms' has WER 3.57%, TTF 755 ms and $8.00. The report's row is the 960 ms (higher-delay) configuration, matching CSV B-WS03-766 (hostApiId ..._960ms). This is outside the commercial lens, noted incidentally.",
+      "evidence_url": "https://artificialanalysis.ai/speech-to-text/streaming",
+      "proposed_correction": "Relabel as '(960 ms delay setting; best accuracy)'. Optionally add the 480 ms row (3.57%, 755 ms)."
+    },
+    {
+      "finding_id": "WS03-COM-12",
+      "severity": "critical",
+      "location": "CSV price rows recorded as 0 USD 'list price' / 'streaming list price':\n- B-WS03-383/384 coherelabs/cohere-transcribe-03-2026 via Cohere\n- B-WS03-501/502 nvidia/parakeet-tdt-0.6b-v2 via NVIDIA\n- B-WS03-1270/1271, 1306/1307, 1396/1397, 1486/1487 nvidia/nemotron-speech-streaming-en-0.6b via NVIDIA\n- B-WS03-1360/1361 the same model via Together AI ('Nemotron 3 ASR 80ms, Together AI')",
+      "claim": "These routes have a list price of $0.00 per 1,000 min ($0.00/hour).",
+      "issue_type": "pricing",
+      "verdict": "refuted",
+      "evidence": "AA does show pricePer1kMinutes 0 for these entries, but none is a usable production price.\n- Cohere: the pricing page (https://cohere.com/pricing, 2026-12-13) says 'API calls made from a Trial API key are free. However, trial keys are rate limited and are not permitted to be used for production or commercial purposes.' Its only Transcribe price is 'From $3.75 / hour / instance (via Model Vault)', a dedicated instance with a '25MB max file size', not a per-audio-minute rate.\n- NVIDIA: the NIM FAQ (https://docs.api.nvidia.com/nim/docs/product) says developer-program access 'is for prototyping, research, development and testing purposes only' and 'Using NIM in production requires an NVIDIA AI Enterprise License'.\n- Together AI: the pricing page (https://www.together.ai/pricing, default non-batch view) lists 'NVIDIA Nemotron 3 ASR Streaming 0.6B $0.0015' per audio minute, i.e. $1.50 per 1,000 min. Its other realtime variants are listed at $0.0035/min (Parakeet TDT 0.6B V3 Realtime, Whisper Large v3 Streaming), so a realtime session may cost up to $3.50 per 1,000 min.\nThe $0 rows misstate commercial status: two of the three routes are not licensed for commercial use at all. A $0 price would also rank first on any cost or value leaderboard (spec Leaderboard G, section 16 'Lowest Cost' preset).",
+      "evidence_url": "https://cohere.com/pricing",
+      "proposed_correction": "Set the Cohere and NVIDIA rows to null and add a note: 'free trial / developer endpoint; not licensed for production or commercial use. Production: Cohere Model Vault from $3.75/instance-hour, NVIDIA AI Enterprise licence, or self-host.'\nSet the Together route to $1.50 per 1,000 min ($0.09/hour; Together list 2026-12-13), with a note that realtime variants on Together are priced at $0.0035/min.\nExclude these rows from value rankings until a production price is confirmed."
+    },
+    {
+      "finding_id": "WS03-COM-13",
+      "severity": "minor",
+      "location": "CSV B-WS03-1414/1415 (gladia/solaria-1 streaming, $12.65 per 1,000 min = $0.759/hour); Gladia batch rows (Solaria-3 $2.98, Solaria-1 $5.02 per 1,000 min); all with unit USD",
+      "claim": "Gladia Solaria-1 real-time costs $12.65 per 1,000 min ($0.759/hour); Gladia prices are in USD.",
+      "issue_type": "pricing",
+      "verdict": "corrected",
+      "evidence": "Gladia's pricing page JSON-LD offers (https://www.gladia.io/pricing, 2026-12-13) are denominated in EUR:\n- 'Self-serve - Solaria-3 async transcription' 0.17 EUR/hour\n- Solaria-1 async 0.28 EUR\n- Solaria-3 real-time 0.35 EUR\n- Solaria-1 real-time 0.43 EUR\nLive diarization on real-time is an add-on (data-rate-realtime 0.11 EUR/hour); async diarization is included; there are 50 EUR of free credits. AA's batch USD figures ($0.179 and $0.301/hour) are consistent with the EUR prices after FX conversion, but $0.759/hour for Solaria-1 real-time is roughly 1.6-1.8x the current EUR 0.43/hour, so it looks stale.",
+      "evidence_url": "https://www.gladia.io/pricing",
+      "proposed_correction": "Note that Gladia list prices are in EUR and AA's USD values embed an FX conversion. Flag Solaria-1 real-time 'AA $0.759/h vs vendor EUR 0.43/h (2026-12-13); AA value likely stale'. Record the EUR 0.11/h live-diarization add-on."
+    },
+    {
+      "finding_id": "WS03-COM-14",
+      "severity": "minor",
+      "location": "CSV google/chirp_3 batch and streaming price rows ($16 per 1,000 min) and google/chirp ($16)",
+      "claim": "Google Chirp 3 costs $16 per 1,000 min ($0.96/hour).",
+      "issue_type": "pricing",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Google Cloud Speech-to-Text pricing (https://cloud.google.com/speech-to-text/pricing, raw HTML 2026-12-13) lists Standard recognition at $0.016/min for 0-500,000 min/month, then $0.01, $0.008 and $0.004/min at higher volumes. That matches AA's figure for tier 1. The same page lists 'Dynamic Batch Recognition ... Standard $0.003 / 1 minute' (then $0.0027 and $0.0024), and the Standard models 'include ... chirp (Speech-to-Text V2 only)'. 'chirp_3' does not appear by name on the page. For an upload pipeline that tolerates delay, dynamic batch is about 5x cheaper than AA's figure.",
+      "evidence_url": "https://cloud.google.com/speech-to-text/pricing",
+      "proposed_correction": "Annotate: 'AA price = V2 standard tier 1 ($0.016/min); volume tiers fall to $0.004/min; dynamic batch $0.003/min for Standard models (applicability to chirp_3 not confirmed on the page)'."
+    },
+    {
+      "finding_id": "WS03-COM-15",
+      "severity": "minor",
+      "location": "WS03 report section 3.6 HALAS table (nyrahealth/crisperwhisper, nvidia/canary-1b) and section 3.6 benchmark-optimisation table (usefulsensors/moonshine-streaming); the corresponding CSV HALAS / Lebryk rows",
+      "claim": "Open models are listed without licence context, under repo ids nyrahealth/crisperwhisper and usefulsensors/moonshine-streaming.",
+      "issue_type": "license",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "HF API (2026-12-13):\n- nyrahealth/CrisperWhisper redirects (HTTP 307) to nyralabs/CrisperWhisper, licence cc-by-nc-4.0 (non-commercial).\n- nvidia/canary-1b is cc-by-nc-4.0 (non-commercial); by contrast canary-1b-flash and canary-qwen-2.5b are cc-by-4.0.\n- UsefulSensors/moonshine-streaming redirects to moonshine-ai/moonshine-streaming, licence MIT.\nWS03 makes no commercial claim for these models, so nothing is wrong, but a reader could take the HALAS or benchmark-fitting rows as candidate models.",
+      "evidence_url": "https://huggingface.co/api/models/nyralabs/CrisperWhisper",
+      "proposed_correction": "Update the moved repo ids (nyralabs/crisperwhisper, moonshine-ai/moonshine-streaming). Flag CrisperWhisper and canary-1b 'CC-BY-NC-4.0: not for commercial use' wherever they appear in candidate tables."
+    },
+    {
+      "finding_id": "WS03-COM-16",
+      "severity": "minor",
+      "location": "WS03 report section 3.1b (HF OALB snapshot contamination risk 'partly mitigated by NC-licensed TED-LIUM'); section 3.2 'Removed from default: TED-LIUM v3 (20-05-2026, licence)'",
+      "claim": "TED-LIUM is NC-licensed, and it was removed from the HF leaderboard for licence reasons.",
+      "issue_type": "license",
+      "verdict": "unverifiable",
+      "evidence": "The removal is confirmed. The HF Space init.py changelog says '20 May 2026 — Removed Tedlium v3 from main and longform tabs due to license change in original data.'\nThe current licence could not be checked: https://www.openslr.org/51/ returns 'Resource not found: 51', and https://huggingface.co/api/datasets/LIUM/tedlium returns HTTP 401. 'NC-licensed' reflects the historical CC BY-NC-ND 3.0 terms, and the source itself says the licence changed, so that label may be outdated.\nSeparately, a non-commercial licence does not technically stop models being trained on the data, so it is weak contamination mitigation.",
+      "evidence_url": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard/raw/main/init.py",
+      "proposed_correction": "Reword to 'TED-LIUM v3 (historically CC BY-NC-ND 3.0; removed from the HF leaderboard on 2026-05-20 after a licence change in the original data; distribution pages no longer available)'. Do not use TED-LIUM for commercial evaluation or training without re-checking its terms. Mark the 'NC licence mitigates contamination' reasoning weak."
+    },
+    {
+      "finding_id": "WS03-COM-17",
+      "severity": "minor",
+      "location": "CSV Speechmatics price rows (B-WS03-275 enhanced $12.5, B-WS03-427 melia-1 $4, B-WS03-441 standard $7.5, B-WS03-1054 linden-1 $5, B-WS03-1450 enhanced streaming $13.33 per 1,000 min) and Gemini price rows (B-WS03-055/056 Transcribe 1, B-WS03-586/587 Transcribe Live 1, B-WS03-097/098 3.5 Transcribe, B-WS03-964/965 3.5 Transcribe Live). Nothing in WS03 records vendor training-use or free-tier data terms.",
+      "claim": "Prices are recorded with no link to data-use terms (training opt-in discounts, free tiers that use customer audio).",
+      "issue_type": "privacy",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Speechmatics: the pricing page (https://www.speechmatics.com/pricing, 2026-12-13) shows headline prices that include a 'Model-training discount 33% off — Opt in to let your audio improve our models. Off by default on your account.' The displayed rates are Melia $0.16/h, Standard $0.30/h, Enhanced $0.50/h, Linden $0.20/h and RT Enhanced $0.54/h. AA/WS03's rates ($0.24, $0.45, $0.75, $0.30, $0.80/h) equal the no-training rates, which is the correct basis for a privacy-first meeting product.\nGoogle Gemini API: the pricing page (https://ai.google.dev/gemini-api/docs/pricing) lists Gemini Transcribe 1, Transcribe Live 1 and 3.5 Transcribe with a Free Tier 'Free of charge' whose 'Used to improve our products' row reads 'Yes'; on the Paid Tier it reads 'No'.\nThe recorded prices are correct, but the cheapest headline price or free tier implies that customer audio is used to improve the vendor's models.",
+      "evidence_url": "https://www.speechmatics.com/pricing",
+      "proposed_correction": "Add a note to the Speechmatics rows: 'price excludes the optional 33% training-opt-in discount; the discount requires allowing the vendor to train on customer audio'. Add a note to the Gemini rows: 'paid-tier price; the free tier is used to improve Google products, so do not route customer meeting audio through it'. Carry a 'training-use' privacy field per provider into the provider matrix."
+    },
+    {
+      "finding_id": "WS03-COM-18",
+      "severity": "minor",
+      "location": "WS03 report section 3.1a 'Price normalised per 1,000 min' and the section 3.3 streaming price column; CSV rows with subset 'streaming list price' (e.g. assemblyai B-WS03-748/838/1468, soniox B-WS03-1090/1108/1126)",
+      "claim": "Streaming and batch costs can be compared on a per-1,000-audio-minute basis with no billing-unit or file-limit caveats.",
+      "issue_type": "pricing",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Billing units:\n- AssemblyAI pricing.md: 'Streaming is billed per session duration — the time the WebSocket connection is open, not the duration of audio sent. Idle connection time counts.' Also 'A WebSocket open for 60 minutes with 30 minutes of audio sent is billed for 60 minutes', 'Multichannel: billed per channel. A 1-hour stereo file split into 2 channels = 2 hours of billing', and streaming add-ons such as diarization 'apply to the entire session'.\n- Soniox pricing: real-time 'Input audio tokens' are counted on 'Duration of audio or streaming session'.\n- Groq docs (https://console.groq.com/docs/speech-to-text): 'Minimum Billed Length 10 seconds'; max file '25 MB (free tier), 100MB (dev tier)'.\nFile and duration limits differ widely by vendor:\n- OpenAI: 25 MB.\n- Cohere Transcribe: '25MB max file size'.\n- Gemini Transcribe 1: 'pre-recorded audio up to 8 hours'.\n- Azure: Fast Transcription <500 MB and <5 h per file; Batch 1 GB per file and 240 min when diarized; MAI-Transcribe-2.5 default 100 audio-hours/day (Microsoft Learn quotas, 2026-12-11).\nFor live meeting captions, the per-audio-minute normalisation understates cost whenever sessions include silence, or when a meeting is sent as several channels.",
+      "evidence_url": "https://www.assemblyai.com/pricing.md",
+      "proposed_correction": "Add a caveat: 'AA prices are per audio minute; AssemblyAI and Soniox bill streaming on session duration (idle time counts), AssemblyAI bills multichannel per channel, and Groq has a 10 s minimum'. Record max file size/duration and default quotas per API in the provider matrix (OpenAI 25 MB; Cohere 25 MB; Groq 25/100 MB; Azure Fast <500 MB/<5 h; Gemini Transcribe 1 up to 8 h)."
+    },
+    {
+      "finding_id": "WS03-COM-19",
+      "severity": "minor",
+      "location": "WS03-benchmarks.csv: all 128 AA price rows (no region field; the condition gives only 'via <provider>'); WS03 report section 3.3 price columns",
+      "claim": "Prices are given without region or data-residency context.",
+      "issue_type": "privacy",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "EU processing changes price or availability by vendor:\n- AssemblyAI pricing.md: 'EU region is the same price as US.'\n- Mistral docs pricing, audio models: 'Choose global or EU inference endpoints for supported models with regional data processing ... Regional inference (+10%)'.\n- Microsoft Learn MAI-Transcribe page (updated 2026-12-03): MAI-Transcribe-2 and MAI-Transcribe-2.5 are available only in centralindia, centralus, eastus, northeurope, southeastasia, swedencentral, westeurope, westus and westus2 (EU: northeurope, swedencentral, westeurope).\n- The Azure prices verified for this audit are the us-east figures from the Azure pricing page, and the AWS check used AWS's US East pricing examples.\nAA does not state which region its price reflects. For an EU meeting product that needs in-region processing, cost and availability can differ from the CSV.",
+      "evidence_url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/mai-transcribe",
+      "proposed_correction": "Add a 'price_region' note ('vendor default/global or US list price, per AA') to price rows. Record EU-residency options per provider: AssemblyAI EU at no premium; Mistral EU +10%; Azure MAI-2/2.5 in northeurope/swedencentral/westeurope. Re-verify per-region prices for Azure, Google and AWS before any EU cost model."
+    }
+  ],
+  "confirmed": [
+    {
+      "claim": "P01: all 128 AA price pairs convert correctly (USD/hour = USD per 1,000 min x 0.06); 0 mismatches",
+      "evidence_url": "file:WS03-benchmarks.csv (scripted check)"
+    },
+    {
+      "claim": "P02: the 20 batch prices in report section 3.3 match the live AA non-streaming payload (pricePer1kMinutes), e.g. Fun-ASR 2.82, MAI-2.5 1.67, Scribe v3 3.333333, Zoom v2.1 5.833333, Voxtral Small Transcribe 3 4, Gemini Transcribe 1 3.2, AssemblyAI-STT-3.7 3.5, Rumble-2 22.254, Gemini 3.1 Pro (High) 18.15, Gemini 2.5 Pro 8.688465",
+      "evidence_url": "https://artificialanalysis.ai/speech-to-text/non-streaming"
+    },
+    {
+      "claim": "P03: the 15 streaming prices in report section 3.3 match the live AA streaming payload (Zoom 6.666667, MAI-2-Streaming 9, Gemini Transcribe Live 1 6.4, Grok 3.33, Scribe v3 Live 3.666667, Rumble-2 RT 22.254, Muse 3, Cartesia Ink Preview 4, Ink-2 10.2, Resonant-1 RT 22.33, STT-3.7 RT Agent 7.5, Voxtral RT3 8, Saaras v4 5.217066, U3.6 Pro 7.5, Scribe v2 RT 6.5)",
+      "evidence_url": "https://artificialanalysis.ai/speech-to-text/streaming"
+    },
+    {
+      "claim": "OpenAI list prices match AA: gpt-4o-transcribe $0.006/min, gpt-4o-mini-transcribe $0.003/min, Whisper $0.006/min, gpt-transcribe $0.0045/min, gpt-live-transcribe and gpt-realtime-whisper $0.017/min",
+      "evidence_url": "https://developers.openai.com/api/docs/pricing"
+    },
+    {
+      "claim": "AssemblyAI list prices match AA: AssemblyAI-STT-3.7 $0.21/hr ($3.50 per 1,000 min), Universal-2 $0.15/hr ($2.50), STT-3.7-Realtime-Agent and U3.6 Pro Realtime $0.45/hr ($7.50), Universal-Streaming English $0.15/hr ($2.50)",
+      "evidence_url": "https://www.assemblyai.com/pricing.md"
+    },
+    {
+      "claim": "ElevenLabs Scribe v3 $0.20/hr ($3.33 per 1,000 min) and Scribe v3 Live $0.22/hr ($3.67) match AA",
+      "evidence_url": "https://elevenlabs.io/pricing/api"
+    },
+    {
+      "claim": "Amazon Transcribe matches AA: batch $0.006/min ($6.00 per 1,000 min), streaming $0.01/min ($10.00) in AWS's US East pricing examples",
+      "evidence_url": "https://aws.amazon.com/transcribe/pricing/"
+    },
+    {
+      "claim": "Azure prices match AA: real-time $1.00/hr ($16.67 per 1,000 min, azure-speech-realtime), Fast Transcription $0.36/hr ($6.00, azure-speech-11-2026), MAI Transcribe-1.5 $0.36/hr ($6.00)",
+      "evidence_url": "https://azure.microsoft.com/en-us/pricing/details/cognitive-services/speech-services/"
+    },
+    {
+      "claim": "Speechmatics: AA prices (Enhanced $0.75/hr, Standard $0.45/hr, Melia $0.24/hr, Linden-1 $0.30/hr, Enhanced RT $0.80/hr) equal the vendor rates without the model-training opt-in. The vendor page shows 33%-lower prices only with the training opt-in ('Opt in to let your audio improve our models. Off by default on your account.'). Privacy caveat: do not take the headline $0.16/hr unless the product accepts training use.",
+      "evidence_url": "https://www.speechmatics.com/pricing"
+    },
+    {
+      "claim": "Soniox: async ~$0.10/hr and real-time $0.12/hr (token-based; real-time billed on streaming session duration) match AA's $1.66 and $2.00 per 1,000 min",
+      "evidence_url": "https://soniox.com/pricing"
+    },
+    {
+      "claim": "Mistral: Voxtral Mini Transcribe 3 $0.0035/min, Voxtral Small Transcribe 3 $0.004/min, Voxtral Mini Transcribe Realtime 3 $0.008/min, Voxtral Small $0.004/min input match AA ($3.50/$4.00/$8.00/$4.00 per 1,000 min). Regional (EU) inference costs +10%.",
+      "evidence_url": "https://docs.mistral.ai/inference/pricing"
+    },
+    {
+      "claim": "Together AI: Parakeet TDT 0.6B v3 and Whisper Large v3 at $0.0015 per audio minute match AA's $1.50 per 1,000 min",
+      "evidence_url": "https://www.together.ai/pricing"
+    },
+    {
+      "claim": "Gladia: Solaria-3 async EUR 0.17/hr and Solaria-1 async EUR 0.28/hr are consistent with AA's $2.98 and $5.02 per 1,000 min after FX",
+      "evidence_url": "https://www.gladia.io/pricing"
+    },
+    {
+      "claim": "Google Cloud STT V2 standard tier-1 $0.016/min matches AA's Chirp 3 / Chirp $16 per 1,000 min",
+      "evidence_url": "https://cloud.google.com/speech-to-text/pricing"
+    },
+    {
+      "claim": "The 'open-weights models on AA' table is correct as open-weight. HF licences: NVIDIA-Nemotron-3.5-Transcribe-30B-A4B OpenMDW-1.1; Voxtral-Mini-3B-2507 and Voxtral-Small-24B-2507 Apache-2.0; canary-qwen-2.5b, parakeet-tdt-0.6b-v2/v3 CC-BY-4.0; CohereLabs/cohere-transcribe-03-2026 Apache-2.0 (gated=auto, click-through); none private",
+      "evidence_url": "https://huggingface.co/api/models/CohereLabs/cohere-transcribe-03-2026"
+    },
+    {
+      "claim": "HF snapshot top-10 open models are commercially licensed: granite-4.0-1b-speech, granite-speech-3.3-8b and Qwen3-ASR-1.7B Apache-2.0; Phi-4-multimodal-instruct MIT; whisper-large-v3 Apache-2.0 (HF card); whisper-large-v3-turbo MIT; ungated",
+      "evidence_url": "https://huggingface.co/api/models/ibm-granite/granite-4.0-1b-speech"
+    },
+    {
+      "claim": "HF OALB PR template asks API providers: 'Can you guarantee to not train on, log, store, retain, or inspect the audio used for the Open ASR Leaderboard evaluations?' and 'contact the maintainers ... to provide an API key' (WS03 S-WS03-005 'API must not retain audio' and 'APIs with vendor keys')",
+      "evidence_url": "https://github.com/huggingface/open_asr_leaderboard/blob/main/.github/PULL_REQUEST_TEMPLATE.md"
+    },
+    {
+      "claim": "HF OALB api/README: 'OpenAI rejects uploads over 25 MB, so its provider sends long recordings in chunks of about 10 minutes, cut at the quietest point'; failed requests are 'saved as an empty transcript'. OpenAI docs confirm 'Files can be up to 25 MB.'",
+      "evidence_url": "https://developers.openai.com/api/docs/guides/speech-to-text"
+    },
+    {
+      "claim": "TED-LIUM v3 was removed from the HF leaderboard on 20 May 2026 'due to license change in original data' (Space init.py changelog)",
+      "evidence_url": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard/raw/main/init.py"
+    },
+    {
+      "claim": "hf-audio/open-asr-leaderboard-results returns HTTP 401 to anonymous API calls, while the Space links commits in it, consistent with a private dataset",
+      "evidence_url": "https://huggingface.co/api/datasets/hf-audio/open-asr-leaderboard-results"
+    },
+    {
+      "claim": "AssemblyAI benchmark page: 'Excluded. Vendors whose terms prohibit competitive benchmarking, unreleased models, and superseded runs of the same model.' Snapshot of runs completed by 2026-11-14.",
+      "evidence_url": "https://www.assemblyai.com/benchmarks"
+    },
+    {
+      "claim": "Coval benchmarks repo is Apache-2.0 (LICENSE file); README says 'Our workers run in us-east-1' and the runner is a 'Cloud Run Job'",
+      "evidence_url": "https://github.com/coval-ai/benchmarks"
+    },
+    {
+      "claim": "Pipecat stt-benchmark is BSD 2-Clause; run.json for 2026-11 says region us-west-2, instance_type c7i.4xlarge, pipecat_version 1.17.0; 'Azure was measured against its eastus region from us-west-2'",
+      "evidence_url": "https://github.com/pipecat-ai/stt-benchmark/blob/main/results/2026-11/run.json"
+    },
+    {
+      "claim": "Picovoice speech-to-text-benchmark repo is Apache-2.0 (S-WS03-012)",
+      "evidence_url": "https://github.com/Picovoice/speech-to-text-benchmark/blob/master/LICENSE"
+    },
+    {
+      "claim": "VoiceCodeBench dataset besimple-ai/voice-code-bench is public and ungated (custom 'voicecodebench-license': non-audio MIT, audio barred only from voice cloning, so evaluation use is fine); pipecat-ai/stt-benchmark-data and its source smart-turn-data-v3.1-train are CC-BY-4.0 and ungated",
+      "evidence_url": "https://huggingface.co/datasets/besimple-ai/voice-code-bench"
+    },
+    {
+      "claim": "HF open_asr_leaderboard evaluation code is Apache-2.0",
+      "evidence_url": "https://github.com/huggingface/open_asr_leaderboard/blob/main/LICENSE"
+    },
+    {
+      "claim": "Google Gemini API: Gemini Transcribe 1 ~$0.0032/min ($0.19/h) and Gemini Transcribe Live 1 ~$0.0064/min ($0.38/h) match WS03/AA $3.20 and $6.40 per 1,000 min (B-WS03-055, B-WS03-586). Gemini 3.5 Transcribe ~$0.005/min and 3.5 Transcribe Live ~$0.009/min match $5.00 and $9.00 (B-WS03-097, B-WS03-964). All are token-billed estimates per Google's footnote.",
+      "evidence_url": "https://ai.google.dev/gemini-api/docs/pricing"
+    },
+    {
+      "claim": "xAI Voice API: 'STT (Batch) $0.10 / hour' and 'STT (Streaming) $0.20 / hour' match WS03/AA Grok Voice Transcribe 2.0 at $1.67 (B-WS03-069) and $3.33 (B-WS03-604) per 1,000 min",
+      "evidence_url": "https://docs.x.ai/docs/models"
+    },
+    {
+      "claim": "Groq: whisper-large-v3 '$0.111' and whisper-large-v3-turbo '$0.04' cost per hour match WS03/AA $1.85 (B-WS03-360) and $0.667 (B-WS03-390) per 1,000 min",
+      "evidence_url": "https://console.groq.com/docs/speech-to-text"
+    },
+    {
+      "claim": "S-WS03-013 note: a community comment on the HF private-data blog says the two data vendors (Appen, DataoceanAI) 'are offering datasets directly to ASR service providers for training'. Correctly attributed by WS03 as a community comment, not an HF statement.",
+      "evidence_url": "https://huggingface.co/blog/open-asr-leaderboard-private-data"
+    },
+    {
+      "claim": "Speechmatics CSV rows (enhanced $12.5, melia-1 $4, standard $7.5, linden-1 streaming $5, enhanced streaming $13.33 per 1,000 min) equal the vendor's no-training-opt-in hourly rates ($0.75, $0.24, $0.45, $0.30, $0.80)",
+      "evidence_url": "https://www.speechmatics.com/pricing"
+    },
+    {
+      "claim": "AssemblyAI EU region priced the same as US ('EU region is the same price as US'), so there is no residency surcharge on the AssemblyAI prices in WS03",
+      "evidence_url": "https://www.assemblyai.com/pricing.md"
+    }
+  ],
+  "unverifiable": [
+    {
+      "claim": "Deepgram list prices: Nova-3 batch $4.30 per 1,000 min (B-WS03-463); Nova-3 and Flux streaming $7.70 (B-WS03-1342, B-WS03-1288)",
+      "tried": "curl and WebFetch to https://deepgram.com/pricing: corporate proxy 'Access Denied' (HTTP 503). https://developers.deepgram.com/docs/models-languages-overview loads but carries no prices.",
+      "status": "unverifiable"
+    },
+    {
+      "claim": "DeepInfra list prices: Nemotron 3.5 Transcribe $2.00 (B-WS03-203), Voxtral Small $3.00 (B-WS03-217), Voxtral Mini $1.00 (B-WS03-253), Whisper Large v3 $0.45 (B-WS03-493) per 1,000 min",
+      "tried": "curl and WebFetch to https://deepinfra.com/pricing and model pages: proxy HTTP 503",
+      "status": "unverifiable"
+    },
+    {
+      "claim": "Zoom Scribe list prices: Scribe V2.1 Pro and V2 Pro batch $5.83 (B-WS03-034, B-WS03-118); V2.1 Pro streaming $6.67 (B-WS03-550); Scribe Live $4.17 (B-WS03-892) per 1,000 min",
+      "tried": "https://developers.zoom.us/docs/api/rest/pricing/ (404); https://developers.zoom.us/docs/zoom-scribe/ (404); Bing HTML discovery returned only generic Zoom pages",
+      "status": "unverifiable"
+    },
+    {
+      "claim": "MAI-Transcribe-2.5 public price ($1.67 per 1,000 min on AA, host id mai-transcribe-2p5-aa-rc)",
+      "tried": "Azure Speech pricing page data-amount (no MAI-2.5 line); Azure Retail Prices API filter on 'Transcribe' (MAI-Transcribe-2 meters only); microsoft.ai blocked by proxy (503). See WS03-COM-03.",
+      "status": "unverifiable"
+    },
+    {
+      "claim": "Whether the Artificial Analysis free API exposes speech-to-text data (a compliant refresh route for S-WS03-008/009/010)",
+      "tried": "https://artificialanalysis.ai/documentation: static HTML and flight data show only the CritPt endpoint; the endpoint list is rendered client-side. The Data Platform Terms PDF was read (see WS03-COM-05).",
+      "status": "unverifiable"
+    },
+    {
+      "claim": "TED-LIUM v3 current licence (NC)",
+      "tried": "https://www.openslr.org/51/ ('Resource not found: 51'); https://huggingface.co/api/datasets/LIUM/tedlium (HTTP 401). See WS03-COM-16.",
+      "status": "unverifiable"
+    },
+    {
+      "claim": "Lifecycle of assemblyai/u3-rt-pro (AA display 'AssemblyAI U3 Realtime Pro', B-WS03-1018)",
+      "tried": "AssemblyAI pricing.md and llms/models.md (identifier not listed); https://www.assemblyai.com/llms/models-previous-generation.md (404)",
+      "status": "unverifiable"
+    }
+  ],
+  "summary": {
+    "claims_checked": 127,
+    "confirmed_count": 86,
+    "non_confirmed_claims_in_findings": 30,
+    "unverifiable_claims_not_in_findings": 11,
+    "accounting": {
+      "vendor_price_claims": {
+        "checked": 54,
+        "confirmed": 41,
+        "in_findings": 13
+      },
+      "aa_table_level_claims_P01_P08": {
+        "checked": 7,
+        "confirmed": 3,
+        "in_findings": 4
+      },
+      "open_model_licence_gating_claims_HF_API": {
+        "checked": 26,
+        "confirmed": 23,
+        "in_findings": 3
+      },
+      "leaderboard_code_dataset_licences": {
+        "checked": 7,
+        "confirmed": 7,
+        "in_findings": 0
+      },
+      "leaderboard_rules_platform_region_claims": {
+        "checked": 12,
+        "confirmed": 11,
+        "in_findings": 1
+      },
+      "lifecycle_claims": {
+        "checked": 3,
+        "confirmed": 0,
+        "in_findings": 3
+      },
+      "aa_data_terms_claim": {
+        "checked": 1,
+        "confirmed": 0,
+        "in_findings": 1
+      },
+      "privacy_training_use_claims": {
+        "checked": 2,
+        "confirmed": 0,
+        "in_findings": 2
+      },
+      "billing_unit_limits_claim": {
+        "checked": 1,
+        "confirmed": 0,
+        "in_findings": 1
+      },
+      "residency_claims": {
+        "checked": 2,
+        "confirmed": 1,
+        "in_findings": 1
+      },
+      "voxtral_setting_label": {
+        "checked": 1,
+        "confirmed": 0,
+        "in_findings": 1
+      },
+      "unverifiable_vendor_prices_deepgram_deepinfra_zoom": {
+        "checked": 11,
+        "confirmed": 0,
+        "unverifiable": 11
+      }
+    },
+    "findings_by_severity": {
+      "important": 3,
+      "minor": 13,
+      "critical": 3
+    }
+  }
+}

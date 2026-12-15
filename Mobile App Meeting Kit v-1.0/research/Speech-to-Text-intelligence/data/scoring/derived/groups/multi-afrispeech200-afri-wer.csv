@@ -1,0 +1,10 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+multi-afrispeech200-afri-wer,intron/sahara-v2,True,11.83,11.83,10.0,10.0,1,B-WS07-111,"read African-accented English, 120 accents",C,B-WS07-111
+multi-afrispeech200-afri-wer,mistralai/voxtral-mini-3b-2507,True,20.17,11.83,5.8651,8.5714,1,B-WS07-112,"read African-accented English, 120 accents",C,B-WS07-112
+multi-afrispeech200-afri-wer,openai/gpt-4o-transcribe,True,24.66,11.83,4.7972,7.1429,1,B-WS07-113,"read African-accented English, 120 accents",C,B-WS07-113
+multi-afrispeech200-afri-wer,openai/whisper-large-v3,True,26.49,11.83,4.4658,5.7143,1,B-WS07-114,"read African-accented English, 120 accents",C,B-WS07-114
+multi-afrispeech200-afri-wer,google/gemini-2.5-flash,True,26.54,11.83,4.4574,4.2857,1,B-WS07-115,"read African-accented English, 120 accents",C,B-WS07-115
+multi-afrispeech200-afri-wer,microsoft/azure-speech-to-text,False,28.41,11.83,4.164,,1,B-WS07-116,"read African-accented English, 120 accents",C,B-WS07-116
+multi-afrispeech200-afri-wer,nvidia/parakeet-tdt-0.6b-v2,True,30.2,11.83,3.9172,2.8571,1,B-WS07-117,"read African-accented English, 120 accents",C,B-WS07-117
+multi-afrispeech200-afri-wer,amazon/transcribe,True,32.77,11.83,3.61,1.4286,1,B-WS07-118,"read African-accented English, 120 accents",C,B-WS07-118
+multi-afrispeech200-afri-wer,google/chirp_3,True,35.03,11.83,3.3771,0.0,1,B-WS07-119,"read African-accented English, 120 accents",C,B-WS07-119

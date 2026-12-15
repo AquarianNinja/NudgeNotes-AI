@@ -1,0 +1,10 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+local-picovoice-stream-word-emission-latency,nvidia/nemotron-3.5-asr-streaming-0.6b,True,450.0,450.0,10.0,10.0,1,B-WS03-1967,streaming engine 'Nemotron 3.5 ASR Streaming',C,B-WS03-1967
+local-picovoice-stream-word-emission-latency,picovoice/cheetah,True,560.0,450.0,8.0357,8.75,1,B-WS03-1975,streaming engine 'Picovoice Cheetah',C,B-WS03-1975
+local-picovoice-stream-word-emission-latency,moonshine-ai/moonshine-streaming-medium,True,640.0,450.0,7.0312,7.5,1,B-WS03-1974,streaming engine 'Moonshine Medium',C,B-WS03-1974
+local-picovoice-stream-word-emission-latency,moonshine-ai/moonshine-streaming-small,True,650.0,450.0,6.9231,6.25,1,B-WS03-1973,streaming engine 'Moonshine Small',C,B-WS03-1973
+local-picovoice-stream-word-emission-latency,moonshine-ai/moonshine-streaming-tiny,True,780.0,450.0,5.7692,5.0,1,B-WS03-1972,streaming engine 'Moonshine Tiny',C,B-WS03-1972
+local-picovoice-stream-word-emission-latency,alphacephei/vosk-model-small-en-us-0.15,True,920.0,450.0,4.8913,3.75,1,B-WS03-1970,streaming engine 'Vosk Small',C,B-WS03-1970
+local-picovoice-stream-word-emission-latency,openai/whisper-base,True,1240.0,450.0,3.629,2.5,1,B-WS03-1969,streaming engine 'Whisper.cpp Streaming Base',C,B-WS03-1969
+local-picovoice-stream-word-emission-latency,openai/whisper-tiny,True,1240.0,450.0,3.629,1.25,1,B-WS03-1968,streaming engine 'Whisper.cpp Streaming Tiny',C,B-WS03-1968
+local-picovoice-stream-word-emission-latency,alphacephei/vosk-model-en-us,True,2000.0,450.0,2.25,0.0,1,B-WS03-1971,streaming engine 'Vosk Large',C,B-WS03-1971

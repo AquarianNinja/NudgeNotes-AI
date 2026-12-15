@@ -1,0 +1,8 @@
+board,model_id,criterion,score,tier,evidence,rationale
+local-realtime,alphacephei/vosk-model-en-us,latency,5.696,C,B-WS03-1971,log2 over 1 group(s): local-picovoice-stream-word-emission-latency=2000 (best 450) s=5.70
+local-realtime,moonshine-ai/moonshine-streaming-medium,latency,8.9837,C,B-WS03-1974,log2 over 1 group(s): local-picovoice-stream-word-emission-latency=640 (best 450) s=8.98
+local-realtime,moonshine-ai/moonshine-streaming-small,latency,8.939,C,B-WS03-1973,log2 over 1 group(s): local-picovoice-stream-word-emission-latency=650 (best 450) s=8.94
+local-realtime,moonshine-ai/moonshine-streaming-tiny,latency,8.4129,C,B-WS03-1972,log2 over 1 group(s): local-picovoice-stream-word-emission-latency=780 (best 450) s=8.41
+local-realtime,nvidia/nemotron-3.5-asr-streaming-0.6b,latency,10.0,C,B-WS03-1967,log2 over 1 group(s): local-picovoice-stream-word-emission-latency=450 (best 450) s=10.00
+local-realtime,openai/whisper-base,latency,7.0753,C,B-WS03-1969,log2 over 1 group(s): local-picovoice-stream-word-emission-latency=1240 (best 450) s=7.08
+local-realtime,openai/whisper-tiny,latency,7.0753,C,B-WS03-1968,log2 over 1 group(s): local-picovoice-stream-word-emission-latency=1240 (best 450) s=7.08

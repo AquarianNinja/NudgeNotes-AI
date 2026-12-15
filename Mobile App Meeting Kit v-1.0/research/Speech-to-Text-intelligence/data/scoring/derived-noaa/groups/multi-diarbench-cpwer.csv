@@ -1,0 +1,6 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+multi-diarbench-cpwer,amazon/transcribe,True,43.7,43.7,10.0,10.0,1,B-WS05-829,collar=0s; overlap scored; same single-channel mix for all; duration-weighted over supported languages; native or romanised script accepted,B,B-WS05-829
+multi-diarbench-cpwer,elevenlabs/scribe,True,58.3,43.7,7.4957,7.5,1,B-WS05-835,collar=0s; overlap scored; same single-channel mix for all; duration-weighted over supported languages; native or romanised script accepted,B,B-WS05-835
+multi-diarbench-cpwer,google/gemini-3-pro,True,58.9,43.7,7.4194,5.0,1,B-WS05-847,collar=0s; overlap scored; same single-channel mix for all; duration-weighted over supported languages; native or romanised script accepted,B,B-WS05-847
+multi-diarbench-cpwer,microsoft/azure-transcribe,True,60.8,43.7,7.1875,2.5,1,B-WS05-838,collar=0s; overlap scored; same single-channel mix for all; duration-weighted over supported languages; native or romanised script accepted,B,B-WS05-838
+multi-diarbench-cpwer,assemblyai/universal-2,True,88.6,43.7,4.9323,0.0,1,B-WS05-841,collar=0s; overlap scored; same single-channel mix for all; duration-weighted over supported languages; native or romanised script accepted,B,B-WS05-841

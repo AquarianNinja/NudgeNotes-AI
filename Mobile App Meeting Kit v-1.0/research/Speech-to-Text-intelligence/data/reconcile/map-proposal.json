@@ -1,0 +1,1476 @@
+{
+  "aliases": [
+    {
+      "orphan_id": "mistral/voxtral-mini-2602",
+      "catalog_id": "mistralai/voxtral-mini-2602",
+      "confidence": "high",
+      "reason": "Same API id voxtral-mini-2602 (AA hostApiId=voxtral-mini-2602, release 2026-02-04); only the vendor slug differs (mistral vs mistralai)."
+    },
+    {
+      "orphan_id": "mistral/voxtral-mini-transcribe-realtime-3",
+      "catalog_id": "mistralai/voxtral-mini-transcribe-realtime-3-0",
+      "confidence": "high",
+      "reason": "Catalog route lists voxtral-mini-transcribe-realtime-3-0 with aliases -3 and -latest; AA rows at 480 ms and 960 ms are delay settings of the same model. Flag: catalog duplicate mistral/voxtral-mini-transcribe-3-0 (WS05 diarization record) also bundles Realtime 3."
+    },
+    {
+      "orphan_id": "mistral/voxtral-small-transcribe-3-0",
+      "catalog_id": "mistralai/voxtral-small-transcribe-3-0",
+      "confidence": "high",
+      "reason": "Identical model id; only the vendor slug differs (mistral vs mistralai)."
+    },
+    {
+      "orphan_id": "mistral/voxtral-mini-transcribe-2",
+      "catalog_id": "mistralai/voxtral-mini-2602",
+      "confidence": "medium",
+      "reason": "Label 'Voxtral Mini Transcribe 2' equals the catalog record name (API id voxtral-mini-2602, the only Transcribe 2 snapshot in the catalog); AssemblyAI run 2026-10/11 does not state the snapshot id."
+    },
+    {
+      "orphan_id": "mistral/voxtral-mini-transcribe-v2",
+      "catalog_id": "mistralai/voxtral-mini-2602",
+      "confidence": "medium",
+      "reason": "Mistral's own Voxtral Realtime report (2026-02) compares against the offline 'Voxtral Mini Transcribe V2', i.e. the batch model released 2026-02-04 as voxtral-mini-2602; the report does not print the API id."
+    },
+    {
+      "orphan_id": "smallestai/pulse",
+      "catalog_id": "smallest/pulse",
+      "confidence": "high",
+      "reason": "Same API model id 'pulse' (AA hostApiId=pulse); vendor slug differs. Smallest docs use 'pulse' for both streaming and pre-recorded; pulse-2 (English streaming, enterprise) is a different id. Coval rows do not show their version."
+    },
+    {
+      "orphan_id": "smallestai/pulse-pro",
+      "catalog_id": "smallest/pulse-pro",
+      "confidence": "high",
+      "reason": "Same API model id 'pulse-pro' (AA hostApiId=pulse-pro); vendor slug differs."
+    },
+    {
+      "orphan_id": "gradium/speech-to-text",
+      "catalog_id": "gradium/default",
+      "confidence": "high",
+      "reason": "AA hostApiId=default; Gradium docs: model_name 'default' is the single STT model on WebSocket and REST (stt-translate is separate). The orphan id is a product label, not a different model."
+    },
+    {
+      "orphan_id": "sarvam/saaras:v4",
+      "catalog_id": "sarvam/saaras-v4",
+      "confidence": "high",
+      "reason": "API id saaras:v4 vs catalog slug saaras-v4 (format variant only); AA streaming rows use the same model id."
+    },
+    {
+      "orphan_id": "elevenlabs/scribe-v2",
+      "catalog_id": "elevenlabs/scribe_v2",
+      "confidence": "high",
+      "reason": "API id scribe_v2 written with a hyphen; Open ASR Leaderboard long-form entry of the batch API."
+    },
+    {
+      "orphan_id": "nyrahealth/crisperwhisper",
+      "catalog_id": "nyralabs/crisperwhisper",
+      "confidence": "high",
+      "reason": "HF API redirects nyrahealth/CrisperWhisper to nyralabs/CrisperWhisper with the same sha (5a513ffabb34) as the catalog record; organisation renamed."
+    },
+    {
+      "orphan_id": "alphacephei/vosk-model-small-en-us",
+      "catalog_id": "alphacephei/vosk-model-small-en-us-0.15",
+      "confidence": "high",
+      "reason": "Picovoice benchmark engine.py pins VOSK_STREAMING_SMALL (EN) to vosk-model-small-en-us-0.15."
+    },
+    {
+      "orphan_id": "usefulsensors/moonshine-streaming-tiny",
+      "catalog_id": "moonshine-ai/moonshine-streaming-tiny",
+      "confidence": "high",
+      "reason": "UsefulSensors org renamed to moonshine-ai (HF redirect, same sha as catalog); Picovoice engine uses moonshine_voice ModelArch.TINY_STREAMING."
+    },
+    {
+      "orphan_id": "usefulsensors/moonshine-streaming-small",
+      "catalog_id": "moonshine-ai/moonshine-streaming-small",
+      "confidence": "high",
+      "reason": "UsefulSensors org renamed to moonshine-ai (HF redirect, same sha as catalog); Picovoice engine uses moonshine_voice ModelArch.SMALL_STREAMING."
+    },
+    {
+      "orphan_id": "usefulsensors/moonshine-streaming-medium",
+      "catalog_id": "moonshine-ai/moonshine-streaming-medium",
+      "confidence": "high",
+      "reason": "UsefulSensors org renamed to moonshine-ai (HF redirect, same sha as catalog); Picovoice engine uses moonshine_voice ModelArch.MEDIUM_STREAMING."
+    },
+    {
+      "orphan_id": "facebook/omniasr_llm_7b_v2",
+      "catalog_id": "hf-audio/omniasr-llm-7b-v2",
+      "confidence": "high",
+      "reason": "Catalog repo README: 'Transformers-compatible conversion of omniASR_LLM_7B_v2' (the fairseq2 card name used by the leaderboard row). facebook/omniASR_LLM_7B_v2 itself is not an HF repo."
+    },
+    {
+      "orphan_id": "microsoft/vibevoice-asr-hf",
+      "catalog_id": "microsoft/vibevoice-asr",
+      "confidence": "medium",
+      "reason": "README heading 'VibeVoice-ASR (Transformers-compatible version)': format port of the same model; source revision of the port not stated."
+    },
+    {
+      "orphan_id": "hf-audio/moss-transcribe-diarize-hf",
+      "catalog_id": "openmoss-team/moss-transcribe-diarize",
+      "confidence": "medium",
+      "reason": "README is identical to OpenMOSS-Team/MOSS-Transcribe-Diarize apart from a badge; Transformers port of the same 0.9B model (port revision not stated)."
+    },
+    {
+      "orphan_id": "fluidinference/parakeet-ultra-coreml",
+      "catalog_id": "moondream/parakeet-ultra",
+      "confidence": "medium",
+      "reason": "HF base_model of the CoreML repo is moondream/parakeet-ultra (FluidAudio docs name the same upstream); format conversion, conversion precision not checked."
+    },
+    {
+      "orphan_id": "google/gemini-3.5-transcribe-live",
+      "catalog_id": "google/gemini-3.5-transcribe",
+      "confidence": "medium",
+      "reason": "Google's Gemini 3.5 Transcribe model page lists both ids under one model ('Versions'; features 'across its two endpoints'); catalog record already bundles the Live variant."
+    },
+    {
+      "orphan_id": "stepfun/stepaudio-2.5-asr-stream",
+      "catalog_id": "stepfun/stepaudio-2.5-asr",
+      "confidence": "medium",
+      "reason": "StepFun docs: 'StepAudio 2.5 ASR offers two access methods' with model ids stepaudio-2.5-asr and stepaudio-2.5-asr-stream, i.e. one model, two endpoints."
+    },
+    {
+      "orphan_id": "rev/machine",
+      "catalog_id": "rev/reverb",
+      "confidence": "medium",
+      "reason": "Catalog record is Rev.ai transcriber=machine (Reverb ASR, default). 18 of 32 rows are AA streaming rows; Rev's streaming docs (machine, machine_v2) do not state the model, so the streaming identity is assumed."
+    },
+    {
+      "orphan_id": "speechmatics/enhanced-realtime",
+      "catalog_id": "speechmatics/enhanced",
+      "confidence": "medium",
+      "reason": "Speechmatics real-time API uses the same 'enhanced' model/operating point as batch; no separate streaming model id. Rolling SaaS record; AssemblyAI run 2026-10."
+    },
+    {
+      "orphan_id": "speechmatics/standard-realtime",
+      "catalog_id": "speechmatics/standard",
+      "confidence": "medium",
+      "reason": "Speechmatics real-time API uses the same 'standard' model/operating point as batch; no separate streaming model id. Rolling SaaS record; AssemblyAI run 2026-10."
+    },
+    {
+      "orphan_id": "aws/transcribe-streaming",
+      "catalog_id": "amazon/transcribe",
+      "confidence": "medium",
+      "reason": "Streaming is an API mode of the same service (catalog record covers batch, streaming, sync); no separate model id. Flag: catalog duplicate aws/transcribe (WS05) is the same service, and the WS05 audit (WS05-ID-011) pointed these rows there; merge the two records."
+    },
+    {
+      "orphan_id": "azure/realtime-stt",
+      "catalog_id": "microsoft/azure-transcribe",
+      "confidence": "medium",
+      "reason": "Azure real-time recognition uses the standard base models (no separate streaming model id); AssemblyAI run 2026-10. Flag: catalog duplicate azure/speech-to-text (WS05) is the same service; merge the two records."
+    },
+    {
+      "orphan_id": "microsoft/azure-speech-realtime",
+      "catalog_id": "microsoft/azure-transcribe",
+      "confidence": "medium",
+      "reason": "AA hostApiId azure.cognitiveservices.speech (Real time, SDK 1.31.0) plus Pipecat, default model; SDK 1.31 predates the streaming model selection added in SDK 1.52. Rolling standard model."
+    },
+    {
+      "orphan_id": "microsoft/azure-batch-transcription",
+      "catalog_id": "microsoft/azure-transcribe",
+      "confidence": "medium",
+      "reason": "AssemblyAI ran Azure batch transcription with default settings (Aug-Nov 2026), i.e. the standard base model; rolling service record covers batch."
+    },
+    {
+      "orphan_id": "microsoft/azure-speech",
+      "catalog_id": "microsoft/azure-transcribe",
+      "confidence": "low",
+      "reason": "Picovoice engine calls the Azure SDK with the default model; run date not stated, so which base-model generation was measured is unknown."
+    },
+    {
+      "orphan_id": "microsoft/azure-speech-11-2026",
+      "catalog_id": "microsoft/azure-llm-speech",
+      "confidence": "medium",
+      "reason": "Inferred: catalog record version is 'Azure LLM Speech 11-2026' and Azure docs say 'The current release is Azure LLM Speech 11-2026'; standard models carry no dated labels; AA price $6/1000 min matches the fast transcription / LLM Speech meter. AA model page returned 404, so AA's own description is unverifiable."
+    },
+    {
+      "orphan_id": "openai/whisper-(api,-2023)",
+      "catalog_id": "openai/whisper-large-v2",
+      "confidence": "medium",
+      "reason": "Koenecke et al. used the OpenAI API in 2023, whose only Whisper model was whisper-1; the catalog record covers route whisper-1 ('powered by our open source Whisper V2 model'). Paper does not print the model id."
+    }
+  ],
+  "unmatched": [
+    {
+      "orphan_id": "spacexai/grok-stt",
+      "klass": "cloud-api",
+      "vendor": "xAI",
+      "suggested_name": "xAI Grok STT (model version not stated)",
+      "note": "AssemblyAI (Aug-Nov 2026) and Coval label 'grok-stt' (host slug spacexai). xAI documents one STT model, grok-voice-transcribe-2.0 (REST /v1/stt and WSS); whether grok-stt ran that model is not verified, so not merged. No xAI record in catalog."
+    },
+    {
+      "orphan_id": "xai/grok-stt",
+      "klass": "cloud-api",
+      "vendor": "xAI",
+      "suggested_name": "xAI Grok STT (model version not stated)",
+      "note": "Same label as spacexai/grok-stt (AssemblyAI vendor-run, 2026-10/11); consolidate the two ids. Relation to grok-voice-transcribe-2.0 unverified."
+    },
+    {
+      "orphan_id": "spacexai/grok-voice-transcribe-2.0",
+      "klass": "cloud-api",
+      "vendor": "xAI",
+      "suggested_name": "xAI Grok Voice Transcribe 2.0",
+      "note": "Suggested id xai/grok-voice-transcribe-2.0. WS01A identity audit verified it on docs.grok.com/developers HTML pages: one id for REST batch ($0.10/h) and WSS streaming ($0.20/h). The .md doc pages are blocked by the corporate filter here (not retried)."
+    },
+    {
+      "orphan_id": "google/gemini-2.5-pro",
+      "klass": "cloud-api",
+      "vendor": "Google",
+      "suggested_name": "Gemini 2.5 Pro",
+      "note": "General-purpose LLM used for transcription. Google deprecations page lists shutdown 2026-12-01 (WS07 audit)."
+    },
+    {
+      "orphan_id": "google/gemini-3-pro",
+      "klass": "cloud-api",
+      "vendor": "Google",
+      "suggested_name": "Gemini 3 Pro (Preview)",
+      "note": "Google's deprecations page lists no 'gemini-3-pro', only gemini-3-pro-preview (shutdown 2026-03-09, replacement gemini-3.1-pro-preview) per WS07 audit. General LLM."
+    },
+    {
+      "orphan_id": "google/gemini-3.1-pro-preview",
+      "klass": "cloud-api",
+      "vendor": "Google",
+      "suggested_name": "Gemini 3.1 Pro Preview",
+      "note": "AA entries at High and Low reasoning settings; general LLM."
+    },
+    {
+      "orphan_id": "google/gemini-2.5-flash",
+      "klass": "cloud-api",
+      "vendor": "Google",
+      "suggested_name": "Gemini 2.5 Flash",
+      "note": "General LLM; shutdown 2026-12-01 per Google deprecations page (WS07 audit)."
+    },
+    {
+      "orphan_id": "google/gemini-2.5-flash-lite",
+      "klass": "cloud-api",
+      "vendor": "Google",
+      "suggested_name": "Gemini 2.5 Flash-Lite",
+      "note": "General LLM (AA entry)."
+    },
+    {
+      "orphan_id": "google/gemini-3-flash-preview",
+      "klass": "cloud-api",
+      "vendor": "Google",
+      "suggested_name": "Gemini 3 Flash Preview",
+      "note": "AA 'Gemini 3 Flash (High)'; general LLM."
+    },
+    {
+      "orphan_id": "google/gemini-3.1-flash-lite",
+      "klass": "cloud-api",
+      "vendor": "Google",
+      "suggested_name": "Gemini 3.1 Flash-Lite Preview",
+      "note": "AA 'Gemini 3.1 Flash-Lite Preview (Minimal)'; general LLM."
+    },
+    {
+      "orphan_id": "google/gemini-2.0-flash",
+      "klass": "cloud-api",
+      "vendor": "Google",
+      "suggested_name": "Gemini 2.0 Flash",
+      "note": "Deprecated; Google deprecations page gives shutdown date 2026-06-01, replacement gemini-3.6-flash (WS06 audit); historical evidence only."
+    },
+    {
+      "orphan_id": "google/gemini-3.6",
+      "klass": "cloud-api",
+      "vendor": "Google",
+      "suggested_name": "Gemini 3.6 (variant not stated)",
+      "note": "AfriSwitch paper names only 'Gemini 3.6'. Google lists gemini-3.6-flash (released 2026-07-21) as the only 3.6 model (WS07 audit), but the paper does not state the variant."
+    },
+    {
+      "orphan_id": "google/chirp",
+      "klass": "cloud-api",
+      "vendor": "Google",
+      "suggested_name": "Chirp (Cloud Speech-to-Text V2, first generation)",
+      "note": "AA hostApiId=chirp (release 2023-05-01); different generation from catalog google/chirp_2 and google/chirp_3."
+    },
+    {
+      "orphan_id": "google/latest-long",
+      "klass": "cloud-api",
+      "vendor": "Google",
+      "suggested_name": "Cloud Speech-to-Text latest_long",
+      "note": "Pipecat benchmark (2026-11); legacy latest_long recognition model."
+    },
+    {
+      "orphan_id": "google/speech-to-text",
+      "klass": "cloud-api",
+      "vendor": "Google",
+      "suggested_name": "Cloud Speech-to-Text V1 (default model)",
+      "note": "Picovoice engine calls V1 with model=None (service default); run date not stated."
+    },
+    {
+      "orphan_id": "google/speech-to-text-enhanced",
+      "klass": "cloud-api",
+      "vendor": "Google",
+      "suggested_name": "Cloud Speech-to-Text V1 enhanced 'video' model",
+      "note": "Picovoice engine uses model='video' (enhanced); run date unknown."
+    },
+    {
+      "orphan_id": "google/speech-to-text-legacy",
+      "klass": "cloud-api",
+      "vendor": "Google",
+      "suggested_name": "Cloud Speech-to-Text en-IN model (2023, pre-Chirp)",
+      "note": "Svarah paper (AI4Bharat, 2023-05); exact model not stated."
+    },
+    {
+      "orphan_id": "deepgram/nova-2",
+      "klass": "cloud-api",
+      "vendor": "Deepgram",
+      "suggested_name": "Nova-2",
+      "note": "AA hostApiId=deepgram/nova-2 (release 2023-09-19), WildASR and Coval rows; previous generation, not catalog deepgram/nova-3."
+    },
+    {
+      "orphan_id": "deepgram/nova-3-multi",
+      "klass": "cloud-api",
+      "vendor": "Deepgram",
+      "suggested_name": "Nova-3 Multilingual (language=multi)",
+      "note": "AssemblyAI streaming run (2026-10). Deepgram lists for nova-3 a multilingual code-switching option plus monolingual models; multilingual vs English is treated as a different variant (not aliased per brief). Flag: catalog deepgram/nova-3 carries a Together route 'deepgram/nova-3-en; deepgram/nova-3-multi', mixing the two."
+    },
+    {
+      "orphan_id": "deepgram/flux-general-multi",
+      "klass": "cloud-api",
+      "vendor": "Deepgram",
+      "suggested_name": "Flux General Multilingual",
+      "note": "Coval rows. Deepgram models overview lists flux-general-multi (10 languages) separately from flux-general-en (catalog)."
+    },
+    {
+      "orphan_id": "elevenlabs/scribe_v1",
+      "klass": "cloud-api",
+      "vendor": "ElevenLabs",
+      "suggested_name": "Scribe v1",
+      "note": "WildASR paper Table 14 'Scribe V1' (2026-03); earlier version than catalog scribe_v2 / scribe_v3."
+    },
+    {
+      "orphan_id": "elevenlabs/scribe",
+      "klass": "cloud-api",
+      "vendor": "ElevenLabs",
+      "suggested_name": "ElevenLabs Scribe (version not stated)",
+      "note": "Family label (MOSI.AI 2026-07, Indic DiarBench, AfriSwitch 2026-08); not aliased to any version."
+    },
+    {
+      "orphan_id": "zoom/zoom-scribe-en-pro-v2.1",
+      "klass": "cloud-api",
+      "vendor": "Zoom",
+      "suggested_name": "Zoom Scribe V2.1 Pro (English)",
+      "note": "AA hostApiId=zoom-scribe-en-pro-v2.1 (batch and Live entries) and Coval. No Zoom record in catalog. Zoom documents ids zoom-scribe-en, zoom-scribe-en-pro, zoom-scribe-multilingual, zoom-scribe-<lang>, whisper (WS01A audit)."
+    },
+    {
+      "orphan_id": "zoom/zoom-scribe-en-pro",
+      "klass": "cloud-api",
+      "vendor": "Zoom",
+      "suggested_name": "Zoom Scribe Pro (English)",
+      "note": "AA hostApiId=zoom-scribe-en-pro (AA display 'Zoom Scribe V2 Pro') and Pipecat (2026-11); unversioned id, may not equal v2.1."
+    },
+    {
+      "orphan_id": "zoom/scribe-live",
+      "klass": "cloud-api",
+      "vendor": "Zoom",
+      "suggested_name": "Zoom Scribe Live (streaming)",
+      "note": "AA hostApiId=scribe-live; Live is Zoom Scribe's WebSocket mode; underlying model id not stated."
+    },
+    {
+      "orphan_id": "zoom/scribe",
+      "klass": "cloud-api",
+      "vendor": "Zoom",
+      "suggested_name": "Zoom Scribe (Coval streaming id)",
+      "note": "Coval id 'scribe' (streaming); version not shown."
+    },
+    {
+      "orphan_id": "zoom/zoom-scribe-en",
+      "klass": "cloud-api",
+      "vendor": "Zoom",
+      "suggested_name": "Zoom Scribe (English)",
+      "note": "Pipecat benchmark 2026-11; documented id zoom-scribe-en."
+    },
+    {
+      "orphan_id": "zoom/zoom-scribe-multilingual",
+      "klass": "cloud-api",
+      "vendor": "Zoom",
+      "suggested_name": "Zoom Scribe Multilingual",
+      "note": "Pipecat benchmark 2026-11; documented id zoom-scribe-multilingual."
+    },
+    {
+      "orphan_id": "zoom/scribe_v1",
+      "klass": "cloud-api",
+      "vendor": "Zoom",
+      "suggested_name": "Zoom Scribe v1",
+      "note": "HF Open ASR Leaderboard snapshot 2026-03-27 (superseded dataset mix)."
+    },
+    {
+      "orphan_id": "meta/muse-voice-transcribe-1.0",
+      "klass": "cloud-api",
+      "vendor": "Meta",
+      "suggested_name": "Meta Muse Voice Transcribe 1.0",
+      "note": "Suggested id meta/muse-voice-transcribe-1.0. Documented at dev.meta.ai as one model on realtime WSS and REST endpoints, $0.18/h (WS01A audit)."
+    },
+    {
+      "orphan_id": "meta/muse-voice-transcribe",
+      "klass": "cloud-api",
+      "vendor": "Meta",
+      "suggested_name": "Meta Muse Voice Transcribe (version not stated)",
+      "note": "AssemblyAI run (2026-09/10). muse-voice-transcribe-1.0 is the only documented id, so probably the same model; merge once a record exists."
+    },
+    {
+      "orphan_id": "reson8/rumble-2-realtime",
+      "klass": "cloud-api",
+      "vendor": "Reson8",
+      "suggested_name": "Reson8 Rumble-2 Realtime",
+      "note": "AA and Coval hosted streaming API; not the open-weight catalog record reson8/rumble-2-flash (0.6B Qwen3-ASR fine-tune)."
+    },
+    {
+      "orphan_id": "reson8/resonant-1-realtime",
+      "klass": "cloud-api",
+      "vendor": "Reson8",
+      "suggested_name": "Reson8 Resonant-1 Realtime",
+      "note": "AA and Coval hosted streaming API."
+    },
+    {
+      "orphan_id": "reson8/resonant-1",
+      "klass": "cloud-api",
+      "vendor": "Reson8",
+      "suggested_name": "Reson8 Resonant-1",
+      "note": "AA batch entry (hostApiId=resonant-1)."
+    },
+    {
+      "orphan_id": "reson8/rumble-2",
+      "klass": "cloud-api",
+      "vendor": "Reson8",
+      "suggested_name": "Reson8 Rumble-2",
+      "note": "AA hostApiId=rumble-2 (release 2026-11-10), hosted batch API; relation to open reson8/rumble-2-flash not documented."
+    },
+    {
+      "orphan_id": "reson8/reson8",
+      "klass": "cloud-api",
+      "vendor": "Reson8",
+      "suggested_name": "Reson8 (model not stated)",
+      "note": "AssemblyAI realtime diarization run (2026-10), label 'Reson8 (caps at 4 speakers)'; model not named."
+    },
+    {
+      "orphan_id": "inworld/inworld-stt-1",
+      "klass": "cloud-api",
+      "vendor": "Inworld AI",
+      "suggested_name": "Inworld STT 1",
+      "note": "AA hostApiId=inworld/inworld-stt-1 (streaming and batch)."
+    },
+    {
+      "orphan_id": "inworld/inworld-stt-1.5",
+      "klass": "cloud-api",
+      "vendor": "Inworld AI",
+      "suggested_name": "Inworld STT 1.5",
+      "note": "Coval rows; newer version than inworld-stt-1."
+    },
+    {
+      "orphan_id": "soniox/stt-rt-v4",
+      "klass": "cloud-api",
+      "vendor": "Soniox",
+      "suggested_name": "Soniox stt-rt-v4",
+      "note": "AA and Pipecat. Soniox states v4 ids now alias to v5 (WS01A audit), so recent rows under this id may measure stt-rt-v5. Catalog has stt-rt-v6 only."
+    },
+    {
+      "orphan_id": "soniox/stt-rt-v5",
+      "klass": "cloud-api",
+      "vendor": "Soniox",
+      "suggested_name": "Soniox stt-rt-v5",
+      "note": "AA hostApiId=stt-rt-v5 (release 2026-06-16); deprecated, removal 2026-12-15 (WS01A audit). Flag: catalog soniox/stt-async-v5 (WS05) claims 'async + real-time' with an unverified real-time identifier; Soniox gives real-time its own id, so not aliased."
+    },
+    {
+      "orphan_id": "soniox/realtime",
+      "klass": "cloud-api",
+      "vendor": "Soniox",
+      "suggested_name": "Soniox real-time (version not stated)",
+      "note": "AssemblyAI streaming diarization run (2026-10); version not stated (stt-rt-v5 or stt-rt-v6)."
+    },
+    {
+      "orphan_id": "assemblyai/assemblyai-stt-3-7-realtime-agent",
+      "klass": "cloud-api",
+      "vendor": "AssemblyAI",
+      "suggested_name": "AssemblyAI-STT-3.7-Realtime-Agent",
+      "note": "Separate GA model id; AssemblyAI's model-selection table lists it apart from -Realtime with different use cases and never says they are one model. Flag: catalog assemblyai/assemblyai-stt-3-7-realtime bundles this variant; split or confirm."
+    },
+    {
+      "orphan_id": "assemblyai/u3-rt-pro",
+      "klass": "cloud-api",
+      "vendor": "AssemblyAI",
+      "suggested_name": "Universal-3 Pro Realtime (u3-rt-pro)",
+      "note": "AA hostApiId=u3-rt-pro. AssemblyAI model reference marks u3-rt-pro retired and routed to Universal-3.6 Pro Realtime, so recent rows may measure universal-3-6-pro. Different version; not aliased."
+    },
+    {
+      "orphan_id": "assemblyai/universal-streaming-english",
+      "klass": "cloud-api",
+      "vendor": "AssemblyAI",
+      "suggested_name": "Universal-Streaming English",
+      "note": "Deprecated 2026-11-17, retires 2027-02-01, replacement AssemblyAI-STT-3.7-Realtime (AssemblyAI model reference)."
+    },
+    {
+      "orphan_id": "assemblyai/universal-streaming",
+      "klass": "cloud-api",
+      "vendor": "AssemblyAI",
+      "suggested_name": "Universal-Streaming (variant not stated)",
+      "note": "Coval id; English vs Multilingual not shown; both deprecated (retire 2027-02-01)."
+    },
+    {
+      "orphan_id": "assemblyai/universal-3-pro",
+      "klass": "cloud-api",
+      "vendor": "AssemblyAI",
+      "suggested_name": "Universal-3 Pro (pre-recorded)",
+      "note": "Deprecated 2026-11-17, routes to AssemblyAI-STT-3.7 after retirement; earlier version than catalog universal-3-5-pro."
+    },
+    {
+      "orphan_id": "assemblyai/unnamed-2024-system",
+      "klass": "cloud-api",
+      "vendor": "AssemblyAI",
+      "suggested_name": "AssemblyAI 2024 system (unnamed; possibly Universal-1)",
+      "note": "Vendor abstract (2024) does not name the system; Universal-1 attribution not verified."
+    },
+    {
+      "orphan_id": "alibaba/qwen3-asr-flash-realtime",
+      "klass": "cloud-api",
+      "vendor": "Alibaba Cloud (Qwen)",
+      "suggested_name": "Qwen3-ASR-Flash-Realtime",
+      "note": "Separately named real-time product (own id and docs page), no same-model statement. Flag: catalog alibaba/qwen3-asr-flash carries route qwen3-asr-flash-realtime."
+    },
+    {
+      "orphan_id": "alibaba/fun-asr-realtime-2026-02-28",
+      "klass": "cloud-api",
+      "vendor": "Alibaba Cloud (Tongyi Fun)",
+      "suggested_name": "Fun-ASR Realtime (snapshot 2026-02-28)",
+      "note": "AA 'Fun-Realtime-ASR-preview'; dated snapshot of the realtime API (Beijing region). Flag: catalog alibaba/fun-asr bundles file, flash and realtime routes; snapshot not aliased."
+    },
+    {
+      "orphan_id": "alibaba/qwen3.5-omni-flash",
+      "klass": "cloud-api",
+      "vendor": "Alibaba Cloud (Qwen)",
+      "suggested_name": "Qwen3.5-Omni-Flash",
+      "note": "AA hostApiId=qwen3.5-omni-flash (release 2026-03-30); general omni LLM API."
+    },
+    {
+      "orphan_id": "microsoft/mai-transcribe-2-streaming",
+      "klass": "cloud-api",
+      "vendor": "Microsoft (Microsoft AI)",
+      "suggested_name": "MAI-Transcribe-2-Streaming",
+      "note": "Preview from 2026-08-06, retired 2026-12-04 (Azure retirement schedule, WS01A audit); not catalog mai-transcribe-2."
+    },
+    {
+      "orphan_id": "microsoft/mai-transcribe-1.5",
+      "klass": "cloud-api",
+      "vendor": "Microsoft (Microsoft AI)",
+      "suggested_name": "MAI-Transcribe-1.5",
+      "note": "Replacement for MAI-Transcribe-1 (retired 2026-09-15); a real model name, not a typo (WS01A audit)."
+    },
+    {
+      "orphan_id": "alebex/alebex-stt-realtime",
+      "klass": "cloud-api",
+      "vendor": "Alebex",
+      "suggested_name": "Alebex STT Realtime",
+      "note": "AA streaming entry only; vendor docs not checked."
+    },
+    {
+      "orphan_id": "lokutor/conv-2.0",
+      "klass": "cloud-api",
+      "vendor": "Lokutor",
+      "suggested_name": "Lokutor Conv 2.0",
+      "note": "AA streaming entry ('Conv 2.0 Streaming'); vendor docs not checked."
+    },
+    {
+      "orphan_id": "modulate/velma-2-stt-streaming-english-v2",
+      "klass": "cloud-api",
+      "vendor": "Modulate",
+      "suggested_name": "Velma-2 STT Streaming English v2",
+      "note": "AA streaming entry; vendor docs not checked."
+    },
+    {
+      "orphan_id": "modulate/velma-2-stt-batch-english-vfast",
+      "klass": "cloud-api",
+      "vendor": "Modulate",
+      "suggested_name": "Velma-2 STT Batch English VFast",
+      "note": "AA batch entry; separate id from the streaming model."
+    },
+    {
+      "orphan_id": "sprag/rhythm",
+      "klass": "cloud-api",
+      "vendor": "Sprag",
+      "suggested_name": "Sprag Rhythm",
+      "note": "AA streaming entry ('Rhythm Realtime'); vendor docs not checked."
+    },
+    {
+      "orphan_id": "yoob/yoob-asr-turbo-v1",
+      "klass": "cloud-api",
+      "vendor": "Yoob",
+      "suggested_name": "Yoob ASR Turbo v1",
+      "note": "AA streaming entry; vendor docs not checked."
+    },
+    {
+      "orphan_id": "aircaps/aircaps-live-1",
+      "klass": "cloud-api",
+      "vendor": "AirCaps",
+      "suggested_name": "AirCaps Live 1",
+      "note": "Coval rows only; vendor docs not checked."
+    },
+    {
+      "orphan_id": "guava/daytona-stt",
+      "klass": "cloud-api",
+      "vendor": "Guava",
+      "suggested_name": "Guava Daytona STT",
+      "note": "Coval rows only; vendor docs not checked."
+    },
+    {
+      "orphan_id": "polyai/dialog-owl-1.0",
+      "klass": "cloud-api",
+      "vendor": "PolyAI",
+      "suggested_name": "PolyAI Dialog Owl 1.0",
+      "note": "Coval rows only; vendor docs not checked."
+    },
+    {
+      "orphan_id": "saidwire/saidwire-en-2026-10-30",
+      "klass": "cloud-api",
+      "vendor": "SaidWire",
+      "suggested_name": "SaidWire EN (2026-10-30)",
+      "note": "Coval rows; dated snapshot id."
+    },
+    {
+      "orphan_id": "rime/stt",
+      "klass": "cloud-api",
+      "vendor": "Rime",
+      "suggested_name": "Rime STT",
+      "note": "Pipecat benchmark (2026-11); model id not stated."
+    },
+    {
+      "orphan_id": "krisp/krisp-realtime-stt-agents-v1",
+      "klass": "cloud-api",
+      "vendor": "Krisp",
+      "suggested_name": "Krisp Realtime STT for Agents v1",
+      "note": "Coval rows. Catalog krisp/voice-sdk is a composite SDK record (category preprocessing), not this STT model. Cloud vs on-device SDK deployment not verified."
+    },
+    {
+      "orphan_id": "krisp/krisp-realtime-stt-humans-v1",
+      "klass": "cloud-api",
+      "vendor": "Krisp",
+      "suggested_name": "Krisp Realtime STT for Humans v1",
+      "note": "Coval rows. Not catalog krisp/voice-sdk (composite preprocessing SDK). Cloud vs on-device SDK deployment not verified."
+    },
+    {
+      "orphan_id": "nari/qwen3-asr-fast",
+      "klass": "cloud-api",
+      "vendor": "Nari Labs",
+      "suggested_name": "Nari Labs Qwen3-ASR Fast (hosted)",
+      "note": "Coval rows (workstream note): hosted Qwen3-ASR variant by Nari Labs; size and revision not stated, so not aliased to qwen/qwen3-asr-0.6b or -1.7b."
+    },
+    {
+      "orphan_id": "bytedance/doubao-asr",
+      "klass": "cloud-api",
+      "vendor": "ByteDance (Volcano Engine)",
+      "suggested_name": "Doubao ASR (version mixed)",
+      "note": "8 rows: 7 'Doubao-ASR' from the Qwen team (2026-01; for one, a later table names Doubao-ASR-1.0) and 1 'Doubao ASR 2.0' (probably the StepFun row). Only the 2.0 row could be re-keyed to catalog bytedance/seed-asr-2.0."
+    },
+    {
+      "orphan_id": "bytedance/doubao",
+      "klass": "cloud-api",
+      "vendor": "ByteDance (Volcano Engine)",
+      "suggested_name": "Doubao (API model not stated)",
+      "note": "MOSI.AI comparison (2026-07); version not stated."
+    },
+    {
+      "orphan_id": "sarvam/saaras",
+      "klass": "cloud-api",
+      "vendor": "Sarvam AI",
+      "suggested_name": "Sarvam Saaras (version not stated)",
+      "note": "Family label; papers do not state the version (current default is saaras:v4), so not aliased."
+    },
+    {
+      "orphan_id": "sarvam/saaras-v3",
+      "klass": "cloud-api",
+      "vendor": "Sarvam AI",
+      "suggested_name": "Sarvam Saaras v3",
+      "note": "Legacy version; not catalog sarvam/saaras-v4."
+    },
+    {
+      "orphan_id": "ibm/watson-speech-to-text",
+      "klass": "cloud-api",
+      "vendor": "IBM",
+      "suggested_name": "IBM Watson Speech to Text (default model)",
+      "note": "Picovoice engine sets no model parameter (service default); run date not stated, so not aliased to ibm/watson-stt-lsm."
+    },
+    {
+      "orphan_id": "amazon/nova-2-pro",
+      "klass": "cloud-api",
+      "vendor": "Amazon",
+      "suggested_name": "Amazon Nova 2 Pro (preview)",
+      "note": "AA hostApiId us.amazon.nova-2-pro-preview-20251202-v1:0 (Bedrock); general multimodal LLM, not Amazon Transcribe."
+    },
+    {
+      "orphan_id": "intron/sahara-v2",
+      "klass": "cloud-api",
+      "vendor": "Intron Health",
+      "suggested_name": "Intron Sahara V2",
+      "note": "Developer's own model (conflict of interest); API id not verified."
+    },
+    {
+      "orphan_id": "intron/sahara-v2.5",
+      "klass": "cloud-api",
+      "vendor": "Intron Health",
+      "suggested_name": "Intron Sahara V2.5",
+      "note": "AfriSwitch (2026-08), developer's own model; API id not verified."
+    },
+    {
+      "orphan_id": "pyannoteai/hosted-api",
+      "klass": "cloud-api",
+      "vendor": "pyannoteAI",
+      "suggested_name": "pyannoteAI hosted API (early 2025; probably Precision-1)",
+      "note": "Values copied from pyannote README (commit 93ad8b9, early 2025); model generation not stated. Catalog has precision-2, precision-3 and live-1 only."
+    },
+    {
+      "orphan_id": "mistralai/unspecified-voxtral",
+      "klass": "cloud-api",
+      "vendor": "Mistral AI",
+      "suggested_name": "Mistral Voxtral (version not stated)",
+      "note": "Gladia comparison labels 'Mistral STT' / 'Mistral Voxtral' with no version or route."
+    },
+    {
+      "orphan_id": "speechmatics/unspecified",
+      "klass": "cloud-api",
+      "vendor": "Speechmatics",
+      "suggested_name": "Speechmatics (model and tier not stated)",
+      "note": "Gladia comparison; operating point not stated."
+    },
+    {
+      "orphan_id": "rev/fusion",
+      "klass": "cloud-api",
+      "vendor": "Rev",
+      "suggested_name": "Rev 'fusion' (as labelled on the Open ASR Leaderboard)",
+      "note": "Open ASR Leaderboard snapshot 2026-03-27; different label from 'machine' (Reverb); model identity not verified."
+    },
+    {
+      "orphan_id": "openmoss/moss-transcribe-diarize-pro",
+      "klass": "cloud-api",
+      "vendor": "MOSI (OpenMOSS)",
+      "suggested_name": "MOSS Transcribe Diarize Pro",
+      "note": "Not released as weights; the official MOSS-Transcribe-Diarize model card links the Pro version to the MOSI platform playground (platform.mosi.cn). API id unverified. Different model from open-weight openmoss-team/moss-transcribe-diarize."
+    },
+    {
+      "orphan_id": "openai/whisper-base",
+      "klass": "open-weight",
+      "vendor": "OpenAI",
+      "suggested_name": "Whisper base",
+      "note": "HF openai/whisper-base (multilingual); no catalog record for this size."
+    },
+    {
+      "orphan_id": "openai/whisper-tiny",
+      "klass": "open-weight",
+      "vendor": "OpenAI",
+      "suggested_name": "Whisper tiny",
+      "note": "Multilingual tiny; not catalog openai/whisper-tiny.en."
+    },
+    {
+      "orphan_id": "openai/whisper-medium",
+      "klass": "open-weight",
+      "vendor": "OpenAI",
+      "suggested_name": "Whisper medium",
+      "note": "HF openai/whisper-medium."
+    },
+    {
+      "orphan_id": "openai/whisper-large",
+      "klass": "open-weight",
+      "vendor": "OpenAI",
+      "suggested_name": "Whisper large (v1)",
+      "note": "HF openai/whisper-large is the original large (v1) checkpoint; 4 paper rows say only 'Whisper large 1.5B' (v1/v2/v3 not stated), so the id mixes revisions. Not aliased to large-v2/v3."
+    },
+    {
+      "orphan_id": "openai/whisper-base.en",
+      "klass": "open-weight",
+      "vendor": "OpenAI",
+      "suggested_name": "Whisper base.en",
+      "note": "English-only base."
+    },
+    {
+      "orphan_id": "openai/whisper-small.en",
+      "klass": "open-weight",
+      "vendor": "OpenAI",
+      "suggested_name": "Whisper small.en",
+      "note": "English-only; not catalog openai/whisper-small (multilingual)."
+    },
+    {
+      "orphan_id": "openai/whisper-medium.en",
+      "klass": "open-weight",
+      "vendor": "OpenAI",
+      "suggested_name": "Whisper medium.en",
+      "note": "English-only medium."
+    },
+    {
+      "orphan_id": "openai/whisper-(variant-per-paper)",
+      "klass": "open-weight",
+      "vendor": "OpenAI",
+      "suggested_name": "Whisper (size not stated)",
+      "note": "Family label from papers (Huo et al., CAFE); not aliased to any size."
+    },
+    {
+      "orphan_id": "nvidia/parakeet-ctc-0.6b",
+      "klass": "open-weight",
+      "vendor": "NVIDIA",
+      "suggested_name": "Parakeet CTC 0.6B",
+      "note": "Different size from catalog nvidia/parakeet-ctc-1.1b."
+    },
+    {
+      "orphan_id": "nvidia/canary-1b-flash",
+      "klass": "open-weight",
+      "vendor": "NVIDIA",
+      "suggested_name": "Canary 1B Flash",
+      "note": "Not catalog canary-1b, canary-1b-v2 or canary-180m-flash."
+    },
+    {
+      "orphan_id": "nvidia/parakeet-tdt-1.1b",
+      "klass": "open-weight",
+      "vendor": "NVIDIA",
+      "suggested_name": "Parakeet TDT 1.1B",
+      "note": "Different size from catalog parakeet-tdt-0.6b-v2/v3."
+    },
+    {
+      "orphan_id": "nvidia/parakeet-rnnt-0.6b",
+      "klass": "open-weight",
+      "vendor": "NVIDIA",
+      "suggested_name": "Parakeet RNNT 0.6B",
+      "note": "Different size from catalog nvidia/parakeet-rnnt-1.1b."
+    },
+    {
+      "orphan_id": "nvidia/parakeet-tdt_ctc-110m",
+      "klass": "open-weight",
+      "vendor": "NVIDIA",
+      "suggested_name": "Parakeet TDT-CTC 110M",
+      "note": "HF nvidia/parakeet-tdt_ctc-110m."
+    },
+    {
+      "orphan_id": "nvidia/parakeet-unified-en-0.6b",
+      "klass": "open-weight",
+      "vendor": "NVIDIA",
+      "suggested_name": "Parakeet Unified EN 0.6B",
+      "note": "HF repo created 2026-04; the rows were measured on FluidInference/parakeet-unified-en-0.6b-coreml (format conversion)."
+    },
+    {
+      "orphan_id": "nvidia/audio-flamingo-3",
+      "klass": "open-weight",
+      "vendor": "NVIDIA",
+      "suggested_name": "Audio Flamingo 3",
+      "note": "Audio-language model (HiKE paper)."
+    },
+    {
+      "orphan_id": "nvidia/nemotron-asr-streaming",
+      "klass": "open-weight",
+      "vendor": "NVIDIA",
+      "suggested_name": "NVIDIA ASR NIM nemotron-asr-streaming (en-US)",
+      "note": "NIM model name (INT8, self-hosted container). NVIDIA does not state which checkpoint it packages; catalog candidates nvidia/nemotron-speech-streaming-en-0.6b and nvidia/nemotron-3-asr-streaming-0.6b are unverified, so not aliased."
+    },
+    {
+      "orphan_id": "trelis/streaming-transcription-1",
+      "klass": "open-weight",
+      "vendor": "Trelis Research",
+      "suggested_name": "Trelis Streaming Transcription 1",
+      "note": "HF Trelis/streaming-transcription-1 (created 2026-12-10, Apache-2.0); also served as a hosted API."
+    },
+    {
+      "orphan_id": "edge0/ark-asr-0.6b",
+      "klass": "open-weight",
+      "vendor": "Edge0",
+      "suggested_name": "ARK-ASR 0.6B",
+      "note": "HF Edge0/ARK-ASR-0.6B."
+    },
+    {
+      "orphan_id": "edge0/ark-asr-3b",
+      "klass": "open-weight",
+      "vendor": "Edge0",
+      "suggested_name": "ARK-ASR 3B",
+      "note": "HF Edge0/ARK-ASR-3B."
+    },
+    {
+      "orphan_id": "edge0/audio8-asr-0.1b",
+      "klass": "open-weight",
+      "vendor": "Edge0",
+      "suggested_name": "Audio8-ASR 0.1B",
+      "note": "HF Edge0/Audio8-ASR-0.1B; removed from the Open ASR Leaderboard in its '09-12-2026' version (WS07 audit)."
+    },
+    {
+      "orphan_id": "espnet/owsm_ctc_v3.1_1b",
+      "klass": "open-weight",
+      "vendor": "ESPnet (CMU WAVLab)",
+      "suggested_name": "OWSM-CTC v3.1 1B",
+      "note": "HF espnet/owsm_ctc_v3.1_1B."
+    },
+    {
+      "orphan_id": "espnet/owsm_ctc_v4_1b",
+      "klass": "open-weight",
+      "vendor": "ESPnet (CMU WAVLab)",
+      "suggested_name": "OWSM-CTC v4 1B",
+      "note": "HF espnet/owsm_ctc_v4_1B."
+    },
+    {
+      "orphan_id": "moonshine-ai/moonshine-base",
+      "klass": "open-weight",
+      "vendor": "Moonshine AI (Useful Sensors)",
+      "suggested_name": "Moonshine Base (v1)",
+      "note": "Same repo as usefulsensors/moonshine-base (HF redirect); catalog has only the streaming sizes."
+    },
+    {
+      "orphan_id": "moonshine-ai/moonshine-tiny",
+      "klass": "open-weight",
+      "vendor": "Moonshine AI (Useful Sensors)",
+      "suggested_name": "Moonshine Tiny (v1)",
+      "note": "Same repo as usefulsensors/moonshine-tiny (HF redirect); catalog has only the streaming sizes."
+    },
+    {
+      "orphan_id": "usefulsensors/moonshine-base",
+      "klass": "open-weight",
+      "vendor": "Moonshine AI (Useful Sensors)",
+      "suggested_name": "Moonshine Base",
+      "note": "HF redirects to moonshine-ai/moonshine-base; consolidate with that id. 3 of 8 rows are 'Moonshine Base-EN v2 (sherpa-onnx)', a later release than the v1 repo (WS08 audit), so the id mixes revisions."
+    },
+    {
+      "orphan_id": "usefulsensors/moonshine-tiny",
+      "klass": "open-weight",
+      "vendor": "Moonshine AI (Useful Sensors)",
+      "suggested_name": "Moonshine Tiny (v1)",
+      "note": "HF redirects to moonshine-ai/moonshine-tiny; consolidate with that id (Qualcomm quantization study, 2025-07)."
+    },
+    {
+      "orphan_id": "usefulsensors/moonshine-streaming",
+      "klass": "open-weight",
+      "vendor": "Moonshine AI (Useful Sensors)",
+      "suggested_name": "Moonshine Streaming (size not stated)",
+      "note": "Family label (Lebryk et al.); not aliased to a specific streaming size."
+    },
+    {
+      "orphan_id": "speechbrain/asr-conformer-loquacious",
+      "klass": "open-weight",
+      "vendor": "SpeechBrain",
+      "suggested_name": "SpeechBrain Conformer (Loquacious Set)"
+    },
+    {
+      "orphan_id": "abr-ai/niagara-9m-batch.en",
+      "klass": "open-weight",
+      "vendor": "Applied Brain Research",
+      "suggested_name": "Niagara 9M batch.en",
+      "note": "HF abr-ai/niagara-9m-batch.en."
+    },
+    {
+      "orphan_id": "abr-ai/niagara-19m-batch.en",
+      "klass": "open-weight",
+      "vendor": "Applied Brain Research",
+      "suggested_name": "Niagara 19M batch.en",
+      "note": "HF abr-ai/niagara-19m-batch.en."
+    },
+    {
+      "orphan_id": "abr-ai/niagara-38m-batch.en",
+      "klass": "open-weight",
+      "vendor": "Applied Brain Research",
+      "suggested_name": "Niagara 38M batch.en",
+      "note": "HF abr-ai/niagara-38m-batch.en."
+    },
+    {
+      "orphan_id": "abr-ai/niagara-84m-batch.en",
+      "klass": "open-weight",
+      "vendor": "Applied Brain Research",
+      "suggested_name": "Niagara 84M batch.en",
+      "note": "HF abr-ai/niagara-84m-batch.en."
+    },
+    {
+      "orphan_id": "hf-audio/omniasr-ctc-7b-v2",
+      "klass": "open-weight",
+      "vendor": "Meta AI (HF conversion by Hugging Face)",
+      "suggested_name": "Omnilingual ASR CTC 7B v2 (Transformers)",
+      "note": "Different size from catalog hf-audio/omniasr-ctc-300m-v2."
+    },
+    {
+      "orphan_id": "meta/omniasr_llm_7b",
+      "klass": "open-weight",
+      "vendor": "Meta AI",
+      "suggested_name": "Omnilingual ASR LLM 7B (v1)",
+      "note": "Open ASR Leaderboard snapshot 2026-03-27; id has no _v2 suffix, so v1 assumed (HF facebook/omniASR-LLM-7B, created 2025-11-27). The leaderboard paper reports v1 and v2 separately; catalog has v2 only."
+    },
+    {
+      "orphan_id": "facebook/omniasr_llm_7b",
+      "klass": "open-weight",
+      "vendor": "Meta AI",
+      "suggested_name": "Omnilingual ASR LLM 7B (v1 or v2 not stated)",
+      "note": "AfriSwitch (2026-08) cites fairseq2 card omniASR_LLM_7B; v1 vs v2 not stated, so not aliased to v2."
+    },
+    {
+      "orphan_id": "moondream/parakeet-redux",
+      "klass": "open-weight",
+      "vendor": "Moondream",
+      "suggested_name": "Parakeet Redux (1.58-bit)",
+      "note": "Ternary 1.58-bit version of parakeet-tdt-0.6b-v3; a different model from catalog moondream/parakeet-ultra and nvidia/parakeet-tdt-0.6b-v3."
+    },
+    {
+      "orphan_id": "openmoss-team/moss-transcribe-preview-2b",
+      "klass": "open-weight",
+      "vendor": "OpenMOSS",
+      "suggested_name": "MOSS-Transcribe Preview 2B",
+      "note": "HF OpenMOSS-Team/MOSS-Transcribe-preview-2B; different model from catalog moss-transcribe-diarize (0.9B)."
+    },
+    {
+      "orphan_id": "soundsgoodai/zipformer-transducer-xl-290m",
+      "klass": "open-weight",
+      "vendor": "SoundsGood AI",
+      "suggested_name": "Zipformer Transducer XL 290M"
+    },
+    {
+      "orphan_id": "soundsgoodai/zipformer-cr-ctc-transducer-xl-290m",
+      "klass": "open-weight",
+      "vendor": "SoundsGood AI",
+      "suggested_name": "Zipformer CR-CTC Transducer XL 290M"
+    },
+    {
+      "orphan_id": "k2-fsa/zipformer-streaming-(qualcomm/zipformer)",
+      "klass": "open-weight",
+      "vendor": "k2-fsa (Qualcomm AI Hub build)",
+      "suggested_name": "Streaming Zipformer (Qualcomm AI Hub)",
+      "note": "Suggested id qualcomm/zipformer (HF repo exists); upstream k2-fsa checkpoint not checked."
+    },
+    {
+      "orphan_id": "fluidinference/paraformer-large-zh-coreml",
+      "klass": "open-weight",
+      "vendor": "Alibaba FunASR (CoreML by FluidInference)",
+      "suggested_name": "Paraformer-large zh (CoreML)",
+      "note": "Conversion of ModelScope iic/speech_paraformer-large_asr_nat-zh-cn-16k-common-vocab8404-pytorch (WS08 audit); no catalog record for the upstream."
+    },
+    {
+      "orphan_id": "fluidinference/phonon-2-coreml",
+      "klass": "open-weight",
+      "vendor": "Fermion Research (CoreML by FluidInference)",
+      "suggested_name": "Phonon-2 (CoreML)",
+      "note": "Base model FermionResearch/Phonon-2 (itself from parakeet-tdt-0.6b-v3); suggest a record under fermionresearch/phonon-2."
+    },
+    {
+      "orphan_id": "fluidinference/parakeet-realtime-eou-120m-coreml",
+      "klass": "open-weight",
+      "vendor": "NVIDIA (CoreML by FluidInference)",
+      "suggested_name": "Parakeet Realtime EOU 120M v1 (CoreML)",
+      "note": "Base model nvidia/parakeet_realtime_eou_120m-v1; suggest a record under the upstream id."
+    },
+    {
+      "orphan_id": "voxnexusai/voxnexus-asr-zh-28m-v1",
+      "klass": "open-weight",
+      "vendor": "VoxNexus (Cybernexus Technology)",
+      "suggested_name": "VoxNexus-ASR zh 28M v1",
+      "note": "Gated HF repo; VoxNexus ASR Community License 1.0 (WS08 audit)."
+    },
+    {
+      "orphan_id": "voxnexusai/voxnexus-asr-en-24m-v1",
+      "klass": "open-weight",
+      "vendor": "VoxNexus (Cybernexus Technology)",
+      "suggested_name": "VoxNexus-ASR en 24M v1",
+      "note": "Gated HF repo; VoxNexus ASR Community License 1.0 (WS08 audit)."
+    },
+    {
+      "orphan_id": "funasr/paraformer-zh-small",
+      "klass": "open-weight",
+      "vendor": "Alibaba FunASR",
+      "suggested_name": "Paraformer-zh small",
+      "note": "Approximate id from the VoxNexus paper; not found on HF (nearest: csukuangfj sherpa-onnx paraformer-zh-small export)."
+    },
+    {
+      "orphan_id": "funasr/paraformer",
+      "klass": "open-weight",
+      "vendor": "Alibaba FunASR",
+      "suggested_name": "Paraformer (variant not stated)",
+      "note": "CS-Dialogue family label; HF funasr/paraformer-zh exists; not catalog alibaba/paraformer-v2 (cloud API)."
+    },
+    {
+      "orphan_id": "distil-whisper/distil-large-v2",
+      "klass": "open-weight",
+      "vendor": "Hugging Face (distil-whisper)",
+      "suggested_name": "Distil-Whisper distil-large-v2",
+      "note": "Not catalog distil-large-v3 / v3.5."
+    },
+    {
+      "orphan_id": "distil-whisper/distil-small.en",
+      "klass": "open-weight",
+      "vendor": "Hugging Face (distil-whisper)",
+      "suggested_name": "Distil-Whisper distil-small.en"
+    },
+    {
+      "orphan_id": "ibm-granite/granite-speech-3.3-2b",
+      "klass": "open-weight",
+      "vendor": "IBM",
+      "suggested_name": "Granite Speech 3.3 2B",
+      "note": "Earlier version than catalog Granite Speech 4.x / 5.0."
+    },
+    {
+      "orphan_id": "ibm-granite/granite-speech-3.3-8b",
+      "klass": "open-weight",
+      "vendor": "IBM",
+      "suggested_name": "Granite Speech 3.3 8B"
+    },
+    {
+      "orphan_id": "liquidai/lfm3-audio-2b",
+      "klass": "open-weight",
+      "vendor": "Liquid AI",
+      "suggested_name": "LFM3-Audio 2B"
+    },
+    {
+      "orphan_id": "liquidai/lfm3-omni-2b",
+      "klass": "open-weight",
+      "vendor": "Liquid AI",
+      "suggested_name": "LFM3-Omni 2B"
+    },
+    {
+      "orphan_id": "moonshotai/kimi-audio-7b",
+      "klass": "open-weight",
+      "vendor": "Moonshot AI",
+      "suggested_name": "Kimi-Audio 7B (base)"
+    },
+    {
+      "orphan_id": "moonshotai/kimi-audio-7b-instruct",
+      "klass": "open-weight",
+      "vendor": "Moonshot AI",
+      "suggested_name": "Kimi-Audio 7B Instruct"
+    },
+    {
+      "orphan_id": "qwen/qwen2-audio",
+      "klass": "open-weight",
+      "vendor": "Alibaba Qwen",
+      "suggested_name": "Qwen2-Audio (checkpoint not stated)",
+      "note": "WildASR paper; base vs Instruct not stated."
+    },
+    {
+      "orphan_id": "qwen/qwen2-audio-7b",
+      "klass": "open-weight",
+      "vendor": "Alibaba Qwen",
+      "suggested_name": "Qwen2-Audio 7B"
+    },
+    {
+      "orphan_id": "qwen/qwen2.5-omni-7b",
+      "klass": "open-weight",
+      "vendor": "Alibaba Qwen",
+      "suggested_name": "Qwen2.5-Omni 7B"
+    },
+    {
+      "orphan_id": "qwen/qwen3-omni-30b-a3b",
+      "klass": "open-weight",
+      "vendor": "Alibaba Qwen",
+      "suggested_name": "Qwen3-Omni 30B-A3B (variant not stated)",
+      "note": "HF has Instruct, Thinking and Captioner variants; the paper does not say which."
+    },
+    {
+      "orphan_id": "bosonai/higgs-audio-v3-8b-stt",
+      "klass": "open-weight",
+      "vendor": "Boson AI",
+      "suggested_name": "Higgs Audio v3 8B STT"
+    },
+    {
+      "orphan_id": "ishiki-labs/ishiki-asr-1.0",
+      "klass": "open-weight",
+      "vendor": "Ishiki Labs",
+      "suggested_name": "Ishiki ASR 1.0",
+      "note": "HF ishiki-labs/ishiki-asr-1.0 (13.31B params, CC-BY-4.0)."
+    },
+    {
+      "orphan_id": "google/gemma-3n",
+      "klass": "open-weight",
+      "vendor": "Google DeepMind",
+      "suggested_name": "Gemma 3n (variant not stated)",
+      "note": "HiKE paper says 'Gemma-3n 8B' (probably E4B, ~8B raw params) but not base vs -it; not catalog gemma-4-e4b-it."
+    },
+    {
+      "orphan_id": "facebook/seamless-m4t-v2-large",
+      "klass": "open-weight",
+      "vendor": "Meta AI",
+      "suggested_name": "SeamlessM4T v2 Large",
+      "note": "Multitask speech translation/recognition model."
+    },
+    {
+      "orphan_id": "alphacephei/vosk-model-en-us",
+      "klass": "open-weight",
+      "vendor": "Alpha Cephei",
+      "suggested_name": "Vosk en-us 0.22 (large)",
+      "note": "Picovoice engine pins VOSK_STREAMING_LARGE to vosk-model-en-us-0.22; distributed from alphacephei.com, not HF."
+    },
+    {
+      "orphan_id": "alphacephei/vosk-model-small",
+      "klass": "open-weight",
+      "vendor": "Alpha Cephei",
+      "suggested_name": "Vosk small models (family)",
+      "note": "Vendor footprint claim about small models in general; language and version not stated; not aliased to vosk-model-small-en-us-0.15."
+    },
+    {
+      "orphan_id": "picovoice/cheetah",
+      "klass": "open-weight",
+      "vendor": "Picovoice",
+      "suggested_name": "Picovoice Cheetah (streaming, on-device)",
+      "note": "Proprietary on-device SDK with an AccessKey-licensed model file, NOT open weights; klass reflects downloadable on-device deployment. Streaming sibling of catalog picovoice/leopard, a separate product."
+    },
+    {
+      "orphan_id": "facebook/wav2vec2-large-960h-lv60-self",
+      "klass": "academic-baseline",
+      "vendor": "Meta AI (FAIR)",
+      "suggested_name": "wav2vec 2.0 Large LV-60 self-training, 960h fine-tune"
+    },
+    {
+      "orphan_id": "facebook/data2vec-audio-base-960h",
+      "klass": "academic-baseline",
+      "vendor": "Meta AI (FAIR)",
+      "suggested_name": "data2vec Audio Base 960h"
+    },
+    {
+      "orphan_id": "facebook/data2vec-audio-large-960h",
+      "klass": "academic-baseline",
+      "vendor": "Meta AI (FAIR)",
+      "suggested_name": "data2vec Audio Large 960h"
+    },
+    {
+      "orphan_id": "facebook/hubert-large-ls960-ft",
+      "klass": "academic-baseline",
+      "vendor": "Meta AI (FAIR)",
+      "suggested_name": "HuBERT Large LS-960 fine-tune"
+    },
+    {
+      "orphan_id": "facebook/hubert-xlarge-ls960-ft",
+      "klass": "academic-baseline",
+      "vendor": "Meta AI (FAIR)",
+      "suggested_name": "HuBERT XLarge LS-960 fine-tune"
+    },
+    {
+      "orphan_id": "facebook/wav2vec2-base-960h",
+      "klass": "academic-baseline",
+      "vendor": "Meta AI (FAIR)",
+      "suggested_name": "wav2vec 2.0 Base 960h"
+    },
+    {
+      "orphan_id": "facebook/wav2vec2-conformer-rel-pos-large-960h-ft",
+      "klass": "academic-baseline",
+      "vendor": "Meta AI (FAIR)",
+      "suggested_name": "wav2vec 2.0 Conformer (rel-pos) Large 960h"
+    },
+    {
+      "orphan_id": "facebook/wav2vec2-conformer-rope-large-960h-ft",
+      "klass": "academic-baseline",
+      "vendor": "Meta AI (FAIR)",
+      "suggested_name": "wav2vec 2.0 Conformer (RoPE) Large 960h"
+    },
+    {
+      "orphan_id": "facebook/wav2vec2-large-960h",
+      "klass": "academic-baseline",
+      "vendor": "Meta AI (FAIR)",
+      "suggested_name": "wav2vec 2.0 Large 960h"
+    },
+    {
+      "orphan_id": "facebook/wav2vec2-large-robust-ft-libri-960h",
+      "klass": "academic-baseline",
+      "vendor": "Meta AI (FAIR)",
+      "suggested_name": "wav2vec 2.0 Large Robust, LibriSpeech 960h fine-tune"
+    },
+    {
+      "orphan_id": "facebook/mms-1b-fl102",
+      "klass": "academic-baseline",
+      "vendor": "Meta AI (FAIR)",
+      "suggested_name": "MMS-1B FLEURS-102 fine-tune",
+      "note": "wav2vec2-based MMS fine-tune on FLEURS-102 (CC-BY-NC-4.0); a different fine-tune from catalog facebook/mms-1b-all."
+    },
+    {
+      "orphan_id": "facebook/wav2vec2",
+      "klass": "academic-baseline",
+      "vendor": "Meta AI (FAIR)",
+      "suggested_name": "wav2vec 2.0 (checkpoint not stated)",
+      "note": "Family label (EdAcc paper)."
+    },
+    {
+      "orphan_id": "facebook/wav2vec2-(variant-per-paper)",
+      "klass": "academic-baseline",
+      "vendor": "Meta AI (FAIR)",
+      "suggested_name": "wav2vec 2.0 (variant not stated)",
+      "note": "Family label (Huo et al.)."
+    },
+    {
+      "orphan_id": "facebook/wav2vec2-large",
+      "klass": "academic-baseline",
+      "vendor": "Meta AI (FAIR)",
+      "suggested_name": "wav2vec 2.0 Large (fine-tune not stated)",
+      "note": "Svarah paper (AI4Bharat, 2023)."
+    },
+    {
+      "orphan_id": "speechbrain/asr-wav2vec2-librispeech",
+      "klass": "academic-baseline",
+      "vendor": "SpeechBrain",
+      "suggested_name": "SpeechBrain wav2vec2 LibriSpeech CTC"
+    },
+    {
+      "orphan_id": "nvidia/stt_en_conformer_ctc_large",
+      "klass": "academic-baseline",
+      "vendor": "NVIDIA",
+      "suggested_name": "NeMo Conformer-CTC Large (English)",
+      "note": "Legacy NeMo checkpoint (2022), superseded by Parakeet; open weights on HF."
+    },
+    {
+      "orphan_id": "nvidia/stt_en_conformer_ctc_small",
+      "klass": "academic-baseline",
+      "vendor": "NVIDIA",
+      "suggested_name": "NeMo Conformer-CTC Small (English)",
+      "note": "Legacy NeMo checkpoint, superseded by Parakeet."
+    },
+    {
+      "orphan_id": "nvidia/stt_en_fastconformer_ctc_large",
+      "klass": "academic-baseline",
+      "vendor": "NVIDIA",
+      "suggested_name": "NeMo FastConformer-CTC Large (English)",
+      "note": "2023 NeMo FastConformer checkpoint, superseded by Parakeet."
+    },
+    {
+      "orphan_id": "nvidia/stt_en_fastconformer_transducer_large",
+      "klass": "academic-baseline",
+      "vendor": "NVIDIA",
+      "suggested_name": "NeMo FastConformer-Transducer Large (English)",
+      "note": "NeMo FastConformer checkpoint, superseded by Parakeet."
+    },
+    {
+      "orphan_id": "google/lstm-rnnt-400kh-(internal)",
+      "klass": "academic-baseline",
+      "vendor": "Google",
+      "suggested_name": "Google LSTM RNN-T (400k h, internal)",
+      "note": "Internal research model (Narayanan et al.); never released."
+    },
+    {
+      "orphan_id": "aggregate/ffasr-15-leading-systems",
+      "klass": "system-or-pipeline",
+      "vendor": "multiple (FFASR aggregate)",
+      "suggested_name": "FFASR aggregate of 15 leading systems",
+      "note": "Aggregate statistic across systems, not a model."
+    },
+    {
+      "orphan_id": "libricss/hybrid-asr-baseline-2020",
+      "klass": "system-or-pipeline",
+      "vendor": "Microsoft (Chen et al.)",
+      "suggested_name": "LibriCSS hybrid ASR baseline (2020)"
+    },
+    {
+      "orphan_id": "ustc-nercslip/notsofar1-system",
+      "klass": "system-or-pipeline",
+      "vendor": "USTC-NERCSLIP",
+      "suggested_name": "USTC-NERCSLIP NOTSOFAR-1 challenge system"
+    },
+    {
+      "orphan_id": "but-jhu/notsofar1-system",
+      "klass": "system-or-pipeline",
+      "vendor": "BUT / JHU",
+      "suggested_name": "BUT-JHU NOTSOFAR-1 challenge system"
+    },
+    {
+      "orphan_id": "ntt/notsofar1-system",
+      "klass": "system-or-pipeline",
+      "vendor": "NTT",
+      "suggested_name": "NTT NOTSOFAR-1 challenge system"
+    },
+    {
+      "orphan_id": "stcon/notsofar1-system",
+      "klass": "system-or-pipeline",
+      "vendor": "STCON (team label)",
+      "suggested_name": "STCON NOTSOFAR-1 challenge system"
+    },
+    {
+      "orphan_id": "microsoft/notsofar1-baseline",
+      "klass": "system-or-pipeline",
+      "vendor": "Microsoft (NOTSOFAR-1 organisers)",
+      "suggested_name": "NOTSOFAR-1 baseline system"
+    },
+    {
+      "orphan_id": "ms-notsofar1-baseline",
+      "klass": "system-or-pipeline",
+      "vendor": "Microsoft (NOTSOFAR-1 organisers)",
+      "suggested_name": "NOTSOFAR-1 baseline system",
+      "note": "Probably the same baseline as microsoft/notsofar1-baseline; consolidate the ids (malformed id without vendor slug)."
+    },
+    {
+      "orphan_id": "chime-8-dasr/participants",
+      "klass": "system-or-pipeline",
+      "vendor": "multiple (CHiME-8 DASR participants)",
+      "suggested_name": "CHiME-8 DASR participant systems",
+      "note": "Aggregate of challenge entries."
+    },
+    {
+      "orphan_id": "chime8/nemo-dasr-baseline",
+      "klass": "system-or-pipeline",
+      "vendor": "NVIDIA NeMo (CHiME-8 organisers)",
+      "suggested_name": "CHiME-8 NeMo DASR baseline"
+    },
+    {
+      "orphan_id": "but/chime9-mcorec-system",
+      "klass": "system-or-pipeline",
+      "vendor": "BUT",
+      "suggested_name": "BUT CHiME-9 MCoRec system"
+    },
+    {
+      "orphan_id": "ustc-nercslip/chime9-mcorec-system",
+      "klass": "system-or-pipeline",
+      "vendor": "USTC-NERCSLIP",
+      "suggested_name": "USTC-NERCSLIP CHiME-9 MCoRec system"
+    },
+    {
+      "orphan_id": "dns-challenge-2022/personalized-track-entries",
+      "klass": "system-or-pipeline",
+      "vendor": "multiple (DNS Challenge 2022 entrants)",
+      "suggested_name": "DNS Challenge 2022 personalized-track entries",
+      "note": "Noise-suppression challenge entries scored by WAcc via Azure ASR."
+    },
+    {
+      "orphan_id": "mlc-slm/baseline-2026",
+      "klass": "system-or-pipeline",
+      "vendor": "MLC-SLM organisers",
+      "suggested_name": "MLC-SLM 2026 baseline"
+    },
+    {
+      "orphan_id": "mlc-slm2/cake-vpbank",
+      "klass": "system-or-pipeline",
+      "vendor": "MLC-SLM 2 participant (cake-vpbank)",
+      "suggested_name": "MLC-SLM 2 system: cake-vpbank"
+    },
+    {
+      "orphan_id": "mlc-slm2/hintt",
+      "klass": "system-or-pipeline",
+      "vendor": "MLC-SLM 2 participant (hintt)",
+      "suggested_name": "MLC-SLM 2 system: hintt"
+    },
+    {
+      "orphan_id": "mlc-slm2/roysun2006",
+      "klass": "system-or-pipeline",
+      "vendor": "MLC-SLM 2 participant (roysun2006)",
+      "suggested_name": "MLC-SLM 2 system: roysun2006"
+    },
+    {
+      "orphan_id": "mlc-slm2/trasr",
+      "klass": "system-or-pipeline",
+      "vendor": "MLC-SLM 2 participant (trasr)",
+      "suggested_name": "MLC-SLM 2 system: trasr"
+    },
+    {
+      "orphan_id": "multiple-(4-asr-systems)",
+      "klass": "system-or-pipeline",
+      "vendor": "multiple",
+      "suggested_name": "Aggregate of 4 ASR systems (Chondhekar et al.)",
+      "note": "Aggregate, not a model."
+    },
+    {
+      "orphan_id": "sarvam/asr-pipeline",
+      "klass": "system-or-pipeline",
+      "vendor": "Sarvam AI",
+      "suggested_name": "Sarvam ASR + diarization pipeline"
+    },
+    {
+      "orphan_id": "speechbrain/ecapa-sc-ami",
+      "klass": "system-or-pipeline",
+      "vendor": "SpeechBrain",
+      "suggested_name": "SpeechBrain ECAPA-TDNN + spectral clustering diarization (AMI recipe)"
+    },
+    {
+      "orphan_id": "espnet/speechlm-diarization",
+      "klass": "system-or-pipeline",
+      "vendor": "ESPnet (Univ. Arizona + CMU)",
+      "suggested_name": "ESPnet-SpeechLM diarization (+ VBx linking)",
+      "note": "Research system rows (raw 30 s windows, + VBx speaker linking); released weights not located."
+    },
+    {
+      "orphan_id": "anonymous/commercial-engine-2023",
+      "klass": "unknown",
+      "vendor": "unknown (anonymised)",
+      "suggested_name": "Anonymised commercial ASR engine (EdAcc, 2023)",
+      "note": "Vendor identity withheld by the EdAcc authors; cannot be reconciled."
+    },
+    {
+      "orphan_id": "unknown/conformer-large-120m",
+      "klass": "unknown",
+      "vendor": "unknown",
+      "suggested_name": "Conformer large 120M (Svarah, 2023)",
+      "note": "Possibly a NeMo Conformer-Large checkpoint (~120M params), not verified."
+    }
+  ]
+}

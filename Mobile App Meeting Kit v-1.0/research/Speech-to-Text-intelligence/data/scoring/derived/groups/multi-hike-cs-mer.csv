@@ -1,0 +1,7 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+multi-hike-cs-mer,openai/gpt-4o-transcribe,True,21.8,21.8,10.0,10.0,1,B-WS07-007,scripted read CS speech; zero-shot,B,B-WS07-007
+multi-hike-cs-mer,openai/whisper-large,True,26.1,21.8,8.3525,8.0,1,B-WS07-002,scripted read CS speech; zero-shot,B,B-WS07-002
+multi-hike-cs-mer,openai/whisper-medium,True,31.3,21.8,6.9649,6.0,1,B-WS07-003,scripted read CS speech; zero-shot,B,B-WS07-003
+multi-hike-cs-mer,funaudiollm/sensevoicesmall,True,32.5,21.8,6.7077,4.0,1,B-WS07-001,scripted read CS speech; zero-shot,B,B-WS07-001
+multi-hike-cs-mer,google/gemma-3n,True,76.6,21.8,2.846,2.0,1,B-WS07-005,scripted read CS speech; zero-shot,B,B-WS07-005
+multi-hike-cs-mer,facebook/seamless-m4t-v2-large,True,83.6,21.8,2.6077,0.0,1,B-WS07-004,scripted read CS speech; zero-shot,B,B-WS07-004

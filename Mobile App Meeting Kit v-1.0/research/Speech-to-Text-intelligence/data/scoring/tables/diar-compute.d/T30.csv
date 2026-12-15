@@ -1,0 +1,3 @@
+model_id,value,tier,evidence,note
+mistralai/voxtral-small-transcribe-3-0,1,C,S-WS01B-028;S-WS13TABT30-012,"Cloud-only = 1. Model card (re-read live 2026-12-14): Public Preview, licence 'Premier', no weights; diarization is the diarize option of the hosted /v1/audio/transcriptions API. No self-hosted deployment is documented."
+tencent/16k_zh_large,1,C,S-WS01B-073,Cloud-only = 1: diarization runs only inside Tencent Cloud's recording-recognition API (SpeakerDiarization=1); no weights or local runtime (catalogue weights_available false).

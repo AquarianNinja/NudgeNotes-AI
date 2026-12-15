@@ -1,0 +1,2160 @@
+[
+  {
+    "model_id": "snakers4/silero-vad",
+    "name": "Silero VAD",
+    "developer": "Silero Team",
+    "category": "vad",
+    "openness": "open-weight",
+    "version": "6.3",
+    "release_date": "2026-11-23",
+    "architecture": null,
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://github.com/snakers4/silero-vad",
+    "license_weights": "MIT",
+    "license_code": "MIT",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "Trained on corpora covering 6000+ languages (language-agnostic VAD)",
+    "language_detection": null,
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": "segment",
+    "streaming": "native",
+    "batch": true,
+    "long_form": "Streaming iterator and get_speech_timestamps; offline ONNX sequence model added in 6.2.2",
+    "native_diarization": null,
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "PyTorch JIT",
+        "ONNX Runtime",
+        "tinygrad (16k only)"
+      ],
+      "disk_size_mb": 2.2,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "laptop-cpu",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "pip install; weights bundled in package"
+    },
+    "strengths": [
+      "Top ROC-AUC on vendor multi-domain set (0.97)",
+      "<1 ms per 30 ms chunk on one CPU thread",
+      "MIT licence for code and model",
+      "8 kHz telephony support"
+    ],
+    "weaknesses": [
+      "All published comparisons are vendor-run",
+      "Known issues with music and very high-pitched voices (v6.0 notes)",
+      "FLEURS-VAD-102 false alarm rate 9.41% (FireRed-run)"
+    ],
+    "source_ids": [
+      "S-WS06-300",
+      "S-WS06-301",
+      "S-WS06-302",
+      "S-WS06-303",
+      "S-WS06-304"
+    ],
+    "confidence": "high",
+    "notes": "Supports 8000 and 16000 Hz only. README badge alt-text says CC BY-NC 4.0 but LICENSE file is MIT. Quality wiki (2026-03-26) predates v6.3. Mobile/browser use via ONNX not documented on fetched pages."
+  },
+  {
+    "model_id": "ten-framework/ten-vad",
+    "name": "TEN VAD",
+    "developer": "TEN-framework (Agora)",
+    "category": "vad",
+    "openness": "open-weight",
+    "version": "1.0 (wheel 1.0.6.10)",
+    "release_date": "2025-07",
+    "architecture": null,
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/TEN-framework/ten-vad",
+    "license_weights": "Apache-2.0 with additional conditions (TEN VAD licence)",
+    "license_code": "Apache-2.0 with additional conditions (TEN VAD licence)",
+    "commercial_use": "restricted",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-mobile",
+      "local-desktop",
+      "local-server",
+      "browser"
+    ],
+    "languages": "Not stated (evaluated on LibriSpeech, GigaSpeech, DNS Challenge audio)",
+    "language_detection": null,
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": "segment",
+    "streaming": "native",
+    "batch": null,
+    "long_form": null,
+    "native_diarization": null,
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "C library",
+        "Python",
+        "Java",
+        "Go",
+        "WASM/JS",
+        "ONNX Runtime",
+        "sherpa-onnx"
+      ],
+      "disk_size_mb": 0.7,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "phone-low",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "none stated"
+    },
+    "strengths": [
+      "Very small libraries (277-731 KB)",
+      "Low RTF on low-end phones (0.05-0.06)",
+      "Broad platform builds incl. iOS, Android, WASM"
+    ],
+    "weaknesses": [
+      "Licence forbids deployment competing with Agora and limits beneficiaries to own direct end users",
+      "16 kHz only",
+      "Own PR curves only as images; Silero and FireRed benchmarks rank it below them"
+    ],
+    "source_ids": [
+      "S-WS06-305",
+      "S-WS06-306",
+      "S-WS06-307",
+      "S-WS06-308"
+    ],
+    "confidence": "medium",
+    "notes": "Release year inferred: GitHub releases show 11 Jul without year; HF news shows 2025/06 ONNX release and 2025/07 sherpa-onnx integration. Hop sizes 160/256 samples. iOS arm64 only (no simulator)."
+  },
+  {
+    "model_id": "webrtc/webrtc-vad",
+    "name": "WebRTC VAD (py-webrtcvad wrapper)",
+    "developer": "WebRTC project (Google); wrapper by John Wiseman",
+    "category": "vad",
+    "openness": "open-source",
+    "version": "py-webrtcvad 2.0.10",
+    "release_date": "2017-01-07",
+    "architecture": null,
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": "MIT (wrapper) + BSD-3-Clause (WebRTC code)",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "Python wrapper unmaintained: last release py-webrtcvad 2.0.10 (PyPI 2017-01-07); last repo push 2024-07-04 per WS10 verifier. The VAD code itself ships inside WebRTC (WS10 WS06-ID-10).",
+    "deployment": [
+      "local-mobile",
+      "local-desktop",
+      "local-server",
+      "browser"
+    ],
+    "languages": "Language-agnostic",
+    "language_detection": null,
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": "segment",
+    "streaming": "native",
+    "batch": null,
+    "long_form": null,
+    "native_diarization": null,
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "C",
+        "Python (py-webrtcvad)"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "phone-low",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "none"
+    },
+    "strengths": [
+      "Extremely fast, tiny, ubiquitous",
+      "Supports 8/16/32/48 kHz"
+    ],
+    "weaknesses": [
+      "Poor speech vs noise separation (ROC-AUC 0.73 vendor-run)",
+      "FLEURS-VAD-102 miss rate 64.15% (FireRed-run)",
+      "Wrapper unmaintained since 2017 (Travis CI, Python 2 syntax in README)"
+    ],
+    "source_ids": [
+      "S-WS06-355",
+      "S-WS06-356",
+      "S-WS06-354",
+      "S-WS06-302",
+      "S-WS06-320",
+      "S-WS06-407"
+    ],
+    "confidence": "medium",
+    "notes": "Frames must be 10, 20 or 30 ms; aggressiveness 0-3; 16-bit mono PCM. Deployment list reflects WebRTC being embedded in browsers/native stacks; wrapper itself is Python."
+  },
+  {
+    "model_id": "nvidia/frame_vad_multilingual_marblenet_v2.0",
+    "name": "Frame-VAD Multilingual MarbleNet v2.0",
+    "developer": "NVIDIA",
+    "category": "vad",
+    "openness": "open-weight",
+    "version": "2.0 (NeMo 2.3.0)",
+    "release_date": "2025-05",
+    "architecture": "CNN (MarbleNet)",
+    "parameters": "91.5K",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/nvidia/Frame_VAD_Multilingual_MarbleNet_v2.0",
+    "license_weights": "NVIDIA Open Model License",
+    "license_code": "Apache-2.0 (NeMo)",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "6 (Chinese, English, French, German, Russian, Spanish)",
+    "language_detection": null,
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": "segment",
+    "streaming": null,
+    "batch": true,
+    "long_form": null,
+    "native_diarization": null,
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "NeMo",
+        "PyTorch",
+        "ONNX Runtime (CPU EP shown)"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "gpu-workstation",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Model download from HF"
+    },
+    "strengths": [
+      "Tiny (91.5K params)",
+      "Vendor ROC-AUC 92-97% across AMI, AISHELL-4, Earnings21, CALLHOME, VoxConverse",
+      "Used (MarbleNet) in CHiME-8 NeMo baseline"
+    ],
+    "weaknesses": [
+      "20 ms output granularity minimum",
+      "Preferred OS Linux; NVIDIA GPU list; vendor-only metrics"
+    ],
+    "source_ids": [
+      "S-WS06-319",
+      "S-WS06-369",
+      "S-WS06-340",
+      "S-WS06-396"
+    ],
+    "confidence": "medium",
+    "notes": "16 kHz mono. Card says ready for commercial use. No release date on card; HF repo created 2025-05-08 (WS10 WS06-ID-20). NVIDIA Open Model License (last modified 2025-10-24): 'Models are commercially usable'; redistribution must include the licence and a Notice ('Licensed by NVIDIA Corporation under the NVIDIA Open Model License'); rights terminate on guardrail bypass or patent/copyright litigation; HF licence tag shows 'other' (WS10 WS06-COM-F14)."
+  },
+  {
+    "model_id": "fireredteam/fireredvad",
+    "name": "FireRedVAD (VAD, Stream-VAD, AED)",
+    "developer": "FireRedTeam",
+    "category": "vad",
+    "openness": "open-weight",
+    "version": "fireredvad 0.0.2 (PyPI 2026-03-09)",
+    "release_date": "2026-02-12",
+    "architecture": "DFSMN",
+    "parameters": "588,417 (VAD); 567,937 (Stream-VAD); 588,931 (AED)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/FireRedTeam/FireRedVAD",
+    "license_weights": "Apache-2.0",
+    "license_code": "Apache-2.0",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "100+ languages claimed (benchmark covers 102)",
+    "language_detection": null,
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": "segment",
+    "streaming": "native",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": null,
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "Python (pip fireredvad)",
+        "NCNN"
+      ],
+      "disk_size_mb": 2.2,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "laptop-cpu",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Model download"
+    },
+    "strengths": [
+      "Best F1 (97.57) and low false alarm (2.69%) on own FLEURS-VAD-102",
+      "Best ROC-AUC on AISHELL-4 in Silero-run table (0.96)",
+      "Audio event detection for speech/singing/music"
+    ],
+    "weaknesses": [
+      "Benchmark test set not yet released",
+      "Vendor-run only",
+      "16 kHz 16-bit mono WAV only"
+    ],
+    "source_ids": [
+      "S-WS06-320",
+      "S-WS06-302",
+      "S-WS06-376",
+      "S-WS06-412"
+    ],
+    "confidence": "medium",
+    "notes": "Weights first released 2026-02-12 inside FireRedASR2S; standalone repo and weights 2026-03-03 (HF card news). HF repo FireRedTeam/FireRedVAD exists (apache-2.0, created 2026-02-11). Technical report arXiv 2603.10420 submitted 2026-03-11 (HF card news lists 2026-03-12) (WS10 WS06-ID-08)."
+  },
+  {
+    "model_id": "funasr/fsmn-vad",
+    "name": "FSMN-VAD",
+    "developer": "Alibaba FunASR (ModelScope)",
+    "category": "vad",
+    "openness": "open-weight",
+    "version": null,
+    "release_date": null,
+    "architecture": "FSMN",
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/funasr/fsmn-vad",
+    "license_weights": "Apache-2.0",
+    "license_code": "MIT (FunASR toolkit)",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "Chinese and English (model tags)",
+    "language_detection": null,
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": "segment",
+    "streaming": "native",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": null,
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "FunASR"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "laptop-cpu",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Model download"
+    },
+    "strengths": [
+      "Streaming and offline modes for long audio"
+    ],
+    "weaknesses": [
+      "FireRed-run FLEURS-VAD-102: false alarm rate 44.03% (over-predicts speech)"
+    ],
+    "source_ids": [
+      "S-WS06-321",
+      "S-WS06-320",
+      "S-WS06-394",
+      "S-WS06-395",
+      "S-WS06-416"
+    ],
+    "confidence": "low",
+    "notes": "16 kHz. FunASR toolkit code is MIT (repo LICENSE; PyPI funasr 1.4.29, 2026-11-23). The HF copy declares Apache-2.0. Other FunASR checkpoints (e.g. on ModelScope) may carry the FunASR MODEL_LICENSE v1.1, which requires attribution, has a no-denigration clause with automatic forfeiture, and lets revisions take effect automatically: verify the exact artefact shipped (WS10 WS06-ID-18 / COM-F13). FireRed benchmark labels it FunASR-VAD; identity with this card assumed."
+  },
+  {
+    "model_id": "picovoice/cobra",
+    "name": "Cobra VAD",
+    "developer": "Picovoice",
+    "category": "vad",
+    "openness": "proprietary",
+    "version": "3.0 (GitHub release v3.0, 2025-12-15; Python pvcobra 3.0.3, PyPI 2026-05-06)",
+    "release_date": "2025-12-15",
+    "architecture": null,
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": "Proprietary (AccessKey required)",
+    "license_code": "Apache-2.0 (SDK repo)",
+    "commercial_use": "restricted",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-mobile",
+      "local-desktop",
+      "local-server",
+      "browser"
+    ],
+    "languages": "Not stated",
+    "language_detection": null,
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": "segment",
+    "streaming": "native",
+    "batch": null,
+    "long_form": null,
+    "native_diarization": null,
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "C",
+        "Python",
+        "Node.js",
+        ".NET",
+        "Android",
+        "iOS",
+        "WASM"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "phone-low",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "AccessKey validation against Picovoice account limits"
+    },
+    "strengths": [
+      "On-device; RTF 0.037 on Raspberry Pi Zero (vendor)"
+    ],
+    "weaknesses": [
+      "Requires Picovoice AccessKey and account; v3 terms and limits Not Independently Verified (pricing page is a JavaScript redirect to /contact, 2026-12-13)",
+      "Accuracy results only published as images"
+    ],
+    "source_ids": [
+      "S-WS06-357",
+      "S-WS06-358",
+      "S-WS06-359",
+      "S-WS06-360",
+      "S-WS06-419",
+      "S-WS06-413"
+    ],
+    "confidence": "low",
+    "notes": "Sample rate and frame length not on fetched pages. Repo LICENSE is Apache 2.0 (SDK code); engine/AccessKey terms not readable, so commercial_use stays 'restricted' until Picovoice's terms of use are checked (WS10 WS06-ID-09; WS06-COM-F16 unresolved)."
+  },
+  {
+    "model_id": "pyannote/segmentation-3.0",
+    "name": "pyannote segmentation 3.0",
+    "developer": "pyannote (Herve Bredin)",
+    "category": "vad",
+    "openness": "open-weight",
+    "version": "3.0",
+    "release_date": "2023-09",
+    "architecture": "Powerset multi-class speaker segmentation (Plaquet and Bredin, Interspeech 2023)",
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/pyannote/segmentation-3.0",
+    "license_weights": "MIT (gated: share HF contact info)",
+    "license_code": "MIT (pyannote.audio)",
+    "commercial_use": "yes",
+    "lifecycle": "deprecated",
+    "deprecation_notes": "pyannote lists it in the Hugging Face collection 'Legacy | Compatible with pyannote.audio 3.4.x'. pyannote.audio 4.0.0 (2025-09-29) removed the OverlappedSpeechDetection task and pipeline. On 4.x, overlap regions come from the speaker-diarization pipeline output (e.g. pyannote/speaker-diarization-community-1, WS05).",
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "Language-agnostic; trained on AISHELL, AliMeeting, AMI, AVA-AVD, DIHARD, Ego4D, MSDWild, REPERE, VoxConverse",
+    "language_detection": null,
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": "segment",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "10 s chunks; full recordings need the diarization pipeline",
+    "native_diarization": "no",
+    "diarization_notes": "Segmentation component only; up to 3 speakers per chunk, 2 per frame",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "pyannote.audio 3.4.x (vendor 'Legacy' collection); loading on 4.x not verified"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "laptop-cpu",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Gated HF download needs token"
+    },
+    "strengths": [
+      "VAD and overlapped-speech detection trained on meeting data (stand-alone OSD pipeline only in pyannote.audio <=3.4.x)"
+    ],
+    "weaknesses": [
+      "Gated download",
+      "Promotes paid pyannoteAI for production"
+    ],
+    "source_ids": [
+      "S-WS06-314",
+      "S-WS06-315",
+      "S-WS06-316",
+      "S-WS06-374",
+      "S-WS06-375"
+    ],
+    "confidence": "high",
+    "notes": "16 kHz mono input. Parameter count not stated. HF repo created 2023-09-22 (WS10 WS06-ID-02)."
+  },
+  {
+    "model_id": "pyannote/speech-separation-ami-1.0",
+    "name": "pyannote PixIT speech separation (AMI)",
+    "developer": "pyannote (Joonas Kalda)",
+    "category": "preprocessing",
+    "openness": "open-weight",
+    "version": "1.0",
+    "release_date": "2024-05",
+    "architecture": "PixIT joint diarization and separation",
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/pyannote/speech-separation-ami-1.0",
+    "license_weights": "MIT (gated)",
+    "license_code": "MIT",
+    "commercial_use": "yes",
+    "lifecycle": "deprecated",
+    "deprecation_notes": "pyannote lists it in the Hugging Face collection 'Legacy | Compatible with pyannote.audio 3.4.x'; the card pins pyannote.audio[separation]==3.3.2.",
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "Language-agnostic (trained on AMI SDM, English)",
+    "language_detection": null,
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": null,
+    "streaming": null,
+    "batch": null,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": "Outputs diarization plus separated sources (PixIT joint model, per model card); legacy pyannote.audio 3.3.2 runtime",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "pyannote.audio[separation]==3.3.2"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "gpu-workstation",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Gated HF download needs token"
+    },
+    "strengths": [],
+    "weaknesses": [
+      "Pinned to pyannote.audio 3.3.2",
+      "No metrics on card"
+    ],
+    "source_ids": [
+      "S-WS06-318",
+      "S-WS06-374"
+    ],
+    "confidence": "medium",
+    "notes": "16 kHz mono; other rates resampled. HF repo created 2024-05-28 (WS10 WS06-ID-04)."
+  },
+  {
+    "model_id": "xiph/rnnoise",
+    "name": "RNNoise",
+    "developer": "Xiph.Org (Jean-Marc Valin)",
+    "category": "preprocessing",
+    "openness": "open-source",
+    "version": "0.2",
+    "release_date": "2024-04-15",
+    "architecture": "DSP + GRU recurrent network",
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://github.com/xiph/rnnoise",
+    "license_weights": "BSD-3-Clause",
+    "license_code": "BSD-3-Clause",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "Language-agnostic",
+    "language_detection": null,
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": null,
+    "streaming": "native",
+    "batch": null,
+    "long_form": null,
+    "native_diarization": null,
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "C library"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "laptop-cpu",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "none"
+    },
+    "strengths": [
+      "Tiny real-time C library; trained only on public data",
+      "Little model option"
+    ],
+    "weaknesses": [
+      "48 kHz input",
+      "Older model PESQ 2.29 on VCTK-DEMAND (as cited by GTCRN authors)"
+    ],
+    "source_ids": [
+      "S-WS06-309",
+      "S-WS06-310",
+      "S-WS06-311",
+      "S-WS06-348"
+    ],
+    "confidence": "high",
+    "notes": "2017 model was 85 kB; v0.2 model size not verified. Custom weights loadable at runtime."
+  },
+  {
+    "model_id": "rikorose/deepfilternet",
+    "name": "DeepFilterNet (DeepFilterNet3)",
+    "developer": "Hendrik Schroeter",
+    "category": "preprocessing",
+    "openness": "open-source",
+    "version": "0.5.6 (PyPI)",
+    "release_date": "2023-08-31",
+    "architecture": "Deep filtering, full-band",
+    "parameters": "1.80M (DeepFilterNet, as cited by GTCRN)",
+    "weights_available": true,
+    "weights_url": "https://github.com/Rikorose/DeepFilterNet",
+    "license_weights": "MIT OR Apache-2.0",
+    "license_code": "MIT OR Apache-2.0",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "No PyPI release since 2023-08-31",
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "Language-agnostic",
+    "language_detection": null,
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": null,
+    "streaming": "native",
+    "batch": null,
+    "long_form": null,
+    "native_diarization": null,
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "Rust libDF",
+        "deep-filter binary",
+        "Python",
+        "LADSPA (PipeWire)"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "laptop-cpu",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "none"
+    },
+    "strengths": [
+      "Permissive dual licence",
+      "Real-time full-band 48 kHz"
+    ],
+    "weaknesses": [
+      "Stale releases (maintenance risk)",
+      "48 kHz WAV only in binary"
+    ],
+    "source_ids": [
+      "S-WS06-312",
+      "S-WS06-313",
+      "S-WS06-348"
+    ],
+    "confidence": "high",
+    "notes": "DF3 paper Interspeech 2023 (arXiv 2305.08227)."
+  },
+  {
+    "model_id": "xiaobin-rong/gtcrn",
+    "name": "GTCRN",
+    "developer": "Xiaobin Rong et al.",
+    "category": "preprocessing",
+    "openness": "open-source",
+    "version": "ICASSP 2024",
+    "release_date": "2024",
+    "architecture": "Grouped temporal convolutional recurrent network",
+    "parameters": "48.2K (updated; paper 23.7K); 33.0 MMACs/s",
+    "weights_available": true,
+    "weights_url": "https://github.com/Xiaobin-Rong/gtcrn",
+    "license_weights": "MIT",
+    "license_code": "MIT",
+    "commercial_use": "yes",
+    "lifecycle": "research",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop"
+    ],
+    "languages": "Language-agnostic",
+    "language_detection": null,
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": null,
+    "streaming": "native",
+    "batch": null,
+    "long_form": null,
+    "native_diarization": null,
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "PyTorch",
+        "streaming version"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "laptop-cpu",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "none"
+    },
+    "strengths": [
+      "Ultra-low compute; streaming RTF 0.07 on i5-12400 (README claim, Tier C)",
+      "PESQ 2.87 VCTK-DEMAND"
+    ],
+    "weaknesses": [
+      "DNSMOS SIG falls 3.20 to 3.00 on DNS3 blind (speech signal quality reduced)",
+      "Sample rate not stated on page"
+    ],
+    "source_ids": [
+      "S-WS06-348",
+      "S-WS06-371"
+    ],
+    "confidence": "medium",
+    "notes": "Checkpoints for DNS3 and VCTK-DEMAND."
+  },
+  {
+    "model_id": "facebookresearch/denoiser",
+    "name": "Meta Denoiser (causal Demucs speech enhancement)",
+    "developer": "Meta AI",
+    "category": "preprocessing",
+    "openness": "open-weight",
+    "version": "0.1.5 (PyPI 2022-06-28; final release)",
+    "release_date": "2022-06-28",
+    "architecture": "Causal waveform encoder-decoder",
+    "parameters": "H=48 / H=64 variants",
+    "weights_available": true,
+    "weights_url": "https://github.com/facebookresearch/denoiser",
+    "license_weights": "CC-BY-NC-4.0",
+    "license_code": "CC-BY-NC-4.0",
+    "commercial_use": "no",
+    "lifecycle": "deprecated",
+    "deprecation_notes": "Archived 2023-10-31 (read-only); no release since 0.1.5 (2022-06-28); still installable from PyPI (WS10 WS06-ID-05)",
+    "deployment": [
+      "local-desktop"
+    ],
+    "languages": "Language-agnostic",
+    "language_detection": null,
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": null,
+    "streaming": "native",
+    "batch": null,
+    "long_form": null,
+    "native_diarization": null,
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "PyTorch"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "laptop-cpu",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "none"
+    },
+    "strengths": [],
+    "weaknesses": [
+      "Non-commercial licence",
+      "Archived",
+      "H=64 single-thread RTF 1.2 (not real time)"
+    ],
+    "source_ids": [
+      "S-WS06-345",
+      "S-WS06-405"
+    ],
+    "confidence": "high",
+    "notes": null
+  },
+  {
+    "model_id": "facebookresearch/demucs",
+    "name": "Demucs v4 (htdemucs)",
+    "developer": "Meta AI",
+    "category": "preprocessing",
+    "openness": "open-source",
+    "version": "4.1.0 (PyPI 2026-07-11, from the maintained fork; htdemucs v4 models)",
+    "release_date": "2026-07-11",
+    "architecture": "Hybrid Transformer music source separation",
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://github.com/adefossez/demucs",
+    "license_weights": "MIT",
+    "license_code": "MIT",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "Original repo facebookresearch/demucs archived 2025-01-01 (read-only). Maintenance moved to adefossez/demucs, which describes itself as 'the officially maintained Demucs' (bug fixes, no new features); PyPI demucs 4.1.0 was published 2026-07-11 from that fork. Low-maintenance.",
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "n/a",
+    "language_detection": null,
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": null,
+    "streaming": null,
+    "batch": null,
+    "long_form": null,
+    "native_diarization": null,
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "PyTorch"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "gpu-workstation",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "none"
+    },
+    "strengths": [],
+    "weaknesses": [
+      "Music stem separator (drums/bass/vocals/other), not a speech denoiser"
+    ],
+    "source_ids": [
+      "S-WS06-344",
+      "S-WS06-372",
+      "S-WS06-373"
+    ],
+    "confidence": "high",
+    "notes": "Rejected as a meeting speech-enhancement candidate; listed for completeness. model_id kept as facebookresearch/demucs for id stability; the maintained repo is adefossez/demucs (WS10 WS06-ID-01)."
+  },
+  {
+    "model_id": "alibabasglab/mossformer2_se_48k",
+    "name": "MossFormer2 SE 48K (ClearerVoice-Studio)",
+    "developer": "Alibaba Tongyi Lab",
+    "category": "preprocessing",
+    "openness": "open-weight",
+    "version": null,
+    "release_date": "2024-11",
+    "architecture": "MossFormer2",
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/alibabasglab/MossFormer2_SE_48K",
+    "license_weights": "Apache-2.0",
+    "license_code": "Apache-2.0",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "Language-agnostic",
+    "language_detection": null,
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": null,
+    "streaming": null,
+    "batch": null,
+    "long_form": null,
+    "native_diarization": null,
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "ClearerVoice-Studio (pip clearvoice)"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "gpu-workstation",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Model download"
+    },
+    "strengths": [
+      "Toolkit also covers separation, target speaker extraction, super-resolution"
+    ],
+    "weaknesses": [
+      "Trained partly on private data",
+      "No metrics on card or repo page"
+    ],
+    "source_ids": [
+      "S-WS06-346",
+      "S-WS06-347"
+    ],
+    "confidence": "medium",
+    "notes": "HF repo created 2024-11-14 (WS10 WS06-ID-21); ClearerVoice news lists the model uploads in 2024-12. ClearerVoice also ships FRCRN SE 16k and MossFormer separation."
+  },
+  {
+    "model_id": "resemble-ai/resemble-enhance",
+    "name": "Resemble Enhance",
+    "developer": "Resemble AI",
+    "category": "preprocessing",
+    "openness": "open-weight",
+    "version": "0.0.1 (PyPI 2023-12-14; dev builds to 2024-01-04)",
+    "release_date": "2023-12-14",
+    "architecture": "Denoiser + latent conditional flow matching enhancer + vocoder",
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://github.com/resemble-ai/resemble-enhance",
+    "license_weights": "MIT",
+    "license_code": "MIT",
+    "commercial_use": "yes",
+    "lifecycle": "research",
+    "deprecation_notes": "Appears unmaintained: no PyPI release after the 2024-01-04 dev build; last GitHub push 2024-12-03 per WS10 verifier (WS10 WS06-ID-14)",
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "Language-agnostic",
+    "language_detection": null,
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": null,
+    "streaming": null,
+    "batch": null,
+    "long_form": null,
+    "native_diarization": null,
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": "Generative restoration may synthesise content (WS06 inference, not a source claim)",
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "PyTorch"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "gpu-workstation",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Model download"
+    },
+    "strengths": [],
+    "weaknesses": [
+      "Generative enhancer; no artifact or hallucination guidance on page",
+      "Unmaintained since early 2024 (13 commits, 56 open issues)"
+    ],
+    "source_ids": [
+      "S-WS06-349",
+      "S-WS06-410"
+    ],
+    "confidence": "low",
+    "notes": "Trained on 44.1 kHz speech."
+  },
+  {
+    "model_id": "nvidia/afx-sdk",
+    "name": "NVIDIA Audio Effects SDK (Maxine AFX)",
+    "developer": "NVIDIA",
+    "category": "preprocessing",
+    "openness": "proprietary",
+    "version": null,
+    "release_date": null,
+    "architecture": null,
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": "Proprietary (terms not on fetched page)",
+    "license_code": "Proprietary",
+    "commercial_use": "unknown",
+    "lifecycle": "GA",
+    "deprecation_notes": "AEC and Voice Font effects deprecated",
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "Language-agnostic",
+    "language_detection": null,
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": null,
+    "streaming": "native",
+    "batch": null,
+    "long_form": null,
+    "native_diarization": null,
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "AFX SDK (Windows x64/ARM64)",
+        "AFX SDK Linux (server/containers)"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "gpu-workstation",
+      "offline_inference_verified": "unknown",
+      "internet_dependencies": null
+    },
+    "strengths": [
+      "Denoise, dereverb, Speaker Focus (removes background speakers), Studio Voice, super-resolution"
+    ],
+    "weaknesses": [
+      "No ASR accuracy claims",
+      "Licence and version not verified (developer page 503)"
+    ],
+    "source_ids": [
+      "S-WS06-361",
+      "S-WS06-362",
+      "S-WS06-370",
+      "S-WS06-397"
+    ],
+    "confidence": "low",
+    "notes": "Docs last updated 2026-09-22. NVIDIA Broadcast is the consumer app (2.3.0, RTX 2060+). The NGC Windows Audio Effects SDK collection (last updated 2026-10-05) says 'Subscribe to the product below to access this premium content' and links the NVIDIA Developer Program and Licensing Portal. The subscription product and EULA were not visible, so production licence terms remain Not Independently Verified (WS10 WS06-COM-F15)."
+  },
+  {
+    "model_id": "krisp/voice-sdk",
+    "name": "Krisp VIVA SDK and RTC SDK (Voice Isolation)",
+    "developer": "Krisp",
+    "category": "preprocessing",
+    "openness": "proprietary",
+    "version": null,
+    "release_date": null,
+    "architecture": null,
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": "Proprietary (contact sales)",
+    "license_code": "Proprietary",
+    "commercial_use": "restricted",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-mobile",
+      "local-desktop",
+      "local-server",
+      "browser"
+    ],
+    "languages": "n/a for noise/voice isolation",
+    "language_detection": null,
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": null,
+    "streaming": "native",
+    "batch": null,
+    "long_form": null,
+    "native_diarization": null,
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "C",
+        "Python",
+        "Node.js",
+        "Go",
+        "Rust",
+        "JS/WASM",
+        "iOS",
+        "Android",
+        "LiveKit",
+        "Pipecat"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "phone-mid",
+      "offline_inference_verified": "unknown",
+      "internet_dependencies": null
+    },
+    "strengths": [
+      "Voice isolation, background voice cancellation, VAD, turn and interruption prediction"
+    ],
+    "weaknesses": [
+      "Vendor benchmark (Voice Isolation 2.5, last run 2026-09, Tier C): pooled WER 23.2 -> 6.2 over 265 own recordings and 11 STT configurations. Windows where a co-located non-primary voice speaks have an empty reference, so removing that voice counts as a gain; in meetings that voice is usually a participant",
+      "Developers page still quotes 'cutting word error rate by 46% on average and 70% on background speech conditions' without saying how the averages are formed",
+      "Pricing not public"
+    ],
+    "source_ids": [
+      "S-WS06-363",
+      "S-WS06-364",
+      "S-WS06-381"
+    ],
+    "confidence": "low",
+    "notes": "Developers page lists 'Two SDK families': VIVA SDK (voice AI agents) and RTC SDK (human calls), plus a Voice Translation API; page title 'Real-Time AI Voice SDK'. model_id krisp/voice-sdk kept for id stability and covers both SDK families (WS10 WS06-ID-22). Benchmark dataset Krisp-AI/VoiceIsolation-Benchmark-Dataset is CC-BY-NC-4.0 (265 recordings, 47 speakers, 3 scenarios) (WS10 WS06-N-07)."
+  },
+  {
+    "model_id": "webrtc/aec3",
+    "name": "WebRTC AEC3 (audio_processing)",
+    "developer": "WebRTC project (Google)",
+    "category": "preprocessing",
+    "openness": "open-source",
+    "version": "main branch",
+    "release_date": null,
+    "architecture": "Adaptive FIR echo canceller + residual echo suppression (includes neural_residual_echo_estimator)",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": "BSD-3-Clause",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-mobile",
+      "local-desktop",
+      "local-server",
+      "browser"
+    ],
+    "languages": "n/a",
+    "language_detection": null,
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": null,
+    "streaming": "native",
+    "batch": null,
+    "long_form": null,
+    "native_diarization": null,
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "WebRTC native C++"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "phone-low",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "none"
+    },
+    "strengths": [
+      "Reference AEC used in WebRTC stacks"
+    ],
+    "weaknesses": [
+      "Needs far-end reference signal; cannot cancel echo from an external speakerphone it does not render"
+    ],
+    "source_ids": [
+      "S-WS06-353",
+      "S-WS06-354"
+    ],
+    "confidence": "medium",
+    "notes": "Weakness about reference signal is general AEC design (WS06 note), not stated on fetched page."
+  },
+  {
+    "model_id": "xiph/speexdsp",
+    "name": "SpeexDSP",
+    "developer": "Xiph.Org",
+    "category": "preprocessing",
+    "openness": "open-source",
+    "version": null,
+    "release_date": null,
+    "architecture": null,
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": "BSD-3-Clause (Xiph.org variant)",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "n/a",
+    "language_detection": null,
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": null,
+    "streaming": null,
+    "batch": null,
+    "long_form": null,
+    "native_diarization": null,
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "C library"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "phone-low",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "none"
+    },
+    "strengths": [],
+    "weaknesses": [],
+    "source_ids": [
+      "S-WS06-352",
+      "S-WS06-377"
+    ],
+    "confidence": "medium",
+    "notes": "COPYING on the GitHub mirror (master and main identical; read 2026-12-13) is a 3-clause BSD-style licence (copyright Xiph.org Foundation, Jean-Marc Valin, Analog Devices, CSIRO, David Rowe, EpicGames, Jutta Degener and Carsten Bormann): keep the notice on redistribution; no-endorsement clause. Legal to confirm (WS10 WS06-ID-15 / COM-F05). Component list (echo canceller etc.) not stated on mirror page. Development on gitlab.xiph.org."
+  },
+  {
+    "model_id": "fgnt/nara_wpe",
+    "name": "NARA-WPE",
+    "developer": "Paderborn University (fgnt)",
+    "category": "preprocessing",
+    "openness": "open-source",
+    "version": "0.0.11 (PyPI 2024-09-10)",
+    "release_date": "2024-09-10",
+    "architecture": "Weighted prediction error (long-term linear prediction) dereverberation",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": "MIT",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "n/a",
+    "language_detection": null,
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": null,
+    "streaming": "native",
+    "batch": null,
+    "long_form": null,
+    "native_diarization": null,
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "NumPy",
+        "TensorFlow 1.12"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "laptop-cpu",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "none"
+    },
+    "strengths": [
+      "Offline, block-online and frame-online variants",
+      "README cites JHU CHiME-5 finding it at least as good as NTT WPE",
+      "WPE used in CHiME-8 NeMo baseline"
+    ],
+    "weaknesses": [
+      "No PyTorch implementation listed",
+      "Tested on Python 3.7-3.10"
+    ],
+    "source_ids": [
+      "S-WS06-350",
+      "S-WS06-369",
+      "S-WS06-409"
+    ],
+    "confidence": "medium",
+    "notes": "Project since 2017 (repo created 2017-10-26 per WS10 verifier; first PyPI upload 0.0.0 on 2018-07-05). release_date is now the latest release (WS10 WS06-ID-13)."
+  },
+  {
+    "model_id": "speechbrain/sepformer-whamr",
+    "name": "SepFormer (WHAMR!)",
+    "developer": "SpeechBrain",
+    "category": "preprocessing",
+    "openness": "open-weight",
+    "version": "30-03-21",
+    "release_date": "2021-03-30",
+    "architecture": "SepFormer (transformer masking)",
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/speechbrain/sepformer-whamr",
+    "license_weights": "Apache-2.0",
+    "license_code": "Apache-2.0",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "English (WSJ0-based)",
+    "language_detection": null,
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": null,
+    "streaming": null,
+    "batch": null,
+    "long_form": null,
+    "native_diarization": null,
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "SpeechBrain"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "gpu-workstation",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Model download"
+    },
+    "strengths": [
+      "SI-SNRi 13.7 dB on WHAMR!"
+    ],
+    "weaknesses": [
+      "8 kHz only",
+      "Synthetic training mixtures; no warranty on other data"
+    ],
+    "source_ids": [
+      "S-WS06-365"
+    ],
+    "confidence": "medium",
+    "notes": null
+  },
+  {
+    "model_id": "speechbrain/sepformer-wham16k-enhancement",
+    "name": "SepFormer speech enhancement (WHAM! 16k)",
+    "developer": "SpeechBrain",
+    "category": "preprocessing",
+    "openness": "open-weight",
+    "version": "06-30-22",
+    "release_date": "2022-06-30",
+    "architecture": "SepFormer",
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/speechbrain/sepformer-wham16k-enhancement",
+    "license_weights": "Apache-2.0",
+    "license_code": "Apache-2.0",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "English (WSJ0-based)",
+    "language_detection": null,
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": null,
+    "streaming": null,
+    "batch": null,
+    "long_form": null,
+    "native_diarization": null,
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "SpeechBrain"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "gpu-workstation",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Model download"
+    },
+    "strengths": [],
+    "weaknesses": [
+      "Card SI-SNR inconsistent (13.8 vs 14.3 dB)"
+    ],
+    "source_ids": [
+      "S-WS06-366"
+    ],
+    "confidence": "medium",
+    "notes": null
+  },
+  {
+    "model_id": "asteroid-team/asteroid",
+    "name": "Asteroid source separation toolkit",
+    "developer": "asteroid-team (community)",
+    "category": "preprocessing",
+    "openness": "open-source",
+    "version": "0.7.0 (PyPI 2023-10-12)",
+    "release_date": "2023-10-12",
+    "architecture": null,
+    "parameters": null,
+    "weights_available": null,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": "MIT",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "No release since 0.7.0 (2023-10-12); the repo still receives pushes (2026-12-10 per WS10 verifier) (WS10 WS06-ID-11)",
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": null,
+    "language_detection": null,
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": null,
+    "streaming": null,
+    "batch": null,
+    "long_form": null,
+    "native_diarization": null,
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "PyTorch"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "gpu-workstation",
+      "offline_inference_verified": "unknown",
+      "internet_dependencies": null
+    },
+    "strengths": [],
+    "weaknesses": [],
+    "source_ids": [
+      "S-WS06-367",
+      "S-WS06-408"
+    ],
+    "confidence": "low",
+    "notes": "Recipes: ConvTasNet, TasNet, Deep Clustering, Chimera++, DPRNN, SudoRMRFNet, DPTNet, DCCRNet, DCUNet, Multi-Decoder DPRNN. Release date from PyPI."
+  },
+  {
+    "model_id": "desh2608/gss",
+    "name": "GSS (GPU guided source separation)",
+    "developer": "Desh Raj",
+    "category": "preprocessing",
+    "openness": "open-source",
+    "version": null,
+    "release_date": null,
+    "architecture": "Diarization-guided mask estimation + MVDR beamforming",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": "MIT",
+    "commercial_use": "yes",
+    "lifecycle": "research",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-server"
+    ],
+    "languages": "n/a",
+    "language_detection": null,
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": null,
+    "streaming": null,
+    "batch": null,
+    "long_form": null,
+    "native_diarization": null,
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "CuPy (CUDA)"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "gpu-workstation",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "none"
+    },
+    "strengths": [
+      "CHiME-6 dev in 1.3 h on 4 GPUs vs 20 h on 80 CPU jobs"
+    ],
+    "weaknesses": [
+      "Requires multichannel array audio plus RTTM diarization",
+      "GPU exclusive-thread mode advised"
+    ],
+    "source_ids": [
+      "S-WS06-368",
+      "S-WS06-369"
+    ],
+    "confidence": "medium",
+    "notes": "CHiME-8 NeMo baseline uses a GSS stage; page does not name this repo."
+  },
+  {
+    "model_id": "m-bain/whisperx",
+    "name": "WhisperX (faster-whisper ASR + wav2vec2 alignment + pyannote diarization)",
+    "developer": "Max Bain",
+    "category": "asr+diarization-service",
+    "openness": "open-source",
+    "version": "3.8.6 (3.8.7rc1 pre-release)",
+    "release_date": "2026-05-25",
+    "architecture": "faster-whisper ASR + wav2vec2 phoneme CTC forced alignment + pyannote VAD/diarization",
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": null,
+    "license_weights": "Mixed. Default per-language aligners (whisperx/alignment.py, read 2026-12-13): en torchaudio WAV2VEC2_ASR_BASE_960H (MIT); fr, de, es, it torchaudio VOXPOPULI_ASR_BASE_10K_* (CC-BY-NC-4.0); vi CC-BY-NC-4.0; da custom ('other'); tr CC-BY-4.0; sv CC0-1.0; hi, hr, he, gl no licence declared on HF; uk not checked (repo renamed); ja, zh, nl, pt, ar, cs, ru, pl, hu, fi, fa, el, ko, ur, te, ca, ml, no, nn, sk, sl, ro, eu, ka, lv, tl, id Apache-2.0. ASR weights Whisper (MIT); diarization pyannote speaker-diarization-community-1 (CC-BY-4.0, gated).",
+    "license_code": "BSD-2-Clause",
+    "commercial_use": "restricted",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "Alignment defaults en/fr/de/es/it via torchaudio; more via HF wav2vec2",
+    "language_detection": null,
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": "word",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "VAD Cut & Merge chunking",
+    "native_diarization": "no",
+    "diarization_notes": "No own diarization model: integrates third-party pyannote speaker-diarization-community-1 (CC-BY-4.0, gated, HF token) and assigns words to speakers",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "faster-whisper",
+        "PyTorch",
+        "pyannote.audio"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "gpu-workstation",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "HF downloads; HF token for diarization"
+    },
+    "strengths": [
+      "Word segmentation precision 84.1 / recall 60.3 on AMI (paper)",
+      "VAD chunking reduces repetition (Kincaid46 5-gram dups 131 to 75)"
+    ],
+    "weaknesses": [
+      "Numbers/currency outside alignment dictionary get no timing",
+      "Overlap handled poorly",
+      "Default aligners for fr, de, es, it and vi are non-commercial (CC-BY-NC-4.0) and several others declare no licence; commercial use needs an explicitly licensed --align_model per language",
+      "Large drift on 300 s non-English concatenations in Qwen vendor test (AAS it 5719, es 4550, fr 2052, de 993 ms); English 227.2 ms, about equal to NFA (226.7 ms)"
+    ],
+    "source_ids": [
+      "S-WS06-322",
+      "S-WS06-323",
+      "S-WS06-324",
+      "S-WS06-328",
+      "S-WS06-401",
+      "S-WS06-399",
+      "S-WS06-400",
+      "S-WS06-402"
+    ],
+    "confidence": "high",
+    "notes": "Same model_id as the WS05 record m-bain/whisperx (WS05: category asr+diarization-service, native_diarization no). One underlying system, so the coordinator should merge the two records (WS10 WS06-ID-03) and keep WS06's version 3.8.6 (PyPI 2026-05-25). Category changed here from 'alignment' to 'asr+diarization-service' to match. commercial_use restricted because several default aligners are non-commercial or unlicensed (WS10 WS06-COM-F02)."
+  },
+  {
+    "model_id": "mahmoudashraf97/ctc-forced-aligner",
+    "name": "ctc-forced-aligner",
+    "developer": "Mahmoud Ashraf",
+    "category": "alignment",
+    "openness": "open-weight",
+    "version": "1.0.2",
+    "release_date": "2025-02-09",
+    "architecture": "CTC forced alignment with MMS-300M acoustic model",
+    "parameters": "0.3B (default model)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/MahmoudAshraf/mms-300m-1130-forced-aligner",
+    "license_weights": "CC-BY-NC-4.0",
+    "license_code": "BSD-2-Clause",
+    "commercial_use": "restricted",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "README claims ~1130 languages; default model card lists 158",
+    "language_detection": null,
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": "word",
+    "streaming": null,
+    "batch": null,
+    "long_form": null,
+    "native_diarization": null,
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "PyTorch",
+        "HF Transformers"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "laptop-cpu",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Model download"
+    },
+    "strengths": [
+      "Claims at least 5x less memory than torchaudio forced alignment (no benchmark)"
+    ],
+    "weaknesses": [
+      "Default weights non-commercial; README advises another model for commercial use"
+    ],
+    "source_ids": [
+      "S-WS06-325",
+      "S-WS06-326",
+      "S-WS06-327"
+    ],
+    "confidence": "medium",
+    "notes": "Default weights MahmoudAshraf/mms-300m-1130-forced-aligner are 'a conversion from torchaudio to HF Transformers for the MMS-300M checkpoint trained on forced alignment dataset' (model card), i.e. the same underlying weights as torchaudio/mms_fa: count the licence and evidence once (WS10 WS06-ID-23)."
+  },
+  {
+    "model_id": "torchaudio/mms_fa",
+    "name": "torchaudio forced_align + MMS_FA bundle",
+    "developer": "PyTorch / Meta MMS",
+    "category": "alignment",
+    "openness": "open-weight",
+    "version": "torchaudio >=2.10 (current 2.11.1, PyPI 2026-10-28)",
+    "release_date": "2026-01-21",
+    "architecture": "CTC Viterbi forced alignment; MMS wav2vec2 acoustic model",
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://docs.pytorch.org/audio/main/generated/torchaudio.pipelines.MMS_FA.html",
+    "license_weights": "CC-BY-NC-4.0",
+    "license_code": "BSD-2-Clause (pytorch/audio LICENSE)",
+    "commercial_use": "restricted",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "Conflicting doc figures: the MMS_FA API reference says 'Trained on 31K hours of data in 1,130 languages'; the multilingual forced-alignment tutorial says 23K h and 1100+ languages; uroman romanization",
+    "language_detection": null,
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": "word",
+    "streaming": null,
+    "batch": null,
+    "long_form": null,
+    "native_diarization": null,
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "torchaudio"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "laptop-cpu",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Model download"
+    },
+    "strengths": [
+      "forced_align op retained in 2.10 on stable ABI; usable with any CTC model"
+    ],
+    "weaknesses": [
+      "MMS_FA weights non-commercial",
+      "torchaudio in maintenance mode",
+      "Tutorial still warns of removal in 2.9 (stale)"
+    ],
+    "source_ids": [
+      "S-WS06-332",
+      "S-WS06-333",
+      "S-WS06-334",
+      "S-WS06-335",
+      "S-WS06-336",
+      "S-WS06-403",
+      "S-WS06-414"
+    ],
+    "confidence": "medium",
+    "notes": "release_date is the 2.10 release date per issue #3902 (PyPI 2.10.0, 2026-01-21). Code is BSD-2-Clause, so the forced_align op can be used commercially with a permissively licensed CTC acoustic model; only the MMS_FA weights are CC-BY-NC-4.0 (WS10 WS06-ID-17 / COM-F06). Same underlying MMS-300M forced-alignment weights as the default model of mahmoudashraf97/ctc-forced-aligner (an HF conversion of this torchaudio checkpoint): count the licence and evidence once (WS10 WS06-ID-23)."
+  },
+  {
+    "model_id": "nvidia/nemo-forced-aligner",
+    "name": "NeMo Forced Aligner (NFA)",
+    "developer": "NVIDIA",
+    "category": "alignment",
+    "openness": "open-source",
+    "version": "NeMo Speech v3.0.0 (GitHub release 2026-08-07)",
+    "release_date": "2026-08-07",
+    "architecture": "CTC Viterbi alignment using NeMo CTC or hybrid CTC-Transducer models (CTC mode)",
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": null,
+    "license_weights": "Varies per NeMo checkpoint",
+    "license_code": "Apache-2.0",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "14+ languages via NeMo checkpoints",
+    "language_detection": null,
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": "word",
+    "streaming": null,
+    "batch": null,
+    "long_form": "1+ hour audio, memory-bound",
+    "native_diarization": null,
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "NeMo"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "gpu-workstation",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Model download"
+    },
+    "strengths": [
+      "Token/word/segment CTM and ASS output",
+      "Qwen-run AAS 101.2 ms human-labelled average over 4 subsets; 246.7 ms on 300 s concatenations (7-language average; English 226.7 ms vs WhisperX 227.2 ms)"
+    ],
+    "weaknesses": [
+      "CTC models only",
+      "Paper gives no numbers in abstract"
+    ],
+    "source_ids": [
+      "S-WS06-337",
+      "S-WS06-338",
+      "S-WS06-339",
+      "S-WS06-340",
+      "S-WS06-328",
+      "S-WS06-418"
+    ],
+    "confidence": "medium",
+    "notes": "commercial_use refers to code; checkpoint licences vary. github.com/NVIDIA/NeMo now resolves to NVIDIA-NeMo/Speech; NFA lives at tools/nemo_forced_aligner there. Previous release v2.7.3 (2026-04-23). NFA was introduced in 2023 (Interspeech 2023, S-WS06-339); release_date is the date of the recorded NeMo Speech release (WS10 WS06-ID-07)."
+  },
+  {
+    "model_id": "qwen/qwen3-forcedaligner-0.6b",
+    "name": "Qwen3-ForcedAligner-0.6B",
+    "developer": "Alibaba Qwen",
+    "category": "alignment",
+    "openness": "open-weight",
+    "version": "initial",
+    "release_date": "2026-01",
+    "architecture": "LLM-based non-autoregressive timestamp predictor",
+    "parameters": "0.9B per HF metadata (name says 0.6B)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/Qwen/Qwen3-ForcedAligner-0.6B",
+    "license_weights": "Apache-2.0",
+    "license_code": "Apache-2.0 (QwenLM/Qwen3-ASR toolkit)",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "11 (zh, en, yue, fr, de, it, ja, ko, pt, ru, es)",
+    "language_detection": null,
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": "word",
+    "streaming": null,
+    "batch": null,
+    "long_form": "Up to 5 minutes per call",
+    "native_diarization": null,
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "PyTorch / Transformers (Qwen3-ASR toolkit)"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "gpu-workstation",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Model download"
+    },
+    "strengths": [
+      "Vendor AAS 42.9 ms (MFA-labelled Raw, 10-language average) vs NFA 129.8 (7 languages) and WhisperX 133.2 (5 languages); English: 37.5 vs NFA 107.5 vs WhisperX 92.1",
+      "Vendor-only: AAS 52.9 ms on 300 s MFA-labelled concatenations (contradicted by a third-party test; see weaknesses and report section 4 C13)"
+    ],
+    "weaknesses": [
+      "5-minute limit needs chunking for meetings",
+      "Third-party test (Zolkepli 2026, arXiv 2610.17782v3, Tier B; the author builds a rival aligner): mean absolute word-boundary error 37.9 ms at 60 s and 44.3 ms at 120 s, but 990.1 ms at 300 s (13.03% of boundaries beyond 500 ms) in one pass over human-labelled test items joined into recordings of up to 300 s",
+      "Card evaluation datasets not named"
+    ],
+    "source_ids": [
+      "S-WS06-328",
+      "S-WS06-329",
+      "S-WS06-048",
+      "S-WS06-378"
+    ],
+    "confidence": "medium",
+    "notes": "Character- or word-level timestamps. Toolkit code Apache-2.0 (QwenLM/Qwen3-ASR LICENSE, read 2026-12-13; WS10 WS06-ID-19). Until the report section 3.6 P8 test runs, align on <=60 s VAD segments, not full 5-minute windows (WS10 WS06-N-05)."
+  },
+  {
+    "model_id": "montrealcorpustools/montreal-forced-aligner",
+    "name": "Montreal Forced Aligner",
+    "developer": "MontrealCorpusTools",
+    "category": "alignment",
+    "openness": "open-source",
+    "version": "3.4.5 (PyPI 2026-11-25; 3.4 line since 3.4.0, 2026-07-06)",
+    "release_date": "2026-11-25",
+    "architecture": "Kaldi GMM-HMM forced alignment",
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://github.com/MontrealCorpusTools/mfa-models",
+    "license_weights": "CC-BY-4.0 (mfa-models repository LICENSE; confirm per model page)",
+    "license_code": "MIT",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "Per pretrained model (not verified)",
+    "language_detection": null,
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": "word",
+    "streaming": null,
+    "batch": null,
+    "long_form": null,
+    "native_diarization": null,
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "conda-forge (Kaldi)"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "laptop-cpu",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Model download"
+    },
+    "strengths": [],
+    "weaknesses": [],
+    "source_ids": [
+      "S-WS06-330",
+      "S-WS06-331",
+      "S-WS06-387",
+      "S-WS06-415"
+    ],
+    "confidence": "medium",
+    "notes": "Pretrained models (mfa-models) are CC BY 4.0, so commercial use is allowed with attribution (WS10 WS06-COM-F07); confirm the licence on each model page used. Code MIT. 4.0 planned end of 2026. Architecture label from Kaldi dependency; acoustic model type not stated on page."
+  },
+  {
+    "model_id": "lowerquality/gentle",
+    "name": "Gentle",
+    "developer": "strob (GitHub; repo formerly under the lowerquality organisation)",
+    "category": "alignment",
+    "openness": "open-source",
+    "version": null,
+    "release_date": null,
+    "architecture": "Kaldi-based",
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": "MIT",
+    "commercial_use": "unknown",
+    "lifecycle": "GA",
+    "deprecation_notes": "Minimal maintenance: not archived; last default-branch commit 2025-02-16 per WS10 verifier (GitHub API pushed_at 2026-07-24, read 2026-12-13)",
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "Not stated",
+    "language_detection": null,
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": "word",
+    "streaming": null,
+    "batch": null,
+    "long_form": null,
+    "native_diarization": null,
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "Kaldi"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "laptop-cpu",
+      "offline_inference_verified": "unknown",
+      "internet_dependencies": null
+    },
+    "strengths": [],
+    "weaknesses": [],
+    "source_ids": [
+      "S-WS06-343",
+      "S-WS06-417"
+    ],
+    "confidence": "low",
+    "notes": "Canonical repo is strob/gentle; github.com/lowerquality/gentle redirects there (GitHub API, 2026-12-13). model_id kept as lowerquality/gentle for id stability (WS10 WS06-ID-06). Licence of the bundled Kaldi models not checked, so commercial_use stays unknown."
+  },
+  {
+    "model_id": "jianfch/stable-ts",
+    "name": "stable-ts",
+    "developer": "jianfch",
+    "category": "alignment",
+    "openness": "open-source",
+    "version": "2.19.1 (PyPI 2025-08-16; final release)",
+    "release_date": "2025-08-16",
+    "architecture": "Whisper cross-attention DTW + silence suppression; align() text-to-audio",
+    "parameters": null,
+    "weights_available": null,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": "MIT",
+    "commercial_use": "yes",
+    "lifecycle": "deprecated",
+    "deprecation_notes": "Archived 2026-05-30; 'development indefinitely paused'; still installable from PyPI (final release 2.19.1, 2025-08-16) (WS10 WS06-ID-05)",
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": null,
+    "language_detection": null,
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": "word",
+    "streaming": null,
+    "batch": null,
+    "long_form": null,
+    "native_diarization": null,
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "openai-whisper",
+        "faster-whisper",
+        "HF Transformers",
+        "MLX"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "laptop-cpu",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Model download"
+    },
+    "strengths": [],
+    "weaknesses": [
+      "Archived and read-only"
+    ],
+    "source_ids": [
+      "S-WS06-342",
+      "S-WS06-406"
+    ],
+    "confidence": "high",
+    "notes": "Optional Silero VAD (off by default)."
+  },
+  {
+    "model_id": "linto-ai/whisper-timestamped",
+    "name": "whisper-timestamped",
+    "developer": "LINAGORA (linto-ai)",
+    "category": "alignment",
+    "openness": "open-source",
+    "version": "1.15.9 (PyPI 2025-09-09)",
+    "release_date": "2025-09-09",
+    "architecture": "DTW on Whisper cross-attention weights",
+    "parameters": null,
+    "weights_available": null,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": "AGPL-3.0",
+    "commercial_use": "restricted",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": null,
+    "language_detection": null,
+    "code_switching": null,
+    "punctuation_casing": null,
+    "keyword_prompting": null,
+    "timestamps": "word",
+    "streaming": null,
+    "batch": null,
+    "long_form": null,
+    "native_diarization": null,
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": "Offers VAD before Whisper to reduce hallucinations on silence; notes newer Silero versions can give many false alarms on some audios",
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "openai-whisper",
+        "HF Transformers"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "laptop-cpu",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Model download"
+    },
+    "strengths": [],
+    "weaknesses": [
+      "AGPL-3.0 copyleft",
+      "Described as intended for experimental purposes"
+    ],
+    "source_ids": [
+      "S-WS06-341",
+      "S-WS06-411"
+    ],
+    "confidence": "medium",
+    "notes": "Conflicting licence metadata: the GitHub repo states AGPL-3.0, PyPI metadata says 'GPLv3'. Treat as AGPL-3.0 (the stricter) until clarified (WS10 WS06-ID-16)."
+  }
+]

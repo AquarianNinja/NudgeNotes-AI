@@ -1,0 +1,31 @@
+model_id,item,status,tier,evidence,note
+ustc-nercslip/notsofar1-system,licence_commercial_clear,no,C,S-WS13TABT40-029;S-WS13TABT40-028,"Nothing is licensed. The team repository (read 2026-12-14) has 2 commits, a README and no LICENSE. It links only a data-simulation fork and a cACGMM refinement sub-repo, and no system code or weights are published."
+ustc-nercslip/notsofar1-system,offline_verified,unknown,,,"The report describes local GPU inference, but the system is not released, so offline use cannot be checked."
+ustc-nercslip/notsofar1-system,streaming_supported,no,B,S-WS13TABT40-028,"Offline session-level processing: whole-session clustering, NSD and cACGMM rectification over 120 s windows, GSS separation, then ASR. No streaming mode."
+ustc-nercslip/notsofar1-system,speaker_limit_documented,no,B,S-WS13TABT40-028,The team report states no maximum speaker count. NOTSOFAR-1 meetings have 4-8 speakers.
+ustc-nercslip/notsofar1-system,overlap_handling_documented,yes,B,S-WS13TABT40-028,"Overlap segment detection, CSS on overlapping segments, NSD-MS2S, and GSS/JDS per-speaker separation before ASR (see the diar-overlap row)."
+ustc-nercslip/notsofar1-system,no_default_telemetry,unknown,,,No code released to check.
+ustc-nercslip/notsofar1-system,active_maintenance,no,C,S-WS13TABT40-029;S-WS13TABT40-028,"One-off CHiME-8 (2024) challenge submission. The team repo holds only a README pointing to two sub-repos, and nothing is released to maintain."
+ustc-nercslip/notsofar1-system,sdk_or_api_maturity,no,C,S-WS13TABT40-029,"No system code, SDK or API has been released."
+ustc-nercslip/notsofar1-system,ungated_download,no,C,S-WS13TABT40-029,"Nothing is downloadable for the system: no weights are published, and the repo contains no system code."
+ustc-nercslip/notsofar1-system,data_controls,n/a,,,Local research system; no hosted service handles the audio.
+espnet/speechlm-diarization,licence_commercial_clear,no,C,S-WS13TABT40-031;S-WS13TABT40-030;S-WS11BASELINE1C-030,"Nothing model-specific is licensed. The paper links no code, recipe or checkpoint, and the espnet HF org has no matching checkpoint (searched 2026-12-14). The ESPnet toolkit itself is Apache-2.0, but that does not license an unreleased model."
+espnet/speechlm-diarization,offline_verified,unknown,,,"Not released, so offline use cannot be checked."
+espnet/speechlm-diarization,streaming_supported,no,B,S-WS13TABT40-030,"Offline: recordings are decoded as non-overlapping 30-second segments, and VBx links speakers across the whole meeting afterwards. No streaming mode."
+espnet/speechlm-diarization,speaker_limit_documented,yes,B,S-WS13TABT40-030,"Speaker tokens <spk1>-<spk5>: 'we restrict each recording to a fixed five-speaker inventory' (about 10% of the data involve more speakers). Overlap tokens cover up to 3 simultaneous speakers, with 4 or more mapped to one token. Labels are local to each 30 s window until VBx linking."
+espnet/speechlm-diarization,overlap_handling_documented,yes,B,S-WS13TABT40-030,"Auxiliary overlap-detection task and overlap-capable outputs, with an overlap-region DER of 46.01% published (see the diar-overlap row)."
+espnet/speechlm-diarization,no_default_telemetry,unknown,,,No code released to check.
+espnet/speechlm-diarization,active_maintenance,no,B,S-WS13TABT40-030;S-WS13TABT40-031,"Research paper (2026-09-19, IEEE SLT 2026) with nothing released to maintain. The ESPnet toolkit is active (last push 2026-12-13), but no recipe for this system exists."
+espnet/speechlm-diarization,sdk_or_api_maturity,no,B,S-WS13TABT40-030;S-WS13TABT40-031,"No code, recipe, SDK or API for this system has been released."
+espnet/speechlm-diarization,ungated_download,no,C,S-WS13TABT40-031,Nothing is downloadable: no checkpoint is published (espnet/speechlm_unified_v1_1.7B is not tied to this paper by any document).
+espnet/speechlm-diarization,data_controls,n/a,,,Research system; no hosted service handles the audio.
+fano/eend-ta,licence_commercial_clear,no,C,S-WS13TABT40-033;S-WS13TABT40-032,"Nothing is licensed. The paper links no code or weights, and no EEND-TA weights were found on Hugging Face (searched 2026-12-14)."
+fano/eend-ta,offline_verified,unknown,,,"The paper benchmarks local CPU/GPU inference, but the model is not released, so offline use cannot be checked."
+fano/eend-ta,streaming_supported,no,B,S-WS13TABT40-032,Offline non-autoregressive EEND that decodes whole recordings ('one by one' in the RTF benchmark). No streaming or online mode is described.
+fano/eend-ta,speaker_limit_documented,yes,B,S-WS13TABT40-032,'Our models were trained to predict up to S=8 speakers' (the C4 S4 variant up to 4).
+fano/eend-ta,overlap_handling_documented,yes,B,S-WS13TABT40-032,Multi-label EEND with overlapping speaker activity; DER scored including overlaps (see the diar-overlap row).
+fano/eend-ta,no_default_telemetry,unknown,,,No code released to check.
+fano/eend-ta,active_maintenance,no,B,S-WS13TABT40-032;S-WS13TABT40-033,Interspeech 2025 paper (arXiv 2025-09-18) with nothing released to maintain.
+fano/eend-ta,sdk_or_api_maturity,no,B,S-WS13TABT40-032;S-WS13TABT40-033,"No code, SDK or API for EEND-TA has been released. Whether Fano Labs' commercial products use it is not documented."
+fano/eend-ta,ungated_download,no,C,S-WS13TABT40-033,Nothing is downloadable: no weights or code were found.
+fano/eend-ta,data_controls,n/a,,,Research model; no hosted service for it is documented.

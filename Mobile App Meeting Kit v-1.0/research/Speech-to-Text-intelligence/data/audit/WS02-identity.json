@@ -1,0 +1,437 @@
+{
+  "workstream": "WS02",
+  "lens": "identity-lifecycle-availability-categorisation",
+  "auditor": "WS10 independent audit (identity lens)",
+  "audit_date": "2026-12-13",
+  "status": "complete",
+  "scope_note": "61 records (>45): rule requires all 46 high/medium-confidence records plus a 50% sample of the 15 low-confidence ones. Because Hub API checks are cheap, every HF-hosted record (54) is checked via https://huggingface.co/api/models/<repo>; the 7 non-HF records (Vosk, Picovoice, 5 OS/browser engines) are checked against vendor pages. Extra scrutiny on post-mid-2025 releases, shortlist top-10, and every deprecation/removal claim.",
+  "planned_claims": [
+    "P01 Every HF record: repo exists, public, not disabled; stated revision SHA + lastModified match; createdAt vs stated release_date; gated flag; licence tag; safetensors parameter count vs stated parameters; weights files downloadable",
+    "P02 Shortlist top-10 identities: parakeet-tdt-0.6b-v3, cohere-transcribe-2.0, cohere-transcribe-2.0-nano, Qwen3-ASR-1.7B/0.6B, NVIDIA-Nemotron-3.5-Transcribe-30B-A4B, MOSS-Transcribe-Diarize, whisper-large-v3-turbo, nemotron-3.5-asr-streaming-0.6b, moonshine-streaming-medium/small/tiny, granite-speech-5.0-470m-turboctc",
+    "P03 Post-mid-2025 releases: Cohere Transcribe 2.0 + Nano (2026-12-04, ungated, 2B/450M, 14 langs, word timestamps, no diarization); Nemotron 3.5 Transcribe 30B-A4B (2026-10-07, 34B/4.3B active, OpenMDW-1.1, <=4 speakers, 40 langs); Nemotron 3.5 ASR Streaming 0.6B (2026-05-15 vs card 'June 4 2026'); VibeVoice-ASR / -BitNet / -Streaming-7B; MOSS-Transcribe-Diarize (0.9B, 2026-07-09, 90 min, 50+ langs); Granite Speech 5.0 2B + 470M TurboCTC (7 langs since 2026-10-21); Granite 4.0 1B Speech; Qwen3-ASR (2026-01-28, 52 langs); Voxtral Mini 4B Realtime 2602 (release 2026-01-21?); Gemma 4 E4B (Apache-2.0?, 30 s audio); GigaAM-v4 / Multilingual-v2; Omnilingual ASR v2 (hf-audio); Rumble-2-Flash; Whistle; Parakeet Ultra; TheWhisper; Fun-ASR-Nano-2512; FireRedASR2-AED; GLM-ASR-Nano-2512; Moonshine Streaming",
+    "P04 Lifecycle claims: CrisperWhisper v1 'deprecated'; cohere-transcribe-03-2026 'deprecated'; Android createOnDeviceSpeechRecognizer 'Deprecated in API level 10000'; ML Kit GenAI speech 'beta 1.0.0-beta1'; Web Speech processLocally 'unknown'; OAL removals (distil-large-v3.5 + Phonon-2 2026-11-20; canary-qwen-2.5b, Audio8-ASR-0.1B, Fun-ASR-Nano-2512-hf 2026-12-09); OAL additions (Nemotron 30B 2026-10-28, Cohere 2.0 2026-12-07, Granite 5.0 2026-10-21, Gemma 4 2026-09-11)",
+    "P05 Categorisation: audio-llm vs dedicated-asr labels (Qwen3-ASR, Canary-Qwen, Granite Speech, Fun-ASR-Nano, GLM-ASR, VibeVoice, MOSS); openness labels (open-source vs open-weight) consistency; Picovoice + OS engines separated; diarization vs speaker identification; duplicates within WS02",
+    "P06 Capability claims: native diarization (Nemotron 30B, VibeVoice-ASR, VibeVoice-Streaming, MOSS, Picovoice Leopard); streaming labels (Qwen3-ASR 'native', Cohere 'simulated', Moonshine/Kyutai/GigaAM/Voxtral Realtime 'native'); word timestamps (Cohere 2.0, Parakeet, Canary-1b-v2, Qwen3 via aligner, Nemotron 30B); language counts (Whisper 99, Parakeet v3 25, Qwen3 52, Nemotron 40, MOSS 50+, VibeVoice 50+, Omnilingual 1600+, GigaAM-ML 21, Granite 6/7, Voxtral Realtime 13, Cohere 14)",
+    "P07 Discovery-log claims: 'Nemotron 3.5 Transcribe Lite' not on Hub; Qwen3-ASR-Flash API-only; Mistral Transcribe 3 API-only; granite-speech-5.0-470m-turboctc-nc exists; parakeet-unified-en-0.6b; nemotron-labs-unified-asr-0.6b; parakeet-redux; ishiki-asr-1.0; CrisperWhisper2.0_large licence",
+    "P08 Non-HF records: Vosk small en-us 0.15 (40M, Apache-2.0); Picovoice Leopard v3.0.0 (2025-12-09, 8 languages, speaker diarization, AccessKey online validation); Apple SpeechTranscriber/DictationTranscriber 26.0+; Windows.Media.SpeechRecognition; MDN processLocally"
+  ],
+  "progress_log": [
+    {
+      "t": "2026-12-13",
+      "note": "skeleton written; planned claims listed"
+    },
+    {
+      "t": "2026-12-13",
+      "note": "batch 1: Hub API metadata fetched for all 53 HF records + 16 discovery-log repos (all 200 except Qwen/Qwen3-ASR-Flash 401); raw cards fetched; OAL Space init.py changelog read; Mistral news pages read via curl (WebFetch returned 503)."
+    },
+    {
+      "t": "2026-12-13",
+      "note": "Batch 2: re-issued WS02-ID-002 (added granite-4.0-1b-speech 2026-03-06); added WS02-ID-007..021 (Cohere/Gemma dates, createdAt method, Android lifecycle caveat, Nemotron max_speakers, Rumble record, category rule, TurboCTC revision attribution, Qwen3 streaming/timestamp limits, parameter counts, Apple timestamps, Web Speech support, Whistle size, Nemotron 'Lite' identity, section cross-reference) and 25 confirmed samples. Audit complete."
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "WS02-ID-001",
+      "severity": "important",
+      "location": "data/partials/WS02-models.json release_date of nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b, nvidia/nemotron-3.5-asr-streaming-0.6b, nvidia/nemotron-speech-streaming-en-0.6b, nvidia/parakeet-tdt-0.6b-v2, nvidia/parakeet-tdt-0.6b-v3, nvidia/canary-1b-v2, nvidia/canary-qwen-2.5b; report section 3.2 'Released' column",
+      "claim": "release_date values 2026-10-07, 2026-05-15, 2025-12-17, 2025-04-15, 2025-08-04, 2025-08-04, 2025-06-26 respectively",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "Every one of these values equals the Hub API createdAt (private repo creation), not the release date. Each NVIDIA card has an explicit 'Release Date' section (raw README, accessed 2026-12-13): Nemotron 3.5 Transcribe 30B-A4B 'Hugging Face 10/28/2026' and 'NGC 10/28/2026' (OAL changelog also adds it 28-10-2026, v1.13.1); nemotron-3.5-asr-streaming-0.6b 'Hugging Face [06/04/2026]'; nemotron-speech-streaming-en-0.6b 'Hugging Face [03/13/2026]' with 'older checkpoint [01/05/2026]'; parakeet-tdt-0.6b-v2 '05/01/2025'; parakeet-tdt-0.6b-v3 'Huggingface 08/14/2025'; canary-1b-v2 'Huggingface 08/14/2025'; canary-qwen-2.5b 'Huggingface 07/17/2025'. The records' own notes already relay one of these (record 6 notes: 'Card says June 4 2026 multilingual successor released').",
+      "evidence_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B (also https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B, https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b, https://huggingface.co/nvidia/nemotron-speech-streaming-en-0.6b, https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2, https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3, https://huggingface.co/nvidia/canary-1b-v2, https://huggingface.co/nvidia/canary-qwen-2.5b)",
+      "proposed_correction": "Set release_date: nemotron-3.5-transcribe-30b-a4b 2026-10-28; nemotron-3.5-asr-streaming-0.6b 2026-06-04; nemotron-speech-streaming-en-0.6b 2026-01-05 (first public checkpoint; current checkpoint 2026-03-13); parakeet-tdt-0.6b-v2 2025-05-01; parakeet-tdt-0.6b-v3 2025-08-14; canary-1b-v2 2025-08-14; canary-qwen-2.5b 2025-07-17. Optionally keep Hub createdAt in notes as 'repo created'. Report 3.2 column: Nemotron streaming EN 2026-01 (not 2025-12), Nemotron 3.5 ASR streaming 2026-06 (not 2026-05), Parakeet v2 2025-05 (not 2025-04), Canary-Qwen 2025-07 (not 2025-06)."
+    },
+    {
+      "finding_id": "WS02-ID-002",
+      "severity": "important",
+      "location": "data/partials/WS02-models.json release_date of ibm-granite/granite-speech-5.0-2b, ibm-granite/granite-speech-5.0-470m-turboctc and ibm-granite/granite-4.0-1b-speech; report section 3.2 'Released' column",
+      "claim": "granite-speech-5.0-2b released 2026-10-07; granite-speech-5.0-470m-turboctc released 2026-08-04; granite-4.0-1b-speech released 2026-02-27",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "All three values are Hub createdAt timestamps (2026-10-07T16:10, 2026-08-04, 2026-02-27T22:26). The cards (raw README, accessed 2026-12-13) say otherwise. granite-speech-5.0-2b: '**Release Date**: October 20, 2026'. granite-speech-5.0-470m-turboctc: '**Release Date**: October 21, 2026 (original English-only release: August 25, 2026)'. granite-4.0-1b-speech: '**Release Date**: March 6, 2026'. The OAL changelog independently adds 'IBM Granite Speech 5.0 Turbo CTC models' on 25-08-2026 (v1.8.1) and granite-speech-5.0-2b on 21-10-2026 (v1.12.3).",
+      "evidence_url": "https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc (also https://huggingface.co/ibm-granite/granite-speech-5.0-2b, https://huggingface.co/ibm-granite/granite-4.0-1b-speech, https://huggingface.co/spaces/hf-audio/open_asr_leaderboard/blob/main/init.py)",
+      "proposed_correction": "Set granite-speech-5.0-2b release_date to 2026-10-20. Set granite-speech-5.0-470m-turboctc to 2026-08-25 (English-only), with the note 'multilingual 7-language revision released 2026-10-21'. Set granite-4.0-1b-speech to 2026-03-06. In the report table, the granite-4.0-1b-speech 'Released' value becomes 2026-03 (not 2026-02), and TurboCTC reads 2026-08-25 / 2026-10-21 (multilingual)."
+    },
+    {
+      "finding_id": "WS02-ID-003",
+      "severity": "important",
+      "location": "data/partials/WS02-models.json release_date of mistralai/voxtral-mini-3b-2507, mistralai/voxtral-small-24b-2507, mistralai/voxtral-mini-4b-realtime-2602; report section 3.2 'Released' column (Voxtral Realtime shown as 2026-01)",
+      "claim": "Voxtral Mini 3B and Voxtral Small 24B released 2025-07-01; Voxtral Mini 4B Realtime 2602 released 2026-01-21",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "Values equal Hub createdAt (2025-07-01T14:11 / 14:11 and 2026-01-21T17:22). Mistral's announcement pages (fetched with curl 2026-12-13; WebFetch returned HTTP 503): https://mistral.ai/news/voxtral has datePublished 2025-07-15T12:00:00Z ('July 15, 2025'); https://mistral.ai/news/voxtral-transcribe-2 has datePublished 2026-02-04T16:00:00Z and states 'Voxtral Realtime is open-weights under the Apache 2.0 license ... We're releasing the model weights under Apache 2.0 on the Hugging Face Hub'. The '2602' suffix in the model name also matches February 2026.",
+      "evidence_url": "https://mistral.ai/news/voxtral-transcribe-2 (also https://mistral.ai/news/voxtral)",
+      "proposed_correction": "voxtral-mini-3b-2507 and voxtral-small-24b-2507 release_date 2025-07-15; voxtral-mini-4b-realtime-2602 release_date 2026-02-04; report table Voxtral Realtime 'Released' 2026-02."
+    },
+    {
+      "finding_id": "WS02-ID-004",
+      "severity": "important",
+      "location": "data/partials/WS02-models.json record coherelabs/cohere-transcribe-03-2026 (lifecycle, deprecation_notes)",
+      "claim": "lifecycle 'deprecated'; deprecation_notes 'Superseded by cohere-transcribe-2.0 (2026-12-04) per 2.0 card'",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "The Cohere Transcribe 2 card (raw README, rev e317dfd3fbb3, accessed 2026-12-13) calls 2.0 'the successor to cohere-transcribe-03-2026' and refers to 03-2026 as 'the previous release'; it contains no deprecation, end-of-support or removal statement. Hub API (accessed 2026-12-13): CohereLabs/cohere-transcribe-03-2026 is public, not disabled, gated 'auto', lastModified 2026-12-07, 4.13 GB model.safetensors still listed - i.e. still downloadable after terms acceptance. Its README is behind the gate (raw README returned HTTP 401), so no deprecation notice could be read there either. 'Superseded' is not the same lifecycle state as 'deprecated'.",
+      "evidence_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0 (also https://huggingface.co/api/models/CohereLabs/cohere-transcribe-03-2026)",
+      "proposed_correction": "Set lifecycle 'GA' (or 'GA - superseded'), deprecation_notes null, and move 'superseded by cohere-transcribe-2.0 (2026-12-04)' into notes. If the fixer wants 'deprecated', it needs a Cohere statement that says so; none was found."
+    },
+    {
+      "finding_id": "WS02-ID-005",
+      "severity": "minor",
+      "location": "workstreams/WS02-local-asr-models.md section 2.2 row 'ibm-granite/granite-speech-5.0-470m-turboctc-nc'",
+      "claim": "'Exists (2026-08-17). Not read. Licence suffix suggests non-commercial. Not verified.'",
+      "issue_type": "unsupported",
+      "verdict": "corrected",
+      "evidence": "Hub API: repo exists, created 2026-08-17, licence tag cc-by-nc-sa-4.0. Card (raw README, accessed 2026-12-13): 'Disclaimer: This model is intended for research and non-commercial use-only'; 'compact 470 million parameter English ASR model'; '**Release Date**: August 25, 2026'; '**License:** CC-BY-NC-SA-4.0'.",
+      "evidence_url": "https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc-nc",
+      "proposed_correction": "Replace with: 'Verified: CC-BY-NC-SA-4.0, research/non-commercial only, English-only 470M CTC, released 2026-08-25. Not eligible for commercial shortlist.'"
+    },
+    {
+      "finding_id": "WS02-ID-006",
+      "severity": "minor",
+      "location": "workstreams/WS02-local-asr-models.md section 3.1 headline 1 and section 3.6 B ('OAL v1.18.0 (4 Dec 2026), relayed in the Cohere Transcribe 2 card'); related WS02-benchmarks.csv relay rows for coherelabs/cohere-transcribe-2.0 and -nano",
+      "claim": "Cohere Transcribe 2.0 (4.97) and Nano (5.77) 9-set averages are part of the relayed OAL v1.18.0 (4 Dec 2026) table",
+      "issue_type": "other",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "OAL Space init.py (accessed 2026-12-13) shows v1.18.0 (04-12-2026) only added Urdu/Vietnamese and KrokoMusci; Cohere Transcribe 2.0 and Nano were added on 07-12-2026 (v1.18.1). The card caption says 'Competitor values are from Open ASR Leaderboard v1.18.0 (4 December 2026)', so the Cohere rows in that table are Cohere-supplied, not values published on OAL v1.18.0. The card's summary table says leaderboard rows are 'the leaderboards' published results', which could only be v1.18.1 or later. The live board/results dataset is not readable unauthenticated (dataset API returned 401), so the 4.97/5.77 values could not be matched to an OAL release.",
+      "evidence_url": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard/blob/main/init.py",
+      "proposed_correction": "Label the Cohere 2.0 / Nano rows 'vendor-supplied in Cohere card (OAL added the models in v1.18.1, 2026-12-07); competitor rows relayed from OAL v1.18.0'. Keep Tier C. WS03 should confirm 4.97/5.77 against v1.18.1+ if the results dataset becomes readable."
+    },
+    {
+      "finding_id": "WS02-ID-007",
+      "severity": "minor",
+      "location": "data/partials/WS02-models.json release_date of coherelabs/cohere-transcribe-2.0, coherelabs/cohere-transcribe-2.0-nano and coherelabs/cohere-transcribe-03-2026. Report: section 2.1 'Cohere' row ('was released 2026-12-04'), the section 3.2 rows (Released 2026-12-04), and the risk text of shortlist #2 in section 3.8 ('released 2026-12-04')",
+      "claim": "Cohere Transcribe 2.0 and 2.0 Nano were released 2026-12-04; cohere-transcribe-03-2026 was released 2026-03-24",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "All three values equal the Hub createdAt (repo creation). Cohere's launch post 'Cohere Transcribe 2: Open-Weight Speech Recognition' (fetched with curl on 2026-12-13, because WebFetch was unavailable) has datePublished 2026-12-07T14:00:59Z and says 'Transcribe 2 and Transcribe 2 Nano are available today ... Download the open weights from Hugging Face'. The technical report linked from the 2.0 card has datePublished 2026-12-07, and its URL slug ends -2026-12-07. OAL also added both models on 07-12-2026 (v1.18.1). The original launch post 'Cohere Transcribe: Open-Source Speech Recognition' (cohere.com/blog/transcribe) has datePublished 2026-03-26. The 2.0 post calls the older model 'the original Cohere Transcribe (03-2026)' and contains no deprecation wording, which supports WS02-ID-004.",
+      "evidence_url": "https://cohere.com/blog/transcribe-2 (also https://cohere.com/research/papers/cohere-transcribe-2-0-robust-speech-recognition-with-timestamps-2026-12-07, https://cohere.com/blog/transcribe)",
+      "proposed_correction": "Set cohere-transcribe-2.0 and -nano release_date to 2026-12-07 (repo created 2026-12-04). Set cohere-transcribe-03-2026 release_date to 2026-03-26 (repo created 2026-03-24). Update the 2.1, 3.2 and 3.8 text to match. Keep '4 Dec 2026' only as the date of the OAL v1.18.0 competitor snapshot, not as the model release date."
+    },
+    {
+      "finding_id": "WS02-ID-008",
+      "severity": "minor",
+      "location": "data/partials/WS02-models.json google/gemma-4-e4b-it release_date; section 2.2 discovery log (Gemma family coverage)",
+      "claim": "Gemma 4 E4B release_date 2026-03-02",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "The value equals the Hub createdAt (2026-03-02). Google's Gemma releases page (fetched with curl 2026-12-13) lists 'March 31, 2026 - Release of Gemma 4 in E2B, E4B, 31B and 26B A4B sizes'. The same page lists 'June 3, 2026 - Release of Gemma 4 12B Unified'. The google/gemma-4-12B-it card (Apache-2.0, repo created 2026-05-23) says audio is 'featured natively on the E2B, E4B, and 12B models' and lists 'Automatic speech recognition (ASR)' among the audio tasks. That audio-capable sibling is missing from WS02's records and its discovery log, which lists only E2B as a variant.",
+      "evidence_url": "https://ai.google.dev/gemma/docs/releases (also https://huggingface.co/google/gemma-4-12B-it)",
+      "proposed_correction": "Set release_date to 2026-03-31; the report table's 2026-03 stays correct. Add google/gemma-4-12B-it (Gemma 4 12B Unified, released 2026-06-03, Apache-2.0, native audio input) to the section 2.2 discovery log as an audio-LLM candidate: identity verified, capability not benchmarked."
+    },
+    {
+      "finding_id": "WS02-ID-009",
+      "severity": "minor",
+      "location": "data/partials/WS02-models.json release_date field (method) across the 53 Hugging Face records; report section 3.2 'Released' column",
+      "claim": "release_date values are model release dates",
+      "issue_type": "unsupported",
+      "verdict": "unverifiable",
+      "evidence": "For 50 of the 53 HF records, release_date equals the Hub API createdAt date. That is the repo creation date, which is often a private repo created before the public release.\n- 17 of those 50 were checked against vendor-published dates and are wrong: WS02-ID-001 (7 NVIDIA), WS02-ID-002 (3 IBM), WS02-ID-003 (3 Mistral), WS02-ID-007 (3 Cohere) and WS02-ID-008 (Gemma 4).\n- 4 differ from the vendors' GitHub release news by one day only: qwen3-asr-1.7b and -0.6b (GitHub 2026-01-29), vibevoice-asr-bitnet (GitHub 2026-07-23) and vibevoice-asr-streaming-7b (GitHub 2026-09-03).\n- Only 3 records were matched to a vendor date: moss-transcribe-diarize (card news 2026-07-09), vibevoice-asr (GitHub 2026-01-21) and fireredasr2-aed (card news 2026-02-12).\n- The remaining 29 have no vendor date in the card or in the pages fetched, so they are still repo-creation or month-level values: whisper-large-v3, whisper-large-v3-turbo, whisper-small, distil-large-v3.5, crisperwhisper, canary-180m-flash, multitalker-parakeet-streaming-0.6b-v1, moonshine-streaming tiny/small/medium, kyutai stt-1b-en_fr and stt-2.6b-en, gigaam-v4, gigaam-multilingual-v2, omniasr-llm-7b-v2, omniasr-ctc-300m-v2, mms-1b-all, reazonspeech-k2-v2, thewhisper-large-v3-turbo, kotoba-whisper-v2.2, kroko-asr, whistle, parakeet-ultra, rumble-2-flash, phi-4-multimodal-instruct, fun-asr-nano-2512 and glm-asr-nano-2512 (month only), plus sensevoicesmall and dolphin-small (month-level, not vendor-verified).\nOn rumble-2-flash: the repo was created 2026-10-14, and the card's earliest dated statement is OAL v1.16.1 (18-11-2026).",
+      "evidence_url": "https://huggingface.co/api/models/nvidia/parakeet-tdt-0.6b-v3",
+      "proposed_correction": "Choose one of two treatments.\n- Verify each date against a vendor announcement.\n- Store the Hub value as 'repo_created' and set release_date to null or mark it 'Not Independently Verified'.\nApply the vendor dates in WS02-ID-001/002/003/007/008. The four one-day offsets are time-zone-level and can stay with a note. Mention the method in report section 1."
+    },
+    {
+      "finding_id": "WS02-ID-010",
+      "severity": "minor",
+      "location": "data/partials/WS02-models.json google/android-speechrecognizer lifecycle and deprecation_notes",
+      "claim": "lifecycle 'deprecated'",
+      "issue_type": "deprecated",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "The Android API reference for SpeechRecognizer (last updated 2026-12-04 UTC, fetched 2026-12-13) marks only two methods 'Deprecated in API level 10000': createOnDeviceSpeechRecognizer(Context) and isOnDeviceRecognitionAvailable(Context). It names no replacement. createSpeechRecognizer, checkRecognitionSupport, triggerModelDownload and the rest of the class carry no deprecation. Build.VERSION_CODES defines CUR_DEVELOPMENT = 10000 as 'Magic version number for a current development build, which has not yet turned into an official release'. The deprecation is therefore announced for an unreleased platform version and covers the on-device factory and availability check, not the engine as a whole.",
+      "evidence_url": "https://developer.android.com/reference/android/speech/SpeechRecognizer (also https://developer.android.com/reference/android/os/Build.VERSION_CODES)",
+      "proposed_correction": "Set lifecycle to 'GA'. Set deprecation_notes to: 'createOnDeviceSpeechRecognizer and isOnDeviceRecognitionAvailable are marked deprecated in API level 10000 (CUR_DEVELOPMENT, unreleased); no replacement is named; the rest of SpeechRecognizer is not deprecated'. Keep the risk flag on the on-device path. The section 3.9 wording is already accurate."
+    },
+    {
+      "finding_id": "WS02-ID-011",
+      "severity": "important",
+      "location": "data/partials/WS02-models.json nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b max_speakers. Report: shortlist #5 in section 3.8 ('Strongest documented native speaker-attributed transcription: <=4 speakers ...') and the section 3.1 headline (line 142)",
+      "claim": "max_speakers 4 / '<=4 speakers'",
+      "issue_type": "unsupported",
+      "verdict": "corrected",
+      "evidence": "Card (raw README, rev c889ab03f31f, accessed 2026-12-13): the 'Who said what, and when' example prompt lists four tags '<spk:0> <spk:1> <spk:2> <spk:3>'. Other documented prompts are open-ended: 'Start every speaker turn with a speaker tag such as <spk:0>, <spk:1>, <spk:2>, etc.; assign one stable tag per speaker' and 'Put a distinct <spk:N> tag before every speaker turn, assigning a different N to every speaker'. The training data include 'AuMix examples combining source recordings into conversations of up to eight speakers'. The card states no maximum speaker count. The record's own diarization_notes trace the 4 to the documented prompt, so the structured field turns an example into a limit. This matters for meetings with more than four participants.",
+      "evidence_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+      "proposed_correction": "Set max_speakers to null (not stated by the vendor). Set diarization_notes to: 'example prompt uses 4 tags; open-ended <spk:N> prompts documented; trained on mixtures of up to 8 speakers; no stated maximum. Test on meetings with more than 4 speakers'. In section 3.8 #5, replace '<=4 speakers' with 'no stated speaker cap (example prompt uses 4 tags; training mixtures up to 8)'."
+    },
+    {
+      "finding_id": "WS02-ID-012",
+      "severity": "minor",
+      "location": "data/partials/WS02-models.json reson8/rumble-2-flash (parameters, language_detection, local.offline_inference_verified, notes); report section 3.2 row ('0.5B (3rd-party)') and section 5 ('Cards for Rumble-2-Flash (fetch failed)')",
+      "claim": "parameters '0.5B (per GigaAM-Multilingual-v2 card comparison; vendor card not read)'; language_detection 'unknown'; no parent model recorded",
+      "issue_type": "unsupported",
+      "verdict": "corrected",
+      "evidence": "The vendor card is readable (raw README, rev 95bd5f9133a2, accessed 2026-12-13).\n- Badges: 'Parameters-0.5B', 'Languages-45' and 'License-Apache_2.0'.\n- Front matter: base_model Qwen/Qwen3-ASR-0.6B. The Hub API adds the tag base_model:finetune:Qwen/Qwen3-ASR-0.6B and config.model_type qwen3_asr. Hub safetensors count: 508.6M BF16.\n- Usage: local Transformers inference (AutoModelForMultimodalLM) and 'vllm serve Reson8/Rumble-2-Flash'. The language argument says 'omit to detect automatically', so automatic language detection is supported.\n- Leaderboard: the card says 'Evaluated on the Open ASR Leaderboard (release 18-11-2026, v1.16.1) ... Average WER on the leaderboard: 6.60 (RTFx 6338)', which matches WS02's relayed 6.60 / 6,338.",
+      "evidence_url": "https://huggingface.co/Reson8/Rumble-2-Flash (also https://huggingface.co/api/models/Reson8/Rumble-2-Flash)",
+      "proposed_correction": "- parameters: '0.5B (vendor card; 508.6M BF16 on Hub)'.\n- language_detection: 'yes'.\n- local runtimes: Transformers + vLLM, with offline_inference_verified 'documented'.\n- notes/architecture: add 'fine-tune of Qwen/Qwen3-ASR-0.6B (qwen3_asr architecture)'.\n- streaming: leave 'unknown', because the card does not document it.\n- benchmarks: cite 6.60 / 6,338 to the vendor card (OAL v1.16.1).\n- Remove the 'card fetch failed' gap.\n- For the category mismatch, see WS02-ID-013."
+    },
+    {
+      "finding_id": "WS02-ID-013",
+      "severity": "minor",
+      "location": "data/partials/WS02-models.json category field: reson8/rumble-2-flash ('dedicated-asr') vs qwen/qwen3-asr-1.7b and -0.6b ('audio-llm'), and the 18-record 'audio-llm' group generally",
+      "claim": "Rumble-2-Flash is 'dedicated-asr' while its parent Qwen3-ASR is 'audio-llm'; 18 records are categorised 'audio-llm'",
+      "issue_type": "category-conflation",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Rumble-2-Flash is a fine-tune of Qwen/Qwen3-ASR-0.6B with the same qwen3_asr model type (Hub base_model:finetune tag and config.model_type). No consistent rule can put the two in different categories.\nThe 18 'audio-llm' records also mix two kinds of model:\n- General-purpose audio-language models: Voxtral Mini 3B and Small 24B, Phi-4-multimodal, Gemma 4 E4B, and Nemotron 3.5 Transcribe 30B (whose card lists transcription, translation and audio-understanding uses).\n- ASR-specialised speech-LLMs whose cards present them as recognition or transcription models: Qwen3-ASR x2, Fun-ASR-Nano, GLM-ASR-Nano ('speech recognition model'), Granite Speech 5.0 2B and 4.0-1B, Canary-Qwen, OmniASR-LLM-7B, VibeVoice-ASR x3 and MOSS-Transcribe-Diarize.\nCohere Transcribe (encoder-decoder) is 'dedicated-asr'. The brief lists the category values without defining them, so WS02 appears to use 'LLM decoder => audio-llm'. That rule is defensible but unstated, and Rumble breaks it.",
+      "evidence_url": "https://huggingface.co/api/models/Reson8/Rumble-2-Flash",
+      "proposed_correction": "Pick one fix:\n(a) Set reson8/rumble-2-flash to category 'audio-llm' to match its parent.\n(b) Adopt a task-based rule (ASR-specialised speech-LLMs = dedicated-asr, general audio LLMs = audio-llm) and relabel accordingly.\nEither way, state the rule in report section 1 so that Leaderboard B applies LLM-decoder hallucination and latency caveats consistently. An optional flag such as 'llm_decoder: true' would keep both views."
+    },
+    {
+      "finding_id": "WS02-ID-014",
+      "severity": "minor",
+      "location": "data/partials/WS02-benchmarks.csv B-WS02-126..129 (model_revision empty); WS02-models.json ibm-granite/granite-speech-5.0-470m-turboctc timestamps; report section 3.6 B row 'Granite 5.0 470M TurboCTC' and section 3.8 shortlist #10",
+      "claim": "Relayed OAL values 7.41 (9-set), 7.71 (AMI-Cleaned), 14.69 (private conversational) and RTFx 21,435 describe the recommended 7-language model; timestamps 'unknown'",
+      "issue_type": "other",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "The card (raw README, accessed 2026-12-13) says 'official results as of October 21, 2026; the orange marker is this model's unofficial result, the leaderboard entry is still the English-only release'. It links 'Previous English-only release: revision 947f59a'. The vendor also states that the multilingual update improves average English WER on OAL short-form sets (5.51% vs 5.78%).\nThe OAL init.py changelog has 'Add IBM Granite Speech 5.0 Turbo CTC models' on 25-08-2026 (v1.8.1). After that it has only 'update ibm-granite/granite-speech-5.0 with speed-up' on 02-10-2026 (v1.11.0), which predates the multilingual revision. There is no TurboCTC entry after 2026-10-21.\nThe card also documents audio.cpp local inference, which 'also returns word timestamps' when loading the safetensors checkpoint. It warns that the prebuilt audio.cpp GGUF 'was converted from the earlier English-only release'.",
+      "evidence_url": "https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc (also https://huggingface.co/spaces/hf-audio/open_asr_leaderboard/blob/main/init.py)",
+      "proposed_correction": "Set model_revision on B-WS02-126..129 to '947f59a (English-only release; per the vendor card the OAL entry had not been updated to the 2026-10-21 multilingual revision)'. Add that caveat to sections 3.6 and 3.8 #10. Set timestamps to 'word (via audio.cpp runtime, per card; not via the prebuilt English-only GGUF)'."
+    },
+    {
+      "finding_id": "WS02-ID-015",
+      "severity": "minor",
+      "location": "data/partials/WS02-models.json qwen/qwen3-asr-1.7b and qwen/qwen3-asr-0.6b (streaming, timestamps, notes)",
+      "claim": "streaming 'native' and timestamps 'word' (via Qwen3-ForcedAligner-0.6B), stated without restrictions",
+      "issue_type": "other",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "The Qwen3-ASR-1.7B card (raw README, accessed 2026-12-13) says: 'Currently, streaming inference is only available with the vLLM backend. Note that streaming inference does not support batch inference or returning timestamps.' It also says 'Qwen3-ForcedAligner-0.6B ... supports timestamp prediction for arbitrary units within up to 5 minutes of speech in 11 languages', listed as Chinese, English, Cantonese, French, German, Italian, Japanese, Korean, Portuguese, Russian and Spanish. Word timestamps are therefore unavailable while streaming, and they cover only 11 of the 52 languages, at up to 5 minutes per aligned segment.",
+      "evidence_url": "https://huggingface.co/Qwen/Qwen3-ASR-1.7B",
+      "proposed_correction": "Set streaming to 'native (vLLM backend only; no timestamps or batching while streaming)'. Set timestamps to 'word via separate Qwen3-ForcedAligner-0.6B (11 languages, <=5 min per call, non-streaming only)'. Replace the note 'the streaming mechanism is not described on the card' with this restriction."
+    },
+    {
+      "finding_id": "WS02-ID-016",
+      "severity": "minor",
+      "location": "data/partials/WS02-models.json parameters of microsoft/vibevoice-asr-bitnet, zai-org/glm-asr-nano-2512, moonshine-ai/moonshine-streaming-tiny/-small/-medium, kotoba-tech/kotoba-whisper-v2.2 and ibm-granite/granite-4.0-1b-speech; report section 3.2 Params column",
+      "claim": "'~1.5B LLM + ~0.3B tokenizer'; '1.5B'; '34M' / '123M' / '245M'; null; '~1B LLM'",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "- VibeVoice-ASR-BitNet: the card table gives the VAE tokenizer as 1.31 GB FP16 (about 0.65B params) and the LM decoder as 3.32 GB FP16 (about 1.66B). The quantized GGUFs are 0.65 GB + 0.92 GB = 1.58 GB (Hub files 703 MB + 993 MB).\n- GLM-ASR-Nano: the card says '1.5B parameters', but the Hub safetensors count is 2,257,843,200 BF16 (4.52 GB).\n- Moonshine Streaming: the cards give 34M / 123M / 245M; the Hub safetensors counts are 44.05M / 140.1M / 265.9M (F32).\n- kotoba-whisper-v2.2: the Hub safetensors count is 756,405,760 F32 (3.03 GB); the record has null.\n- granite-4.0-1b-speech: the Hub count is 2,313,207,132 BF16, exactly the same as granite-speech-5.0-2b, so the table's '~1B LLM' vs '~2B' suggests a size gap that does not exist.\n- VibeVoice-ASR and -Streaming-7B checkpoints total 8.67B (Hub), versus '~7B'.",
+      "evidence_url": "https://huggingface.co/microsoft/VibeVoice-ASR-BitNet (also https://huggingface.co/api/models/zai-org/GLM-ASR-Nano-2512, https://huggingface.co/api/models/moonshine-ai/moonshine-streaming-medium, https://huggingface.co/api/models/kotoba-tech/kotoba-whisper-v2.2, https://huggingface.co/api/models/ibm-granite/granite-4.0-1b-speech)",
+      "proposed_correction": "- BitNet: '~1.7B LM decoder + ~0.65B VAE tokenizer (4.62 GB FP16; 1.58 GB quantized GGUF)'.\n- GLM-ASR-Nano: '1.5B (card); 2.26B BF16 checkpoint'.\n- Moonshine: 'card 34M / 123M / 245M; checkpoint 44M / 140M / 266M'.\n- kotoba-whisper-v2.2: '756M'.\n- granite-4.0-1b-speech: '2.31B total (name refers to the 1B-class granite-4.0 LLM)'.\n- VibeVoice-ASR / -Streaming-7B: '8.67B total (7B-class LLM + tokenizers)'."
+    },
+    {
+      "finding_id": "WS02-ID-017",
+      "severity": "minor",
+      "location": "data/partials/WS02-models.json apple/speechtranscriber timestamps; report section 3.9 Apple row (capabilities)",
+      "claim": "timestamps 'unknown'",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "The Apple Developer Documentation for SpeechTranscriber.ResultAttributeOption (DocC JSON, fetched 2026-12-13) lists case audioTimeRange: 'Includes time-code attributes in a transcription's attributed string'. It also lists transcriptionConfidence (confidence attributes). The page does not state the granularity (word vs phrase).",
+      "evidence_url": "https://developer.apple.com/documentation/speech/speechtranscriber/resultattributeoption",
+      "proposed_correction": "Set timestamps to 'yes (audioTimeRange time-code attributes on transcription runs; granularity not stated)'. Add 'confidence attributes available (transcriptionConfidence)'."
+    },
+    {
+      "finding_id": "WS02-ID-018",
+      "severity": "minor",
+      "location": "data/partials/WS02-models.json w3c/web-speech-api-processlocally lifecycle ('unknown'); report section 3.9 row ('Browsers (support table not retrieved)')",
+      "claim": "lifecycle unknown; browser support not retrieved",
+      "issue_type": "platform",
+      "verdict": "corrected",
+      "evidence": "MDN browser-compat-data (api.SpeechRecognition, fetched 2026-12-13) marks processLocally, available() and install() as standard_track, not experimental and not deprecated. Support: Chrome 139 (2025-08-05), Edge 139 (2025-08-07), Opera 123 (2025-10-28) and Firefox 160 (2026-11-10). Explicitly unsupported (version_added false): Chrome Android, Firefox Android, Opera Android, Safari, Safari iOS, Samsung Internet, WebView Android and WebView iOS. The MDN processLocally page was last modified 2026-11-06.",
+      "evidence_url": "https://bcd.developer.mozilla.org/bcd/api/v0/current/api.SpeechRecognition.json (also https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition/processLocally)",
+      "proposed_correction": "Set lifecycle to 'GA (standards-track; shipping in desktop Chrome/Edge 139+, Opera 123+, Firefox 160+)'. Set platforms to 'desktop browsers only; not Safari/iOS or Android browsers/WebViews'. Keep 'language-pack details not read'."
+    },
+    {
+      "finding_id": "WS02-ID-019",
+      "severity": "minor",
+      "location": "report section 4 contradiction #11 ('Cactus Whistle size'); section 3.2 row cactus-compute/whistle ('16.9 MB (card) / 221 MB safetensors'); WS02-models.json cactus-compute/whistle notes ('Size contradiction ... likely different formats')",
+      "claim": "'the card says 16.9 MB, but the repo has 220.6 MB safetensors (two files)', treated as an unresolved size contradiction",
+      "issue_type": "other",
+      "verdict": "corrected",
+      "evidence": "The Hub API file listing (rev 88cb00eeb892, accessed 2026-12-13) shows whistle.cact at 16,919,407 bytes (16.9 MB) at the repo root, plus checkpoints/whistle.safetensors (220,618,620 bytes) and checkpoints/whistle_cq4.safetensors (220,618,364 bytes). The card's 16.9 MB is the size of the shipped .cact artefact. The safetensors are two separate checkpoints of about 220.6 MB each, 441 MB together.",
+      "evidence_url": "https://huggingface.co/api/models/Cactus-Compute/whistle?blobs=true",
+      "proposed_correction": "Resolve #11 as: 'Card 16.9 MB = whistle.cact deployable artefact (verified in repo listing); checkpoints/ holds two 220.6 MB safetensors (full and cq4)'. Keep disk_size_mb 17 for the .cact path and replace the record note."
+    },
+    {
+      "finding_id": "WS02-ID-020",
+      "severity": "minor",
+      "location": "report section 2.2 row '\"Nemotron 3.5 Transcribe Lite\"' ('Named in the FluidAudio README only | No NVIDIA Hub repo found. Not Independently Verified.')",
+      "claim": "'Nemotron 3.5 Transcribe Lite' is named only in the FluidAudio README; its identity is not verified",
+      "issue_type": "unsupported",
+      "verdict": "corrected",
+      "evidence": "Hub search (api/models?search=Transcribe-Lite, 2026-12-13) returns FluidInference/nemotron-3.5-transcribe-lite-coreml: created 2026-10-28, licence openmdw-1.1, base_model nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B, about 6.5 GB of Core ML / Core AI files, language tag en.\nIts card says: 'Unofficial community port, not affiliated with or endorsed by NVIDIA or Apple. \"Lite\" is our name for this setup, not an NVIDIA model or release. It is the audio side of NVIDIA Nemotron 3.5 Transcribe ... without its 30B language model.' The port contains the ~600M-parameter ASR encoder and the CTC timestamp head (40 ms word start times) and runs alongside nvidia/Nemotron-3-Diarization. The card adds: 'Without the LLM the transcript is much rougher'.\nWS02's conclusion that there is no NVIDIA release holds.",
+      "evidence_url": "https://huggingface.co/FluidInference/nemotron-3.5-transcribe-lite-coreml",
+      "proposed_correction": "Replace the row text with: 'Community Core ML port by FluidInference (FluidInference/nemotron-3.5-transcribe-lite-coreml, OpenMDW-1.1, 2026-10-28): Nemotron 3.5 Transcribe encoder + CTC head without the LLM, English only; not an NVIDIA release. Identity verified; per its card, accuracy is rougher than the full model. Apple-silicon desktop candidate only after benchmarking.'"
+    },
+    {
+      "finding_id": "WS02-ID-021",
+      "severity": "minor",
+      "location": "workstreams/WS02-local-asr-models.md section 1 (line 52: 'listed separately in §3.7')",
+      "claim": "The six OS/browser engines are listed separately in §3.7",
+      "issue_type": "other",
+      "verdict": "corrected",
+      "evidence": "In the report, §3.7 is 'Native diarization verification (spec §11)'. The OS-engine table is in §3.9, 'OS engines and proprietary on-device SDK (separate; not in the downloadable top 10)'.",
+      "proposed_correction": "Change '§3.7' to '§3.9'."
+    }
+  ],
+  "confirmed": [
+    {
+      "claim": "CohereLabs/cohere-transcribe-2.0 exists, public, ungated, Apache-2.0, created 2026-12-04, sha e317dfd3fbb3 (lastModified 2026-12-11), 2.147B BF16 params, 14 language tags; card: 2B, word timestamps (10 ms), auto language detection, no diarization, no native streaming (vLLM VAD-segmented WebSocket streaming), no custom vocabulary",
+      "evidence_url": "https://huggingface.co/api/models/CohereLabs/cohere-transcribe-2.0"
+    },
+    {
+      "claim": "CohereLabs/cohere-transcribe-2.0-nano exists, ungated, Apache-2.0, created 2026-12-04, sha bb5db01cc629, 456M BF16 params, 912 MB model.safetensors, 14 languages",
+      "evidence_url": "https://huggingface.co/api/models/CohereLabs/cohere-transcribe-2.0-nano"
+    },
+    {
+      "claim": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B exists, ungated, OpenMDW-1.1, sha c889ab03f31f (2026-12-04), 33.7B params (card: 34B total / 4.3B active incl. audio encoder), 40 languages, recordings up to 1 h, 65,536-token context, prompt speaker tags <spk:0>..<spk:3>, word timestamps via vLLM CTC middleware, 'This is an offline model'",
+      "evidence_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B"
+    },
+    {
+      "claim": "Qwen/Qwen3-ASR-1.7B and -0.6B exist, Apache-2.0, ungated, shas 7278e1e70fe2 / 5eb144179a02, created 2026-01-28; safetensors 2.35B / 0.94B params (record's '~2.3B total incl. encoder' note correct)",
+      "evidence_url": "https://huggingface.co/api/models/Qwen/Qwen3-ASR-1.7B"
+    },
+    {
+      "claim": "OpenMOSS-Team/MOSS-Transcribe-Diarize exists, Apache-2.0, ungated, 908.5M params, 1.82 GB, card: 50+ languages, single pass up to 90 minutes, anonymous [S01]/[S02] labels, news '2026-07-09: Released MOSS-Transcribe-Diarize 0.9B', trust_remote_code required",
+      "evidence_url": "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize"
+    },
+    {
+      "claim": "microsoft/VibeVoice-ASR open-sourced 2026-01-21 (GitHub news), MIT, 60-min single pass in 64K tokens, joint ASR + diarization + timestamps (who/when/what), customised hotwords, 50+ languages",
+      "evidence_url": "https://raw.githubusercontent.com/microsoft/VibeVoice/main/README.md"
+    },
+    {
+      "claim": "microsoft/VibeVoice-ASR-Streaming-7B exists, MIT, 10 language tags, card 'Streaming Speaker-Attributed Transcription'; GitHub news dates release 2026-09-03 (record 2026-09-02 = repo creation, 1-day difference)",
+      "evidence_url": "https://huggingface.co/microsoft/VibeVoice-ASR-Streaming-7B"
+    },
+    {
+      "claim": "microsoft/VibeVoice-ASR-BitNet exists, MIT, GGUF total 1.58 GB (I8_S tokenizer + I2_S LM), RTF 0.77 at 3 threads on AMD EPYC 7V13; GitHub news release 2026-07-23 (record 2026-07-24 = repo creation UTC)",
+      "evidence_url": "https://huggingface.co/microsoft/VibeVoice-ASR-BitNet"
+    },
+    {
+      "claim": "google/gemma-4-E4B-it licence is Apache 2.0 (licence page reproduces Apache License 2.0 verbatim); audio max 30 s; created 2026-03-02; ungated",
+      "evidence_url": "https://ai.google.dev/gemma/docs/gemma_4_license"
+    },
+    {
+      "claim": "mistralai/Voxtral-Mini-4B-Realtime-2602 is open weights under Apache-2.0, 13 language tags, 4.43B params, ungated",
+      "evidence_url": "https://huggingface.co/api/models/mistralai/Voxtral-Mini-4B-Realtime-2602"
+    },
+    {
+      "claim": "OAL removals: nvidia/canary-qwen-2.5b, Edge0/Audio8-ASR-0.1B and FunAudioLLM/Fun-ASR-Nano-2512-hf removed 09-12-2026 (v1.18.2); FermionResearch/Phonon-2 and distil-whisper/distil-large-v3.5 removed 20-11-2026 (v1.16.2); no reason stated",
+      "evidence_url": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard/blob/main/init.py"
+    },
+    {
+      "claim": "OAL additions: Cohere 2.0 + Nano 07-12-2026; Nemotron-3.5-Transcribe-30B 28-10-2026; FP8 variant + Rumble-2-Flash 18-11-2026; granite-speech-5.0-2b 21-10-2026; gemma-4-E4B-it 11-09-2026; methodology changes (Tedlium removed 20-05, H200 + normaliser 24-06, cleaned splits 07-07, Earnings22-Cleaned-AA-chunked 21-08, URGENT24 09-10, LibriSpeech removed 02-11-2026); default = 7 public + 2 private sets; latest v1.19.0 (12-12-2026)",
+      "evidence_url": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard/blob/main/init.py"
+    },
+    {
+      "claim": "Qwen/Qwen3-ASR-Flash has no public Hub repo (API returns 401); Voxtral Mini/Small Transcribe 3 appear on OAL only via docs.mistral.ai API links (API-only)",
+      "evidence_url": "https://huggingface.co/api/models/Qwen/Qwen3-ASR-Flash"
+    },
+    {
+      "claim": "OAL results datasets (hf-audio/open-asr-leaderboard-results, open_asr_private_data_results, leaderboard_longform) return 401 unauthenticated - report's statement that live OAL rows could not be read is accurate",
+      "evidence_url": "https://huggingface.co/api/datasets/hf-audio/open-asr-leaderboard-results"
+    },
+    {
+      "claim": "All 53 Hugging Face records match the live Hub API (accessed 2026-12-13) on exact repo id (case-insensitive), revision SHA prefix and lastModified date, gating flag (only cohere-transcribe-03-2026 gated 'auto', as recorded) and licence tag. None is private or disabled, and every one lists downloadable weight files (.safetensors, .nemo, .pt, .pth.tar, .onnx, .data, .cact or GGUF). No fabricated identity and no duplicate underlying model within WS02; derivatives such as TheStage (from whisper-large-v3-turbo), Parakeet Ultra (from parakeet v3) and Rumble-2-Flash (from Qwen3-ASR-0.6B) are distinct weights.",
+      "evidence_url": "https://huggingface.co/api/models/nvidia/parakeet-tdt-0.6b-v3"
+    },
+    {
+      "claim": "nyralabs/CrisperWhisper v1 lifecycle 'deprecated' is correct: the card carries an explicit deprecation notice ('superseded by CrisperWhisper 2.0 ... no longer actively maintained'); CrisperWhisper2.0_large licence is nyra-health-non-commercial-research",
+      "evidence_url": "https://huggingface.co/nyralabs/CrisperWhisper"
+    },
+    {
+      "claim": "Moonshine Streaming tiny/small/medium: MIT, English, cards give 34M/123M/245M, designed for 0.1-1 TOPS / <1 GB devices; language variants (tiny-tl/ja/de/es/vi/ar/zh, small-ja/de/es) dated 2026-08-24, MIT, as recorded",
+      "evidence_url": "https://huggingface.co/moonshine-ai/moonshine-streaming-medium"
+    },
+    {
+      "claim": "Kyutai STT: CC-BY-4.0, ~1B (en/fr, 0.5 s delay) and ~2.6B (en, 2.5 s delay), up to 2 h, punctuation; the README says 1B was 'tested to work fine on an iPhone 16 Pro', H100 400 streams, L40S 64 connections at 3x RTF",
+      "evidence_url": "https://github.com/kyutai-labs/delayed-streams-modeling"
+    },
+    {
+      "claim": "GigaAM-v4: MIT, RNN-T 238M / CTC 234M, ru+en, streaming 160/320/640 ms, ONNX export, trust_remote_code; GigaAM-Multilingual-v2: 776M, 21 languages, streaming",
+      "evidence_url": "https://huggingface.co/ai-sage/GigaAM-v4"
+    },
+    {
+      "claim": "hf-audio/omniASR-LLM-7B-v2 is a Transformers conversion of Meta's omniASR_LLM_7B_v2: Apache-2.0, 7.80B params, 1,648 language tags (Omnilingual ASR family, >1,600 languages)",
+      "evidence_url": "https://huggingface.co/hf-audio/omniASR-LLM-7B-v2"
+    },
+    {
+      "claim": "TheStageAI/thewhisper-large-v3-turbo: CC-BY-4.0, base whisper-large-v3-turbo (809M), the plain checkpoint runs without a token; accelerated engines need a TheStage token",
+      "evidence_url": "https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo"
+    },
+    {
+      "claim": "moondream/parakeet-ultra: CC-BY-4.0, post-trained parakeet-tdt-0.6b-v3 (0.6B), 25 languages, word timestamps, Photon runtime",
+      "evidence_url": "https://huggingface.co/moondream/parakeet-ultra"
+    },
+    {
+      "claim": "Cactus-Compute/whistle: Apache-2.0, 7 languages (en, de, fr, es, it, nl, pl), word timestamps; the package downloads and caches the engine on first use (internet dependency at install time)",
+      "evidence_url": "https://huggingface.co/Cactus-Compute/whistle"
+    },
+    {
+      "claim": "Banafo/Kroko-ASR: 19 language .data model files of ~155.8 MB each (DE/EN/ES/FR/IT/IW/NL/PT/SV/TR); Hub license_name 'test' (licence ambiguity correctly flagged by WS02)",
+      "evidence_url": "https://huggingface.co/api/models/Banafo/Kroko-ASR"
+    },
+    {
+      "claim": "FunAudioLLM/Fun-ASR-Nano-2512: Apache-2.0, 0.8B per card; the card's TODO lists timestamps and speaker diarization as not yet supported",
+      "evidence_url": "https://huggingface.co/FunAudioLLM/Fun-ASR-Nano-2512"
+    },
+    {
+      "claim": "FireRedTeam/FireRedASR2-AED release 2026-02-12 per card news (matches record)",
+      "evidence_url": "https://huggingface.co/FireRedTeam/FireRedASR2-AED"
+    },
+    {
+      "claim": "DataoceanAI/dolphin-small: 372M, 40 languages + 22 Chinese dialects, Apache-2.0; official repos under DataoceanAI and DataoceanAI1",
+      "evidence_url": "https://huggingface.co/DataoceanAI/dolphin-small"
+    },
+    {
+      "claim": "OpenMOSS-Team/MOSS-Transcribe-Diarize release date 2026-07-09 (card news) vs Hub createdAt 2026-05-19: WS02 contradiction #13 is correctly resolved in favour of the card",
+      "evidence_url": "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize"
+    },
+    {
+      "claim": "nvidia/multitalker-parakeet-streaming-0.6b-v1 native_diarization 'no' is correct: speaker-attributed ASR that requires external streaming Sortformer diarization input (card tags speaker-diarization-with-post-processing)",
+      "evidence_url": "https://huggingface.co/nvidia/multitalker-parakeet-streaming-0.6b-v1"
+    },
+    {
+      "claim": "ibm-granite/granite-speech-5.0-2b: Apache-2.0, 6 ASR languages, keyword biasing up to 2000 keywords, LiteRT-LM 2.8 GB 'tested on Android and macOS'; ibm-granite/granite-speech-5.0-470m-turboctc: 470M, 7 languages since the 2026-10-21 revision, Apache-2.0, 'well suited for deployment on laptops, smartphones'",
+      "evidence_url": "https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc"
+    },
+    {
+      "claim": "Picovoice Leopard: v3.0.0 dated December 9th, 2025 (GPU / multi-core), speaker diarization since v2.0.0 (Nov 30, 2023), 8 languages, AccessKey validation needs internet connectivity; platforms as recorded",
+      "evidence_url": "https://github.com/Picovoice/leopard"
+    },
+    {
+      "claim": "Vosk vosk-model-small-en-us-0.15: 40M, WER 9.85 (LibriSpeech test-clean) / 10.38 (TED-LIUM), 'Lightweight wideband model for Android and RPi', Apache 2.0",
+      "evidence_url": "https://alphacephei.com/vosk/models"
+    },
+    {
+      "claim": "Apple SpeechTranscriber available on iOS, iPadOS, Mac Catalyst, macOS, tvOS and visionOS 26.0+; DictationTranscriber on the same platforms except tvOS, uses system dictation models, excludes network-only locales, supports contextual strings and custom vocabulary",
+      "evidence_url": "https://developer.apple.com/documentation/speech/speechtranscriber"
+    },
+    {
+      "claim": "ML Kit GenAI Speech Recognition is beta ('not subject to any SLA or deprecation policy'), 1.0.0-beta1, minSdk 26, Basic mode API 31+, Advanced mode on Pixel 10/11 and listed chipsets, word timing; page updated 2026-12-08",
+      "evidence_url": "https://developers.google.com/ml-kit/genai/speech-recognition/android"
+    },
+    {
+      "claim": "Windows.Media.SpeechRecognition.SpeechRecognizer introduced in Windows 10 (10.0.10240); predefined dictation/web-search topic grammars are performed by a remote web service (free-form dictation not offline); page updated 2025-11-21",
+      "evidence_url": "https://learn.microsoft.com/en-us/uwp/api/windows.media.speechrecognition.speechrecognizer"
+    },
+    {
+      "claim": "MDN SpeechRecognition.processLocally semantics as recorded (true forces on-device recognition; default allows remote processing); page last modified 2026-11-06",
+      "evidence_url": "https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition/processLocally"
+    },
+    {
+      "claim": "Discovery-log repos exist as stated: nvidia/parakeet-unified-en-0.6b (2026-04-07, NVIDIA OML), nvidia/nemotron-labs-unified-asr-0.6b (2026-08-21, OpenMDW-1.1), parakeet-redux (2026-09-18, CC-BY-4.0, 177.8 MB), FermionResearch Phonon-2/2.5 (CC-BY-4.0, mlx, base parakeet v3), ishiki-asr-1.0 (CC-BY-4.0, 13.31B, 26.6 GB, custom_code), Edge0/Audio8-ASR-Infinite (Apache-2.0, 8.17 GB), Voxtral-Mini-4B-Realtime-Arabic (created 2026-10-08, no licence tag), Fun-ASR-MLT-Nano-2512, FireRedASR2-LLM, MiMo-V2.5-ASR, cohere-transcribe-2.0-vllm, gemma-4-E2B-it",
+      "evidence_url": "https://huggingface.co/api/models/nvidia/parakeet-unified-en-0.6b"
+    },
+    {
+      "claim": "Cohere Transcribe 2 launch post confirms Apache 2.0 open weights on Hugging Face, local on-device use, automatic language detection and refers to 03-2026 as 'the original Cohere Transcribe (03-2026)' (no deprecation)",
+      "evidence_url": "https://cohere.com/blog/transcribe-2"
+    },
+    {
+      "claim": "Nemotron 3.5 Transcribe 30B speaker labels are anonymous diarization tags, not speaker identification ('Speaker labels are intended to distinguish speakers within a recording'); 1 h / 65,536-token training limit; vLLM ctc_timestamps output with word times, speaker tags and diarization segments",
+      "evidence_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B"
+    }
+  ],
+  "claims_checked": 527,
+  "confirmed_count": 449,
+  "claims_accounting": {
+    "hub_identity_bundle (53 HF records x 4: id/existence, revision SHA+lastModified, licence tag+gating, downloadable weights)": 212,
+    "release_date (53 HF records)": 53,
+    "lifecycle labels (61 records)": 61,
+    "category labels (61 records)": 61,
+    "non-HF identity/version + availability/platform (8 records x 2)": 16,
+    "capability claims (diarization/max speakers 11, streaming 16, timestamps 10, language counts 21, long-form limits 5, parameter counts 25)": 88,
+    "discovery-log entries (section 2.2)": 18,
+    "OAL changelog / relay attribution claims": 14,
+    "report-level contradictions and cross-references (#11, #13, #14, section 1 cross-ref)": 4,
+    "non_confirmed_claims_in_findings": 78
+  },
+  "summary": "WS02 identity/lifecycle/availability/categorisation audit complete. All 53 HF records match the live Hub (repo id, revision SHA, lastModified, gating, licence tag, downloadable weights); no fabricated identities, no duplicates, no retired model presented as available. Main problems: release_date is the Hub repo-creation date for 50/53 records (17 confirmed wrong against vendor dates, incl. shortlist Nemotron 30B, Parakeet v3, Cohere 2.0/Nano, Granite TurboCTC, Voxtral Realtime); cohere-transcribe-03-2026 labelled deprecated although only superseded and still downloadable; Nemotron 30B max_speakers 4 is an example-prompt artefact (no stated cap; training up to 8 speakers); Granite TurboCTC relayed OAL numbers belong to the English-only revision 947f59a; Cohere 2.0/Nano rows cannot be OAL v1.18.0 values; category rule audio-llm vs dedicated-asr unstated and broken by Rumble-2-Flash (Qwen3-ASR fine-tune)."
+}

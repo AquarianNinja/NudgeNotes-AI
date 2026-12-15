@@ -1,0 +1,20 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+oal-arxiv-v4-shortform-rtfx-a100,nvidia/stt_en_fastconformer_ctc_large,True,6400.0,6400.0,10.0,10.0,1,B-WS03-1744,paper Table 3 entry 'NVIDIA FastConformer CTC Large',A,B-WS03-1744
+oal-arxiv-v4-shortform-rtfx-a100,nvidia/parakeet-tdt-0.6b-v2,True,3390.0,6400.0,5.2969,9.4444,1,B-WS03-1718,paper Table 3 entry 'NVIDIA Parakeet TDT 0.6B v2',A,B-WS03-1718
+oal-arxiv-v4-shortform-rtfx-a100,nvidia/parakeet-tdt-0.6b-v3,True,3330.0,6400.0,5.2031,8.8889,1,B-WS03-1721,paper Table 3 entry 'NVIDIA Parakeet TDT 0.6B v3',A,B-WS03-1721
+oal-arxiv-v4-shortform-rtfx-a100,nvidia/parakeet-ctc-1.1b,True,2730.0,6400.0,4.2656,8.3333,1,B-WS03-1736,paper Table 3 entry 'NVIDIA Parakeet CTC 1.1B',A,B-WS03-1736
+oal-arxiv-v4-shortform-rtfx-a100,nvidia/canary-1b-v2,True,749.0,6400.0,1.1703,7.7778,1,B-WS03-1732,paper Table 3 entry 'NVIDIA Canary 1B v2',A,B-WS03-1732
+oal-arxiv-v4-shortform-rtfx-a100,coherelabs/cohere-transcribe-03-2026,True,525.0,6400.0,0.8203,7.2222,1,B-WS03-1702,paper Table 3 entry 'Cohere Labs Transcribe',A,B-WS03-1702
+oal-arxiv-v4-shortform-rtfx-a100,nvidia/canary-qwen-2.5b,True,418.0,6400.0,0.6531,6.6667,1,B-WS03-1707,paper Table 3 entry 'NVIDIA Canary Qwen 2.5B',A,B-WS03-1707
+oal-arxiv-v4-shortform-rtfx-a100,ibm-granite/granite-4.0-1b-speech,True,280.0,6400.0,0.4375,6.1111,1,B-WS03-1705,paper Table 3 entry 'IBM Granite Speech 4.0 1B',A,B-WS03-1705
+oal-arxiv-v4-shortform-rtfx-a100,ibm-granite/granite-speech-3.3-2b,True,271.0,6400.0,0.4234,5.5556,1,B-WS03-1714,paper Table 3 entry 'IBM Granite Speech 3.3 2B',A,B-WS03-1714
+oal-arxiv-v4-shortform-rtfx-a100,nvidia/canary-1b,True,235.0,6400.0,0.3672,5.0,1,B-WS03-1724,paper Table 3 entry 'NVIDIA Canary 1B',A,B-WS03-1724
+oal-arxiv-v4-shortform-rtfx-a100,distil-whisper/distil-large-v3.5,True,202.0,6400.0,0.3156,4.4444,1,B-WS03-1734,paper Table 3 entry 'Distil-Whisper Large v3.5',A,B-WS03-1734
+oal-arxiv-v4-shortform-rtfx-a100,openai/whisper-large-v3-turbo,True,200.0,6400.0,0.3125,3.8889,1,B-WS03-1740,paper Table 3 entry 'OpenAI Whisper Large v3 Turbo',A,B-WS03-1740
+oal-arxiv-v4-shortform-rtfx-a100,microsoft/phi-4-multimodal-instruct,True,151.0,6400.0,0.2359,3.3333,1,B-WS03-1716,paper Table 3 entry 'Microsoft Phi 4 Multimodal Instruct',A,B-WS03-1716
+oal-arxiv-v4-shortform-rtfx-a100,qwen/qwen3-asr-1.7b,True,148.0,6400.0,0.2313,2.7778,1,B-WS03-1711,paper Table 3 entry 'Qwen3 ASR 1.7B',A,B-WS03-1711
+oal-arxiv-v4-shortform-rtfx-a100,openai/whisper-large-v3,True,146.0,6400.0,0.2281,2.2222,1,B-WS03-1738,paper Table 3 entry 'OpenAI Whisper Large v3',A,B-WS03-1738
+oal-arxiv-v4-shortform-rtfx-a100,ibm-granite/granite-speech-3.3-8b,True,145.0,6400.0,0.2266,1.6667,1,B-WS03-1709,paper Table 3 entry 'IBM Granite Speech 3.3 8B',A,B-WS03-1709
+oal-arxiv-v4-shortform-rtfx-a100,nyralabs/crisperwhisper,True,84.1,6400.0,0.1314,1.1111,1,B-WS03-1728,paper Table 3 entry 'Nyra Health CrisperWhisper',A,B-WS03-1728
+oal-arxiv-v4-shortform-rtfx-a100,hf-audio/omniasr-llm-7b-v2,True,66.0,6400.0,0.1031,0.5556,1,B-WS03-1742,paper Table 3 entry 'Meta Omnilingual ASR LLM 7B v2',A,B-WS03-1742
+oal-arxiv-v4-shortform-rtfx-a100,mistralai/voxtral-small-24b-2507,True,54.1,6400.0,0.0845,0.0,1,B-WS03-1726,paper Table 3 entry 'Mistral AI Voxtral Small 24B',A,B-WS03-1726

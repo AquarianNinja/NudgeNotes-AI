@@ -1,0 +1,62 @@
+{
+ "batch": "open1",
+ "kind": "open",
+ "items": [
+  {
+   "orphan_id": "openai/whisper-base",
+   "klass": "open-weight",
+   "vendor": "OpenAI",
+   "suggested_name": "Whisper base",
+   "note": "HF openai/whisper-base (multilingual); no catalog record for this size."
+  },
+  {
+   "orphan_id": "openai/whisper-tiny",
+   "klass": "open-weight",
+   "vendor": "OpenAI",
+   "suggested_name": "Whisper tiny",
+   "note": "Multilingual tiny; not catalog openai/whisper-tiny.en."
+  },
+  {
+   "orphan_id": "openai/whisper-medium",
+   "klass": "open-weight",
+   "vendor": "OpenAI",
+   "suggested_name": "Whisper medium",
+   "note": "HF openai/whisper-medium."
+  },
+  {
+   "orphan_id": "openai/whisper-large",
+   "klass": "open-weight",
+   "vendor": "OpenAI",
+   "suggested_name": "Whisper large (v1)",
+   "note": "HF openai/whisper-large is the original large (v1) checkpoint; 4 paper rows say only 'Whisper large 1.5B' (v1/v2/v3 not stated), so the id mixes revisions. Not aliased to large-v2/v3."
+  },
+  {
+   "orphan_id": "openai/whisper-base.en",
+   "klass": "open-weight",
+   "vendor": "OpenAI",
+   "suggested_name": "Whisper base.en",
+   "note": "English-only base."
+  },
+  {
+   "orphan_id": "openai/whisper-small.en",
+   "klass": "open-weight",
+   "vendor": "OpenAI",
+   "suggested_name": "Whisper small.en",
+   "note": "English-only; not catalog openai/whisper-small (multilingual)."
+  },
+  {
+   "orphan_id": "openai/whisper-medium.en",
+   "klass": "open-weight",
+   "vendor": "OpenAI",
+   "suggested_name": "Whisper medium.en",
+   "note": "English-only medium."
+  },
+  {
+   "orphan_id": "openai/whisper-(variant-per-paper)",
+   "klass": "open-weight",
+   "vendor": "OpenAI",
+   "suggested_name": "Whisper (size not stated)",
+   "note": "Family label from papers (Huo et al., CAFE); not aliased to any size."
+  }
+ ]
+}

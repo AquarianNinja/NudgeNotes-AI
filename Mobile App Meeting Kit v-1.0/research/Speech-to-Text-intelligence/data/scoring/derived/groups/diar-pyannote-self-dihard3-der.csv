@@ -1,0 +1,5 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+diar-pyannote-self-dihard3-der,pyannoteai/precision-3,True,14.5,14.5,10.0,10.0,1,B-WS05-896,"scoring conditions not stated on page; the same table reproduces the S-WS05-001 community-1/precision-2 values (collar=0s; overlap scored; fully automatic), so the same protocol is inferred - Not Independently Verified",C,B-WS05-896
+diar-pyannote-self-dihard3-der,pyannoteai/precision-2,True,14.7,14.5,9.8639,6.6667,1,B-WS05-021,collar=0s; overlap scored; fully automatic (no oracle VAD or speaker count),C,B-WS05-021
+diar-pyannote-self-dihard3-der,pyannote/speaker-diarization-community-1,True,20.2,14.5,7.1782,3.3333,1,B-WS05-020,collar=0s; overlap scored; fully automatic (no oracle VAD or speaker count),C,B-WS05-020
+diar-pyannote-self-dihard3-der,pyannote/speaker-diarization-3.1,True,21.4,14.5,6.7757,0.0,1,B-WS05-019,collar=0s; overlap scored; fully automatic (no oracle VAD or speaker count),C,B-WS05-019

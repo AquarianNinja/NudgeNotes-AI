@@ -1,0 +1,187 @@
+"""Render every scored board as a Markdown section that synthesis writers include verbatim.
+
+Writers never type ranks or scores (_SYNTHESIS-BRIEF §5). This script turns data/scoring/results.json (and, when
+present, results-noaa.json) into drafts/generated/lb-<board>.md. Each file has: the ranked table (rank, model,
+developer, deployment, score, coverage, confidence, rank range p5-p95, no-AA rank, decisive evidence with tiers,
+lifecycle flags, one primary URL), the provisional list with reasons, the target/shortfall line, criteria without
+evidence, and the sensitivity summary (Spearman rho H0 vs R1, stress-set rank moves, wide rank ranges, no-AA moves).
+Include in a section file with the marker   <!-- include: generated/lb-<board>.md -->   (scripts/assemble_docs.py).
+Standard library only.  Run:  python -I scripts/render_leaderboards.py     (from research/stt-intelligence)
+"""
+from __future__ import annotations
+
+import csv
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+DATA = os.path.join(ROOT, "data")
+SC = os.path.join(DATA, "scoring")
+OUT = os.path.join(ROOT, "drafts", "generated")
+
+TARGETS = {"cloud-batch": 30, "overall-production-local": 10, "cloud-realtime": 10, "local-realtime": 10, "diarization": 10}
+SPEC_NAME = {"cloud-batch": "Leaderboard A (spec §13: at least 30 cloud models)",
+             "overall-production-local": "Leaderboard B (spec §13: top 10 local-only)",
+             "cloud-realtime": "Leaderboard C, cloud part (spec §13: top 10 real-time)",
+             "local-realtime": "Leaderboard C, local part (spec §13: top 10 real-time)",
+             "diarization": "Leaderboard D (spec §13: top 10 diarization systems)",
+             "noisy-meetings": "Leaderboard E", "multilingual": "Leaderboard F",
+             "value-cloud": "Leaderboard G (cloud value)", "value-local": "Leaderboard G (local value)"}
+PREFERRED_TYPES = ["model-card", "official-docs", "pricing-page", "repo", "paper", "legal", "blog-vendor"]
+AA_SOURCE_IDS = set()
+
+
+def esc(s) -> str:
+    return str(s if s is not None else "").replace("|", "/").replace("\n", " ").strip()
+
+
+def short(s, n=70) -> str:
+    s = esc(s)
+    return s if len(s) <= n else s[: n - 1].rstrip() + "…"
+
+
+def load_json(p):
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def main() -> int:
+    global OUT
+    variant = sys.argv[sys.argv.index("--variant") + 1] if "--variant" in sys.argv else ""   # test runs only
+    if variant:
+        OUT = OUT + "-" + variant
+    res_p = os.path.join(SC, f"results-{variant}.json" if variant else "results.json")
+    if not os.path.exists(res_p):
+        print("no data/scoring/results.json - run scripts/score.py first")
+        return 1
+    res = load_json(res_p)["boards"]
+    noaa_p = os.path.join(SC, "results-noaa.json")
+    noaa = load_json(noaa_p)["boards"] if os.path.exists(noaa_p) and not variant else {}
+    boards_cfg = load_json(os.path.join(SC, "boards.json"))["boards"]
+    catalog = {m["model_id"]: m for m in load_json(os.path.join(DATA, "model-catalog.json"))["models"]}
+    with open(os.path.join(DATA, "source-registry.csv"), encoding="utf-8", newline="") as f:
+        reg = {r["source_id"]: r for r in csv.DictReader(f)}
+    for r in list(reg.values()):
+        for a in (r.get("also_ids") or "").replace(",", ";").split(";"):
+            if a.strip():
+                reg.setdefault(a.strip(), r)
+    with open(os.path.join(DATA, "model-benchmarks.csv"), encoding="utf-8", newline="") as f:
+        aa_bids = {r["benchmark_id"] for r in csv.DictReader(f) if (r.get("evaluator") or "").startswith("Artificial Analysis")}
+    os.makedirs(OUT, exist_ok=True)
+
+    def is_aa(evidence) -> bool:
+        return any(t.strip() in aa_bids for t in str(evidence or "").replace(",", ";").split(";"))
+
+    def primary_url(mid):
+        m = catalog.get(mid) or {}
+        sids = list(m.get("source_ids") or [])
+        for rt in m.get("routes") or []:
+            sids += rt.get("source_ids") or []
+        cands = [reg[s] for s in sids if s in reg and reg[s].get("url")]
+        for t in PREFERRED_TYPES:
+            for c in cands:
+                if c.get("source_type") == t:
+                    return c["url"]
+        return cands[0]["url"] if cands else (m.get("weights_url") or "")
+
+    def deployment(mid):
+        return ", ".join((catalog.get(mid) or {}).get("deployment") or []) or "?"
+
+    index = []
+    for b, out in res.items():
+        spec = boards_cfg.get(b, {})
+        w = out["weights"]["R1"]
+        ranked, prov = out.get("ranked", []), out.get("provisional", [])
+        nb = noaa.get(b) or {}
+        noaa_rank = {e["model_id"]: e["rank"] for e in nb.get("ranked", [])}
+        noaa_prov = {e["model_id"] for e in nb.get("provisional", [])}
+        md = [f"### {esc(out['title'])} — generated ranking (`{b}`)", "",
+              f"*Generated by `scripts/render_leaderboards.py` from `data/scoring/results.json`"
+              + (" and `results-noaa.json`" if nb else "") + " — do not edit numbers by hand.*", "",
+              "Weights R1: " + ", ".join(f"{k} {v}%" for k, v in w.items())
+              + (f" · Spearman ρ(H0, R1) = {out['spearman_H0_vs_R1']:.3f}" if out.get("spearman_H0_vs_R1") is not None else ""), ""]
+        tgt = TARGETS.get(b)
+        if tgt:
+            md.append(f"**Target:** {SPEC_NAME.get(b, b)} — {len(ranked)} models ranked"
+                      + (f"; **shortfall of {tgt - len(ranked)}**: only {len(ranked)} distinct verified models have enough evidence "
+                         f"(coverage ≥ 70% and every required criterion)" if len(ranked) < tgt else " — target met") + ".")
+            md.append("")
+        hdr = ("| Rank | Model | Developer | Deployment | Score | Coverage | Confidence | Rank range p5–p95 |"
+               + (" No-AA rank |" if nb else "") + " Decisive evidence (criterion score [tier] evidence) | Flags | Primary source |")
+        md += [hdr, "|" + "---|" * (10 + (1 if nb else 0))]
+        for e in ranked:
+            mid = e["model_id"]
+            crit = e.get("criteria") or {}
+            contrib = sorted(crit.items(), key=lambda kv: -w.get(kv[0], 0) * kv[1]["score"])[:3]
+            dec = "; ".join(f"{c} {v['score']:.1f} [{v['tier']}{', AA' if is_aa(v.get('evidence')) else ''}] "
+                            f"{short(v.get('evidence'), 40)}" for c, v in contrib)
+            na = ("—" if nb and mid not in noaa_rank and mid not in noaa_prov else
+                  ("prov." if mid in noaa_prov else str(noaa_rank.get(mid, "—"))))
+            md.append(f"| {e['rank']} | {esc(e.get('name') or mid)} (`{mid}`) | {short(e.get('developer'), 30)} | {deployment(mid)} | "
+                      f"{e['score']:.2f} | {e['coverage']:.0%} | {e['confidence_label']} ({e['confidence']:.2f}) | "
+                      f"{e['rank_p5']}–{e['rank_p95']} |" + (f" {na} |" if nb else "")
+                      + f" {dec} | {short('; '.join(e.get('flags') or []), 60) or '—'} | {primary_url(mid)} |")
+        if prov:
+            md += ["", f"**Provisional — not ranked** ({len(prov)}): shown for completeness; coverage < 70%, identity "
+                   "leaderboard-only, or a required criterion without evidence.", "",
+                   "| Model | Score | Coverage | Reason |", "|---|---|---|---|"]
+            for e in sorted(prov, key=lambda x: -x["score"])[:40]:
+                md.append(f"| {esc(e.get('name') or e['model_id'])} (`{e['model_id']}`) | {e['score']:.2f} | {e['coverage']:.0%} | "
+                          f"{short(e.get('provisional_reason'), 90)} |")
+            if len(prov) > 40:
+                md.append(f"| … {len(prov) - 40} more provisional models in `data/scoring/results.md` | | | |")
+        # criteria with no evidence for any ranked model
+        all_c = set(spec.get("criteria") or w.keys())
+        seen = {c for e in ranked + prov for c in (e.get("criteria") or {})}
+        gaps = sorted(all_c - seen)
+        per_c = {c: sum(1 for e in ranked if c in (e.get("criteria") or {})) for c in all_c}
+        md += ["", "**Evidence coverage by criterion (ranked models with a score):** "
+               + ", ".join(f"{c} {per_c[c]}/{len(ranked)}" for c in w) + "."]
+        if gaps:
+            md.append(f"**Criteria without any evidence on this board:** {', '.join(gaps)} — reported as gaps, never scored as 0; "
+                      "weights renormalise over the criteria that have evidence.")
+        # sensitivity
+        moves = []
+        for e in ranked:
+            for n, r in (e.get("alt_ranks") or {}).items():
+                if r is None or abs(r - e["rank"]) >= 3:
+                    moves.append(f"`{e['model_id']}` {e['rank']}→{r if r else 'unranked'} ({n})")
+        wide = [f"`{e['model_id']}` ({e['rank_p5']}–{e['rank_p95']})" for e in ranked if e["rank_p95"] - e["rank_p5"] >= 5]
+        md += ["", "**Sensitivity.** "
+               + (f"Rank moves of ≥3 places under the H0 or stress weight sets: {'; '.join(moves[:25])}"
+                  + (f" … (+{len(moves) - 25} more)" if len(moves) > 25 else "") + ". " if moves else
+                  "No model moves ≥3 places under the H0 or stress weight sets. ")
+               + (f"Wide Dirichlet rank ranges (p95−p5 ≥ 5): {', '.join(wide[:20])}." if wide else
+                  "No model has a Dirichlet rank range wider than 4 places.")]
+        if nb:
+            nmoves = []
+            for e in ranked:
+                mid = e["model_id"]
+                if mid in noaa_rank:
+                    if abs(noaa_rank[mid] - e["rank"]) >= 3:
+                        nmoves.append(f"`{mid}` {e['rank']}→{noaa_rank[mid]}")
+                else:
+                    nmoves.append(f"`{mid}` {e['rank']}→{'provisional' if mid in noaa_prov else 'not scored'}")
+            new_in = [m for m in noaa_rank if m not in {e['model_id'] for e in ranked}]
+            md.append("**No-AA variant** (Artificial Analysis rows removed; required by AA's data terms): "
+                      + (f"rank changes of ≥3 places or loss of rank: {'; '.join(nmoves[:30])}"
+                         + (f" … (+{len(nmoves) - 30} more)" if len(nmoves) > 30 else "") + "." if nmoves else
+                         "no ranked model moves ≥3 places or loses its rank.")
+                      + (f" Ranked only without AA: {', '.join(f'`{m}`' for m in new_in[:15])}." if new_in else ""))
+        uses_aa = any(is_aa(v.get("evidence")) for e in ranked + prov for v in (e.get("criteria") or {}).values())
+        if uses_aa:
+            md.append("")
+            md.append("> Evidence marked AA: Artificial Analysis (artificialanalysis.ai). Internal decision material under "
+                      "AA's data terms — not for redistribution as a table and not for use in product presets without AA's "
+                      "written consent (see `data/scoring/wiring-decisions.md`).")
+        with open(os.path.join(OUT, f"lb-{b}.md"), "w", encoding="utf-8") as f:
+            f.write("\n".join(md) + "\n")
+        index.append((b, len(ranked), len(prov), tgt))
+    print("rendered:", ", ".join(f"{b} ({n} ranked, {p} provisional{'' if not t else f', target {t}'})" for b, n, p, t in index))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

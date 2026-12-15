@@ -1,0 +1,4 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+mistral-vxrt-mcv12-stream,openai/gpt-4o-mini-transcribe,True,12.85,12.85,10.0,10.0,1,B-WS07-131,realtime API,C,B-WS07-131
+mistral-vxrt-mcv12-stream,mistralai/voxtral-mini-4b-realtime-2602,True,15.24,12.85,8.4318,5.0,1,B-WS07-123,"streaming, 480 ms delay",C,B-WS07-123
+mistral-vxrt-mcv12-stream,elevenlabs/scribe_v2_realtime,True,20.85,12.85,6.1631,0.0,1,B-WS07-133,realtime API,C,B-WS07-133

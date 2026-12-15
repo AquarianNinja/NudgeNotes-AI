@@ -1,0 +1,89 @@
+{
+ "run_id": "wf_b9124629-580",
+ "args": {
+  "root": "c:\\GitHub Repos\\NudgeNotes-AI\\research\\stt-intelligence",
+  "date": "2026-12-13",
+  "workstreams": [
+   {
+    "code": "WS01A",
+    "title": "Cloud ASR discovery — North America (identity: model ids, lifecycle, deprecations, diarization/streaming claims; numbers; commercial: prices, retention, ToS)",
+    "files": [
+     "workstreams\\WS01A-cloud-north-america.md",
+     "data\\partials\\WS01A-models.json",
+     "data\\partials\\WS01A-benchmarks.csv",
+     "data\\partials\\WS01A-sources.csv"
+    ]
+   },
+   {
+    "code": "WS01B",
+    "title": "Cloud ASR discovery — Europe and Asia",
+    "files": [
+     "workstreams\\WS01B-cloud-europe-asia.md",
+     "data\\partials\\WS01B-models.json",
+     "data\\partials\\WS01B-benchmarks.csv",
+     "data\\partials\\WS01B-sources.csv"
+    ]
+   },
+   {
+    "code": "WS01C",
+    "title": "Cloud-hosted open-weight models and inference hosts",
+    "files": [
+     "workstreams\\WS01C-cloud-open-weight-hosts.md",
+     "data\\partials\\WS01C-models.json",
+     "data\\partials\\WS01C-benchmarks.csv",
+     "data\\partials\\WS01C-sources.csv"
+    ]
+   },
+   {
+    "code": "WS02",
+    "title": "Local and offline ASR models",
+    "files": [
+     "workstreams\\WS02-local-asr-models.md",
+     "data\\partials\\WS02-models.json",
+     "data\\partials\\WS02-benchmarks.csv",
+     "data\\partials\\WS02-sources.csv"
+    ]
+   },
+   {
+    "code": "WS03",
+    "title": "Independent leaderboard intelligence and performance data",
+    "files": [
+     "workstreams\\WS03-leaderboards-performance.md",
+     "data\\partials\\WS03-benchmarks.csv",
+     "data\\partials\\WS03-sources.csv"
+    ]
+   },
+   {
+    "code": "WS09",
+    "title": "Licensing, security and privacy",
+    "files": [
+     "workstreams\\WS09-licensing-security-privacy.md",
+     "data\\partials\\WS09-licenses.csv",
+     "data\\partials\\WS09-sources.csv"
+    ]
+   },
+   {
+    "code": "WS07",
+    "skipFix": true,
+    "fixSummary": "Fixer completed 57/58 applied, 1 rejected (see WS10-audit/WS07.md).",
+    "title": "Benchmark datasets and multilingual / accent / code-switching evidence",
+    "files": [
+     "workstreams\\WS07-datasets-multilingual.md",
+     "data\\partials\\WS07-benchmarks.csv",
+     "data\\partials\\WS07-sources.csv"
+    ]
+   },
+   {
+    "code": "WS08",
+    "skipFix": true,
+    "fixSummary": "Fixer completed 61/63 applied, 2 unresolved, none rejected (see WS10-audit/WS08.md).",
+    "title": "Edge AI runtimes, quantization and device compatibility",
+    "files": [
+     "workstreams\\WS08-edge-runtimes.md",
+     "data\\partials\\WS08-benchmarks.csv",
+     "data\\partials\\WS08-sources.csv"
+    ]
+   }
+  ]
+ }
+}

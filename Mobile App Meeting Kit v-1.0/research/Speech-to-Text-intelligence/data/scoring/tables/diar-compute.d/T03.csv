@@ -1,0 +1,2 @@
+model_id,value,tier,evidence,note
+openai/gpt-4o-transcribe-diarize,1,C,S-WS01A-015;S-WS01A-018,1 = cloud-only. Model page (re-read live 2026-12-14): 'This model is only available in the Transcription API' (v1/audio/transcriptions only); no downloadable weights or on-prem container. Also served only as a cloud deployment on Microsoft Foundry (Azure OpenAI).

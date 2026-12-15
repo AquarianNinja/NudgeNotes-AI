@@ -1,0 +1,240 @@
+{
+ "mistralai/voxtral-mini-4b-realtime-2602": {
+  "name": "Voxtral Mini 4B Realtime 2602",
+  "version": "2602 (Hugging Face revision 2769294da956, last modified 2026-03-11; Mistral API version v26.02)",
+  "parameters": "4B (card: ~3.4B language model + ~970M audio encoder; 4.43B in Hub safetensors)",
+  "lifecycle": "GA",
+  "deprecation_notes": "Open weights not deprecated: the Hugging Face card and Hub metadata (Apache-2.0, last modified 2026-03-11) carry no deprecation notice (re-checked 2026-12-14, S-WS12CONFA-001), so the record lifecycle (GA) describes the weights. Only Mistral's hosted API model is deprecated: voxtral-mini-transcribe-realtime-2602 (aliases voxtral-mini-realtime-latest, voxtral-mini-transcribe-realtime-26-02; API version v26.02) has Status 'Deprecated' since 2026-10-31 and retires 2027-04-30 (S-WS01B-031, S-WS02-088, S-WS01C-092; re-checked S-WS12CONFA-007). Mistral says to use Voxtral Mini Transcribe Realtime 3 (voxtral-mini-transcribe-realtime-3-0) for new integrations: Public Preview, licence listed as 'Premier', no open weights listed (S-WS01C-091; re-checked S-WS12CONFA-008), $0.008/min = $0.48/h (S-WS01C-090, S-WS01C-091, S-WS01C-092). The Baseten and SageMaker JumpStart routes run the open weights and are not affected.",
+  "notes": "Identity: HF repo mistralai/Voxtral-Mini-4B-Realtime-2602 = Mistral API model voxtral-mini-transcribe-realtime-2602 (Mistral's model card links this checkpoint; S-WS01C-090, S-WS02-088). An Arabic variant mistralai/Voxtral-Mini-4B-Realtime-Arabic exists on HF (created 2026-10-08); no Mistral API route found (S-WS01B-047). gated: no. vram_gb = card 'single GPU with >= 16GB memory'; the card claims realtime 'on devices with minimal hardware' at >12.5 tokens/s, not quantified by device (S-WS01C-075). The card (re-checked 2026-12-14) also documents native Transformers support (transformers >= 5.2.0) with whole-file transcription, although an older line on the same card still says the model is only supported in vLLM (S-WS12CONFA-001). release_date = Mistral blog datePublished 2026-02-04 ('Voxtral Realtime is open-weights under the Apache 2.0 license'; S-WS01B-046); Hub repo created 2026-01-21. Mistral's own API route is kept for the AA measurements, which were taken on the now-deprecated API version (WS10 ID-001, COM-018). commercial_use 'yes' reflects the checkpoint licence only (WS10 COM-009); hosted use is also governed by each route's terms and any model licence the host attaches (report C3). WS10 audit (C-12): byok 'yes' on the Mistral route means technically possible only; per the WS10 verifier's reading of the Commercial ToS s2.2(h)-(i), API keys may not be bought, sold or transferred 'from, to, or with a third party', and third parties may not be given access without prior written authorization; Not Independently Verified because legal.mistral.ai is blocked here (S-WS01B-160). Keep keys under the end user's control. Not legal advice. WS12 conflict resolution (2026-12-14): openness open-source = Apache-2.0 weights plus Apache-2.0 code (mistral-common, S-WS09-073) per the brief's definition (training data not released, so not OSAID-complete); category stays dedicated-asr (a transcription-only model whose LLM backbone is an architecture detail); punctuation_casing stays 'unknown' because no official statement was found in the HF card, the Mistral model card or arXiv 2602.11298 (S-WS12CONFA-010), and mistral.ai/news returned HTTP 503 (blocked).",
+  "openness": "open-source",
+  "architecture": "Natively streaming transformer (Delayed Streams Modeling framework): causal audio encoder (~970M, trained from scratch) + ~3.4B language-model backbone, both with sliding-window attention for 'infinite' streaming; configurable transcription delay 80 ms-2.4 s (card; arXiv 2602.11298)",
+  "keyword_prompting": "none documented (HF card and Mistral model card list transcription only; the 2026-02-04 release note announces context biasing as an Audio Transcriptions API feature without naming this realtime model)",
+  "batch": true,
+  "routes": [
+   {
+    "provider": "Mistral AI (La Plateforme / Studio)",
+    "model_identifier": "voxtral-mini-transcribe-realtime-2602 (alias voxtral-mini-realtime-latest)",
+    "endpoint": "Realtime WebSocket via /v1/audio/transcriptions family",
+    "api_types": [
+     "REST",
+     "WebSocket",
+     "SDK"
+    ],
+    "streaming": "native",
+    "price_batch_usd_per_hour": null,
+    "price_stream_usd_per_hour": 0.36,
+    "price_notes": "DEPRECATED route: Mistral lists voxtral-mini-transcribe-realtime-2602 as Deprecated since 2026-10-31, retiring 2027-04-30; replacement voxtral-mini-transcribe-realtime-3-0 (Public Preview, 'Premier' licence, no open weights listed) (S-WS01B-031, S-WS01C-091; re-checked 2026-12-14, S-WS12CONFA-007, S-WS12CONFA-008). $0.006/min (blog) WS10 audit (C-03): the api.eu / api.us regional endpoints carry a stated 10% upcharge (1.1x list) on token billing; whether it applies to per-minute audio billing is not stated. Not every model is served regionally, so check the regional model list first (S-WS01B-045).",
+    "free_tier": "None for API: Free mode allows key creation but API calls fail with HTTP 402 until pay-as-you-go credits or Pro/Team plan",
+    "max_file_size": null,
+    "max_duration": null,
+    "formats": "Known-limitations page: WAV, MP3, FLAC, OGG, WEBM (Transcribe 2 blog/playground also lists m4a)",
+    "rate_limits": "Per-organisation audio limits in audio-seconds per minute and per month (values per account; not published)",
+    "regions_residency": "Global endpoint api.mistral.ai (no location commitment); regional api.eu.mistral.ai (EU/EFTA data centres) and api.us.mistral.ai; some models may not be in all regions | WS10 audit (C-03): Batch and the Files API are not available on regional endpoints, and control-plane data (account configuration, API keys, billing, usage analytics) may be processed outside the selected geography (S-WS01B-045).",
+    "data_retention": "ZDR available on pay-as-you-go for /v1/audio/transcriptions (stateless); not for /v1/files uploads or batch; default retention Not Independently Verified WS10 audit (C-17): ZDR is granted on request only: 'We review each request and may approve or deny it'; once approved it appears in Admin privacy settings (S-WS01B-041).",
+    "training_use": "WS10 audit (finding WS01B-C-02): training opt-out is a separate control from ZDR, and ZDR is granted on request and may be denied (Mistral ZDR docs, S-WS01B-041). Admin audit events la_plateforme.training.enabled/disabled show an Organization-level API training setting (S-WS01B-162). The WS10 verifier also read the Commercial ToS s4.2 and help.mistral.ai, which the fixer could not verify because both are blocked by the corporate filter (S-WS01B-160, S-WS01B-161). Per that reading: Studio Free mode may use inputs and outputs for training; pay-as-you-go can opt out (Admin > Privacy > 'Anonymous improvement data'; default state not stated); Feedback is always usable for training. Check the toggle on the account before sending customer audio. Not legal advice.",
+    "byok": "yes",
+    "auth": "API key (Bearer); short-lived model-scoped rt_* tokens via POST /v1/client/sessions for browser realtime (WS10 audit, ID-014: this client-session page is now filed under deprecated docs, and its examples use voxtral-mini-transcribe-realtime-2602; S-WS01B-044)",
+    "sdks": "Official mistralai Python and TypeScript SDKs; OpenAI-SDK-compatible transcription endpoint",
+    "source_ids": [
+     "S-WS01B-031",
+     "S-WS01B-046",
+     "S-WS01B-041",
+     "S-WS01B-160",
+     "S-WS01B-161",
+     "S-WS01B-162",
+     "S-WS01B-045",
+     "S-WS01B-044"
+    ],
+    "verified_on": "2026-12-13"
+   },
+   {
+    "provider": "Baseten (dedicated deployment)",
+    "model_identifier": "mistralai/Voxtral-Mini-4B-Realtime-2602",
+    "endpoint": "wss://model-{model_id}.api.baseten.co/environments/production/websocket",
+    "api_types": [
+     "WebSocket"
+    ],
+    "streaming": "native",
+    "price_batch_usd_per_hour": null,
+    "price_stream_usd_per_hour": null,
+    "price_notes": "Dedicated GPU billing (RTX PRO 6000 $4.00/h recommended at concurrency 32 -> ~$0.125 per stream-hour at full load, derived)",
+    "free_tier": null,
+    "max_file_size": null,
+    "max_duration": null,
+    "formats": "16 kHz PCM16 base64 chunks (100 ms in example)",
+    "rate_limits": "Dedicated",
+    "regions_residency": null,
+    "data_retention": null,
+    "training_use": null,
+    "byok": "unknown",
+    "auth": "Baseten API key. BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+    "sdks": "websockets (example)",
+    "source_ids": [
+     "S-WS01C-064",
+     "S-WS01C-067"
+    ],
+    "verified_on": "2026-12-12"
+   },
+   {
+    "provider": "Amazon SageMaker JumpStart (self-managed endpoint)",
+    "model_identifier": "huggingface-asr-voxtral-mini-4b-realtime-2602",
+    "endpoint": "SageMaker endpoint (ml.g6 / g6e / g7e families)",
+    "api_types": [
+     "REST",
+     "SDK"
+    ],
+    "streaming": null,
+    "price_batch_usd_per_hour": null,
+    "price_stream_usd_per_hour": null,
+    "price_notes": "Instance-hour billing; JumpStart task label 'Text Generation'",
+    "free_tier": null,
+    "max_file_size": null,
+    "max_duration": null,
+    "formats": null,
+    "rate_limits": null,
+    "regions_residency": "Customer-selected AWS region",
+    "data_retention": "Customer-controlled",
+    "training_use": "n/a",
+    "byok": "unknown",
+    "auth": "AWS IAM. BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+    "sdks": "SageMaker SDK",
+    "source_ids": [
+     "S-WS01C-061"
+    ],
+    "verified_on": "2026-12-12"
+   },
+   {
+    "provider": "Mistral (developer's own API)",
+    "model_identifier": "voxtral-mini-transcribe-realtime-2602",
+    "endpoint": "Mistral /v1/audio/transcriptions (Mistral lists this model under that endpoint; realtime connection URL not captured) (S-WS01C-090)",
+    "api_types": [
+     "WebSocket"
+    ],
+    "streaming": "native",
+    "price_batch_usd_per_hour": null,
+    "price_stream_usd_per_hour": 0.36,
+    "price_notes": "DEPRECATED route: deprecated 2026-10-31, retires 2027-04-30; replacement voxtral-mini-transcribe-realtime-3-0 lists no open weights (S-WS01C-090, S-WS01C-091). Mistral's model page links this API model to the HF checkpoint Voxtral-Mini-4B-Realtime-2602 (Apache 2.0, 4B) (S-WS01C-090). Price: AA lists $6 per 1,000 min = $0.36/h (historical; Mistral's pricing page no longer lists this model, S-WS01C-093). AA streaming: WER Index 4.48%, time-to-final 671 ms, first partial 300 ms (B-WS01C-164..170), measured on a now-deprecated API version.",
+    "free_tier": null,
+    "max_file_size": null,
+    "max_duration": null,
+    "formats": null,
+    "rate_limits": null,
+    "regions_residency": null,
+    "data_retention": null,
+    "training_use": null,
+    "byok": "unknown",
+    "auth": "Mistral API key. BYOK (WS10 COM-012): host terms not reviewed for credential sharing - Not Independently Verified",
+    "sdks": null,
+    "source_ids": [
+     "S-WS01C-079",
+     "S-WS01C-090",
+     "S-WS01C-091",
+     "S-WS01C-093"
+    ],
+    "verified_on": "2026-12-13"
+   }
+  ],
+  "license_code": "Apache-2.0 (mistralai/mistral-common, S-WS09-073)"
+ },
+ "deepgram/nova-3": {
+  "diarization_notes": "Pre-recorded and streaming (S-WS01A-093). diarize_model=latest|v2|v1: batch latest resolves to v2; streaming supports only v1 (v2 on streaming is a validation error); the boolean diarize=true is deprecated but still works and routes to v1 (S-WS01A-093; confirmed in the official API specs S-WS01A-119, S-WS01A-120). Batch responses carry a word-level speaker and speaker_confidence (S-WS05-040). Compatible with the Nova-1/2/3 batch models; Whisper not supported. Flux: WS05 reads the 'Streaming: Flux STT' badge on the diarization page as unavailable, i.e. no diarization on Flux (S-WS05-040). Max speakers not documented. Partner route: Cloudflare Workers AI exposes only the diarize boolean (speaker number per word) (S-WS01C-010). [WS10 2026-12-13; not re-verified 2026-12-14: developers.deepgram.com blocked, HTTP 503]",
+  "notes": "Re-verified by WS10 on developers.deepgram.com (models overview, diarization, Model Improvement Program). AssemblyAI's benchmark also lists 'Nova-3' and 'Nova-3 Multi' (Tier C secondary); WS10 (WS05-ID-011, ID-026) re-keyed the 'Nova-3 Multi' realtime rows (multilingual mode as labelled by AssemblyAI) here from deepgram/nova-3-multi (S-WS01A-035). [WS10 2026-12-13] Pass B (2026-12-13): developers.deepgram.com returned HTTP 503 again, but the official API specs (deepgram/deepgram-api-specs, synced hourly from developers.deepgram.com) confirm on /v1/listen diarize_model (batch latest = v2; streaming latest = v1; v2 rejected on streaming) and the deprecated diarize boolean (S-WS01A-119, S-WS01A-120). [WS10 pass B 2026-12-13] Capability fields follow the proprietary-API workstream (WS01A); WS01C contributed partner routes only (Cloudflare, Together, Telnyx) and WS05 the diarization detail. WS12 conflict resolution 2026-12-14: category kept dedicated-asr (ASR API with optional diarization); not re-verified today because developers.deepgram.com is blocked (HTTP 503)."
+ },
+ "nvidia/canary-qwen-2.5b": {
+  "name": "Canary-Qwen-2.5B",
+  "version": "Hugging Face revision b1469e1bba1c (last modified 2026-04-21)",
+  "release_date": "2025-07-17",
+  "architecture": "SALM: FastConformer encoder (from nvidia/canary-1b-flash) + linear projection + Qwen3-1.7B LLM with LoRA (LLM weights frozen in training); 80 ms encoder frame rate",
+  "parameters": "2.5B (card; 2.56B in Hub safetensors)",
+  "license_weights": "CC-BY-4.0",
+  "languages": "1 (English only; card: trained on English data only and may spuriously transcribe other languages, not reliable as a multilingual model)",
+  "punctuation_casing": "yes",
+  "keyword_prompting": "none documented (ASR mode uses the fixed prompt 'Transcribe the following:'; LLM mode only post-processes the transcript text, card)",
+  "timestamps": "none",
+  "long_form": "Card: maximum audio duration in training 40 s and maximum sequence 1,024 tokens (prompt + audio + response); longer input may work with degraded accuracy. AA had to chunk Earnings22 into ~30-s pieces on Replicate. OAL long-form RTFx only 16.1.",
+  "native_diarization": "no",
+  "confidence": "medium",
+  "notes": "Route known from AA host list; Replicate listing page itself not fetched (S-WS01C-077). gated: no. release_date = card 'Release Date' section (Huggingface 07/17/2025); Hub repo created 2025-06-26 (S-WS02-017). LLM mode (card): the same weights can summarise or answer questions about the transcript, but in LLM mode the model sees only the transcript, not the audio (S-WS12CONFA-002). commercial_use 'yes' reflects the checkpoint licence only (WS10 COM-009); hosted use is also governed by each route's terms and any model licence the host attaches (report C3). WS10 audit 2026-12-13: licence obligations (not legal advice; WS09 to review): CC-BY-4.0 requires attribution (credit, licence notice or link, and an indication of changes) whenever the weights are shared, e.g. bundled in an app (S-WS02-110); the repo also ships a LICENSES file (S-WS09-446). Not legal advice."
+ },
+ "assemblyai/universal-3-6-pro": {
+  "deprecation_notes": "Previous-generation streaming model: it 'remains fully supported' (models overview) and 'still runs', but llms/models.md says it 'has been replaced by AssemblyAI-STT-3.7-Realtime-Agent' and advises against new builds on previous-generation models; no deprecation or retirement date announced (re-checked 2026-12-14, S-WS12CONFA-016, S-WS12CONFA-017). Legacy ids u3-rt-pro / u3-pro are retired and route to universal-3-6-pro (S-WS12CONFA-016). [WS10 2026-12-13]",
+  "native_diarization": "yes",
+  "diarization_notes": "Supported (beta) on the streaming diarization page together with assemblyai-stt-3-7-realtime(-agent): speaker_labels; optional max_speakers hard cap 1-10; overlapping speech assigned to one speaker; short turns labelled 'PENDING' (S-WS05-053, re-checked 2026-12-14 S-WS12CONFA-015). It had a label revision pass: models.md compares STT-3.7-Realtime against its 'live' and 'revised' speaker labels (DER 21.17% / 14.96%, cpWER 35.31% / 25.84%; vendor, S-WS01A-033). AssemblyAI's benchmarks page RT table (the AssemblyAI row): mean DER 16.68 / cpWER 30.92 over 4 corpora (run 2026-09-15..10-24; vendor-run, Tier C; S-WS01A-035)."
+ },
+ "gladia/solaria-1": {
+  "diarization_notes": "Pre-recorded diarization is documented and included in the price; number_of_speakers / min_speakers / max_speakers are hints, not hard limits (S-WS01B-020, S-WS05-048; re-checked S-WS12CONFA-018). Real-time: the pricing page (re-checked 2026-12-14) lists 'Live diarization' and a real-time diarization add-on at EUR 0.11/h (S-WS01B-022, S-WS12CONFA-022), but no live diarization guide or live-session parameter was found in the docs (the diarization guide covers pre-recorded audio only; S-WS12CONFA-018, S-WS12CONFA-021), and AssemblyAI's RT benchmark lists no Gladia RT diarization result (S-WS05-028). Speaker re-identification is Pro only. Gladia also offers solaria-3 (pre-recorded only, EN/FR/DE/ES/IT; separate record gladia/solaria-3), whose diarization is unbenchmarked.",
+  "confidence": "medium",
+  "notes": "WS10 audit (C-12): byok 'yes' means technically possible only. Gladia's General Terms (updated 06/12/2026) say login credentials are 'confidential, non assignable and non-transferable' (s5, s6.4), and s4.1 bars transferring the API or granting sublicences without written agreement (S-WS01B-177). Keep keys under the end user's control. Not legal advice. WS10 (WS05-ID-018, ID-025): identifier verified (solaria-1 is the default when the model parameter is omitted, S-WS05-084); record-level streaming describes transcription. solaria-3 is left to its own record gladia/solaria-3 rather than added as a route here (one model = one record). WS12 conflict resolution 2026-12-14: category kept dedicated-asr (ASR API with diarization); diarization, models and pricing pages re-checked (S-WS12CONFA-018, S-WS12CONFA-019, S-WS12CONFA-022)."
+ },
+ "elevenlabs/scribe_v2": {
+  "deprecation_notes": "Succeeded by scribe_v3 but remains available: the models page calls scribe_v2 'Our previous state-of-the-art speech recognition model, succeeded by scribe_v3' and the upgrade note says 'Scribe v2 remains available'; it is not in the deprecated-models list (re-checked 2026-12-14, S-WS12CONFA-023). Still used in the API reference examples (S-WS05-080). No deprecation notice found.",
+  "diarization_notes": "Batch diarization via the speech-to-text convert endpoint (diarize=true; num_speakers up to 32, stated for the endpoint and, on the capability page, for Scribe v3, not per model) (S-WS05-080, S-WS01A-056). Realtime diarization is available only with Scribe v3 Live, not with the separate Scribe v2 Realtime model (S-WS01A-056, S-WS01A-057; re-checked 2026-12-14, S-WS12CONFA-024)."
+ },
+ "m-bain/whisperx": {
+  "name": "WhisperX",
+  "category": "asr+diarization-service",
+  "version": "3.8.6 (latest stable on PyPI, uploaded 2026-05-25; 3.8.7rc1 pre-release 2026-06-26)",
+  "architecture": "Pipeline (no model of its own): faster-whisper (CTranslate2) batched Whisper ASR on VAD cut-and-merge segments (default pyannote VAD checkpoint bundled in the package; Silero VAD optional) + wav2vec2 phoneme CTC forced alignment for word timestamps + optional pyannote speaker-diarization-community-1 diarization with word-to-speaker assignment",
+  "license_weights": "Mixed; WhisperX ships no weights of its own (code BSD-2-Clause). ASR: OpenAI Whisper weights via faster-whisper conversions (MIT). Diarization: pyannote speaker-diarization-community-1 (CC-BY-4.0, gated, HF token). Default per-language aligners (whisperx/alignment.py, read 2026-12-13): en torchaudio WAV2VEC2_ASR_BASE_960H (MIT); fr, de, es, it torchaudio VOXPOPULI_ASR_BASE_10K_* (CC-BY-NC-4.0); vi CC-BY-NC-4.0; da custom ('other'); tr CC-BY-4.0; sv CC0-1.0; hi, hr, he, gl no licence declared on HF; uk not checked (repo renamed); ja, zh, nl, pt, ar, cs, ru, pl, hu, fi, fa, el, ko, ur, te, ca, ml, no, nn, sk, sl, ro, eu, ka, lv, tl, id Apache-2.0.",
+  "languages": "Whisper languages for ASR; word-level alignment only where an aligner exists: defaults en/fr/de/es/it via torchaudio, others via the Hugging Face wav2vec2 models listed in whisperx/alignment.py (DEFAULT_ALIGN_MODELS_HF); other languages need a user-supplied --align_model",
+  "diarization_notes": "No diarization model of its own: integrates third-party pyannote speaker-diarization-community-1 (whisperx/diarize.py default; CC-BY-4.0, gated, needs an HF token and the accepted user agreement) and assigns aligned words to speakers; --min_speakers/--max_speakers hints (S-WS12CONFA-014, S-WS09-015). Overlapping speech is handled poorly, and numerals/symbols outside the aligner vocabulary get no word timestamps (S-WS06-324).",
+  "notes": "WS12 DECISION (2026-12-14; reconciles the WS05 and WS06 texts): category = asr+diarization-service (pipeline), weights_available = true (revised by the WS12 conflict review; shard A had false), native_diarization = yes (revised by the review; shard A had no), openness = open-source. WhisperX is code, not a model. Its README describes 'fast automatic speech recognition ... with word-level timestamps and speaker diarization' (S-WS05-033, re-checked S-WS12CONFA-014): it takes audio and returns full transcripts with word timestamps and, with --diarize, speaker labels. 'alignment' (the earlier WS05/WS10 value) describes only one stage (wav2vec2 forced alignment); 'os-engine' is reserved for OS-provided engines (brief section 3); 'asr+diarization-service' fits a pipeline whose output is a speaker-attributed transcript, the category the catalog already gives other cascades (e.g. microsoft/notsofar1-baseline, chime8/nemo-dasr-baseline), and most benchmark rows for this id are WER/DER of the whole cascade. The repo and the PyPI package publish no weights of their own: at run time WhisperX downloads third-party weights that are all publicly downloadable (faster-whisper conversions of OpenAI Whisper, MIT; torchaudio/HF wav2vec2 aligners, mixed licences; pyannote community-1, CC-BY-4.0, gated) and those models keep their own records (one model = one record); once cached, the pipeline runs offline. WS12 conflict review (2026-12-14, data/reconcile/conflict-review.md): weights_available = true, as for the other open cascades in this category (microsoft/notsofar1-baseline: true, with its CSS, Whisper and NeMo weights fetched from their own hubs at first run; chime8/nemo-dasr-baseline: true), because every weight the pipeline needs is downloadable and it runs locally; false would have made the local boards' requires_local_artifact gate drop a runnable local pipeline. native_diarization = yes: diarization is a built-in, optional pipeline stage (--diarize; whisperx.diarize.DiarizationPipeline + assign_word_speakers, S-WS12CONFA-014) that runs the third-party pyannote community-1 weights; optional diarization is 'yes' for every other ASR record, and every other asr+diarization-service record is 'yes'. commercial_use 'restricted' because several default aligners are non-commercial or unlicensed (WS10 WS06-COM-F02); the code itself is BSD-2-Clause (S-WS09-016). Version 3.8.6 = latest stable on PyPI (S-WS12CONFA-013). Code: https://github.com/m-bain/whisperX. History: WS10 (WS05-ID-012) had set category 'alignment' and weights_available false; WS06 (WS10 WS06-ID-03) had set 'asr+diarization-service' and weights_available true and asked for the two records to be merged under WS06's version; this decision supersedes both.",
+  "weights_available": true,
+  "weights_url": "https://github.com/m-bain/whisperX (no weights of its own: downloads faster-whisper conversions of OpenAI Whisper, wav2vec2 aligners from torchaudio / Hugging Face and pyannote/speaker-diarization-community-1 (gated, HF token) from their own hubs at first run; S-WS12CONFA-014, S-WS06-401)",
+  "native_diarization": "yes"
+ },
+ "zoom/zoom-scribe-multilingual": {
+  "version": "zoom-scribe-multilingual. Unversioned API id, the same in Fast, Batch and Live ('You do not need a Live-specific prefix'). No revision or snapshot is documented.",
+  "lifecycle": "GA",
+  "deprecation_notes": "No preview label on the model at API level: it is listed in the speech-configuration docs and on the pay-as-you-go price list without one (only the Live partial-results Captions feature is in preview) (S-WS01A-087, S-WS01A-088, S-WS11CLOUD3B-011). Zoom AI Services went GA on 2026-03-18 (developer changelog; RSS pubDate 2026-03-10), and the zoom.ai product page labels the 'Multilingual model' 'New' (undated) (S-WS11CLOUD3B-012, S-WS11CLOUD3B-013). config.model and the language_detection field arrived on 2026-10-15 (changelog). No deprecation or sunset entry through 2026-12-10 (S-WS11CLOUD3B-013); the model's own release date is not stated.",
+  "languages": "10 languages / 12 locales: English (en-US), Arabic (ar-SA, ar-AE), Chinese (Simplified) (zh-CN), French (fr-FR), German (de-DE), Italian (it-IT), Japanese (ja-JP), Korean (ko-KR), Portuguese (pt-BR, pt-PT), Spanish (es-ES)",
+  "keyword_prompting": "Custom vocabulary: inline config.vocabulary (phrases; per request, job or Live session) or a persistent config.vocabulary_id Vocabulary Asset (with a language field); up to 100 phrases; Live session.update can replace the inline vocabulary mid-session",
+  "long_form": "Fast: max 2 h per file, URL input <=300 MB (the API reference says 100 MB for the synchronous endpoint); Batch: 2 h / 300 MB per file, single file, S3 prefix or manifest of up to 1,000 URIs; Live: 120-min session, 30 s idle timeout. word_time_offsets is available in Fast and Batch only, not Live.",
+  "diarization_notes": "config.diarization in Fast, Batch and Live ('Speaker N' labels; inline [Speaker N] tags with Text Polishing); Zoom advises fewer than 20 speakers for best results; max not stated (S-WS01A-087, S-WS01A-089). The price list bills diarization as an add-on (+$0.0008/min) for Batch and Fast (S-WS11CLOUD3B-011). Per-model diarization quality is not documented, and no independent diarization benchmark was found for this model.",
+  "notes": "Added by WS10 fixer 2026-12-13 (finding WS01A-ID-003); WS11 (cloud3b) contributed verified list prices (inferred tier mapping), the GA basis and the Fast/Batch caveat that continuous detection omits per-segment language. Zoom also offers the model 'whisper' (36 languages with continuous detection, including 26 locales not covered by this model; Whisper revision not stated): a hosting route for an OpenAI Whisper revision, not part of this record (S-WS01A-088). Per-language zoom-scribe-<language> models also exist. Text Polishing is en-US only and cannot be combined with language_detection (S-WS11CLOUD3B-007). Architecture: zoom.ai pricing groups the model with Pro in the 'Pro High-Accuracy / Multilingual' tier, described as a 'lightweight multimodal model'; whether that description covers this model is inferred from the shared label, so architecture stays 'Not disclosed' (S-WS11CLOUD3B-011). Pipecat's 'zoom' default service row uses this model, so rows labelled just 'Zoom' in Pipecat history may be this model rather than zoom-scribe-en (S-WS11CLOUD3B-027, S-WS11CLOUD3B-028). WS12 conflict resolution 2026-12-14: lifecycle GA (vendor status; survived the WS11 skeptic check); model table and language list re-checked on the speech-configuration page (S-WS12CONFA-025)."
+ },
+ "assemblyai/assemblyai-stt-3-7-realtime": {
+  "diarization_notes": "Beta streaming diarization: speaker_labels: true; labels inline and final at turn end (the 2026-11-13 change removed SpeakerRevision messages); optional max_speakers hard cap 1-10; overlapping speech assigned to one speaker; first 1-2 turns may be misassigned; turns of ~1 s or less labelled 'PENDING' (S-WS05-053, re-checked S-WS12CONFA-015). Recommended streaming model for diarization; add-on +$0.12/h (S-WS01A-032). Accuracy: the vendor's models reference reports DER 11.67% / cpWER 24.25% on five meeting and call sets (466 recordings, 83 h) vs Universal-3.6 Pro Realtime 21.17% live / 14.96% revised DER (S-WS01A-033, re-checked S-WS12CONFA-016; normaliser not stated), but the AssemblyAI benchmarks page has 'no published result on this metric' for STT-3.7-Realtime and -Agent (S-WS05-028).",
+  "notes": "Agent variant (assemblyai-stt-3-7-realtime-agent) is a latency-tuned variant of the same release; kept in one record to avoid double counting. Added to WS05 by WS10 (WS05-ID-009): lifecycle GA, timestamps and endpoint follow the WS01A record (released 2026-11-17, supersedes Universal-3.6 Pro Realtime); diarization facts from S-WS05-053. WS12 conflict resolution 2026-12-14: category kept dedicated-asr (streaming ASR with optional diarization add-on); diarization facts re-checked on the streaming diarization page and llms/models.md (S-WS12CONFA-015, S-WS12CONFA-016)."
+ },
+ "nvidia/parakeet-tdt-0.6b-v3": {
+  "version": "v3 (Hugging Face revision 541d1f99c6b0, last modified 2026-08-05)",
+  "release_date": "2025-08-14",
+  "architecture": "FastConformer-TDT: FastConformer encoder + Token-and-Duration Transducer (TDT) decoder; unified SentencePiece tokenizer with 8,192 tokens",
+  "license_weights": "CC-BY-4.0",
+  "streaming": "simulated",
+  "notes": "HF card (re-checked 2026-12-13 and 2026-12-14, S-WS01C-022, S-WS12CONFA-003): word- and segment-level timestamps, automatic language detection, punctuation and capitalisation, CC BY 4.0. Streaming: the card documents only chunked streaming inference through NeMo's speech_to_text_streaming_infer_rnnt.py script (example: 2 s chunks, 10 s left and 2 s right context), so model-level streaming is 'simulated'; the Together and Telnyx routes expose their own streaming APIs. release_date = card 'Release Date' section (Huggingface 08/14/2025); Hub repo created 2025-08-04. gated: no. ram_gb = card 'At least 2GB RAM for model to load. The bigger the RAM, the larger audio input it supports.' CPU: onnx-asr benchmark page (S-WS02-080, tier D): RTFx 35.4 fp32 / 31.4 int8 on a Ryzen 7 9800X3D, 1.0 int8 on an Orange Pi Zero 3 (Cortex-A53). Apple: FluidAudio ~190x RTF on M4 Pro (vendor, S-WS02-022). Several third-party iOS/macOS meeting apps ship it via FluidAudio (tier D). WS10 added the NVIDIA API Catalog route (v3 profile of the parakeet-tdt-0_6b-v2 NIM, S-WS01C-089) and the Telnyx route (nvidia/parakeet-v3; Telnyx does not name the checkpoint, S-WS01C-116). commercial_use 'yes' reflects the checkpoint licence only (WS10 COM-009); hosted use is also governed by each route's terms and any model licence the host attaches (report C3). WS10 audit 2026-12-13: CC-BY-4.0 requires attribution (credit, licence notice or link, and an indication of changes) whenever the weights are shared, e.g. bundled in an app (S-WS02-110). Not legal advice."
+ },
+ "qwen/qwen3-asr-0.6b": {
+  "openness": "open-source",
+  "version": "Hugging Face revision 5eb144179a02 (last modified 2026-01-30)",
+  "release_date": "2026-01-29",
+  "architecture": "AuT audio encoder (attention-encoder-decoder pretrained; 180M parameters, hidden size 896; 8x downsampling to 12.5 Hz tokens; dynamic flash-attention window 1-8 s for unified offline/streaming use) + projector + Qwen3-0.6B LLM decoder; built on the Qwen3-Omni foundation",
+  "license_weights": "Apache-2.0",
+  "punctuation_casing": "yes",
+  "keyword_prompting": "context biasing: free-text context placed in the system prompt is used as background knowledge (technical report); the model is trained not to follow natural-language instructions",
+  "notes": "WS10 ID-018 caveat: 'word' timestamps need the separate Qwen3-ForcedAligner-0.6B (11 languages, up to 5 min) and are not available in streaming mode; the card says 'streaming inference is only available with the vLLM backend ... does not support batch inference or returning timestamps' (S-WS02-106); enum values streaming='native' and timestamps='word' are kept with these restrictions in weaknesses. No hosted streaming route was verified. gated: no. phone-flagship is based on third-party sherpa-onnx app evidence (tier D, S-WS02-025); no measured phone RTF/RAM found. release_date = QwenLM/Qwen3-ASR README news ('2026.1.29: ... We have released the Qwen3-ASR series (0.6B/1.7B)', S-WS02-106); Hub repo created 2026-01-28. Languages: the card counts '52 languages and dialects' = 30 languages + 22 Chinese dialects (S-WS12CONFA-004). punctuation_casing 'yes' rests on the technical report's output-template example ('Today we release models including Qwen3-ASR-1.7B.'); neither the card nor the GitHub README states it explicitly (S-WS12CONFA-011, S-WS12CONFA-012). commercial_use 'yes' reflects the checkpoint licence only (WS10 COM-009); hosted use is also governed by each route's terms and any model licence the host attaches (report C3). WS12 conflict resolution 2026-12-14: openness open-source = Apache-2.0 weights (Hub metadata re-checked, S-WS12CONFA-004) plus Apache-2.0 inference code (QwenLM/Qwen3-ASR, S-WS09-036) per the brief's definition; training data not released, so not OSAID-complete. Not legal advice.",
+  "license_code": "Apache-2.0 (QwenLM/Qwen3-ASR, S-WS09-036)"
+ },
+ "google/chirp_3": {
+  "diarization_notes": "Recognize and BatchRecognize only, not StreamingRecognize (chirp_3 itself supports StreamingRecognize transcription); single-channel (mono) audio only; works with automatic language detection when the spoken language supports diarization; available for a subset of locales (e.g. 14 eu locales incl. en-US/en-GB/en-IN, de, fr, es, hi, ja, ko, zh, pt-BR, it). minSpeakerCount/maxSpeakerCount hints exist in the generic diarization API (S-WS05-046); no maximum speaker count is stated for chirp_3. BatchRecognize 1 min-1 h in general, up to 20 min with word timestamps (S-WS01A-047, S-WS05-047; page last updated 2026-12-03, re-checked 2026-12-14 S-WS12CONFA-026)."
+ },
+ "microsoft/phi-4-multimodal-instruct": {
+  "openness": "open-source",
+  "version": "Hugging Face revision 93f923e1a772 (last modified 2025-12-10); Microsoft Foundry version 2",
+  "architecture": "Multimodal transformer (text, image and audio inputs): pretrained Phi-4-Mini-Instruct backbone LM + vision and speech encoders and adapters, with modality-specific LoRAs (speech-lora, vision-lora; mixture of LoRAs)",
+  "license_weights": "MIT",
+  "confidence": "medium",
+  "notes": "gated: no. release_date = card 'Release date: February 2025' (S-WS02-043, re-checked S-WS12CONFA-005); the Hub repo was created 2025-02-24, which is not a vendor release date. Card: 5.6B parameters; audio languages en, zh, de, fr, it, ja, es, pt; ASR audio up to ~40 s suggested, summarisation up to 30 min (S-WS02-043). The repo ships Python modelling code with an auto_map (transformers needs trust_remote_code), MIT like the weights (S-WS09-231). commercial_use 'yes' reflects the checkpoint licence only (WS10 COM-009); hosted use is also governed by each route's terms and any model licence the host attaches (report C3). WS12 conflict resolution 2026-12-14: openness open-source = MIT weights + MIT code per the brief's definition (training data not released, so not OSAID-complete). Not legal advice.",
+  "license_code": "MIT (modelling code shipped in the Hugging Face repo under its MIT LICENSE, S-WS09-231)"
+ },
+ "coherelabs/cohere-transcribe-2.0-nano": {
+  "version": "cohere-transcribe-2.0-nano (Hugging Face revision bb5db01cc629, last modified 2026-12-11)",
+  "parameters": "450M (card and Cohere docs; 456M in Hub safetensors)",
+  "license_weights": "Apache-2.0",
+  "languages": "14 (ar, de, el, en, es, fr, it, ja, ko, nl, pl, pt, vi, zh)",
+  "notes": "Added in the WS10 audit (ID-006) for the Cohere own-API route and merged with WS02's record. Cohere: 'Transcribe 2 and Transcribe 2 Nano are coming soon to OpenRouter' (not yet a route; S-WS01C-111). gated: no. phone-flagship is provisional: based on size and listed third-party mobile apps (tier D), no measured phone RTF/RAM. release_date = public release per Cohere blog 'Cohere Transcribe 2' (datePublished 2026-12-07) and the technical report (Dec 07, 2026: 'a 2B and a 0.5B') (S-WS02-083); OAL listed it from v1.18.1 (07-12-2026); Hub repo created 2026-12-04. WS10 audit 2026-12-13: the card's 9-set 5.77 row is vendor-supplied (model listed on OAL from v1.18.1); among open models in that table it ranks 5th, behind Cohere 2.0 4.97, ishiki-asr 5.02, TheStage 5.65 and Musci-ASR 5.70 (S-WS02-033). commercial_use 'yes' reflects the checkpoint licence only (WS10 COM-009); hosted use is also governed by each route's terms and any model licence the host attaches (report C3). WS12 conflict review 2026-12-14: openness = open-source (brief s2 rule 4: OSI licence on weights and code), aligned with the sibling coherelabs/cohere-transcribe-2.0 (shard C). The weights are Apache-2.0 (S-WS12CONFA-006). The HF repo ships no Python code, but the model runs on the Transformers cohere_asr_v2 implementation (the Nano config.json declares model_type cohere_asr_v2, S-WS12CONFA-027), whose source header reads 'Copyright 2026 Cohere and the HuggingFace Inc. team' under the Apache License 2.0 (S-WS12CONFC-004). The card itself says 'an open-weight 450M-parameter speech recognition (ASR) model'; training data is not released (not OSAID-complete). Not legal advice.",
+  "openness": "open-source",
+  "license_code": "Apache-2.0 (Transformers cohere_asr_v2 modelling code, 'Copyright 2026 Cohere and the HuggingFace Inc. team', S-WS12CONFC-004; Nano config model_type cohere_asr_v2, S-WS12CONFA-027)"
+ }
+}

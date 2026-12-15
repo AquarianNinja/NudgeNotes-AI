@@ -1,0 +1,29 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+coval-wildasr-accent-wer,zoom/zoom-scribe-en-pro-v2.1,True,1.2,1.2,10.0,10.0,1,B-WS03-2737,"streaming, quality sweep; host Zoom",A,B-WS03-2737
+coval-wildasr-accent-wer,zoom/zoom-scribe-en,True,1.5,1.2,8.0,9.6296,1,B-WS03-2738,"streaming, quality sweep; host Zoom",A,B-WS03-2738
+coval-wildasr-accent-wer,aircaps/aircaps-live-1,True,1.8,1.2,6.6667,9.2593,1,B-WS03-2739,"streaming, quality sweep; host AirCaps AI",A,B-WS03-2739
+coval-wildasr-accent-wer,assemblyai/universal-3-6-pro,True,1.9,1.2,6.3158,8.8889,1,B-WS03-2740,"streaming, quality sweep; host AssemblyAI",A,B-WS03-2740
+coval-wildasr-accent-wer,assemblyai/assemblyai-stt-3-7-realtime-agent,True,2.0,1.2,6.0,8.5185,1,B-WS03-2741,"streaming, quality sweep; host AssemblyAI",A,B-WS03-2741
+coval-wildasr-accent-wer,reson8/rumble-2,True,2.1,1.2,5.7143,8.1481,1,B-WS03-2742,"streaming, quality sweep; host Reson8",A,B-WS03-2742
+coval-wildasr-accent-wer,reson8/resonant-1,True,2.3,1.2,5.2174,7.7778,1,B-WS03-2743,"streaming, quality sweep; host Reson8",A,B-WS03-2743
+coval-wildasr-accent-wer,assemblyai/universal-3-5-pro,True,2.4,1.2,5.0,7.4074,1,B-WS03-2744,"streaming, quality sweep; host AssemblyAI",A,B-WS03-2744
+coval-wildasr-accent-wer,nari/qwen3-asr-fast,True,2.7,1.2,4.4444,7.037,1,B-WS03-2745,"streaming, quality sweep; host Nari Labs",A,B-WS03-2745
+coval-wildasr-accent-wer,polyai/dialog-owl-1.0,True,2.9,1.2,4.1379,6.6667,1,B-WS03-2747,"streaming, quality sweep; host PolyAI",A,B-WS03-2747
+coval-wildasr-accent-wer,elevenlabs/scribe_v3_live,True,3.0,1.2,4.0,6.2963,1,B-WS03-2750,"streaming, quality sweep; host ElevenLabs",A,B-WS03-2750
+coval-wildasr-accent-wer,qwen/qwen3-asr-1.7b,True,3.0,1.2,4.0,5.9259,1,B-WS03-2749,"streaming, quality sweep; host Baseten",A,B-WS03-2749
+coval-wildasr-accent-wer,saidwire/saidwire-en-2026-10-30,True,3.2,1.2,3.75,5.5556,1,B-WS03-2751,"streaming, quality sweep; host Saidwire",A,B-WS03-2751
+coval-wildasr-accent-wer,google/gemini-3.5-transcribe,True,3.7,1.2,3.2432,5.1852,1,B-WS03-2752,"streaming, quality sweep; host Gemini",A,B-WS03-2752
+coval-wildasr-accent-wer,google/chirp_3,True,3.9,1.2,3.0769,4.8148,1,B-WS03-2753,"streaming, quality sweep; host Google",A,B-WS03-2753
+coval-wildasr-accent-wer,elevenlabs/scribe_v2_realtime,True,4.0,1.2,3.0,4.4444,1,B-WS03-2755,"streaming, quality sweep; host ElevenLabs",A,B-WS03-2755
+coval-wildasr-accent-wer,guava/daytona-stt,True,4.0,1.2,3.0,4.0741,1,B-WS03-2754,"streaming, quality sweep; host Guava",A,B-WS03-2754
+coval-wildasr-accent-wer,krisp/krisp-realtime-stt-agents-v1,True,4.2,1.2,2.8571,3.7037,1,B-WS03-2756,"streaming, quality sweep; host Krisp",A,B-WS03-2756
+coval-wildasr-accent-wer,cartesia/ink-2,True,4.3,1.2,2.7907,3.3333,1,B-WS03-2757,"streaming, quality sweep; host Cartesia",A,B-WS03-2757
+coval-wildasr-accent-wer,speechmatics/linden-1,True,4.4,1.2,2.7273,2.963,1,B-WS03-2758,"streaming, quality sweep; host Speechmatics",A,B-WS03-2758
+coval-wildasr-accent-wer,gladia/solaria-1,True,4.5,1.2,2.6667,2.5926,1,B-WS03-2759,"streaming, quality sweep; host Gladia",A,B-WS03-2759
+coval-wildasr-accent-wer,smallest/pulse,True,4.9,1.2,2.449,2.2222,1,B-WS03-2760,"streaming, quality sweep; host Smallest",A,B-WS03-2760
+coval-wildasr-accent-wer,gradium/default,True,5.4,1.2,2.2222,1.8519,1,B-WS03-2763,"streaming, quality sweep; host Gradium",A,B-WS03-2763
+coval-wildasr-accent-wer,openai/gpt-realtime-whisper,True,5.4,1.2,2.2222,1.4815,1,B-WS03-2762,"streaming, quality sweep; host OpenAI",A,B-WS03-2762
+coval-wildasr-accent-wer,soniox/stt-rt-v6,True,5.5,1.2,2.1818,1.1111,1,B-WS03-2764,"streaming, quality sweep; host Soniox",A,B-WS03-2764
+coval-wildasr-accent-wer,google/chirp_2,True,5.6,1.2,2.1429,0.7407,1,B-WS03-2765,"streaming, quality sweep; host Google",A,B-WS03-2765
+coval-wildasr-accent-wer,assemblyai/universal-streaming-english,True,6.2,1.2,1.9355,0.3704,1,B-WS03-2766,"streaming, quality sweep; host AssemblyAI",A,B-WS03-2766
+coval-wildasr-accent-wer,krisp/krisp-realtime-stt-humans-v1,True,6.3,1.2,1.9048,0.0,1,B-WS03-2767,"streaming, quality sweep; host Krisp",A,B-WS03-2767

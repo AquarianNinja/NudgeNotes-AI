@@ -1,0 +1,13 @@
+{
+  "aliases": {
+    "usefulsensors/moonshine-tiny": "moonshine-ai/moonshine-tiny",
+    "azure/speech-to-text": "microsoft/azure-transcribe",
+    "google/speech-to-text-legacy": "google/speech-to-text",
+    "google/speech-to-text-enhanced": "google/latest-long",
+    "assemblyai/universal-streaming": "assemblyai/universal-streaming-english",
+    "funasr/paraformer": "funasr/paraformer-zh",
+    "meta/muse-voice-transcribe": "meta/muse-voice-transcribe-1.0",
+    "xai/grok-stt": "spacexai/grok-stt"
+  },
+  "_note": "WS12 dedupe batch C, 2026-12-14"
+}

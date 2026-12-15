@@ -1,0 +1,4 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+local-nvidia-nim-h100-32streams-rtfx,nvidia/parakeet-ctc-0.6b,True,3707.4,3707.4,10.0,10.0,1,B-WS01C-036,Offline 32 streams without vs with Sortformer diarization,C,B-WS01C-036
+local-nvidia-nim-h100-32streams-rtfx,nvidia/canary-1b,True,1255.0,3707.4,3.3851,5.0,1,B-WS01C-035,Offline 32 streams,C,B-WS01C-035
+local-nvidia-nim-h100-32streams-rtfx,openai/whisper-large-v3,True,370.0,3707.4,0.998,0.0,1,B-WS01C-032,Offline 32 concurrent streams,C,B-WS01C-032

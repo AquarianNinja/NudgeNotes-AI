@@ -1,0 +1,328 @@
+{
+  "moonshine-ai/moonshine-tiny": {
+    "consolidate_with": null
+  },
+  "microsoft/azure-transcribe": {
+    "routes": [
+      {
+        "provider": "Microsoft Azure AI Speech (Foundry Tools)",
+        "model_identifier": "default base model per locale (no model param) / base-model URI for batch",
+        "endpoint": "Real-time: Speech SDK (WebSocket) to {region} endpoint; Fast: https://{resource}.cognitiveservices.azure.com/speechtotext/transcriptions:transcribe?api-version=2025-10-15 ; Batch: .../speechtotext/transcriptions:submit?api-version=2024-11-15",
+        "api_types": [
+          "REST",
+          "WebSocket",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": 0.18,
+        "price_stream_usd_per_hour": 1.0,
+        "price_notes": "Azure Retail Prices API (eastus, pay-as-you-go): real-time S1 Speech To Text $1.00/h; batch $0.18/h; fast transcription $0.36/h (a 'Fast Transcription Promo' meter at $0.10/h effective 2026-09-01 also exists; scope unclear); custom real-time $1.20/h, custom batch $0.225/h, custom fast $0.45/h; legacy Conversation Transcription meter $1.20/h. Real-time diarization and continuous LID are per-hour enhanced add-ons: Retail Prices API meter \"S1 Speech to Text Enhanced Feature Audio\" $0.30/h per feature (eastus pay-as-you-go, effective 2022-10-01; meter-to-feature mapping inferred from the meter name and the pricing-page row \"Enhanced add-on features ... Real-time: $- per hour per feature\"); commitment-tier add-on overages $0.24 (2K), $0.195 (10K), $0.15 (50K), $0.12 (100K) per hour. Real-time with diarization is therefore about $1.30/h, and with diarization plus continuous LID about $1.60/h. Both add-ons are included at no extra cost in batch. [WS10 2026-12-13] Commitment tiers 2K/10K/50K h (e.g. 2K-tier overage $0.80/h). Billed per second.",
+        "free_tier": "F0: 5 audio hours/month real-time (shared standard+custom); batch not available on F0; F0 concurrency 1",
+        "max_file_size": "Fast 500 MB; batch 1 GB",
+        "max_duration": "Fast <5 h (REST reference: <2 h); batch 240 min per file with diarization; real-time diarization 240 min per session [WS10 2026-12-13]",
+        "formats": "WAV, MP3, OPUS/OGG, FLAC, WMA, AAC, ALAW/MULAW in WAV, AMR, WebM, SPEEX",
+        "rate_limits": "Real-time: 100 concurrent requests per resource (S0 default, adjustable); fast+batch share 600 requests/min",
+        "regions_residency": "Regional Azure resources; fast transcription processing stays in resource region or data zone; disconnected/connected containers available",
+        "data_retention": "Real-time and fast: 'no data trace' (not stored). Batch: customer storage or Microsoft storage with timeToLive deletion",
+        "training_use": "Not stated on the Speech data-privacy page (Microsoft DPA not checked in this pass)",
+        "byok": "yes",
+        "auth": "Resource key (Ocp-Apim-Subscription-Key) + region/endpoint, or Microsoft Entra ID bearer token",
+        "sdks": "Speech SDK (C#, C++, Java, JS, Python, Objective-C/Swift, Go); azure-ai-transcription (Python), Azure.AI.Speech.Transcription (.NET)",
+        "source_ids": [
+          "S-WS01A-020",
+          "S-WS01A-021",
+          "S-WS01A-022",
+          "S-WS01A-023",
+          "S-WS01A-024",
+          "S-WS01A-025",
+          "S-WS01A-026",
+          "S-WS01A-027",
+          "S-WS01A-028",
+          "S-WS01A-030",
+          "S-WS01A-097"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "weaknesses": [
+      "Real-time $1.00/h plus $0.30/h per enhanced add-on (about $1.30/h with diarization) [WS10 2026-12-13]",
+      "Diarization mono-only; 240-min cap (per batch file and per real-time session) [WS10 2026-12-13]",
+      "Language ID picks one main locale per file in fast mode"
+    ]
+  },
+  "google/speech-to-text": {
+    "routes": [
+      {
+        "provider": "Google Cloud Speech-to-Text V1",
+        "model_identifier": "(none - model field omitted; service auto-selects, documented fallback 'default')",
+        "endpoint": "https://speech.googleapis.com/v1/speech:recognize, speech:longrunningrecognize, and StreamingRecognize (gRPC)",
+        "api_types": [
+          "REST",
+          "gRPC",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": 1.44,
+        "price_stream_usd_per_hour": 1.44,
+        "price_notes": "V1 Standard (default is listed as Standard): first 60 min/month free. Then $0.024/min = $1.44/h without data logging, or $0.016/min = $0.96/h with opt-in data logging (sku 67F5-A183-E319). Billed per second, each channel separately. Savings plans are 10% and 20% lower.",
+        "free_tier": "60 min/month",
+        "max_file_size": "10 MB for local-file requests; no limit via Cloud Storage",
+        "max_duration": "sync about 1 min; async about 480 min; streaming about 5 min",
+        "formats": "LINEAR16, FLAC, MULAW, AMR, AMR_WB, OGG_OPUS, SPEEX_WITH_HEADER_BYTE, WEBM_OPUS, ALAW (MP3 only in v1p1beta1)",
+        "rate_limits": "900 recognition requests per 60 s; 480 hours of audio per day",
+        "regions_residency": "Global endpoint plus eu and us multi-region endpoints (release notes 2021)",
+        "data_retention": "No logging of audio or transcripts by default. The opt-in data-logging programme (discounted rate) keeps logged data after project deletion unless a deletion request is filed.",
+        "training_use": "Only with opt-in data logging. Google retains ownership of models trained from logged data.",
+        "byok": "yes",
+        "auth": "Google Cloud IAM / service-account credentials (Application Default Credentials)",
+        "sdks": "google-cloud-speech (v1) client libraries, REST, gRPC",
+        "source_ids": [
+          "S-WS11CLOUD2B-011",
+          "S-WS11CLOUD2B-016",
+          "S-WS11CLOUD2B-017",
+          "S-WS11CLOUD2B-019",
+          "S-WS11CLOUD2B-021",
+          "S-WS11CLOUD2B-022",
+          "S-WS11CLOUD2B-024",
+          "S-WS11CLOUD2B-025",
+          "S-WS11CLOUD2B-030",
+          "S-WS11CLOUD2B-031"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "alias_of": null
+  },
+  "google/latest-long": {
+    "routes": [
+      {
+        "provider": "Google Cloud Speech-to-Text V2",
+        "model_identifier": "latest_long (accepted by V2 per the Pipecat benchmark; the V2 docs and table use 'long')",
+        "endpoint": "https://speech.googleapis.com (global) or https://{location}-speech.googleapis.com, with recognizer projects/{PROJECT}/locations/{location}/recognizers/_. The V2 table lists 'long' in eu, global and us. Pipecat's benchmark defaults GOOGLE_LOCATION to us-central1, but the location used in the published run is not stated.",
+        "api_types": [
+          "REST",
+          "gRPC",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": 0.18,
+        "price_stream_usd_per_hour": 0.96,
+        "price_notes": "Pricing page Standard models include latest_long. V2 standard recognition (streaming, sync and batch): $0.016/min = $0.96/h for 0-500k min/month, $0.60/h for 500k-1M, $0.48/h for 1M-2M, $0.24/h above 2M. V2 dynamic batch: $0.003/min = $0.18/h. Billed per second, each channel separately. Savings plans are 10% and 20% lower.",
+        "free_tier": "No V2 free minutes listed",
+        "max_file_size": "10 MB inline. Each streaming message is limited to 25 KB of audio.",
+        "max_duration": "Recognize 1 min; BatchRecognize 8 h per file; StreamingRecognize 5 min per stream",
+        "formats": null,
+        "rate_limits": "Per region: 211 concurrent StreamingRecognize sessions per 5 min; 201 sync and 106 batch requests per 60 s (50 in europe-west4)",
+        "regions_residency": "eu, global and us locations for 'long' (V2 table)",
+        "data_retention": "By default Cloud STT does not log customer audio or transcripts. Data logging is opt-in (V1 discount programme), and logged data is not deleted with the project.",
+        "training_use": "No training by default. Only under the opt-in data-logging programme.",
+        "byok": "yes",
+        "auth": "Google Cloud IAM / service-account credentials",
+        "sdks": "google-cloud-speech (speech_v2), REST, gRPC; Pipecat GoogleSTTService",
+        "source_ids": [
+          "S-WS11CLOUD2B-010",
+          "S-WS11CLOUD2B-011",
+          "S-WS11CLOUD2B-023",
+          "S-WS11CLOUD2B-024",
+          "S-WS11CLOUD2B-026",
+          "S-WS11CLOUD2B-027",
+          "S-WS11CLOUD2B-028",
+          "S-WS11CLOUD2B-029",
+          "S-WS11CLOUD2B-037"
+        ],
+        "verified_on": "2026-12-13"
+      },
+      {
+        "provider": "Google Cloud Speech-to-Text V1",
+        "model_identifier": "latest_long",
+        "endpoint": "https://speech.googleapis.com/v1/speech:recognize, speech:longrunningrecognize, and StreamingRecognize (gRPC)",
+        "api_types": [
+          "REST",
+          "gRPC",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": 1.44,
+        "price_stream_usd_per_hour": 1.44,
+        "price_notes": "V1 Standard (latest_long is listed as Standard): first 60 min/month free. Then $0.024/min = $1.44/h without data logging, or $0.016/min = $0.96/h with opt-in data logging. Billed per second. use_enhanced has no effect on latest_long: per the V1 docs only phone_call and video have enhanced versions, and otherwise the standard version is used.",
+        "free_tier": "60 min/month",
+        "max_file_size": "10 MB for local-file requests; no limit via Cloud Storage",
+        "max_duration": "sync about 1 min; async about 480 min; streaming about 5 min",
+        "formats": "LINEAR16, FLAC, MULAW, AMR, AMR_WB, OGG_OPUS, SPEEX_WITH_HEADER_BYTE, WEBM_OPUS, ALAW (MP3 only in v1p1beta1)",
+        "rate_limits": "900 recognition requests per 60 s; 480 hours of audio per day",
+        "regions_residency": "Global endpoint plus eu and us multi-region endpoints (2021 release notes). Per-model regional availability not checked.",
+        "data_retention": "No logging by default. The opt-in data-logging programme (discounted rate) keeps data even after project deletion unless a deletion request is filed.",
+        "training_use": "Only with opt-in data logging",
+        "byok": "yes",
+        "auth": "Google Cloud IAM / service-account credentials",
+        "sdks": "google-cloud-speech (v1), REST, gRPC",
+        "source_ids": [
+          "S-WS11CLOUD2B-011",
+          "S-WS11CLOUD2B-016",
+          "S-WS11CLOUD2B-017",
+          "S-WS11CLOUD2B-018",
+          "S-WS11CLOUD2B-019",
+          "S-WS11CLOUD2B-020",
+          "S-WS11CLOUD2B-021",
+          "S-WS11CLOUD2B-022",
+          "S-WS11CLOUD2B-024",
+          "S-WS11CLOUD2B-025",
+          "S-WS11CLOUD2B-031"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [
+      "GA in V1 with SLA, native streaming and batch, word timestamps",
+      "Model adaptation (phrase sets / custom classes) in many locales",
+      "Pipecat 2026-11 streaming run: semantic WER 2.54% mean and 100% transcript success on 1,000 English turns, but TTFS P50 798 ms (slowest Google entry in that table)"
+    ],
+    "weaknesses": [
+      "Older Conformer-generation model: Google calls V2 'long' not actively maintained, and it has been dropped from the current V2 model table",
+      "Diarization only in en-US, only on V1, and only as Preview",
+      "Only 63 locales; automatic punctuation in 39",
+      "Rolling tag with silent refreshes: benchmark results from different dates may reflect different model states",
+      "Confidence scores are not meaningful"
+    ],
+    "alias_of": null
+  },
+  "assemblyai/universal-streaming-english": {
+    "routes": [
+      {
+        "provider": "AssemblyAI",
+        "model_identifier": "speech_model=universal-streaming-english",
+        "endpoint": "wss://streaming.assemblyai.com/v3/ws (also streaming.us / streaming.eu data-zone endpoints)",
+        "api_types": [
+          "WebSocket",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": 0.15,
+        "price_notes": "$0.15 per session hour on the current price card, billed on WebSocket connection time. Add-ons per the 2026-09-28 price reference: keyterms +$0.04/h; streaming diarization +$0.12/h; Medical Mode +$0.15/h (English). The current price card no longer lists add-ons for this model. Artificial Analysis also shows $2.50 per 1,000 min ($0.15/h).",
+        "free_tier": "$50 signup credit; free accounts limited to 5 new streams per minute",
+        "max_file_size": null,
+        "max_duration": "3 hours per session",
+        "formats": "v3 streaming encodings (pcm_s16le, pcm_mulaw, opus, ogg_opus, aac on the current spec); 8-96 kHz",
+        "rate_limits": "No cap on open sessions; new sessions per minute free 5 / paid 200 (pricing reference says 100), auto-scaling",
+        "regions_residency": "US and EU (edge routing or data-zone endpoints)",
+        "data_retention": "Streaming: zero retention of audio and transcripts once opted out of model training",
+        "training_use": "Opt-out for paid accounts; BAA opts out automatically; free users cannot opt out; EU-server data never used for training (security page)",
+        "byok": "yes",
+        "auth": "API key; temporary tokens for client-side streaming",
+        "sdks": "Official Python and JavaScript SDKs; default AssemblyAI model in Vapi (per AssemblyAI's Vapi integration page)",
+        "source_ids": [
+          "S-WS11CLOUD5A-001",
+          "S-WS11CLOUD5A-002",
+          "S-WS11CLOUD5A-003",
+          "S-WS11CLOUD5A-008",
+          "S-WS11CLOUD5A-009",
+          "S-WS11CLOUD5A-011",
+          "S-WS11CLOUD5A-012",
+          "S-WS11CLOUD5A-013",
+          "S-WS11CLOUD5A-014",
+          "S-WS11CLOUD5A-019",
+          "S-WS11CLOUD5A-020",
+          "S-WS11CLOUD5A-021"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "weaknesses": [
+      "Deprecated; retires 2027-02-01 (tentative). Do not start new builds on it",
+      "English only, with no language detection or code switching",
+      "No general prompting; AssemblyAI rated its entity accuracy 'Okay' vs 'Best' for Universal-3 Pro Streaming (April 2026 docs)",
+      "Streaming diarization is documented on official pages up to 2026-08 but is missing from the current diarization page and price card",
+      "Coval's first runner version (2026-04-29) sent no speech_model; the server default at that time is not verified, so any Coval rows from before 2026-05-26 are of uncertain model"
+    ],
+    "alias_of": null
+  },
+  "funasr/paraformer-zh": {
+    "weaknesses": [
+      "Licence contradiction (Apache-2.0 tag vs FunASR model licence with attribution, name-retention, anti-denigration forfeiture and unilateral-revision terms)",
+      "No punctuation, diarization or streaming in this checkpoint (separate models)",
+      "Primary ModelScope page could not be read (blocked by corporate filter)",
+      "Weak on English spans in CS-Dialogue (English WER 32.02%, worse than SenseVoice-Small 15.57%)"
+    ],
+    "alias_of": null,
+    "consolidate_with": null,
+    "merge_hint": null
+  },
+  "meta/muse-voice-transcribe-1.0": {
+    "alias_of": null
+  },
+  "spacexai/grok-stt": {
+    "alias_of": null
+  },
+  "alibaba/qwen3-asr-flash": {
+    "routes": [
+      {
+        "provider": "Alibaba Cloud Model Studio (DashScope)",
+        "model_identifier": "qwen3-asr-flash",
+        "endpoint": "OpenAI-compatible and DashScope native HTTP (SSE streaming of partial text)",
+        "api_types": [
+          "REST",
+          "WebSocket",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": 0.126,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "$0.000035/s Singapore and Virginia (=$0.126/h); Beijing $0.000032/s (=$0.115/h)",
+        "free_tier": "Singapore (International) region only: free quota (e.g. 36,000 s = 10 h for qwen3-asr/fun-asr; 1M tokens for qwen-audio-3.1) valid 90 days; none in Beijing/Virginia/Frankfurt",
+        "max_file_size": "10 MB",
+        "max_duration": "5 min",
+        "formats": "Broad list minus M4A/MOV/MP4, plus AIFF; PCM must be 16 kHz",
+        "rate_limits": "Not stated on guides (best-practices page covers concurrency); Not Independently Verified",
+        "regions_residency": "Singapore, US (Virginia), China (Beijing); WS10 audit: all three qwen3-asr-flash routes are scheduled offline 2027-03-01 (UTC+8), which removes Alibaba's only US (Virginia) ASR model | WS10 audit (C-04): the region sets the access point and data storage location; the service deployment scope sets where inference runs (S-WS01B-163). The pricing page lists Singapore ASR models at the 'International' scope (global nodes excluding the Chinese mainland), Virginia at 'United States', Frankfurt at 'European Union' and Tokyo at 'Japan' (S-WS01B-050). The Singapore region also offers a 'Global' scope (all nodes, including the Chinese mainland), so confirm and pin the International, EU or US scope to avoid mainland inference. Beijing is mainland China.",
+        "data_retention": "Model Studio 'stores data generated from model and application calls' (no period stated; refers to the related agreements; S-WS01B-164). Data is stored in the access region (S-WS01B-163). Async result URLs are valid for 24 h (WS10 audit C-05)",
+        "training_use": "Not used for model training: 'Alibaba Cloud strictly protects your data privacy and will never use your data for model training' (Model Studio 'Security certifications and privacy', updated 2026-10-11, S-WS01B-164; WS10 audit C-05)",
+        "byok": "yes",
+        "auth": "DashScope API key (DASHSCOPE_API_KEY); workspace-scoped endpoints; no ephemeral client token documented on realtime guide",
+        "sdks": "DashScope SDK (Python/Java) and OpenAI-compatible API for qwen3-asr-flash",
+        "source_ids": [
+          "S-WS01B-050",
+          "S-WS01B-053",
+          "S-WS01B-158",
+          "S-WS01B-163",
+          "S-WS01B-164"
+        ],
+        "verified_on": "2026-12-13"
+      },
+      {
+        "provider": "Alibaba Cloud Model Studio (DashScope)",
+        "model_identifier": "qwen3-asr-flash-filetrans",
+        "endpoint": "https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/api/v1/services/audio/asr/transcription (X-DashScope-Async: enable)",
+        "api_types": [
+          "REST",
+          "WebSocket",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": 0.126,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "$0.000035/s Singapore; Beijing $0.000032/s",
+        "free_tier": "Singapore (International) region only: free quota (e.g. 36,000 s = 10 h for qwen3-asr/fun-asr; 1M tokens for qwen-audio-3.1) valid 90 days; none in Beijing/Virginia/Frankfurt",
+        "max_file_size": "2 GB",
+        "max_duration": "12 h",
+        "formats": "Broad container/codec list incl. WAV, MP3, FLAC, M4A, MP4, MOV; any sample rate",
+        "rate_limits": "Not stated on guides (best-practices page covers concurrency); Not Independently Verified",
+        "regions_residency": "Singapore, China (Beijing) | WS10 audit (C-04): the region sets the access point and data storage location; the service deployment scope sets where inference runs (S-WS01B-163). The pricing page lists Singapore ASR models at the 'International' scope (global nodes excluding the Chinese mainland), Virginia at 'United States', Frankfurt at 'European Union' and Tokyo at 'Japan' (S-WS01B-050). The Singapore region also offers a 'Global' scope (all nodes, including the Chinese mainland), so confirm and pin the International, EU or US scope to avoid mainland inference. Beijing is mainland China.",
+        "data_retention": "Model Studio 'stores data generated from model and application calls' (no period stated; refers to the related agreements; S-WS01B-164). Data is stored in the access region (S-WS01B-163). Async result URLs are valid for 24 h (WS10 audit C-05)",
+        "training_use": "Not used for model training: 'Alibaba Cloud strictly protects your data privacy and will never use your data for model training' (Model Studio 'Security certifications and privacy', updated 2026-10-11, S-WS01B-164; WS10 audit C-05)",
+        "byok": "yes",
+        "auth": "DashScope API key (DASHSCOPE_API_KEY); workspace-scoped endpoints; no ephemeral client token documented on realtime guide",
+        "sdks": "DashScope SDK (Python/Java) and OpenAI-compatible API for qwen3-asr-flash",
+        "source_ids": [
+          "S-WS01B-050",
+          "S-WS01B-053",
+          "S-WS01B-158",
+          "S-WS01B-163",
+          "S-WS01B-164"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "streaming": "none"
+  }
+}

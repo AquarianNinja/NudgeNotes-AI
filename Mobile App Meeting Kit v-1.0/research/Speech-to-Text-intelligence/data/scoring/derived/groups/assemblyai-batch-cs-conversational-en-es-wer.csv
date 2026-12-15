@@ -1,0 +1,12 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+assemblyai-batch-cs-conversational-en-es-wer,assemblyai/universal-3-5-pro,True,19.4,19.4,10.0,10.0,1,B-WS03-4644,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4644
+assemblyai-batch-cs-conversational-en-es-wer,assemblyai/assemblyai-stt-3-7,True,19.7,19.4,9.8477,9.0,1,B-WS03-4627,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4627
+assemblyai-batch-cs-conversational-en-es-wer,soniox/stt-async-v5,True,24.6,19.4,7.8862,8.0,1,B-WS03-4678,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4678
+assemblyai-batch-cs-conversational-en-es-wer,elevenlabs/scribe_v2,True,26.7,19.4,7.2659,7.0,1,B-WS03-4661,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4661
+assemblyai-batch-cs-conversational-en-es-wer,mistralai/voxtral-mini-2602,True,28.8,19.4,6.7361,6.0,1,B-WS03-4712,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4712
+assemblyai-batch-cs-conversational-en-es-wer,microsoft/azure-transcribe,True,38.1,19.4,5.0919,5.0,1,B-WS03-4695,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4695
+assemblyai-batch-cs-conversational-en-es-wer,openai/gpt-4o-transcribe,True,38.9,19.4,4.9871,4.0,1,B-WS03-4780,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4780
+assemblyai-batch-cs-conversational-en-es-wer,amazon/transcribe,True,39.7,19.4,4.8866,3.0,1,B-WS03-4729,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4729
+assemblyai-batch-cs-conversational-en-es-wer,nvidia/parakeet-tdt-0.6b-v3,True,41.0,19.4,4.7317,2.0,1,B-WS03-4746,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4746
+assemblyai-batch-cs-conversational-en-es-wer,coherelabs/cohere-transcribe-03-2026,True,50.9,19.4,3.8114,1.0,1,B-WS03-4763,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4763
+assemblyai-batch-cs-conversational-en-es-wer,gladia/solaria-1,True,90.7,19.4,2.1389,0.0,1,B-WS03-4814,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4814

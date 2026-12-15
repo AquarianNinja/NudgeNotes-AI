@@ -1,0 +1,1058 @@
+{
+  "workstream": "WS01B",
+  "lens": "commercial-legal-privacy-platform",
+  "auditor": "WS10 independent audit (commercial lens)",
+  "audit_date": "2026-12-13",
+  "status": "complete",
+  "planned_claims": [
+    {
+      "id": "P01",
+      "claim": "ECB 2026-12-11 reference rates (USD 1.0820, CNY 7.2284, JPY 174.42, KRW 1434.19, INR 100.0040 per EUR) and derived USD cross rates (CNY 6.6806, INR 92.4251, JPY 161.20, KRW 1325.5)",
+      "location": "report section 1; S-WS01B-001"
+    },
+    {
+      "id": "P02",
+      "claim": "Speechmatics PAYG USD/h: Enhanced 0.75 batch / 0.80 RT; Standard 0.45/0.45; Melia-1 0.24/0.40; Oak-1 0.30/0.46; Linden-1 0.30 promo (from 0.40); USD 100 credit; 33% off for training opt-in; no diarization surcharge",
+      "location": "models.json speechmatics/*; report 3.6"
+    },
+    {
+      "id": "P03",
+      "claim": "Speechmatics privacy: batch data kept 7 days then deleted; realtime not stored; training opt-in only; regions EU1/US1/AU1",
+      "location": "report 3.7; models.json"
+    },
+    {
+      "id": "P04",
+      "claim": "Speechmatics limits: 1 GB POST, 10 jobs/s, 20,000 concurrent jobs; RT 50 Pro / 2 Free; 48 h session",
+      "location": "report 3.5"
+    },
+    {
+      "id": "P05",
+      "claim": "Gladia EUR prices: Solaria-1 async 0.28->0.22/h, RT 0.43->0.28/h; RT diarization +0.11/h; Solaria-3 async 0.17->0.13; RT Solaria-3 0.35->0.24; EUR 50 credit; top-up bonus up to 20%",
+      "location": "models.json gladia/*; report 3.6"
+    },
+    {
+      "id": "P06",
+      "claim": "Gladia training ON by default for Free/Self-serve (opt-out), off on Pro; retention Free 1 year, Paid 3 weeks (metadata 1 year), Enterprise ZDR",
+      "location": "report 3.7; models.json"
+    },
+    {
+      "id": "P07",
+      "claim": "Gladia limits: 135 min (4h15 enterprise), 1000 MB, live 3 h; concurrency docs vs pricing conflict",
+      "location": "report 3.5 / section 4.3"
+    },
+    {
+      "id": "P08",
+      "claim": "Mistral prices: Voxtral Mini Transcribe 3 USD 0.0035/min, Small Transcribe 3 USD 0.004/min, Realtime 3 USD 0.008/min; Transcribe 2 USD 0.003/min; Realtime 2602 USD 0.006/min; Voxtral Small 2507 USD 0.004/min + tokens",
+      "location": "models.json mistralai/*; report 3.6"
+    },
+    {
+      "id": "P09",
+      "claim": "Mistral lifecycle: voxtral-mini-2602 and realtime-2602 API deprecated 2026-10-31, retire 2027-04-30; voxtral-mini-2507 deprecated 2026-02-27, retired 2026-05-31; Voxtral 3 public preview 2026-10-20",
+      "location": "report 3.8; models.json deprecation_notes"
+    },
+    {
+      "id": "P10",
+      "claim": "Mistral ZDR available on PAYG for /v1/audio/transcriptions except Labs and Public Preview models; not for batch or /v1/files",
+      "location": "report 3.7 / 3.8"
+    },
+    {
+      "id": "P11",
+      "claim": "Mistral regional endpoints api.eu.mistral.ai (EU/EFTA) and api.us.mistral.ai; global endpoint no location commitment",
+      "location": "report 3.7"
+    },
+    {
+      "id": "P12",
+      "claim": "Mistral Free mode: API calls return HTTP 402 until pay-as-you-go enabled",
+      "location": "models.json free_tier"
+    },
+    {
+      "id": "P13",
+      "claim": "Mistral retention and training-use terms not verifiable (legal page 503)",
+      "location": "report 3.7 / section 5"
+    },
+    {
+      "id": "P14",
+      "claim": "Open-weight licences: mistralai/Voxtral-Mini-4B-Realtime-2602 Apache-2.0; Voxtral-Small-24B-2507 Apache-2.0; zai-org/GLM-ASR-Nano-2512 MIT; Qwen/Qwen3-ASR-1.7B Apache-2.0; commercial_use yes",
+      "location": "models.json license_weights; report 3.1 / 6"
+    },
+    {
+      "id": "P15",
+      "claim": "Voxtral 3 models are proprietary (Mistral 'Premier' licence)",
+      "location": "S-WS01B-027..029; report 3.8"
+    },
+    {
+      "id": "P16",
+      "claim": "Alibaba Model Studio per-second prices: qwen3-asr-flash / fun-asr / qwen-audio-3.0 filetrans USD 0.000035/s Singapore (=0.126/h), Beijing 0.000032/s; realtime 0.00009/s; paraformer-v2 Beijing 0.000012/s (=0.0432/h); paraformer-realtime-v2 0.000035/s",
+      "location": "models.json alibaba/*; report 3.6"
+    },
+    {
+      "id": "P17",
+      "claim": "Alibaba free quota Singapore only, 90 days (e.g. 36,000 s); qwen-audio-3.1 token-billed USD 0.15/M in, 0.47/M out (Singapore)",
+      "location": "models.json free_tier / price_notes"
+    },
+    {
+      "id": "P18",
+      "claim": "Alibaba limits and regions: sync 5 min / 10 MB; filetrans 12 h / 2 GB; result URLs 24 h; EU option limited to one streaming model in Frankfurt",
+      "location": "report 3.5 / 3.7 / 3.10(6)"
+    },
+    {
+      "id": "P19",
+      "claim": "Alibaba retention and training-use terms not verified",
+      "location": "report 3.7 / section 5"
+    },
+    {
+      "id": "P20",
+      "claim": "BytePlus USD/h PAYG: streaming 0.15, file 0.12, fast 0.36; 20-hour trial; 10 concurrency default, +USD 10/concurrency/month; Singapore only",
+      "location": "models.json bytedance/seed-asr-2.0; report 3.6"
+    },
+    {
+      "id": "P21",
+      "claim": "Volcengine (mainland): streaming 2.0 CNY 1/h; file 2.0 CNY 0.8/h; 50 concurrency default; mainland-only residency",
+      "location": "models.json bytedance/seed-asr-2.0 Volcengine routes"
+    },
+    {
+      "id": "P22",
+      "claim": "Sarvam: INR 0.49/min PAYG (STT), 0.59/min batch with diarization, plans to 0.38/min, excl. GST; INR 100 free credits; 150 req/min; retention indefinite by default with 0-day option",
+      "location": "models.json sarvam/saaras-v4; report 3.6 / 3.7"
+    },
+    {
+      "id": "P23",
+      "claim": "Tencent international USD/h: file large model 1.8 -> 0.8 (daily tiers); RT large 2.0 -> 1.1; standard file 1.0; standard RT 1.4 -> 0.7; CreateRecTask 5 h / 1 GB, 20 req/s; results 24 h",
+      "location": "models.json tencent/*; report 3.6"
+    },
+    {
+      "id": "P24",
+      "claim": "iFlytek global RT ASR packages: 200 h USD 160, 1,000 h USD 750, 2,000 h USD 1,440, 10,000 h USD 6,000; free 20 h",
+      "location": "models.json iflytek/rtasr"
+    },
+    {
+      "id": "P25",
+      "claim": "AmiVoice JPY tax-inclusive: general async 79.2/h (log retention) vs 99/h (no log); WebSocket/sync 99 vs 148.5; 60 min free per month",
+      "location": "models.json advanced-media/amivoice-api; report 3.6"
+    },
+    {
+      "id": "P26",
+      "claim": "Z.ai GLM-ASR-2512 USD 0.03/M tokens ~ USD 0.0024/min; 30 s / 25 MB per request",
+      "location": "models.json zai/glm-asr-2512"
+    },
+    {
+      "id": "P27",
+      "claim": "Gradium: plan prices and credits, 2 credits/s STT, S plan minimum for EU/US residency, Free plan non-commercial, ZDR on paid plans, concurrency Free 3 ... L 60",
+      "location": "models.json gradium/default; report 3.6 / 3.7"
+    },
+    {
+      "id": "P28",
+      "claim": "Smallest AI: Pulse ~USD 0.003/min batch, ~0.004/min RT; content kept by default; x-expire-content 7 days; Enterprise ZDR; HIPAA ZDR add-on USD 1,000/month; 250 MB/100 MB/24 h; Mumbai + Oregon; US legal entity",
+      "location": "models.json smallest/*; report 1 / 3.7"
+    },
+    {
+      "id": "P29",
+      "claim": "StepFun: stepaudio-3-asr-max USD 0.60/h; stepaudio-2.5-asr USD 0.05/h; stepaudio-2.5-asr-stream USD 0.40/h",
+      "location": "models.json stepfun/*; report 3.10(2)"
+    },
+    {
+      "id": "P30",
+      "claim": "MiniMax asr-1.0 USD 0.38/h; 500 s / 50 MB; 2 concurrent connections",
+      "location": "models.json minimax/asr-1.0"
+    },
+    {
+      "id": "P31",
+      "claim": "RTZR KRW/h 1,000/500/400/300 graduated, excl. VAT, 10 s minimum; 600 free minutes; batch results kept 3 days",
+      "location": "models.json rtzr/*"
+    },
+    {
+      "id": "P32",
+      "claim": "Munsit: 100 credits/min, 20,000 credits = USD 1 (USD 0.30/h); diarization +10 credits/min; plan table",
+      "location": "models.json cntxt/*"
+    },
+    {
+      "id": "P33",
+      "claim": "NAVER CLOVA Speech: no public price (console only)",
+      "location": "report 3.6"
+    },
+    {
+      "id": "P34",
+      "claim": "Sber SaluteSpeech operated by PJSC Sberbank, which is under US OFAC full blocking sanctions since 2022-04-06 (still in force); Russian providers excluded",
+      "location": "report 2 row 10, 3.10(6)"
+    },
+    {
+      "id": "P35",
+      "claim": "BYOK feasible for every accepted provider; ToS restrictions on key sharing",
+      "location": "report 3.7"
+    },
+    {
+      "id": "P36",
+      "claim": "Reverie free tier 5 h + 5 h (1-year expiry), 5 concurrent; Lelapa 100 free calls/month",
+      "location": "models.json reverie/stt, lelapa/*"
+    }
+  ],
+  "results": [
+    {
+      "id": "P01",
+      "verdict": "confirmed",
+      "evidence": "ECB daily XML dated 2026-12-11: USD 1.0820, JPY 174.42, CNY 7.2284, INR 100.0040, KRW 1434.19 per EUR. Cross rates recomputed: 7.2284/1.0820 = 6.6806 CNY/USD; 100.0040/1.0820 = 92.4251 INR/USD; 174.42/1.0820 = 161.20 JPY/USD; 1434.19/1.0820 = 1325.50 KRW/USD.",
+      "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml"
+    },
+    {
+      "id": "P02",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "pricing.md list-rate table (no training discount): pre-recorded Melia 1 0.24, Enhanced 0.75, Oak 1 0.30, Standard 0.45; real-time Melia 1 0.40, Enhanced 0.80, Oak 1 0.46, Linden 1 0.30 (original 0.40), Standard 0.45. Signup credit $100, no card. Model-training discount 33% (JSON multiplier 0.67). Diarization listed as an included feature. Caveat: the HTML calculator renders with the 33% training toggle switched ON (headline 'from $0.16/hr (with model-training opt-in)'), so a reader of the rendered page sees discounted rates; WS01B correctly used undiscounted list rates.",
+      "url": "https://www.speechmatics.com/pricing.md"
+    },
+    {
+      "id": "P03",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Security doc: realtime audio never recorded or stored; batch audio/transcripts/config stored 7 days then deleted. Regions EU1, US1, AU1 for batch and realtime. Pricing FAQ: training program off by default; BUT the no-storage / 7-day guarantees are stated only 'If you have not opted in to the model training discount program'; opting in lets Speechmatics 'store and use some, all, or none' of the data.",
+      "url": "https://docs.speechmatics.com/administration/security-and-compliance.md"
+    },
+    {
+      "id": "P04",
+      "verdict": "confirmed",
+      "evidence": "Batch limits: 10 new jobs/s, 50 GET/s, 20,000 concurrent-job backstop, <1 GB POST body (larger via fetch URL), 7-day retention. Realtime limits: Free 2, Pro 50, Enterprise custom concurrent sessions; sessions end at 48 h.",
+      "url": "https://docs.speechmatics.com/speech-to-text/batch/limits.md"
+    },
+    {
+      "id": "P05",
+      "verdict": "confirmed",
+      "evidence": "Gladia pricing page: Solaria-1 async 0.28 -> 0.22 EUR/h and Solaria-3 async 0.17 -> 0.13 EUR/h across volume tiers; real-time Solaria-1 0.43 -> 0.28, Solaria-3 0.35 -> 0.24; speaker diarization 'Async - Included, Real-time - 0.11 EUR/hr'; 50 EUR free credits valid one year; top-up bonuses +10% at 1,000 EUR, +15% at 2,500 EUR, +20% at 5,000 EUR. EUR->USD conversions at 1.0820 reproduce 0.303/0.465/0.184/0.379.",
+      "url": "https://www.gladia.io/pricing"
+    },
+    {
+      "id": "P06",
+      "verdict": "confirmed",
+      "evidence": "Pricing FAQ: 'On Free and Self-serve, model training is on by default, and you can opt out anytime ... under Settings > Data retention ... On Pro, your data is only used for training if your contract says so.' Retention doc: Free all data 1 year; Paid audio and transcripts 3 weeks, API metadata 1 year; custom retention and ZDR Enterprise-only (ZDR disables /v2/upload and polling; results via callbacks only; custom value 0 means deletion within 24 h, not ZDR).",
+      "url": "https://docs.gladia.io/chapters/limits-and-specifications/data-retention.md"
+    },
+    {
+      "id": "P07",
+      "verdict": "confirmed",
+      "evidence": "Supported formats doc: 135 min max pre-recorded, up to 4h15 on enterprise, 1000 MB, live session max 3 h, 2 channels pre-recorded / 8 live. Concurrency doc: Free 3 async / 1 live, Paid 25 / 30 (+300 queued) while the pricing page FAQ says Free 5/5, Self-serve 25 async / 50 real-time, Pro 50 / 200 - conflict exists exactly as WS01B recorded.",
+      "url": "https://docs.gladia.io/chapters/limits-and-specifications/concurrency.md"
+    },
+    {
+      "id": "P08",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Mistral pricing table: Voxtral Mini Transcribe 3 $0.0035/min, Realtime 3 $0.008/min, Small Transcribe 3 $0.004/min, Voxtral Small $0.004/min audio + output $0.3/M tokens (card adds $0.1/M input tokens). Transcribe 2 and Realtime 2602 no longer on the pricing page (WS01B used blog prices, disclosed). Caveat not in WS01B: regional endpoints api.eu / api.us are 'billed at 1.1x standard list pricing (a 10% upcharge)'.",
+      "url": "https://docs.mistral.ai/llms/inference/pricing/llms.txt"
+    },
+    {
+      "id": "P09",
+      "verdict": "confirmed",
+      "evidence": "Model cards: voxtral-mini-2602 (Transcribe 2) Status Deprecated, Deprecated 2026-10-31, Retired 2027-04-30, licence Premier; voxtral-mini-transcribe-realtime-2602 Deprecated 2026-10-31, Retired 2027-04-30, licence Apache 2.0; voxtral-mini-2507 Deprecated 2026-02-27, Retired 2026-05-31; Voxtral Mini Transcribe 3 Status Public Preview, released 2026-10-20, licence Premier.",
+      "url": "https://docs.mistral.ai/llms/models/voxtral-mini-transcribe-26-02/llms.txt"
+    },
+    {
+      "id": "P10",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "ZDR page: available on pay-as-you-go for stateless endpoints incl. /v1/audio/transcriptions, 'except Labs and Public Preview models'; excludes batch files and /v1/files. Caveat: ZDR must be requested via support and 'We review each request and may approve or deny it'.",
+      "url": "https://docs.mistral.ai/llms/admin/monitor-comply/zero-data-retention/llms.txt"
+    },
+    {
+      "id": "P11",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Regional inference page: api.mistral.ai global (no location commitment), api.eu.mistral.ai (EU and EFTA data centres), api.us.mistral.ai; models vary by region; Batch and Files not available regionally; control-plane data (keys, billing, usage analytics) may be handled outside the region; 10% upcharge for regional endpoints.",
+      "url": "https://docs.mistral.ai/llms/inference/regional-inference/llms.txt"
+    },
+    {
+      "id": "P12",
+      "verdict": "confirmed",
+      "evidence": "Usage limits page: Free mode includes no API usage; requests fail with HTTP 402 (code 2314) until pay-as-you-go with prepaid credits or Pro/Team plan.",
+      "url": "https://docs.mistral.ai/llms/admin/billing-usage/usage-limits/llms.txt"
+    },
+    {
+      "id": "P13",
+      "verdict": "corrected",
+      "evidence": "The terms are readable now: Mistral Commercial Terms of Service (effective 2026-09-25) s4.2 - no training on Customer Data/Outputs except opt-in/opt-out defaults, Feedback, Order Form, or '(d) when Customer uses Labs or Preview Models'; s4.3 - by using Labs or Preview Models 'Mistral AI may use Customer Data and Outputs ... to train its artificial intelligence models' and 'the opt-out preferences ... (including through zero data retention) does not apply'; Preview models are provided 'for testing purposes' and 'restricted to professional use only'. Help Center: Studio Free mode data may be used for training (opt-out available); PAYG customers can opt out via Admin > Privacy > 'Anonymous improvement data'.",
+      "url": "https://legal.mistral.ai/terms/commercial-terms-of-service"
+    },
+    {
+      "id": "P15",
+      "verdict": "confirmed",
+      "evidence": "Voxtral Mini Transcribe 3 card: 'License: Premier', 'Status: Public Preview'; no weights table (no open weights). Realtime 2602 card shows Apache 2.0 weights; Transcribe 2 card shows Premier.",
+      "url": "https://docs.mistral.ai/llms/models/voxtral-mini-transcribe-3-0/llms.txt"
+    },
+    {
+      "id": "P14",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "HF API: mistralai/Voxtral-Mini-4B-Realtime-2602 license:apache-2.0, gated false (README: 'Apache-2 license, ensuring flexibility for both research and commercial use'); mistralai/Voxtral-Small-24B-2507 apache-2.0, gated false; zai-org/GLM-ASR-Nano-2512 mit, gated false; Qwen/Qwen3-ASR-1.7B apache-2.0, gated false. Caveat: none of the four repos ships a LICENSE file (siblings list); the licence is declared only in card metadata / README, so redistribution should cite the card and the Apache/MIT text (WS09 to confirm).",
+      "url": "https://huggingface.co/api/models/mistralai/Voxtral-Mini-4B-Realtime-2602"
+    },
+    {
+      "id": "P16",
+      "verdict": "confirmed",
+      "evidence": "Model invocation pricing (Last Updated Dec 11, 2026): qwen3-asr-flash / -filetrans Singapore $0.000035/s, Beijing $0.000032/s, Virginia (qwen3-asr-flash) $0.000035/s; qwen3-asr-flash-realtime $0.000090/s SG, $0.000047/s Beijing; fun-asr $0.000035/s SG, $0.000032/s Beijing; fun-asr-flash-2026-06-15 Beijing $0.00003/s; fun-asr-realtime $0.00009/s SG; qwen-audio-3.0-asr-flash-filetrans $0.000035/s SG, $0.000032/s Beijing; qwen-audio-3.0 streaming $0.00009/s SG and Frankfurt, $0.000047/s Beijing; paraformer-v2 Beijing $0.000012/s; paraformer-realtime-v2 Beijing $0.000035/s. Per-hour conversions (x3600) reproduce 0.126 / 0.324 / 0.0432 / 0.115 / 0.169.",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+    },
+    {
+      "id": "P17",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Free quotas apply only in Singapore, valid 90 days: 36,000 s for qwen3-asr-flash, -filetrans, -realtime, fun-asr, fun-asr-flash-2026-06-15, fun-asr-realtime; 1M tokens for qwen-audio-3.1 variants. qwen-audio-3.0-asr-flash (sync, streaming, filetrans) free quota 'None'; paraformer-realtime-v2 'None'; paraformer-v2 is Beijing-only (no quota). qwen-audio-3.1 tokens SG $0.15/M in, $0.47/M out; Beijing $0.113/$0.382; streaming and message $0.93/$0.70 (Beijing $0.848/$0.636). WS01B copies the generic free-quota sentence into the free_tier field of routes that have no quota.",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+    },
+    {
+      "id": "P18",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Non-real-time guide: sync up to 5 min; qwen3-asr-flash <=10 MB <=5 min; filetrans/Fun-ASR/Paraformer <=2 GB <=12 h; result URL valid 24 h; diarization requires mono and 'use audio no longer than 2 hours to reduce the risk of recognition failures or timeouts' when diarization is enabled (not in WS01B). Pricing page: the only Frankfurt (EU deployment scope) speech-recognition model is qwen-audio-3.0-asr-flash-streaming, so 'EU option limited to one streaming model' holds. Regions page: region = access point and data storage; service deployment scope = where inference runs; Singapore 'International' scope = 'global nodes excluding the Chinese mainland'; 'Global' scope = 'all globally available nodes, including the Chinese mainland'.",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/singapore-regional-access-information"
+    },
+    {
+      "id": "P19",
+      "verdict": "corrected",
+      "evidence": "Model Studio 'Security certifications and privacy' (Last Updated Oct 11, 2026): 'Alibaba Cloud strictly protects your data privacy and will never use your data for model training.' and 'In compliance with relevant laws and regulations, Alibaba Cloud Model Studio stores data generated from model and application calls' (period not stated; see related agreements).",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/privacy-notice"
+    },
+    {
+      "id": "P20",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "BytePlus ASR billing: 'charged by hour & concurrency' with 20-hour free trial; PAYG USD/h streaming 0.15, audio file 0.12, audio file Fast Mode 0.36; prepaid packages 1,000 h USD 140 (streaming) / 115 (file) / 345 (fast) up to 300,000 h USD 36,550 / 30,450 / 91,350; default 10 concurrency at no cost (3 in trial); additional concurrency USD 10/month. Seed Speech commitment statement contains only content warranties (as WS01B said). Gap filled: BytePlus General Terms for AI Services s3.3 'No Training on Customer Data ... BytePlus will not use your Customer Data to train the foundation models underlying the AI Services' (except voluntary feedback or separate written consent); s3.2 data retained 'as necessary to provide and maintain the AI Services and protect them from fraud, abuse, and security threats' (no period).",
+      "url": "https://docs.byteplus.com/en/docs/byteplusvoice/asrbilling"
+    },
+    {
+      "id": "P21",
+      "verdict": "confirmed",
+      "evidence": "Volcengine model price page (now redirects to docs.volcengine.com; table cells are embedded JSON, rendered via WebFetch and cross-checked against raw cells): 豆包流式语音识别模型2.0 推理服务-API调用 1元/小时; 正式版默认支持50并发, extra concurrency 100元/并发/月; concurrency edition 500元/并发/月; 豆包录音文件识别模型2.0 0.8元/小时, default 20 QPS and <=500 h submitted per half hour. CNY 1 / 6.6806 = USD 0.1497; CNY 0.8 / 6.6806 = USD 0.1197.",
+      "url": "https://docs.volcengine.com/docs/6561/1359370"
+    },
+    {
+      "id": "P22",
+      "verdict": "confirmed",
+      "evidence": "Sarvam pricing (INR, excl. GST, per minute billed per second): STT (REST, realtime streaming, batch) 0.49 PAYG / 0.45 Pro / 0.41 Growth / 0.38 Business; STT with diarization (batch) 0.59 / 0.54 / 0.50 / 0.47; Business plan INR 1,99,999/month; INR 100 free credits for verified users, never expire; STT REST and streaming 150 req/min PAYG, batch 20 req/min. Data retention page: 'Until an Owner sets a retention period, your workspace's data is retained indefinitely'; 'No retention (0 days)' supported for Model APIs (ladder now also lists 1 day, 6, 12 and 24 months). 0.49 x 60 / 92.4251 = USD 0.3181/h; 0.59 x 60 / 92.4251 = USD 0.3830/h.",
+      "url": "https://docs.sarvam.ai/api/getting-started/pricing.md"
+    },
+    {
+      "id": "P23",
+      "verdict": "confirmed",
+      "evidence": "Tencent Cloud ASR Billing Overview (last updated 2026-10-15): real-time standard USD 1.4 -> 0.7/h and real-time large model 2 -> 1.1/h (hours/day tiers); recording file standard 1 -> 0.95 -> 0.9 (hours/month tiers); recording file large model 1.8 -> 1.6 -> 1.4 -> 1.1 -> 0.8 (hours/day tiers); postpaid daily billing. The page text also says 'After the monthly total number of API calls reaches a tier, all calls will be billed at the unit price in the tier' - the day/month inconsistency WS01B recorded is real. No free tier on this page.",
+      "url": "https://www.tencentcloud.com/document/product/1118/43352"
+    },
+    {
+      "id": "P24",
+      "verdict": "confirmed",
+      "evidence": "iFLYTEK global Real-time ASR page: New User Package 20 h, 1 year, 1 concurrent, free; Business Package A 200 h USD 160; B 1,000 h USD 750; C 2,000 h USD 1,440; D 10,000 h USD 6,000; 1-year validity; 20 concurrent; Q&A 'maximum of five concurrent requests' for the free trial (inconsistency real); English and Chinese only. Business packages are bought via 'Contact us'.",
+      "url": "https://global.xfyun.cn/products/real-time-asr"
+    },
+    {
+      "id": "P25",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "AmiVoice price list (税込, tax-inclusive): 汎用 WebSocket/同期HTTP ログ保存なし 148.5円/時間, ログ保存あり 99円/時間; 汎用 非同期HTTP ログ保存なし 99円/時間, ログ保存あり 79.2円/時間; 多言語 148.5 / 118.8; all engines 60 min free per month. Conversions at 161.20 JPY/USD reproduce 0.9212 / 0.6141 / 0.4913. Caveat (see finding): the cheaper 'logging' prices mean audio and transcripts are retained and 'may be used to improve the performance of our company's products'; async HTTP defaults to logging.",
+      "url": "https://acp.amivoice.com/amivoice_api/price/"
+    },
+    {
+      "id": "P26",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Z.ai pricing: 'GLM-ASR-2512 $0.03 / MTok (equivalent to approximately $0.0024/minute)'; GLM-ASR guide: audio duration <=30 s, file size <=25 MB. Caveat: the vendor's two figures imply ~80,000 billed tokens per audio minute, so the per-minute equivalence is a vendor approximation of token billing, not a per-minute list price.",
+      "url": "https://docs.z.ai/guides/overview/pricing"
+    },
+    {
+      "id": "P27",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Gradium pricing (yearly toggle): Free $0, 20k credits/mo; XS $8/mo ($90/yr) 180k, adds 'Commercial use' and 'Zero data retention'; S $33/mo ($390/yr) 1M, adds 'EU or US data residency'; M $249/mo ($2,988/yr) 8M; L $667/mo ($8,004/yr) 22M; STT 2 credits/s = 7,200 credits/h; STT concurrency 3/20/30/40/60; SOC 2 Type 2, ISO 27001:2022, HDS (HDS on Enterprise). ZDR doc: switch on paid plans, greyed out on Free. Residency doc: default endpoint routed to nearest cluster without commitment; eu./us. pinned endpoints for enrolled orgs, fail closed. Not captured by WS01B: monthly billing is $50 / $39 / $37 / $36 per 1M credits (XS/S/M/L), i.e. S = $0.281/h on monthly billing; plan credits expire monthly (no rollover); overage +15%.",
+      "url": "https://gradium.ai/pricing"
+    },
+    {
+      "id": "P28",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Smallest pricing: Pulse (pre-recorded) ~$0.003/min, Pulse (realtime) ~$0.004/min, 100 concurrent STT streams, HIPAA zero data retention add-on $1000/mo. ZDR doc: Enterprise ZDR, retention window 24 h-90 d, x-expire-content header = 7-day window, 'With none of the three, content is kept' - BUT 'Requests from plans other than Enterprise are processed normally, the header is ignored, and content is kept.' Limits: 250 MB upload, 100 MB URL (download within 60 s), 24 h; Mumbai (api.india.smallest.ai) and Oregon (api.us.smallest.ai). Privacy policy: Smallest, Inc., registered office Lewes, DE; San Francisco footer address.",
+      "url": "https://docs.smallest.ai/models/enterprise/zero-data-retention"
+    },
+    {
+      "id": "P29",
+      "verdict": "confirmed",
+      "evidence": "StepFun pricing details: stepaudio-3-asr-max $0.60 / audio hour (billed by input audio duration); stepaudio-2.5-asr $0.05 / hour; stepaudio-2.5-asr-stream $0.40 / hour.",
+      "url": "https://platform.stepfun.ai/docs/en/guides/pricing/details"
+    },
+    {
+      "id": "P30",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "MiniMax pricing overview: Speech Recognition 'Speech-to-Text ... $0.38 / hour'. Rate limits: asr-1.0 CONN 2, TPM 30,000; 'Speech to Text is available to paid accounts only and is not accessible on the free tier. The TPM quota counts audio seconds as tokens'. WS01B left free_tier 'Not Independently Verified' - it is 'none (paid accounts only)'.",
+      "url": "https://platform.minimax.io/docs/guides/rate-limits"
+    },
+    {
+      "id": "P31",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "RTZR pricing (English): VAT exclusive; T1 0-1,000 h KRW 1,000; T2 to 10,000 h 500; T3 to 25,000 h 400; T4 >25,000 h 300; graduated; same for batch and streaming; 10-second minimum per file/session; 600 free minutes on signup. Caveat: 'For T3 and above, contact us in advance to enable the tiered rates.' Rate limits: sommers Free 10 / Paid 20, whisper 2 / 5, streaming channels 5 / 20. Getting-started (Korean): batch results kept 3 days then deleted. 1,000 / 1,325.5 = USD 0.7544/h.",
+      "url": "https://developers.rtzr.ai/docs/en/pricing/"
+    },
+    {
+      "id": "P32",
+      "verdict": "confirmed",
+      "evidence": "Munsit transcribe doc 'Cost calculation': 20,000 credits = $1; transcription 100 credits/min for munsit and munsit-en-ar; diarize, gender, sentiment +10 each; table: none $0.30/h, one option $0.33/h, all three $0.39/h; live streaming 100 credits/min per channel; diarization endpoint 110 credits/min. Pricing page (yearly, 20% less than monthly): Free 10,000 credits no card; Basic $8/mo 200k; Build $31/mo 1M; Starter $80/mo 3M; Growth $200/mo 10M; Scale $640/mo 50M; plan credits do not roll over; purchased credits never expire.",
+      "url": "https://docs.munsit.com/speech-to-text/transcribe"
+    },
+    {
+      "id": "P33",
+      "verdict": "refuted",
+      "evidence": "NAVER Cloud CLOVA Speech product page (public, no login) has a 요금 안내 section: billing unit 15 s for long-form speech recognition (Batch), speaker recognition (화자 인식, Batch) and event detection as separate line items, streaming recognition; 'Free 플랜 요금제는 매월 20분을 무료로' (Free plan 20 min/month, one Free-plan domain per account); usage rounded up to 15 s; VAT separate; worked examples: 10 s of long-form recognition without speaker/event recognition is charged 5 KRW, 32 s is charged 15 KRW. The per-unit price cells are filled by a price API (productCode CLSPH.LONG.BASIC.V001), but the examples give KRW 5 per 15 s.",
+      "url": "https://www.ncloud.com/product/aiService/clovaSpeech"
+    },
+    {
+      "id": "P34",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Treasury press release jy0705 (2022-04-06): 'Treasury is imposing full blocking sanctions on Sberbank' plus 42 subsidiaries; 'All entities owned 50 percent or more, directly or indirectly, by Sberbank are blocked under E.O. 14024, even if not designated'. OFAC SDN list (publication dated 2026-12-09, downloaded 2026-12-13 from sanctionslistservice.ofac.treas.gov) still lists 'PUBLIC JOINT STOCK COMPANY SBERBANK OF RUSSIA' [UKRAINE-EO13662] [RUSSIA-EO14024]. SaluteSpeech developer docs footer: '© 1997-2026 ПАО Сбербанк'. Caveat: WS01B states the exclusion without the hedge that OFAC prohibitions bind US persons / US-nexus transactions and that this is not legal advice; EU/UK measures were not checked by WS01B or this audit.",
+      "url": "https://home.treasury.gov/news/press-releases/jy0705"
+    },
+    {
+      "id": "P35",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Technically every accepted provider issues per-account keys, but the terms restrict key handling: Speechmatics Terms of Service s2.2 'You shall keep details of all User Account log in details and API Keys confidential and not disclose them to any person or party'; Mistral Commercial ToS s2.2(h) no 'buy, sell, or transfer API keys ... from, to, or with a third party' and s2.2(i) no granting 'any third party access to the Mistral AI Products without our prior written authorization or except as provided under these Terms'; Gladia general terms (last updated 06/12/2026) s6.4: login credentials 'confidential, non assignable and non-transferable'. WS01B's models.json itself marks NAVER and both Volcengine routes byok 'unknown', contradicting the report's 'feasible for every accepted provider'.",
+      "url": "https://www.speechmatics.com/legal/terms-of-service"
+    },
+    {
+      "id": "P36",
+      "claim": "Reverie free tier 5 h STT streaming + 5 h STT file, 1-year expiry, up to 5 concurrent; Lelapa key on request with 100 free calls/month, no card",
+      "verdict": "confirmed",
+      "evidence": "Reverie analytics/usage page states 5 h STT streaming + 5 h STT file free, valid 1 year, up to 5 concurrent. Lelapa docs: 'Contact us for an API key ... every account gets 100 free calls a month, no credit card required'.",
+      "url": "https://docs.reverieinc.com/analytics"
+    },
+    {
+      "id": "P37",
+      "claim": "Voxtral Small Transcribe 3 and Voxtral Mini Transcribe Realtime 3 are Public Preview, Premier licence, released 2026-10-20",
+      "verdict": "confirmed",
+      "evidence": "Both model cards (llms.txt): 'Status: Public Preview', 'License: Premier', release 2026-10-20; no open weights.",
+      "url": "https://docs.mistral.ai/llms/models/voxtral-small-transcribe-3-0/llms.txt"
+    },
+    {
+      "id": "P38",
+      "claim": "Smallest: diarization enterprise-only on streaming; included on all plans for pre-recorded",
+      "verdict": "confirmed",
+      "evidence": "'Speaker diarization is enterprise-only on streaming ... Pre-recorded transcription includes diarization on all plans.'",
+      "url": "https://docs.smallest.ai/models/speech-to-text/features/diarization"
+    },
+    {
+      "id": "P39",
+      "claim": "Tencent DescribeTaskStatus: task/result valid 24 h; 50 req/s",
+      "verdict": "confirmed",
+      "evidence": "DescribeTaskStatus page: task validity 24 hours; request frequency limit 50 requests/second.",
+      "url": "https://www.tencentcloud.com/document/product/1118/66924"
+    },
+    {
+      "id": "P40",
+      "claim": "Tencent CreateRecTask: 20 req/s; URL audio <=5 h and <=1 GB",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "CreateRecTask: 'For a single URL, the audio duration cannot exceed 5 hours, and the file size cannot exceed 1 GB. For a local audio file, the file size cannot exceed 5 MB.' 20 req/s. The 5 MB local-file cap is missing from WS01B (see WS01B-C-18).",
+      "url": "https://www.tencentcloud.com/document/product/1118/66925"
+    },
+    {
+      "id": "P41",
+      "claim": "Mistral transcription known limitations: max 60 min / 500 MB; WAV/MP3/FLAC/OGG/WEBM",
+      "verdict": "confirmed",
+      "evidence": "Known-limitations page lists the 60-minute and 500 MB caps and the supported formats.",
+      "url": "https://docs.mistral.ai/llms/resources/known-limitations/llms.txt"
+    },
+    {
+      "id": "P42",
+      "claim": "Voxtral 3 limits: 65,536-token context shared by audio + context_bias (400 error, no truncation), segment timestamps only, up to 8 reference clips of 3-15 s, streaming delay multiples of 80 ms from 80-1200 or 2400",
+      "verdict": "confirmed",
+      "evidence": "Audio specs-and-limits page states each of these limits.",
+      "url": "https://docs.mistral.ai/llms/studio/audio/specs-and-limits/limits/llms.txt"
+    },
+    {
+      "id": "P43",
+      "claim": "Gradium STT sessions up to 3000 s (longer on higher plans)",
+      "verdict": "confirmed",
+      "evidence": "Gradium limits guide states the 3000 s session cap and higher limits on larger plans.",
+      "url": "https://docs.gradium.ai/guides/limits"
+    },
+    {
+      "id": "P44",
+      "claim": "Smallest: 100 concurrent STT streams; 25 pre-recorded requests/min",
+      "verdict": "confirmed",
+      "evidence": "Concurrency-and-limits page states both values.",
+      "url": "https://docs.smallest.ai/api-reference/concurrency-and-limits"
+    },
+    {
+      "id": "P45",
+      "claim": "MiniMax STT: up to 500 s per request (else 400), up to 50 MB (else 413)",
+      "verdict": "confirmed",
+      "evidence": "MiniMax speech-to-text guide states 500 s / HTTP 400 and 50 MB / HTTP 413.",
+      "url": "https://platform.minimax.io/docs/guides/speech-to-text"
+    },
+    {
+      "id": "P46",
+      "claim": "NAVER CLOVA Speech: short-form 60 s; long-form 2 h sync / 6 h async; 2 GB",
+      "verdict": "confirmed",
+      "evidence": "CLOVA Speech spec page states these limits and refers to the public service page for pricing (supports WS01B-C-11).",
+      "url": "https://guide.ncloud-docs.com/docs/en/clovaspeech-spec"
+    },
+    {
+      "id": "P47",
+      "claim": "RTZR batch: max 2 GB and 4 h per file",
+      "verdict": "confirmed",
+      "evidence": "RTZR file STT docs state the 2 GB and 4 h limits.",
+      "url": "https://developers.rtzr.ai/docs/stt-file/"
+    },
+    {
+      "id": "P48",
+      "claim": "Sarvam: REST <=30 s audio; batch <=2 h per file",
+      "verdict": "confirmed",
+      "evidence": "Saaras model guide states the 30 s REST limit and the 2 h batch-file limit.",
+      "url": "https://docs.sarvam.ai/api/api-guides-tutorials/models/saaras.md"
+    },
+    {
+      "id": "P49",
+      "claim": "Gnani: REST 30 s; realtime 15 min per session; batch 4 h per file",
+      "verdict": "confirmed",
+      "evidence": "Gnani capability matrix states these three limits.",
+      "url": "https://docs.gnani.ai/api/introduction/capability-matrix"
+    },
+    {
+      "id": "P50",
+      "claim": "BytePlus realtime ASR available in Singapore only (wss://voice.ap-southeast-1.bytepluses.com)",
+      "verdict": "confirmed",
+      "evidence": "BytePlus realtime voice access guide: 'This API is available in Singapore only.' with the ap-southeast-1 base URL.",
+      "url": "https://docs.byteplus.com/en/docs/byteplusvoice/realtime-voice-access-guide"
+    },
+    {
+      "id": "P51",
+      "claim": "Tencent 16k_multi_lang priced at the large-model tier (WS01B: 'assumed', mapping 'Not Independently Verified')",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "CreateRecTask: 'Each recognition engine adopts a specific billing plan. Engines marked with \"large model version\" adopt the large model billing plan.' and '16k_multi_lang: Engine (large model version) for multiple languages'. The real-time WebSocket page (updated 2026-10-29) calls 16k_multi_lang a 'Multilingual large model engine' but does not restate the billing rule. The assumption is documented, so the gap can be closed (WS01B-C-19).",
+      "url": "https://www.tencentcloud.com/document/product/1118/66925"
+    },
+    {
+      "id": "P52",
+      "claim": "Tencent routes: residency 'International endpoint asr.intl.tencentcloudapi.com'; rate limits CreateRecTask 20 req/s, DescribeTaskStatus 50 req/s (routes also carry real-time prices)",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Real-time WebSocket API on the international site (last updated 2026-10-29): request URL wss://asr.cloud.tencent.com/asr/v2/<appid> (different host, no region parameter, no processing location stated); 'The default single account concurrent connection limit is 20'. Neither fact is in WS01B (WS01B-C-18, WS01B-C-20).",
+      "url": "https://www.tencentcloud.com/document/product/1118/53937"
+    },
+    {
+      "id": "P53",
+      "claim": "Sarvam training_use 'Not stated on pages reviewed'; hosting region not stated",
+      "verdict": "corrected",
+      "evidence": "Sarvam Privacy Policy (updated 2026-07-29, covers platform.sarvam.ai) states content including uploads is used to train/improve models unless the user opts out; ToS (effective 2026-07-29) s8.2 states processing and storage in India with possible transfers abroad. See WS01B-C-21.",
+      "url": "https://www.sarvam.ai/privacy-policy"
+    },
+    {
+      "id": "P54",
+      "claim": "Z.ai GLM-ASR: region not stated; training and retention Not Independently Verified",
+      "verdict": "corrected",
+      "evidence": "Z.ai Privacy Policy (last update 2026-12-05): no training on API End User Content except abuse prevention, safety or feedback; services generally provided from Singapore. Terms of Use clause 11 restricts US use (no HIPAA PHI, GLBA NPI, ITAR/EAR data). See WS01B-C-22.",
+      "url": "https://docs.z.ai/legal-agreement/privacy-policy.md"
+    },
+    {
+      "id": "P55",
+      "claim": "StepFun international platform: processing location not stated; training and retention Not Independently Verified",
+      "verdict": "corrected",
+      "evidence": "StepFun User Privacy (effective 2026-08-07) s5: 'Our servers are located in the United States'. ToS (effective 2026-08-07) s4.1(ii) grants StepFun a perpetual, irrevocable, sublicensable licence over Prompts, Output and API call logs 'for any purpose'. s4.4 permits training in certain programs. DPA (effective 2025-11-28) controls on conflict. See WS01B-C-23.",
+      "url": "https://platform.stepfun.ai/docs/en/agreement/userservice"
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "WS01B-C-02",
+      "severity": "important",
+      "location": "models.json all mistralai/* routes training_use; report 3.7 Mistral row ('Not verified'), section 5",
+      "claim": "Mistral training-use and retention terms 'Not verified (legal page 503)'.",
+      "issue_type": "privacy",
+      "verdict": "corrected",
+      "evidence": "Commercial ToS s4.2 (effective 2026-09-25): Mistral will not train on Customer Data or Outputs except where the customer opted in on an opt-out-by-default product, did not opt out on an opt-in-by-default product, gave Feedback, agreed in an Order Form, or used Labs/Preview models. Help Center 'Do you use my user data to train...' (updated this week): Studio Free mode - 'we may use your data (input and output) to train'; pay-as-you-go - 'right to opt out at any time'. Help Center opt-out article: API opt-out is the 'Anonymous improvement data' toggle in Admin > Privacy, separate from the Vibe toggle. ZDR is a separate control from training opt-out.",
+      "evidence_url": "https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models",
+      "proposed_correction": "For GA Mistral routes (voxtral-mini-2602 until retirement, voxtral-small-2507): training_use = 'Free mode: may be used for training (opt-out available). Pay-as-you-go: opt-out via Admin > Privacy > Anonymous improvement data (default state not stated on the pages read; verify toggle on account). Feedback always usable for training. ZDR separate and by request.' Cite legal.mistral.ai Commercial ToS s4.2 and the two Help Center articles."
+    },
+    {
+      "finding_id": "WS01B-C-03",
+      "severity": "minor",
+      "location": "models.json mistralai/* routes price_notes and regions_residency; report 3.6 Mistral note, 3.7 Mistral row",
+      "claim": "Mistral per-minute prices stated with api.eu / api.us regional hosts as an equivalent option; no regional surcharge mentioned.",
+      "issue_type": "pricing",
+      "verdict": "corrected",
+      "evidence": "Regional inference page: 'Regional inference is billed at 1.1x standard list pricing (a 10% upcharge) for input tokens, output tokens, cached reads, and cache writes.' The page does not say whether per-minute audio billing is included; it also states that Batch and the Files API are not available on regional endpoints, available models vary by region, and control-plane data (API keys, billing, usage analytics) may be processed outside the selected geography.",
+      "evidence_url": "https://docs.mistral.ai/llms/inference/regional-inference/llms.txt",
+      "proposed_correction": "Add to Mistral price_notes/regions_residency: 'EU/US regional endpoints carry a stated 10% upcharge on token billing (applicability to per-minute audio not stated); not all models are served regionally; control-plane metadata may leave the region.'"
+    },
+    {
+      "finding_id": "WS01B-C-04",
+      "severity": "important",
+      "location": "models.json alibaba/* routes regions_residency (e.g. 'Singapore (International), China (Beijing)'); report 3.7 Alibaba row, 3.10(6)",
+      "claim": "Alibaba international routes are recorded as 'Singapore (International)' residency.",
+      "issue_type": "privacy",
+      "verdict": "corrected",
+      "evidence": "Alibaba Model Studio 'Region and service deployment scope' and 'Singapore regional access information': 'The region determines the access point and data storage location'; 'Service deployment scope: determines where inference is executed'; in Singapore the scopes are 'International (global nodes excluding the Chinese mainland)' and 'Global (all globally available nodes, including the Chinese mainland)', chosen per workspace. The pricing table lists the Singapore ASR models with deployment scope 'International'. So Singapore is the storage/access region only; inference may run on any non-mainland node, and a workspace set to 'Global' may run inference in mainland China. Frankfurt offers Global or European Union scopes; Virginia Global or United States.",
+      "evidence_url": "https://www.alibabacloud.com/help/en/model-studio/singapore-regional-access-information",
+      "proposed_correction": "Rewrite Alibaba regions_residency as: 'Singapore region (data storage) with International inference scope = global nodes excluding mainland China; choosing a Global-scope workspace allows inference in mainland China; Frankfurt (EU scope) and Virginia (US scope) available for listed models only; Beijing = mainland China.' Add to report 3.7 and 3.10(6) that the workspace deployment scope must be pinned (International / EU / US) to avoid mainland inference."
+    },
+    {
+      "finding_id": "WS01B-C-05",
+      "severity": "important",
+      "location": "models.json alibaba/* routes training_use and data_retention; report 3.7 Alibaba row, 3.10(4), section 5",
+      "claim": "Alibaba training use 'Not Independently Verified'; retention 'Result URLs 24 h; other terms not verified'.",
+      "issue_type": "privacy",
+      "verdict": "corrected",
+      "evidence": "Model Studio 'Security certifications and privacy' (Last Updated Oct 11, 2026): 'Alibaba Cloud strictly protects your data privacy and will never use your data for model training.' and 'Alibaba Cloud Model Studio stores data generated from model and application calls' in compliance with laws and regulations (no period given; refers to related agreements). Regions page: request data is stored in the access region.",
+      "evidence_url": "https://www.alibabacloud.com/help/en/model-studio/privacy-notice",
+      "proposed_correction": "training_use: 'Not used for model training (Model Studio privacy notice, updated 2026-10-11)'. data_retention: 'Call data stored in the access region; period not stated; async result URLs valid 24 h.' Remove Alibaba from the 'training terms not verified' lists in 3.10(4) and section 5."
+    },
+    {
+      "finding_id": "WS01B-C-06",
+      "severity": "minor",
+      "location": "models.json alibaba/qwen-audio-3.0-asr-flash routes and alibaba/paraformer-v2 routes, field free_tier",
+      "claim": "free_tier on these routes reads 'Singapore (International) region only: free quota (e.g. 36,000 s = 10 h ...; 1M tokens for qwen-audio-3.1) valid 90 days'.",
+      "issue_type": "pricing",
+      "verdict": "corrected",
+      "evidence": "Model invocation pricing page: qwen-audio-3.0-asr-flash, -streaming and -filetrans show free quota 'None' in Singapore; paraformer-realtime-v2 shows 'None'; paraformer-v2 is listed only for China (Beijing), where no free quota applies.",
+      "evidence_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+      "proposed_correction": "Set free_tier to 'None' for the three qwen-audio-3.0-asr-flash routes and both paraformer routes; keep the 36,000 s / 90-day Singapore quota only on qwen3-asr-flash(-filetrans/-realtime), fun-asr, fun-asr-flash-2026-06-15 and fun-asr-realtime, and 1M tokens on qwen-audio-3.1 variants."
+    },
+    {
+      "finding_id": "WS01B-C-07",
+      "severity": "minor",
+      "location": "models.json alibaba/fun-asr, paraformer-v2, qwen-audio-3.1-asr-flash filetrans routes long_form/max_duration; report 3.4 and 3.10(3) ('Alibaba filetrans 12 h')",
+      "claim": "Alibaba filetrans handles meeting-length audio up to 12 h with diarization (mono required).",
+      "issue_type": "other",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Non-real-time speech recognition guide: 'Speaker diarization requires mono audio. For asynchronous transcription with diarization enabled, use audio no longer than 2 hours to reduce the risk of recognition failures or timeouts' (also stated for Qwen-Audio-ASR-Filetrans, Fun-ASR and Paraformer).",
+      "evidence_url": "https://www.alibabacloud.com/help/en/model-studio/non-realtime-speech-recognition-user-guide",
+      "proposed_correction": "Add: 'With diarization enabled the vendor recommends <=2 h per file (failure/timeout risk); 12 h / 2 GB is the non-diarized limit.'"
+    },
+    {
+      "finding_id": "WS01B-C-08",
+      "severity": "minor",
+      "location": "models.json bytedance/seed-asr-2.0 BytePlus routes training_use / data_retention; report 3.7 ByteDance row ('Not stated')",
+      "claim": "BytePlus training use and retention 'Not stated on ASR pages reviewed'.",
+      "issue_type": "privacy",
+      "verdict": "corrected",
+      "evidence": "BytePlus General Terms for AI Services (governs Seed Speech per the Service Specific Terms s2.1): s3.3 'No Training on Customer Data - Except for feedback that you voluntarily provide ... or where you otherwise separately consent or agree in writing, BytePlus will not use your Customer Data to train the foundation models underlying the AI Services'; s3.2 BytePlus 'may retain and process data relating to your use of the AI Services as necessary to provide and maintain the AI Services and protect them from fraud, abuse, and security threats' (no period).",
+      "evidence_url": "https://docs.byteplus.com/docs/en/legal/AI-Services-terms.md",
+      "proposed_correction": "BytePlus routes: training_use 'No training on Customer Data except voluntary feedback or written consent (General Terms for AI Services s3.3)'; data_retention 'Retained as necessary for service, fraud and security (s3.2); period not stated'. Volcengine (mainland) terms remain unverified."
+    },
+    {
+      "finding_id": "WS01B-C-09",
+      "severity": "important",
+      "location": "models.json advanced-media/amivoice-api route (price_batch_usd_per_hour 0.4913, price_stream_usd_per_hour 0.6141, training_use, data_retention); report 3.6 table and AmiVoice note, 3.7 AmiVoice row",
+      "claim": "Headline AmiVoice prices USD 0.4913/h batch and 0.6141/h streaming (the 'log retention' prices); training use 'Not stated for API'; 'retention period and use of retained logs not captured'.",
+      "issue_type": "privacy",
+      "verdict": "corrected",
+      "evidence": "AmiVoice API manual 'Logging': logging means retention of the voice data and recognition results on AmiVoice servers, the user 'agreed to provide voice data and text data of speech recognition results to our company', and 'Voice data and recognition results stored on the server may be used to improve the performance of our company's products.' Sync HTTP and WebSocket choose by endpoint (/v1/ = logging, /v1/nolog/ = no logging; a missing trailing slash on the WebSocket nolog URL means logging); async HTTP 'By default is logging', opt out with loggingOptOut=True. Price list: no-log general async JPY 99/h and WebSocket/sync JPY 148.5/h.",
+      "evidence_url": "https://docs.amivoice.com/en/amivoice-api/manual/log-retention/",
+      "proposed_correction": "Use the no-log prices as the comparable meeting-app price (async JPY 99/h = USD 0.614/h; WebSocket JPY 148.5/h = USD 0.921/h, tax-inclusive) or show both with a flag. training_use: 'Logging tier (cheaper, async default): audio and transcripts retained and may be used to improve AmiVoice products; no-log endpoints/parameter avoid this.' Note the /v1/nolog/ trailing-slash pitfall."
+    },
+    {
+      "finding_id": "WS01B-C-10",
+      "severity": "important",
+      "location": "models.json smallest/pulse and smallest/pulse-pro routes data_retention; report 3.7 Smallest row ('header for 7-day expiry'), 3.10(4)",
+      "claim": "Smallest retention controls include a per-request header x-expire-content giving a 7-day window (presented without plan restriction).",
+      "issue_type": "privacy",
+      "verdict": "corrected",
+      "evidence": "Smallest ZDR doc: the three retention modes (zero retention, 24 h-90 d window, x-expire-content header) are Enterprise features; 'Requests from plans other than Enterprise are processed normally, the header is ignored, and content is kept.' The pricing page lists a 'HIPAA zero data retention' add-on at $1000/mo.",
+      "evidence_url": "https://docs.smallest.ai/models/enterprise/zero-data-retention",
+      "proposed_correction": "data_retention: 'Pay-as-you-go: content kept (no expiry; x-expire-content header ignored); Enterprise: zero retention, 24 h-90 d window or per-request 7-day header; HIPAA ZDR add-on $1,000/month.' In 3.10(4) say Smallest PAYG keys cannot limit retention without Enterprise or the add-on."
+    },
+    {
+      "finding_id": "WS01B-C-11",
+      "severity": "important",
+      "location": "models.json naver/clova-speech route (price fields null, price_notes 'rates only on NAVER Cloud portal', free_tier null); report 3.6 'No public price: NAVER (console)', section 5",
+      "claim": "NAVER CLOVA Speech has no public price and no free tier recorded.",
+      "issue_type": "pricing",
+      "verdict": "refuted",
+      "evidence": "The public CLOVA Speech product page states: billing unit 15 s (rounded up), VAT excluded; Free plan with 20 minutes per month (one Free-plan domain per account); separate Batch line items for speech recognition, speaker recognition (화자 인식 = diarization) and event detection, plus streaming recognition; worked examples '10초간 이용 (화자 인식, 이벤트 인식 미사용 시) ... 5원' and '32초 ... 15원', i.e. KRW 5 per 15-second unit for long-form recognition without diarization = KRW 1,200 per hour, about USD 0.905/h at the report's 1,325.5 KRW/USD (excl. 10% VAT). The diarization unit price is filled dynamically and was not readable.",
+      "evidence_url": "https://www.ncloud.com/product/aiService/clovaSpeech",
+      "proposed_correction": "price_batch_usd_per_hour ~0.905 (derived from the vendor's worked example: KRW 5 per 15 s, excl. VAT; long-form without speaker recognition); price_notes: '15-second rounding; speaker recognition billed as a separate item (rate not readable); streaming separate'. free_tier: 'Free plan 20 min/month (one domain per account)'. Remove NAVER from the 'no public price' list."
+    },
+    {
+      "finding_id": "WS01B-C-12",
+      "severity": "important",
+      "location": "report 3.7 closing paragraph ('BYOK ... is feasible for every accepted provider'); models.json byok fields",
+      "claim": "BYOK is feasible for every accepted provider because all use per-account API keys or token exchange.",
+      "issue_type": "other",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Feasibility was asserted from authentication mechanics only; no terms were checked. Speechmatics ToS s2.2: keep API keys confidential and 'not disclose them to any person or party'. Mistral Commercial ToS s2.2(h): no buying, selling or transferring API keys 'from, to, or with a third party'; s2.2(i): no granting third parties access without prior written authorization. Gladia terms s6.4: credentials confidential, non-assignable, non-transferable. The workstream's own JSON marks NAVER and the two Volcengine routes byok 'unknown', and Lelapa/Bhashini keys are issued only on vendor approval.",
+      "evidence_url": "https://www.speechmatics.com/legal/terms-of-service",
+      "proposed_correction": "Rephrase: 'Technically possible wherever the end user holds their own account key; vendor terms restrict disclosure/transfer of keys (Speechmatics s2.2, Mistral s2.2(h)-(i), Gladia s6.4), so a BYOK design should keep the key under the user's control (on-device storage, requests made on the user's behalf) and should not pool or relay customer keys through a third-party server without checking each vendor's terms. Not legal advice.' Align with the JSON: NAVER and Volcengine 'unknown'; Lelapa and Bhashini 'key on approval'."
+    },
+    {
+      "finding_id": "WS01B-C-13",
+      "severity": "minor",
+      "location": "report section 2 row 10 and 3.10(6); WS01B-sources S-WS01B-110",
+      "claim": "Sber SaluteSpeech is excluded because PJSC Sberbank 'has been under US OFAC full blocking sanctions since 2022-04-06' (stated without hedge).",
+      "issue_type": "other",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Correct on the facts: Treasury release jy0705 (2022-04-06) imposed full blocking sanctions on Sberbank and 42 subsidiaries and states that entities owned 50% or more by Sberbank are blocked even if not designated; the OFAC SDN list published 2026-12-09 still lists PUBLIC JOINT STOCK COMPANY SBERBANK OF RUSSIA [RUSSIA-EO14024]; the SaluteSpeech docs footer names ПАО Сбербанк. Missing: the 'still in force' evidence (WS01B cited only the 2022 release), the 50% rule (covers SaluteSpeech even if operated by a subsidiary), the scope (US persons / US-nexus transactions) and a not-legal-advice hedge.",
+      "evidence_url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV",
+      "proposed_correction": "Add: 'Sberbank remains on the OFAC SDN list (publication of 2026-12-09); entities 50%+ owned by Sberbank are also blocked; prohibitions apply to US persons and US-nexus transactions; other jurisdictions (EU/UK) not checked. This is a research note, not legal advice - confirm with counsel.' Add the SDN list as a source."
+    },
+    {
+      "finding_id": "WS01B-C-14",
+      "severity": "minor",
+      "location": "models.json speechmatics/* routes data_retention and training_use; report 3.6 Speechmatics note, 3.7 row, 3.10(4)",
+      "claim": "Speechmatics: 'Opting in to model training gives 33% off'; realtime not stored; batch deleted after 7 days.",
+      "issue_type": "privacy",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Pricing FAQ: the no-storage and 7-day guarantees apply 'If you have not opted in to the model training discount program'; by opting in 'We may, at our discretion, store and use some, all, or none of the data you've made available'. The rendered pricing calculator shows the opt-in discount toggle switched on (headline 'from $0.16/hr (with model-training opt-in)'), while the program itself is off by default.",
+      "evidence_url": "https://www.speechmatics.com/pricing.md",
+      "proposed_correction": "Add to the 33% discount note: 'taking the discount lifts the realtime no-storage and 7-day batch deletion guarantees; not suitable for customer meeting audio unless users consent'. Note that the pricing page renders discounted rates by default."
+    },
+    {
+      "finding_id": "WS01B-C-15",
+      "severity": "minor",
+      "location": "models.json gradium/default route price_notes / price_batch_usd_per_hour 0.234; report 3.6 Gradium note",
+      "claim": "Gradium effective rate USD 0.234/h (S plan, yearly); monthly-billing and top-up prices 'not captured'.",
+      "issue_type": "pricing",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Pricing page now shows 'Price per 1M credits ... on monthly billing': XS $50, S $39, M $37, L $36; 'Billed yearly, 2 months are free'; plan credits 'cannot roll over to the next month'; overage = plan rate +15%. So S = $0.281/h on monthly billing, and the $0.234/h figure needs a yearly prepayment and full use of each month's 1M credits.",
+      "evidence_url": "https://gradium.ai/pricing",
+      "proposed_correction": "price_notes: add monthly-billing rates (XS $0.36/h, S $0.281/h, M $0.266/h, L $0.259/h at 7,200 credits/h), 'credits expire monthly', 'overage +15%'. Keep 0.234 only as the yearly, full-utilisation figure."
+    },
+    {
+      "finding_id": "WS01B-C-16",
+      "severity": "minor",
+      "location": "models.json minimax/asr-1.0 route free_tier ('Not Independently Verified')",
+      "claim": "MiniMax free tier not verified.",
+      "issue_type": "pricing",
+      "verdict": "corrected",
+      "evidence": "MiniMax rate-limits page: 'Speech to Text is available to paid accounts only and is not accessible on the free tier. The TPM quota counts audio seconds as tokens' (asr-1.0: CONN 2, TPM 30,000).",
+      "evidence_url": "https://platform.minimax.io/docs/guides/rate-limits",
+      "proposed_correction": "free_tier: 'None - STT is paid accounts only'; rate_limits: add 'TPM 30,000 = audio seconds per minute'."
+    },
+    {
+      "finding_id": "WS01B-C-17",
+      "severity": "minor",
+      "location": "models.json mistralai/voxtral-mini-2602, voxtral-mini-4b-realtime-2602, voxtral-small-24b-2507 routes data_retention ('ZDR available on pay-as-you-go ...')",
+      "claim": "ZDR available on pay-as-you-go for /v1/audio/transcriptions.",
+      "issue_type": "privacy",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "ZDR doc: ZDR must be requested through support; 'We review each request and may approve or deny it'; it appears in Admin privacy settings only once approved. Help Center: ZDR only with pay-as-you-go; Free mode must enable PAYG first.",
+      "evidence_url": "https://docs.mistral.ai/llms/admin/monitor-comply/zero-data-retention/llms.txt",
+      "proposed_correction": "Append 'on request; Mistral may approve or deny'."
+    },
+    {
+      "finding_id": "WS01B-C-01",
+      "severity": "critical",
+      "location": "models.json mistralai/voxtral-mini-transcribe-3-0, voxtral-small-transcribe-3-0, voxtral-mini-transcribe-realtime-3-0 routes.training_use and commercial_use; report 3.7, 3.8, 3.10(1), 3.10(4), section 5",
+      "claim": "Training use for Voxtral 3 'Not Independently Verified (legal terms page returned HTTP 503)'; the only privacy caveat given for Voxtral 3 is 'preview with no ZDR'; commercial_use 'yes'.",
+      "issue_type": "privacy",
+      "verdict": "corrected",
+      "evidence": "Mistral Commercial Terms of Service, effective 2026-09-25 (legal.mistral.ai, readable 2026-12-13). s4.2(d) permits training 'when Customer uses Labs or Preview Models'. s4.3: 'By using Labs or Preview Models, you acknowledge that (i) Mistral AI may use Customer Data and Outputs generated from Labs or Preview Models to train its artificial intelligence models and (ii) the opt-out preferences you selected for other Mistral AI Products (including through zero data retention) does not apply ... If you do not want your data or outputs used for training, do not use Labs or Preview Models.' Preview models are offered 'for testing purposes' and are 'restricted to professional use only'. All three Voxtral 3 cards say 'Status: Public Preview'. So meeting audio sent to Voxtral 3 may be used for Mistral model training with no opt-out. That is stronger than 'no ZDR' and would change any recommendation to route production meeting audio to Voxtral 3. s2.3 (Beta Products) may also apply: 'for Customer's internal evaluation and testing purposes only', 'Customer will not distribute, or otherwise provide access to, Beta Products to any third party', and access may be ended at any time. It applies only if Mistral treats Public Preview models as Beta Products. The ToS defines 'Labs or Preview Models' separately in s4.3, so this point is ambiguous.",
+      "evidence_url": "https://legal.mistral.ai/terms/commercial-terms-of-service",
+      "proposed_correction": "Set training_use on the three Voxtral 3 routes to: 'Preview model: under Commercial ToS s4.2(d)/s4.3 (effective 2026-09-25) Mistral may train on Customer Data and Outputs; training opt-out and ZDR do not apply; offered for testing purposes, professional use only.' Change commercial_use to 'restricted' (preview terms) until GA. Note the possible s2.3 Beta Products restriction (internal evaluation and testing only, no third-party access) as unresolved. In report 3.7, 3.10(1) and 3.10(4) replace 'no ZDR' with 'no ZDR, and preview data may be used for training regardless of opt-out'. Remove Mistral from the 'legal page 503 / not verified' list in section 5. Add a hedge that this is a reading of the vendor terms, not legal advice."
+    },
+    {
+      "finding_id": "WS01B-C-18",
+      "severity": "minor",
+      "location": "models.json tencent/16k_zh_large and tencent/16k_multi_lang routes (max_file_size, max_duration, rate_limits); report 3.5 Tencent row",
+      "claim": "16k_zh_large: max_file_size '1 GB (URL)', max_duration '5 h', rate_limits 'CreateRecTask 20 req/s; DescribeTaskStatus 50 req/s'. 16k_multi_lang: max_file_size and max_duration None.",
+      "issue_type": "other",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "CreateRecTask: 'For a single URL, the audio duration cannot exceed 5 hours, and the file size cannot exceed 1 GB. For a local audio file, the file size cannot exceed 5 MB' (also 'The audio data size cannot exceed 5 MB' for POST-body audio). Real-time WebSocket API (updated 2026-10-29): 'The default single account concurrent connection limit is 20' (raise by ticket). Audio must be sent at a 1:1 real-time rate; a gap over 6 s causes an error and disconnect. 16k_multi_lang uses the same CreateRecTask API, so the 5 h / 1 GB (URL) / 5 MB (local) limits apply to it too; the None values are omissions.",
+      "evidence_url": "https://www.tencentcloud.com/document/product/1118/66925",
+      "proposed_correction": "Add 'local upload (POST body) <=5 MB; use a URL/COS for larger files' to both Tencent routes. Copy '1 GB (URL)' and '5 h' into 16k_multi_lang. Add 'real-time WebSocket: 20 concurrent connections per account by default; 1:1 send rate' to rate_limits (source https://www.tencentcloud.com/document/product/1118/53937)."
+    },
+    {
+      "finding_id": "WS01B-C-19",
+      "severity": "minor",
+      "location": "models.json tencent/16k_multi_lang price_notes; report 3.6 Tencent row; section 5 'Tencent 16k_multi_lang price mapping (assumed same as large model; low confidence)'; section 6 low-confidence list",
+      "claim": "'Assumed large-model tier pricing ...; engine-to-price mapping Not Independently Verified'",
+      "issue_type": "missing-source",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "WS01B's own cited source S-WS01B-073 (CreateRecTask) states: 'Each recognition engine adopts a specific billing plan. Engines marked with \"large model version\" adopt the large model billing plan.' and lists '16k_multi_lang: Engine (large model version) for multiple languages'. The real-time WebSocket page calls 16k_multi_lang a 'Multilingual large model engine' but does not restate the billing rule. So the file-recognition price (USD 1.8/h falling to 0.8/h) is documented, not assumed. The real-time mapping is strongly implied.",
+      "evidence_url": "https://www.tencentcloud.com/document/product/1118/66925",
+      "proposed_correction": "Replace 'Assumed large-model tier pricing ... Not Independently Verified' with 'Large-model billing plan per CreateRecTask (engines marked \"large model version\" use the large-model plan; 16k_multi_lang is so marked)'. Raise price confidence for the file route. Keep a small caveat that the real-time page labels the engine as large-model without restating the billing rule. Remove it from the section 5 gaps."
+    },
+    {
+      "finding_id": "WS01B-C-20",
+      "severity": "minor",
+      "location": "models.json tencent/16k_zh_large and tencent/16k_multi_lang regions_residency (routes that also carry price_stream_usd_per_hour 2.0); report 3.7 Tencent row",
+      "claim": "regions_residency: 'International endpoint asr.intl.tencentcloudapi.com; Region parameter optional (examples ap-shanghai); data-location commitments Not Independently Verified'",
+      "issue_type": "privacy",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "On the international documentation site (updated 2026-10-29), the real-time WebSocket API uses 'wss://asr.cloud.tencent.com/asr/v2/<appid>?{request parameters}'. That is a different host from the asr.intl.tencentcloudapi.com file API WS01B describes, and it has no region parameter. The page states no processing location. So the residency note covers only the file API, while both routes also carry streaming prices. A hostname alone does not prove where processing happens.",
+      "evidence_url": "https://www.tencentcloud.com/document/product/1118/53937",
+      "proposed_correction": "Add to regions_residency: 'Real-time streaming uses wss://asr.cloud.tencent.com/asr/v2/<appid> (no region parameter; processing location not stated)'. Keep 'Not Independently Verified'. Do not assume non-mainland processing for streaming until the Tencent data-privacy agreement or a region statement confirms it."
+    },
+    {
+      "finding_id": "WS01B-C-21",
+      "severity": "important",
+      "location": "models.json sarvam/saaras-v4 training_use and regions_residency; report 3.7 Sarvam row and any 3.10 privacy observation",
+      "claim": "training_use 'Not stated on pages reviewed'; regions_residency 'India-based provider; hosting region not stated on pages reviewed (Not Independently Verified)'",
+      "issue_type": "privacy",
+      "verdict": "corrected",
+      "evidence": "Sarvam Privacy Policy (Axonwise Private Limited d/b/a Sarvam AI; 'Updated on: July 29, 2026'; applies to https://www.sarvam.ai/ and https://platform.sarvam.ai/ and services offered through them). Under 'AI Model Training & Your Data - Default Policy: Opt-In' it says: 'We use Your content (including inputs, uploads, prompts, or generated outputs) to train, fine-tune, and/ or improve our AI models unless you explicitly opt-out through your account settings or by writing to [privacy contact]'. The heading says opt-in, but the operative text describes default use with an opt-out. Terms of Service (effective 2026-07-29): s17.2 defines Input to include 'speech, audio'. s17.5 says training on Inputs/Outputs follows the Privacy Policy and is '(where required) subject to your consent, which you may decline or withdraw ...; in such cases, access to certain Offerings may be restricted'. s8.2: 'We process and store information in India and may transfer it to other countries where we and our service providers operate'. The Privacy Policy cross-border section lists the United States (cloud infrastructure AWS, GCP, Azure) and the EU. s6.2 gives a signed order form or enterprise agreement precedence. So the policy is stated, and its default is adverse for meeting audio.",
+      "evidence_url": "https://www.sarvam.ai/privacy-policy",
+      "proposed_correction": "training_use: 'Privacy Policy (2026-07-29): inputs/uploads/outputs used to train and improve models unless the user opts out in account settings or by email (heading says Opt-In; text describes default use with opt-out). Opting out may restrict some Offerings (ToS s17.5). Enterprise agreements take precedence.' regions_residency: 'Processed and stored in India; may be transferred abroad (US cloud providers, EU vendors) per Privacy Policy and ToS s8.2.' Add the opt-out step to any integration checklist and note that the 0-day retention setting does not by itself establish opt-out. Hedge: a reading of vendor terms, not legal advice; confirm in a DPA before sending customer audio. Sources: https://www.sarvam.ai/privacy-policy and https://www.sarvam.ai/terms-of-service"
+    },
+    {
+      "finding_id": "WS01B-C-22",
+      "severity": "minor",
+      "location": "models.json zai/glm-asr-2512 regions_residency, data_retention, training_use; report 3.7 Z.ai row",
+      "claim": "regions_residency 'Z.ai international platform (provider region not stated in pages read)'; data_retention and training_use 'Not Independently Verified'",
+      "issue_type": "privacy",
+      "verdict": "corrected",
+      "evidence": "Z.ai Privacy Policy ('Last Update: December 5, 2026'). Controller: JINGSHENG HENGXING TECHNOLOGY PTE. LTD, 10 Anson Road, Singapore. 'We generally provide the Services from Singapore ... your personal data is generally processed in Singapore.' s3.1.2: for Business Users of API Services, 'We will not train models on End User Content except to the extent necessary to prevent abuse, maintain the safety and security of the Services, improve our safety mechanisms, or address feedback or troubleshooting requests you submit'. API retention follows Section 4 of the Data Processing Addendum (not read). Terms of Use (last update 2026-12-05), clause 11: 'If you use our service in the United States, you ... shall not use the Services to ... process, store, or transmit any Protected Health Information (PHI) or other data regulated under ... HIPAA', nor ITAR/EAR technical data, GLBA NPI, or children's data in breach of COPPA.",
+      "evidence_url": "https://docs.z.ai/legal-agreement/privacy-policy.md",
+      "proposed_correction": "training_use: 'API End User Content not used for training except abuse prevention, safety/security, safety-mechanism improvement or user-submitted feedback/troubleshooting (Privacy Policy s3.1.2, 2026-12-05)'. regions_residency: 'Services generally provided from and data generally processed in Singapore'. data_retention: 'per Z.ai DPA s4 (not reviewed)'. Add the ToS clause 11 US-use restriction (no HIPAA PHI, GLBA NPI, ITAR/EAR data) as a commercial restriction for meeting audio. Hedge: not legal advice. Terms URL: https://docs.z.ai/legal-agreement/terms-of-use.md"
+    },
+    {
+      "finding_id": "WS01B-C-23",
+      "severity": "important",
+      "location": "models.json stepfun/stepaudio-3-asr-max and stepfun/stepaudio-2.5-asr regions_residency, data_retention, training_use; report 3.7 StepFun row; 3.10(2) price observation naming StepFun 2.5 the cheapest route (USD 0.05/h)",
+      "claim": "regions_residency 'International platform api.stepfun.ai (overseas) ... processing location not stated'; data_retention and training_use 'Not Independently Verified'",
+      "issue_type": "privacy",
+      "verdict": "corrected",
+      "evidence": "StepFun international platform User Privacy policy (effective 2026-08-07), s5: 'Our servers are located in the United States', with onward transfers to affiliates and service providers. s7: IP addresses kept 3 years. Terms of Service (effective 2026-08-07), s4.1(ii): 'you grant us ... a nonexclusive, worldwide, royalty-free, fully paid up, transferable, sublicensable, perpetual, irrevocable license to copy, display, upload, perform, distribute, transmit, make available, store, access, modify, exploit, commercialize and otherwise use all Output, Prompts and associated API call logs (\"Usage Data\") elicited by you for any purpose ... including ... (i) facilitating other users' ability to elicit Output, and (ii) promoting the Services'. Under s4, Prompts include 'recordings'. s4.1(iv): Content may be used to 'develop and improve our Services'. s4.4: express model training on Usage Data 'in certain programs' (Startup / early access). The DPA (effective 2025-11-28) covers all Customer Data, limits processing to 'providing the Services to Customer pursuant to the Agreement and as otherwise agreed', and says 'If there is any conflict between this DPA and the Agreement, this DPA controls'. How far the licence reaches customer audio and transcripts is therefore unclear and needs legal review. For a meeting-notes product, this matters at least as much as the USD 0.05/h price.",
+      "evidence_url": "https://platform.stepfun.ai/docs/en/agreement/userservice",
+      "proposed_correction": "regions_residency: 'Servers located in the United States (User Privacy s5, 2026-08-07); onward transfers to affiliates/providers'. training_use: 'ToS s4.1(ii) grants StepFun a perpetual, irrevocable, sublicensable licence to use Prompts (incl. recordings), Output and API logs for any purpose; express training in Startup/early-access programs (s4.4); DPA (2025-11-28) limits processing of Customer Data and prevails on conflict. Legal review required.' data_retention: 'Not stated for API content; IP addresses 3 years'. Put this caveat next to the StepFun price in 3.10(2). Hedge: a reading of vendor terms, not legal advice. Sources: https://platform.stepfun.ai/docs/en/agreement/userprivacy , https://platform.stepfun.ai/docs/en/agreement/userservice , https://platform.stepfun.ai/docs/en/agreement/dataprocess"
+    },
+    {
+      "finding_id": "WS01B-C-24",
+      "severity": "minor",
+      "location": "models.json rtzr/sommers and rtzr/whisper price_notes; report 3.6 RTZR row",
+      "claim": "'graduated monthly tiers ... T3 10,000-25,000 h 400; T4 >25,000 h 300 (=USD 0.226)'",
+      "issue_type": "pricing",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "RTZR pricing page (English) confirms the tiers and adds: 'For T3 and above, contact us in advance to enable the tiered rates.' The lower T3/T4 rates are not applied automatically.",
+      "evidence_url": "https://developers.rtzr.ai/docs/en/pricing/",
+      "proposed_correction": "Append to price_notes: 'T3 and above must be enabled in advance by contacting RTZR'. Volume cost models should not assume automatic T3/T4 rates."
+    },
+    {
+      "finding_id": "WS01B-C-25",
+      "severity": "minor",
+      "location": "models.json zai/glm-asr-2512 price_batch_usd_per_hour 0.144 and price_notes; report 3.6 Z.ai row",
+      "claim": "'USD 0.03 per million tokens, which Z.ai itself equates to approx. USD 0.0024/min (=USD 0.144/h)'",
+      "issue_type": "pricing",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Both vendor figures are quoted correctly from the Z.ai pricing page, but they are mutually inconsistent. USD 0.0024/min divided by USD 0.03 per 1M tokens is 80,000 billed tokens per audio minute (about 1,333 tokens/s), far above what a speech encoder would normally emit. So one of the two figures is probably misstated (auditor's inference). Billing is per token. If the per-token price is right, the real cost could be much lower than USD 0.144/h. If the per-minute figure is right, the per-token price is understated.",
+      "evidence_url": "https://docs.z.ai/guides/overview/pricing",
+      "proposed_correction": "State that billing is per token and that USD 0.144/h comes from the vendor's own approximate per-minute equivalence, which does not reconcile with the per-token price. Flag the price as low confidence for value rankings until a usage response or test invoice shows the billed token count per minute."
+    }
+  ],
+  "confirmed_samples": [
+    {
+      "claim": "ECB 2026-12-11 reference rates and the derived USD cross rates (6.6806 CNY, 92.4251 INR, 161.20 JPY, 1325.5 KRW per USD)",
+      "evidence_url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml"
+    },
+    {
+      "claim": "Speechmatics list rates (Enhanced 0.75/0.80, Standard 0.45/0.45, Melia-1 0.24/0.40, Oak-1 0.30/0.46, Linden-1 0.30 from 0.40 USD/h), $100 credit, 33% training-opt-in discount",
+      "evidence_url": "https://www.speechmatics.com/pricing.md"
+    },
+    {
+      "claim": "Speechmatics batch 7-day retention, realtime not stored, EU1/US1/AU1 regions",
+      "evidence_url": "https://docs.speechmatics.com/administration/security-and-compliance.md"
+    },
+    {
+      "claim": "Gladia training on by default on Free/Self-serve with opt-out; Free 1-year / Paid 3-week retention; ZDR Enterprise-only",
+      "evidence_url": "https://www.gladia.io/pricing"
+    },
+    {
+      "claim": "Gladia live diarization +0.11 EUR/h, async included; Solaria-1 async 0.28->0.22 EUR/h",
+      "evidence_url": "https://www.gladia.io/pricing"
+    },
+    {
+      "claim": "Mistral voxtral-mini-2602 and realtime-2602 deprecated 2026-10-31, retire 2027-04-30; voxtral-mini-2507 retired 2026-05-31",
+      "evidence_url": "https://docs.mistral.ai/llms/models/voxtral-mini-transcribe-realtime-26-02/llms.txt"
+    },
+    {
+      "claim": "Mistral ZDR covers /v1/audio/transcriptions on PAYG except Labs and Public Preview models",
+      "evidence_url": "https://docs.mistral.ai/llms/admin/monitor-comply/zero-data-retention/llms.txt"
+    },
+    {
+      "claim": "Mistral Free mode API calls fail with HTTP 402 until pay-as-you-go",
+      "evidence_url": "https://docs.mistral.ai/llms/admin/billing-usage/usage-limits/llms.txt"
+    },
+    {
+      "claim": "Voxtral-Mini-4B-Realtime-2602 and Voxtral-Small-24B-2507 Apache-2.0, GLM-ASR-Nano-2512 MIT, Qwen3-ASR-1.7B Apache-2.0, none gated",
+      "evidence_url": "https://huggingface.co/api/models/zai-org/GLM-ASR-Nano-2512"
+    },
+    {
+      "claim": "Alibaba qwen3-asr-flash $0.000035/s Singapore (=$0.126/h), paraformer-v2 $0.000012/s Beijing (=$0.0432/h)",
+      "evidence_url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+    },
+    {
+      "claim": "Alibaba filetrans <=12 h / 2 GB, sync <=5 min, result URL valid 24 h",
+      "evidence_url": "https://www.alibabacloud.com/help/en/model-studio/non-realtime-speech-recognition-user-guide"
+    },
+    {
+      "claim": "BytePlus Seed ASR PAYG USD 0.15/h streaming, 0.12/h file, 0.36/h fast; 20-hour trial; 10 concurrency default, +USD 10/concurrency/month",
+      "evidence_url": "https://docs.byteplus.com/en/docs/byteplusvoice/asrbilling"
+    },
+    {
+      "claim": "Volcengine Doubao streaming ASR 2.0 CNY 1/h, 50 default concurrency, +CNY 100/concurrency/month; file ASR 2.0 CNY 0.8/h, 20 QPS",
+      "evidence_url": "https://docs.volcengine.com/docs/6561/1359370"
+    },
+    {
+      "claim": "Sarvam STT INR 0.49/min PAYG, diarized batch INR 0.59/min, excl. GST; retention indefinite until Owner sets a period, 0-day option for Model APIs",
+      "evidence_url": "https://docs.sarvam.ai/api/platform/data-retention.md"
+    },
+    {
+      "claim": "Tencent international file large-model USD 1.8 -> 0.8/h, real-time large-model USD 2 -> 1.1/h",
+      "evidence_url": "https://www.tencentcloud.com/document/product/1118/43352"
+    },
+    {
+      "claim": "iFLYTEK global real-time ASR packages 200 h USD 160 ... 10,000 h USD 6,000; 20 h free",
+      "evidence_url": "https://global.xfyun.cn/products/real-time-asr"
+    },
+    {
+      "claim": "Z.ai GLM-ASR-2512 USD 0.03/MTok ~ USD 0.0024/min; 30 s / 25 MB cap",
+      "evidence_url": "https://docs.z.ai/guides/overview/pricing"
+    },
+    {
+      "claim": "Gradium Free plan has no commercial use (commercial use from XS); EU/US residency from plan S; STT 2 credits/s",
+      "evidence_url": "https://gradium.ai/pricing"
+    },
+    {
+      "claim": "StepFun stepaudio-3-asr-max USD 0.60/h, stepaudio-2.5-asr USD 0.05/h, stream USD 0.40/h",
+      "evidence_url": "https://platform.stepfun.ai/docs/en/guides/pricing/details"
+    },
+    {
+      "claim": "MiniMax asr-1.0 USD 0.38/h, 2 concurrent connections",
+      "evidence_url": "https://platform.minimax.io/docs/pricing/overview"
+    },
+    {
+      "claim": "RTZR KRW 1,000/500/400/300 per hour graduated, excl. VAT, 10 s minimum, 600 free minutes",
+      "evidence_url": "https://developers.rtzr.ai/docs/en/pricing/"
+    },
+    {
+      "claim": "Munsit 100 credits/min, 20,000 credits = USD 1 (USD 0.30/h), diarization +10 credits/min (USD 0.33/h)",
+      "evidence_url": "https://docs.munsit.com/speech-to-text/transcribe"
+    },
+    {
+      "claim": "Sberbank still on the OFAC SDN list (publication of 2026-12-09); blocking since 2022-04-06",
+      "evidence_url": "https://home.treasury.gov/news/press-releases/jy0705"
+    },
+    {
+      "claim": "Smallest Pulse ~USD 0.003/min batch, ~0.004/min realtime; HIPAA ZDR add-on USD 1,000/month; Smallest, Inc. registered in Lewes, Delaware",
+      "evidence_url": "https://smallest.ai/pricing"
+    },
+    {
+      "claim": "Reverie free tier: 5 h STT streaming + 5 h STT file, 1-year validity, up to 5 concurrent",
+      "evidence_url": "https://docs.reverieinc.com/analytics"
+    },
+    {
+      "claim": "Lelapa: API key on request; 100 free calls per month, no credit card",
+      "evidence_url": "https://docs.lelapa.ai/"
+    },
+    {
+      "claim": "Voxtral Small Transcribe 3 is Public Preview under the Premier licence, released 2026-10-20",
+      "evidence_url": "https://docs.mistral.ai/llms/models/voxtral-small-transcribe-3-0/llms.txt"
+    },
+    {
+      "claim": "Smallest: streaming diarization is Enterprise-only; pre-recorded includes diarization on all plans",
+      "evidence_url": "https://docs.smallest.ai/models/speech-to-text/features/diarization"
+    },
+    {
+      "claim": "Tencent DescribeTaskStatus: task results valid 24 h; 50 req/s",
+      "evidence_url": "https://www.tencentcloud.com/document/product/1118/66924"
+    },
+    {
+      "claim": "BytePlus realtime ASR API is available in Singapore only",
+      "evidence_url": "https://docs.byteplus.com/en/docs/byteplusvoice/realtime-voice-access-guide"
+    },
+    {
+      "claim": "MiniMax STT: max 500 s per request and 50 MB per file",
+      "evidence_url": "https://platform.minimax.io/docs/guides/speech-to-text"
+    },
+    {
+      "claim": "Gnani: REST 30 s, realtime 15 min per session, batch 4 h per file",
+      "evidence_url": "https://docs.gnani.ai/api/introduction/capability-matrix"
+    },
+    {
+      "claim": "NAVER CLOVA Speech long-form: 2 h sync / 6 h async, 2 GB",
+      "evidence_url": "https://guide.ncloud-docs.com/docs/en/clovaspeech-spec"
+    }
+  ],
+  "urls_used": [
+    "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+    "https://www.speechmatics.com/pricing",
+    "https://www.speechmatics.com/pricing.md",
+    "https://docs.speechmatics.com/speech-to-text/batch/limits.md",
+    "https://docs.speechmatics.com/speech-to-text/realtime/limits.md",
+    "https://docs.speechmatics.com/administration/security-and-compliance.md",
+    "https://docs.speechmatics.com/administration/regions.md",
+    "https://www.gladia.io/pricing",
+    "https://docs.gladia.io/chapters/limits-and-specifications/data-retention.md",
+    "https://docs.gladia.io/chapters/limits-and-specifications/concurrency.md",
+    "https://docs.gladia.io/chapters/limits-and-specifications/supported-formats.md",
+    "https://docs.gladia.io/chapters/introduction/models.md",
+    "https://docs.mistral.ai/llms/inference/pricing/llms.txt",
+    "https://docs.mistral.ai/llms/admin/monitor-comply/zero-data-retention/llms.txt",
+    "https://docs.mistral.ai/llms/inference/regional-inference/llms.txt",
+    "https://docs.mistral.ai/llms/admin/billing-usage/usage-limits/llms.txt",
+    "https://docs.mistral.ai/llms/models/voxtral-mini-transcribe-26-02/llms.txt",
+    "https://docs.mistral.ai/llms/models/voxtral-mini-transcribe-realtime-26-02/llms.txt",
+    "https://docs.mistral.ai/llms/models/voxtral-mini-transcribe-3-0/llms.txt",
+    "https://docs.mistral.ai/llms/models/voxtral-mini-transcribe-25-07/llms.txt",
+    "https://docs.mistral.ai/llms/models/voxtral-small-25-07/llms.txt",
+    "https://legal.mistral.ai/terms/commercial-terms-of-service",
+    "https://help.mistral.ai/en/articles/347617-do-you-use-my-user-data-to-train-your-artificial-intelligence-models",
+    "https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training",
+    "https://help.mistral.ai/en/articles/347612-can-i-activate-zero-data-retention-zdr",
+    "https://huggingface.co/api/models/mistralai/Voxtral-Mini-4B-Realtime-2602",
+    "https://huggingface.co/api/models/mistralai/Voxtral-Small-24B-2507",
+    "https://huggingface.co/api/models/zai-org/GLM-ASR-Nano-2512",
+    "https://huggingface.co/api/models/Qwen/Qwen3-ASR-1.7B",
+    "https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602/raw/main/README.md",
+    "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+    "https://www.alibabacloud.com/help/en/model-studio/regions/",
+    "https://www.alibabacloud.com/help/en/model-studio/singapore-regional-access-information",
+    "https://www.alibabacloud.com/help/en/model-studio/privacy-notice",
+    "https://www.alibabacloud.com/help/en/model-studio/non-realtime-speech-recognition-user-guide",
+    "https://docs.byteplus.com/en/docs/byteplusvoice/asrbilling",
+    "https://docs.byteplus.com/en/docs/byteplusvoice/commitment-statement",
+    "https://docs.byteplus.com/en/docs/legal/docs-service-specific-terms",
+    "https://docs.byteplus.com/docs/en/legal/AI-Services-terms.md",
+    "https://html.duckduckgo.com/html/ (discovery only)",
+    "https://docs.volcengine.com/docs/6561/1359370",
+    "https://docs.sarvam.ai/api/getting-started/pricing.md",
+    "https://docs.sarvam.ai/api/platform/data-retention.md",
+    "https://www.tencentcloud.com/document/product/1118/43352",
+    "https://global.xfyun.cn/products/real-time-asr",
+    "https://acp.amivoice.com/amivoice_api/price/",
+    "https://docs.amivoice.com/en/amivoice-api/manual/log-retention/",
+    "https://docs.z.ai/guides/overview/pricing",
+    "https://docs.z.ai/guides/audio/glm-asr-2512.md",
+    "https://gradium.ai/pricing",
+    "https://docs.gradium.ai/guides/zero-data-retention",
+    "https://docs.gradium.ai/guides/data-residency",
+    "https://smallest.ai/pricing",
+    "https://docs.smallest.ai/models/enterprise/zero-data-retention",
+    "https://docs.smallest.ai/api-reference/concurrency-and-limits",
+    "https://smallest.ai/privacy-policy",
+    "https://platform.stepfun.ai/docs/en/guides/pricing/details",
+    "https://platform.minimax.io/docs/pricing/overview",
+    "https://platform.minimax.io/docs/guides/rate-limits",
+    "https://developers.rtzr.ai/docs/en/pricing/",
+    "https://developers.rtzr.ai/docs/en/rate_limit/",
+    "https://developers.rtzr.ai/docs/",
+    "https://munsit.com/pricing",
+    "https://docs.munsit.com/speech-to-text/transcribe",
+    "https://www.ncloud.com/product/aiService/clovaSpeech",
+    "https://home.treasury.gov/news/press-releases/jy0705",
+    "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV",
+    "https://developers.sber.ru/docs/ru/salutespeech/overview",
+    "https://www.speechmatics.com/legal/terms-of-service",
+    "https://www.gladia.io/general-terms-of-use-gladia-sas",
+    "https://docs.reverieinc.com/analytics",
+    "https://docs.lelapa.ai/",
+    "https://docs.mistral.ai/llms/models/voxtral-small-transcribe-3-0/llms.txt",
+    "https://docs.mistral.ai/llms/models/voxtral-mini-transcribe-realtime-3-0/llms.txt",
+    "https://docs.smallest.ai/models/speech-to-text/features/diarization",
+    "https://www.tencentcloud.com/document/product/1118/66924",
+    "https://www.tencentcloud.com/document/product/1118/66925",
+    "https://www.tencentcloud.com/document/product/1118/53937",
+    "https://docs.mistral.ai/llms/resources/known-limitations/llms.txt",
+    "https://docs.mistral.ai/llms/studio/audio/specs-and-limits/limits/llms.txt",
+    "https://docs.gradium.ai/guides/limits",
+    "https://platform.minimax.io/docs/guides/speech-to-text",
+    "https://guide.ncloud-docs.com/docs/en/clovaspeech-spec",
+    "https://developers.rtzr.ai/docs/stt-file/",
+    "https://docs.sarvam.ai/api/api-guides-tutorials/models/saaras.md",
+    "https://docs.gnani.ai/api/introduction/capability-matrix",
+    "https://docs.byteplus.com/en/docs/byteplusvoice/realtime-voice-access-guide",
+    "https://www.sarvam.ai/privacy-policy",
+    "https://www.sarvam.ai/terms-of-service",
+    "https://docs.z.ai/llms.txt",
+    "https://docs.z.ai/legal-agreement/privacy-policy.md",
+    "https://docs.z.ai/legal-agreement/terms-of-use.md",
+    "https://platform.stepfun.ai/docs/en/agreement/userprivacy",
+    "https://platform.stepfun.ai/docs/en/agreement/userservice",
+    "https://platform.stepfun.ai/docs/en/agreement/dataprocess"
+  ],
+  "notes": "Method: listed 55 commercial, legal, privacy and platform claims (P01-P55) from the WS01B report, models.json routes and sources.csv. Checked each against live primary pages on 2026-12-13: vendor pricing, docs, ToS, privacy policies, DPAs, Hugging Face API model cards, the ECB XML of 2026-12-11, the US Treasury release jy0705 and the OFAC SDN CSV. curl used --ssl-no-revoke only to skip the Windows CRL check; no content filter was bypassed. DuckDuckGo HTML was used only to discover two URLs. WebFetch rendered one Volcengine page, whose table cells were scrambled in the raw HTML. NAVER price cells load from a price API, so the page's worked examples were used. Not attempted because of the corporate filter (Unverifiable): Yandex SpeechKit, Vocapia, aiOla, the Moonshot platform, and the mistral.ai/news Voxtral 3 post (the docs.mistral.ai cards were used instead). Not verified: Volcengine retention/training; Tencent data-privacy agreement and streaming processing location; Gladia HDS; retention/training for Gnani, Reverie, Lelapa and iFlytek; Z.ai DPA s4 retention. Scope: WS01B does not cover platform capture rules or recording-consent law. Its only legal statement is the Sber exclusion, checked under WS01B-C-13. All legal readings in the findings are hedged as not legal advice. Cross-lens notes for other auditors: BytePlus realtime demos use model id 'dola-asr-realtime-2.0' (identity lens); Tencent's real-time page header lists 9 languages while 16k_multi_lang lists 15 (identity/languages lens). Counts: 55 claims checked (P01-P55). Per-claim verdicts: 29 confirmed, 20 confirmed-with-caveat, 5 corrected, 1 refuted. confirmed_count = 42: claims that held without needing a correction (29 outright + 13 with caveat). 13 claims needed a correction or refutation (P08, P13, P17, P18, P19, P20, P25, P28, P30, P33, P53, P54, P55); for 7 of them (P08, P17, P18, P20, P25, P28, P30) the headline figure was right but a linked field was wrong. 25 findings: 1 critical, 9 important, 15 minor.",
+  "summary_counts": {
+    "claims_checked": 55,
+    "confirmed_count": 42,
+    "findings": 25,
+    "critical": 1,
+    "important": 9,
+    "minor": 15
+  }
+}

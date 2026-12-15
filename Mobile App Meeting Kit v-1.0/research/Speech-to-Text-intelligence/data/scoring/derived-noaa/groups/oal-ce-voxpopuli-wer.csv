@@ -1,0 +1,15 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+oal-ce-voxpopuli-wer,nvidia/parakeet-rnnt-1.1b,True,5.44,5.44,10.0,10.0,1,B-WS03-2515,"short-form (<=30 s segments), batch",B,B-WS03-2515
+oal-ce-voxpopuli-wer,nvidia/canary-1b-flash,True,5.63,5.44,9.6625,9.2308,1,B-WS03-2475,"short-form (<=30 s segments), batch",B,B-WS03-2475
+oal-ce-voxpopuli-wer,nvidia/canary-1b,True,5.79,5.44,9.3955,8.4615,1,B-WS03-2465,"short-form (<=30 s segments), batch",B,B-WS03-2465
+oal-ce-voxpopuli-wer,coherelabs/cohere-transcribe-03-2026,True,5.87,5.44,9.2675,7.6923,1,B-WS03-2065,"short-form (<=30 s segments), batch",B,B-WS03-2065
+oal-ce-voxpopuli-wer,nvidia/parakeet-tdt-0.6b-v2,True,5.95,5.44,9.1429,6.9231,1,B-WS03-2525,"short-form (<=30 s segments), batch",B,B-WS03-2525
+oal-ce-voxpopuli-wer,microsoft/phi-4-multimodal-instruct,True,6.04,5.44,9.0066,6.1538,1,B-WS03-2357,"short-form (<=30 s segments), batch",B,B-WS03-2357
+oal-ce-voxpopuli-wer,nvidia/canary-1b-v2,True,6.25,5.44,8.704,5.3846,1,B-WS03-2485,"short-form (<=30 s segments), batch",B,B-WS03-2485
+oal-ce-voxpopuli-wer,nvidia/stt_en_fastconformer_ctc_large,True,6.34,5.44,8.5804,4.6154,1,B-WS03-2575,"short-form (<=30 s segments), batch",B,B-WS03-2575
+oal-ce-voxpopuli-wer,qwen/qwen3-asr-1.7b,True,6.35,5.44,8.5669,3.8462,1,B-WS03-2134,"short-form (<=30 s segments), batch",B,B-WS03-2134
+oal-ce-voxpopuli-wer,espnet/owsm_ctc_v4_1b,True,7.35,5.44,7.4014,3.0769,1,B-WS03-2208,"short-form (<=30 s segments), batch",B,B-WS03-2208
+oal-ce-voxpopuli-wer,zai-org/glm-asr-nano-2512,True,7.54,5.44,7.2149,2.3077,1,B-WS03-2702,"short-form (<=30 s segments), batch",B,B-WS03-2702
+oal-ce-voxpopuli-wer,distil-whisper/distil-large-v3.5,True,8.04,5.44,6.7662,1.5385,1,B-WS03-2188,"short-form (<=30 s segments), batch",B,B-WS03-2188
+oal-ce-voxpopuli-wer,espnet/owsm_ctc_v3.1_1b,True,8.4,5.44,6.4762,0.7692,1,B-WS03-2198,"short-form (<=30 s segments), batch",B,B-WS03-2198
+oal-ce-voxpopuli-wer,openai/whisper-large-v3,True,9.54,5.44,5.7023,0.0,1,B-WS03-2625,"short-form (<=30 s segments), batch",B,B-WS03-2625

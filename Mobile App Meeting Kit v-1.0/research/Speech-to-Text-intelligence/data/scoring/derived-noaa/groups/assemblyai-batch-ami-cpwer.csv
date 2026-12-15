@@ -1,0 +1,9 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+assemblyai-batch-ami-cpwer,speechmatics/enhanced,True,20.7,20.7,10.0,10.0,1,B-WS03-4512,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4512
+assemblyai-batch-ami-cpwer,assemblyai/assemblyai-stt-3-7,True,21.6,20.7,9.5833,8.5714,1,B-WS03-4492,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4492
+assemblyai-batch-ami-cpwer,elevenlabs/scribe_v2,True,25.4,20.7,8.1496,7.1429,1,B-WS03-4497,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4497
+assemblyai-batch-ami-cpwer,amazon/transcribe,True,25.9,20.7,7.9923,5.7143,1,B-WS03-4507,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4507
+assemblyai-batch-ami-cpwer,assemblyai/universal-3-5-pro,True,26.2,20.7,7.9008,4.2857,1,B-WS03-4502,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4502
+assemblyai-batch-ami-cpwer,gladia/solaria-1,True,34.5,20.7,6.0,2.8571,1,B-WS03-4527,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4527
+assemblyai-batch-ami-cpwer,mistralai/voxtral-mini-2602,True,34.6,20.7,5.9827,1.4286,1,B-WS03-4532,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4532
+assemblyai-batch-ami-cpwer,soniox/stt-async-v5,True,59.8,20.7,3.4615,0.0,1,B-WS03-4537,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4537

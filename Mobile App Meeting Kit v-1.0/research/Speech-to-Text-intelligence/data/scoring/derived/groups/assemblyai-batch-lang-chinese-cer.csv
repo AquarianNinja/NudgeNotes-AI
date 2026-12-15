@@ -1,0 +1,13 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+assemblyai-batch-lang-chinese-cer,assemblyai/assemblyai-stt-3-7,True,6.7,6.7,10.0,10.0,1,B-WS03-4855,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4855
+assemblyai-batch-lang-chinese-cer,elevenlabs/scribe_v2,True,7.7,6.7,8.7013,9.0909,1,B-WS03-4865,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4865
+assemblyai-batch-lang-chinese-cer,assemblyai/universal-3-5-pro,True,10.2,6.7,6.5686,8.1818,1,B-WS03-4895,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4895
+assemblyai-batch-lang-chinese-cer,microsoft/azure-transcribe,True,11.0,6.7,6.0909,7.2727,1,B-WS03-4935,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4935
+assemblyai-batch-lang-chinese-cer,soniox/stt-async-v5,True,11.3,6.7,5.9292,6.3636,1,B-WS03-4915,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4915
+assemblyai-batch-lang-chinese-cer,openai/gpt-4o-transcribe,True,11.4,6.7,5.8772,5.4545,1,B-WS03-4925,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4925
+assemblyai-batch-lang-chinese-cer,google/gemini-3.5-transcribe,True,11.6,6.7,5.7759,4.5455,1,B-WS03-4905,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4905
+assemblyai-batch-lang-chinese-cer,amazon/transcribe,True,12.4,6.7,5.4032,3.6364,1,B-WS03-4875,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4875
+assemblyai-batch-lang-chinese-cer,coherelabs/cohere-transcribe-03-2026,True,12.5,6.7,5.36,2.7273,1,B-WS03-4970,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4970
+assemblyai-batch-lang-chinese-cer,mistralai/voxtral-mini-2602,True,13.0,6.7,5.1538,1.8182,1,B-WS03-4885,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4885
+assemblyai-batch-lang-chinese-cer,gladia/solaria-1,True,18.7,6.7,3.5829,0.9091,1,B-WS03-4945,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4945
+assemblyai-batch-lang-chinese-cer,speechmatics/enhanced,True,57.2,6.7,1.1713,0.0,1,B-WS03-4978,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4978

@@ -1,0 +1,3937 @@
+[
+  {
+    "model_id": "openai/gpt-transcribe",
+    "name": "GPT-Transcribe",
+    "developer": "OpenAI",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "gpt-transcribe (single default snapshot listed; no dated snapshot)",
+    "release_date": "2026-07-28",
+    "architecture": "Not disclosed",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "Current recommended OpenAI file-transcription model (replacement target for whisper-1 / gpt-4o-* transcribe models shutting down 2027-02-26). Azure Foundry route: version 2026-07-28 GA, retirement 2028-02-01 (Foundry retirement schedule, updated 2026-11-24). [WS10 2026-12-13]",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "Count not published. Accepts ISO 639-1, selected ISO 639-3 and regional zh codes via `languages` hint array.",
+    "language_detection": "yes",
+    "code_switching": "claimed",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "`prompt` (free-form context, length limit not quantified) + `keywords` array (one per line; no <, >, CR, LF or whole request rejected) + `languages` hints",
+    "timestamps": "none",
+    "streaming": "native",
+    "batch": true,
+    "long_form": "25 MB file limit; no duration limit stated; files >25 MB must be compressed or split. Can stream text while a file is processed; also usable for committed-turn transcription inside Realtime transcription sessions (WebSocket only).",
+    "native_diarization": "no",
+    "diarization_notes": "No speaker labels documented for gpt-transcribe. OpenAI names gpt-live-transcribe / gpt-transcribe as the replacements for gpt-4o-transcribe-diarize (shutdown 2027-02-26), and neither returns speaker labels, so there is no diarization-capable replacement. [WS10 2026-12-13]",
+    "max_speakers": null,
+    "hallucination_notes": "No figures published for this model.",
+    "routes": [
+      {
+        "provider": "OpenAI",
+        "model_identifier": "gpt-transcribe",
+        "endpoint": "https://api.openai.com/v1/audio/transcriptions ; wss://api.openai.com/v1/realtime?intent=transcription (committed-turn mode)",
+        "api_types": [
+          "REST",
+          "WebSocket",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": 0.27,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "$0.0045/min x 60 = $0.27/h (duration-billed). Data-residency endpoints add 10% for models released on/after 2026-03-05; gpt-transcribe was released 2026-07-28, so by that published date rule the uplift applies on US/EU residency endpoints: $0.297/h. [WS10 2026-12-13] No batch/Flex discount listed for audio models.",
+        "free_tier": null,
+        "max_file_size": "25 MB",
+        "max_duration": "Not stated",
+        "formats": "flac, mp3, mp4, mpeg, mpga, m4a, ogg, wav, webm",
+        "rate_limits": "Build 5,000 RPM / 2,000,000 TPM; Launch 10,000 RPM / 10M TPM; Grow 30,000 RPM / 150M TPM",
+        "regions_residency": "Processing residency US and EU (us./eu.api.openai.com); storage-only residency in other regions. Data residency needs an eligible (sales-enabled) organisation and is fixed per project at creation; system data may be processed outside the region. [WS10 2026-12-13]",
+        "data_retention": "/v1/audio/transcriptions: no abuse-monitoring retention, no application state (per OpenAI data-controls table). ZDR-eligible endpoint (/v1/audio/transcriptions). ZDR / Modified Abuse Monitoring need prior OpenAI approval and extra requirements (not self-serve); under BYOK they depend on each user's own OpenAI organisation. [WS10 2026-12-13]",
+        "training_use": "Not used for training by default (API)",
+        "byok": "yes",
+        "auth": "API key (Bearer); ephemeral client secrets for Realtime clients",
+        "sdks": "Official OpenAI SDKs (Python, Node/TS, others)",
+        "source_ids": [
+          "S-WS01A-001",
+          "S-WS01A-002",
+          "S-WS01A-005",
+          "S-WS01A-006",
+          "S-WS01A-009",
+          "S-WS01A-010",
+          "S-WS01A-012",
+          "S-WS01A-017",
+          "S-WS01A-011"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "Microsoft Foundry (Azure OpenAI)",
+        "model_identifier": "gpt-transcribe (deployment name chosen by customer)",
+        "endpoint": "https://{resource}.openai.azure.com/... /audio/transcriptions",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Azure OpenAI pricing page not verified in this pass.",
+        "free_tier": null,
+        "max_file_size": "25 MB",
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": "Specialised audio models typically Global or Data Zone deployment types only (Foundry lifecycle doc); region table not extracted",
+        "data_retention": null,
+        "training_use": null,
+        "byok": "yes",
+        "auth": "Azure API key or Microsoft Entra ID",
+        "sdks": "OpenAI SDKs (Azure client), Azure SDKs",
+        "source_ids": [
+          "S-WS01A-018",
+          "S-WS01A-019",
+          "S-WS01A-096"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "Lowest-priced non-deprecated OpenAI file model ($0.27/h); the deprecated gpt-4o-mini-transcribe is cheaper ($0.18/h) until its 2027-02-26 shutdown [WS10 2026-12-13]",
+      "Keyword hints + multi-language hints + detected-language output",
+      "US/EU processing residency (eligible organisations only; +10% uplift) and a ZDR-eligible endpoint (ZDR needs OpenAI approval) [WS10 2026-12-13]"
+    ],
+    "weaknesses": [
+      "No word timestamps",
+      "No native diarization",
+      "25 MB per-request cap forces chunking of long meetings",
+      "No published accuracy figures"
+    ],
+    "source_ids": [
+      "S-WS01A-001",
+      "S-WS01A-002",
+      "S-WS01A-005",
+      "S-WS01A-006",
+      "S-WS01A-012",
+      "S-WS01A-017",
+      "S-WS01A-018",
+      "S-WS01A-096"
+    ],
+    "confidence": "medium",
+    "notes": "Release date taken from OpenAI changelog entry 2026-07-28; Azure lists gpt-live-transcribe 2026-07-29."
+  },
+  {
+    "model_id": "openai/gpt-live-transcribe",
+    "name": "GPT-Live-Transcribe",
+    "developer": "OpenAI",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "gpt-live-transcribe (single default snapshot); Azure version 2026-07-29",
+    "release_date": "2026-07-28",
+    "architecture": "Not disclosed",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "No OpenAI deprecation. Azure Foundry retirement schedule lists gpt-live-transcribe 2026-07-28 GA, retirement 2028-02-01; the Foundry models page gives version 2026-07-29 (version-date contradiction preserved). [WS10 2026-12-13]",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "Count not published; `transcription.languages` hint array",
+    "language_detection": "no",
+    "code_switching": "claimed",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "`transcription.prompt` (length limit unspecified) + `transcription.keywords` array",
+    "timestamps": "none",
+    "streaming": "native",
+    "batch": false,
+    "long_form": "Session length limit not documented",
+    "native_diarization": "no",
+    "diarization_notes": "Docs: does not return speaker labels; suggests file model or app-level fallback.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "OpenAI",
+        "model_identifier": "gpt-live-transcribe",
+        "endpoint": "wss://api.openai.com/v1/realtime?intent=transcription ; WebRTC with ephemeral secret from POST https://api.openai.com/v1/realtime/client_secrets",
+        "api_types": [
+          "WebSocket",
+          "WebRTC",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": 1.02,
+        "price_notes": "$0.017/min x 60 = $1.02/h. Latency tunable via audio.input.transcription.delay (minimal|low|medium|high|xhigh). Turn detection must be null (client-side VAD + input_audio_buffer.commit). No confidence scores, no detected-language output. Data-residency endpoints +10% for models released on/after 2026-03-05: $1.122/h for this model by the published date rule. [WS10 2026-12-13]",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": "Not documented",
+        "formats": "audio/pcm (e.g. 24 kHz) via audio.input.format",
+        "rate_limits": "Build 2,000 RPM / 210,000 TPM; Launch 10,000 RPM / 600,000 TPM; Grow 10,000 RPM / 780,000 TPM",
+        "regions_residency": "Transcription sessions: storage + processing US and EU only. Data residency needs an eligible (sales-enabled) organisation and is fixed per project at creation; system data may be processed outside the region. [WS10 2026-12-13]",
+        "data_retention": "/v1/realtime: 30-day abuse-monitoring retention; ZDR eligible. ZDR / Modified Abuse Monitoring need prior OpenAI approval and extra requirements (not self-serve); under BYOK they depend on each user's own OpenAI organisation. [WS10 2026-12-13]",
+        "training_use": "Not used for training by default (API)",
+        "byok": "yes",
+        "auth": "API key server-side; short-lived ephemeral client secret for browser/mobile (expires_at)",
+        "sdks": "Official OpenAI SDKs; Agents SDK",
+        "source_ids": [
+          "S-WS01A-003",
+          "S-WS01A-006",
+          "S-WS01A-008",
+          "S-WS01A-009",
+          "S-WS01A-010",
+          "S-WS01A-011"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "Microsoft Foundry (Azure OpenAI)",
+        "model_identifier": "gpt-live-transcribe (2026-07-29)",
+        "endpoint": "Azure OpenAI Realtime API",
+        "api_types": [
+          "WebSocket",
+          "WebRTC"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Duration-based billing per Azure docs; rate not verified.",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": "Not extracted",
+        "data_retention": null,
+        "training_use": null,
+        "byok": "yes",
+        "auth": "Azure API key or Entra ID",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01A-018",
+          "S-WS01A-096"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "OpenAI's recommended live path",
+      "Tunable latency/accuracy trade-off",
+      "Ephemeral client secrets suit mobile/web clients"
+    ],
+    "weaknesses": [
+      "No diarization",
+      "No timestamps or confidence",
+      "No server VAD; client must commit turns",
+      "No published latency/WER"
+    ],
+    "source_ids": [
+      "S-WS01A-003",
+      "S-WS01A-005",
+      "S-WS01A-006",
+      "S-WS01A-008",
+      "S-WS01A-018",
+      "S-WS01A-096"
+    ],
+    "confidence": "medium",
+    "notes": null
+  },
+  {
+    "model_id": "openai/gpt-realtime-whisper",
+    "name": "GPT-Realtime-Whisper",
+    "developer": "OpenAI",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "gpt-realtime-whisper (default snapshot); Azure version 2026-05-06",
+    "release_date": "2026-05-07",
+    "architecture": "Not disclosed (page does not state whether it is Whisper-based); context window 16,000, max output 2,000 tokens",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "Supported for existing integrations but not recommended for new ones (transcription guide). No shutdown date listed. Azure Foundry: version 2026-05-06 GA, retirement 2027-11-09 (retirement schedule). [WS10 2026-12-13]",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "Not specified",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "unknown",
+    "timestamps": "none",
+    "streaming": "native",
+    "batch": false,
+    "long_form": "n/a (streaming only)",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "OpenAI",
+        "model_identifier": "gpt-realtime-whisper",
+        "endpoint": "v1/realtime/transcription_sessions (wss://api.openai.com/v1/realtime?intent=transcription)",
+        "api_types": [
+          "WebSocket",
+          "WebRTC"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": 1.02,
+        "price_notes": "$0.017/min x 60 = $1.02/h (duration-billed). Released 2026-05-07, so the +10% data-residency uplift applies by the published date rule: $1.122/h. [WS10 2026-12-13]",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": "Minutes of audio per minute: Build 350, Launch 1,000, Grow 1,300",
+        "regions_residency": "US and EU processing (transcription sessions). Data residency needs an eligible (sales-enabled) organisation and is fixed per project at creation; system data may be processed outside the region. [WS10 2026-12-13]",
+        "data_retention": "/v1/realtime 30-day abuse monitoring; ZDR eligible. ZDR / Modified Abuse Monitoring need prior OpenAI approval and extra requirements (not self-serve); under BYOK they depend on each user's own OpenAI organisation. [WS10 2026-12-13]",
+        "training_use": "No (API default)",
+        "byok": "yes",
+        "auth": "API key; ephemeral client secrets",
+        "sdks": "OpenAI SDKs",
+        "source_ids": [
+          "S-WS01A-007",
+          "S-WS01A-005",
+          "S-WS01A-006",
+          "S-WS01A-010",
+          "S-WS01A-012",
+          "S-WS01A-011",
+          "S-WS01A-009"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "Microsoft Foundry (Azure OpenAI)",
+        "model_identifier": "gpt-realtime-whisper (2026-05-06)",
+        "endpoint": "Azure OpenAI Realtime API",
+        "api_types": [
+          "WebSocket"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Duration-based billing; rate not verified",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "yes",
+        "auth": "Azure API key or Entra ID",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01A-018",
+          "S-WS01A-096"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "Streaming STT with tunable latency"
+    ],
+    "weaknesses": [
+      "Superseded by gpt-live-transcribe for new integrations",
+      "Sparse documentation"
+    ],
+    "source_ids": [
+      "S-WS01A-005",
+      "S-WS01A-007",
+      "S-WS01A-012",
+      "S-WS01A-018",
+      "S-WS01A-096"
+    ],
+    "confidence": "medium",
+    "notes": null
+  },
+  {
+    "model_id": "openai/gpt-4o-transcribe",
+    "name": "GPT-4o Transcribe",
+    "developer": "OpenAI",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "gpt-4o-transcribe (Azure version 2025-03-20)",
+    "release_date": "2025-03-20",
+    "architecture": "GPT-4o-based speech-to-text (Azure: 'powered by GPT-4o'); LLM-style failure modes possible",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "deprecated",
+    "deprecation_notes": "OpenAI notice 2026-08-26; shutdown 2027-02-26; replacement gpt-live-transcribe or gpt-transcribe. OpenAI changelog 2026-01-13 recommends gpt-4o-mini-transcribe over gpt-4o-transcribe. Azure lists 2025-03-20 as Preview. Azure Foundry retirement schedule (updated 2026-11-24) lists version 2025-03-20 as GA with retirement 2027-02-26, which contradicts the Foundry models page Preview label (both preserved). [WS10 2026-12-13]",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "Count not published for this model (FLEURS evaluation spans 100+ languages per launch post)",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "prompt (free text)",
+    "timestamps": "none",
+    "streaming": "native",
+    "batch": true,
+    "long_form": "25 MB per request",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": "OpenAI claims 2025-12-15 mini snapshot has ~70% fewer hallucinations than previous gpt-4o-transcribe models on an internal noisy-audio eval (Tier C).",
+    "routes": [
+      {
+        "provider": "OpenAI",
+        "model_identifier": "gpt-4o-transcribe",
+        "endpoint": "https://api.openai.com/v1/audio/transcriptions",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": 0.36,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Token-billed: $2.50 / 1M audio-input tokens, $10.00 / 1M output tokens; OpenAI's own estimate $0.006/min -> $0.36/h. Tokens-per-second rate for audio not stated on pages read, so $/h uses OpenAI's per-minute estimate.",
+        "free_tier": null,
+        "max_file_size": "25 MB",
+        "max_duration": null,
+        "formats": "flac, mp3, mp4, mpeg, mpga, m4a, ogg, wav, webm",
+        "rate_limits": null,
+        "regions_residency": "US and EU processing. Data residency needs an eligible (sales-enabled) organisation and is fixed per project at creation; system data may be processed outside the region. [WS10 2026-12-13]",
+        "data_retention": "No abuse-monitoring retention on /v1/audio/transcriptions; ZDR eligible. ZDR / Modified Abuse Monitoring need prior OpenAI approval and extra requirements (not self-serve); under BYOK they depend on each user's own OpenAI organisation. [WS10 2026-12-13]",
+        "training_use": "No (API default)",
+        "byok": "yes",
+        "auth": "API key",
+        "sdks": "OpenAI SDKs",
+        "source_ids": [
+          "S-WS01A-001",
+          "S-WS01A-004",
+          "S-WS01A-005",
+          "S-WS01A-006",
+          "S-WS01A-009",
+          "S-WS01A-010",
+          "S-WS01A-017",
+          "S-WS01A-011"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "Microsoft Foundry (Azure OpenAI)",
+        "model_identifier": "gpt-4o-transcribe (2025-03-20, Preview)",
+        "endpoint": "Azure OpenAI /audio/transcriptions",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Not verified",
+        "free_tier": null,
+        "max_file_size": "25 MB",
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "yes",
+        "auth": "Azure API key or Entra ID",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01A-018",
+          "S-WS01A-096"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "Strong multilingual accuracy claims vs Whisper v2/v3 (Tier C, chart-only)"
+    ],
+    "weaknesses": [
+      "Deprecated (shutdown 2027-02-26)",
+      "No timestamps, no diarization"
+    ],
+    "source_ids": [
+      "S-WS01A-004",
+      "S-WS01A-005",
+      "S-WS01A-006",
+      "S-WS01A-016",
+      "S-WS01A-018",
+      "S-WS01A-096"
+    ],
+    "confidence": "high",
+    "notes": "Do not build new features on this model."
+  },
+  {
+    "model_id": "openai/gpt-4o-mini-transcribe",
+    "name": "GPT-4o mini Transcribe",
+    "developer": "OpenAI",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "gpt-4o-mini-transcribe -> points to gpt-4o-mini-transcribe-2025-12-15 (since 2026-01-13); older snapshot gpt-4o-mini-transcribe-2025-03-20",
+    "release_date": "2025-03-20",
+    "architecture": "GPT-4o-mini-based speech-to-text",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "deprecated",
+    "deprecation_notes": "gpt-4o-mini-transcribe-2025-03-20: notice 2026-07-20, shutdown 2027-01-20. gpt-4o-mini-transcribe and -2025-12-15: notice 2026-08-26, shutdown 2027-02-26 (replacement gpt-live-transcribe / gpt-transcribe). Azure Foundry retirement schedule: 2025-03-20 GA, retirement 2027-01-20; 2025-12-15 GA, retirement 2027-06-15 (the Foundry models page labels both Preview; contradiction preserved). [WS10 2026-12-13]",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "Not published",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "prompt (free text)",
+    "timestamps": "none",
+    "streaming": "native",
+    "batch": true,
+    "long_form": "25 MB per request",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": "2025-12-15 snapshot: OpenAI claims ~90% fewer hallucinations vs Whisper v2 and ~70% fewer vs previous gpt-4o-transcribe models on an internal noisy-audio eval (Tier C, no absolute numbers).",
+    "routes": [
+      {
+        "provider": "OpenAI",
+        "model_identifier": "gpt-4o-mini-transcribe | gpt-4o-mini-transcribe-2025-12-15 | gpt-4o-mini-transcribe-2025-03-20",
+        "endpoint": "https://api.openai.com/v1/audio/transcriptions",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": 0.18,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "$1.25 / 1M audio-input tokens, $5.00 / 1M output; OpenAI estimate $0.003/min -> $0.18/h",
+        "free_tier": null,
+        "max_file_size": "25 MB",
+        "max_duration": null,
+        "formats": "flac, mp3, mp4, mpeg, mpga, m4a, ogg, wav, webm",
+        "rate_limits": null,
+        "regions_residency": "US and EU processing (/v1/audio/transcriptions). Data residency needs an eligible (sales-enabled) organisation and is fixed per project at creation; system data may be processed outside the region. [WS10 2026-12-13]",
+        "data_retention": "No abuse-monitoring retention; ZDR eligible. ZDR / Modified Abuse Monitoring need prior OpenAI approval and extra requirements (not self-serve); under BYOK they depend on each user's own OpenAI organisation. [WS10 2026-12-13]",
+        "training_use": "No (API default)",
+        "byok": "yes",
+        "auth": "API key",
+        "sdks": "OpenAI SDKs",
+        "source_ids": [
+          "S-WS01A-004",
+          "S-WS01A-005",
+          "S-WS01A-006",
+          "S-WS01A-009",
+          "S-WS01A-010",
+          "S-WS01A-013",
+          "S-WS01A-017",
+          "S-WS01A-011"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "Microsoft Foundry (Azure OpenAI)",
+        "model_identifier": "gpt-4o-mini-transcribe (2025-03-20 Preview; 2025-12-15 Preview)",
+        "endpoint": "Azure OpenAI /audio/transcriptions",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Not verified",
+        "free_tier": null,
+        "max_file_size": "25 MB",
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "yes",
+        "auth": "Azure API key or Entra ID",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01A-018",
+          "S-WS01A-096"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "Cheapest legacy OpenAI STT ($0.18/h)",
+      "OpenAI recommended it over gpt-4o-transcribe (2026-01-13)"
+    ],
+    "weaknesses": [
+      "Deprecated (shutdown 2027-01-20 / 2027-02-26)",
+      "No timestamps or diarization"
+    ],
+    "source_ids": [
+      "S-WS01A-004",
+      "S-WS01A-005",
+      "S-WS01A-006",
+      "S-WS01A-013",
+      "S-WS01A-018",
+      "S-WS01A-096"
+    ],
+    "confidence": "high",
+    "notes": null
+  },
+  {
+    "model_id": "openai/gpt-4o-transcribe-diarize",
+    "name": "GPT-4o Transcribe Diarize",
+    "developer": "OpenAI",
+    "category": "asr+diarization-service",
+    "openness": "proprietary",
+    "version": "gpt-4o-transcribe-diarize (Azure version 2025-10-15)",
+    "release_date": "2025-10-15",
+    "architecture": "GPT-4o-based ASR with built-in speaker diarization; context 16,000, max output 2,000 tokens",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "deprecated",
+    "deprecation_notes": "OpenAI notice 2026-08-26; OpenAI API shutdown 2027-02-26. The deprecations page names the replacement \"gpt-live-transcribe or gpt-transcribe\", and neither returns speaker labels (no diarization-capable replacement). Azure Foundry: version 2025-10-15 is GA per the retirement schedule (Preview per the Foundry models page; contradiction preserved), retiring 2027-04-15, with Microsoft-named replacements Azure Transcribe, Azure LLM Speech and MAI-Transcribe-2.5 (with diarization enabled). [WS10 2026-12-13]",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "Not published",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "none (prompt not supported)",
+    "timestamps": "segment",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "chunking_strategy required (auto or VAD config) for audio >30 s; 25 MB per request",
+    "native_diarization": "yes",
+    "diarization_notes": "Batch file transcription only; response_format diarized_json with speaker/start/end per segment; up to 4 known-speaker references (2-10 s each) via known_speaker_names[]/known_speaker_references[]; streamed deltas lack speaker labels until segment finalises; not available in Realtime sessions; max speakers not stated; no logprobs. stream=true only streams output text for an uploaded file; it is not live-audio streaming (model page: \"only available in the Transcription API\"). [WS10 2026-12-13]",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "OpenAI",
+        "model_identifier": "gpt-4o-transcribe-diarize",
+        "endpoint": "https://api.openai.com/v1/audio/transcriptions",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": 0.36,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "$2.50 / 1M audio-input tokens, $10 / 1M output; OpenAI estimate $0.006/min -> $0.36/h; no separate diarization surcharge",
+        "free_tier": null,
+        "max_file_size": "25 MB",
+        "max_duration": null,
+        "formats": "flac, mp3, mp4, mpeg, mpga, m4a, ogg, wav, webm",
+        "rate_limits": "Build 5,000 RPM / 100,000 TPM; Launch 10,000 RPM / 2M TPM; Grow 10,000 RPM / 6M TPM",
+        "regions_residency": "Not listed in data-residency model table",
+        "data_retention": "No abuse-monitoring retention on /v1/audio/transcriptions; ZDR eligible. ZDR / Modified Abuse Monitoring need prior OpenAI approval and extra requirements (not self-serve); under BYOK they depend on each user's own OpenAI organisation. [WS10 2026-12-13]",
+        "training_use": "No (API default)",
+        "byok": "yes",
+        "auth": "API key",
+        "sdks": "OpenAI SDKs",
+        "source_ids": [
+          "S-WS01A-001",
+          "S-WS01A-004",
+          "S-WS01A-006",
+          "S-WS01A-015",
+          "S-WS01A-017",
+          "S-WS01A-011",
+          "S-WS01A-009",
+          "S-WS01A-010"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "Microsoft Foundry (Azure OpenAI)",
+        "model_identifier": "gpt-4o-transcribe-diarize (2025-10-15; Preview per Foundry models page, GA per Foundry retirement schedule; retires 2027-04-15)",
+        "endpoint": "Azure OpenAI /audio/transcriptions",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Not verified",
+        "free_tier": null,
+        "max_file_size": "25 MB",
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "yes",
+        "auth": "Azure API key or Entra ID",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01A-018",
+          "S-WS01A-096"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "Only OpenAI model with native diarization",
+      "Known-speaker enrolment (up to 4)"
+    ],
+    "weaknesses": [
+      "Deprecated; the named replacements (gpt-live-transcribe / gpt-transcribe) do not diarize [WS10 2026-12-13]",
+      "No prompt/keywords",
+      "Batch only for speaker labels"
+    ],
+    "source_ids": [
+      "S-WS01A-001",
+      "S-WS01A-004",
+      "S-WS01A-015",
+      "S-WS01A-017",
+      "S-WS01A-018",
+      "S-WS01A-096"
+    ],
+    "confidence": "high",
+    "notes": "Release date from Azure version string 2025-10-15; OpenAI model page gives none. streaming changed from native to none by WS10: model page says \"This model is only available in the Transcription API\" and shows the Realtime transcription endpoint as unsupported. [WS10 2026-12-13]"
+  },
+  {
+    "model_id": "openai/whisper-large-v2",
+    "name": "Whisper large-v2 (OpenAI API whisper-1)",
+    "developer": "OpenAI",
+    "category": "dedicated-asr",
+    "openness": "open-source",
+    "version": "API alias whisper-1 ('powered by our open source Whisper V2 model' per API reference)",
+    "release_date": "2022-12",
+    "architecture": "Encoder-decoder transformer",
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/openai/whisper-large-v2",
+    "license_weights": "MIT per openai/whisper README (\"Whisper's code and model weights are released under the MIT License\"); the Hugging Face card openai/whisper-large-v2 declares apache-2.0 (contradiction preserved for WS09)",
+    "license_code": "MIT (openai/whisper README and LICENSE)",
+    "commercial_use": "yes",
+    "lifecycle": "deprecated",
+    "deprecation_notes": "OpenAI API whisper-1 and /v1/audio/translations: notice 2026-08-26, shutdown 2027-02-26. Open weights unaffected. Azure Foundry \"whisper\" 001: GA, retirement 2027-02-26 (retirement schedule). Azure Speech batch base model \"20240228 Whisper Large V2\": transcription deprecation date 2026-04-15 in the docs example, so likely retired for transcription. [WS10 2026-12-13]",
+    "deployment": [
+      "cloud-api",
+      "cloud-hosted-open-weight",
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "98 (OpenAI docs; accuracy varies by language)",
+    "language_detection": "yes",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "prompt up to 224 tokens",
+    "timestamps": "word",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "25 MB per request on OpenAI API",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": "OpenAI claims gpt-4o-mini-transcribe-2025-12-15 hallucinates ~90% less than Whisper v2 on its internal noisy eval (Tier C).",
+    "routes": [
+      {
+        "provider": "OpenAI",
+        "model_identifier": "whisper-1",
+        "endpoint": "https://api.openai.com/v1/audio/transcriptions ; /v1/audio/translations",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": 0.36,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "$0.006/min x 60 = $0.36/h",
+        "free_tier": "Free tier: 3 RPM / 200 RPD",
+        "max_file_size": "25 MB",
+        "max_duration": null,
+        "formats": "flac, mp3, mp4, mpeg, mpga, m4a, ogg, wav, webm",
+        "rate_limits": "Free 3 RPM/200 RPD; Build 2,500 RPM; Launch 7,500 RPM; Grow 10,000 RPM",
+        "regions_residency": "US and EU processing. Data residency needs an eligible (sales-enabled) organisation and is fixed per project at creation; system data may be processed outside the region. [WS10 2026-12-13]",
+        "data_retention": "No abuse-monitoring retention; ZDR eligible. ZDR / Modified Abuse Monitoring need prior OpenAI approval and extra requirements (not self-serve); under BYOK they depend on each user's own OpenAI organisation. [WS10 2026-12-13]",
+        "training_use": "No (API default)",
+        "byok": "yes",
+        "auth": "API key",
+        "sdks": "OpenAI SDKs",
+        "source_ids": [
+          "S-WS01A-001",
+          "S-WS01A-004",
+          "S-WS01A-006",
+          "S-WS01A-009",
+          "S-WS01A-010",
+          "S-WS01A-014",
+          "S-WS01A-017",
+          "S-WS01A-011"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "Microsoft Foundry (Azure OpenAI)",
+        "model_identifier": "whisper",
+        "endpoint": "Azure OpenAI /audio/transcriptions and /audio/translations",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Not verified",
+        "free_tier": null,
+        "max_file_size": "25 MB",
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "yes",
+        "auth": "Azure API key or Entra ID",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01A-018",
+          "S-WS01A-096"
+        ],
+        "verified_on": "2026-12-12"
+      },
+      {
+        "provider": "Microsoft Azure AI Speech (batch transcription)",
+        "model_identifier": "base model displayName '20240228 Whisper Large V2' (model URI from Models - List Base Models) - likely retired for transcription since 2026-04-15",
+        "endpoint": "https://{resource}.cognitiveservices.azure.com/speechtotext/transcriptions:submit?api-version=2024-11-15",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "LIKELY RETIRED for transcription since 2026-04-15 (docs example deprecationDates.transcriptionDateTime 2026-04-15); excluded from availability counts until a current Models - List Base Models response confirms it. [WS10 2026-12-13] | Batch rate presumably applies; not verified for Whisper | Lifecycle: Docs example shows deprecationDates.transcriptionDateTime 2026-04-15 for this base model; current availability Not Independently Verified",
+        "free_tier": null,
+        "max_file_size": "1 GB (batch)",
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": "Shared 600 RPM",
+        "regions_residency": "Subset of batch regions",
+        "data_retention": "Customer storage / timeToLive",
+        "training_use": null,
+        "byok": "yes",
+        "auth": "Resource key or Entra ID",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01A-026"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "Word + segment timestamps, SRT/VTT",
+      "98 languages",
+      "Open weights allow later local fallback"
+    ],
+    "weaknesses": [
+      "OpenAI API route deprecated (2027-02-26)",
+      "No streaming",
+      "Known hallucination on silence/noise"
+    ],
+    "source_ids": [
+      "S-WS01A-001",
+      "S-WS01A-004",
+      "S-WS01A-014",
+      "S-WS01A-017",
+      "S-WS01A-018",
+      "S-WS01A-114",
+      "S-WS01A-115",
+      "S-WS01A-096"
+    ],
+    "confidence": "high",
+    "notes": "Record covers the OpenAI-hosted route; local/open-weight attributes belong to WS02 (merge on model_id). Other hosts (e.g. Deepgram Whisper Cloud) are added as routes when verified. openness changed from open-weight to open-source by WS10: code and weights are published under OSI licences (MIT per README; Apache-2.0 per HF card), so commercial use and redistribution are allowed either way. [WS10 2026-12-13]"
+  },
+  {
+    "model_id": "microsoft/azure-transcribe",
+    "name": "Azure Speech standard speech-to-text ('Azure Transcribe' base models)",
+    "developer": "Microsoft",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "Service-managed base models per locale (dated base-model ids via Models - List Base Models); REST api-version 2025-10-15 (fast) / 2024-11-15 (batch)",
+    "release_date": null,
+    "architecture": "Not disclosed",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "Base models carry per-model adaptation/transcription deprecation dates (Models API). Speech SDK 1.47 (2025-11) removed intent and speaker recognition; 1.51 (2026-07) removed ConversationTranslator.",
+    "deployment": [
+      "cloud-api",
+      "local-server"
+    ],
+    "languages": "100+ locales (fetch-tool tally of partial language table: >=148 real-time/batch locales, >=176 fast-transcription locales; exact count Not Independently Verified). Multilingual (no-locale) fast mode covers 15 locales.",
+    "language_detection": "yes",
+    "code_switching": "documented",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "Phrase list (phraseList.phrases, biasing weight 0.0-2.0, api-version 2025-10-15); Custom Speech models (paid training/hosting)",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": true,
+    "long_form": "Fast: <500 MB and <5 h per file (sync; quotas page); the REST reference (2025-10-15) still says <2 h / <250 MB (conflict C7); no diarization-specific cap is documented for fast. Batch: 1 GB per file; 240 min per file when diarization is enabled; up to 1,000 files per request; timeToLiveHours 6 h-31 d. Real-time diarization: 240 min per session. [WS10 2026-12-13]",
+    "native_diarization": "yes",
+    "diarization_notes": "Real-time diarization via ConversationTranscriber (Guest-1..n; intermediate results with speaker IDs opt-in; 240 min per session). Fast transcription maxSpeakers 2-35 (mono only). Batch: maxCount < 36, mono only, 240 min per file. Real-time diarization is a paid enhanced add-on; batch includes diarization at no extra cost.",
+    "max_speakers": 35,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Microsoft Azure AI Speech (Foundry Tools)",
+        "model_identifier": "default base model per locale (no model param) / base-model URI for batch",
+        "endpoint": "Real-time: Speech SDK (WebSocket) to {region} endpoint; Fast: https://{resource}.cognitiveservices.azure.com/speechtotext/transcriptions:transcribe?api-version=2025-10-15 ; Batch: .../speechtotext/transcriptions:submit?api-version=2024-11-15",
+        "api_types": [
+          "REST",
+          "WebSocket",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": 0.18,
+        "price_stream_usd_per_hour": 1.0,
+        "price_notes": "Azure Retail Prices API (eastus, pay-as-you-go): real-time S1 Speech To Text $1.00/h; batch $0.18/h; fast transcription $0.36/h (a 'Fast Transcription Promo' meter at $0.10/h effective 2026-09-01 also exists; scope unclear); custom real-time $1.20/h, custom batch $0.225/h, custom fast $0.45/h; legacy Conversation Transcription meter $1.20/h. Real-time diarization and continuous LID are per-hour enhanced add-ons: Retail Prices API meter \"S1 Speech to Text Enhanced Feature Audio\" $0.30/h per feature (eastus pay-as-you-go, effective 2022-10-01; meter-to-feature mapping inferred from the meter name and the pricing-page row \"Enhanced add-on features ... Real-time: $- per hour per feature\"); commitment-tier add-on overages $0.24 (2K), $0.195 (10K), $0.15 (50K), $0.12 (100K) per hour. Real-time with diarization is therefore about $1.30/h, and with diarization plus continuous LID about $1.60/h. Both add-ons are included at no extra cost in batch. [WS10 2026-12-13] Commitment tiers 2K/10K/50K h (e.g. 2K-tier overage $0.80/h). Billed per second.",
+        "free_tier": "F0: 5 audio hours/month real-time (shared standard+custom); batch not available on F0; F0 concurrency 1",
+        "max_file_size": "Fast 500 MB; batch 1 GB",
+        "max_duration": "Fast <5 h (REST reference: <2 h); batch 240 min per file with diarization; real-time diarization 240 min per session [WS10 2026-12-13]",
+        "formats": "WAV, MP3, OPUS/OGG, FLAC, WMA, AAC, ALAW/MULAW in WAV, AMR, WebM, SPEEX",
+        "rate_limits": "Real-time: 100 concurrent requests per resource (S0 default, adjustable); fast+batch share 600 requests/min",
+        "regions_residency": "Regional Azure resources; fast transcription processing stays in resource region or data zone; disconnected/connected containers available",
+        "data_retention": "Real-time and fast: 'no data trace' (not stored). Batch: customer storage or Microsoft storage with timeToLive deletion",
+        "training_use": "Not stated on the Speech data-privacy page (Microsoft DPA not checked in this pass)",
+        "byok": "yes",
+        "auth": "Resource key (Ocp-Apim-Subscription-Key) + region/endpoint, or Microsoft Entra ID bearer token",
+        "sdks": "Speech SDK (C#, C++, Java, JS, Python, Objective-C/Swift, Go); azure-ai-transcription (Python), Azure.AI.Speech.Transcription (.NET)",
+        "source_ids": [
+          "S-WS01A-020",
+          "S-WS01A-021",
+          "S-WS01A-022",
+          "S-WS01A-023",
+          "S-WS01A-024",
+          "S-WS01A-025",
+          "S-WS01A-026",
+          "S-WS01A-027",
+          "S-WS01A-028",
+          "S-WS01A-030",
+          "S-WS01A-097"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "Joint-lowest hyperscaler batch list price ($0.18/h, tied with Google STT V2 dynamic batch), with diarization included in batch [WS10 2026-12-13]",
+      "Native real-time diarization",
+      "Large locale coverage, custom models, containers for on-prem",
+      "No-data-trace real-time/fast"
+    ],
+    "weaknesses": [
+      "Real-time $1.00/h plus $0.30/h per enhanced add-on (about $1.30/h with diarization) [WS10 2026-12-13]",
+      "Diarization mono-only; 240-min cap (per batch file and per real-time session) [WS10 2026-12-13]",
+      "Language ID picks one main locale per file in fast mode"
+    ],
+    "source_ids": [
+      "S-WS01A-020",
+      "S-WS01A-021",
+      "S-WS01A-023",
+      "S-WS01A-024",
+      "S-WS01A-025",
+      "S-WS01A-026",
+      "S-WS01A-030",
+      "S-WS01A-097"
+    ],
+    "confidence": "medium",
+    "notes": "'Azure Transcribe' is the docs' name for the default fast-transcription model; model_id is a programme slug because no per-model API id exists."
+  },
+  {
+    "model_id": "microsoft/azure-llm-speech",
+    "name": "Azure LLM Speech",
+    "developer": "Microsoft",
+    "category": "audio-llm",
+    "openness": "proprietary",
+    "version": "Azure LLM Speech 11-2026 (service-managed; not a selectable id)",
+    "release_date": "2025-11",
+    "architecture": "LLM-powered multimodal model (GPU-accelerated) per docs",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "Public preview November 2025; general availability in the May 2026 Speech release (enhanced mode on fast transcription); later model releases 07-2026, 09-2026 and 11-2026 (Speech release notes). Model versions roll out automatically (no pinning). [WS10 2026-12-13]",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "More than 100 languages (docs)",
+    "language_detection": "yes",
+    "code_switching": "claimed",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "Phrase list; enhancedMode.prompt (max 20,000 characters, officially supported for output formatting only)",
+    "timestamps": "word",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "<500 MB and <5 h per file; 600 RPM (not adjustable)",
+    "native_diarization": "yes",
+    "diarization_notes": "Diarization supported for transcribe task via fast transcription API; not for translate task.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Microsoft Azure AI Speech (Foundry Tools)",
+        "model_identifier": "enhancedMode.enabled=true (task=transcribe|translate)",
+        "endpoint": "https://{resource}.cognitiveservices.azure.com/speechtotext/transcriptions:transcribe?api-version=2025-10-15",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": 0.36,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Shares price and SKU with fast transcription (pricing page); fast transcription meter $0.36/h eastus (Retail Prices API).",
+        "free_tier": null,
+        "max_file_size": "<500 MB",
+        "max_duration": "<5 h",
+        "formats": "WAV, MP3, OPUS/OGG, FLAC, WMA, AAC, ALAW/MULAW, AMR, WebM, SPEEX",
+        "rate_limits": "600 RPM",
+        "regions_residency": "Subset of Speech regions (LLM speech region tab); processing in region/data zone",
+        "data_retention": "No data trace (fast transcription policy)",
+        "training_use": "Not stated on page",
+        "byok": "yes",
+        "auth": "Resource key or Entra ID",
+        "sdks": "azure-ai-transcription, Azure.AI.Speech.Transcription",
+        "source_ids": [
+          "S-WS01A-022",
+          "S-WS01A-023",
+          "S-WS01A-024",
+          "S-WS01A-027",
+          "S-WS01A-029"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "100+ languages with auto-detection",
+      "Diarization + word timestamps on an LLM-based model",
+      "Translation task"
+    ],
+    "weaknesses": [
+      "Batch only",
+      "Silent auto-updates of the model",
+      "Prompting limited to formatting"
+    ],
+    "source_ids": [
+      "S-WS01A-022",
+      "S-WS01A-024",
+      "S-WS01A-029",
+      "S-WS01A-028"
+    ],
+    "confidence": "medium",
+    "notes": "Contradiction: feature table says custom prompting unsupported, while LLM Speech section documents a prompt field (20,000 chars). See report section 4. release_date is the public-preview month; GA since 2026-05 (lifecycle changed from unknown). [WS10 2026-12-13]"
+  },
+  {
+    "model_id": "microsoft/mai-transcribe-2",
+    "name": "MAI-Transcribe-2",
+    "developer": "Microsoft (Microsoft AI)",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "MAI-Transcribe-2",
+    "release_date": "2026-09",
+    "architecture": "Not disclosed",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "unknown",
+    "deprecation_notes": "Speech release notes, September 2026 release: \"MAI-transcribe-2 release\" (60 languages; adds diarization, word timestamps, keyword biasing). Lineage (Foundry retirement schedule): MAI-Transcribe-1 (public preview March 2026; version 2026-01-23, Preview) retired 2026-09-15 with replacement MAI-Transcribe-1.5; MAI-Transcribe-2-Streaming (2026-08-06, Preview) retired 2026-12-04. The fast-transcription doc says to check availability and preview status before production use; GA status not stated. [WS10 2026-12-13]",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "60 languages (multilingual by default; one forced locale optional)",
+    "language_detection": "yes",
+    "code_switching": "documented",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "phraseList.phrases up to 200 keywords",
+    "timestamps": "word",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "Fast transcription limits: <500 MB and <5 h per file (quotas page); the REST reference (2025-10-15) says <2 h / <250 MB (conflict C7). No diarization-specific length cap is documented (the earlier note citing a shorter diarization limit in the REST reference was not confirmed). [WS10 2026-12-13]",
+    "native_diarization": "yes",
+    "diarization_notes": "diarization.enabled returns speaker-labelled segments; no stereo/channel processing; max speakers not stated.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Microsoft Azure AI Speech (Foundry Tools)",
+        "model_identifier": "enhancedMode.model = \"MAI-Transcribe-2\"",
+        "endpoint": "https://{resource}.cognitiveservices.azure.com/speechtotext/transcriptions:transcribe?api-version=2025-10-15 ; also Voice Live input_audio_transcription",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": 0.54,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Retail Prices API meter \"MAI-Transcribe-2 AzSp Audio\" $0.54/h eastus (effective 2026-10-01) is the only MAI-Transcribe-2 meter found. The pricing page attaches footnote 10, \"Limited-time promotional offer till 12/31/2026\", to the \"MAI Transcribe-2\" row itself, so $0.54/h may be the promotional rate; the post-promotion price is unknown - re-check after 2027-01-01. (MAI Models meter query re-tried 2026-12-13 returned HTTP 429, so not re-read.) [WS10 2026-12-13]",
+        "free_tier": null,
+        "max_file_size": "<500 MB",
+        "max_duration": "<5 h",
+        "formats": "WAV, MP3, FLAC, Ogg-Opus",
+        "rate_limits": "Shared default of 600 requests/min per S0 resource across MAI-Transcribe-2, MAI-Transcribe-2.5, fast and batch (quotas page, updated 2026-12-11). Conflicting sources on the 100 audio-hours/day cap: the MAI-Transcribe page (updated 2026-12-03) lists 600 RPM / 100 h/day as defaults \"for MAI-Transcribe\" generally, while the quotas page says only MAI-Transcribe-2.5 usage counts toward the 100 h/day limit. [WS10 2026-12-13]",
+        "regions_residency": "centralindia, centralus, eastus, northeurope, southeastasia, swedencentral, westeurope, westus, westus2",
+        "data_retention": "No data trace (fast transcription policy covers MAI-Transcribe)",
+        "training_use": "Not stated on page",
+        "byok": "yes",
+        "auth": "Resource key or Entra ID",
+        "sdks": "REST (full parameter set REST-only per docs); SDK quickstarts",
+        "source_ids": [
+          "S-WS01A-020",
+          "S-WS01A-021",
+          "S-WS01A-023",
+          "S-WS01A-024",
+          "S-WS01A-025",
+          "S-WS01A-028",
+          "S-WS01A-022"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "Native diarization + word timestamps + code-switching (Hinglish/Spanglish) claims",
+      "Verbatim vs clean styles",
+      "EU and India regions"
+    ],
+    "weaknesses": [
+      "Batch/sync only",
+      "Preview status unclear",
+      "No published accuracy numbers found"
+    ],
+    "source_ids": [
+      "S-WS01A-020",
+      "S-WS01A-021",
+      "S-WS01A-023",
+      "S-WS01A-028",
+      "S-WS01A-096",
+      "S-WS01A-097"
+    ],
+    "confidence": "medium",
+    "notes": null
+  },
+  {
+    "model_id": "microsoft/mai-transcribe-2.5",
+    "name": "MAI-Transcribe-2.5",
+    "developer": "Microsoft (Microsoft AI)",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "MAI-Transcribe-2.5",
+    "release_date": null,
+    "architecture": "Not disclosed",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "unknown",
+    "deprecation_notes": "No release date or lifecycle status found on the MAI-Transcribe page (updated 2026-12-03) or in the Speech release notes. Microsoft names it as a replacement for the Azure gpt-4o-transcribe-diarize deployment (with diarization enabled). [WS10 2026-12-13]",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "65 languages (adds cy, hr, jv, my, sr vs MAI-Transcribe-2)",
+    "language_detection": "yes",
+    "code_switching": "documented",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "phraseList.phrases up to 10,000 words",
+    "timestamps": "word",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "Fast transcription limits; extra default caps 600 RPM and 100 audio hours/day per resource",
+    "native_diarization": "yes",
+    "diarization_notes": "Same diarization option as MAI-Transcribe-2; max speakers not stated.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Microsoft Azure AI Speech (Foundry Tools)",
+        "model_identifier": "enhancedMode.model = \"MAI-Transcribe-2.5\"",
+        "endpoint": "https://{resource}.cognitiveservices.azure.com/speechtotext/transcriptions:transcribe?api-version=2025-10-15",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "No retail meter found for 2.5. The pricing page lists \"MAI Transcribe-1.5\" and \"MAI Transcribe-2\" rows with redacted prices and no 2.5 row; MAI-Transcribe-1.5 is a real model (named replacement for retired MAI-Transcribe-1 in the Foundry retirement schedule), so that row is not a typo. Not Independently Verified. [WS10 2026-12-13]",
+        "free_tier": null,
+        "max_file_size": "<500 MB",
+        "max_duration": "<5 h",
+        "formats": "WAV, MP3, FLAC, Ogg-Opus",
+        "rate_limits": "Additional defaults counted for MAI-Transcribe-2.5 usage only: 600 RPM and 100 audio hours/day per Speech resource (quotas page, updated 2026-12-11), on top of the shared 600 RPM quota. The MAI-Transcribe page words these as defaults \"for MAI-Transcribe\" generally (conflicting sources). [WS10 2026-12-13]",
+        "regions_residency": "Same 9 regions as MAI-Transcribe-2",
+        "data_retention": "No data trace",
+        "training_use": "Not stated on page",
+        "byok": "yes",
+        "auth": "Resource key or Entra ID",
+        "sdks": "REST",
+        "source_ids": [
+          "S-WS01A-021",
+          "S-WS01A-022",
+          "S-WS01A-025"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "Largest keyword list in segment (10,000 words)",
+      "65 languages with code-switching"
+    ],
+    "weaknesses": [
+      "Daily audio-hour cap (100 h default)",
+      "Price unverified"
+    ],
+    "source_ids": [
+      "S-WS01A-021",
+      "S-WS01A-022",
+      "S-WS01A-025",
+      "S-WS01A-096"
+    ],
+    "confidence": "medium",
+    "notes": "Release timing unverified, so it is no longer counted among \"released in the last two months\". [WS10 2026-12-13]"
+  },
+  {
+    "model_id": "assemblyai/assemblyai-stt-3-7",
+    "name": "AssemblyAI-STT-3.7 (pre-recorded)",
+    "developer": "AssemblyAI",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "assemblyai-stt-3-7",
+    "release_date": "2026-11-17",
+    "architecture": "Not disclosed",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "Recommended default for recorded audio; deprecated Universal-3.5 Pro routes to it after retirement. Named replacement for deprecated best, slam-1 (with Medical Mode) and pre-recorded universal-3-5-pro / universal-3-pro (models.md Legacy Identifiers). [WS10 2026-12-13]",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "32 languages with automatic language detection",
+    "language_detection": "yes",
+    "code_switching": "documented",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "keyterms_prompt up to 1,000 terms (<=6 words each), +$0.05/h; prompt (cannot be combined with keyterms_prompt in pre-recorded)",
+    "timestamps": "word",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "/v2/transcript up to 5 GB and 10 h; /v2/upload local file up to 2.2 GB",
+    "native_diarization": "yes",
+    "diarization_notes": "New diarization model for all pre-recorded traffic (2026-11-03). Speaker cap: unlimited for 0-2 min, 10 speakers for 2-10 min, 30 speakers for 10+ min. +$0.02/h standard.",
+    "max_speakers": 30,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "AssemblyAI",
+        "model_identifier": "speech_models: [\"assemblyai-stt-3-7\"]",
+        "endpoint": "https://api.assemblyai.com/v2/transcript",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": 0.21,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "$0.21/h base; diarization +$0.02/h; keyterms +$0.05/h; multichannel billed per channel; Medical Mode +$0.15/h",
+        "free_tier": "$50 signup credit (no card)",
+        "max_file_size": "5 GB (URL) / 2.2 GB (upload)",
+        "max_duration": "10 h",
+        "formats": "Not verified this pass",
+        "rate_limits": "Not verified this pass",
+        "regions_residency": "US default; EU servers available (base URL not verified this pass)",
+        "data_retention": "Uploads deleted within 24-48 h; transcripts kept 30 days by default; TTL as low as 1 h or delete via API; no zero-retention option for pre-recorded",
+        "training_use": "Model Improvement Program: implied opt-out model; paid accounts can opt out self-serve; free users cannot opt out; BAA or EU servers = never used for training",
+        "byok": "yes",
+        "auth": "API key (Authorization header)",
+        "sdks": "Official SDKs (Python, JS/TS, others)",
+        "source_ids": [
+          "S-WS01A-031",
+          "S-WS01A-032",
+          "S-WS01A-033",
+          "S-WS01A-034",
+          "S-WS01A-036",
+          "S-WS01A-037",
+          "S-WS01A-038"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "Native diarization (30 speakers) at +$0.02/h",
+      "1,000 keyterms",
+      "Vendor-reported meeting cpWER/DER gains on internal sets (the gain comes from a new diarizer that serves all AssemblyAI pre-recorded models since 2026-11-03; on public corpora DER 12.1% ties Universal-3.5 Pro at 12.2%) [WS10 2026-12-13]"
+    ],
+    "weaknesses": [
+      "32 languages only (vs 99 for Universal-2)",
+      "Free tier data used for training",
+      "Released 2026-11-17; little independent evidence yet"
+    ],
+    "source_ids": [
+      "S-WS01A-031",
+      "S-WS01A-032",
+      "S-WS01A-033",
+      "S-WS01A-034",
+      "S-WS01A-035"
+    ],
+    "confidence": "medium",
+    "notes": null
+  },
+  {
+    "model_id": "assemblyai/assemblyai-stt-3-7-realtime",
+    "name": "AssemblyAI-STT-3.7-Realtime (and -Realtime-Agent variant)",
+    "developer": "AssemblyAI",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "assemblyai-stt-3-7-realtime ; assemblyai-stt-3-7-realtime-agent",
+    "release_date": "2026-11-17",
+    "architecture": "Not disclosed",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "Replaces universal-streaming-english / universal-streaming-multilingual (deprecated 2026-11-17, retiring 2027-02-01) and supersedes Universal-3.6 Pro Realtime (previous generation, still available). Streaming use of universal-3-5-pro retires 2027-02-01 with replacement assemblyai-stt-3-7-realtime-agent. Old wss://api.assemblyai.com/v2/realtime/ws endpoint inactive. [WS10 2026-12-13]",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "32 languages in one stream with automatic detection",
+    "language_detection": "yes",
+    "code_switching": "documented",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "keyterms up to 100 terms (included in price; Agent: 50 chars each) + prompt up to 400 characters",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": false,
+    "long_form": "Session-hour billing on connection time; max session length not verified",
+    "native_diarization": "yes",
+    "diarization_notes": "Streaming speaker labels inline with speaker_labels: true; labels final at turn end (2026-11-13 change removed SpeakerRevision messages). +$0.12/h.",
+    "max_speakers": null,
+    "hallucination_notes": "Non-speech response rate (vendor benchmark): Realtime 0.24%, Agent 0.34%.",
+    "routes": [
+      {
+        "provider": "AssemblyAI",
+        "model_identifier": "speech_model: \"assemblyai-stt-3-7-realtime\" | \"assemblyai-stt-3-7-realtime-agent\"",
+        "endpoint": "wss://streaming.assemblyai.com/v3/ws",
+        "api_types": [
+          "WebSocket",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": 0.3,
+        "price_notes": "Realtime $0.30 per session hour (connection time); Realtime-Agent $0.45/h; streaming diarization +$0.12/h; keyterms included; Voice Focus (Agent only) +$0.10/h",
+        "free_tier": "$50 signup credit; free tier 5 new streams/min",
+        "max_file_size": null,
+        "max_duration": "Not verified",
+        "formats": "Not verified this pass",
+        "rate_limits": "New streams/min: free 5, pay-as-you-go 100 (auto-scaling); enterprise higher",
+        "regions_residency": "US; EU servers available (endpoint not verified)",
+        "data_retention": "Streaming: neither audio nor transcripts stored after opting out of model training",
+        "training_use": "Opt-out model (paid accounts); free users cannot opt out",
+        "byok": "yes",
+        "auth": "API key server-side; temporary tokens for client-side streaming (token endpoint details not verified)",
+        "sdks": "Official SDKs",
+        "source_ids": [
+          "S-WS01A-031",
+          "S-WS01A-032",
+          "S-WS01A-033",
+          "S-WS01A-034",
+          "S-WS01A-035",
+          "S-WS01A-036",
+          "S-WS01A-039"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "Native streaming diarization",
+      "32-language code-switching in one stream",
+      "Low price for live ($0.30/h)",
+      "Vendor meeting cpWER 24.25% / DER 11.67%",
+      "Pipecat primary README (Nov-2026 snapshot): Agent pooled semantic WER 0.60%, TTFS median 289 ms (Tier B; within the ~0.25 pp CI of several rivals) [WS10 2026-12-13]"
+    ],
+    "weaknesses": [
+      "Very new (2026-11-17)",
+      "All figures vendor-run (Tier C); in the voice-agent tables AssemblyAI passes per-call keyterms taken from the reference transcript while competitors run at defaults [WS10 2026-12-13]"
+    ],
+    "source_ids": [
+      "S-WS01A-031",
+      "S-WS01A-032",
+      "S-WS01A-033",
+      "S-WS01A-035",
+      "S-WS01A-098"
+    ],
+    "confidence": "medium",
+    "notes": "Agent variant is a latency-tuned variant of the same release; kept in one record to avoid double counting."
+  },
+  {
+    "model_id": "assemblyai/universal-2",
+    "name": "Universal-2",
+    "developer": "AssemblyAI",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "universal-2",
+    "release_date": null,
+    "architecture": "Not disclosed",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "Current; named replacement for the deprecated \"nano\" tier (models.md Legacy Identifiers, 2026-11-25). [WS10 2026-12-13]",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "99 languages",
+    "language_detection": "yes",
+    "code_switching": "claimed",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "keyterms up to 200 terms (+$0.05/h)",
+    "timestamps": "word",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "5 GB / 10 h",
+    "native_diarization": "yes",
+    "diarization_notes": "Standard (+$0.02/h) and experimental (+$0.065/h) diarization",
+    "max_speakers": 30,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "AssemblyAI",
+        "model_identifier": "universal-2",
+        "endpoint": "https://api.assemblyai.com/v2/transcript",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": 0.15,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "$0.15/h; diarization +$0.02/h (standard) or +$0.065/h (experimental)",
+        "free_tier": "$50 signup credit",
+        "max_file_size": "5 GB",
+        "max_duration": "10 h",
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": "US; EU servers available",
+        "data_retention": "As AssemblyAI pre-recorded (30-day default transcript retention, TTL)",
+        "training_use": "Opt-out (paid only)",
+        "byok": "yes",
+        "auth": "API key",
+        "sdks": "Official SDKs",
+        "source_ids": [
+          "S-WS01A-031",
+          "S-WS01A-032",
+          "S-WS01A-036",
+          "S-WS01A-037",
+          "S-WS01A-038"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "99 languages",
+      "Cheapest AssemblyAI batch option"
+    ],
+    "weaknesses": [
+      "Previous generation"
+    ],
+    "source_ids": [
+      "S-WS01A-031",
+      "S-WS01A-032"
+    ],
+    "confidence": "medium",
+    "notes": "Speaker cap per duration taken from models.md (stated for pre-recorded generally)."
+  },
+  {
+    "model_id": "assemblyai/universal-3-5-pro",
+    "name": "Universal-3.5 Pro",
+    "developer": "AssemblyAI",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "universal-3-5-pro",
+    "release_date": null,
+    "architecture": "Not disclosed",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "deprecated",
+    "deprecation_notes": "Pre-recorded ids universal-3-5-pro / universal-3-pro: deprecated 2026-11-17, retirement date TBA, replaced by assemblyai-stt-3-7 (traffic routes to it after retirement). Id collision: the same id on streaming (Universal-3.5 Pro Realtime) was deprecated 2026-11-17 and retires 2027-02-01, replaced by assemblyai-stt-3-7-realtime-agent (models.md Legacy Identifiers, updated 2026-11-25). [WS10 2026-12-13]",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "18 languages",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "unknown",
+    "timestamps": "word",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "5 GB / 10 h",
+    "native_diarization": "yes",
+    "diarization_notes": "Experimental diarization add-on +$0.065/h",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "AssemblyAI",
+        "model_identifier": "universal-3-5-pro",
+        "endpoint": "https://api.assemblyai.com/v2/transcript",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": 0.21,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "$0.21/h",
+        "free_tier": null,
+        "max_file_size": "5 GB",
+        "max_duration": "10 h",
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": "Opt-out (paid only)",
+        "byok": "yes",
+        "auth": "API key",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01A-031",
+          "S-WS01A-032",
+          "S-WS01A-033"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [],
+    "weaknesses": [
+      "Deprecated"
+    ],
+    "source_ids": [
+      "S-WS01A-031",
+      "S-WS01A-032"
+    ],
+    "confidence": "medium",
+    "notes": "This record covers the pre-recorded model; the streaming use of the same id is described in deprecation_notes. [WS10 2026-12-13]"
+  },
+  {
+    "model_id": "assemblyai/universal-3-6-pro",
+    "name": "Universal-3.6 Pro Realtime",
+    "developer": "AssemblyAI",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "universal-3-6-pro",
+    "release_date": null,
+    "architecture": "Not disclosed",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "Previous generation; 'remains fully supported' (not deprecated). Legacy ids u3-rt-pro / u3-pro are retired and route to universal-3-6-pro. [WS10 2026-12-13]",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "32 languages with native code switching",
+    "language_detection": "yes",
+    "code_switching": "documented",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "keyterms up to 100 + native prompting",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": false,
+    "long_form": null,
+    "native_diarization": "unknown",
+    "diarization_notes": "AssemblyAI's own benchmarks report streaming DER for Universal-3.6 Pro Realtime (16.68%, Table 19) and models.md compares its \"live\" and \"revised\" speaker labels, which implies streaming diarization. Flag left unknown pending a feature-doc check. [WS10 2026-12-13]",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "AssemblyAI",
+        "model_identifier": "universal-3-6-pro",
+        "endpoint": "wss://streaming.assemblyai.com/v3/ws",
+        "api_types": [
+          "WebSocket"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": 0.45,
+        "price_notes": "$0.45 per session hour",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": "Opt-out (paid only)",
+        "byok": "yes",
+        "auth": "API key / temporary token",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01A-031",
+          "S-WS01A-032"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [],
+    "weaknesses": [
+      "Superseded by STT-3.7-Realtime at lower price"
+    ],
+    "source_ids": [
+      "S-WS01A-031",
+      "S-WS01A-032"
+    ],
+    "confidence": "medium",
+    "notes": null
+  },
+  {
+    "model_id": "google/gemini-transcribe-1",
+    "name": "Gemini Transcribe 1",
+    "developer": "Google",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "gemini-transcribe-1",
+    "release_date": "2026-12-10",
+    "architecture": "Gemini-based (token-billed; input limit 1,048,576 tokens, output 262,144)",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "Labelled Stable/New; recommended over gemini-3.5-transcribe.",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "Up to 93 languages",
+    "language_detection": "yes",
+    "code_switching": "documented",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "Custom vocabulary up to 1,000 terms",
+    "timestamps": "word",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "Up to 8 h per request (transcription + word timestamps); 15 min per request with diarization; verbatim mode required for timestamps/diarization",
+    "native_diarization": "yes",
+    "diarization_notes": "Speaker labels in word annotations; up to 8 speakers; recordings up to 15 min only. Page does not label it 'native' explicitly but it is a model feature, not prompt-based.",
+    "max_speakers": 8,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Google Gemini API (AI Studio)",
+        "model_identifier": "gemini-transcribe-1",
+        "endpoint": "https://generativelanguage.googleapis.com (Gemini API)",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": 0.19,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Paid tier: audio input $1.25/1M tokens (Google states $0.0019/min) + text output $7.50/1M ($0.0013/min); Google's blended estimate $0.0032/min x 60 = $0.19/h. Model-page footnote: the estimates assume 25 audio tokens/s for input and 175 text tokens/min for output (blended ~$0.0032/min = $0.19/h). The audio docs give 32 tokens/s, and billing is on actual tokens, so real cost is about $0.19/h (Google estimate) to $0.22/h (at 32 tokens/s: 1,920 x $1.25/1M + 175 x $7.50/1M = $0.0037/min) and varies with speech density. Treat $0.19/h as a vendor estimate. [WS10 2026-12-13] No Batch/Flex/Priority.",
+        "free_tier": "Free (unpaid) tier: free of charge; unpaid-service data may be read by human reviewers and used to improve Google products. Gemini API Additional Terms (effective 2026-03-23): only Paid Services may be used when making API Clients available to users in the EEA, Switzerland or the UK. [WS10 2026-12-13]",
+        "max_file_size": "Inline requests <20 MB; larger via Files API (limit not stated)",
+        "max_duration": "8 h (15 min with diarization)",
+        "formats": "WAV, MP3, AIFF, AAC, OGG, FLAC, MPEG, M4A, L16, Opus, ALAW, MULAW, WebM (Gemini audio docs)",
+        "rate_limits": "Separate rate-limit page (not read)",
+        "regions_residency": "Not stated",
+        "data_retention": "Paid Services: prompts and responses logged for a limited, unstated period for abuse monitoring only (Additional Terms). [WS10 2026-12-13]",
+        "training_use": "Unpaid tier: used to improve products (human review possible). Paid: not used for training per pricing table; Paid Services prompts and responses are logged for a limited, unstated period solely to detect Prohibited Use Policy violations (Additional Terms). For EEA/CH/UK developers the paid-service data terms apply to all Services including unpaid quota. Summary of terms, not legal advice (WS09). [WS10 2026-12-13]",
+        "byok": "yes",
+        "auth": "Gemini API key",
+        "sdks": "Google Gen AI SDKs",
+        "source_ids": [
+          "S-WS01A-040",
+          "S-WS01A-041",
+          "S-WS01A-042",
+          "S-WS01A-043",
+          "S-WS01A-103",
+          "S-WS01A-104"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "Low-cost diarizing file model (~$0.19/h Google estimate; diarization limited to <=15 min and <=8 speakers per request) [WS10 2026-12-13]",
+      "93 languages + code-switching",
+      "8 h files",
+      "Free tier for prototyping (unpaid quota cannot serve EEA/CH/UK users) [WS10 2026-12-13]"
+    ],
+    "weaknesses": [
+      "Diarization only <=15 min and <=8 speakers (unsuitable for long meetings without chunking)",
+      "Free tier trains on data",
+      "Brand new; no accuracy figures",
+      "Gemini API Additional Terms: users must be 18+, API Clients must not be directed to or likely accessed by under-18s, and use is for professional or business purposes, not consumer use [WS10 2026-12-13]"
+    ],
+    "source_ids": [
+      "S-WS01A-040",
+      "S-WS01A-041",
+      "S-WS01A-042",
+      "S-WS01A-103",
+      "S-WS01A-104"
+    ],
+    "confidence": "medium",
+    "notes": "Release date 2026-12-10 from the Gemini API deprecations page (release-date column; no shutdown date). [WS10 2026-12-13]"
+  },
+  {
+    "model_id": "google/gemini-transcribe-live-1",
+    "name": "Gemini Transcribe Live 1",
+    "developer": "Google",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "gemini-transcribe-live-1",
+    "release_date": "2026-12-10",
+    "architecture": "Gemini Live API streaming STT",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "Current Live API transcription model; deprecations page: released 2026-12-10, no shutdown date announced; named replacement for gemini-3.5-transcribe-live. [WS10 2026-12-13]",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "88 languages",
+    "language_detection": "yes",
+    "code_switching": "documented",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "Custom vocabulary up to 1,000 terms",
+    "timestamps": "none",
+    "streaming": "native",
+    "batch": false,
+    "long_form": "10 min per continuous streaming session; reconnect for longer streams",
+    "native_diarization": "no",
+    "diarization_notes": "Not supported; page points to gemini-transcribe-1.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Google Gemini API (Live API)",
+        "model_identifier": "gemini-transcribe-live-1",
+        "endpoint": "Gemini Live API WebSocket (see Live transcription guide)",
+        "api_types": [
+          "WebSocket",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": 0.38,
+        "price_notes": "Audio input $2.50/1M tokens ($0.0038/min) + text output $15/1M ($0.0026/min); blended $0.0064/min x 60 = $0.384/h. Google footnote: estimates assume 25 audio tokens/s input and 175 text tokens/min output; billing is on actual tokens (the audio docs give 32 tokens/s), so treat $0.38/h as a vendor estimate. [WS10 2026-12-13]",
+        "free_tier": "Free (unpaid) tier: free of charge; unpaid-service data may be read by human reviewers and used to improve Google products. Gemini API Additional Terms (effective 2026-03-23): only Paid Services may be used when making API Clients available to users in the EEA, Switzerland or the UK. [WS10 2026-12-13]",
+        "max_file_size": null,
+        "max_duration": "10 min per session",
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": "Not stated",
+        "data_retention": "Paid Services: prompts and responses logged for a limited, unstated period for abuse monitoring only (Additional Terms). [WS10 2026-12-13]",
+        "training_use": "Unpaid tier: used to improve products (human review possible). Paid: not used for training per pricing table; Paid Services prompts and responses are logged for a limited, unstated period solely to detect Prohibited Use Policy violations (Additional Terms). For EEA/CH/UK developers the paid-service data terms apply to all Services including unpaid quota. Summary of terms, not legal advice (WS09). [WS10 2026-12-13]",
+        "byok": "yes",
+        "auth": "Gemini API key (ephemeral tokens not mentioned on model page)",
+        "sdks": "Google Gen AI SDKs",
+        "source_ids": [
+          "S-WS01A-042",
+          "S-WS01A-044",
+          "S-WS01A-103",
+          "S-WS01A-104"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "Cheap streaming ($0.38/h) with 88 languages and code-switching"
+    ],
+    "weaknesses": [
+      "No diarization, no word timestamps",
+      "10-minute session cap",
+      "Gemini API Additional Terms: users must be 18+, API Clients must not be directed to or likely accessed by under-18s, and use is for professional or business purposes, not consumer use [WS10 2026-12-13]"
+    ],
+    "source_ids": [
+      "S-WS01A-042",
+      "S-WS01A-044",
+      "S-WS01A-103",
+      "S-WS01A-104"
+    ],
+    "confidence": "medium",
+    "notes": "Release date 2026-12-10 from the Gemini API deprecations page. [WS10 2026-12-13]"
+  },
+  {
+    "model_id": "google/gemini-3.5-transcribe",
+    "name": "Gemini 3.5 Transcribe (+ Live variant)",
+    "developer": "Google",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "gemini-3.5-transcribe ; gemini-3.5-transcribe-live (page latest update August 2026)",
+    "release_date": "2026-08",
+    "architecture": "Gemini 3.5-based STT",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "Released August 2026 (deprecations page). Stable, previous generation; Google names gemini-transcribe-1 / gemini-transcribe-live-1 as recommended replacements; no shutdown date. [WS10 2026-12-13]",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "85+ languages with auto-detection and in-session code-switching",
+    "language_detection": "yes",
+    "code_switching": "documented",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "Custom vocabulary up to 1,000 terms (best ~100); incompatible with diarization and timestamps",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": true,
+    "long_form": "File up to 1 h (30 min with diarization or timestamps); Live 10 min per session",
+    "native_diarization": "yes",
+    "diarization_notes": "File processing only; up to 8 speakers; 3+ speaker attribution experimental; 30-min cap.",
+    "max_speakers": 8,
+    "hallucination_notes": "Docs: word timestamps 'degrade transcription accuracy'.",
+    "routes": [
+      {
+        "provider": "Google Gemini API (AI Studio)",
+        "model_identifier": "gemini-3.5-transcribe | gemini-3.5-transcribe-live",
+        "endpoint": "Gemini API (unary) / Live API",
+        "api_types": [
+          "REST",
+          "WebSocket",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": 0.3,
+        "price_stream_usd_per_hour": 0.54,
+        "price_notes": "File: $2.00/1M in ($0.003/min) + $12/1M out ($0.002/min) = $0.005/min -> $0.30/h. Live: $3.50/1M in ($0.005/min) + $21/1M out ($0.004/min) = $0.009/min -> $0.54/h. Google footnote: estimates assume 25 audio tokens/s input and 175 text tokens/min output, and the output price includes thinking tokens, so real cost varies; treat as vendor estimates. [WS10 2026-12-13]",
+        "free_tier": "Free (unpaid) tier: free of charge; unpaid-service data may be read by human reviewers and used to improve Google products. Gemini API Additional Terms (effective 2026-03-23): only Paid Services may be used when making API Clients available to users in the EEA, Switzerland or the UK. [WS10 2026-12-13]",
+        "max_file_size": null,
+        "max_duration": "1 h file / 10 min live session",
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "Paid Services: prompts and responses logged for a limited, unstated period for abuse monitoring only (Additional Terms). [WS10 2026-12-13]",
+        "training_use": "Unpaid tier: used to improve products (human review possible). Paid: not used for training per pricing table; Paid Services prompts and responses are logged for a limited, unstated period solely to detect Prohibited Use Policy violations (Additional Terms). For EEA/CH/UK developers the paid-service data terms apply to all Services including unpaid quota. Summary of terms, not legal advice (WS09). [WS10 2026-12-13]",
+        "byok": "yes",
+        "auth": "Gemini API key",
+        "sdks": "Google Gen AI SDKs",
+        "source_ids": [
+          "S-WS01A-041",
+          "S-WS01A-042",
+          "S-WS01A-045",
+          "S-WS01A-103",
+          "S-WS01A-104"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "Diarization + timestamps + vocabulary in one model (not simultaneously)"
+    ],
+    "weaknesses": [
+      "Superseded",
+      "Feature incompatibilities",
+      "1 h file cap",
+      "Gemini API Additional Terms: users must be 18+, API Clients must not be directed to or likely accessed by under-18s, and use is for professional or business purposes, not consumer use [WS10 2026-12-13]"
+    ],
+    "source_ids": [
+      "S-WS01A-041",
+      "S-WS01A-042",
+      "S-WS01A-045",
+      "S-WS01A-103",
+      "S-WS01A-104"
+    ],
+    "confidence": "medium",
+    "notes": "File and Live variants kept as one record (same model generation)."
+  },
+  {
+    "model_id": "google/chirp_3",
+    "name": "Chirp 3: Transcription (Cloud Speech-to-Text V2)",
+    "developer": "Google",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "chirp_3",
+    "release_date": "2025-10-13",
+    "architecture": "Generative ASR model (Google description)",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "GA 2025-10-13 (V2 only); private preview 2025-04-11; public preview 2025-08-29 ('more than 85+ languages and locales'); additional preview regions 2025-11-13. Custom prompt feature is Preview.",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "85+ languages/locales (release note); fetch-tool tally 112 chirp_3 locale rows in the eu region table (partial page)",
+    "language_detection": "yes",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "PhraseSet adaptation (1,000 phrases per request; boost values ignored); custom prompt (Preview)",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": true,
+    "long_form": "BatchRecognize generally 1 min-1 h; up to 20 min when word timestamps enabled; Recognize <1 min",
+    "native_diarization": "yes",
+    "diarization_notes": "Recognize and BatchRecognize only (not streaming); subset of locales (e.g. 14 eu locales incl. en-US/en-GB/en-IN, de, fr, es, hi, ja, ko, zh, pt-BR, it); min/max speakers not stated.",
+    "max_speakers": null,
+    "hallucination_notes": "Docs warn large untargeted phrase lists can cause unintended transcriptions during silence/noise.",
+    "routes": [
+      {
+        "provider": "Google Cloud Speech-to-Text V2",
+        "model_identifier": "chirp_3",
+        "endpoint": "https://{location}-speech.googleapis.com (e.g. us-speech.googleapis.com); not on global endpoint",
+        "api_types": [
+          "REST",
+          "gRPC",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": 0.18,
+        "price_stream_usd_per_hour": 0.96,
+        "price_notes": "V2 standard recognition $0.016/min (0-500k min/month) x 60 = $0.96/h; volume tiers $0.01, $0.008, $0.004/min; dynamic batch $0.003/min x 60 = $0.18/h (lower-urgency). Per-second billing; each channel billed separately. Chirp listed in Standard group; no separate Chirp 3 price.",
+        "free_tier": "No V2 free tier listed (60 min/month applies to V1)",
+        "max_file_size": "Not verified",
+        "max_duration": "Batch ~1 h (20 min with word timestamps)",
+        "formats": "Not verified this pass",
+        "rate_limits": "Not verified",
+        "regions_residency": "Regional/multi-regional locations (us, eu, asia-southeast1 and others)",
+        "data_retention": "Cloud STT data-logging page (served from the V1 docs path): by default Cloud STT does not log customer audio or transcripts and uses the data only as needed to provide the service; an opt-in data-logging programme gives discounted pricing, and logged data is not deleted when the project is deleted. V2 applicability not stated. [WS10 2026-12-13]",
+        "training_use": "No logging or training by default; opt-in data-logging programme (discounted) documented for Cloud STT; V2 applicability not stated. [WS10 2026-12-13]",
+        "byok": "unknown",
+        "auth": "Google Cloud IAM (service account / OAuth); API-key support for V2 not verified",
+        "sdks": "Google Cloud client libraries",
+        "source_ids": [
+          "S-WS01A-046",
+          "S-WS01A-047",
+          "S-WS01A-048",
+          "S-WS01A-049",
+          "S-WS01A-050",
+          "S-WS01A-102"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "Cheap dynamic batch ($0.18/h)",
+      "Regional residency (eu/us)",
+      "Streaming + batch in one model"
+    ],
+    "weaknesses": [
+      "Diarization not in streaming; locale subset",
+      "Batch capped ~1 h per file",
+      "No 2026 release-note activity (page latest entry 2025-11-13)"
+    ],
+    "source_ids": [
+      "S-WS01A-046",
+      "S-WS01A-047",
+      "S-WS01A-048",
+      "S-WS01A-102"
+    ],
+    "confidence": "medium",
+    "notes": null
+  },
+  {
+    "model_id": "google/chirp_2",
+    "name": "Chirp 2 (Cloud Speech-to-Text V2)",
+    "developer": "Google",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "chirp_2",
+    "release_date": null,
+    "architecture": "Large speech model built on LLM technology (Google)",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "GA by 2024-10-07 (release notes: \"updated the Generally Available Chirp 2 model\"); the original GA date was not found, so release_date is null. 2025-01-27: GA in asia-southeast1, us-central1 and europe-west4 (regional expansion; the earlier value 2025-01-27 was not the release date). No deprecation notice found. [WS10 2026-12-13]",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "Multilingual (count not verified)",
+    "language_detection": "no",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "Speech adaptation (details not verified)",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": true,
+    "long_form": "BatchRecognize",
+    "native_diarization": "no",
+    "diarization_notes": "Chirp 2 model page lists Diarization and Language Detection as \"Not supported\". [WS10 2026-12-13]",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Google Cloud Speech-to-Text V2",
+        "model_identifier": "chirp_2",
+        "endpoint": "https://{location}-speech.googleapis.com",
+        "api_types": [
+          "REST",
+          "gRPC",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": 0.18,
+        "price_stream_usd_per_hour": 0.96,
+        "price_notes": "Same V2 standard/dynamic-batch rates as chirp_3",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": "Subset of regions",
+        "data_retention": "Cloud STT data-logging page (served from the V1 docs path): by default Cloud STT does not log customer audio or transcripts and uses the data only as needed to provide the service; an opt-in data-logging programme gives discounted pricing, and logged data is not deleted when the project is deleted. V2 applicability not stated. [WS10 2026-12-13]",
+        "training_use": "No logging or training by default; opt-in data-logging programme (discounted) documented for Cloud STT; V2 applicability not stated. [WS10 2026-12-13]",
+        "byok": "unknown",
+        "auth": "Google Cloud IAM",
+        "sdks": "Google Cloud client libraries",
+        "source_ids": [
+          "S-WS01A-046",
+          "S-WS01A-047",
+          "S-WS01A-048",
+          "S-WS01A-101",
+          "S-WS01A-102"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "Translation support"
+    ],
+    "weaknesses": [
+      "Superseded by chirp_3",
+      "No diarization and no language detection [WS10 2026-12-13]"
+    ],
+    "source_ids": [
+      "S-WS01A-046",
+      "S-WS01A-048",
+      "S-WS01A-101",
+      "S-WS01A-102"
+    ],
+    "confidence": "low",
+    "notes": "Minimal verification; included for lifecycle completeness."
+  },
+  {
+    "model_id": "amazon/transcribe",
+    "name": "Amazon Transcribe (standard; batch, streaming, sync; Call Analytics variant)",
+    "developer": "Amazon Web Services",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "Service-managed (no public model version ids)",
+    "release_date": "2017-11-29",
+    "architecture": "Not disclosed",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "No deprecation found. Doc history 2025-2026 shows only incremental features (PII redaction languages/entities 2026-05/07, CMK for custom artifacts 2026-09-25, CBOR protocol FAQ 2026-11-10). Price list contains a SyncTranscribeAudio meter (synchronous API) not described on pages read.",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "Language count not verified this pass (supported-languages page not read; batch and streaming lists differ)",
+    "language_detection": "yes",
+    "code_switching": "documented",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "Custom vocabulary (51,200 bytes per account/region, phrases <=256 chars), custom language models (paid add-on), vocabulary filters",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": true,
+    "long_form": "Batch: max 28,800 s (8 h) and 2 GB per file; min 500 ms. Call Analytics batch: 4 h / 500 MB.",
+    "native_diarization": "yes",
+    "diarization_notes": "Batch and streaming speaker partitioning (streaming since 2020); max speakers raised from 10 to 30 (doc history 2024-05-10); can be combined with channel identification (2 channels).",
+    "max_speakers": 30,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "AWS",
+        "model_identifier": "StartTranscriptionJob / StartStreamTranscription(WebSocket) / CallAnalytics APIs",
+        "endpoint": "https://transcribe.{region}.amazonaws.com (batch); transcribestreaming.{region}.amazonaws.com (HTTP/2, WebSocket)",
+        "api_types": [
+          "REST",
+          "HTTP/2",
+          "WebSocket",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": 0.36,
+        "price_stream_usd_per_hour": 0.6,
+        "price_notes": "AWS Price List API us-east-1 (published 2026-11-21): batch $0.0001/s x 3600 = $0.36/h; streaming $0.0001667/s = $0.60/h; sync $0.000116667/s = $0.42/h (flat, no volume tiers shown); custom language model add-on $0.0001/s tier 1 ($0.36/h); PII redaction $0.00004/s ($0.144/h); Call Analytics $0.0005/s ($1.80/h, tiered down to $0.00019/s). Pricing page states 1-second billing, no minimum. Earlier-known tiered rates no longer present in price list.",
+        "free_tier": "60 min/month for 12 months from first request (also for Call Analytics); not for redaction or CLM",
+        "max_file_size": "2 GB",
+        "max_duration": "8 h (28,800 s)",
+        "formats": "Not verified this pass",
+        "rate_limits": "25 concurrent streams (HTTP/2+WebSocket) per region (adjustable); 250 concurrent batch jobs; StartStreamTranscription 25 TPS; job records retained 90 days",
+        "regions_residency": "25 regions incl. GovCloud; batch/streaming availability differs by region (e.g. eu-north-1, eu-west-3 batch only). Service Terms s50.3: AWS may store AI Content used for improvement in a region other than the one in use, so in-region residency holds only with the AI-services opt-out configured. [WS10 2026-12-13]",
+        "data_retention": "Batch input/output in customer S3; job metadata records 90 days. Without the opt-out, AWS may also store AI Content to improve the service (Service Terms s50.3). [WS10 2026-12-13]",
+        "training_use": "Default: AWS may use and store Transcribe content (\"AI Content\") to develop and improve the service and its underlying technologies, and non-personal-data content to improve AWS and affiliate ML/AI technologies (AWS Service Terms s50.3, last updated 2026-12-04). Opt-out via an AWS Organizations AI-services opt-out policy. Transcribe Medical and HealthScribe are excluded. Under BYOK each user's own AWS account or organisation must configure the opt-out; the app cannot set it per request. [WS10 2026-12-13]",
+        "byok": "yes",
+        "auth": "AWS SigV4 (IAM access keys or temporary STS/Cognito credentials; presigned WebSocket URLs)",
+        "sdks": "AWS SDKs (all major languages), Transcribe streaming SDKs",
+        "source_ids": [
+          "S-WS01A-051",
+          "S-WS01A-052",
+          "S-WS01A-053",
+          "S-WS01A-054",
+          "S-WS01A-055",
+          "S-WS01A-105"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "8 h / 2 GB files",
+      "Native streaming + batch diarization (30 speakers)",
+      "HIPAA eligible; FIPS endpoints; 25 regions",
+      "Flat $0.36/h batch"
+    ],
+    "weaknesses": [
+      "25 default concurrent streams",
+      "No visible model upgrades since 2024 in doc history",
+      "BYOK requires users to manage IAM credentials (higher friction)",
+      "Customer content used for service improvement by default (AWS Organizations opt-out required) [WS10 2026-12-13]"
+    ],
+    "source_ids": [
+      "S-WS01A-051",
+      "S-WS01A-052",
+      "S-WS01A-053",
+      "S-WS01A-054",
+      "S-WS01A-055",
+      "S-WS01A-105"
+    ],
+    "confidence": "medium",
+    "notes": "Call Analytics and Medical are product variants of the same service; not counted as separate models."
+  },
+  {
+    "model_id": "elevenlabs/scribe_v3",
+    "name": "Scribe v3",
+    "developer": "ElevenLabs",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "scribe_v3",
+    "release_date": "2026-11-09",
+    "architecture": "Not disclosed",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "Current flagship batch model; successor to scribe_v2. Since 2026-11-30 requests naming scribe_v1 are served by scribe_v3.",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "90+ languages",
+    "language_detection": "yes",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "Keyterms up to 1,000 x 50 chars (+$0.05/h)",
+    "timestamps": "word",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "Up to 5 GB and 15 h (multichannel: up to 5 channels, combined <15 h)",
+    "native_diarization": "yes",
+    "diarization_notes": "Batch diarization up to 32 speakers (stated for Scribe v3)",
+    "max_speakers": 32,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "ElevenLabs",
+        "model_identifier": "scribe_v3",
+        "endpoint": "https://api.elevenlabs.io/v1/speech-to-text",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": 0.2,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "$0.20/h batch list; keyterms +$0.05/h; diarization/entity detection price not shown",
+        "free_tier": "Free plan: non-commercial use only (Terms of Use); about 5 h batch / 4.5 h realtime per pricing table (FAQ says 4.5 h batch / 2.5 h realtime - conflicting). Embedding ElevenLabs in your own product falls under separate OEM Terms. [WS10 2026-12-13]",
+        "max_file_size": "5 GB",
+        "max_duration": "15 h",
+        "formats": "AAC, AIFF, OGG, MP3, Opus, WAV, WebM, FLAC, MP4, M4A (+ video containers)",
+        "rate_limits": "STT concurrency per plan not stated on pricing page",
+        "regions_residency": "Data residency environments exist (EU; speaker names EU-only there)",
+        "data_retention": "History preserved by default; Zero Retention Mode (select enterprise customers) covers all /v1/speech-to-text/ endpoints",
+        "training_use": "Default (self-serve): content (Input and Output) may be used to improve the Services and develop new services and products under a perpetual, irrevocable licence (Terms of Use s4(d), last updated 2026-10-09); Privacy Policy (updated 2026-12-04): personal information is used to research, build, train and improve AI models. Account-level opt-out via the \"Data use\" settings (s4(i)), effective once processed (prospective only). Enterprise contracts may differ; Zero Retention Mode for Enterprise. Under BYOK the opt-out sits in each user's own account and the app cannot set it per request. Contracting entity Eleven Labs Inc. (New York, US); EEA/UK/CH controller ElevenLabs Poland sp. z o.o. [WS10 2026-12-13]",
+        "byok": "yes",
+        "auth": "xi-api-key header (client-side token mechanism not verified this pass)",
+        "sdks": "Official Python and JS SDKs",
+        "source_ids": [
+          "S-WS01A-056",
+          "S-WS01A-057",
+          "S-WS01A-058",
+          "S-WS01A-060",
+          "S-WS01A-106",
+          "S-WS01A-107"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "32-speaker diarization, 15 h files, 1,000 keyterms",
+      "$0.20/h"
+    ],
+    "weaknesses": [
+      "Very new (released 2026-11-09 per changelog) [WS10 2026-12-13]",
+      "Absolute WER not published on docs"
+    ],
+    "source_ids": [
+      "S-WS01A-056",
+      "S-WS01A-057",
+      "S-WS01A-058",
+      "S-WS01A-059",
+      "S-WS01A-106",
+      "S-WS01A-107"
+    ],
+    "confidence": "medium",
+    "notes": "Vendor: 27% fewer word errors than Scribe v2 on FLEURS (relative, Tier C). Release date from the ElevenLabs changelog entry dated 2026-11-09 (\"Scribe v3 and Scribe v3 Live ... are now available\"; \"27% fewer word errors than Scribe v2 on the FLEURS benchmark across 102 languages\"). [WS10 2026-12-13]"
+  },
+  {
+    "model_id": "elevenlabs/scribe_v3_live",
+    "name": "Scribe v3 Live",
+    "developer": "ElevenLabs",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "scribe_v3_live",
+    "release_date": "2026-11-09",
+    "architecture": "Not disclosed",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "Successor to scribe_v2_realtime; default commit strategy manual; default in ElevenLabs agents since 2026-11-30.",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "90+ languages",
+    "language_detection": "yes",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "Keyterms up to 100 / 1,000 chars total (+$0.05/h); keyterm library up to 10,000 terms (v3 Live, +$0.05/h)",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": false,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": "Realtime diarize=true (docs: \"Realtime diarization is available with Scribe v3 Live\"); max speakers not stated. [WS10 2026-12-13]",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "ElevenLabs",
+        "model_identifier": "scribe_v3_live",
+        "endpoint": "wss://api.elevenlabs.io/v1/speech-to-text/realtime?model_id=scribe_v3_live",
+        "api_types": [
+          "WebSocket",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": 0.22,
+        "price_notes": "$0.22/h realtime list (plan-included hours then overage); keyterms +$0.05/h",
+        "free_tier": "Free plan: non-commercial use only (Terms of Use); about 5 h batch / 4.5 h realtime per pricing table (FAQ says 4.5 h batch / 2.5 h realtime - conflicting). Embedding ElevenLabs in your own product falls under separate OEM Terms. [WS10 2026-12-13]",
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": "AAC, AIFF, OGG, MP3, Opus, WAV, WebM, FLAC, MP4, M4A (+ video containers)",
+        "rate_limits": "STT concurrency per plan not stated on pricing page",
+        "regions_residency": "Data residency environments exist (EU; speaker names EU-only there)",
+        "data_retention": "History preserved by default; Zero Retention Mode (select enterprise customers) covers all /v1/speech-to-text/ endpoints",
+        "training_use": "Default (self-serve): content (Input and Output) may be used to improve the Services and develop new services and products under a perpetual, irrevocable licence (Terms of Use s4(d), last updated 2026-10-09); Privacy Policy (updated 2026-12-04): personal information is used to research, build, train and improve AI models. Account-level opt-out via the \"Data use\" settings (s4(i)), effective once processed (prospective only). Enterprise contracts may differ; Zero Retention Mode for Enterprise. Under BYOK the opt-out sits in each user's own account and the app cannot set it per request. Contracting entity Eleven Labs Inc. (New York, US); EEA/UK/CH controller ElevenLabs Poland sp. z o.o. [WS10 2026-12-13]",
+        "byok": "yes",
+        "auth": "xi-api-key header (client-side token mechanism not verified this pass)",
+        "sdks": "Official Python and JS SDKs",
+        "source_ids": [
+          "S-WS01A-056",
+          "S-WS01A-057",
+          "S-WS01A-058",
+          "S-WS01A-060",
+          "S-WS01A-106",
+          "S-WS01A-107"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "Realtime diarization + word timestamps",
+      "10,000-term keyterm library"
+    ],
+    "weaknesses": [
+      "Max realtime speakers not stated"
+    ],
+    "source_ids": [
+      "S-WS01A-056",
+      "S-WS01A-057",
+      "S-WS01A-058",
+      "S-WS01A-059",
+      "S-WS01A-106",
+      "S-WS01A-107"
+    ],
+    "confidence": "medium",
+    "notes": "Vendor: 44% lower semantic WER than Scribe v2 Realtime on FLEURS across 73 languages (docs); the API pricing page says \"43% fewer errors than v2 Realtime\" (metric unspecified) - vendor inconsistency (Tier C). Release date from changelog 2026-11-09. [WS10 2026-12-13]"
+  },
+  {
+    "model_id": "elevenlabs/scribe_v2",
+    "name": "Scribe v2",
+    "developer": "ElevenLabs",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "scribe_v2",
+    "release_date": null,
+    "architecture": "Not disclosed",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "Succeeded by scribe_v3; remains available.",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "90+ languages",
+    "language_detection": "yes",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "Keyterms up to 1,000 x 50 chars (+$0.05/h)",
+    "timestamps": "word",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "Up to 5 GB and 15 h (multichannel: up to 5 channels, combined <15 h)",
+    "native_diarization": "yes",
+    "diarization_notes": "Batch diarization up to 32 speakers (stated for Scribe v3)",
+    "max_speakers": 32,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "ElevenLabs",
+        "model_identifier": "scribe_v2",
+        "endpoint": "https://api.elevenlabs.io/v1/speech-to-text",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": 0.2,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "$0.20/h batch list; keyterms +$0.05/h; diarization/entity detection price not shown",
+        "free_tier": "Free plan: non-commercial use only (Terms of Use); about 5 h batch / 4.5 h realtime per pricing table (FAQ says 4.5 h batch / 2.5 h realtime - conflicting). Embedding ElevenLabs in your own product falls under separate OEM Terms. [WS10 2026-12-13]",
+        "max_file_size": "5 GB",
+        "max_duration": "15 h",
+        "formats": "AAC, AIFF, OGG, MP3, Opus, WAV, WebM, FLAC, MP4, M4A (+ video containers)",
+        "rate_limits": "STT concurrency per plan not stated on pricing page",
+        "regions_residency": "Data residency environments exist (EU; speaker names EU-only there)",
+        "data_retention": "History preserved by default; Zero Retention Mode (select enterprise customers) covers all /v1/speech-to-text/ endpoints",
+        "training_use": "Default (self-serve): content (Input and Output) may be used to improve the Services and develop new services and products under a perpetual, irrevocable licence (Terms of Use s4(d), last updated 2026-10-09); Privacy Policy (updated 2026-12-04): personal information is used to research, build, train and improve AI models. Account-level opt-out via the \"Data use\" settings (s4(i)), effective once processed (prospective only). Enterprise contracts may differ; Zero Retention Mode for Enterprise. Under BYOK the opt-out sits in each user's own account and the app cannot set it per request. Contracting entity Eleven Labs Inc. (New York, US); EEA/UK/CH controller ElevenLabs Poland sp. z o.o. [WS10 2026-12-13]",
+        "byok": "yes",
+        "auth": "xi-api-key header (client-side token mechanism not verified this pass)",
+        "sdks": "Official Python and JS SDKs",
+        "source_ids": [
+          "S-WS01A-056",
+          "S-WS01A-057",
+          "S-WS01A-058",
+          "S-WS01A-060",
+          "S-WS01A-106",
+          "S-WS01A-107"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "Stable previous generation"
+    ],
+    "weaknesses": [
+      "Superseded"
+    ],
+    "source_ids": [
+      "S-WS01A-056",
+      "S-WS01A-057",
+      "S-WS01A-058",
+      "S-WS01A-059",
+      "S-WS01A-106",
+      "S-WS01A-107"
+    ],
+    "confidence": "medium",
+    "notes": null
+  },
+  {
+    "model_id": "elevenlabs/scribe_v2_realtime",
+    "name": "Scribe v2 Realtime",
+    "developer": "ElevenLabs",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "scribe_v2_realtime",
+    "release_date": null,
+    "architecture": "Not disclosed",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "Succeeded by scribe_v3_live; remains available.",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "90+ languages",
+    "language_detection": "yes",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "Keyterms up to 100 / 1,000 chars total (+$0.05/h); keyterm library up to 10,000 terms (v3 Live, +$0.05/h)",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": false,
+    "long_form": null,
+    "native_diarization": "no",
+    "diarization_notes": "No realtime diarization: the ElevenLabs STT page says \"Realtime diarization is available with Scribe v3 Live\", and the models page lists realtime diarization as new in Scribe v3 Live (changed from yes by WS10). [WS10 2026-12-13]",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "ElevenLabs",
+        "model_identifier": "scribe_v2_realtime",
+        "endpoint": "wss://api.elevenlabs.io/v1/speech-to-text/realtime?model_id=scribe_v2_realtime",
+        "api_types": [
+          "WebSocket",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": 0.22,
+        "price_notes": "$0.22/h realtime list (plan-included hours then overage); keyterms +$0.05/h",
+        "free_tier": "Free plan: non-commercial use only (Terms of Use); about 5 h batch / 4.5 h realtime per pricing table (FAQ says 4.5 h batch / 2.5 h realtime - conflicting). Embedding ElevenLabs in your own product falls under separate OEM Terms. [WS10 2026-12-13]",
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": "AAC, AIFF, OGG, MP3, Opus, WAV, WebM, FLAC, MP4, M4A (+ video containers)",
+        "rate_limits": "STT concurrency per plan not stated on pricing page",
+        "regions_residency": "Data residency environments exist (EU; speaker names EU-only there)",
+        "data_retention": "History preserved by default; Zero Retention Mode (select enterprise customers) covers all /v1/speech-to-text/ endpoints",
+        "training_use": "Default (self-serve): content (Input and Output) may be used to improve the Services and develop new services and products under a perpetual, irrevocable licence (Terms of Use s4(d), last updated 2026-10-09); Privacy Policy (updated 2026-12-04): personal information is used to research, build, train and improve AI models. Account-level opt-out via the \"Data use\" settings (s4(i)), effective once processed (prospective only). Enterprise contracts may differ; Zero Retention Mode for Enterprise. Under BYOK the opt-out sits in each user's own account and the app cannot set it per request. Contracting entity Eleven Labs Inc. (New York, US); EEA/UK/CH controller ElevenLabs Poland sp. z o.o. [WS10 2026-12-13]",
+        "byok": "yes",
+        "auth": "xi-api-key header (client-side token mechanism not verified this pass)",
+        "sdks": "Official Python and JS SDKs",
+        "source_ids": [
+          "S-WS01A-056",
+          "S-WS01A-057",
+          "S-WS01A-058",
+          "S-WS01A-060",
+          "S-WS01A-106",
+          "S-WS01A-107"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "Stable previous generation"
+    ],
+    "weaknesses": [
+      "Superseded",
+      "No diarization [WS10 2026-12-13]"
+    ],
+    "source_ids": [
+      "S-WS01A-056",
+      "S-WS01A-057",
+      "S-WS01A-058",
+      "S-WS01A-059",
+      "S-WS01A-106",
+      "S-WS01A-107"
+    ],
+    "confidence": "medium",
+    "notes": null
+  },
+  {
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "deployment": [
+      "cloud-api"
+    ],
+    "punctuation_casing": "yes",
+    "hallucination_notes": null,
+    "architecture": "Not disclosed",
+    "model_id": "soniox/stt-async-v6",
+    "name": "Soniox STT async v6",
+    "version": "stt-async-v6",
+    "release_date": "2026-11-03",
+    "lifecycle": "GA",
+    "deprecation_notes": "Predecessor stt-async-v5 deprecated, removal 2026-12-15 (then auto-routes to v6). The v4 models were removed 2026-06-30, but the stt-async-v4 id remains an alias to v5 (then v6). v3 removed 2026-02-28. Fast version cadence (v3 Oct-2025 -> v6 Nov-2026). [WS10 2026-12-13]",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "Up to 5 h per request",
+    "routes": [
+      {
+        "provider": "Soniox",
+        "model_identifier": "stt-async-v6",
+        "endpoint": "https://api.soniox.com (EU: api.eu.soniox.com; JP: api.jp.soniox.com; IN: api.in.soniox.com)",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": 0.1,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Token-billed: $1.50/1M input audio tokens, $3.50/1M input text tokens, $3.50/1M output text tokens; Soniox estimate ~$0.10/h (page cites ~30,000 audio tokens per hour = ~8.3 tokens/s; 30,000 x $1.50/1M = $0.045/h audio share, remainder output text). Diarization, LID, smart formatting bundled.",
+        "free_tier": "Not stated",
+        "max_file_size": null,
+        "max_duration": "5 h",
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": "US, EU, Japan, India (separate domains; no price difference stated). Residency is set per project; region access must be requested in the Console (\"Region access\") and stays pending until approved; system data (metadata, usage, billing) may be processed outside the region. Under BYOK a user's key works only in regions their own organisation has been approved for. [WS10 2026-12-13]",
+        "data_retention": "Real-time: not stored unless requested; async files/transcripts auto-deleted after 30 days; delete anytime via Console/API",
+        "training_use": "Never used to improve Soniox models or services (security page)",
+        "byok": "yes",
+        "auth": "API key (temporary keys not verified this pass)",
+        "sdks": "Official SDKs (not enumerated this pass)",
+        "source_ids": [
+          "S-WS01A-061",
+          "S-WS01A-062",
+          "S-WS01A-063",
+          "S-WS01A-064"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "notes": "Corporate HQ jurisdiction not verified in this pass; included per coordinator seed list.",
+    "developer": "Soniox",
+    "languages": "60+ languages",
+    "language_detection": "yes",
+    "code_switching": "documented",
+    "keyword_prompting": "Context (domain terms, custom vocabulary); limits not stated",
+    "timestamps": "word",
+    "native_diarization": "yes",
+    "diarization_notes": "Supported in async and real-time; max speakers not stated; bundled in hourly rate",
+    "max_speakers": null,
+    "strengths": [],
+    "weaknesses": [],
+    "source_ids": [
+      "S-WS01A-061",
+      "S-WS01A-062",
+      "S-WS01A-063",
+      "S-WS01A-064"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "deployment": [
+      "cloud-api"
+    ],
+    "punctuation_casing": "yes",
+    "hallucination_notes": null,
+    "architecture": "Not disclosed",
+    "model_id": "soniox/stt-rt-v6",
+    "name": "Soniox STT real-time v6",
+    "version": "stt-rt-v6",
+    "release_date": "2026-11-03",
+    "lifecycle": "GA",
+    "deprecation_notes": "stt-rt-v5 deprecated, removal 2026-12-15 (then auto-routes to v6). The v4 models were removed 2026-06-30, but the stt-rt-v4 id remains an alias to v5 (then v6); v3 and preview ids removed. [WS10 2026-12-13]",
+    "streaming": "native",
+    "batch": false,
+    "long_form": "Sessions up to 5 h on one WebSocket",
+    "routes": [
+      {
+        "provider": "Soniox",
+        "model_identifier": "stt-rt-v6",
+        "endpoint": "wss://stt-rt.soniox.com (EU stt-rt.eu.soniox.com; JP stt-rt.jp.soniox.com; IN stt-rt.in.soniox.com)",
+        "api_types": [
+          "WebSocket",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": 0.12,
+        "price_notes": "$2.00/1M input audio tokens, $4.00/1M input text, $4.00/1M output text; Soniox estimate ~$0.12/h; diarization/LID bundled; translation included in real-time call per FAQ (FAQ also says advanced translation billed by tokens)",
+        "free_tier": "Not stated",
+        "max_file_size": null,
+        "max_duration": "5 h session",
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": "US, EU, Japan, India (separate domains; no price difference stated). Residency is set per project; region access must be requested in the Console (\"Region access\") and stays pending until approved; system data (metadata, usage, billing) may be processed outside the region. Under BYOK a user's key works only in regions their own organisation has been approved for. [WS10 2026-12-13]",
+        "data_retention": "Real-time: not stored unless requested; async files/transcripts auto-deleted after 30 days; delete anytime via Console/API",
+        "training_use": "Never used to improve Soniox models or services (security page)",
+        "byok": "yes",
+        "auth": "API key",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01A-061",
+          "S-WS01A-062",
+          "S-WS01A-063",
+          "S-WS01A-064"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "notes": "Competitor-run results: AssemblyAI benchmark \"Soniox Realtime v6\" noise WER 6.02% and NEER 15.21% (Tier C, competitor run); Pipecat primary README (Nov-2026 snapshot) stt-rt-v6 pooled semantic WER 0.73% (Tier B; the 0.71% quoted earlier was AssemblyAI's copy of an earlier README version, last changed 2026-11-06). [WS10 2026-12-13]",
+    "developer": "Soniox",
+    "languages": "60+ languages",
+    "language_detection": "yes",
+    "code_switching": "documented",
+    "keyword_prompting": "Context (domain terms, custom vocabulary); limits not stated",
+    "timestamps": "word",
+    "native_diarization": "yes",
+    "diarization_notes": "Supported in async and real-time; max speakers not stated; bundled in hourly rate",
+    "max_speakers": null,
+    "strengths": [],
+    "weaknesses": [],
+    "source_ids": [
+      "S-WS01A-061",
+      "S-WS01A-062",
+      "S-WS01A-063",
+      "S-WS01A-064",
+      "S-WS01A-098"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "deployment": [
+      "cloud-api"
+    ],
+    "punctuation_casing": "yes",
+    "hallucination_notes": null,
+    "architecture": "Not disclosed",
+    "model_id": "cartesia/ink-2",
+    "name": "Ink 2",
+    "developer": "Cartesia",
+    "version": "ink-2",
+    "release_date": "2026-10-13",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "languages": "5 languages (en, fr, hi, ja, es)",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "unknown",
+    "streaming": "native",
+    "batch": false,
+    "long_form": null,
+    "native_diarization": "unknown",
+    "diarization_notes": "Not documented on models page",
+    "max_speakers": null,
+    "routes": [
+      {
+        "provider": "Cartesia",
+        "model_identifier": "ink-2",
+        "endpoint": "Cartesia STT WebSocket (URL not verified this pass)",
+        "api_types": [
+          "WebSocket",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": 0.4,
+        "price_notes": "~3 credits per audio second = 10,800 credits/h; Cartesia states ~$0.40/h on Scale plan (Scale overage $38/1M credits x 10,800 = $0.41/h; Pro overage $65/1M = $0.70/h; Startup $45/1M = $0.49/h)",
+        "free_tier": "Free plan 20K credits/month (~1 h 51 min of Ink-2 STT); non-commercial: \"Commercial use needs a paid plan, from $5 a month\" (the Pro plan adds the commercial use licence). [WS10 2026-12-13]",
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "Not verified",
+        "training_use": "Not verified",
+        "byok": "yes",
+        "auth": "API key",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01A-065",
+          "S-WS01A-066",
+          "S-WS01A-067"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "Built-in turn detection events (turn.start/update/eager_end/resume/end) for voice agents"
+    ],
+    "weaknesses": [
+      "Only 5 languages",
+      "Diarization undocumented"
+    ],
+    "source_ids": [
+      "S-WS01A-065",
+      "S-WS01A-066",
+      "S-WS01A-067"
+    ],
+    "confidence": "low",
+    "notes": "Voice-agent oriented."
+  },
+  {
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "deployment": [
+      "cloud-api"
+    ],
+    "punctuation_casing": "yes",
+    "hallucination_notes": null,
+    "architecture": "Not disclosed",
+    "model_id": "cartesia/ink-preview",
+    "name": "Ink Preview",
+    "developer": "Cartesia",
+    "version": "ink-preview",
+    "release_date": "2026-11-17",
+    "lifecycle": "preview",
+    "deprecation_notes": "Preview; can change without notice (use ink-2 for production)",
+    "languages": "44 languages",
+    "language_detection": "yes",
+    "code_switching": "unknown",
+    "keyword_prompting": "Up to 500 keyterms / 5,000 chars; changeable mid-stream; language hints",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": false,
+    "long_form": null,
+    "native_diarization": "unknown",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "routes": [
+      {
+        "provider": "Cartesia",
+        "model_identifier": "ink-preview",
+        "endpoint": "Cartesia STT WebSocket (URL not verified this pass)",
+        "api_types": [
+          "WebSocket",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": 0.4,
+        "price_notes": "Credit rate not stated for this model: the plan table names only Ink-2, and the FAQ gives a family-level \"Ink speech-to-text: 3 credits per second of audio, or $0.40 per hour on the Scale plan\". The $0.40/h here assumes that rate applies (Not Independently Verified). | ~3 credits per audio second = 10,800 credits/h; Cartesia states ~$0.40/h on Scale plan (Scale overage $38/1M credits x 10,800 = $0.41/h; Pro overage $65/1M = $0.70/h; Startup $45/1M = $0.49/h) [WS10 2026-12-13]",
+        "free_tier": "Free plan 20K credits/month (~1 h 51 min of Ink-2 STT); non-commercial: \"Commercial use needs a paid plan, from $5 a month\" (the Pro plan adds the commercial use licence). [WS10 2026-12-13]",
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "Not verified",
+        "training_use": "Not verified",
+        "byok": "yes",
+        "auth": "API key",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01A-065",
+          "S-WS01A-066",
+          "S-WS01A-067"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "44 languages, mid-stream keyterm updates"
+    ],
+    "weaknesses": [
+      "Preview"
+    ],
+    "source_ids": [
+      "S-WS01A-065",
+      "S-WS01A-066",
+      "S-WS01A-067"
+    ],
+    "confidence": "low",
+    "notes": null
+  },
+  {
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "deployment": [
+      "cloud-api"
+    ],
+    "punctuation_casing": "yes",
+    "hallucination_notes": null,
+    "architecture": "Name and comparison to 'baseline Whisper' suggest Whisper lineage; base model not stated by Cartesia (Not Independently Verified)",
+    "model_id": "cartesia/ink-whisper",
+    "name": "Ink Whisper",
+    "developer": "Cartesia",
+    "version": "ink-whisper (snapshot ink-whisper-2025-06-04)",
+    "release_date": "2025-06-04",
+    "lifecycle": "GA",
+    "deprecation_notes": "Marked Stable on 'older models' page; Cartesia recommends Ink 2.",
+    "languages": "Multilingual (extensive list; count not verified)",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "unknown",
+    "streaming": "native",
+    "batch": false,
+    "long_form": null,
+    "native_diarization": "unknown",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "routes": [
+      {
+        "provider": "Cartesia",
+        "model_identifier": "ink-whisper",
+        "endpoint": "Cartesia STT WebSocket (URL not verified this pass)",
+        "api_types": [
+          "WebSocket",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": 0.4,
+        "price_notes": "Credit rate not stated for this model: the plan table names only Ink-2, and the FAQ gives a family-level \"Ink speech-to-text: 3 credits per second of audio, or $0.40 per hour on the Scale plan\". The $0.40/h here assumes that rate applies (Not Independently Verified). | ~3 credits per audio second = 10,800 credits/h; Cartesia states ~$0.40/h on Scale plan (Scale overage $38/1M credits x 10,800 = $0.41/h; Pro overage $65/1M = $0.70/h; Startup $45/1M = $0.49/h) [WS10 2026-12-13]",
+        "free_tier": "Free plan 20K credits/month (~1 h 51 min of Ink-2 STT); non-commercial: \"Commercial use needs a paid plan, from $5 a month\" (the Pro plan adds the commercial use licence). [WS10 2026-12-13]",
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "Not verified",
+        "training_use": "Not verified",
+        "byok": "yes",
+        "auth": "API key",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01A-065",
+          "S-WS01A-066",
+          "S-WS01A-067"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "'Most affordable' Cartesia STT"
+    ],
+    "weaknesses": [
+      "Older model"
+    ],
+    "source_ids": [
+      "S-WS01A-065",
+      "S-WS01A-066",
+      "S-WS01A-067"
+    ],
+    "confidence": "low",
+    "notes": "Not merged with openai/whisper-* because Cartesia does not state the base checkpoint."
+  },
+  {
+    "model_id": "ibm/watson-stt-lsm",
+    "name": "IBM Watson Speech to Text - Large Speech Models (LSM)",
+    "developer": "IBM",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "model=<locale>; 18 LSM locales: nl-NL, en-AU, en-IN, en-GB, en-US, fr-CA, fr-FR, de-DE, it-IT, ja-JP, pt-BR, pt-PT, es-ES, es-AR, es-CL, es-CO, es-MX, es-PE (the LSM doc \"Model name\" column is the locale code)",
+    "release_date": null,
+    "architecture": "Not disclosed",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "Service still sold (Lite/Plus/Premium plans). 2025-2026 release notes show active LSM development (ja-JP GA 2025-05-28; interim results 2025-11-25; de-DE GA 2026-02-16; nl-NL GA 2026-04-10; it-IT GA 2026-05-15; en-US low_latency 2026-06-26; parameter_set 2026-06-29) and no deprecation/end-of-marketing notices.",
+    "deployment": [
+      "cloud-api",
+      "local-server"
+    ],
+    "languages": "8 languages / 18 locales as LSMs (Dutch; English x4; French x2; German; Italian; Japanese; Portuguese x2; Spanish x6). The Lite plan advertises 38 pre-trained models across all model generations. [WS10 2026-12-13]",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "language_customization_id is not among the parameters LSMs exclude, so custom language models appear supported (customization page not read); acoustic customization, keywords / keywords_threshold and grammars are not supported on LSMs [WS10 2026-12-13]",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": true,
+    "long_form": "Not verified this pass",
+    "native_diarization": "yes",
+    "diarization_notes": "speaker_labels: LSMs support all recognition parameters except acoustic_customization_id, keywords / keywords_threshold, word_alternatives_threshold, grammar_name and character_insertion_bias (LSM doc, lastupdated 2026-06-29). Speaker labels are optimised for two speakers, max six (speakers doc, lastupdated 2025-02-17). That doc says both \"available for all languages\" and \"restricted to a subset of the available languages\" (internal inconsistency); per-locale LSM support not confirmed. [WS10 2026-12-13] Streaming: the speakers doc says \"With the WebSocket interface, you can request interim results as well as speaker labels\", so speaker labels are documented for streaming (re-read by WS10 fixer pass B, 2026-12-13). That doc names \"narrowband and broadband (multimedia) models\", not LSMs; LSM applicability rests on the LSM doc's parameter list. [WS10 pass B 2026-12-13]",
+    "max_speakers": 6,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "IBM Cloud",
+        "model_identifier": "model=<locale> (e.g. en-US)",
+        "endpoint": "IBM Cloud STT instance URL (/v1/recognize; WebSocket /v1/recognize)",
+        "api_types": [
+          "REST",
+          "WebSocket",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": 1.27,
+        "price_stream_usd_per_hour": 1.27,
+        "price_notes": "IBM Global Catalog pricing API, plan \"plus\" (\"Plus - NEW!\"), us-east, effective 2026-12-01: USD 2.12 per 100 minutes at quantity_tier 1 (~$0.0212/min = ~$1.27/h), falling to USD 1.06 per 100 minutes at quantity_tier 10000 (~$0.64/h); plan text: \"Pricing tiers are based on aggregate minutes used per month\". Tier-boundary semantics (quantity_tier probably counted in 100-minute units) and LSM applicability (the catalog does not distinguish model generations) are inferred. The marketing pricing page shows no per-minute numbers. [WS10 2026-12-13]",
+        "free_tier": "Lite: 500 minutes/month free",
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": "Plus: up to 100 simultaneous transcriptions; Premium unlimited",
+        "regions_residency": "IBM Cloud regions (not enumerated)",
+        "data_retention": "Not verified",
+        "training_use": "Not verified (historically X-Watson-Learning-Opt-Out header; not re-verified)",
+        "byok": "yes",
+        "auth": "IBM Cloud IAM API key -> bearer token",
+        "sdks": "IBM Watson SDKs",
+        "source_ids": [
+          "S-WS01A-068",
+          "S-WS01A-069",
+          "S-WS01A-109",
+          "S-WS01A-111",
+          "S-WS01A-112"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "Actively maintained in 2026",
+      "500 free min/month",
+      "Premium/dedicated options"
+    ],
+    "weaknesses": [
+      "Training-use and retention terms, and LSM speaker-label language coverage, unconfirmed; first-tier list price ~$1.27/h is high for the segment [WS10 2026-12-13]"
+    ],
+    "source_ids": [
+      "S-WS01A-068",
+      "S-WS01A-069",
+      "S-WS01A-109",
+      "S-WS01A-110",
+      "S-WS01A-111",
+      "S-WS01A-112"
+    ],
+    "confidence": "medium",
+    "notes": "Containers (IBM Watson Speech Libraries for Embed) not checked."
+  },
+  {
+    "model_id": "rev/reverb",
+    "name": "Rev Reverb ASR (Rev.ai 'machine' transcriber)",
+    "developer": "Rev",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "transcriber=machine (Reverb ASR; default); v1 model deprecated 2022-09-08",
+    "release_date": null,
+    "architecture": "Not stated on pages read",
+    "parameters": null,
+    "weights_available": null,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "transcriber=machine (Reverb): English. Non-English audio: separately priced \"Reverb Foreign Language Transcription\" ($0.30/h; \"Spanish, French, Chinese, Portuguese, and 53 more\" = 57 languages); whether it is the same model is not stated. [WS10 2026-12-13]",
+    "language_detection": "yes",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "custom_vocabulary_id (custom vocabularies)",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": true,
+    "long_form": "Max 17 h per file; multipart upload 2 GB (concurrency 5); source_config/dashboard up to 5 TB; streaming 3 h per stream",
+    "native_diarization": "yes",
+    "diarization_notes": "Async API: diarization is on by default (skip_diarization defaults to false: \"Specify if speaker diarization will be skipped by the speech engine\"); speakers_count (English, Spanish and French only) and diarization_type options (OpenAPI spec). Streaming offers only enable_speaker_switch. Max speakers not stated. [WS10 2026-12-13]",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Rev.ai",
+        "model_identifier": "transcriber=machine",
+        "endpoint": "https://api.rev.ai/speechtotext/v1/jobs ; wss://api.rev.ai/speechtotext/v1/stream",
+        "api_types": [
+          "REST",
+          "WebSocket",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": 0.2,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Reverb English $0.20/h; Reverb Foreign Language Transcription $0.30/h (57 languages); per-second billing, 15-s minimum; streaming price not listed; also sells \"Whisper Large Transcription\" at $0.005/min ($0.30/h; English only; Whisper revision not stated) and human transcription $1.99/min [WS10 2026-12-13]",
+        "free_tier": "Free credits equal to 5 h of Reverb ASR (pay-as-you-go)",
+        "max_file_size": "2 GB multipart / 5 TB via source_config",
+        "max_duration": "17 h",
+        "formats": null,
+        "rate_limits": "Streaming concurrency 10; multipart upload concurrency 5",
+        "regions_residency": "Not verified",
+        "data_retention": "delete_after_seconds job option (auto-delete 0 s to 30 days after completion) in the async API spec; default retention not verified [WS10 2026-12-13]",
+        "training_use": "Not verified",
+        "byok": "yes",
+        "auth": "Access token (Bearer; query param for WebSocket)",
+        "sdks": "Rev.ai SDKs",
+        "source_ids": [
+          "S-WS01A-070",
+          "S-WS01A-071",
+          "S-WS01A-072",
+          "S-WS01A-073",
+          "S-WS01A-108"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "17 h files",
+      "Cheap English batch ($0.20/h)"
+    ],
+    "weaknesses": [
+      "Reverb model is English-only; other languages use a separately priced foreign-language product [WS10 2026-12-13]",
+      "Retention defaults and training-use terms unverified [WS10 2026-12-13]"
+    ],
+    "source_ids": [
+      "S-WS01A-070",
+      "S-WS01A-071",
+      "S-WS01A-072",
+      "S-WS01A-073",
+      "S-WS01A-108"
+    ],
+    "confidence": "low",
+    "notes": "Relationship to the open-weight Reverb release not verified in this pass (WS02 scope)."
+  },
+  {
+    "model_id": "deepgram/nova-3",
+    "name": "Nova-3",
+    "developer": "Deepgram",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "nova-3 (alias nova-3-general); domain variants nova-3-medical, nova-3-pharma",
+    "release_date": null,
+    "architecture": "Not disclosed",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "No deprecation or preview markers on the models overview (read 2026-12-13). The earlier HTTP 503s were a local network content filter, not a vendor outage. [WS10 2026-12-13] Pipecat re-measured nova-3-general \"on the new model version\" on 2026-12-10 (commit message), so the model behind the alias changed in Dec 2026; version not stated.",
+    "deployment": [
+      "cloud-api",
+      "local-server"
+    ],
+    "languages": "Multilingual code-switching mode: 55 languages listed; monolingual nova-3 support: 104 language entries listed on the models overview [WS10 2026-12-13]",
+    "language_detection": "unknown",
+    "code_switching": "documented",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "Keyterm prompting and keywords documented (docs navigation; an example passes keyterms to nova-3); limits not read [WS10 2026-12-13]",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": "Pre-recorded and streaming. diarize_model=latest resolves to the batch v2 / streaming v1 diarizer (v2 on streaming is a validation error); the boolean diarize parameter is deprecated but still works (routes to v1). Compatible with all Nova batch models; Whisper not supported. Max speakers not stated on the page read. [WS10 2026-12-13]",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Deepgram",
+        "model_identifier": "nova-3",
+        "endpoint": "https://api.deepgram.com/v1/listen (pre-recorded POST; streaming WebSocket)",
+        "api_types": [
+          "REST",
+          "WebSocket",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Not Independently Verified: deepgram.com/pricing returned a local network content-filter \"Access Denied\" page (HTTP 503) on 2026-12-12/13; the developer docs were reachable. [WS10 2026-12-13]",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "Opted-out requests: \"retained only for the duration necessary to process the request\"; otherwise Not Independently Verified. [WS10 2026-12-13]",
+        "training_use": "Model Improvement Partnership Program: requests are included unless mip_opt_out=true is set on the request (the page calls participation voluntary; \"Deepgram stores fractional increments of data for the continued improvement of our voice AI models\"; only data contractually included through the Program is used in future training). Under BYOK the app can set mip_opt_out=true on every request. The API reference says \"Refer to our Docs for pricing impacts before setting this to true\" (mip_opt_out, default false; S-WS01A-120), so opting out appears to affect price; the amount is Not Independently Verified. [WS10 pass B 2026-12-13] [WS10 2026-12-13]",
+        "byok": "yes",
+        "auth": "API key (Authorization: Token ...)",
+        "sdks": "Official deepgram-python-sdk (v7 current; Python 3.10+); self-hosted mode shown in README",
+        "source_ids": [
+          "S-WS01A-074",
+          "S-WS01A-035",
+          "S-WS01A-092",
+          "S-WS01A-093",
+          "S-WS01A-095",
+          "S-WS01A-120",
+          "S-WS01A-119"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "Deepgram recommends nova-3 for meetings and multi-speaker, multilingual, noisy or far-field audio in batch or streaming [WS10 2026-12-13]",
+      "Native batch and streaming diarization [WS10 2026-12-13]"
+    ],
+    "weaknesses": [
+      "Price Not Independently Verified (pricing page blocked locally) [WS10 2026-12-13]",
+      "Pipecat pooled semantic WER 1.23% (re-measured 2026-12-10), behind several rivals [WS10 2026-12-13]"
+    ],
+    "source_ids": [
+      "S-WS01A-074",
+      "S-WS01A-035",
+      "S-WS01A-092",
+      "S-WS01A-093",
+      "S-WS01A-095",
+      "S-WS01A-098",
+      "S-WS01A-099",
+      "S-WS01A-120",
+      "S-WS01A-119"
+    ],
+    "confidence": "medium",
+    "notes": "Re-verified by WS10 on developers.deepgram.com (models overview, diarization, Model Improvement Program). AssemblyAI's benchmark also lists \"Nova-3\" and \"Nova-3 Multi\" (Tier C secondary). [WS10 2026-12-13] Pass B (2026-12-13): developers.deepgram.com returned HTTP 503 again, but the official API specs (deepgram/deepgram-api-specs, synced hourly from developers.deepgram.com) confirm on /v1/listen diarize_model (batch latest = v2; streaming latest = v1; v2 rejected on streaming) and the deprecated diarize boolean (S-WS01A-119, S-WS01A-120). [WS10 pass B 2026-12-13]"
+  },
+  {
+    "model_id": "deepgram/flux-general-en",
+    "name": "Flux (English, general)",
+    "developer": "Deepgram",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "flux-general-en",
+    "release_date": null,
+    "architecture": "Not disclosed",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "No deprecation or preview markers on the models overview (read 2026-12-13). The earlier HTTP 503s were a local network content filter, not a vendor outage. [WS10 2026-12-13]",
+    "deployment": [
+      "cloud-api",
+      "local-server"
+    ],
+    "languages": "English (all accents): en [WS10 2026-12-13]",
+    "language_detection": "unknown",
+    "code_switching": "not-supported",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "keyterm query parameter on /v2/listen (official AsyncAPI spec, S-WS01A-119); limits not read [WS10 pass B 2026-12-13]",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": false,
+    "long_form": null,
+    "native_diarization": "unknown",
+    "diarization_notes": "Conflicting sources [WS10 pass B 2026-12-13]: the diarization page (read by the WS10 verifier and an earlier fixer run on 2026-12-13, S-WS01A-093) lists \"Streaming: Flux STT\" among supported modes, but the official streaming API reference for /v2/listen (AsyncAPI spec synced hourly from developers.deepgram.com, S-WS01A-119) and the official Python SDK V2 client (S-WS01A-121) expose no diarize or diarize_model parameter, and Flux TurnInfo words have no speaker field. Flag changed from yes to unknown until the diarization page can be re-read. Earlier note: The diarization page lists \"Streaming: Flux STT\" among supported modes; streaming uses diarize_model=latest / v1 (v2 is batch-only). Max speakers not stated. [WS10 2026-12-13]",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Deepgram",
+        "model_identifier": "flux-general-en",
+        "endpoint": "wss://api.deepgram.com/v2/listen?model=flux-general-en (SDK client.listen.v2.connect)",
+        "api_types": [
+          "WebSocket",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Not Independently Verified: deepgram.com/pricing returned a local network content-filter \"Access Denied\" page (HTTP 503) on 2026-12-12/13; the developer docs were reachable. [WS10 2026-12-13]",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "Opted-out requests: \"retained only for the duration necessary to process the request\"; otherwise Not Independently Verified. [WS10 2026-12-13]",
+        "training_use": "Model Improvement Partnership Program: requests are included unless mip_opt_out=true is set on the request (the page calls participation voluntary; \"Deepgram stores fractional increments of data for the continued improvement of our voice AI models\"; only data contractually included through the Program is used in future training). Under BYOK the app can set mip_opt_out=true on every request. The API reference says \"Refer to our Docs for pricing impacts before setting this to true\" (mip_opt_out, default false; S-WS01A-120), so opting out appears to affect price; the amount is Not Independently Verified. [WS10 pass B 2026-12-13] [WS10 2026-12-13]",
+        "byok": "yes",
+        "auth": "API key (Authorization: Token ...)",
+        "sdks": "Official deepgram-python-sdk (v7 current; Python 3.10+); self-hosted mode shown in README",
+        "source_ids": [
+          "S-WS01A-074",
+          "S-WS01A-035",
+          "S-WS01A-092",
+          "S-WS01A-093",
+          "S-WS01A-094",
+          "S-WS01A-095",
+          "S-WS01A-120",
+          "S-WS01A-119",
+          "S-WS01A-121"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "Model-integrated end-of-turn detection for voice agents [WS10 2026-12-13]",
+      "Word-level timestamps; \"Nova-3 accuracy\" claimed [WS10 2026-12-13]"
+    ],
+    "weaknesses": [
+      "Streaming only [WS10 2026-12-13]",
+      "Price Not Independently Verified (pricing page blocked locally) [WS10 2026-12-13]",
+      "Streaming diarization unconfirmed: the diarization page and the /v2/listen API reference conflict [WS10 pass B 2026-12-13]"
+    ],
+    "source_ids": [
+      "S-WS01A-074",
+      "S-WS01A-035",
+      "S-WS01A-092",
+      "S-WS01A-093",
+      "S-WS01A-094",
+      "S-WS01A-095",
+      "S-WS01A-120",
+      "S-WS01A-119",
+      "S-WS01A-121"
+    ],
+    "confidence": "medium",
+    "notes": "Re-verified by WS10 on developers.deepgram.com (models overview, diarization, Flux quickstart, Model Improvement Program). Multilingual variant recorded as deepgram/flux-general-multi. [WS10 2026-12-13]"
+  },
+  {
+    "model_id": "voicegain/omega",
+    "name": "Voicegain Omega",
+    "version": "omega (lowercase id inferred: the developers page example shows \"model\": \"kappa\"; the omega string itself is not shown)",
+    "streaming": "none",
+    "batch": true,
+    "routes": [
+      {
+        "provider": "Voicegain",
+        "model_identifier": "omega (lowercase inferred; see version)",
+        "endpoint": "Voicegain cloud API (URL not verified)",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": 0.72,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Cloud $0.00020/s x 3600 = $0.72/h (single rate shown; 6-s minimum per request). Re-confirmed on /developers 2026-12-13. [WS10 2026-12-13]",
+        "free_tier": "$50 platform credit",
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "yes",
+        "auth": "API key (not verified)",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01A-075",
+          "S-WS01A-113"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "Vendor claims 89% accuracy on call audio (undefined metric)",
+      "Highest-accuracy Voicegain batch model (vendor claim) [WS10 2026-12-13]"
+    ],
+    "weaknesses": [
+      "Sparse docs verified"
+    ],
+    "notes": "Accuracy claim is '89% accuracy', not a WER with dataset; not recorded as benchmark. Voicegain-Whisper (\"Hosted Whisper-Large-V3 plus Voicegain fine-tunes\", 15+ languages) is a fine-tuned derivative, not a stock Whisper route; candidate for WS01C/WS02, not recorded here. /pricing now redirects to /developers. [WS10 2026-12-13]",
+    "developer": "Voicegain",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "release_date": null,
+    "architecture": "Not disclosed",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "6 (vendor): English, Spanish, German, Portuguese, Korean, Hindi (Dutch and French \"in pipeline\") [WS10 2026-12-13]",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "Custom vocabulary (pricing page)",
+    "timestamps": "unknown",
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": "Pricing page lists diarization for the STT API (details not verified)",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "source_ids": [
+      "S-WS01A-075",
+      "S-WS01A-113"
+    ],
+    "confidence": "low"
+  },
+  {
+    "model_id": "voicegain/kappa",
+    "name": "Voicegain Kappa",
+    "version": "kappa",
+    "streaming": "native",
+    "batch": false,
+    "routes": [
+      {
+        "provider": "Voicegain",
+        "model_identifier": "kappa",
+        "endpoint": "Voicegain cloud API (URL not verified)",
+        "api_types": [
+          "WebSocket"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": 0.72,
+        "price_notes": "Cloud $0.00020/s x 3600 = $0.72/h (single rate shown; 6-s minimum per request). Re-confirmed on /developers 2026-12-13. [WS10 2026-12-13]",
+        "free_tier": "$50 platform credit",
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "yes",
+        "auth": "API key (not verified)",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01A-075",
+          "S-WS01A-113"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "Vendor claims <100 ms end-of-utterance recognition"
+    ],
+    "weaknesses": [
+      "~84% accuracy claim (undefined metric)"
+    ],
+    "notes": null,
+    "developer": "Voicegain",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "release_date": null,
+    "architecture": "Not disclosed",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "Not verified",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "Custom vocabulary (pricing page)",
+    "timestamps": "unknown",
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": "Pricing page lists diarization for the STT API (details not verified)",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "source_ids": [
+      "S-WS01A-075",
+      "S-WS01A-113"
+    ],
+    "confidence": "low"
+  },
+  {
+    "model_id": "xai/grok-voice-transcribe-2.0",
+    "name": "Grok Voice Transcribe 2.0",
+    "developer": "xAI (docs site branded \"SpaceXSI Docs\")",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "grok-voice-transcribe-2.0 (default when model is omitted; models API lists version \"1.0\" for this id)",
+    "release_date": "2026-09-17",
+    "architecture": "Not disclosed",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "Speech to Text API generally available since 2026-04-15 (release notes); grok-voice-transcribe-2.0 available since 2026-09-17 and the default; no preview label on the models page. Predecessor grok-voice-transcribe-1.0 reached end of life 2026-10-02 (requests routed to 2.0 at the same price).",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "38+ languages with automatic detection; text formatting (format=true, inverse text normalisation) in 11 languages; redaction tuned for English, Spanish, French, German and Portuguese",
+    "language_detection": "yes",
+    "code_switching": "documented",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "keyterm list: up to 100 terms of up to 50 characters each",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": true,
+    "long_form": "REST: file up to 500 MB (or url); max duration not stated. WebSocket session limits not stated.",
+    "native_diarization": "yes",
+    "diarization_notes": "diarize=true on REST gives an integer speaker per word; on the WebSocket \"Words include a speaker field\". Max speakers not stated. Streaming: interim results do not identify speakers; labels arrive with final results (xai-cookbook meeting example, S-WS01A-118). [WS10 pass B 2026-12-13]",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "xAI API",
+        "model_identifier": "grok-voice-transcribe-2.0",
+        "endpoint": "POST https://api.x.ai/v1/stt (multipart file <=500 MB, or url) ; wss://api.x.ai/v1/stt (config as query parameters)",
+        "api_types": [
+          "REST",
+          "WebSocket",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": 0.1,
+        "price_stream_usd_per_hour": 0.2,
+        "price_notes": "Models page: STT (Batch) $0.10/hour, STT (Streaming) $0.20/hour; pricing page: \"$0.10 / hr (REST), $0.20 / hr (Streaming)\"; models API pricing perAudioSecond 277778 and perAudioSecondStreaming 555556 in 1e-10 USD units (= $0.10/h and $0.20/h). Redaction (pii/pci/phi) +$0.05/h.",
+        "free_tier": null,
+        "max_file_size": "500 MB",
+        "max_duration": "Not stated",
+        "formats": "Auto-detected containers: WAV, MP3, OGG, Opus, FLAC, AAC, MP4, M4A, MKV, WebM, AVI, MOV; raw pcm, mulaw, alaw with audio_format + sample_rate; the WebSocket also accepts raw Opus packets (mono)",
+        "rate_limits": "us-east-1: 10 rps, 600 rpm, 100 concurrent sessions (higher tiers up to 50 rps, 3,000 rpm, 500 sessions); eu-west-1: 10 rps, 600 rpm, 10 sessions",
+        "regions_residency": "Clusters us-east-1 and eu-west-1 listed on the models page; residency terms not read",
+        "data_retention": "Not Independently Verified",
+        "training_use": "Not Independently Verified",
+        "byok": "yes",
+        "auth": "Bearer XAI_API_KEY; docs say never expose the key in client-side code and proxy WebSocket connections through a backend (ephemeral tokens documented separately, not read)",
+        "sdks": "@grok/sdk (TypeScript) shown in docs; REST examples for Python/JavaScript",
+        "source_ids": [
+          "S-WS01A-078",
+          "S-WS01A-079",
+          "S-WS01A-080",
+          "S-WS01A-081",
+          "S-WS01A-116",
+          "S-WS01A-117",
+          "S-WS01A-118"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [
+      "Native diarization in batch ($0.10/h) and streaming ($0.20/h)",
+      "38+ languages with auto-detection and mid-recording language switching",
+      "Pipecat primary README (Nov-2026): pooled semantic WER 0.58%, within the ~0.25 pp CI of the leaders (Tier B)"
+    ],
+    "weaknesses": [
+      "Slow time to final in Pipecat (TTFS median 1,126 ms)",
+      "Data-use, retention and residency terms not verified",
+      "Max speakers and max duration not stated"
+    ],
+    "source_ids": [
+      "S-WS01A-078",
+      "S-WS01A-079",
+      "S-WS01A-080",
+      "S-WS01A-081",
+      "S-WS01A-098",
+      "S-WS01A-116",
+      "S-WS01A-117",
+      "S-WS01A-118"
+    ],
+    "confidence": "medium",
+    "notes": "Added by WS10 fixer 2026-12-13 (finding WS01A-ID-001). The 503 seen during research was a local network content filter on the .md variant of the docs page; the HTML docs load normally. Caveat (WS10 fixer pass A, 2026-12-13): the WS10 verifier and the earlier fixer run both read docs.grok.com (S-WS01A-078..081) on 2026-12-13; the re-reviewer and fixer pass A got HTTP 503 on every docs.grok.com URL, so prices, diarization, languages, release date and GA status were not re-read in a third pass. The model's existence and live API are independently confirmed by the Pipecat primary README (S-WS01A-098, Tier B). Re-check docs.grok.com before relying on these details. Pass B (2026-12-13): docs.grok.com still returned HTTP 503. xAI's official GitHub was reachable and independently confirms the model id grok-voice-transcribe-2.0 (SDK known ids also list grok-voice-transcribe-1.0), REST POST /stt with diarize, keyterm, multichannel and redact parameters, and the streaming endpoint wss://api.x.ai/v1/stt with diarize=true and interim results; per the cookbook, interim results carry no speaker labels (S-WS01A-116..118). Prices, 38+ languages, release date and GA status still rest on the two 2026-12-13 docs reads. [WS10 pass B 2026-12-13] Precision note [WS10 final re-review 2026-12-13]: the verifier read only S-WS01A-078 (STT page) and S-WS01A-079 (models page), which support prices, languages and diarize. S-WS01A-080 (pricing) and S-WS01A-081 (release notes), which carry the GA status and the 2026-09-17 date, were read only by the earlier fixer run, so the release date and GA status rest on one read. The verifier had proposed \"GA unverified, release date not found\"."
+  },
+  {
+    "model_id": "meta/muse-voice-transcribe-1.0",
+    "name": "Muse Voice Transcribe 1.0",
+    "developer": "Meta",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "muse-voice-transcribe-1.0",
+    "release_date": null,
+    "architecture": "Not disclosed",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "unknown",
+    "deprecation_notes": "No preview label on the model or docs pages (only Muse Wonder is labelled preview), but Meta Model API launched as a public preview on 2026-07-09 (S-WS01A-077); GA status Not Independently Verified. Release date not found.",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "25 languages with code-switching: Arabic, Bengali, Dutch, English, French, German, Hebrew, Hindi, Indonesian, Italian, Japanese, Kannada, Korean, Malay, Mandarin, Marathi, Polish, Portuguese, Spanish, Tagalog, Tamil, Telugu, Thai, Turkish, Vietnamese",
+    "language_detection": "yes",
+    "code_switching": "documented",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "keywords biasing list (count limit not stated); languageBias hint",
+    "timestamps": "segment",
+    "streaming": "native",
+    "batch": true,
+    "long_form": "/v1/asr/transcribe: request body <=32 MB, audio <=10 min (WAV mono 16-bit, 16 or 24 kHz); realtime session up to 60 min. Longer meetings need chunking or the realtime path.",
+    "native_diarization": "yes",
+    "diarization_notes": "DIARIZATION mode on both realtime and transcribe; speaker labels (A, B, ...) are session-scoped. The model page claims live attribution for 20+ speakers (vendor claim; no documented maximum). Turn-level timestamps only: no word-level timestamps and no confidence scores.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Meta Model API",
+        "model_identifier": "muse-voice-transcribe-1.0",
+        "endpoint": "wss://api.meta.ai/v1/asr/realtime (auth in handshake frame) ; POST https://api.meta.ai/v1/asr/transcribe (multipart, Authorization header)",
+        "api_types": [
+          "WebSocket",
+          "REST"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": 0.18,
+        "price_stream_usd_per_hour": 0.18,
+        "price_notes": "$0.18 per hour of audio processed ($3.00 per 1,000 min on the model page); streaming and non-streaming priced the same; ZDR priced at parity with Standard mode; billed on processed audio, rounded down to whole seconds.",
+        "free_tier": null,
+        "max_file_size": "32 MB request body (transcribe)",
+        "max_duration": "10 min per transcribe request; 60 min per realtime session",
+        "formats": "WAV, mono, 16-bit, 16 or 24 kHz (transcribe)",
+        "rate_limits": "256 concurrent streams and 16,000 streams started per hour (tenant-level), shared by realtime and file transcription; a rejected stream closes with 1013 and a rejected file request returns HTTP 429 (rate-limited requests are not billed)",
+        "regions_residency": "Not stated",
+        "data_retention": "Zero data retention (ZDR) offered at price parity with Standard mode (eligibility and default retention not read)",
+        "training_use": "Not used for training: pricing page says that in Standard mode \"your content is not used to train Meta models\"; Contributor mode (discounts in exchange for training use) \"isn't available for Muse Voice Transcribe\". Summary of vendor docs, not legal advice (WS09).",
+        "byok": "yes",
+        "auth": "API key (Authorization header; realtime auth sent in the handshake frame)",
+        "sdks": "Not verified",
+        "source_ids": [
+          "S-WS01A-082",
+          "S-WS01A-083",
+          "S-WS01A-084"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [
+      "Same $0.18/h for streaming and file transcription, with native streaming diarization",
+      "Led long-form English (7.37%) and streaming diarization (DER 14.51%) in AssemblyAI's competitor-run tables (Tier C)",
+      "Zero data retention priced at parity; Standard-mode content not used for training"
+    ],
+    "weaknesses": [
+      "No word-level timestamps (turn-level only)",
+      "File endpoint limited to 10 min / 32 MB per request",
+      "Lifecycle (preview vs GA) and release date not verified"
+    ],
+    "source_ids": [
+      "S-WS01A-082",
+      "S-WS01A-083",
+      "S-WS01A-084",
+      "S-WS01A-085",
+      "S-WS01A-086",
+      "S-WS01A-077",
+      "S-WS01A-098",
+      "S-WS01A-035"
+    ],
+    "confidence": "medium",
+    "notes": "Added by WS10 fixer 2026-12-13 (finding WS01A-ID-002); links benchmark rows B-WS01A-014, B-WS01A-034 and B-WS01A-043 (reference corrected by WS10 re-review 2026-12-13)."
+  },
+  {
+    "model_id": "zoom/zoom-scribe-en",
+    "name": "Zoom Scribe English (zoom-scribe-en)",
+    "developer": "Zoom",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "zoom-scribe-en",
+    "release_date": null,
+    "architecture": "Not disclosed",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "unknown",
+    "deprecation_notes": "No preview label at API level (only the Live partial-results Captions feature is in preview); GA status and release date not stated.",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "English (en-US)",
+    "language_detection": "no",
+    "code_switching": "not-supported",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "vocabulary (inline) or vocabulary_id (persistent Vocabulary Asset)",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": true,
+    "long_form": "Fast: max 2 h per file, URL input <=300 MB; Batch: up to 1,000 files per job, 2 h / 300 MB per file; Live: session max 120 min. word_time_offsets is available in Fast and Batch only, not Live.",
+    "native_diarization": "yes",
+    "diarization_notes": "config.diarization in Fast, Batch and Live (\"Speaker N\" labels; inline [Speaker N] tags with Text Polishing). Zoom advises fewer than 20 speakers for best results; max not stated.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Zoom (Scribe API)",
+        "model_identifier": "zoom-scribe-en",
+        "endpoint": "Fast: POST https://api.zoom.us/v2/aiservices/scribe/transcribe ; Batch: POST https://api.zoom.us/v2/aiservices/scribe/jobs ; Live: wss://api.zoom.us/v2/aiservices/scribe/live",
+        "api_types": [
+          "REST",
+          "WebSocket"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Billed in Zoom Build Platform credits; the credit rate per audio hour is Not Independently Verified. Live partial results (\"Captions\") are a preview feature that Zoom may temporarily not count against credits.",
+        "free_tier": null,
+        "max_file_size": "300 MB (URL input); 2 MB data-URL body (Fast)",
+        "max_duration": "2 h per file (Fast and Batch); 120 min per Live session (30 s idle timeout)",
+        "formats": "WAV, MP3, M4A, MP4, WebM; mono or stereo; >=8 kHz (16 kHz+ recommended)",
+        "rate_limits": "Batch inputs: a single file, an S3 prefix/container (glob filters) or a manifest of up to 1,000 file URIs; rate limits not verified",
+        "regions_residency": "Not verified",
+        "data_retention": "Not verified",
+        "training_use": "Not verified",
+        "byok": "unknown",
+        "auth": "Bearer access token (Zoom Build Platform app)",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01A-087",
+          "S-WS01A-088",
+          "S-WS01A-089",
+          "S-WS01A-090",
+          "S-WS01A-091"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [
+      "Pipecat primary README (Nov-2026): pooled semantic WER 0.48%, TTFS median 305 ms (Tier B)",
+      "Diarization in Fast, Batch and Live modes"
+    ],
+    "weaknesses": [
+      "English only",
+      "Price not verified (Zoom Build credits)",
+      "No word-level timestamps in Live mode"
+    ],
+    "source_ids": [
+      "S-WS01A-087",
+      "S-WS01A-088",
+      "S-WS01A-089",
+      "S-WS01A-090",
+      "S-WS01A-091",
+      "S-WS01A-098"
+    ],
+    "confidence": "medium",
+    "notes": "Added by WS10 fixer 2026-12-13 (finding WS01A-ID-003; split into one record per Zoom model id, matching WS03 ids)."
+  },
+  {
+    "model_id": "zoom/zoom-scribe-en-pro",
+    "name": "Zoom Scribe API Pro High-Accuracy (zoom-scribe-en-pro)",
+    "developer": "Zoom",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "zoom-scribe-en-pro",
+    "release_date": null,
+    "architecture": "Not disclosed",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "unknown",
+    "deprecation_notes": "No preview label at API level (only the Live partial-results Captions feature is in preview); GA status and release date not stated.",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "English",
+    "language_detection": "no",
+    "code_switching": "not-supported",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "vocabulary (inline) or vocabulary_id (persistent Vocabulary Asset)",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": true,
+    "long_form": "Fast: max 2 h per file, URL input <=300 MB; Batch: up to 1,000 files per job, 2 h / 300 MB per file; Live: session max 120 min. word_time_offsets is available in Fast and Batch only, not Live.",
+    "native_diarization": "yes",
+    "diarization_notes": "config.diarization in Fast, Batch and Live (\"Speaker N\" labels; inline [Speaker N] tags with Text Polishing). Zoom advises fewer than 20 speakers for best results; max not stated.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Zoom (Scribe API)",
+        "model_identifier": "zoom-scribe-en-pro",
+        "endpoint": "Fast: POST https://api.zoom.us/v2/aiservices/scribe/transcribe ; Batch: POST https://api.zoom.us/v2/aiservices/scribe/jobs ; Live: wss://api.zoom.us/v2/aiservices/scribe/live",
+        "api_types": [
+          "REST",
+          "WebSocket"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Billed in Zoom Build Platform credits; the credit rate per audio hour is Not Independently Verified. Live partial results (\"Captions\") are a preview feature that Zoom may temporarily not count against credits.",
+        "free_tier": null,
+        "max_file_size": "300 MB (URL input); 2 MB data-URL body (Fast)",
+        "max_duration": "2 h per file (Fast and Batch); 120 min per Live session (30 s idle timeout)",
+        "formats": "WAV, MP3, M4A, MP4, WebM; mono or stereo; >=8 kHz (16 kHz+ recommended)",
+        "rate_limits": "Batch inputs: a single file, an S3 prefix/container (glob filters) or a manifest of up to 1,000 file URIs; rate limits not verified",
+        "regions_residency": "Not verified",
+        "data_retention": "Not verified",
+        "training_use": "Not verified",
+        "byok": "unknown",
+        "auth": "Bearer access token (Zoom Build Platform app)",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01A-087",
+          "S-WS01A-088",
+          "S-WS01A-089",
+          "S-WS01A-090",
+          "S-WS01A-091"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [
+      "Pipecat primary README (Nov-2026): pooled semantic WER 0.43%, TTFS median 391 ms (Tier B)",
+      "Diarization in Fast, Batch and Live modes"
+    ],
+    "weaknesses": [
+      "Requires premium-model access; never auto-selected (must be named explicitly)",
+      "English only",
+      "Price not verified (Zoom Build credits)"
+    ],
+    "source_ids": [
+      "S-WS01A-087",
+      "S-WS01A-088",
+      "S-WS01A-089",
+      "S-WS01A-090",
+      "S-WS01A-091",
+      "S-WS01A-098"
+    ],
+    "confidence": "medium",
+    "notes": "Added by WS10 fixer 2026-12-13 (finding WS01A-ID-003). Cekura lists a \"Zoom Scribe Pro v2.1\" (WS03 uses zoom/zoom-scribe-en-pro-v2.1); revision mapping to this API id not verified."
+  },
+  {
+    "model_id": "zoom/zoom-scribe-multilingual",
+    "name": "Zoom Scribe Multilingual (zoom-scribe-multilingual)",
+    "developer": "Zoom",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "zoom-scribe-multilingual",
+    "release_date": null,
+    "architecture": "Not disclosed",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "unknown",
+    "deprecation_notes": "No preview label at API level (only the Live partial-results Captions feature is in preview); GA status and release date not stated.",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "10 languages: English (en-US), Arabic (ar-SA, ar-AE), Chinese (zh-CN), French (fr-FR), German (de-DE), Italian (it-IT), Japanese (ja-JP), Korean (ko-KR), Portuguese (pt-BR, pt-PT), Spanish (es-ES)",
+    "language_detection": "yes",
+    "code_switching": "documented",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "vocabulary (inline) or vocabulary_id (persistent Vocabulary Asset)",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": true,
+    "long_form": "Fast: max 2 h per file, URL input <=300 MB; Batch: up to 1,000 files per job, 2 h / 300 MB per file; Live: session max 120 min. word_time_offsets is available in Fast and Batch only, not Live.",
+    "native_diarization": "yes",
+    "diarization_notes": "config.diarization in Fast, Batch and Live (\"Speaker N\" labels; inline [Speaker N] tags with Text Polishing). Zoom advises fewer than 20 speakers for best results; max not stated.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Zoom (Scribe API)",
+        "model_identifier": "zoom-scribe-multilingual",
+        "endpoint": "Fast: POST https://api.zoom.us/v2/aiservices/scribe/transcribe ; Batch: POST https://api.zoom.us/v2/aiservices/scribe/jobs ; Live: wss://api.zoom.us/v2/aiservices/scribe/live",
+        "api_types": [
+          "REST",
+          "WebSocket"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Billed in Zoom Build Platform credits; the credit rate per audio hour is Not Independently Verified. Live partial results (\"Captions\") are a preview feature that Zoom may temporarily not count against credits.",
+        "free_tier": null,
+        "max_file_size": "300 MB (URL input); 2 MB data-URL body (Fast)",
+        "max_duration": "2 h per file (Fast and Batch); 120 min per Live session (30 s idle timeout)",
+        "formats": "WAV, MP3, M4A, MP4, WebM; mono or stereo; >=8 kHz (16 kHz+ recommended)",
+        "rate_limits": "Batch inputs: a single file, an S3 prefix/container (glob filters) or a manifest of up to 1,000 file URIs; rate limits not verified",
+        "regions_residency": "Not verified",
+        "data_retention": "Not verified",
+        "training_use": "Not verified",
+        "byok": "unknown",
+        "auth": "Bearer access token (Zoom Build Platform app)",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01A-087",
+          "S-WS01A-088",
+          "S-WS01A-089",
+          "S-WS01A-090",
+          "S-WS01A-091"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [
+      "Continuous language detection across 10 languages",
+      "Pipecat pooled semantic WER 0.71% (Tier B)"
+    ],
+    "weaknesses": [
+      "Only 10 languages",
+      "Price not verified (Zoom Build credits)"
+    ],
+    "source_ids": [
+      "S-WS01A-087",
+      "S-WS01A-088",
+      "S-WS01A-089",
+      "S-WS01A-090",
+      "S-WS01A-091",
+      "S-WS01A-098"
+    ],
+    "confidence": "medium",
+    "notes": "Added by WS10 fixer 2026-12-13 (finding WS01A-ID-003). Zoom also offers model \"whisper\" (36 languages, continuous detection; revision not stated), a hosted-Whisper candidate route for WS01C/WS02, and per-language zoom-scribe-<language> models."
+  },
+  {
+    "model_id": "deepgram/flux-general-multi",
+    "name": "Flux (multilingual, general)",
+    "developer": "Deepgram",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "flux-general-multi",
+    "release_date": null,
+    "architecture": "Not disclosed",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "unknown",
+    "deprecation_notes": "Listed on the Deepgram models overview with no preview or deprecation markers (read 2026-12-13); release date and GA status not stated.",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "10: en, es, fr, de, hi, ru, pt, ja, it, nl (language_hint parameter)",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "language_hint; keyterm limits not read",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": false,
+    "long_form": "Streaming only (WebSocket /v2/listen)",
+    "native_diarization": "unknown",
+    "diarization_notes": "Conflicting sources [WS10 pass B 2026-12-13]: the diarization page (read by the WS10 verifier and an earlier fixer run on 2026-12-13, S-WS01A-093) lists \"Streaming: Flux STT\" among supported modes, but the official streaming API reference for /v2/listen (AsyncAPI spec synced hourly from developers.deepgram.com, S-WS01A-119) and the official Python SDK V2 client (S-WS01A-121) expose no diarize or diarize_model parameter, and Flux TurnInfo words have no speaker field. Flag changed from yes to unknown until the diarization page can be re-read. Earlier note: The diarization page lists \"Streaming: Flux STT\" among supported modes (streaming diarizer v1); per-model confirmation for flux-general-multi is not stated separately. Max speakers not stated.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Deepgram",
+        "model_identifier": "flux-general-multi",
+        "endpoint": "wss://api.deepgram.com/v2/listen?model=flux-general-multi&language_hint=en&language_hint=es (SDK client.listen.v2.connect)",
+        "api_types": [
+          "WebSocket",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Not Independently Verified: deepgram.com/pricing returned a local network content-filter \"Access Denied\" page (HTTP 503) on 2026-12-12/13; the developer docs were reachable. [WS10 2026-12-13]",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "Opted-out requests: \"retained only for the duration necessary to process the request\"; otherwise Not Independently Verified. [WS10 2026-12-13]",
+        "training_use": "Model Improvement Partnership Program: requests are included unless mip_opt_out=true is set on the request (the page calls participation voluntary; \"Deepgram stores fractional increments of data for the continued improvement of our voice AI models\"; only data contractually included through the Program is used in future training). Under BYOK the app can set mip_opt_out=true on every request. The API reference says \"Refer to our Docs for pricing impacts before setting this to true\" (mip_opt_out, default false; S-WS01A-120), so opting out appears to affect price; the amount is Not Independently Verified. [WS10 pass B 2026-12-13] [WS10 2026-12-13]",
+        "byok": "yes",
+        "auth": "API key (Authorization: Token ...)",
+        "sdks": "Official deepgram-python-sdk (client.listen.v2.connect); other SDKs not verified",
+        "source_ids": [
+          "S-WS01A-092",
+          "S-WS01A-093",
+          "S-WS01A-094",
+          "S-WS01A-095",
+          "S-WS01A-120",
+          "S-WS01A-119",
+          "S-WS01A-121"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [
+      "Voice-agent turn detection in 10 languages"
+    ],
+    "weaknesses": [
+      "Streaming only",
+      "Price Not Independently Verified (pricing page blocked locally)",
+      "Lifecycle not stated",
+      "Streaming diarization unconfirmed: the diarization page and the /v2/listen API reference conflict [WS10 pass B 2026-12-13]"
+    ],
+    "source_ids": [
+      "S-WS01A-092",
+      "S-WS01A-093",
+      "S-WS01A-094",
+      "S-WS01A-095",
+      "S-WS01A-120",
+      "S-WS01A-119",
+      "S-WS01A-121"
+    ],
+    "confidence": "low",
+    "notes": "Added by WS10 fixer 2026-12-13 (finding WS01A-ID-008 / COM-010: the multilingual Flux id appears on the Deepgram models overview)."
+  }
+]

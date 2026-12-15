@@ -1,0 +1,29 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+coval-wildasr-noisegap-wer,zoom/zoom-scribe-en-pro-v2.1,True,1.5,1.5,10.0,10.0,1,B-WS03-2873,"streaming, quality sweep; host Zoom",A,B-WS03-2873
+coval-wildasr-noisegap-wer,assemblyai/assemblyai-stt-3-7-realtime-agent,True,1.6,1.5,9.375,9.6296,1,B-WS03-2874,"streaming, quality sweep; host AssemblyAI",A,B-WS03-2874
+coval-wildasr-noisegap-wer,aircaps/aircaps-live-1,True,1.7,1.5,8.8235,9.2593,1,B-WS03-2876,"streaming, quality sweep; host AirCaps AI",A,B-WS03-2876
+coval-wildasr-noisegap-wer,assemblyai/universal-3-5-pro,True,1.7,1.5,8.8235,8.8889,1,B-WS03-2877,"streaming, quality sweep; host AssemblyAI",A,B-WS03-2877
+coval-wildasr-noisegap-wer,reson8/rumble-2,True,1.7,1.5,8.8235,8.5185,1,B-WS03-2875,"streaming, quality sweep; host Reson8",A,B-WS03-2875
+coval-wildasr-noisegap-wer,assemblyai/universal-3-6-pro,True,1.8,1.5,8.3333,8.1481,1,B-WS03-2880,"streaming, quality sweep; host AssemblyAI",A,B-WS03-2880
+coval-wildasr-noisegap-wer,polyai/dialog-owl-1.0,True,1.8,1.5,8.3333,7.7778,1,B-WS03-2878,"streaming, quality sweep; host PolyAI",A,B-WS03-2878
+coval-wildasr-noisegap-wer,zoom/zoom-scribe-en,True,1.8,1.5,8.3333,7.4074,1,B-WS03-2879,"streaming, quality sweep; host Zoom",A,B-WS03-2879
+coval-wildasr-noisegap-wer,nari/qwen3-asr-fast,True,2.2,1.5,6.8182,7.037,1,B-WS03-2881,"streaming, quality sweep; host Nari Labs",A,B-WS03-2881
+coval-wildasr-noisegap-wer,qwen/qwen3-asr-1.7b,True,2.6,1.5,5.7692,6.6667,1,B-WS03-2882,"streaming, quality sweep; host Baseten",A,B-WS03-2882
+coval-wildasr-noisegap-wer,reson8/resonant-1,True,2.6,1.5,5.7692,6.2963,1,B-WS03-2883,"streaming, quality sweep; host Reson8",A,B-WS03-2883
+coval-wildasr-noisegap-wer,google/gemini-3.5-transcribe,True,2.8,1.5,5.3571,5.9259,1,B-WS03-2884,"streaming, quality sweep; host Gemini",A,B-WS03-2884
+coval-wildasr-noisegap-wer,google/chirp_3,True,2.9,1.5,5.1724,5.5556,1,B-WS03-2885,"streaming, quality sweep; host Google",A,B-WS03-2885
+coval-wildasr-noisegap-wer,soniox/stt-rt-v6,True,3.3,1.5,4.5455,5.1852,1,B-WS03-2886,"streaming, quality sweep; host Soniox",A,B-WS03-2886
+coval-wildasr-noisegap-wer,krisp/krisp-realtime-stt-agents-v1,True,3.6,1.5,4.1667,4.8148,1,B-WS03-2887,"streaming, quality sweep; host Krisp",A,B-WS03-2887
+coval-wildasr-noisegap-wer,cartesia/ink-2,True,3.7,1.5,4.0541,4.4444,1,B-WS03-2888,"streaming, quality sweep; host Cartesia",A,B-WS03-2888
+coval-wildasr-noisegap-wer,google/chirp_2,True,4.2,1.5,3.5714,4.0741,1,B-WS03-2889,"streaming, quality sweep; host Google",A,B-WS03-2889
+coval-wildasr-noisegap-wer,openai/gpt-realtime-whisper,True,4.3,1.5,3.4884,3.7037,1,B-WS03-2890,"streaming, quality sweep; host OpenAI",A,B-WS03-2890
+coval-wildasr-noisegap-wer,saidwire/saidwire-en-2026-10-30,True,4.3,1.5,3.4884,3.3333,1,B-WS03-2891,"streaming, quality sweep; host Saidwire",A,B-WS03-2891
+coval-wildasr-noisegap-wer,elevenlabs/scribe_v2_realtime,True,4.7,1.5,3.1915,2.963,1,B-WS03-2892,"streaming, quality sweep; host ElevenLabs",A,B-WS03-2892
+coval-wildasr-noisegap-wer,elevenlabs/scribe_v3_live,True,4.7,1.5,3.1915,2.5926,1,B-WS03-2893,"streaming, quality sweep; host ElevenLabs",A,B-WS03-2893
+coval-wildasr-noisegap-wer,speechmatics/linden-1,True,5.1,1.5,2.9412,2.2222,1,B-WS03-2895,"streaming, quality sweep; host Speechmatics",A,B-WS03-2895
+coval-wildasr-noisegap-wer,krisp/krisp-realtime-stt-humans-v1,True,5.2,1.5,2.8846,1.8519,1,B-WS03-2896,"streaming, quality sweep; host Krisp",A,B-WS03-2896
+coval-wildasr-noisegap-wer,smallest/pulse,True,5.6,1.5,2.6786,1.4815,1,B-WS03-2898,"streaming, quality sweep; host Smallest",A,B-WS03-2898
+coval-wildasr-noisegap-wer,gradium/default,True,7.0,1.5,2.1429,1.1111,1,B-WS03-2900,"streaming, quality sweep; host Gradium",A,B-WS03-2900
+coval-wildasr-noisegap-wer,assemblyai/universal-streaming-english,True,7.3,1.5,2.0548,0.7407,1,B-WS03-2901,"streaming, quality sweep; host AssemblyAI",A,B-WS03-2901
+coval-wildasr-noisegap-wer,gladia/solaria-1,True,7.3,1.5,2.0548,0.3704,1,B-WS03-2902,"streaming, quality sweep; host Gladia",A,B-WS03-2902
+coval-wildasr-noisegap-wer,guava/daytona-stt,True,7.6,1.5,1.9737,0.0,1,B-WS03-2903,"streaming, quality sweep; host Guava",A,B-WS03-2903

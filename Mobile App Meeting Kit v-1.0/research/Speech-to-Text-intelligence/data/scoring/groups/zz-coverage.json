@@ -1,0 +1,21 @@
+{
+ "_doc": "Coverage-critic additions (attempt 1, 2026-12-13). Written after the family curators (aa, oal, stress, diar, assemblyai, multi, local). Every uncovered benchmark key with >=3 catalogued models was reviewed; decisions per key are in data/scoring/derived/coverage-notes.md. Only one group is added, and it is chart-only: no uncovered key met the comparability rules for a scored group without double counting or mixing harnesses/configurations.",
+ "groups": [
+  {
+   "group_id": "zz-indic-diarbench-wder",
+   "title": "Indic DiarBench (Sarvam AI + AI4Bharat) - WDER, cloud diarization services, 22 Indian languages",
+   "rationale": "Completes the Indic DiarBench trio next to multi-diarbench-der and multi-diarbench-cpwer, with the same harness rows (S-WS05-061: collar 0 s, overlap scored, one single-channel mix, duration-weighted over each system's supported languages). Chart-only for the same reason as those groups: each system's aggregate covers only its own supported-language subset, so the scored audio differs per system (brief rule 9), and the benchmark is co-authored by a ranked vendor (Sarvam row tier C). The GPT-4o row B-WS05-845 is excluded for the unresolved model identity (WS10 ID-06), as in the DER and cpWER groups. The WS07 copies (evaluator 'Indic DiarBench authors') are not selected. Level 2 (near- and far-field meetings plus in-the-wild audio).",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": ["chart-only"],
+   "include": [
+    {"evaluator": "^Sarvam AI \\+ AI4Bharat \\(vendor co-authored\\)$", "dataset": "^Indic DiarBench$", "metric": "^WDER$"}
+   ],
+   "exclude": [
+    {"benchmark_ids": ["B-WS05-845"]}
+   ]
+  }
+ ]
+}

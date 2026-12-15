@@ -1,0 +1,596 @@
+{
+  "workstream": "WS07",
+  "lens": "commercial-legal-privacy-platform",
+  "auditor": "WS10",
+  "audit_date": "2026-12-13",
+  "status": "complete",
+  "planned_claims": [
+    "P01 AMI licence CC BY 4.0, free, commercial OK (report 3.1, 3.8)",
+    "P02 CHiME-6: free non-commercial licence only for not-for-profit orgs; commercial licence GBP 2,000 perpetual",
+    "P03 NOTSOFAR-1: data CC BY 4.0, code MIT, free",
+    "P04 AliMeeting SLR119 CC BY-SA 4.0",
+    "P05 AISHELL-4 SLR111 CC BY-SA 4.0",
+    "P06 talkbank/callhome HF cc-by-nc-sa-4.0, gated",
+    "P07 Earnings-21 / Earnings-22 CC BY-SA 4.0; release fixes 202206/202408",
+    "P08 SPGISpeech academic research and internal use only; gated; private test",
+    "P09 GigaSpeech non-commercial, gated + form (C3 apache-2.0 contradiction)",
+    "P10 GigaSpeech 2 non-commercial, gated",
+    "P11 LibriSpeech CC BY 4.0",
+    "P12 Common Voice exclusively via Mozilla Data Collective since Oct 2025; v28.0 2026-12; terms on MDC NIV; originally CC0",
+    "P13 FLEURS CC BY 4.0",
+    "P14 MLS CC BY 4.0",
+    "P15 VoxPopuli data CC0, code/models CC BY-NC 4.0, repo archived",
+    "P16 TED-LIUM 3 CC BY-NC-ND 3.0",
+    "P17 ICSI CC BY 4.0",
+    "P18 MISP 2025 registration password, all rights reserved",
+    "P19 Ego4D licence, ~48 h approval, credentials expire after 14 days, via Lab22",
+    "P20 VoxConverse CC BY 4.0 annotations, audio not available from VGG",
+    "P21 MSDWild research-only licence agreement",
+    "P22 EdAcc CC BY-SA",
+    "P23 CORAAL CC BY-NC-SA 4.0",
+    "P24 AfriSpeech-200 CC BY-NC-SA 4.0 gated",
+    "P25 Svarah CC BY 4.0 gated",
+    "P26 IndicVoices CC BY 4.0 gated",
+    "P27 Kathbath CC0 packaging",
+    "P28 Vistaar code MIT",
+    "P29 MUCS SLR104 CC BY-SA 4.0",
+    "P30 ASCEND CC BY-SA 4.0",
+    "P31 CS-Dialogue CC BY-NC-SA 4.0 academic only",
+    "P32 Bangor Miami TalkBank licence not verified",
+    "P33 CS-FLEURS CC BY-NC 4.0",
+    "P34 HiKE data licence not verified",
+    "P35 AfriSwitch licence not verified",
+    "P36 Perle-ai/ASR_Code_Switch licence/access",
+    "P37 Indic DiarBench open access (licence)",
+    "P38 MLC-SLM 2026 via Nexdata (terms not verified)",
+    "P39 CHiME-8 per-scenario licences (DiPCo omitted)",
+    "P40 Open ASR Leaderboard multilingual_evals gated (HTTP 401)",
+    "P41 AppTek Call-Center released by AppTek (licence)",
+    "P42 Deepgram multi: models, 55 languages, language_hint Nova-3 only, per-word language, endpointing=100, flux-general-multi",
+    "P43 AssemblyAI STT-3.7 code switching 32 languages mid-sentence; Universal-2 legacy 2 langs incl English; threshold 0.3",
+    "P44 ElevenLabs Scribe v3 / v3 Live mid-sentence switching; secondary_language_codes v3 only; num_speakers max 32; file <5 GB",
+    "P45 OpenAI gpt-transcribe recommended; languages param; whisper-1/gpt-4o-*-transcribe deprecated shutdown 2027-02-26; 25 MB limit",
+    "P46 Google chirp_3 auto = most prevalent language; no diarization in streaming",
+    "P47 Azure LID candidates <=4 at-start / <=10 continuous; no intra-sentence switching; may bill more than audio duration",
+    "P48 AWS Transcribe batch multi-language ID; streaming >=2 options; Swedish/Vietnamese not with LID",
+    "P49 Speechmatics auto batch-only; bilingual packs; Melia 1 / Oak 1 automatic switching",
+    "P50 Soniox per-token LID; 60+ languages; STT v6",
+    "P51 Gladia solaria-1 code_switching per utterance; live uses Solaria-1",
+    "P52 Sarvam saaras:v4 23 languages; codemix; REST <=30 s; Batch <=2 h; diarization batch only; keyterms 50; Saarika deprecated",
+    "P53 Mistral voxtral-mini-transcribe-3-0 alias -latest; 50+ languages",
+    "P54 NVIDIA parakeet-tdt-0.6b-v3 commercial use OK / canary-1b-v2 cc-by-4.0",
+    "P55 Qwen3-ASR-1.7B apache-2.0",
+    "P56 Omnilingual ASR code+models Apache 2.0, corpus CC BY 4.0"
+  ],
+  "findings": [
+    {
+      "finding_id": "WS07-COM-07",
+      "severity": "critical",
+      "location": "WS07-datasets-multilingual.md §3.7 Azure AI Speech row ('Language param needed? Yes: candidate list required'; 'Intra-sentential switching: No'); §3.6 cross-benchmark pattern 1 ('Segment-level LID (Azure) is structurally unable to emit two languages in one sentence'); §3.7 Product implication ('Only a few vendors document the first case explicitly ... The most widely documented counter-example is Azure'); S-WS07-045",
+      "claim": "Azure cannot switch language mid-sentence and needs a candidate list, so it is the counter-example and is excluded from the 'route code-mixed speech only to documented intra-sentential models' set.",
+      "issue_type": "outdated",
+      "verdict": "corrected",
+      "evidence": "That holds only for classic at-start/continuous LID (the language-identification page still says 'Continuous LID doesn't support changing languages within the same sentence'). Azure Speech now documents three newer multilingual paths. (1) MAI-Transcribe in Azure Speech (updated 2026-12-03): models MAI-Transcribe-2.5 and MAI-Transcribe-2, 'By default, the model operates in multilingual mode', 60/65 languages; feature table: 'Code switching | Automatic | For commonly blended language pairs such as Hinglish and Spanglish, handles conversations that move between languages mid-utterance'. Regions: centralindia, centralus, eastus, northeurope, southeastasia, swedencentral, westeurope, westus, westus2. (2) how-to-recognize-speech (updated 2026-11-30): 'Multilingual post-stream refinement' is 'Generally available', 'Language scope: Multiple supported languages in one session, including language switching', 'Language configuration: Use open-range automatic language detection without a candidate language list'. (3) Fast transcription offers 'the latest multi-lingual speech transcription model without specifying the locale codes' and Azure LLM Speech ('multilingual and automatically detects the languages in your audio when you omit [locales]'). All Tier C; no independent CS test of these models found. The Perle WER 43.6 measured continuous LID only.",
+      "evidence_url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/mai-transcribe",
+      "proposed_correction": "Split the Azure row in two: (a) 'Azure Speech classic real-time / continuous LID': candidate list required (≤4 / ≤10), no mid-sentence switching, Perle 43.6 (unchanged). (b) 'Azure Speech MAI-Transcribe-2 / 2.5 (fast transcription enhancedMode)': no language param needed (multilingual default); intra-sentential switching documented ('mid-utterance', Hinglish/Spanglish; Tier C, no independent test); regional availability as listed. Add a row for multilingual post-stream refinement (GA, real-time, open-range LID with language switching; granularity not stated). Rewrite pattern 1 and the Product implication: Azure classic LID is the counter-example, but Azure MAI-Transcribe is a vendor-documented candidate for mode (c), pending a test. Sources: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-recognize-speech ; https://learn.microsoft.com/en-us/azure/ai-services/speech-service/fast-transcription-create"
+    },
+    {
+      "finding_id": "WS07-COM-11",
+      "severity": "critical",
+      "location": "WS07-datasets-multilingual.md §3.1 CHiME-6 row (Licence/access: 'Free non-commercial licence only for not-for-profit orgs; commercial licence GBP 2,000 perpetual (S-WS07-106)'); §3.1 CHiME-8 DASR row ('CHiME-6 licence'); §3.8 Far-field and Long-form rows ('CHiME-6 commercial licence GBP 2,000'); WS07-sources.csv S-WS07-106",
+      "claim": "A company must buy a GBP 2,000 commercial licence to use CHiME-6 (CHiME-5 audio).",
+      "issue_type": "outdated",
+      "verdict": "corrected",
+      "evidence": "The legacy CHiME-6 challenge page (chimechallenge.github.io/chime6/download.html) still says 'All other organisations will require a commercial license regardless of intended usage. Commericial licences cost 2,000 GBP'. But the same data is now distributed as OpenSLR SLR150 'CHiME-6' with 'License: Attribution-ShareAlike 4.0 (CC BY-SA 4.0 International)', covering train 97G / dev 11G / eval 12G, transcriptions and floorplans, plus a LICENSE.txt described as 'CHiME-5 CC BY-SA 4.0 license'. The file (fetched from the openslr.trmal.net mirror) begins 'Attribution-ShareAlike 4.0 International' and asks users to cite Barker et al. 2018. The official CHiME-8 tool chime-utils downloads CHiME-6 automatically from it (chime_utils/dgen/chime6.py: CORPUS_URL = \"https://us.openslr.org/resources/150/\"), and the CHiME-8 Task 1 data page says CHiME-6, DiPCo and NOTSOFAR1 are generated 'using chime-utils (automatic download and generation)'. CC BY-SA 4.0 permits commercial use with attribution and share-alike.",
+      "evidence_url": "https://openslr.trmal.net/150/",
+      "proposed_correction": "CHiME-6 licence -> 'CC BY-SA 4.0 via OpenSLR SLR150 (free, commercial use permitted with attribution + share-alike; cite Barker et al. 2018). The legacy chimechallenge.github.io page still describes the older Sheffield non-commercial / GBP 2,000 commercial licence; record the conflict and confirm with the organisers or counsel before relying on either (not legal advice).' Update the CHiME-8 row and §3.8 (remove the GBP 2,000 constraint). Mixer 6 (LDC, via challenge registration) stays the only restricted CHiME-8 scenario. Sources: https://openslr.trmal.net/resources/150/LICENSE.txt ; https://raw.githubusercontent.com/chimechallenge/chime-utils/main/chime_utils/dgen/chime6.py ; https://www.openslr.org/150/"
+    },
+    {
+      "finding_id": "WS07-COM-01",
+      "severity": "important",
+      "location": "WS07-datasets-multilingual.md §3.2 AfriSwitch row (Licence/access: 'Released by Intron Health (licence not verified)'); §3.8 Code-switching row (Licence constraint: 'CS-Dialogue and CS-FLEURS non-commercial')",
+      "claim": "AfriSwitch licence not verified; §3.8 recommends AfriSwitch for the code-switching evaluation suite and names only CS-Dialogue and CS-FLEURS as non-commercial.",
+      "issue_type": "license",
+      "verdict": "corrected",
+      "evidence": "HF dataset intronhealth/AfriSwitch: licence tag cc-by-nc-sa-4.0; API gated='manual'; page: 'You need to agree to share your Hugging Face information to access this dataset'; card text: 'License: CC BY NC SA 4.0' and 'Licensing Information: Released under Attribution-NonCommercial-ShareAlike 4.0 (CC BY NC SA 4.0)'; 'distributed as a single test split (evaluation-only benchmark)'.",
+      "evidence_url": "https://huggingface.co/datasets/intronhealth/AfriSwitch",
+      "proposed_correction": "§3.2 AfriSwitch Licence/access -> 'CC BY-NC-SA 4.0; gated on HF (intronhealth/AfriSwitch, accept conditions); evaluation-only test split'. §3.8 Code-switching Licence constraint -> 'CS-Dialogue, CS-FLEURS and AfriSwitch non-commercial (also AfriSpeech-200/Dialog, CORAAL)'. Add the HF card as a source."
+    },
+    {
+      "finding_id": "WS07-COM-08",
+      "severity": "important",
+      "location": "WS07-datasets-multilingual.md §3.7 AssemblyAI rows ('Streaming CS: Not documented' for AssemblyAI-STT-3.7 and Universal-2); §5 gap 3; S-WS07-037 note 'streaming not addressed'",
+      "claim": "AssemblyAI: streaming code-switching not documented.",
+      "issue_type": "outdated",
+      "verdict": "corrected",
+      "evidence": "The AssemblyAI models page lists AssemblyAI-STT-3.7-Realtime-Agent ('Multilingual voice agents with native code-switching across 32 languages'; 'successor to Universal-3.6 Pro Realtime') and Universal-3.6 Pro Realtime ('32 languages with native code switching'; 'remains fully supported'; id universal-3-6-pro). AssemblyAI-STT-3.7-Realtime ('Supports 32 languages ... and realtime speaker labels') has no code-switching statement. The same page confirms the batch identifier ('set speech_models to [\"assemblyai-stt-3-7\", \"universal-2\"]') and says Universal-3.5 Pro (universal-3-5-pro) 'is deprecated'. The code-switching page itself does not mention streaming (that part of the report stands).",
+      "evidence_url": "https://www.assemblyai.com/docs/getting-started/models",
+      "proposed_correction": "AssemblyAI Streaming CS -> 'Documented (vendor) for AssemblyAI-STT-3.7-Realtime-Agent and Universal-3.6 Pro Realtime (universal-3-6-pro), 32 languages, native code switching; not stated for AssemblyAI-STT-3.7-Realtime (notetaker model)'. Granularity and quality are undocumented (gap 4 stands). Note the lifecycle of the AssemblyAI Universal-3.x names used in benchmark rows (Universal-3.5 Pro deprecated) for the identity auditor."
+    },
+    {
+      "finding_id": "WS07-COM-09",
+      "severity": "important",
+      "location": "WS07-datasets-multilingual.md §3.2 Bangor Miami row (Licence/access 'TalkBank (citation rules); licence text not verified'); §3.1 CALLHOME English / CALLHOME multilingual rows; §3.8 Code-switching and Two-speaker telephone rows",
+      "claim": "Bangor Miami licence not verified; TalkBank access needs only citation; Bangor Miami and CALLHOME recommended for the evaluation suite with no constraint on how they may be processed.",
+      "issue_type": "privacy",
+      "verdict": "corrected",
+      "evidence": "TalkBank Ground Rules: 'Except where otherwise indicated, the use of TalkBank data is governed by the Creative Commons CC BY-NC-SA 4.0 copyright license. This license precludes the incorporation of the data in commercial products ... Registered commercial enterprises can be allowed access to data for the development of algorithms, but the data themselves cannot be included in models.' 'Redistribution: TalkBank media materials cannot be redistributed on the web without case-by-case permission from the corpus contributor.' 'Web Processing: Users cannot upload TalkBank data to web-based processing systems unless those systems include assurance that they will not keep the data. In particular, data can only be uploaded for processing by OpenAI, Anthropic, Google, Rev-AI and similar systems if the user has specifically selected the option for non-storage of data.' The Bangor Miami page adds: 'In accordance with TalkBank rules, any use of data from this corpus must be accompanied by at least one of the above references.'",
+      "evidence_url": "https://talkbank.org/0share/rules.html",
+      "proposed_correction": "Bangor Miami and TalkBank CALLHOME: 'TalkBank Ground Rules: CC BY-NC-SA 4.0 unless otherwise indicated; registered commercial enterprises may get access for algorithm development, but the data may not be included in models; no web redistribution; uploading to cloud ASR/LLM APIs only with a non-storage / zero-retention option selected; citation required'. In §3.8 add: 'benchmarking cloud APIs on TalkBank corpora requires zero-retention settings on every API (or local-only runs); confirm commercial access with TalkBank'. Hedge as not legal advice."
+    },
+    {
+      "finding_id": "WS07-COM-10",
+      "severity": "important",
+      "location": "WS07-datasets-multilingual.md §3.1 MISP 2025 (MISP-Meeting) row (Licence/access: 'Registration password; \"all rights reserved\" (S-WS07-161)'; Known issues 'Restrictive licence'); WS07-sources.csv S-WS07-161 note",
+      "claim": "MISP-Meeting licence = registration password plus 'all rights reserved'.",
+      "issue_type": "license",
+      "verdict": "corrected",
+      "evidence": "'© All rights reserved' is the website footer on every MISP 2025 page, not the data licence. The data page says 'This dataset is available under the specified license. Before using the corpus, please navigate to the Registration page to sign up. After registering, you will receive a download password.' The download/registration page says 'This dataset is available under licence. Please download and read the data license agreement. If you accept all license terms, please fill and sign the license agreement, then upload it during the registration.' It links to 'doc/Non-commercial Data License Agreement for MISP-Meeting.pdf' (HTTP 200, 6-page PDF; title from the file name; body text mostly not machine-extractable).",
+      "evidence_url": "https://mispchallenge.github.io/mispchallenge2025/download.html",
+      "proposed_correction": "Licence/access -> 'Signed Non-commercial Data License Agreement for MISP-Meeting (PDF), uploaded at registration; download password issued after approval. Not usable for commercial evaluation without separate permission.' Drop 'all rights reserved' (site footer). Add the download page and the PDF as sources."
+    },
+    {
+      "finding_id": "WS07-COM-12",
+      "severity": "important",
+      "location": "WS07-datasets-multilingual.md §3.3 MLC-SLM 2nd challenge row (Access: 'Via Nexdata challenge page (terms not verified)'); §3.8 Multilingual meetings row (MLC-SLM 2026 bolded as a primary dataset; Licence constraint 'Check Nexdata terms')",
+      "claim": "MLC-SLM 2026 is recommended as a primary multilingual-meeting evaluation set; access terms not verified.",
+      "issue_type": "license",
+      "verdict": "corrected",
+      "evidence": "Nexdata challenge page (describes the 2026 2nd challenge as current): 'The datasets will only be used for the purpose of the workshop challenge'; 'redistribution or any other use is strictly prohibited'; 'By registering, you agree to the Data Use Agreement'; download link after approval 'within 7 days'; for the open-source evaluation set 'a short registration form is required before download'. No licence is named, and the page does not say whether data stays available after the challenge. The paper (arXiv 2609.27514) points to the same page for data.",
+      "evidence_url": "https://www.nexdata.ai/competition/mlc-slm",
+      "proposed_correction": "Access -> 'Nexdata Data Use Agreement: challenge-purpose use only; redistribution or any other use prohibited; registration + approval'. In §3.8, demote MLC-SLM 2026 from primary to 'reference only (challenge results), not usable for the app's own benchmark unless Nexdata grants separate (likely commercial) terms'. Keep Indic DiarBench (CC BY 4.0) and AliMeeting/AISHELL-4 (CC BY-SA 4.0) as the usable multilingual-meeting sets. Not legal advice."
+    },
+    {
+      "finding_id": "WS07-COM-15",
+      "severity": "important",
+      "location": "WS07-datasets-multilingual.md §3.3 Omnilingual-MsASR row (Access: 'GitHub'; Relevance 'High for long multi-speaker stress tests'); §3.8 Long-form row (recommends Omnilingual-MsASR; licence constraint names only CORAAL as non-commercial)",
+      "claim": "Omnilingual-MsASR is an accessible GitHub benchmark recommended for the long-form evaluation suite, with no licence constraint stated.",
+      "issue_type": "license",
+      "verdict": "corrected",
+      "evidence": "Paper appendix C 'Data Statement and License' (arXiv 2610.29455v2): 'For third-party original audio/video, this dataset provides only index references and text annotation results. It does not include, copy or redistribute any such original audio/video content ... users must comply with the terms of service of the original content platforms.' 'The above indexes and text annotations are licensed under CC BY-NC 4.0.' Ethics section: 'All videos are publicly available on YouTube, and Omnilingual-MsASR is released for non-commercial research only.' Repository: https://github.com/QwenLM/Omnilingua-Bench/tree/main/Omnilingua-MSpeaker (Qwen team).",
+      "evidence_url": "https://arxiv.org/html/2610.29455v2",
+      "proposed_correction": "Access -> 'Annotations + YouTube index only (no audio), CC BY-NC 4.0, non-commercial research only; audio must be fetched from YouTube under its ToS; repo QwenLM/Omnilingua-Bench'. In §3.8 Long-form, add Omnilingual-MsASR to the non-commercial constraint list. Flag a possible COI if Qwen models are ranked on it. Not legal advice."
+    },
+    {
+      "finding_id": "WS07-COM-02",
+      "severity": "minor",
+      "location": "WS07-datasets-multilingual.md §3.3 (AppTek Call-Center Access 'Released by AppTek'), §3.2 (HiKE 'data licence not verified'; Perle 'HF Perle-ai/ASR_Code_Switch' with no licence), §3.3 (Indic DiarBench 'open access'), §3.8 licence-constraint column",
+      "claim": "Licences of four newer benchmarks that §3.8 recommends are left blank or 'not verified': AppTek Call-Center Dialogues, HiKE, Perle ASR_Code_Switch, Indic DiarBench.",
+      "issue_type": "missing-source",
+      "verdict": "corrected",
+      "evidence": "HF API/cards (2026-12-13): apptek-com/apptek_callcenter_dialogues licence cc-by-sa-4.0, not gated, card 'License: CC BY-SA 4.0' and intended 'exclusively for evaluation and analysis rather than model training'; thetaone-ai/HiKE licence tag apache-2.0, not gated (GitHub ThetaOne-AI/HiKE LICENSE is Apache 2.0); Perle-ai/ASR_Code_Switch licence mit, not gated, card '## Licence MIT'; sarvamai/indic-diarbench licence cc-by-4.0, not gated, card 'This dataset is released under the CC BY 4.0 license'.",
+      "evidence_url": "https://huggingface.co/datasets/apptek-com/apptek_callcenter_dialogues",
+      "proposed_correction": "Fill the licence cells: AppTek Call-Center Dialogues CC BY-SA 4.0 (HF apptek-com/apptek_callcenter_dialogues, ungated, evaluation use); HiKE Apache-2.0 per HF metadata (thetaone-ai/HiKE); Perle ASR_Code_Switch MIT per HF card; Indic DiarBench CC BY 4.0 (ungated). Add these four as commercially usable for internal evaluation in §3.8, subject to each card's attribution/share-alike terms. Sources: https://huggingface.co/api/datasets/thetaone-ai/HiKE ; https://huggingface.co/datasets/Perle-ai/ASR_Code_Switch/raw/main/README.md ; https://huggingface.co/datasets/sarvamai/indic-diarbench/raw/main/README.md"
+    },
+    {
+      "finding_id": "WS07-COM-03",
+      "severity": "minor",
+      "location": "WS07-datasets-multilingual.md §4 C3 (GigaSpeech licence contradiction); §3.1 GigaSpeech / GigaSpeech 2 rows",
+      "claim": "C3: the apache-2.0 label comes from the Open ASR Leaderboard paper and probably refers to the GigaSpeech code/toolkit.",
+      "issue_type": "license",
+      "verdict": "corrected",
+      "evidence": "The HF dataset cards themselves carry license: apache-2.0 (speechcolab/gigaspeech and speechcolab/gigaspeech2 metadata tags 'license:apache-2.0'). Their gating prompt states 'SpeechColab does not own the copyright of the audio files. For researchers and educators who wish to use the audio files for non-commercial research and/or educational purposes...' and term 1 'Researcher shall use the Database only for non-commercial research and educational purposes'; access needs a Google form plus HF gate.",
+      "evidence_url": "https://huggingface.co/api/datasets/speechcolab/gigaspeech",
+      "proposed_correction": "C3 root cause: 'the HF card metadata itself is tagged apache-2.0, which the Open ASR paper copied; the binding access terms restrict the audio to non-commercial research/education and SpeechColab disclaims audio copyright'. Verdict stays: treat GigaSpeech and GigaSpeech 2 audio as non-commercial. Add the same caveat to the GigaSpeech 2 row."
+    },
+    {
+      "finding_id": "WS07-COM-04",
+      "severity": "minor",
+      "location": "WS07-datasets-multilingual.md §3.1 SPGISpeech row (Known issues: 'licence blocks commercial evaluation pipelines'); §3.8 ('SPGISpeech research/internal only')",
+      "claim": "SPGISpeech licence is 'Academic research and internal use only' and 'blocks commercial evaluation pipelines'.",
+      "issue_type": "license",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Kensho Terms of Usage (HF gating prompt): '1.1 The Content is provided for academic research purposes and internal use only and must not be used to: assemble or create a database; construct or facilitate the construction of products which compete with the Content; identify or attempt to identify or contact any individual; or link to another dataset' ... 'You shall not modify the Content; create derivative works based on the Content, rewrite or reprocess the Content except as expressly provided herein. You must not publish, display, transfer or redistribute the Content ... without prior written consent from Kensho.' HF licence tag 'other'; gated=auto with name/email/institution fields.",
+      "evidence_url": "https://huggingface.co/api/datasets/kensho/spgispeech",
+      "proposed_correction": "Replace 'licence blocks commercial evaluation pipelines' with: 'Kensho Terms of Usage: academic research and internal use only; no redistribution, derivative works or reprocessing except as provided, no competing products. Whether internal benchmarking by a company counts as permitted internal use is a legal question (not legal advice; confirm with Kensho or counsel). Published results need Kensho consent.'"
+    },
+    {
+      "finding_id": "WS07-COM-05",
+      "severity": "minor",
+      "location": "WS07-datasets-multilingual.md §2 discovery log ('hf-audio/multilingual_evals ... HTTP 401 (gated)'), §3.3 Open ASR Leaderboard row ('multilingual CSVs gated (HTTP 401)'), §3.4 caveat (iii), S-WS07-030 notes",
+      "claim": "The Open ASR Leaderboard multilingual result CSVs (hf-audio/multilingual_evals) are gated (HTTP 401).",
+      "issue_type": "other",
+      "verdict": "corrected",
+      "evidence": "GET https://huggingface.co/api/datasets/hf-audio/multilingual_evals returns {\"error\":\"Invalid username or password.\"} (401), which is what the Hub returns for a private or non-existent repo. Gated repos still expose their metadata to anonymous callers (e.g. speechcolab/gigaspeech returns gated='auto'). So the repo is private or not public, not gated: access cannot be requested.",
+      "evidence_url": "https://huggingface.co/api/datasets/hf-audio/multilingual_evals",
+      "proposed_correction": "Say 'private / not publicly accessible (HTTP 401 on the Hub API; no request-access gate)', not 'gated'. The conclusion that live per-language numbers are Not Independently Verified stands."
+    },
+    {
+      "finding_id": "WS07-COM-06",
+      "severity": "minor",
+      "location": "WS07-datasets-multilingual.md §3.2 AfriSwitch row (Size '61.36 h, 18,861 utterances'; Pair(s) '16 African languages × English'); WS07-sources.csv S-WS07-004",
+      "claim": "AfriSwitch: 16 African languages × English, 61.36 h, 18,861 utterances.",
+      "issue_type": "other",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "The public HF release card (intronhealth/AfriSwitch, last modified 2026-09-07) states 14 African languages ('Amharic, Pidgin, Kinyarwanda, Yoruba, Hausa, Oromo, Igbo, Zulu, French, Shona, Swahili, Tswana, Luganda, Afrikaans, each switching with English'), 'Total duration: 54.41 hours', 'Total utterances: 16,602', test split only. The report's figures come from the paper (S-WS07-004), which may describe a larger internal set. Outside the commercial lens; noted for the identity/numbers auditors.",
+      "evidence_url": "https://huggingface.co/datasets/intronhealth/AfriSwitch",
+      "proposed_correction": "Add: 'public HF release: 14 languages × English, 54.41 h, 16,602 utterances (test only); paper reports 16 languages / 61.36 h / 18,861 utterances'. State which one the cited WERs use."
+    },
+    {
+      "finding_id": "WS07-COM-13",
+      "severity": "minor",
+      "location": "WS07-datasets-multilingual.md §3.1 Common Voice row ('current CV terms on MDC Not Independently Verified (S-WS07-144)'); S-WS07-144 note",
+      "claim": "Common Voice terms on Mozilla Data Collective are Not Independently Verified.",
+      "issue_type": "missing-source",
+      "verdict": "corrected",
+      "evidence": "The MDC 'Mozilla Common Voice' organisation page (linked from the official cv-dataset README) lists Common Voice datasets with 'License : CC0-1.0' (e.g. CV 7.0 Single Word Target Segment, CV v24 en-AU subset, Spontaneous Speech shared-task bundles). The MDC dataset UI's download acknowledgements read 'You agree that you will not re-host or re-share this dataset' and 'You agree not to attempt to determine the identity of speakers in the Common Voice dataset'. The MDC FAQ (19 Aug 2025) says CV datasets are exclusive to MDC so consent revocations can be honoured: 'Our new terms reflect this.' The Scripted Speech v28.0 entry itself was not opened (JS-rendered listing).",
+      "evidence_url": "https://mozilladatacollective.com/organization/cmfh0j9o10006ns07jq45h7xk",
+      "proposed_correction": "Common Voice licence/access -> 'CC0-1.0 label on MDC; download through MDC only, with click-through terms: no re-hosting or re-sharing, no speaker re-identification; consent-revocation driven (pin the version and re-download; do not mirror internally beyond need)'. Keep 'v28.0 entry not individually opened' as a caveat."
+    },
+    {
+      "finding_id": "WS07-COM-14",
+      "severity": "minor",
+      "location": "WS07-datasets-multilingual.md §3.1 CHiME-8 DASR row (Licence/access: 'Mixed per scenario (CHiME-6 licence, LDC Mixer 6, NOTSOFAR CC BY 4.0)')",
+      "claim": "CHiME-8 DASR licences are mixed per scenario; DiPCo not listed.",
+      "issue_type": "missing-source",
+      "verdict": "corrected",
+      "evidence": "DiPCo (Dinner Party Corpus), the fourth CHiME-8 scenario, is on Zenodo record 8122551 with licence 'cdla-permissive-1.0', access_right 'open' (published 2020-07-25). chime-utils downloads it from https://zenodo.org/records/8122551/files/DipCo.tgz. CHiME-8 Mixer 6 needs an LDC request form, filed only after challenge registration ('After approval, LDC will provide Mixer 6 Speech to the participants (note that it differs from the data in LDC website)').",
+      "evidence_url": "https://zenodo.org/api/records/8122551",
+      "proposed_correction": "CHiME-8 licences -> 'CHiME-6 CC BY-SA 4.0 (OpenSLR SLR150; see WS07-COM-11), DiPCo CDLA-Permissive-1.0 (Zenodo), NOTSOFAR-1 CC BY 4.0, Mixer 6 via LDC request after challenge registration (challenge-specific version)'. So three of four scenarios are commercially usable for evaluation, subject to attribution / share-alike."
+    },
+    {
+      "finding_id": "WS07-COM-16",
+      "severity": "minor",
+      "location": "WS07-datasets-multilingual.md §3.3 LongSpeech row (Access: 'Public')",
+      "claim": "LongSpeech access = Public.",
+      "issue_type": "license",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "LongSpeech (arXiv 2601.13539) is built from 'LibriSpeech, TED-LIUM v3, SPGISpeech, VoxPopuli, CommonVoice, AISHELL-2, IWSLT, and a custom movie dialogue corpus ... with licenses that permit research use'. It therefore inherits TED-LIUM 3 CC BY-NC-ND 3.0, SPGISpeech's Kensho research/internal-use terms and AISHELL-2's restricted terms; the arXiv paper itself is CC BY-NC-ND 4.0.",
+      "evidence_url": "https://arxiv.org/html/2601.13539",
+      "proposed_correction": "Access -> 'Public for research; inherits component licences (TED-LIUM NC-ND, SPGISpeech Kensho terms, AISHELL-2 restricted), so it is not cleared for commercial evaluation without checking each component'."
+    },
+    {
+      "finding_id": "WS07-COM-17",
+      "severity": "minor",
+      "location": "WS07-datasets-multilingual.md §3.1 Kathbath row (Licence/access 'CC0 packaging (S-WS07-183)')",
+      "claim": "Kathbath licence = CC0 packaging.",
+      "issue_type": "license",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "IndicSUPERB README: 'We license the actual packaging of all this data under the Creative Commons CC0 license (\"no rights reserved\")', 'We do not own any of the raw text used in creating this dataset. The text data comes from the IndicCorp dataset'; code and models MIT. The HF copy ai4bharat/Kathbath is tagged license cc-by-4.0 and is gated (gated=auto).",
+      "evidence_url": "https://raw.githubusercontent.com/AI4Bharat/IndicSUPERB/master/README.md",
+      "proposed_correction": "Licence/access -> 'CC0 for the packaging per the IndicSUPERB README; HF copy tagged CC BY 4.0 and gated; raw text from IndicCorp (not owned by AI4Bharat)'. Both labels are permissive; keep attribution to be safe."
+    },
+    {
+      "finding_id": "WS07-COM-18",
+      "severity": "minor",
+      "location": "WS07-datasets-multilingual.md §3.1 CORAAL row ('CC BY-NC-SA 4.0'; Known issues 'Non-commercial'); §3.8 Long-form row ('CORAAL non-commercial')",
+      "claim": "CORAAL is non-commercial (CC BY-NC-SA 4.0).",
+      "issue_type": "license",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "ORAAL CORAAL page: 'CORAAL is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike (4.0) International license ... It is available for free and is downloadable from the above link. Please visit the CORAAL User Guide for other licensing options.'",
+      "evidence_url": "https://oraal.github.io/coraal",
+      "proposed_correction": "Add: 'other licensing options are offered via the CORAAL User Guide, so a commercial licence may be negotiable'. This matters because CORAAL is one of the few public long-form accented sets."
+    },
+    {
+      "finding_id": "WS07-COM-19",
+      "severity": "minor",
+      "location": "WS07-datasets-multilingual.md §3.7 OpenAI rows ('gpt-transcribe (recommended)'; 'gpt-4o-transcribe, gpt-4o-mini-transcribe, gpt-4o-transcribe-diarize, whisper-1 ... Deprecated, shutdown 2027-02-26')",
+      "claim": "OpenAI: gpt-transcribe recommended; the gpt-4o / whisper-1 family shuts down on 2027-02-26.",
+      "issue_type": "other",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Deprecations page: whisper-1, gpt-4o-transcribe, gpt-4o-mini-transcribe (incl. gpt-4o-mini-transcribe-2025-12-15) and gpt-4o-transcribe-diarize announced 2026-08-26, shutdown 2027-02-26, recommended replacement 'gpt-live-transcribe or gpt-transcribe'. Separately, gpt-4o-mini-transcribe-2025-03-20 was announced 2026-07-20 and shuts down 2027-01-20 (replacement gpt-4o-mini-transcribe-2025-12-15). The STT guide routes live audio to Realtime transcription with gpt-live-transcribe.",
+      "evidence_url": "https://developers.openai.com/api/docs/deprecations",
+      "proposed_correction": "Add a row 'OpenAI gpt-live-transcribe (recommended realtime replacement): code-switching not documented'. Note that the dated snapshot gpt-4o-mini-transcribe-2025-03-20 shuts down earlier, on 2027-01-20. Any benchmark row that used that snapshot (e.g. vendor-run 'GPT-4o mini Transcribe' numbers) refers to a model retired within ~5 weeks of this audit."
+    },
+    {
+      "finding_id": "WS07-COM-20",
+      "severity": "minor",
+      "location": "WS07-datasets-multilingual.md §3.7 Mistral voxtral-mini-transcribe-3-0 row; S-WS07-047",
+      "claim": "Mistral voxtral-mini-transcribe-3-0 (alias voxtral-mini-transcribe-latest), 50+ languages; lifecycle not stated.",
+      "issue_type": "other",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Mistral model page: 'Voxtral Mini Transcribe 3', labelled 'Premier' and 'Public Preview', version v3.0, API id voxtral-mini-transcribe-3-0, alias voxtral-mini-transcribe-latest, 'multilingual transcription, diarization and context biasing in over 50 languages', price $0.0035 per minute (= $0.21/h). Language parameter, LID and code-switching are not stated (the report is correct).",
+      "evidence_url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-0",
+      "proposed_correction": "Add lifecycle 'Public Preview' to the row. Do not route production code-mixed audio to it until it is GA and CS behaviour is documented."
+    },
+    {
+      "finding_id": "WS07-COM-21",
+      "severity": "minor",
+      "location": "WS07-datasets-multilingual.md §3.8 licence-constraint column ('AMI CC BY 4.0 (commercial OK)', 'CS-Dialogue and CS-FLEURS non-commercial', 'SPGISpeech research/internal only'); §3.1 Known issues ('licence blocks commercial evaluation pipelines'); §6 checklist row 'Licence verified before calling a dataset commercially usable'",
+      "claim": "Dataset licences are turned into commercial-use conclusions with no legal hedge and no distinction between internal commercial evaluation, training and redistribution.",
+      "issue_type": "license",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "The report has no 'not legal advice' or 'confirm with counsel' wording (grep: no matches for 'legal advice', 'counsel', 'legal review'). The primary terms read in this audit draw different lines on internal evaluation by a company. CS-Dialogue bans 'commercial product development' and binds for-profit employers. TalkBank lets 'registered commercial enterprises ... access to data for the development of algorithms' but not inclusion in models, and allows cloud upload only with non-storage. Kensho allows 'internal use' but bars reprocessing and redistribution. AppTek CC BY-SA 4.0 is 'intended exclusively for evaluation'. CHiME-6 is now CC BY-SA 4.0 on OpenSLR.",
+      "evidence_url": "https://talkbank.org/0share/rules.html",
+      "proposed_correction": "Add one hedge sentence to §3.8: 'Licence readings are research notes, not legal advice; confirm with counsel before commercial use.' Add a column 'internal commercial evaluation: yes / no / ask licensor' and a column 'cloud-API upload allowed? (retention constraints)'. Fill them from the primary terms cited in WS07-COM-01/04/09/10/11/12/15."
+    },
+    {
+      "finding_id": "WS07-COM-22",
+      "severity": "minor",
+      "location": "WS07-datasets-multilingual.md §2 discovery log / §3.2 code-switching benchmarks",
+      "claim": "The 2024-2026 code-switching dataset sweep is complete (CS-FLEURS, CS-Dialogue, HiKE, AfriSwitch, AfriCodeSwitch, Perle, Nepali-English podcast, CoSE-E).",
+      "issue_type": "other",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "The official Common Voice release README lists a third dataset type, 'Code Switching | CS | Alpha | -- | -- | --'. The code-switching README: 'Code Switching is an upcoming Common Voice modality where contributors produce speech that naturally switches between two or more languages within a single utterance ... currently gated to alpha testers. Status: Alpha test phase -- no releases yet.' Common Voice datasets are labelled CC0-1.0 on MDC.",
+      "evidence_url": "https://raw.githubusercontent.com/common-voice/cv-dataset/main/datasets/code-switching/README.md",
+      "proposed_correction": "Add to the discovery log as a watch item: 'Mozilla Common Voice Code Switching (alpha, no release as of 2026-12-13); likely CC0 via MDC, so it would be the first openly licensed intra-utterance CS set if released'."
+    }
+  ],
+  "confirmed": [
+    {
+      "id": "C01",
+      "claim": "AMI corpus licence CC BY 4.0, free; commercial use OK (report 3.1 / 3.8). Licence page: 'The AMI corpus and its annotations are released under the Creative Commons Attribution 4.0 license agreement (also called CC BY 4.0)'; HF edinburghcstr/ami cc-by-4.0, not gated. (An older Edinburgh non-commercial licence text on the page sits inside an HTML comment and is not in force on the page.)",
+      "evidence_url": "https://groups.inf.ed.ac.uk/ami/corpus/license.shtml"
+    },
+    {
+      "id": "C03",
+      "claim": "ICSI Meeting Corpus signals and transcripts CC BY 4.0 ('All of the signals and transcription, and some of the annotations, have been released publicly under ... CC BY 4.0')",
+      "evidence_url": "https://groups.inf.ed.ac.uk/ami/icsi/"
+    },
+    {
+      "id": "C04",
+      "claim": "talkbank/callhome (HF) licence cc-by-nc-sa-4.0 and gated (gated=auto; Company + Country fields)",
+      "evidence_url": "https://huggingface.co/api/datasets/talkbank/callhome"
+    },
+    {
+      "id": "C05",
+      "claim": "GigaSpeech audio access limited to non-commercial research/educational purposes, gated + Google form ('Researcher shall use the Database only for non-commercial research and educational purposes')",
+      "evidence_url": "https://huggingface.co/api/datasets/speechcolab/gigaspeech"
+    },
+    {
+      "id": "C06",
+      "claim": "GigaSpeech 2 non-commercial and gated (same SpeechColab Terms of Access as GigaSpeech, gated=auto)",
+      "evidence_url": "https://huggingface.co/api/datasets/speechcolab/gigaspeech2"
+    },
+    {
+      "id": "C07",
+      "claim": "LibriSpeech CC BY 4.0 (HF openslr/librispeech_asr cc-by-4.0, not gated)",
+      "evidence_url": "https://huggingface.co/api/datasets/openslr/librispeech_asr"
+    },
+    {
+      "id": "C08",
+      "claim": "FLEURS CC BY 4.0 (HF google/fleurs cc-by-4.0, not gated)",
+      "evidence_url": "https://huggingface.co/api/datasets/google/fleurs"
+    },
+    {
+      "id": "C09",
+      "claim": "Multilingual LibriSpeech CC BY 4.0 (HF facebook/multilingual_librispeech cc-by-4.0)",
+      "evidence_url": "https://huggingface.co/api/datasets/facebook/multilingual_librispeech"
+    },
+    {
+      "id": "C10",
+      "claim": "VoxPopuli data CC0 ('The dataset is distributet under CC0 license, see also European Parliament's legal notice for the raw data')",
+      "evidence_url": "https://huggingface.co/datasets/facebook/voxpopuli/raw/main/README.md"
+    },
+    {
+      "id": "C11",
+      "claim": "CORAAL HF copy (bezzam/coraal) cc-by-nc-sa-4.0 - consistent with the report's NC-SA verdict in C2",
+      "evidence_url": "https://huggingface.co/api/datasets/bezzam/coraal"
+    },
+    {
+      "id": "C12",
+      "claim": "AfriSpeech-200 CC BY-NC-SA 4.0 and gated (gated=manual); Afrispeech-Dialog also cc-by-nc-sa-4.0",
+      "evidence_url": "https://huggingface.co/api/datasets/intronhealth/afrispeech-200"
+    },
+    {
+      "id": "C13",
+      "claim": "IndicVoices CC BY 4.0, gated (gated=auto)",
+      "evidence_url": "https://huggingface.co/api/datasets/ai4bharat/IndicVoices"
+    },
+    {
+      "id": "C14",
+      "claim": "ASCEND (CAiRE/ASCEND) CC BY-SA 4.0",
+      "evidence_url": "https://huggingface.co/api/datasets/CAiRE/ASCEND"
+    },
+    {
+      "id": "C15",
+      "claim": "CS-Dialogue CC BY-NC-SA 4.0, academic/non-commercial only (terms: 'Any commercial use, including ... commercial product development, commercial speech recognition services ... is strictly prohibited'; for-profit employers are bound too)",
+      "evidence_url": "https://huggingface.co/datasets/BAAI/CS-Dialogue/raw/main/README.md"
+    },
+    {
+      "id": "C16",
+      "claim": "CS-FLEURS licence cc-by-nc-4.0 ('licensed under CC BY 4.0 for Non-Commercial use')",
+      "evidence_url": "https://huggingface.co/datasets/byan/cs-fleurs/raw/main/README.md"
+    },
+    {
+      "id": "C17",
+      "claim": "EdAcc licence CC BY-SA (card: 'Public Domain, Creative Commons Attribution-ShareAlike International Public License (CC-BY-SA)', link to by-sa/4.0)",
+      "evidence_url": "https://huggingface.co/datasets/edinburghcstr/edacc/raw/main/README.md"
+    },
+    {
+      "id": "C18",
+      "claim": "Common Voice: 'Effective October 2025, Mozilla Common Voice datasets are now exclusively available through Mozilla Data Collective' (HF common_voice_17_0 card; repo emptied)",
+      "evidence_url": "https://huggingface.co/datasets/mozilla-foundation/common_voice_17_0/raw/main/README.md"
+    },
+    {
+      "id": "C19",
+      "claim": "NOTSOFAR-1 data CC BY 4.0 ('The data provided in this repository is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0)'); code MIT (LICENSE 'MIT License, Copyright (c) Microsoft Corporation')",
+      "evidence_url": "https://raw.githubusercontent.com/microsoft/NOTSOFAR1-Challenge/main/README.md"
+    },
+    {
+      "id": "C20",
+      "claim": "Earnings-21 and Earnings-22 READMEs carry a CC BY-SA 4.0 licence badge; release notes 202206 and 202408 changed references",
+      "evidence_url": "https://raw.githubusercontent.com/revdotcom/speech-datasets/main/earnings21/README.md"
+    },
+    {
+      "id": "C21",
+      "claim": "VoxPopuli licence table: data CC0 (raw data also subject to European Parliament legal notice); pre-trained models and code CC BY-NC 4.0",
+      "evidence_url": "https://raw.githubusercontent.com/facebookresearch/voxpopuli/main/README.md"
+    },
+    {
+      "id": "C22",
+      "claim": "VoxConverse annotations under CC BY 4.0 ('available to download for research purposes under a CC BY 4.0 ... The copyright remains with the original owners of the video')",
+      "evidence_url": "https://raw.githubusercontent.com/joonson/voxconverse/master/README.md"
+    },
+    {
+      "id": "C23",
+      "claim": "Vistaar MIT-licensed (README: 'The license applies to all the fine-tuned language models'; repo LICENSE MIT)",
+      "evidence_url": "https://raw.githubusercontent.com/AI4Bharat/vistaar/master/README.md"
+    },
+    {
+      "id": "C24",
+      "claim": "Omnilingual ASR code and models Apache 2.0; facebook/omnilingual-asr-corpus CC-BY-4.0",
+      "evidence_url": "https://raw.githubusercontent.com/facebookresearch/omnilingual-asr/main/README.md"
+    },
+    {
+      "id": "C25",
+      "claim": "Deepgram Multilingual Code Switching: available on Nova-2, Nova-3, nova-3-medical and flux-general-multi; 'Nova-3 multilingual supports 55 languages'; language=multi; optional repeatable language_hint biases but does not restrict and is Nova-3 only ('Nova-2 doesn't support language_hint'); per-word 'language' field; 'We recommend using an endpointing value of 100 ms for code-switching'; 'Deepgram Flux STT Multilingual handles code-switching natively' (v2/listen)",
+      "evidence_url": "https://developers.deepgram.com/docs/multilingual-code-switching"
+    },
+    {
+      "id": "C26",
+      "claim": "Azure classic LID: candidates 'up to four languages for at-start LID or up to 10 languages for continuous LID'; service 'returns one of the candidate languages provided even if those languages weren't in the audio'; 'Continuous LID doesn't support changing languages within the same sentence'; 'the billed duration can exceed the duration of audio you send' (replayed 1-3 s overlap + rounding)",
+      "evidence_url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-identification"
+    },
+    {
+      "id": "C27",
+      "claim": "OpenAI: gpt-transcribe recommended; 'languages' replaces 'language' (don't send both); returns detected languages or [] when unreliable; code-switching not mentioned; 'Files can be up to 25 MB'; whisper-1, gpt-4o-transcribe, gpt-4o-mini-transcribe, gpt-4o-transcribe-diarize deprecated (announced 2026-08-26), shutdown 2027-02-26, replacement gpt-live-transcribe or gpt-transcribe",
+      "evidence_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "id": "C28",
+      "claim": "AssemblyAI: 'AssemblyAI-STT-3.7 natively handles code switching across 32 languages'; 'the model follows speakers as they shift mid-sentence between languages'; Universal-2 (Legacy): 'A maximum of two language codes can be set, and one of them must be \"en\"'; code_switching_confidence_threshold default 0.3; on STT-3.7 'language_codes accepts any number of languages and English is not required'; batch id assemblyai-stt-3-7",
+      "evidence_url": "https://www.assemblyai.com/docs/speech-to-text/pre-recorded-audio/code-switching"
+    },
+    {
+      "id": "C29",
+      "claim": "ElevenLabs: Scribe v3 'Secondary languages for mixed-language audio'; Scribe v3 Live 'Multilingual mode for mid-sentence language switches'; 90+ languages; diarization up to 32 speakers; files up to 5 GB; up to 15 hours (standard mode)",
+      "evidence_url": "https://elevenlabs.io/docs/capabilities/speech-to-text"
+    },
+    {
+      "id": "C30",
+      "claim": "Google chirp_3: 'Language-agnostic audio transcription: Automatically infers and transcribes in the most prevalent language' (GA); diarization in Recognize/BatchRecognize but not StreamingRecognize; code-switching not mentioned",
+      "evidence_url": "https://docs.cloud.google.com/speech-to-text/v2/docs/chirp_3-model"
+    },
+    {
+      "id": "C31",
+      "claim": "AWS Transcribe: batch identifies the dominant language or 'all languages spoken'; optional list of 'two or more languages'; streaming 'must have a minimum of two additional language options'; 'Swedish and Vietnamese are not currently supported with language identification'",
+      "evidence_url": "https://docs.aws.amazon.com/transcribe/latest/dg/lang-id.html"
+    },
+    {
+      "id": "C32",
+      "claim": "Speechmatics: bilingual/multi packs ar_en, en_ms, cmn_en, cmn_en_ms_ta, es (domain bilingual-en), en_ta, tl 'including speakers who switch between the languages in that pack'; 'auto' 'Currently supported with Batch transcription only'; 'The Melia 1 and Oak 1 models are multilingual ... switch between them automatically, without language selection' (no auto option or pack codes)",
+      "evidence_url": "https://docs.speechmatics.com/speech-to-text/languages"
+    },
+    {
+      "id": "C33",
+      "claim": "Soniox: enable_language_identification; 'Language identification in Soniox is performed at the token level'; 'trained to maintain sentence-level coherence'; real-time tags may be revised; site banner 'v6'",
+      "evidence_url": "https://docs.soniox.com/stt/concepts/language-identification"
+    },
+    {
+      "id": "C34",
+      "claim": "Gladia: language_config.code_switching=true with languages list; detection 'on each utterance'; 'Do not enable code_switching with an empty languages list' (100+ languages, misdetections); 'Live transcription uses Solaria-1' (live CS support implied, not stated outright)",
+      "evidence_url": "https://docs.gladia.io/chapters/language/code-switching"
+    },
+    {
+      "id": "C35",
+      "claim": "Sarvam: saaras:v4 default; 23 languages (22 Indic + English); five modes incl. codemix ('English words in English and Indic words in native script'); language_code returns 'the most predominant language'; REST 30 s, Batch 2 h/file; diarization via Batch (up to 20 speakers); keyterms up to 50; Saarika listed as deprecated; Saaras v3 legacy",
+      "evidence_url": "https://docs.sarvam.ai/api/api-guides-tutorials/models/saaras"
+    },
+    {
+      "id": "C36",
+      "claim": "Mistral voxtral-mini-transcribe-3-0, alias voxtral-mini-transcribe-latest, 'over 50 languages'; language parameter / LID / code-switching not stated",
+      "evidence_url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-3-0"
+    },
+    {
+      "id": "C37",
+      "claim": "NVIDIA parakeet-tdt-0.6b-v3 and canary-1b-v2 weights CC BY 4.0 (commercial use permitted with attribution), not gated",
+      "evidence_url": "https://huggingface.co/api/models/nvidia/parakeet-tdt-0.6b-v3"
+    },
+    {
+      "id": "C38",
+      "claim": "Qwen3-ASR-1.7B and -0.6B Apache-2.0, not gated",
+      "evidence_url": "https://huggingface.co/api/models/Qwen/Qwen3-ASR-1.7B"
+    },
+    {
+      "id": "C39",
+      "claim": "AliMeeting (SLR119) 'License: CC BY-SA 4.0'; 118.75 h; 212/8/20 sessions",
+      "evidence_url": "https://www.openslr.org/119/"
+    },
+    {
+      "id": "C40",
+      "claim": "AISHELL-4 (SLR111) 'License: CC BY-SA 4.0'; 211 sessions, 4-8 speakers, 120 h",
+      "evidence_url": "https://www.openslr.org/111/"
+    },
+    {
+      "id": "C41",
+      "claim": "MUCS 2021 sub-task 2 (SLR104) 'License: CC BY-SA 4.0'; Hi-En 89.86 h / 5.18 h, Bn-En 46.11 h / 7.02 h",
+      "evidence_url": "https://www.openslr.org/104/"
+    },
+    {
+      "id": "C42",
+      "claim": "CORAAL 'licensed under a Creative Commons Attribution-NonCommercial-ShareAlike (4.0) International license'; free download (page also points to 'other licensing options' in the User Guide)",
+      "evidence_url": "https://oraal.github.io/coraal"
+    },
+    {
+      "id": "C43",
+      "claim": "Ego4D: licence agreement executed via lab22.ai; credentials in ~48 h; 'once approved your access credentials will expire in 14 days'",
+      "evidence_url": "https://ego4d-data.org/docs/start-here/"
+    },
+    {
+      "id": "C44",
+      "claim": "VoxConverse: 'The audio files are currently not available on this website'; dataset 'available to download for research purposes under a CC BY 4.0'; 'copyright remains with the original owners of the video'",
+      "evidence_url": "https://www.robots.ox.ac.uk/~vgg/data/voxconverse/"
+    },
+    {
+      "id": "C45",
+      "claim": "TED-LIUM release 3 'licensed under Creative Commons BY-NC-ND 3.0. All talks and text are property of TED Conferences LLC'",
+      "evidence_url": "https://www.tensorflow.org/datasets/catalog/tedlium"
+    },
+    {
+      "id": "C46",
+      "claim": "Svarah released under CC BY 4.0 and gated on HF ('You need to agree to share your Hugging Face information to access this dataset'; 'This dataset is released under the CC BY 4.0')",
+      "evidence_url": "https://huggingface.co/datasets/ai4bharat/Svarah"
+    },
+    {
+      "id": "C47",
+      "claim": "LDC catalog still unavailable ('The catalog is temporarily unavailable while maintenance is being performed') for LDC2015S04 (SEAME), LDC97S42 (CALLHOME English), LDC2022S14 on 2026-12-13, so LDC fees and terms remain Not Independently Verified (the report's NIV label is correct)",
+      "evidence_url": "https://catalog.ldc.upenn.edu/LDC2015S04"
+    },
+    {
+      "id": "C48",
+      "claim": "VoxPopuli GitHub repo 'was archived by the owner on Oct 31, 2023. It is now read-only'",
+      "evidence_url": "https://github.com/facebookresearch/voxpopuli"
+    },
+    {
+      "id": "C49",
+      "claim": "parakeet-tdt-0.6b-v3 'automatically detects the language of the audio and transcribes it without requiring additional prompting'; 'ready for commercial/non-commercial use'; canary-1b-v2 transcribe() examples pass source_lang/target_lang; 'ready for commercial/non-commercial use'",
+      "evidence_url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3/raw/main/README.md"
+    },
+    {
+      "id": "C50",
+      "claim": "Omnilingual ASR LLM models offer optional language conditioning (lang=['eng_Latn',...]; '{language_code}_{script}' format)",
+      "evidence_url": "https://raw.githubusercontent.com/facebookresearch/omnilingual-asr/main/README.md"
+    },
+    {
+      "id": "C51",
+      "claim": "Kensho SPGISpeech: HF licence 'other', gated (Full name / Email / Institution / accept Terms of Usage); 'academic research purposes and internal use only'",
+      "evidence_url": "https://huggingface.co/api/datasets/kensho/spgispeech"
+    },
+    {
+      "id": "C52",
+      "claim": "Open ASR Leaderboard Space reads the multilingual results from hf-audio/multilingual_evals using a TOKEN_HUB secret; VERSIONS entry '12-12-2026' = version 1.19.0 ('Multilingual ranking now rewards broad coverage')",
+      "evidence_url": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard/raw/main/init.py"
+    },
+    {
+      "id": "C53",
+      "claim": "ElevenLabs convert endpoint: secondary_language_codes supported by scribe_v3; 'The maximum amount of speakers that can be predicted is 32'; 'The file size must be less than 5.0GB'",
+      "evidence_url": "https://elevenlabs.io/docs/api-reference/speech-to-text/convert"
+    },
+    {
+      "id": "C54",
+      "claim": "MSDWild: 'The database is ONLY for research purposes'; usage per MSDWILD licence agreement; materials removable on request of video owners",
+      "evidence_url": "https://github.com/X-LANCE/MSDWILD"
+    },
+    {
+      "id": "C55",
+      "claim": "Common Voice Scripted Speech latest v28.0 (2026-12), 296 languages; Spontaneous Speech v6.0; downloads via Mozilla Data Collective",
+      "evidence_url": "https://raw.githubusercontent.com/common-voice/cv-dataset/main/README.md"
+    },
+    {
+      "id": "C56",
+      "claim": "CHiME-7 DASR: Mixer 6 Speech (challenge-specific transcribed subset of LDC2013S03) obtained through LDC ('available from the LDC free of charge'); CHiME-5 data obtained under licence from the University of Sheffield (2023 page)",
+      "evidence_url": "https://www.chimechallenge.org/challenges/chime7/task1/data"
+    }
+  ],
+  "notes": [
+    "Method (2026-12-13): Hugging Face Hub API for licence tags, gating and card text of 30+ dataset/model repos and the Open ASR Leaderboard Space. Raw GitHub READMEs/LICENSE files (raw.githubusercontent.com; api.github.com and github.com were unreachable by curl, so github.com pages were read via WebFetch). curl for learn.microsoft.com, Deepgram, Google Cloud, AWS, Sarvam, CHiME, Edinburgh AMI/ICSI, TalkBank, MISP, Ego4D, VGG, TFDS, Mozilla Data Collective, Zenodo, OpenSLR mirror openslr.trmal.net. WebFetch for OpenAI, AssemblyAI, ElevenLabs, Speechmatics, Soniox, Gladia, Mistral, openslr.org and Nexdata. WebSearch was not used.",
+    "Untrusted content: WebFetch reported that the AssemblyAI code-switching page's front matter contained instructions to use a site-search API. They were ignored; only page facts were used.",
+    "Unverifiable: the LDC catalog was still in maintenance on 2026-12-13 (LDC2015S04, LDC97S42, LDC2022S14), so SEAME, Switchboard/Fisher, CALLHOME, DIHARD and Mixer 6 fees and terms stay Not Independently Verified. The report's NIV label is correct. The MISP-Meeting licence PDF was downloaded, but its body uses CID fonts and no PDF tool was available, so its title comes from the file name.",
+    "Scope: WS07 makes no pricing, rate-limit, retention, BYOK or platform-capture claims of its own. Its commercial surface is dataset licences/access terms and vendor language-handling docs. Privacy-relevant dataset terms found: TalkBank (cloud upload only with non-storage selected), CS-Dialogue (participant withdrawal must be honoured; no re-identification), MDC Common Voice (no re-hosting, no speaker identification).",
+    "For the other auditors (outside this lens): (a) the Open ASR Leaderboard Space was RUNNING on 2026-12-13 (API runtime stage), unlike the report's 'unreachable', and its VERSIONS log shows v1.18.2 (09-12-2026) removed nvidia/canary-qwen-2.5b, which bears on report C10. (b) The AssemblyAI models page lists Universal-3.5 Pro as deprecated and no longer shows a 'Universal-3 Pro', so check the lifecycle/naming of B-WS07-058 'assemblyai/universal-3-pro'. (c) The AfriSwitch public release is 14 languages / 54.41 h / 16,602 utterances vs the paper's 16 / 61.36 h / 18,861 (WS07-COM-06).",
+    "Legal hedge: licence readings in this audit are research notes, not legal advice. The CHiME-6 (WS07-COM-11) and SPGISpeech (WS07-COM-04) points in particular should be confirmed with the licensors or counsel."
+  ],
+  "claims_checked": 77,
+  "confirmed_count": 55
+}

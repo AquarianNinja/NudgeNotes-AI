@@ -1,0 +1,14 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+oal-arxiv-v4-multilingual-it-wer,elevenlabs/scribe_v2,True,2.58,2.58,10.0,10.0,1,B-WS03-1748,paper Table 4 entry 'ElevenLabs Scribe v2',A,B-WS03-1748
+oal-arxiv-v4-multilingual-it-wer,coherelabs/cohere-transcribe-03-2026,True,3.44,2.58,7.5,9.1667,1,B-WS03-1767,paper Table 4 entry 'Cohere Labs Transcribe',A,B-WS03-1767
+oal-arxiv-v4-multilingual-it-wer,hf-audio/omniasr-llm-7b-v2,True,3.75,2.58,6.88,8.3333,1,B-WS03-1780,paper Table 4 entry 'Meta Omnilingual ASR LLM 7B v2',A,B-WS03-1780
+oal-arxiv-v4-multilingual-it-wer,meta/omniasr_llm_7b,True,3.8,2.58,6.7895,7.5,1,B-WS03-1801,paper Table 4 entry 'Meta Omnilingual ASR LLM 7B (v1)',A,B-WS03-1801
+oal-arxiv-v4-multilingual-it-wer,mistralai/voxtral-small-24b-2507,True,3.91,2.58,6.5985,6.6667,1,B-WS03-1760,paper Table 4 entry 'Mistral AI Voxtral Small 24B',A,B-WS03-1760
+oal-arxiv-v4-multilingual-it-wer,assemblyai/universal-3-pro,True,3.94,2.58,6.5482,5.8333,1,B-WS03-1754,paper Table 4 entry 'AssemblyAI Universal 3 Pro',A,B-WS03-1754
+oal-arxiv-v4-multilingual-it-wer,microsoft/phi-4-multimodal-instruct,True,4.15,2.58,6.2169,5.0,1,B-WS03-1787,paper Table 4 entry 'Microsoft Phi 4 Multimodal Instruct',A,B-WS03-1787
+oal-arxiv-v4-multilingual-it-wer,openai/whisper-large-v3,True,4.69,2.58,5.5011,4.1667,1,B-WS03-1808,paper Table 4 entry 'OpenAI Whisper Large v3',A,B-WS03-1808
+oal-arxiv-v4-multilingual-it-wer,hf-audio/omniasr-ctc-7b-v2,True,4.79,2.58,5.3862,3.3333,1,B-WS03-1829,paper Table 4 entry 'Meta Omnilingual ASR CTC 7B v2',A,B-WS03-1829
+oal-arxiv-v4-multilingual-it-wer,nvidia/parakeet-tdt-0.6b-v3,True,4.81,2.58,5.3638,2.5,1,B-WS03-1815,paper Table 4 entry 'NVIDIA Parakeet TDT 0.6B v3',A,B-WS03-1815
+oal-arxiv-v4-multilingual-it-wer,nvidia/canary-1b-v2,True,4.88,2.58,5.2869,1.6667,1,B-WS03-1794,paper Table 4 entry 'NVIDIA Canary 1B v2',A,B-WS03-1794
+oal-arxiv-v4-multilingual-it-wer,speechmatics/enhanced,True,5.58,2.58,4.6237,0.8333,1,B-WS03-1774,paper Table 4 entry 'Speechmatics Enhanced',A,B-WS03-1774
+oal-arxiv-v4-multilingual-it-wer,qwen/qwen3-asr-1.7b,True,5.61,2.58,4.5989,0.0,1,B-WS03-1822,paper Table 4 entry 'Qwen3 ASR 1.7B',A,B-WS03-1822

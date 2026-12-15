@@ -1,0 +1,86 @@
+{
+ "run_id": "wf_aae32810-7b4",
+ "args": {
+  "root": "c:\\GitHub Repos\\NudgeNotes-AI\\research\\stt-intelligence",
+  "date": "2026-12-13",
+  "workstreams": [
+   {
+    "code": "WS01A",
+    "state": "DATA edits are largely done (53 of 56 findings; 6 new records incl. xAI grok-voice-transcribe-2.0, Meta muse-voice-transcribe-1.0, Zoom Scribe x3, Deepgram flux-general-multi; 40 new benchmark rows; 38 new sources). The REPORT was never edited (still excludes xAI/Meta as 'Not Independently Verified', header counts stale at 37/23/77 vs data 43/63/115, no Audit corrections section) and no disposition log rows exist. Findings COM-004, COM-008, ID-004 concern the report only. Benchmark notes cite non-existent contradictions C10, C11, C12, C15: either add them to the report or fix the notes. The streaming-diarization list and its cost ordering must be re-derived. docs.grok.com/developers.deepgram.com returned 503 to the re-reviewer (content-filter-like); retry.",
+    "title": "Cloud ASR discovery — North America",
+    "files": [
+     "workstreams\\WS01A-cloud-north-america.md",
+     "data\\partials\\WS01A-models.json",
+     "data\\partials\\WS01A-benchmarks.csv",
+     "data\\partials\\WS01A-sources.csv"
+    ]
+   },
+   {
+    "code": "WS01B",
+    "state": "NOTHING applied yet (all 61 findings open; log has a header only). Two criticals are confirmed live by the re-reviewer: (ID-001) alibaba/qwen3-asr-flash, -filetrans and -realtime go offline 2027-03-01 (UTC+8) and new purchases stop 2026-12-30 (https://www.alibabacloud.com/help/en/model-studio/model-depreciation), which also removes Alibaba's only US (Virginia) ASR route; (C-01) the three Mistral Voxtral 3 routes are Public Preview, ZDR excludes Public Preview models, and the Commercial ToS may permit training on preview data (legal.mistral.ai blocked by the corporate filter: mark the clause unverifiable but record the ZDR exclusion).",
+    "title": "Cloud ASR discovery — Europe and Asia",
+    "files": [
+     "workstreams\\WS01B-cloud-europe-asia.md",
+     "data\\partials\\WS01B-models.json",
+     "data\\partials\\WS01B-benchmarks.csv",
+     "data\\partials\\WS01B-sources.csv"
+    ]
+   },
+   {
+    "code": "WS01C",
+    "state": "models.json and sources.csv carry roughly 53 of 62 corrections incl. all 6 critical ones (re-keys to nvidia/nemotron-speech-streaming-en-0.6b and deepgram/flux-general-en, Mistral realtime-2602 deprecated 2026-10-31/retires 2027-04-30, Cloudflare whisper-tiny-en retired 2026-11-20, canary-1b retired and CC-BY-NC-4.0). The REPORT is unedited (still has the pre-audit claims in sections 2.1, 2.2, 3.1, 3.3, 3.4, 3.6 and contradiction C6) and there are no log rows. BENCHMARK CSV corrections not yet made: N-03, N-06, N-07, ID-017 (4 rows orphaned before the audit: nvidia/parakeet-ctc-0.6b B-036..038, nvidia/nemotron-asr-streaming B-039), COM-001/N-04, N-10, N-11 and the stale model_revision from ID-002. B-012 notes say 'billed per second of audio', which S-WS01C-018 withdrew. B-016/B-017 give $0.27/h without a conflict note. The re-reviewer re-pointed 35 benchmark rows to the re-keyed ids (provenance note appended) - keep that.",
+    "title": "Cloud-hosted open-weight models and inference hosts",
+    "files": [
+     "workstreams\\WS01C-cloud-open-weight-hosts.md",
+     "data\\partials\\WS01C-models.json",
+     "data\\partials\\WS01C-benchmarks.csv",
+     "data\\partials\\WS01C-sources.csv"
+    ]
+   },
+   {
+    "code": "WS03",
+    "state": "NOTHING applied (report and both CSVs unedited; log is a header stub). Four criticals confirmed live by the re-reviewer: (COM-05) Artificial Analysis Data Platform Terms v1.1 (revised 2026-08-19) restrict use of AA data - the report needs a terms caveat and the checklist row 594 'PASS' must change; (COM-12) 14 CSV rows show $0 prices (B-WS03-383/384, 501/502, 1270/1271, 1306/1307, 1360/1361, 1396/1397, 1486/1487) that are free/trial tiers, not prices (Cohere's $3.75/hour/instance was NOT on the live page; Together AI $1.50 per 1,000 min unverifiable) - relabel or null them; (COM-10) the report has no lifecycle status: AssemblyAI Universal-3 Pro / 3.5 Pro are deprecated with retirement TBA, etc.; (ID-01) google/gemini-2.5-pro shut down 2026-12-01 (evidence URL now redirects to https://aistudio.google.com/docs/deprecations) but is still ranked AA batch #20 (report line ~217) and appears in the WildASR table (~line 352) with 57 CSV rows: mark retired/legacy, never as a current ranking. The file is large (4,987 benchmark rows): use python -I scripts that change only the affected rows. Stray scratch folders data/_ws10_ws03_dl and data/_ws10_ws03_scripts exist in the research tree: delete them when done.",
+    "title": "Independent leaderboard intelligence and performance data",
+    "files": [
+     "workstreams\\WS03-leaderboards-performance.md",
+     "data\\partials\\WS03-benchmarks.csv",
+     "data\\partials\\WS03-sources.csv"
+    ]
+   },
+   {
+    "code": "WS09",
+    "state": "NOTHING applied (report, licenses CSV and sources CSV unedited; log is a header stub with a wrong 'Files edited' line - correct it). Critical WS09-ID-01 is confirmed live: moonshine-ai/moonshine is listed MIT / commercial yes / Cleared (WS09-licenses.csv row 35, report section 3.6 line ~322 and the section 2.2 Moonshine family row), but the live Hugging Face API / upstream LICENSE show the non-English Moonshine weights are under a different (community / non-commercial) licence - verify and correct; English files may remain cleared-with-conditions. Report verdict tallies (73 Cleared / 57 Cleared-with-conditions / 13 Not permitted / 11 Restricted / 9 Unknown) must be recomputed after edits. Add contradiction C-14 if the findings require it.",
+    "title": "Licensing, security and privacy",
+    "files": [
+     "workstreams\\WS09-licensing-security-privacy.md",
+     "data\\partials\\WS09-licenses.csv",
+     "data\\partials\\WS09-sources.csv"
+    ]
+   },
+   {
+    "code": "WS07",
+    "skipFix": true,
+    "fixSummary": "Fixer completed: 57 of 58 applied, 1 rejected (see WS10-audit/WS07.md).",
+    "state": "",
+    "title": "Benchmark datasets and multilingual / accent / code-switching evidence",
+    "files": [
+     "workstreams\\WS07-datasets-multilingual.md",
+     "data\\partials\\WS07-benchmarks.csv",
+     "data\\partials\\WS07-sources.csv"
+    ]
+   },
+   {
+    "code": "WS08",
+    "skipFix": true,
+    "fixSummary": "Fixer completed: 61 of 63 applied, 2 unresolved (see WS10-audit/WS08.md).",
+    "state": "",
+    "title": "Edge AI runtimes, quantization and device compatibility",
+    "files": [
+     "workstreams\\WS08-edge-runtimes.md",
+     "data\\partials\\WS08-benchmarks.csv",
+     "data\\partials\\WS08-sources.csv"
+    ]
+   }
+  ]
+ }
+}

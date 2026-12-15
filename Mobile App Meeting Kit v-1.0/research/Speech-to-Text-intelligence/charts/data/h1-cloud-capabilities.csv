@@ -1,0 +1,61 @@
+model,Streaming,Batch diar.,Live diar.,Word ts,Keyterms,Code-switch,BYOK,Lifecycle
+Alebex STT (streaming speech-to-te,native,no,no,none,yes,?,yes,GA
+AmiVoice API (AmiVoice Cloud Platf,native,yes,?,word,yes,?,yes,GA
+AirCaps AI Live-1,native,no,no,?,yes,documented,?,GA
+Paraformer v2 (file and realtime),native,yes,?,word,yes,?,yes,GA
+Qwen-Audio 3.0 ASR Flash (sync / f,native,yes,documented,word,yes,?,yes,GA
+Qwen-Audio 3.1 ASR Flash (sync / f,native,yes,documented,word,yes,?,yes,GA
+Qwen3-ASR-Flash (API),no,no,no,word,yes,?,yes,deprecated
+Qwen3-ASR-Flash-Realtime,native,no,no,none,yes,?,yes,deprecated
+Qwen3.5-Omni-Flash,no,no,no,none,yes,?,yes,GA
+"Fun-ASR (file, flash and realtime ",native,yes,documented,word,yes,?,yes,GA
+Fun-ASR-Realtime (snapshot 2026-02,native,no,no,word,yes,claimed,yes,GA
+Amazon Nova 2 Pro (Preview),?,?,?,?,?,?,?,preview
+Amazon Transcribe (standard; batch,native,yes,documented,word,yes,documented,yes,GA
+AssemblyAI-STT-3.7 (pre-recorded),no,yes,documented,word,yes,documented,yes,GA
+AssemblyAI-STT-3.7-Realtime,native,yes,documented,word,yes,documented,yes,GA
+AssemblyAI-STT-3.7-Realtime-Agent,native,yes,documented,word,yes,documented,yes,GA
+Universal-2,no,yes,?,word,yes,claimed,yes,GA
+Universal-3 Pro (pre-recorded),no,yes,?,word,yes,documented,yes,deprecated
+Universal-3 Pro Streaming (API id ,native,yes,documented,word,yes,documented,yes,retired
+Universal-3.5 Pro,no,yes,?,word,?,?,yes,deprecated
+Universal-3.6 Pro Realtime,native,yes,documented,word,yes,documented,yes,GA
+Universal-Streaming English,native,yes,documented,word,yes,no,yes,deprecated
+Doubao ASR 1.0 (Volcengine big-mod,native,yes,documented,word,yes,claimed,yes,GA
+Doubao speech recognition (generat,?,yes,?,?,?,?,yes,unknown
+Seed ASR 2.0 / Doubao ASR 2.0 (str,native,yes,no,word,yes,claimed,yes,GA
+Munsit EN-AR (Arabic-English code-,native,yes,?,word,yes,documented,yes,GA
+Munsit (Arabic STT),native,yes,?,word,?,no,yes,GA
+Ink 2,native,?,?,?,?,?,yes,GA
+Ink Preview,native,?,?,word,yes,?,yes,preview
+Ink Whisper,native,?,?,?,?,?,yes,GA
+ElevenLabs Scribe (family label; m,no,yes,?,word,yes,?,yes,GA
+Scribe v1,no,yes,no,word,yes,?,yes,retired
+Scribe v2,no,yes,documented,word,yes,?,yes,GA
+Scribe v2 Realtime,native,no,no,word,yes,?,yes,GA
+Scribe v3,no,yes,documented,word,yes,?,yes,GA
+Scribe v3 Live,native,yes,documented,word,yes,?,yes,GA
+Gladia Solaria-1,native,yes,documented,word,yes,documented,yes,GA
+Gladia Solaria-3,no,yes,documented,word,yes,no,yes,GA
+Gnani Prisma v2.5,native,yes,no,?,yes,?,yes,GA
+Gnani Prisma v3.0,native,yes,no,segment,yes,documented,yes,GA
+"Chirp (Cloud Speech-to-Text V2, fi",no,no,no,word,yes,?,yes,GA
+Chirp 2 (Cloud Speech-to-Text V2),native,no,no,word,yes,?,?,GA
+Chirp 3: Transcription (Cloud Spee,native,yes,documented,word,yes,?,?,GA
+"Cloud Speech-to-Text V1, model fie",native,yes,?,word,yes,?,yes,GA
+Cloud Speech-to-Text latest_long (,native,yes,documented,word,yes,?,yes,GA
+Gemini 3.5 Transcribe (+ Live vari,native,yes,?,word,yes,documented,yes,GA
+Gemini Transcribe 1,no,yes,?,word,yes,documented,yes,GA
+Gemini Transcribe Live 1,native,no,no,none,yes,documented,yes,GA
+Gemini 2.0 Flash,no,no,no,?,yes,?,?,retired
+Gemini 2.5 Flash,no,no,no,segment,yes,?,yes,retired
+Gemini 2.5 Flash-Lite,no,no,no,segment,yes,?,yes,GA
+Gemini 2.5 Pro,no,no,no,segment,yes,?,yes,retired
+Gemini 3 Flash Preview,no,no,no,segment,yes,?,yes,preview
+Gemini 3 Pro (Preview),no,no,no,segment,yes,?,yes,retired
+Gemini 3.1 Flash-Lite,no,no,no,segment,yes,?,yes,GA
+Gemini 3.1 Pro Preview,no,no,no,segment,yes,?,yes,preview
+Gemini 3.6 Flash (cited as 'Gemini,no,no,no,segment,yes,?,yes,GA
+Gradium Speech-to-Text (model_name,native,no,no,word,yes,?,yes,GA
+Guava Daytona STT,native,?,?,?,yes,?,?,unknown
+IBM Watson Speech to Text (service,native,yes,?,word,yes,?,yes,GA

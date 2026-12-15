@@ -1,0 +1,14 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+oal-arxiv-v4-multilingual-fr-wer,elevenlabs/scribe_v2,True,3.28,3.28,10.0,10.0,1,B-WS03-1747,paper Table 4 entry 'ElevenLabs Scribe v2',A,B-WS03-1747
+oal-arxiv-v4-multilingual-fr-wer,assemblyai/universal-3-pro,True,3.74,3.28,8.7701,9.1667,1,B-WS03-1753,paper Table 4 entry 'AssemblyAI Universal 3 Pro',A,B-WS03-1753
+oal-arxiv-v4-multilingual-fr-wer,coherelabs/cohere-transcribe-03-2026,True,4.05,3.28,8.0988,8.3333,1,B-WS03-1766,paper Table 4 entry 'Cohere Labs Transcribe',A,B-WS03-1766
+oal-arxiv-v4-multilingual-fr-wer,mistralai/voxtral-small-24b-2507,True,4.13,3.28,7.9419,7.5,1,B-WS03-1759,paper Table 4 entry 'Mistral AI Voxtral Small 24B',A,B-WS03-1759
+oal-arxiv-v4-multilingual-fr-wer,nvidia/canary-1b-v2,True,4.83,3.28,6.7909,6.6667,1,B-WS03-1793,paper Table 4 entry 'NVIDIA Canary 1B v2',A,B-WS03-1793
+oal-arxiv-v4-multilingual-fr-wer,speechmatics/enhanced,True,5.04,3.28,6.5079,5.8333,1,B-WS03-1773,paper Table 4 entry 'Speechmatics Enhanced',A,B-WS03-1773
+oal-arxiv-v4-multilingual-fr-wer,microsoft/phi-4-multimodal-instruct,True,5.2,3.28,6.3077,5.0,1,B-WS03-1786,paper Table 4 entry 'Microsoft Phi 4 Multimodal Instruct',A,B-WS03-1786
+oal-arxiv-v4-multilingual-fr-wer,hf-audio/omniasr-llm-7b-v2,True,5.34,3.28,6.1423,4.1667,1,B-WS03-1779,paper Table 4 entry 'Meta Omnilingual ASR LLM 7B v2',A,B-WS03-1779
+oal-arxiv-v4-multilingual-fr-wer,nvidia/parakeet-tdt-0.6b-v3,True,5.42,3.28,6.0517,3.3333,1,B-WS03-1814,paper Table 4 entry 'NVIDIA Parakeet TDT 0.6B v3',A,B-WS03-1814
+oal-arxiv-v4-multilingual-fr-wer,meta/omniasr_llm_7b,True,5.46,3.28,6.0073,2.5,1,B-WS03-1800,paper Table 4 entry 'Meta Omnilingual ASR LLM 7B (v1)',A,B-WS03-1800
+oal-arxiv-v4-multilingual-fr-wer,qwen/qwen3-asr-1.7b,True,5.74,3.28,5.7143,1.6667,1,B-WS03-1821,paper Table 4 entry 'Qwen3 ASR 1.7B',A,B-WS03-1821
+oal-arxiv-v4-multilingual-fr-wer,openai/whisper-large-v3,True,6.36,3.28,5.1572,0.8333,1,B-WS03-1807,paper Table 4 entry 'OpenAI Whisper Large v3',A,B-WS03-1807
+oal-arxiv-v4-multilingual-fr-wer,hf-audio/omniasr-ctc-7b-v2,True,7.63,3.28,4.2988,0.0,1,B-WS03-1828,paper Table 4 entry 'Meta Omnilingual ASR CTC 7B v2',A,B-WS03-1828

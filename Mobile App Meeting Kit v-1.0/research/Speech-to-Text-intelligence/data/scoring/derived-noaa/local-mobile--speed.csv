@@ -1,0 +1,6 @@
+board,criterion,model_id,score,tier,source,s,weight,value,best,evidence,condition_or_note
+local-mobile,speed,fermionresearch/phonon-2,10.0,C,local-fluidaudio-m5pro-earnings22-1h-rtfx,10.0,0.48,480.0,480.0,B-WS08-068,runtime=FluidAudio Core ML (ANE); long-form
+local-mobile,speed,moonshine-ai/moonshine-base,10.0,C,local-voxnexus-camon40pro-rtf,10.0,0.09,0.0542,0.0542,B-WS08-375,runtime=sherpa-onnx; offline
+local-mobile,speed,nvidia/parakeet-tdt-0.6b-v3,9.4811,C,local-fluidaudio-m5pro-earnings22-1h-rtfx,9.4811,0.48,335.0,480.0,B-WS08-054,runtime=FluidAudio Core ML (ANE); long-form
+local-mobile,speed,openai/whisper-base.en,8.2596,C,local-voxnexus-camon40pro-rtf,8.2596,0.09,0.1811,0.0542,B-WS08-369,runtime=sherpa-onnx; offline
+local-mobile,speed,openai/whisper-small,6.4815,C,local-voxnexus-camon40pro-rtf,6.4815,0.09,0.6211,0.0542,B-WS08-372,runtime=sherpa-onnx; offline

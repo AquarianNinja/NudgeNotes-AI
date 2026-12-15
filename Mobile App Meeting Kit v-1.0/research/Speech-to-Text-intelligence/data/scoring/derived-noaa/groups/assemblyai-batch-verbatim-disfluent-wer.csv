@@ -1,0 +1,14 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+assemblyai-batch-verbatim-disfluent-wer,assemblyai/assemblyai-stt-3-7,True,2.4,2.4,10.0,10.0,1,B-WS03-3999,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3999
+assemblyai-batch-verbatim-disfluent-wer,elevenlabs/scribe_v2,True,2.4,2.4,10.0,9.1667,1,B-WS03-4017,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4017
+assemblyai-batch-verbatim-disfluent-wer,nvidia/parakeet-tdt-0.6b-v3,True,2.9,2.4,8.2759,8.3333,1,B-WS03-4089,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4089
+assemblyai-batch-verbatim-disfluent-wer,amazon/transcribe,True,3.5,2.4,6.8571,7.5,1,B-WS03-4053,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4053
+assemblyai-batch-verbatim-disfluent-wer,soniox/stt-async-v5,True,5.0,2.4,4.8,6.6667,1,B-WS03-4071,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4071
+assemblyai-batch-verbatim-disfluent-wer,google/gemini-3.5-transcribe,True,5.1,2.4,4.7059,5.8333,1,B-WS03-4231,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4231
+assemblyai-batch-verbatim-disfluent-wer,speechmatics/enhanced,True,6.4,2.4,3.75,5.0,1,B-WS03-4214,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4214
+assemblyai-batch-verbatim-disfluent-wer,assemblyai/universal-3-5-pro,True,7.0,2.4,3.4286,4.1667,1,B-WS03-4035,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4035
+assemblyai-batch-verbatim-disfluent-wer,coherelabs/cohere-transcribe-03-2026,True,7.7,2.4,3.1169,3.3333,1,B-WS03-4161,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4161
+assemblyai-batch-verbatim-disfluent-wer,microsoft/azure-transcribe,True,7.8,2.4,3.0769,2.5,1,B-WS03-4107,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4107
+assemblyai-batch-verbatim-disfluent-wer,gladia/solaria-1,True,8.0,2.4,3.0,1.6667,1,B-WS03-4179,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4179
+assemblyai-batch-verbatim-disfluent-wer,mistralai/voxtral-mini-2602,True,8.5,2.4,2.8235,0.8333,1,B-WS03-4125,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4125
+assemblyai-batch-verbatim-disfluent-wer,openai/gpt-4o-transcribe,True,10.4,2.4,2.3077,0.0,1,B-WS03-4197,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4197

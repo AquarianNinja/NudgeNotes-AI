@@ -1,0 +1,6 @@
+board,model_id,criterion,score,tier,evidence,rationale
+local-mobile,fermionresearch/phonon-2,speed,10.0,C,B-WS08-068,log2 over 1 group(s): local-fluidaudio-m5pro-earnings22-1h-rtfx=480 (best 480) s=10.00
+local-mobile,moonshine-ai/moonshine-base,speed,10.0,C,B-WS08-375,log2 over 1 group(s): local-voxnexus-camon40pro-rtf=0.0542 (best 0.0542) s=10.00
+local-mobile,nvidia/parakeet-tdt-0.6b-v3,speed,9.4811,C,B-WS08-054,log2 over 1 group(s): local-fluidaudio-m5pro-earnings22-1h-rtfx=335 (best 480) s=9.48
+local-mobile,openai/whisper-base.en,speed,8.2596,C,B-WS08-369,log2 over 1 group(s): local-voxnexus-camon40pro-rtf=0.1811 (best 0.0542) s=8.26
+local-mobile,openai/whisper-small,speed,6.4815,C,B-WS08-372,log2 over 1 group(s): local-voxnexus-camon40pro-rtf=0.6211 (best 0.0542) s=6.48

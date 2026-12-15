@@ -1,0 +1,5 @@
+model_id,value,tier,evidence,note
+alibaba/fun-asr,0,C,S-WS13TABT01-004;S-WS01B-051,The Fun-ASR file API documents one integer speaker_id per sentence ('The index of the current speaker') and describes no overlapped-speech detection; no page read on 2026-12-14 mentions overlap.
+alibaba/paraformer-v2,0,C,S-WS13TABT01-005;S-WS01B-051,The Paraformer file API documents one integer speaker_id per sentence and describes no overlapped-speech detection; no page read on 2026-12-14 mentions overlap.
+alibaba/qwen-audio-3.0-asr-flash,0,C,S-WS13TABT01-006;S-WS01B-051,The shared Qwen-Audio-ASR-Filetrans API (3.1 and 3.0) 'labels each transcribed sentence with a speaker_id' and describes no overlapped-speech detection. Caveat: whether 3.0 filetrans supports diarization at all is contested (WS10 ID-016; the overview names only 3.1).
+alibaba/qwen-audio-3.1-asr-flash,0,C,S-WS13TABT01-007;S-WS13TABT01-006;S-WS01B-051,"The sync API gives one integer speaker_id per sentence and per word, and filetrans 'labels each transcribed sentence with a speaker_id'. Neither describes overlapped-speech detection, and no page read on 2026-12-14 mentions overlap."

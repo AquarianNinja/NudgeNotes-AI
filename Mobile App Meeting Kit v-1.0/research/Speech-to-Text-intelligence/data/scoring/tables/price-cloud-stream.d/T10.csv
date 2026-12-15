@@ -1,0 +1,3 @@
+model_id,value,tier,evidence,note
+google/chirp_2,0.96,C,S-WS01A-049;S-WS01A-101,"V2 Standard recognition $0.016/min x 60 = $0.96/h for 0-500k min/month (pricing page re-read 2026-12-14; volume tiers excluded). Dynamic batch does not apply to streaming. Chirp 2 StreamingRecognize covers only 18 locales (Chirp 2 page) and has no diarization, so no surcharge."
+google/chirp_3,0.96,C,S-WS01A-049;S-WS05-047,"V2 Standard recognition $0.016/min x 60 = $0.96/h for 0-500k min/month (pricing page re-read 2026-12-14). Chirp 3 StreamingRecognize returns utterance-level timestamps only (word-level timestamps unsupported) and no diarization, so the streaming tier lacks both meeting features; no surcharge exists."

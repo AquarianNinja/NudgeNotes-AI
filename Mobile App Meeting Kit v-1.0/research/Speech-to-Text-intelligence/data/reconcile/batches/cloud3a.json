@@ -1,0 +1,48 @@
+{
+ "batch": "cloud3a",
+ "kind": "cloud",
+ "items": [
+  {
+   "orphan_id": "deepgram/nova-2",
+   "klass": "cloud-api",
+   "vendor": "Deepgram",
+   "suggested_name": "Nova-2",
+   "note": "AA hostApiId=deepgram/nova-2 (release 2023-09-19), WildASR and Coval rows; previous generation, not catalog deepgram/nova-3."
+  },
+  {
+   "orphan_id": "deepgram/nova-3-multi",
+   "klass": "cloud-api",
+   "vendor": "Deepgram",
+   "suggested_name": "Nova-3 Multilingual (language=multi)",
+   "note": "AssemblyAI streaming run (2026-10). Deepgram lists for nova-3 a multilingual code-switching option plus monolingual models; multilingual vs English is treated as a different variant (not aliased per brief). Flag: catalog deepgram/nova-3 carries a Together route 'deepgram/nova-3-en; deepgram/nova-3-multi', mixing the two."
+  },
+  {
+   "orphan_id": "deepgram/flux-general-multi",
+   "klass": "cloud-api",
+   "vendor": "Deepgram",
+   "suggested_name": "Flux General Multilingual",
+   "note": "Coval rows. Deepgram models overview lists flux-general-multi (10 languages) separately from flux-general-en (catalog)."
+  },
+  {
+   "orphan_id": "elevenlabs/scribe_v1",
+   "klass": "cloud-api",
+   "vendor": "ElevenLabs",
+   "suggested_name": "Scribe v1",
+   "note": "WildASR paper Table 14 'Scribe V1' (2026-03); earlier version than catalog scribe_v2 / scribe_v3."
+  },
+  {
+   "orphan_id": "elevenlabs/scribe",
+   "klass": "cloud-api",
+   "vendor": "ElevenLabs",
+   "suggested_name": "ElevenLabs Scribe (version not stated)",
+   "note": "Family label (MOSI.AI 2026-07, Indic DiarBench, AfriSwitch 2026-08); not aliased to any version."
+  },
+  {
+   "orphan_id": "zoom/zoom-scribe-en-pro-v2.1",
+   "klass": "cloud-api",
+   "vendor": "Zoom",
+   "suggested_name": "Zoom Scribe V2.1 Pro (English)",
+   "note": "AA hostApiId=zoom-scribe-en-pro-v2.1 (batch and Live entries) and Coval. No Zoom record in catalog. Zoom documents ids zoom-scribe-en, zoom-scribe-en-pro, zoom-scribe-multilingual, zoom-scribe-<lang>, whisper (WS01A audit)."
+  }
+ ]
+}

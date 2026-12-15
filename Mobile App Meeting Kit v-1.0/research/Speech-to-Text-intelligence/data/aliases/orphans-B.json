@@ -1,0 +1,14 @@
+{
+  "aliases": {
+    "google/gemini-3.5-transcribe-live": "google/gemini-3.5-transcribe",
+    "stepfun/stepaudio-2.5-asr-stream": "stepfun/stepaudio-2.5-asr",
+    "facebook/omniasr-llm-7b": "meta/omniasr_llm_7b",
+    "openmoss-team/moss-transcribe-diarize-pro": "openmoss/moss-transcribe-diarize-pro",
+    "google/gemini-3.6-flash": "google/gemini-3.6",
+    "moonshine-ai/moonshine-streaming": "usefulsensors/moonshine-streaming",
+    "mlc-slm-2026/moss-transcribe-diarize-team": "mlc-slm2/moss-transcribe-diarize-system"
+  },
+  "_note": "WS12 orphans batch B, 2026-12-14",
+  "_detail": "Evidence per alias is in data/reconcile/orphans-B.md. facebook/omniasr-llm-7b and openmoss-team/moss-transcribe-diarize-pro repeat the identical mappings in data/aliases/dedupe-A.json (same targets, no conflict). B-WS07-015 is moved off facebook/omniasr-llm-7b by the existing row re-key in data/rekeys/dedupe-A.csv, so it does not follow this alias into the v1 record. The only moonshine-ai/moonshine-streaming row (B-WS03-2052) is re-keyed to moonshine-ai/moonshine-streaming-medium by data/rekeys/dedupe-C.csv, which takes precedence; the alias covers future size-less rows.",
+  "_identity_review": "2026-12-14 identity review (data/reconcile/identity-review.md): added mlc-slm-2026/moss-transcribe-diarize-team -> mlc-slm2/moss-transcribe-diarize-system. The batch-B 'leave' was decided before orphans-A created that record for the same MLC-SLM 2 Task 1 team system (same organiser paper arXiv 2609.27514, same Eval tcpMER 14.93; B-WS07-054 duplicates B-WS05-872, count once). Same pattern as the orphans-A alias mlc-slm-2026/cake-by-vpbank -> mlc-slm2/cake-vpbank."
+}

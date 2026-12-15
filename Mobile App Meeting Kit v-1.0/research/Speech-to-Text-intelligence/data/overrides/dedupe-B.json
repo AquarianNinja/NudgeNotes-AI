@@ -1,0 +1,511 @@
+{
+ "amazon/transcribe": {
+  "routes": [
+   {
+    "provider": "AWS",
+    "model_identifier": "StartTranscriptionJob / StartStreamTranscription(WebSocket) / CallAnalytics APIs",
+    "endpoint": "https://transcribe.{region}.amazonaws.com (batch); transcribestreaming.{region}.amazonaws.com (HTTP/2, WebSocket)",
+    "api_types": [
+     "REST",
+     "HTTP/2",
+     "WebSocket",
+     "SDK"
+    ],
+    "streaming": "native",
+    "price_batch_usd_per_hour": 0.36,
+    "price_stream_usd_per_hour": 0.6,
+    "price_notes": "AWS Price List API us-east-1 (published 2026-11-21): batch $0.0001/s x 3600 = $0.36/h; streaming $0.0001667/s = $0.60/h; sync $0.000116667/s = $0.42/h (flat, no volume tiers shown); custom language model add-on $0.0001/s tier 1 ($0.36/h); PII redaction $0.00004/s ($0.144/h); Call Analytics $0.0005/s ($1.80/h, tiered down to $0.00019/s). Pricing page states 1-second billing, no minimum. Earlier-known tiered rates no longer present in price list.",
+    "free_tier": "60 min/month for 12 months from first request (also for Call Analytics); not for redaction or CLM",
+    "max_file_size": "2 GB",
+    "max_duration": "8 h (28,800 s)",
+    "formats": "Not verified this pass",
+    "rate_limits": "25 concurrent streams (HTTP/2+WebSocket) per region (adjustable); 250 concurrent batch jobs; StartStreamTranscription 25 TPS; job records retained 90 days",
+    "regions_residency": "25 regions incl. GovCloud; batch/streaming availability differs by region (e.g. eu-north-1, eu-west-3 batch only). Service Terms s50.3: AWS may store AI Content used for improvement in a region other than the one in use, so in-region residency holds only with the AI-services opt-out configured. [WS10 2026-12-13]",
+    "data_retention": "Batch input/output in customer S3; job metadata records 90 days. Without the opt-out, AWS may also store AI Content to improve the service (Service Terms s50.3). [WS10 2026-12-13]",
+    "training_use": "Default: AWS may use and store Transcribe content (\"AI Content\") to develop and improve the service and its underlying technologies, and non-personal-data content to improve AWS and affiliate ML/AI technologies (AWS Service Terms s50.3, last updated 2026-12-04). Opt-out via an AWS Organizations AI-services opt-out policy. Transcribe Medical and HealthScribe are excluded. Under BYOK each user's own AWS account or organisation must configure the opt-out; the app cannot set it per request. [WS10 2026-12-13]",
+    "byok": "yes",
+    "auth": "AWS SigV4 (IAM access keys or temporary STS/Cognito credentials; presigned WebSocket URLs)",
+    "sdks": "AWS SDKs (all major languages), Transcribe streaming SDKs",
+    "source_ids": [
+     "S-WS01A-051",
+     "S-WS01A-052",
+     "S-WS01A-053",
+     "S-WS01A-054",
+     "S-WS01A-055",
+     "S-WS01A-105"
+    ],
+    "verified_on": "2026-12-12"
+   }
+  ]
+ },
+ "mistralai/voxtral-mini-transcribe-3-0": {
+  "routes": [
+   {
+    "provider": "Mistral AI (La Plateforme / Studio)",
+    "model_identifier": "voxtral-mini-transcribe-3-0 (aliases voxtral-mini-transcribe-3, voxtral-mini-transcribe-latest)",
+    "endpoint": "https://api.mistral.ai/v1/audio/transcriptions (or api.eu / api.us regional hosts)",
+    "api_types": [
+     "REST",
+     "WebSocket",
+     "SDK"
+    ],
+    "streaming": "none",
+    "price_batch_usd_per_hour": 0.21,
+    "price_stream_usd_per_hour": null,
+    "price_notes": "$0.0035/min (EUR 0.003/min) x 60; no separate diarization surcharge listed WS10 audit (C-03): the api.eu / api.us regional endpoints carry a stated 10% upcharge (1.1x list) on token billing; whether it applies to per-minute audio billing is not stated. Not every model is served regionally, so check the regional model list first (S-WS01B-045).",
+    "free_tier": "None for API: Free mode allows key creation but API calls fail with HTTP 402 until pay-as-you-go credits or Pro/Team plan",
+    "max_file_size": "See long_form (conflicting docs)",
+    "max_duration": "See long_form",
+    "formats": "Known-limitations page: WAV, MP3, FLAC, OGG, WEBM (Transcribe 2 blog/playground also lists m4a)",
+    "rate_limits": "Per-organisation audio limits in audio-seconds per minute and per month (values per account; not published)",
+    "regions_residency": "Global endpoint api.mistral.ai (no location commitment); regional api.eu.mistral.ai (EU/EFTA data centres) and api.us.mistral.ai; some models may not be in all regions | WS10 audit (C-03): Batch and the Files API are not available on regional endpoints, and control-plane data (account configuration, API keys, billing, usage analytics) may be processed outside the selected geography (S-WS01B-045).",
+    "data_retention": "No ZDR: ZDR excludes Labs and Public Preview models (also stated in the Model lifecycle policy, S-WS01B-159); default retention terms Not Independently Verified",
+    "training_use": "WS10 audit (finding WS01B-C-01): Public Preview model. Mistral's Model lifecycle policy (docs, read 2026-12-13, S-WS01B-159) says Public Preview models 'Don't support data collection opt-out' and 'Don't support Zero Data Retention (ZDR)'. The WS10 verifier read the Commercial ToS (effective 2026-09-25) on 2026-12-13. Per that reading, s4.2(d)/s4.3 let Mistral use Customer Data and Outputs from Labs or Preview Models to train its models, and opt-out and ZDR preferences do not apply. Per the same reading, preview models are offered 'for testing purposes' and 'restricted to professional use only'. The fixer could not verify the clause text: legal.mistral.ai is blocked by the corporate filter (S-WS01B-160). Treat meeting audio sent to Voxtral 3 as usable for Mistral training with no opt-out. This is a reading of vendor terms, not legal advice.",
+    "byok": "yes",
+    "auth": "API key (Bearer). WS10 audit (ID-014): the Voxtral 3 realtime guide documents only 'Authorization: Bearer <API key>' (S-WS01B-180). Short-lived rt_* client tokens (POST /v1/client/sessions) are documented only on a page filed under 'deprecated', with voxtral-mini-transcribe-realtime-2602 examples (S-WS01B-044). That page also says browsers cannot set Authorization headers on WebSockets, so a browser client needs a server relay for Voxtral 3 realtime.",
+    "sdks": "Official mistralai Python and TypeScript SDKs; OpenAI-SDK-compatible transcription endpoint",
+    "source_ids": [
+     "S-WS01B-027",
+     "S-WS01B-042",
+     "S-WS01B-041",
+     "S-WS01B-159",
+     "S-WS01B-160",
+     "S-WS01B-045",
+     "S-WS01B-180",
+     "S-WS01B-044"
+    ],
+    "verified_on": "2026-12-13"
+   }
+  ],
+  "weaknesses": [
+   "Word timestamps removed in Voxtral 3 (segment only) - breaking for word-aligned transcripts",
+   "Public Preview: excluded from ZDR",
+   "Max 10 speakers; no overlap handling",
+   "Public Preview: no data-collection opt-out (inputs/outputs may be used for training), no ZDR, silent updates allowed, 1-month deprecation notice, no guaranteed path to GA (WS10 audit, S-WS01B-159)",
+   "No overlap support",
+   "Reference clips = biometric"
+  ]
+ },
+ "zoom/zoom-scribe-en": {
+  "routes": [
+   {
+    "provider": "Zoom (Scribe API)",
+    "model_identifier": "zoom-scribe-en",
+    "endpoint": "Fast: POST https://api.zoom.us/v2/aiservices/scribe/transcribe ; Batch: POST https://api.zoom.us/v2/aiservices/scribe/jobs ; Live: wss://api.zoom.us/v2/aiservices/scribe/live",
+    "api_types": [
+     "REST",
+     "WebSocket"
+    ],
+    "streaming": "native",
+    "price_batch_usd_per_hour": null,
+    "price_stream_usd_per_hour": null,
+    "price_notes": "Billed in Zoom Build Platform credits; the credit rate per audio hour is Not Independently Verified. Live partial results (\"Captions\") are a preview feature that Zoom may temporarily not count against credits.",
+    "free_tier": null,
+    "max_file_size": "300 MB (URL input); 2 MB data-URL body (Fast)",
+    "max_duration": "2 h per file (Fast and Batch); 120 min per Live session (30 s idle timeout)",
+    "formats": "WAV, MP3, M4A, MP4, WebM; mono or stereo; >=8 kHz (16 kHz+ recommended)",
+    "rate_limits": "Batch inputs: a single file, an S3 prefix/container (glob filters) or a manifest of up to 1,000 file URIs; rate limits not verified",
+    "regions_residency": "Not verified",
+    "data_retention": "Not verified",
+    "training_use": "Not verified",
+    "byok": "unknown",
+    "auth": "Bearer access token (Zoom Build Platform app)",
+    "sdks": null,
+    "source_ids": [
+     "S-WS01A-087",
+     "S-WS01A-088",
+     "S-WS01A-089",
+     "S-WS01A-090",
+     "S-WS01A-091"
+    ],
+    "verified_on": "2026-12-13"
+   },
+   {
+    "provider": "Zoom (Scribe API, Zoom AI Services / Zoom Build Platform)",
+    "model_identifier": "zoom-scribe-en",
+    "endpoint": "Fast: POST https://api.zoom.us/v2/aiservices/scribe/transcribe ; Batch: POST https://api.zoom.us/v2/aiservices/scribe/jobs ; Live: wss://api.zoom.us/v2/aiservices/scribe/live (subprotocol live-asr; config.model in session.update). Per the docs, omitting config.model makes Scribe pick 'a compatible standard model' from language and mode.",
+    "api_types": [
+     "REST",
+     "WebSocket"
+    ],
+    "streaming": "native",
+    "price_batch_usd_per_hour": 0.15,
+    "price_stream_usd_per_hour": 0.25,
+    "price_notes": "zoom.ai standard Scribe list prices (USD, per minute; hourly = per-minute x 60):\n- Batch $0.0025/min = $0.15/h\n- Fast (synchronous) $0.0033/min = $0.198/h (shown as $0.20)\n- Live $0.0042/min = $0.252/h (shown as $0.25)\nAdd-ons: diarization +$0.0008/min (+$0.048/h; Batch and Fast); language detection +$0.0008/min; Text Polishing +$0.0017/min (+$0.102/h). The pricing page names no model ids. Mapping zoom-scribe-en to the standard rows (not the 'Pro High-Accuracy / Multilingual' rows) is inferred from the docs and Pipecat's 'standard English model' wording; high confidence. Usage consumes prepaid Zoom Build Platform credits; the credit rate card is not linked. Artificial Analysis' streaming price for 'Zoom Scribe Live' ($4.17 per 1,000 min = $0.25/h) matches the standard Live rate.",
+    "free_tier": "Free trial credits on sign-up (amount not stated); pay as you go, no minimum commitment",
+    "max_file_size": "300 MB (URL/S3 input) and 2 MB data-URL body per the guide. The API reference says 100 MB for the synchronous endpoint (contradiction)",
+    "max_duration": "2 h per file (Fast, Batch); 120 min per Live session",
+    "formats": "Guide: WAV, MP3, M4A, MP4, WebM; mono/stereo; >=8 kHz (16 kHz+ recommended). API reference adds flac, ogg, mov. Live: pcm16 16 kHz mono or bare Opus packets",
+    "rate_limits": "Rate Limit Label 'LIGHT' (API reference); no numeric limits published for AI Services. Coval runs one Live session at a time at Zoom's request",
+    "regions_residency": "Not stated for the cloud API; Zoom AI On-Prem (containerised ASR) exists but its Scribe model set is not stated",
+    "data_retention": "Not stated for AI Services (Batch output goes to the customer's S3)",
+    "training_use": "Not stated for AI Services. The general Zoom Privacy Statement (2026-12-07) says communications-like Customer Content is not used to train AI models unless authorized in account settings; applicability to API inputs not stated",
+    "byok": "yes",
+    "auth": "Project API key from zoom.ai, sent as Bearer or x-api-key (server-side only); OAuth granular scopes aiservices:write:transcribe:admin / scribe_batch_job:admin / live_transcribe:admin",
+    "sdks": "No official SDK. Samples: github.com/zoom/AI-Services-Quickstart and a Postman collection. Third-party: Pipecat ZoomAISTTService",
+    "source_ids": [
+     "S-WS11CLOUD3B-001",
+     "S-WS11CLOUD3B-002",
+     "S-WS11CLOUD3B-003",
+     "S-WS11CLOUD3B-004",
+     "S-WS11CLOUD3B-005",
+     "S-WS11CLOUD3B-006",
+     "S-WS11CLOUD3B-009",
+     "S-WS11CLOUD3B-010",
+     "S-WS11CLOUD3B-011",
+     "S-WS11CLOUD3B-012",
+     "S-WS11CLOUD3B-013",
+     "S-WS11CLOUD3B-018",
+     "S-WS11CLOUD3B-020"
+    ],
+    "verified_on": "2026-12-13"
+   }
+  ],
+  "alias_of": null,
+  "count_as_distinct_model": null
+ },
+ "reson8/rumble-2": {
+  "routes": [
+   {
+    "provider": "Reson8",
+    "model_identifier": "rumble-2",
+    "free_tier": "Build plan EUR 0/month: 420 credits/month (~12 h prerecorded or ~8 h realtime/turns), 1 concurrent connection, no card",
+    "rate_limits": "Concurrent connections per plan: Build 1, Launch 20, Scale 100, Enterprise custom (429 when exceeded; each open WebSocket or in-flight prerecorded request counts); free-plan credit limit returns 402",
+    "regions_residency": "EU by default: api.reson8.dev is processed on Reson8-owned GPUs in the Netherlands; US and India host some functionality; other regions for Enterprise on request; audio and transcripts stay in the region (zero subprocessors in the default region)",
+    "data_retention": "'Zero audio retention' (audio processed and not retained); site FAQ: 'Reson8 retains zero data ... this also applies to files and transcripts'; ZDR included at no extra cost",
+    "training_use": "Never used to train models ('your audio and transcripts are never used to train models')",
+    "byok": "yes",
+    "auth": "Authorization: ApiKey <api_key> or Bearer <access_token> (short-lived token from POST auth/token); browsers may pass the token via Sec-WebSocket-Protocol",
+    "sdks": "No first-party SDK documented; documented integrations: LiveKit Agents, Vapi, Telnyx, Opper",
+    "verified_on": "2026-12-13",
+    "endpoint": "POST https://api.reson8.dev/v1/speech-to-text/prerecorded?model=rumble-2",
+    "api_types": [
+     "REST"
+    ],
+    "streaming": "none",
+    "price_batch_usd_per_hour": 0.173,
+    "price_stream_usd_per_hour": null,
+    "price_notes": "Official list price (EUR, excl. VAT, billed per second): EUR 0.16/h (EUR 0.0027/min) on Launch (EUR 20/month incl. ~125 h prerecorded credits) and EUR 0.14/h on Scale (EUR 100/month); converted at ECB 1.0820 USD/EUR (2026-12-11) = $0.173/h Launch, $0.151/h Scale. Diarization add-on +EUR 0.024/h (Launch; +$0.026/h) or +EUR 0.021/h (Scale). Overage at the same rates; Enterprise custom (from EUR 10k/year). Artificial Analysis lists $22.25/1,000 min ($1.34/h) - conflicts with the official page",
+    "max_file_size": "1 GB (413 beyond)",
+    "max_duration": "12 h (413 audio_too_long beyond)",
+    "formats": "encoding=auto (container sniffing) or m4a, m4v, mp4, mov, 3gp, 3g2, pcm_s16le, mulaw, alaw; WAV used in docs examples; 1-10 channels; body sent as application/octet-stream; synchronous response with the full transcript",
+    "source_ids": [
+     "S-WS11CLOUD4-013",
+     "S-WS11CLOUD4-015",
+     "S-WS11CLOUD4-017",
+     "S-WS11CLOUD4-020",
+     "S-WS11CLOUD4-021",
+     "S-WS11CLOUD4-022",
+     "S-WS11CLOUD4-023",
+     "S-WS11CLOUD4-024",
+     "S-WS11CLOUD4-034"
+    ]
+   },
+   {
+    "provider": "Reson8",
+    "model_identifier": "rumble-2",
+    "free_tier": "Build plan EUR 0/month: 420 credits/month (~12 h prerecorded or ~8 h realtime/turns), 1 concurrent connection, no card",
+    "rate_limits": "Concurrent connections per plan: Build 1, Launch 20, Scale 100, Enterprise custom (429 when exceeded; each open WebSocket or in-flight prerecorded request counts); free-plan credit limit returns 402",
+    "regions_residency": "EU by default: api.reson8.dev is processed on Reson8-owned GPUs in the Netherlands; US and India host some functionality; other regions for Enterprise on request; audio and transcripts stay in the region (zero subprocessors in the default region)",
+    "data_retention": "'Zero audio retention' (audio processed and not retained); site FAQ: 'Reson8 retains zero data ... this also applies to files and transcripts'; ZDR included at no extra cost",
+    "training_use": "Never used to train models ('your audio and transcripts are never used to train models')",
+    "byok": "yes",
+    "auth": "Authorization: ApiKey <api_key> or Bearer <access_token> (short-lived token from POST auth/token); browsers may pass the token via Sec-WebSocket-Protocol",
+    "sdks": "No first-party SDK documented; documented integrations: LiveKit Agents, Vapi, Telnyx, Opper",
+    "verified_on": "2026-12-13",
+    "endpoint": "wss://api.reson8.dev/v1/speech-to-text/realtime?model=rumble-2",
+    "api_types": [
+     "WebSocket"
+    ],
+    "streaming": "native",
+    "price_batch_usd_per_hour": null,
+    "price_stream_usd_per_hour": 0.26,
+    "price_notes": "Official list price: Realtime and Turns EUR 0.24/h (EUR 0.0040/min) on Launch, EUR 0.21/h on Scale = $0.260/h and $0.227/h at ECB 1.0820; diarization add-on +EUR 0.024/h (Launch). Artificial Analysis lists $22.25/1,000 min ($1.34/h) for 'Rumble-2 Realtime' - conflicts with the official page",
+    "max_file_size": null,
+    "max_duration": "No hard session limit; connections longer than 12 h not guaranteed",
+    "formats": "encoding auto, pcm_s16le, mulaw or alaw; sample_rate default 16000; 1-10 channels; finals only unless include_interim=true; flush_request forces finalisation",
+    "source_ids": [
+     "S-WS11CLOUD4-015",
+     "S-WS11CLOUD4-016",
+     "S-WS11CLOUD4-019",
+     "S-WS11CLOUD4-021",
+     "S-WS11CLOUD4-022",
+     "S-WS11CLOUD4-023",
+     "S-WS11CLOUD4-024",
+     "S-WS11CLOUD4-028",
+     "S-WS11CLOUD4-034"
+    ]
+   },
+   {
+    "provider": "Reson8",
+    "model_identifier": "rumble-2",
+    "free_tier": "Build plan EUR 0/month: 420 credits/month (~12 h prerecorded or ~8 h realtime/turns), 1 concurrent connection, no card",
+    "rate_limits": "Concurrent connections per plan: Build 1, Launch 20, Scale 100, Enterprise custom (429 when exceeded; each open WebSocket or in-flight prerecorded request counts); free-plan credit limit returns 402",
+    "regions_residency": "EU by default: api.reson8.dev is processed on Reson8-owned GPUs in the Netherlands; US and India host some functionality; other regions for Enterprise on request; audio and transcripts stay in the region (zero subprocessors in the default region)",
+    "data_retention": "'Zero audio retention' (audio processed and not retained); site FAQ: 'Reson8 retains zero data ... this also applies to files and transcripts'; ZDR included at no extra cost",
+    "training_use": "Never used to train models ('your audio and transcripts are never used to train models')",
+    "byok": "yes",
+    "auth": "Authorization: ApiKey <api_key> or Bearer <access_token> (short-lived token from POST auth/token); browsers may pass the token via Sec-WebSocket-Protocol",
+    "sdks": "No first-party SDK documented; documented integrations: LiveKit Agents, Vapi, Telnyx, Opper",
+    "verified_on": "2026-12-13",
+    "endpoint": "wss://api.reson8.dev/v1/speech-to-text/turns?model=rumble-2",
+    "api_types": [
+     "WebSocket"
+    ],
+    "streaming": "native",
+    "price_batch_usd_per_hour": null,
+    "price_stream_usd_per_hour": 0.26,
+    "price_notes": "Official list price: Realtime and Turns EUR 0.24/h (EUR 0.0040/min) on Launch, EUR 0.21/h on Scale = $0.260/h and $0.227/h at ECB 1.0820; diarization add-on +EUR 0.024/h (Launch). Artificial Analysis lists $22.25/1,000 min ($1.34/h) for 'Rumble-2 Realtime' - conflicts with the official page; Turns billed at the Realtime rate",
+    "max_file_size": null,
+    "max_duration": "No hard session limit; connections longer than 12 h not guaranteed",
+    "formats": "Voice-agent endpoint with model-side turn detection and barge-in (turn_end_candidate events); diarization not available on Turns",
+    "source_ids": [
+     "S-WS11CLOUD4-015",
+     "S-WS11CLOUD4-018",
+     "S-WS11CLOUD4-019",
+     "S-WS11CLOUD4-021",
+     "S-WS11CLOUD4-024",
+     "S-WS11CLOUD4-034"
+    ]
+   }
+  ],
+  "alias_of": null
+ },
+ "reson8/resonant-1": {
+  "routes": [
+   {
+    "provider": "Reson8",
+    "model_identifier": "resonant-1",
+    "free_tier": "Build plan EUR 0/month: 420 credits/month (~12 h prerecorded or ~8 h realtime/turns), 1 concurrent connection, no card",
+    "rate_limits": "Concurrent connections per plan: Build 1, Launch 20, Scale 100, Enterprise custom (429 when exceeded; each open WebSocket or in-flight prerecorded request counts); free-plan credit limit returns 402",
+    "regions_residency": "EU by default: api.reson8.dev is processed on Reson8-owned GPUs in the Netherlands; US and India host some functionality; other regions for Enterprise on request; audio and transcripts stay in the region (zero subprocessors in the default region)",
+    "data_retention": "'Zero audio retention' (audio processed and not retained); site FAQ: 'Reson8 retains zero data ... this also applies to files and transcripts'; ZDR included at no extra cost",
+    "training_use": "Never used to train models ('your audio and transcripts are never used to train models')",
+    "byok": "yes",
+    "auth": "Authorization: ApiKey <api_key> or Bearer <access_token> (short-lived token from POST auth/token); browsers may pass the token via Sec-WebSocket-Protocol",
+    "sdks": "No first-party SDK documented; documented integrations: LiveKit Agents, Vapi, Telnyx, Opper",
+    "verified_on": "2026-12-13",
+    "endpoint": "POST https://api.reson8.dev/v1/speech-to-text/prerecorded?model=resonant-1",
+    "api_types": [
+     "REST"
+    ],
+    "streaming": "none",
+    "price_batch_usd_per_hour": null,
+    "price_stream_usd_per_hour": null,
+    "price_notes": "No Resonant-1 rate on the official pricing page (it lists Rumble-2 and Rumble-2-Flash only). Artificial Analysis lists $22.33/1,000 min ($1.34/h), but AA's own footnote describes an older 'Pro plan (EUR 20/mo, 6,000 credits) ... EUR 3.33/1k min' - both unverified",
+    "max_file_size": "1 GB (413 beyond)",
+    "max_duration": "12 h (413 audio_too_long beyond)",
+    "formats": "encoding=auto (container sniffing) or m4a, m4v, mp4, mov, 3gp, 3g2, pcm_s16le, mulaw, alaw; WAV used in docs examples; 1-10 channels; body sent as application/octet-stream; synchronous response with the full transcript",
+    "source_ids": [
+     "S-WS11CLOUD4-013",
+     "S-WS11CLOUD4-015",
+     "S-WS11CLOUD4-017",
+     "S-WS11CLOUD4-020",
+     "S-WS11CLOUD4-021",
+     "S-WS11CLOUD4-022",
+     "S-WS11CLOUD4-023",
+     "S-WS11CLOUD4-024",
+     "S-WS11CLOUD4-034"
+    ]
+   },
+   {
+    "provider": "Reson8",
+    "model_identifier": "resonant-1",
+    "free_tier": "Build plan EUR 0/month: 420 credits/month (~12 h prerecorded or ~8 h realtime/turns), 1 concurrent connection, no card",
+    "rate_limits": "Concurrent connections per plan: Build 1, Launch 20, Scale 100, Enterprise custom (429 when exceeded; each open WebSocket or in-flight prerecorded request counts); free-plan credit limit returns 402",
+    "regions_residency": "EU by default: api.reson8.dev is processed on Reson8-owned GPUs in the Netherlands; US and India host some functionality; other regions for Enterprise on request; audio and transcripts stay in the region (zero subprocessors in the default region)",
+    "data_retention": "'Zero audio retention' (audio processed and not retained); site FAQ: 'Reson8 retains zero data ... this also applies to files and transcripts'; ZDR included at no extra cost",
+    "training_use": "Never used to train models ('your audio and transcripts are never used to train models')",
+    "byok": "yes",
+    "auth": "Authorization: ApiKey <api_key> or Bearer <access_token> (short-lived token from POST auth/token); browsers may pass the token via Sec-WebSocket-Protocol",
+    "sdks": "No first-party SDK documented; documented integrations: LiveKit Agents, Vapi, Telnyx, Opper",
+    "verified_on": "2026-12-13",
+    "endpoint": "wss://api.reson8.dev/v1/speech-to-text/realtime?model=resonant-1",
+    "api_types": [
+     "WebSocket"
+    ],
+    "streaming": "native",
+    "price_batch_usd_per_hour": null,
+    "price_stream_usd_per_hour": null,
+    "price_notes": "No Resonant-1 rate on the official pricing page (it lists Rumble-2 and Rumble-2-Flash only). Artificial Analysis lists $22.33/1,000 min ($1.34/h), but AA's own footnote describes an older 'Pro plan (EUR 20/mo, 6,000 credits) ... EUR 3.33/1k min' - both unverified",
+    "max_file_size": null,
+    "max_duration": "No hard session limit; connections longer than 12 h not guaranteed",
+    "formats": "encoding auto, pcm_s16le, mulaw or alaw; sample_rate default 16000; 1-10 channels; finals only unless include_interim=true; flush_request forces finalisation",
+    "source_ids": [
+     "S-WS11CLOUD4-015",
+     "S-WS11CLOUD4-016",
+     "S-WS11CLOUD4-019",
+     "S-WS11CLOUD4-021",
+     "S-WS11CLOUD4-022",
+     "S-WS11CLOUD4-023",
+     "S-WS11CLOUD4-024",
+     "S-WS11CLOUD4-028",
+     "S-WS11CLOUD4-034"
+    ]
+   },
+   {
+    "provider": "Reson8",
+    "model_identifier": "resonant-1",
+    "free_tier": "Build plan EUR 0/month: 420 credits/month (~12 h prerecorded or ~8 h realtime/turns), 1 concurrent connection, no card",
+    "rate_limits": "Concurrent connections per plan: Build 1, Launch 20, Scale 100, Enterprise custom (429 when exceeded; each open WebSocket or in-flight prerecorded request counts); free-plan credit limit returns 402",
+    "regions_residency": "EU by default: api.reson8.dev is processed on Reson8-owned GPUs in the Netherlands; US and India host some functionality; other regions for Enterprise on request; audio and transcripts stay in the region (zero subprocessors in the default region)",
+    "data_retention": "'Zero audio retention' (audio processed and not retained); site FAQ: 'Reson8 retains zero data ... this also applies to files and transcripts'; ZDR included at no extra cost",
+    "training_use": "Never used to train models ('your audio and transcripts are never used to train models')",
+    "byok": "yes",
+    "auth": "Authorization: ApiKey <api_key> or Bearer <access_token> (short-lived token from POST auth/token); browsers may pass the token via Sec-WebSocket-Protocol",
+    "sdks": "No first-party SDK documented; documented integrations: LiveKit Agents, Vapi, Telnyx, Opper",
+    "verified_on": "2026-12-13",
+    "endpoint": "wss://api.reson8.dev/v1/speech-to-text/turns?model=resonant-1",
+    "api_types": [
+     "WebSocket"
+    ],
+    "streaming": "native",
+    "price_batch_usd_per_hour": null,
+    "price_stream_usd_per_hour": null,
+    "price_notes": "No Resonant-1 rate on the official pricing page (it lists Rumble-2 and Rumble-2-Flash only). Artificial Analysis lists $22.33/1,000 min ($1.34/h), but AA's own footnote describes an older 'Pro plan (EUR 20/mo, 6,000 credits) ... EUR 3.33/1k min' - both unverified; Turns billed at the Realtime rate",
+    "max_file_size": null,
+    "max_duration": "No hard session limit; connections longer than 12 h not guaranteed",
+    "formats": "Voice-agent endpoint with model-side turn detection and barge-in (turn_end_candidate events); diarization not available on Turns",
+    "source_ids": [
+     "S-WS11CLOUD4-015",
+     "S-WS11CLOUD4-018",
+     "S-WS11CLOUD4-019",
+     "S-WS11CLOUD4-021",
+     "S-WS11CLOUD4-024",
+     "S-WS11CLOUD4-034"
+    ]
+   }
+  ],
+  "alias_of": null
+ },
+ "moonshine-ai/moonshine-base": {
+  "consolidate_with": null
+ },
+ "qwen/qwen2-audio-7b": {
+  "alias_of": null,
+  "consolidate_with": null,
+  "merge_hint": null,
+  "notes": "Identity verified on the official HF card and Hub API: the orphan id equals the lowercased HF repo id Qwen/Qwen2-Audio-7B, the pretrained base, not the -Instruct chat model. The only benchmark row keyed here, B-WS07-031 (CS-Dialogue v3 Table 7, 'Qwen2-Audio' 8.2B, zero-shot MER 9.76), does not say base or Instruct. Keep it here with model_revision 'Qwen2-Audio-7B base or -Instruct (not stated)'; do not use it to rank the base checkpoint specifically. The 8.2B in third-party papers and the 8,397,094,912 in the HF safetensors metadata describe the same checkpoint; the difference is how parameters are counted. release_date is the public weights release (GitHub news 2024.8.9); the HF repo was created 2024-07-16. No cloud host: no HF inference-provider mapping, and the China-site Model Studio qwen2-audio API was retired 2026-03-30. language_detection, punctuation and timestamps are left unknown because the base model's ASR prompts live in per-dataset JSONL files that were not read. The alias record qwen/qwen2-audio (WildASR) points here. WS12 dedupe-B (2026-12-14): the family record qwen/qwen2-audio (50 WildASR rows, S-WS03-022, arXiv 2603.25727) is merged here. WildASR's public evaluation code (https://github.com/boson-ai/WildASR-public, run_eval/eval.py; first commit 2026-03-26, the paper's date) maps model_name 'qwen2-audio' to hf_model_id 'Qwen/Qwen2-Audio-7B', the pretrained base, loaded through Qwen2AudioPretrainedClient (read 2026-12-14). Caveat: the public repo may not be byte-identical to the code used for the paper. B-WS07-031 (CS-Dialogue) remains checkpoint-unstated."
+ },
+ "nvidia/nemotron-speech-streaming-en-0.6b": {
+  "alias_of": null,
+  "count_as_distinct_model": null,
+  "merge_hint": null
+ },
+ "elevenlabs/scribe_v3": {
+  "routes": [
+   {
+    "provider": "ElevenLabs",
+    "model_identifier": "scribe_v3",
+    "endpoint": "https://api.elevenlabs.io/v1/speech-to-text",
+    "api_types": [
+     "REST",
+     "SDK"
+    ],
+    "streaming": "none",
+    "price_batch_usd_per_hour": 0.2,
+    "price_stream_usd_per_hour": null,
+    "price_notes": "$0.20/h batch list; keyterms +$0.05/h; diarization/entity detection price not shown",
+    "free_tier": "Free plan: non-commercial use only (Terms of Use); about 5 h batch / 4.5 h realtime per pricing table (FAQ says 4.5 h batch / 2.5 h realtime - conflicting). Embedding ElevenLabs in your own product falls under separate OEM Terms. [WS10 2026-12-13]",
+    "max_file_size": "5 GB",
+    "max_duration": "15 h",
+    "formats": "AAC, AIFF, OGG, MP3, Opus, WAV, WebM, FLAC, MP4, M4A (+ video containers)",
+    "rate_limits": "STT concurrency per plan not stated on pricing page",
+    "regions_residency": "Data residency environments exist (EU; speaker names EU-only there)",
+    "data_retention": "History preserved by default; Zero Retention Mode (select enterprise customers) covers all /v1/speech-to-text/ endpoints",
+    "training_use": "Default (self-serve): content (Input and Output) may be used to improve the Services and develop new services and products under a perpetual, irrevocable licence (Terms of Use s4(d), last updated 2026-10-09); Privacy Policy (updated 2026-12-04): personal information is used to research, build, train and improve AI models. Account-level opt-out via the \"Data use\" settings (s4(i)), effective once processed (prospective only). Enterprise contracts may differ; Zero Retention Mode for Enterprise. Under BYOK the opt-out sits in each user's own account and the app cannot set it per request. Contracting entity Eleven Labs Inc. (New York, US); EEA/UK/CH controller ElevenLabs Poland sp. z o.o. [WS10 2026-12-13]",
+    "byok": "yes",
+    "auth": "xi-api-key header (client-side token mechanism not verified this pass)",
+    "sdks": "Official Python and JS SDKs",
+    "source_ids": [
+     "S-WS01A-056",
+     "S-WS01A-057",
+     "S-WS01A-058",
+     "S-WS01A-060",
+     "S-WS01A-106",
+     "S-WS01A-107"
+    ],
+    "verified_on": "2026-12-12"
+   }
+  ]
+ },
+ "assemblyai/assemblyai-stt-3-7-realtime": {
+  "name": "AssemblyAI-STT-3.7-Realtime",
+  "version": "assemblyai-stt-3-7-realtime",
+  "notes": "WS12 dedupe-B (2026-12-14): the -Realtime-Agent variant is a separate model and record (assemblyai/assemblyai-stt-3-7-realtime-agent). AssemblyAI's streaming model-selection page lists assemblyai-stt-3-7-realtime-agent and assemblyai-stt-3-7-realtime as separate speech_model values with different target uses (S-WS11CLOUD5A-004, re-read 2026-12-14), and the STT-3.7 launch FAQ 'Why three models?' says 'a model tuned for one gives up something on the others' (S-WS11CLOUD5A-005, re-read 2026-12-14). The earlier note that the Agent variant is 'a latency-tuned variant of the same release; kept in one record' is withdrawn. The 8 Agent rows formerly filed here (B-WS01A-010, -011, -012, -016, -017, -019, -032, -033) are re-keyed to the Agent record (data/rekeys/dedupe-B.csv). Added to WS05 by WS10 (WS05-ID-009): lifecycle GA, timestamps and endpoint follow the WS01A record (released 2026-11-17, supersedes Universal-3.6 Pro Realtime); diarization facts from S-WS05-053. WS12 conflict resolution 2026-12-14: category kept dedicated-asr (streaming ASR with optional diarization add-on); diarization facts re-checked on the streaming diarization page and llms/models.md (S-WS12CONFA-015, S-WS12CONFA-016).",
+  "strengths": [
+   "Native streaming diarization",
+   "32-language code-switching in one stream",
+   "Low price for live ($0.30/h)",
+   "Vendor meeting cpWER 24.25% / DER 11.67%"
+  ],
+  "routes": [
+   {
+    "provider": "AssemblyAI",
+    "model_identifier": "speech_model: \"assemblyai-stt-3-7-realtime\"",
+    "endpoint": "wss://streaming.assemblyai.com/v3/ws",
+    "api_types": [
+     "WebSocket",
+     "SDK"
+    ],
+    "streaming": "native",
+    "price_batch_usd_per_hour": null,
+    "price_stream_usd_per_hour": 0.3,
+    "price_notes": "Realtime $0.30 per session hour (connection time); streaming diarization +$0.12/h; keyterms included. (The -Realtime-Agent price and the Agent-only Voice Focus add-on belong to the separate record assemblyai/assemblyai-stt-3-7-realtime-agent; WS12 dedupe-B 2026-12-14.)",
+    "free_tier": "$50 signup credit; free tier 5 new streams/min",
+    "max_file_size": null,
+    "max_duration": "Not verified",
+    "formats": "Not verified this pass",
+    "rate_limits": "New streams/min: free 5, pay-as-you-go 100 (auto-scaling); enterprise higher",
+    "regions_residency": "US; EU servers available (endpoint not verified)",
+    "data_retention": "Streaming: neither audio nor transcripts stored after opting out of model training",
+    "training_use": "Opt-out model (paid accounts); free users cannot opt out",
+    "byok": "yes",
+    "auth": "API key server-side; temporary tokens for client-side streaming (token endpoint details not verified)",
+    "sdks": "Official SDKs",
+    "source_ids": [
+     "S-WS01A-031",
+     "S-WS01A-032",
+     "S-WS01A-033",
+     "S-WS01A-034",
+     "S-WS01A-035",
+     "S-WS01A-036",
+     "S-WS01A-039"
+    ],
+    "verified_on": "2026-12-12"
+   },
+   {
+    "provider": "AssemblyAI",
+    "model_identifier": "assemblyai-stt-3-7-realtime (listed on the streaming diarization page next to assemblyai-stt-3-7-realtime-agent, which is a separate record)",
+    "endpoint": "wss://streaming.assemblyai.com/v3/ws (per WS01A; not re-verified by WS05)",
+    "api_types": [
+     "WebSocket",
+     "SDK"
+    ],
+    "streaming": "native",
+    "price_batch_usd_per_hour": null,
+    "price_stream_usd_per_hour": null,
+    "price_notes": "Pricing: see WS01A",
+    "free_tier": null,
+    "max_file_size": null,
+    "max_duration": null,
+    "formats": null,
+    "rate_limits": null,
+    "regions_residency": null,
+    "data_retention": null,
+    "training_use": null,
+    "byok": "unknown",
+    "auth": "API key",
+    "sdks": null,
+    "source_ids": [
+     "S-WS05-053",
+     "S-WS05-054"
+    ],
+    "verified_on": "2026-12-13"
+   }
+  ]
+ },
+ "alibaba/fun-asr": {
+  "version": "fun-asr (stable); fun-asr-flash-2026-06-15; fun-asr-realtime (stable). The dated snapshot fun-asr-realtime-2026-02-28 is a separate record (alibaba/fun-asr-realtime-2026-02-28; WS12 dedupe-B 2026-12-14)."
+ }
+}

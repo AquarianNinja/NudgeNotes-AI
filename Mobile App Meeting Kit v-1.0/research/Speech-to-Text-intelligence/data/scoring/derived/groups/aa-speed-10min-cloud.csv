@@ -1,0 +1,55 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+aa-speed-10min-cloud,openai/whisper-large-v3-turbo,True,432.48,432.48,10.0,10.0,2,B-WS03-389,non-streaming batch API via Groq; chunking=none/unspecified; display='Whisper Large v3 Turbo',B,B-WS03-389;B-WS03-470
+aa-speed-10min-cloud,reson8/resonant-1,True,355.93,432.48,8.23,9.8113,1,B-WS03-188,non-streaming batch API via Reson8; chunking=none/unspecified; display='Resonant-1',B,B-WS03-188
+aa-speed-10min-cloud,microsoft/mai-transcribe-2,True,353.17,432.48,8.1662,9.6226,1,B-WS03-026,non-streaming batch API via Microsoft AI; chunking=none/unspecified; display='MAI-Transcribe-2',B,B-WS03-026
+aa-speed-10min-cloud,microsoft/mai-transcribe-2.5,True,339.07,432.48,7.8401,9.434,1,B-WS03-012,non-streaming batch API via Microsoft AI; chunking=none/unspecified; display='MAI-Transcribe-2.5',B,B-WS03-012
+aa-speed-10min-cloud,openai/whisper-large-v3,True,309.88,432.48,7.1652,9.2453,6,B-WS03-359,non-streaming batch API via Groq; chunking=none/unspecified; display='Whisper Large v3',B,B-WS03-290;B-WS03-359;B-WS03-404;B-WS03-477;B-WS03-492;B-WS03-515
+aa-speed-10min-cloud,smallest/pulse-pro,True,304.84,432.48,7.0486,9.0566,1,B-WS03-195,non-streaming batch API via Smallest.ai; chunking=none/unspecified; display='Smallest AI Pulse Pro',B,B-WS03-195
+aa-speed-10min-cloud,reson8/rumble-2,True,302.39,432.48,6.992,8.8679,1,B-WS03-110,non-streaming batch API via Reson8; chunking=none; display='Rumble-2',B,B-WS03-110
+aa-speed-10min-cloud,coherelabs/cohere-transcribe-03-2026,True,247.3,432.48,5.7182,8.6792,1,B-WS03-382,non-streaming batch API via Cohere; chunking=none/unspecified; display='transcribe-03-2026',B,B-WS03-382
+aa-speed-10min-cloud,smallest/pulse,True,202.42,432.48,4.6804,8.4906,1,B-WS03-181,non-streaming batch API via Smallest.ai; chunking=none/unspecified; display='Smallest AI Pulse',B,B-WS03-181
+aa-speed-10min-cloud,zoom/zoom-scribe-en-pro-v2.1,True,191.92,432.48,4.4377,8.3019,1,B-WS03-033,non-streaming batch API via Zoom; chunking=none; display='Zoom Scribe V2.1 Pro',B,B-WS03-033
+aa-speed-10min-cloud,microsoft/azure-llm-speech,True,161.51,432.48,3.7345,8.1132,1,B-WS03-103,non-streaming batch API via Microsoft Azure; chunking=none/unspecified; display='Azure Speech 11-2026',B,B-WS03-103
+aa-speed-10min-cloud,nvidia/parakeet-tdt-0.6b-v2,True,153.28,432.48,3.5442,7.9245,1,B-WS03-500,"non-streaming batch API via NVIDIA; chunking=none/unspecified; display='Parakeet TDT 0.6B V2, NVIDIA'",B,B-WS03-500
+aa-speed-10min-cloud,speechmatics/melia-1,True,147.03,432.48,3.3997,7.7358,1,B-WS03-426,non-streaming batch API via Speechmatics; chunking=none/unspecified; display='Speechmatics Melia',B,B-WS03-426
+aa-speed-10min-cloud,google/gemini-transcribe-1,True,144.84,432.48,3.3491,7.5472,1,B-WS03-054,non-streaming batch API via Google; chunking=none; display='Gemini Transcribe 1',B,B-WS03-054
+aa-speed-10min-cloud,zoom/zoom-scribe-en-pro,True,134.49,432.48,3.1097,7.3585,1,B-WS03-117,non-streaming batch API via Zoom; chunking=none; display='Zoom Scribe V2 Pro',B,B-WS03-117
+aa-speed-10min-cloud,stepfun/stepaudio-2.5-asr,True,130.09,432.48,3.008,7.1698,1,B-WS03-397,"non-streaming batch API via StepFun; chunking=30-sec; display='StepAudio 2.5 ASR, StepFun'",B,B-WS03-397
+aa-speed-10min-cloud,assemblyai/assemblyai-stt-3-7,True,119.87,432.48,2.7717,6.9811,1,B-WS03-089,non-streaming batch API via AssemblyAI; chunking=none; display='AssemblyAI-STT-3.7',B,B-WS03-089
+aa-speed-10min-cloud,google/gemini-3.5-transcribe,True,116.92,432.48,2.7035,6.7925,1,B-WS03-096,non-streaming batch API via Google; chunking=none/unspecified; display='Gemini 3.5 Transcribe',B,B-WS03-096
+aa-speed-10min-cloud,nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b,True,116.16,432.48,2.6859,6.6038,1,B-WS03-202,non-streaming batch API via DeepInfra; chunking=none/unspecified; display='Nemotron 3.5 Transcribe',B,B-WS03-202
+aa-speed-10min-cloud,mistralai/voxtral-mini-2602,True,104.49,432.48,2.4161,6.4151,1,B-WS03-230,non-streaming batch API via Mistral; chunking=none/unspecified; display='Voxtral Mini Transcribe 2',B,B-WS03-230
+aa-speed-10min-cloud,google/gemini-3.1-flash-lite,True,102.23,432.48,2.3638,6.2264,1,B-WS03-209,non-streaming batch API via Google; chunking=none/unspecified; display='Gemini 3.1 Flash-Lite Preview (Minimal)',B,B-WS03-209
+aa-speed-10min-cloud,assemblyai/universal-3-pro,True,101.43,432.48,2.3453,6.0377,1,B-WS03-160,non-streaming batch API via AssemblyAI; chunking=none/unspecified; display='Universal-3 Pro',B,B-WS03-160
+aa-speed-10min-cloud,google/gemini-2.5-flash-lite,True,100.98,432.48,2.3349,5.8491,1,B-WS03-455,non-streaming batch API via Google; chunking=9-min; display='Gemini 2.5 Flash Lite',B,B-WS03-455
+aa-speed-10min-cloud,assemblyai/universal-3-5-pro,True,94.88,432.48,2.1939,5.6604,1,B-WS03-153,non-streaming batch API via AssemblyAI; chunking=none; display='Universal-3.5 Pro',B,B-WS03-153
+aa-speed-10min-cloud,gladia/solaria-3,True,91.01,432.48,2.1044,5.4717,1,B-WS03-167,"non-streaming batch API via Gladia; chunking=none/unspecified; display='Solaria-3, Gladia'",B,B-WS03-167
+aa-speed-10min-cloud,assemblyai/universal-2,True,90.04,432.48,2.0819,5.283,1,B-WS03-244,"non-streaming batch API via AssemblyAI; chunking=none/unspecified; display='Universal, AssemblyAI'",B,B-WS03-244
+aa-speed-10min-cloud,speechmatics/standard,True,87.51,432.48,2.0234,5.0943,1,B-WS03-440,non-streaming batch API via Speechmatics; chunking=none/unspecified; display='Speechmatics Standard',B,B-WS03-440
+aa-speed-10min-cloud,gladia/solaria-1,True,87.42,432.48,2.0214,4.9057,1,B-WS03-298,"non-streaming batch API via Gladia; chunking=none/unspecified; display='Solaria-1, Gladia'",B,B-WS03-298
+aa-speed-10min-cloud,elevenlabs/scribe_v2,True,87.32,432.48,2.0191,4.717,1,B-WS03-047,non-streaming batch API via ElevenLabs; chunking=none/unspecified; display='Scribe v2',B,B-WS03-047
+aa-speed-10min-cloud,alibaba/qwen3.5-omni-flash,True,86.63,432.48,2.0031,4.5283,1,B-WS03-523,non-streaming batch API via Alibaba Cloud; chunking=30-sec; display='Qwen3.5 Omni Flash',B,B-WS03-523
+aa-speed-10min-cloud,mistralai/voxtral-mini-transcribe-3-0,True,86.4,432.48,1.9978,4.3396,1,B-WS03-061,non-streaming batch API via Mistral; chunking=none/unspecified; display='Voxtral Mini Transcribe 3',B,B-WS03-061
+aa-speed-10min-cloud,stepfun/stepaudio-3-asr-max,True,82.42,432.48,1.9058,4.1509,1,B-WS03-082,"non-streaming batch API via StepFun; chunking=none; display='StepAudio 3 ASR, StepFun'",B,B-WS03-082
+aa-speed-10min-cloud,microsoft/mai-transcribe-1.5,True,80.44,432.48,1.86,3.9623,1,B-WS03-075,non-streaming batch API via Microsoft AI; chunking=none/unspecified; display='MAI-Transcribe-1.5',B,B-WS03-075
+aa-speed-10min-cloud,elevenlabs/scribe_v3,True,79.97,432.48,1.8491,3.7736,1,B-WS03-019,"non-streaming batch API via ElevenLabs; chunking=none; display='Scribe v3, ElevenLabs'",B,B-WS03-019
+aa-speed-10min-cloud,soniox/stt-async-v5,True,72.81,432.48,1.6835,3.5849,1,B-WS03-237,non-streaming batch API via Soniox; chunking=none/unspecified; display='Soniox v5 Async',B,B-WS03-237
+aa-speed-10min-cloud,mistralai/voxtral-small-transcribe-3-0,True,70.25,432.48,1.6244,3.3962,1,B-WS03-040,non-streaming batch API via Mistral; chunking=none/unspecified; display='Voxtral Small Transcribe 3',B,B-WS03-040
+aa-speed-10min-cloud,openai/gpt-4o-mini-transcribe,True,67.43,432.48,1.5591,3.2075,1,B-WS03-351,non-streaming batch API via OpenAI; chunking=9-min; display='GPT-4o Mini Transcribe',B,B-WS03-351
+aa-speed-10min-cloud,mistralai/voxtral-small-24b-2507,True,61.38,432.48,1.4193,3.0189,2,B-WS03-124,non-streaming batch API via Mistral; chunking=none/unspecified; display='Voxtral Small',B,B-WS03-124;B-WS03-216
+aa-speed-10min-cloud,openai/gpt-transcribe,True,54.16,432.48,1.2523,2.8302,1,B-WS03-174,"non-streaming batch API via OpenAI; chunking=none/unspecified; display='GPT Transcribe, OpenAI'",B,B-WS03-174
+aa-speed-10min-cloud,mistralai/voxtral-mini-3b-2507,True,50.42,432.48,1.1658,2.6415,1,B-WS03-252,non-streaming batch API via DeepInfra; chunking=9-min; display='Voxtral Mini',B,B-WS03-252
+aa-speed-10min-cloud,openai/gpt-4o-transcribe,True,42.56,432.48,0.9841,2.4528,1,B-WS03-266,non-streaming batch API via OpenAI; chunking=9-min; display='GPT-4o Transcribe',B,B-WS03-266
+aa-speed-10min-cloud,speechmatics/enhanced,True,36.79,432.48,0.8507,2.2642,1,B-WS03-274,non-streaming batch API via Speechmatics; chunking=none/unspecified; display='Speechmatics Enhanced',B,B-WS03-274
+aa-speed-10min-cloud,amazon/transcribe,True,34.93,432.48,0.8077,2.0755,1,B-WS03-313,non-streaming batch API via Amazon Bedrock; chunking=none/unspecified; display='Amazon Transcribe',B,B-WS03-313
+aa-speed-10min-cloud,modulate/velma-2-stt-batch-english-vfast,True,34.18,432.48,0.7903,1.8868,1,B-WS03-329,non-streaming batch API via Modulate; chunking=none/unspecified; display='Modulate STT Batch English VFast',B,B-WS03-329
+aa-speed-10min-cloud,openai/whisper-large-v2,True,31.9,432.48,0.7376,1.6981,2,B-WS03-282,non-streaming batch API via OpenAI; chunking=none/unspecified; display='Whisper Large v2',B,B-WS03-282;B-WS03-321
+aa-speed-10min-cloud,google/chirp_3,True,31.14,432.48,0.72,1.5094,1,B-WS03-344,"non-streaming batch API via Google; chunking=none/unspecified; display='Chirp 3, Google'",B,B-WS03-344
+aa-speed-10min-cloud,google/gemini-3-flash-preview,True,25.09,432.48,0.5801,1.3208,1,B-WS03-146,non-streaming batch API via Google; chunking=none/unspecified; display='Gemini 3 Flash (High)',B,B-WS03-146
+aa-speed-10min-cloud,amazon/nova-2-pro,True,23.88,432.48,0.5522,1.1321,1,B-WS03-419,non-streaming batch API via Amazon Bedrock; chunking=9-min; display='Nova 2 Pro',B,B-WS03-419
+aa-speed-10min-cloud,alibaba/fun-asr-realtime-2026-02-28,True,20.63,432.48,0.477,0.9434,1,B-WS03-005,non-streaming batch API via Alibaba Cloud; chunking=none/unspecified; display='Fun-Realtime-ASR-preview',B,B-WS03-005
+aa-speed-10min-cloud,google/chirp,True,14.59,432.48,0.3374,0.7547,1,B-WS03-530,non-streaming batch API via Google; chunking=none/unspecified; display='Chirp',B,B-WS03-530
+aa-speed-10min-cloud,google/gemini-3.1-pro-preview,True,8.69,432.48,0.2009,0.566,1,B-WS03-132,non-streaming batch API via Google; chunking=none/unspecified; display='Gemini 3.1 Pro Preview (High)',B,B-WS03-132
+aa-speed-10min-cloud,rev/reverb,True,7.42,432.48,0.1716,0.3774,1,B-WS03-485,non-streaming batch API via Rev AI; chunking=none/unspecified; display='Rev AI',B,B-WS03-485
+aa-speed-10min-cloud,nvidia/canary-qwen-2.5b,True,5.77,432.48,0.1334,0.1887,1,B-WS03-336,"non-streaming batch API via Replicate; chunking=30-sec; display='Canary Qwen 2.5B, NVIDIA'",B,B-WS03-336
+aa-speed-10min-cloud,gradium/default,True,4.29,432.48,0.0992,0.0,1,B-WS03-508,non-streaming batch API via Gradium; chunking=30-sec; display='Gradium Speech-to-Text',B,B-WS03-508

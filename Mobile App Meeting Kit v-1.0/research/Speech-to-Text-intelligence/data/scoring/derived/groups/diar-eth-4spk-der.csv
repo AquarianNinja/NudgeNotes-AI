@@ -1,0 +1,6 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+diar-eth-4spk-der,pyannoteai/precision-2,True,10.1,10.1,10.0,10.0,1,B-WS05-413,collar=0.25s; overlap scored (skip_overlap=False); pyannote.metrics; out-of-box defaults; Sortformer inputs >12 min chunked at Silero-VAD gaps,B,B-WS05-413
+diar-eth-4spk-der,but-fit/diarizen-wavlm-large-s80-md,True,12.7,10.1,7.9528,7.5,1,B-WS05-408,collar=0.25s; overlap scored (skip_overlap=False); pyannote.metrics; out-of-box defaults; Sortformer inputs >12 min chunked at Silero-VAD gaps,B,B-WS05-408
+diar-eth-4spk-der,nvidia/diar_streaming_sortformer_4spk-v2,True,13.2,10.1,7.6515,5.0,1,B-WS05-411,collar=0.25s; overlap scored (skip_overlap=False); pyannote.metrics; out-of-box defaults; full-length (unchunked) audio,B,B-WS05-411
+diar-eth-4spk-der,pyannote/speaker-diarization-3.1,True,17.1,10.1,5.9064,2.5,1,B-WS05-412,collar=0.25s; overlap scored (skip_overlap=False); pyannote.metrics; out-of-box defaults; Sortformer inputs >12 min chunked at Silero-VAD gaps,B,B-WS05-412
+diar-eth-4spk-der,nvidia/diar_sortformer_4spk-v1,True,21.3,10.1,4.7418,0.0,1,B-WS05-409,collar=0.25s; overlap scored (skip_overlap=False); pyannote.metrics; out-of-box defaults; Sortformer inputs >12 min chunked at Silero-VAD gaps,B,B-WS05-409

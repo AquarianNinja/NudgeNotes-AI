@@ -1,0 +1,4 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+diar-but-self-ami-sdm-der,but-fit/diarizen-wavlm-large-s80-md-v2,True,13.9,13.9,10.0,10.0,1,B-WS05-228,collar=0s; overlap scored (Full); no domain adaptation; same clustering hyper-parameters for all sets,C,B-WS05-228
+diar-but-self-ami-sdm-der,but-fit/diarizen-wavlm-large-s80-md,True,14.0,13.9,9.9286,5.0,1,B-WS05-227,collar=0s; overlap scored (Full); no domain adaptation; same clustering hyper-parameters for all sets,C,B-WS05-227
+diar-but-self-ami-sdm-der,but-fit/diarizen-wavlm-base-s80-md,True,15.8,13.9,8.7975,0.0,1,B-WS05-226,collar=0s; overlap scored (Full); no domain adaptation; same clustering hyper-parameters for all sets,C,B-WS05-226

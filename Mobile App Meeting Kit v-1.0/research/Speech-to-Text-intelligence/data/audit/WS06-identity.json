@@ -1,0 +1,545 @@
+{
+  "workstream": "WS06",
+  "lens": "identity-lifecycle-availability-categorisation",
+  "auditor": "WS10 independent audit (identity lens)",
+  "audit_date": "2026-12-13",
+  "status": "complete",
+  "scope_note": "34 model/system records (<=45) so ALL identities are checked. Also checked: platform-API lifecycle claims (Google Meet Media API shutdown, Teams real-time media preview, Zoom RTMS, Apple iOS 26/27 APIs, Android 17) and identities of models referenced only in benchmark rows (ElevenLabs Scribe v2, Canary-Qwen-2.5B, Gemini 2.0 Flash, Parakeet).",
+  "claims_to_check": [
+    "R01 snakers4/silero-vad: repo exists; v6.3 2026-11-23 (PyPI); MIT; GA; streaming native; 8k/16k",
+    "R02 ten-framework/ten-vad: HF + GitHub exist; v1.0 date (claimed 2025-07); wheel 1.0.6.10; Apache-2.0 + extra conditions",
+    "R03 webrtc/webrtc-vad: py-webrtcvad 2.0.10; lifecycle GA; MIT+BSD",
+    "R04 nvidia/frame_vad_multilingual_marblenet_v2.0: HF repo; licence; 91.5K params; 6 languages; release date null",
+    "R05 fireredteam/fireredvad: GitHub repo; 2026-03-03; Apache-2.0; FireRedASR2S arXiv 2603.10420; HF id",
+    "R06 funasr/fsmn-vad: HF repo; Apache-2.0; streaming",
+    "R07 picovoice/cobra: exists; repo licence; AccessKey",
+    "R08 pyannote/segmentation-3.0: HF; MIT gated; category vad vs diarization-segmentation; pyannote.audio 4.2.0 2026-12-03",
+    "R09 pyannote/speech-separation-ami-1.0: HF; MIT gated; 3.3.2 pin; native_diarization yes",
+    "R10 xiph/rnnoise: v0.2 2024-04-15; BSD-3",
+    "R11 rikorose/deepfilternet: PyPI 0.5.6 2023-08-31; lifecycle",
+    "R12 xiaobin-rong/gtcrn: repo; MIT",
+    "R13 facebookresearch/denoiser: archived 2023-10-31; CC-BY-NC; lifecycle retired vs downloadable",
+    "R14 facebookresearch/demucs: archived 2025-01-01; MIT; lifecycle retired vs downloadable",
+    "R15 alibabasglab/mossformer2_se_48k: HF; Apache-2.0; 2024-12",
+    "R16 resemble-ai/resemble-enhance: MIT; lifecycle unknown",
+    "R17 nvidia/afx-sdk: AFX user guide; AEC + Voice Font deprecated; 2026-09-22",
+    "R18 krisp/voice-sdk: VIVA + RTC SDK exist",
+    "R19 webrtc/aec3: neural_residual_echo_estimator dir; BSD-3",
+    "R20 xiph/speexdsp: licence (claimed unknown)",
+    "R21 fgnt/nara_wpe: MIT; 2017; version",
+    "R22 speechbrain/sepformer-whamr: HF; Apache-2.0; 8 kHz",
+    "R23 speechbrain/sepformer-wham16k-enhancement: HF; Apache-2.0",
+    "R24 asteroid-team/asteroid: 0.7.0; MIT; lifecycle unknown",
+    "R25 desh2608/gss: MIT; research",
+    "R26 m-bain/whisperx: 3.8.6 2026-05-25; 3.8.7rc1 2026-06-26; BSD-2; category alignment; native_diarization yes",
+    "R27 mahmoudashraf97/ctc-forced-aligner: 1.0.2 2025-02-09; code licence; default model CC-BY-NC; languages",
+    "R28 torchaudio/mms_fa: torchaudio 2.10 date (claimed 2026-01-21); forced_align retained; MMS_FA CC-BY-NC",
+    "R29 nvidia/nemo-forced-aligner: 'NeMo Speech v3.0.0'; repo split; v2.7.3",
+    "R30 qwen/qwen3-forcedaligner-0.6b: HF; Apache-2.0; 11 languages; 0.9B params; 2026-01; 5 min",
+    "R31 montrealcorpustools/montreal-forced-aligner: 3.4; 4.0 planned end 2026; MIT",
+    "R32 lowerquality/gentle: MIT; lifecycle unknown",
+    "R33 jianfch/stable-ts: archived 2026-05-30; MIT; version",
+    "R34 linto-ai/whisper-timestamped: AGPL-3.0; lifecycle GA",
+    "X01 duplicates/categorisation inside WS06 (MMS-300M weights in two records; pyannote segmentation as vad; WhisperX category)",
+    "P01 Google Meet Media API discontinued; endpoints shut down 2027-01-15",
+    "P02 Teams Real-time Media Platform for bots in developer preview",
+    "P03 Zoom RTMS products and per-participant audio",
+    "P04 ScreenCaptureKit on iOS/iPadOS 27; capturesAudio iOS 27+",
+    "P05 AVAudioSession bluetoothHighQualityRecording iOS 26.0 (not EU); farFieldInput iOS 26.2; AVInputPickerInteraction iOS 26",
+    "P06 setPrefersEchoCancelledInput iOS 18.2+",
+    "P07 Android 17 = API 37; background audio hardening",
+    "P08 Windows DNS effect 24H2; process loopback build 20348",
+    "P09 MDN BCD getDisplayMedia Safari iOS 27; windowAudio Chrome 141",
+    "P10 Core Audio taps macOS 14.2+",
+    "M01 elevenlabs/scribe-v2 identity",
+    "M02 nvidia/canary-qwen-2.5b identity",
+    "M03 google/gemini-2.0-flash lifecycle",
+    "M04 nvidia/parakeet-tdt-0.6b-v3 long-form limits (24 min / 3 h)"
+  ],
+  "findings": [
+    {
+      "finding_id": "WS06-ID-01",
+      "severity": "important",
+      "location": "WS06-models.json facebookresearch/demucs: lifecycle, deprecation_notes, version, weights_url; report 3.2.1 tool table row 'Music separation ... Retired'",
+      "claim": "lifecycle 'retired'; 'Archived 2025-01-01; not maintained; fork adefossez/demucs takes important bug fixes only'; version 'v4'",
+      "issue_type": "outdated",
+      "verdict": "corrected",
+      "evidence": "The facebookresearch/demucs repo is archived (GitHub banner 'archived by the owner on Jan 1, 2025'), but the model is not retired. PyPI 'demucs' 4.1.0 was published 2026-07-11 (wheel and sdist, requires Python >=3.10). Its Homepage is github.com/adefossez/demucs, and its description reads 'This is the officially maintained Demucs ... not actively working on Demucs anymore, so expect slow replies and no new feature'. adefossez/demucs is MIT, not archived, last push 2026-10-26. Under the strict rubric a wrong lifecycle would be critical. It is graded important because the record is already excluded as a music separator, so no recommendation changes.",
+      "evidence_url": "https://pypi.org/pypi/demucs/json",
+      "proposed_correction": "Set lifecycle to GA (low-maintenance), or 'deprecated' for the original repo only. Note: original facebookresearch repo archived 2025-01-01; officially maintained fork adefossez/demucs; latest release demucs 4.1.0 (PyPI, 2026-07-11). Point weights_url/source at https://github.com/adefossez/demucs. Keep the exclusion on category grounds (music stem separator). In report 3.2.1, replace 'Retired' with 'Archived original; maintained fork, 4.1.0 (2026-07)'."
+    },
+    {
+      "finding_id": "WS06-ID-02",
+      "severity": "important",
+      "location": "WS06-models.json pyannote/segmentation-3.0: lifecycle, local.runtimes, strengths; report 3.2.1 row 'VAD / segmentation ... 3.0 (pyannote.audio 4.2.0, 2026-12-03) ... also overlap detection'; report 3.2.3 recommended VAD policy",
+      "claim": "lifecycle 'GA'; runtime 'pyannote.audio (4.2.0 latest, 2026-12-03)'; 'Provides VAD and overlapped-speech detection'",
+      "issue_type": "outdated",
+      "verdict": "corrected",
+      "evidence": "pyannote's own HF collections list pyannote/segmentation-3.0 (and speech-separation-ami-1.0) under 'Legacy - Compatible with pyannote.audio 3.4.x'. The 'Latest - Compatible with pyannote.audio 4.x' collection holds speaker-diarization-community-1, precision and wespeaker. The pyannote.audio CHANGELOG for 4.0.0 (2025-09-29) has 'BREAKING(pipeline): remove OverlappedSpeechDetection and Resegmentation unmaintained pipelines' and 'BREAKING(task): remove OverlappedSpeechDetection task'. The src/pyannote/audio/pipelines listing on main (4.2.0) has voice_activity_detection.py and speech_separation.py but no overlapped-speech module. The model card's VAD/OSD examples are 3.x-era usage (trained with pyannote.audio 3.0.0). VAD use under 4.x is plausible but unverified. Overlap detection via the OSD pipeline is not available on 4.2.0.",
+      "evidence_url": "https://huggingface.co/api/collections?owner=pyannote",
+      "proposed_correction": "Set lifecycle to 'deprecated' (vendor 'Legacy' collection). Change runtime to 'pyannote.audio 3.4.x (vendor-stated); 4.x loading not verified'. Qualify the overlap-detection strength: 'OSD pipeline only in pyannote.audio <=3.4.x (removed in 4.0.0); on 4.x take overlap regions from the speaker-diarization pipeline (e.g. community-1)'. In 3.2.3, flag segmentation-3.0 as a legacy option. In 3.2.2 rule 4 and 3.5, name the overlap-detection source that works on the current runtime."
+    },
+    {
+      "finding_id": "WS06-ID-03",
+      "severity": "important",
+      "location": "WS06-models.json m-bain/whisperx: category, native_diarization, diarization_notes; report 3.2.1 'Alignment | m-bain/whisperx'; report section 6 checklist row 'No native diarization claim without evidence'; cross-workstream: WS05-models.json m-bain/whisperx",
+      "claim": "category 'alignment'; native_diarization 'yes' (via pyannote community-1); section 6 says 'No diarization capability claims are made'",
+      "issue_type": "category-conflation",
+      "verdict": "corrected",
+      "evidence": "The WhisperX GitHub description is 'WhisperX: Automatic Speech Recognition with Word-level Timestamps (& Diarization)'. The README says 'fast automatic speech recognition (70x realtime with large-v2) with word-level timestamps and speaker diarization' and 'Multispeaker ASR using speaker diarization from pyannote-audio'. Diarization needs an HF token and acceptance of pyannote/speaker-diarization-community-1 (CC-BY-4.0, gated). WhisperX is therefore an ASR pipeline, not only an aligner, and its diarization is a third-party pyannote model. WS05-models.json holds the same model_id with category 'asr+diarization-service' and native_diarization 'no' ('External diarization (pyannote) assigned to aligned words'). That is a direct contradiction and a duplicate at merge time. WS06's own section 6 checklist contradicts its JSON.",
+      "evidence_url": "https://raw.githubusercontent.com/m-bain/whisperX/main/README.md",
+      "proposed_correction": "Merge the WS05 and WS06 records into one m-bain/whisperx record. Describe it as an ASR pipeline (faster-whisper ASR + wav2vec2 forced alignment + pyannote VAD/diarization), not 'alignment'. Set native_diarization to 'no - integrated third-party pyannote community-1 pipeline (CC-BY-4.0, gated)'. Keep WS06's precise version and date (3.8.6, 2026-05-25; 3.8.7rc1 pre-release 2026-06-26). Fix the WS06 section 6 checklist wording."
+    },
+    {
+      "finding_id": "WS06-ID-04",
+      "severity": "minor",
+      "location": "WS06-models.json pyannote/speech-separation-ami-1.0: lifecycle, release_date; report 3.2.1 Separation row; report section 6 checklist",
+      "claim": "lifecycle 'research'; listed as a usable MIT separation tool with no legacy caveat; native_diarization 'yes' while section 6 says no diarization claims are made",
+      "issue_type": "outdated",
+      "verdict": "corrected",
+      "evidence": "The HF card requires 'pip install pyannote.audio[separation]==3.3.2' and states the pipeline 'outputs speaker diarization ... and speech separation', so native_diarization 'yes' is supported. pyannote's HF collections place the model in 'Legacy - Compatible with pyannote.audio 3.4.x'. speech_separation.py still exists in pyannote.audio main (4.x), but the card does not claim 4.x compatibility. HF repo created 2024-05-28.",
+      "evidence_url": "https://huggingface.co/pyannote/speech-separation-ami-1.0",
+      "proposed_correction": "Set lifecycle to 'deprecated' (vendor Legacy; pinned to pyannote.audio 3.3.2; 4.x untested). Fill release_date 2024-05. Reconcile the section 6 checklist with the diarization claims in the JSON."
+    },
+    {
+      "finding_id": "WS06-ID-05",
+      "severity": "minor",
+      "location": "WS06-models.json facebookresearch/denoiser and jianfch/stable-ts: lifecycle, version; report 3.2.1 rows marked 'Retired'",
+      "claim": "denoiser lifecycle 'retired' (archived 2023-10-31); stable-ts lifecycle 'retired' (archived 2026-05-30), version '>=2.18'",
+      "issue_type": "outdated",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Both archive dates are correct (GitHub banners 'Oct 31, 2023' and 'May 30, 2026'; stable-ts README: 'Development on this repository is indefinitely paused'). Both packages remain downloadable, so 'retired' (schema meaning: no longer available) overstates their state. PyPI denoiser 0.1.5 (2022-06-28, CC-BY-NC metadata) and stable-ts 2.19.1 (2025-08-16, final release) are still installable. The stable-ts version '>=2.18' is imprecise.",
+      "evidence_url": "https://github.com/jianfch/stable-ts",
+      "proposed_correction": "Set both lifecycles to 'deprecated' (archived, unmaintained, still installable). Set stable-ts version to 2.19.1 (final, 2025-08-16) and denoiser version to 0.1.5 (2022-06-28). Keep denoiser commercial_use 'no'."
+    },
+    {
+      "finding_id": "WS06-ID-06",
+      "severity": "minor",
+      "location": "WS06-models.json lowerquality/gentle: model_id, source S-WS06-343 URL, lifecycle; report 3.2.1 'Unmaintained'",
+      "claim": "repo lowerquality/gentle; 'No release or maintenance info'; lifecycle unknown",
+      "issue_type": "outdated",
+      "verdict": "corrected",
+      "evidence": "api.github.com/repos/lowerquality/gentle returns 301 to strob/gentle (MIT, not archived, last push 2026-07-24). The latest commits are 2025-02-16 ('update gentle homepage and add pipfile with locked python deps', 'remove unsupported language-model feature') and 2024-02-02 ('Update kaldi to latest version'). The project is minimally maintained, not abandoned.",
+      "evidence_url": "https://api.github.com/repos/strob/gentle",
+      "proposed_correction": "Update the canonical repo to https://github.com/strob/gentle (formerly lowerquality/gentle). Set lifecycle to 'GA (minimal maintenance; last commit 2025-02-16)'. The model_id slug may stay if the merge convention keeps it, but record the alias."
+    },
+    {
+      "finding_id": "WS06-ID-07",
+      "severity": "minor",
+      "location": "WS06-sources.csv S-WS06-338 and S-WS06-340 URLs (github.com/NVIDIA/NeMo...); WS06-models.json nvidia/nemo-forced-aligner",
+      "claim": "NeMo repository at https://github.com/NVIDIA/NeMo; NFA at NVIDIA/NeMo/tree/main/tools/nemo_forced_aligner",
+      "issue_type": "outdated",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "The version claims are correct. Release v3.0.0 is titled 'NVIDIA NeMo Speech 3.0' (2026-08-07); v2.7.3 'NVIDIA Neural Modules 2.7.3' (2026-04-23) was the last pre-split release; PyPI nemo-toolkit 3.0.0 is dated 2026-08-07. The repo has moved: NVIDIA/NeMo returns 301 to NVIDIA-NeMo/Speech, whose README says 'This repo has pivoted to focus on audio, speech, and multimodal LLMs'. NFA is still present at NVIDIA-NeMo/Speech/tools/nemo_forced_aligner (README: 14+ languages, 1+ hour audio). The old docs.nvidia.com NFA guide URL still resolves.",
+      "evidence_url": "https://api.github.com/repos/NVIDIA-NeMo/Speech/releases",
+      "proposed_correction": "Change the URLs to https://github.com/NVIDIA-NeMo/Speech and https://github.com/NVIDIA-NeMo/Speech/tree/main/tools/nemo_forced_aligner. Add release_date 2026-08-07 for NeMo Speech 3.0.0 (keep 2023 as the NFA introduction date)."
+    },
+    {
+      "finding_id": "WS06-ID-08",
+      "severity": "minor",
+      "location": "WS06-models.json fireredteam/fireredvad: version, release_date, weights_url, notes; report 3.2.1 'repo 2026-03-03'",
+      "claim": "version 'unversioned (repo release 2026-03-03)'; release_date 2026-03-03; 'HF repo id not verified'; technical report dated 2026-03-12",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "The GitHub repo FireRedTeam/FireRedVAD was created 2026-03-03 and has zero GitHub releases, so 2026-03-03 is a repo-creation date, not a release. The HF card news says '[2026.02.12] We release FireRedASR2S (FireRedASR2-AED, FireRedVAD, FireRedLID, and FireRedPunc) with model weights' and '[2026.03.03] We release FireRedVAD as a standalone repository'. HF repo FireRedTeam/FireRedVAD exists (created 2026-02-11, apache-2.0, pipeline voice-activity-detection). PyPI 'fireredvad' 0.0.2 (Apache-2.0) is dated 2026-03-09. arXiv 2603.10420 shows published 2026-03-11.",
+      "evidence_url": "https://huggingface.co/FireRedTeam/FireRedVAD",
+      "proposed_correction": "Set version to 'fireredvad 0.0.2 (PyPI 2026-03-09)'. Set release_date to 2026-02-12 (first public weights inside FireRedASR2S), noting the standalone repo of 2026-03-03. Add HF weights URL https://huggingface.co/FireRedTeam/FireRedVAD and drop 'HF repo id not verified'. Change the arXiv date to 2026-03-11."
+    },
+    {
+      "finding_id": "WS06-ID-09",
+      "severity": "minor",
+      "location": "WS06-models.json picovoice/cobra: version, release_date",
+      "claim": "version null; release_date null",
+      "issue_type": "outdated",
+      "verdict": "corrected",
+      "evidence": "Picovoice/cobra GitHub releases: v3.0 (tag 3.0.0) on 2025-12-15, v2.1 on 2025-09-25, v2.0 on 2023-10-26. PyPI pvcobra 3.0.0 is dated 2025-12-12 and 3.0.3 2026-05-06. The repo is Apache-2.0 and active (push 2026-12-11). A major-version change after mid-2025 is not reflected in the record. The docs page shows no version but confirms the AccessKey requirement.",
+      "evidence_url": "https://api.github.com/repos/Picovoice/cobra/releases",
+      "proposed_correction": "Set version to '3.0 (pvcobra 3.0.3, 2026-05-06)' and release_date to 2025-12-15 (v3.0). Re-check whether the v3 AccessKey/licence terms changed (commercial lens)."
+    },
+    {
+      "finding_id": "WS06-ID-10",
+      "severity": "minor",
+      "location": "WS06-models.json webrtc/webrtc-vad: release_date, lifecycle",
+      "claim": "release_date null; lifecycle 'GA'",
+      "issue_type": "outdated",
+      "verdict": "corrected",
+      "evidence": "PyPI 'webrtcvad' latest is 2.0.10, uploaded 2017-01-07, with no later release. GitHub wiseman/py-webrtcvad is not archived; last push 2024-07-04; licence NOASSERTION (MIT wrapper plus WebRTC BSD code). The wrapper has had no release in nearly 10 years.",
+      "evidence_url": "https://pypi.org/pypi/webrtcvad/json",
+      "proposed_correction": "Set release_date to 2017-01-07 (py-webrtcvad 2.0.10). Set lifecycle to 'GA (wrapper unmaintained since 2017)' or 'deprecated'. The underlying WebRTC VAD in webrtc.googlesource.com remains maintained."
+    },
+    {
+      "finding_id": "WS06-ID-11",
+      "severity": "minor",
+      "location": "WS06-models.json asteroid-team/asteroid: release_date, lifecycle",
+      "claim": "release_date null; lifecycle 'unknown'; 'Release date and maintenance not verified'",
+      "issue_type": "other",
+      "verdict": "corrected",
+      "evidence": "PyPI asteroid 0.7.0 is dated 2023-10-12 (latest); the GitHub release v0.7.0 'Upgrade to Torch 2.x and Lightning 2.x' is also 2023-10-12. The repo is not archived, MIT, last push 2026-12-10.",
+      "evidence_url": "https://pypi.org/pypi/asteroid/json",
+      "proposed_correction": "Set release_date to 2023-10-12 and lifecycle to 'GA (no release since 2023-10; repo still receives commits)'."
+    },
+    {
+      "finding_id": "WS06-ID-12",
+      "severity": "minor",
+      "location": "WS06-models.json montrealcorpustools/montreal-forced-aligner: version, release_date",
+      "claim": "version '3.4'; release_date null ('Release date of 3.4 not shown')",
+      "issue_type": "other",
+      "verdict": "corrected",
+      "evidence": "GitHub releases: v3.4.0 on 2026-07-06, v3.4.1 2026-07-11, v3.4.2 2026-08-20, v3.4.3 2026-10-08, v3.4.4 2026-11-16, v3.4.5 2026-11-25. The changelog confirms 'Version 3.4 (Released)', 'Version 4.0 (Planned for end of 2026)' and 'Version 5.0 (Planned for 2027)'. MIT, active.",
+      "evidence_url": "https://api.github.com/repos/MontrealCorpusTools/Montreal-Forced-Aligner/releases",
+      "proposed_correction": "Set version to '3.4.5 (latest, 2026-11-25)' and release_date to 2026-07-06 (3.4.0)."
+    },
+    {
+      "finding_id": "WS06-ID-13",
+      "severity": "minor",
+      "location": "WS06-models.json fgnt/nara_wpe: version, release_date",
+      "claim": "version null; release_date '2017'",
+      "issue_type": "other",
+      "verdict": "corrected",
+      "evidence": "PyPI nara-wpe latest is 0.0.11 (2024-09-10); the repo was created 2017-10-26 (MIT, last push 2025-03-19). '2017' is the project start, not the current version's date.",
+      "evidence_url": "https://pypi.org/pypi/nara-wpe/json",
+      "proposed_correction": "Set version to 0.0.11 (2024-09-10) and describe 2017 as the first release."
+    },
+    {
+      "finding_id": "WS06-ID-14",
+      "severity": "minor",
+      "location": "WS06-models.json resemble-ai/resemble-enhance: version, lifecycle",
+      "claim": "version null; lifecycle 'unknown'; 'Maintenance unclear'",
+      "issue_type": "other",
+      "verdict": "corrected",
+      "evidence": "PyPI resemble-enhance: release 0.0.1 dated 2023-12-14, with dev builds only up to 2024-01-04. GitHub (MIT, not archived) last push 2024-12-03.",
+      "evidence_url": "https://pypi.org/pypi/resemble-enhance/json",
+      "proposed_correction": "Set version to 0.0.1 (2023-12-14) and lifecycle to 'research/unmaintained (no release since 2023-12; last commit 2024-12)'."
+    },
+    {
+      "finding_id": "WS06-ID-15",
+      "severity": "minor",
+      "location": "WS06-models.json xiph/speexdsp: license_code, commercial_use, lifecycle; report 3.2.1 'Unknown (licence file 403)'",
+      "claim": "license_code null / Unknown; commercial_use 'unknown'",
+      "issue_type": "license",
+      "verdict": "corrected",
+      "evidence": "The GitHub mirror COPYING (raw.githubusercontent.com/xiph/speexdsp/master/COPYING) is a 3-clause BSD licence (Copyright Xiph.org Foundation, Jean-Marc Valin, CSIRO and others): 'Redistribution and use in source and binary forms, with or without modification, are permitted provided that...' with retain-notice, reproduce-notice and no-endorsement conditions. GitHub API licence: NOASSERTION (custom text). The mirror is active (push 2026-12-01).",
+      "evidence_url": "https://raw.githubusercontent.com/xiph/speexdsp/master/COPYING",
+      "proposed_correction": "Set license_code to 'BSD-3-Clause (Xiph.org variant, per COPYING)' and commercial_use to 'yes' (permissive; legal to confirm). Note the licence was read from the GitHub mirror because gitlab.xiph.org returned 403."
+    },
+    {
+      "finding_id": "WS06-ID-16",
+      "severity": "minor",
+      "location": "WS06-models.json linto-ai/whisper-timestamped: license_code, version",
+      "claim": "license_code 'AGPL-3.0'; version null",
+      "issue_type": "license",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "GitHub reports the licence as AGPL-3.0 (record correct), but PyPI 'whisper-timestamped' metadata declares 'GPLv3', an unpreserved contradiction. Latest PyPI release is 1.15.9 (2025-09-09). The repo is not archived; last push 2026-09-28.",
+      "evidence_url": "https://pypi.org/pypi/whisper-timestamped/json",
+      "proposed_correction": "Set version to 1.15.9 (2025-09-09). Note that PyPI metadata says GPLv3 while the LICENSE file is AGPL-3.0, and treat it as AGPL-3.0 (stricter) until clarified."
+    },
+    {
+      "finding_id": "WS06-ID-17",
+      "severity": "minor",
+      "location": "WS06-models.json torchaudio/mms_fa: license_code, version, languages",
+      "claim": "license_code null ('torchaudio code licence not verified'); version 'torchaudio 2.10+'; languages 'MMS trained on 23k h across 1100+ languages'",
+      "issue_type": "other",
+      "verdict": "corrected",
+      "evidence": "GitHub pytorch/audio licence is BSD-2-Clause. PyPI torchaudio: 2.10.0 on 2026-01-21 (confirmed) and current 2.11.1 on 2026-10-28. The MMS_FA API reference says 'Trained on 31K hours of data in 1,130 languages' (CC-BY-NC 4.0), which conflicts with the multilingual tutorial's 23K h / 1100+ that the record quotes.",
+      "evidence_url": "https://docs.pytorch.org/audio/main/generated/torchaudio.pipelines.MMS_FA.html",
+      "proposed_correction": "Set license_code to BSD-2-Clause (torchaudio code) and version to 'torchaudio >=2.10 (current 2.11.1)'. Preserve the contradiction in languages: '1,130 languages; 31K h (API reference) vs 23K h (tutorial)'."
+    },
+    {
+      "finding_id": "WS06-ID-18",
+      "severity": "minor",
+      "location": "WS06-models.json funasr/fsmn-vad: license_code, notes",
+      "claim": "license_code null ('FunASR toolkit licence not checked')",
+      "issue_type": "license",
+      "verdict": "corrected",
+      "evidence": "GitHub modelscope/FunASR is MIT. PyPI funasr 1.4.29 (2026-11-23) declares 'The MIT License'. The HF fsmn-vad weights are apache-2.0 (confirmed).",
+      "evidence_url": "https://pypi.org/pypi/funasr/json",
+      "proposed_correction": "Set license_code to 'MIT (FunASR toolkit)' and keep weights Apache-2.0."
+    },
+    {
+      "finding_id": "WS06-ID-19",
+      "severity": "minor",
+      "location": "WS06-models.json qwen/qwen3-forcedaligner-0.6b: license_code",
+      "claim": "license_code null ('Code licence not separately checked')",
+      "issue_type": "license",
+      "verdict": "corrected",
+      "evidence": "The inference toolkit repo QwenLM/Qwen3-ASR (the qwen-asr package used on the model card) is Apache-2.0, created 2026-01-28. The weights are apache-2.0 per the HF API (confirmed).",
+      "evidence_url": "https://api.github.com/repos/QwenLM/Qwen3-ASR",
+      "proposed_correction": "Set license_code to 'Apache-2.0 (QwenLM/Qwen3-ASR / qwen-asr)'."
+    },
+    {
+      "finding_id": "WS06-ID-20",
+      "severity": "minor",
+      "location": "WS06-models.json nvidia/frame_vad_multilingual_marblenet_v2.0: release_date",
+      "claim": "release_date null ('No release date on card')",
+      "issue_type": "other",
+      "verdict": "corrected",
+      "evidence": "HF API: repo created 2025-05-08, last modified 2025-05-14. The card confirms 91.5K params, 6 languages, 20 ms frames, NVIDIA Open Model License, 'ready for commercial use' and NeMo-2.3.0.",
+      "evidence_url": "https://huggingface.co/api/models/nvidia/Frame_VAD_Multilingual_MarbleNet_v2.0",
+      "proposed_correction": "Set release_date to 2025-05 (HF publication)."
+    },
+    {
+      "finding_id": "WS06-ID-21",
+      "severity": "minor",
+      "location": "WS06-models.json alibabasglab/mossformer2_se_48k: release_date",
+      "claim": "release_date '2024-12' (ClearerVoice news date)",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "HF API: alibabasglab/MossFormer2_SE_48K was created 2024-11-14 (modified 2024-11-26), apache-2.0. The weights were public before December 2024.",
+      "evidence_url": "https://huggingface.co/api/models/alibabasglab/MossFormer2_SE_48K",
+      "proposed_correction": "Set release_date to 2024-11 (HF upload 2024-11-14)."
+    },
+    {
+      "finding_id": "WS06-ID-22",
+      "severity": "minor",
+      "location": "WS06-models.json krisp/voice-sdk: model_id, name",
+      "claim": "name 'Krisp AI Voice SDK (VIVA and RTC)'; model_id krisp/voice-sdk",
+      "issue_type": "other",
+      "verdict": "corrected",
+      "evidence": "The Krisp developers page names the products 'VIVA SDK' (voice AI agents) and 'RTC SDK' (human-to-human calls), plus a Voice Translation API. 'Voice SDK' does not appear. The 46% / 70% WER claims are confirmed as stated, with no baseline given.",
+      "evidence_url": "https://krisp.ai/developers/",
+      "proposed_correction": "Rename to 'Krisp VIVA SDK and RTC SDK', or split into krisp/viva-sdk and krisp/rtc-sdk if they differ in capability. Keep the vendor-claim caveat."
+    },
+    {
+      "finding_id": "WS06-ID-23",
+      "severity": "minor",
+      "location": "WS06-models.json torchaudio/mms_fa and mahmoudashraf97/ctc-forced-aligner (default model)",
+      "claim": "Two separate records each carry an MMS forced-alignment acoustic model under CC-BY-NC-4.0",
+      "issue_type": "duplicate",
+      "verdict": "corrected",
+      "evidence": "The HF card for MahmoudAshraf/mms-300m-1130-forced-aligner (ctc-forced-aligner's default) says 'The model checkpoint uploaded here is a conversion from torchaudio to HF Transformers for the MMS-300M checkpoint trained on forced alignment dataset' (cc-by-nc-4.0, 315M params, 158 languages in metadata). This is the same underlying weights as torchaudio's MMS_FA bundle, so one underlying model appears in two records (brief rule 5).",
+      "evidence_url": "https://huggingface.co/MahmoudAshraf/mms-300m-1130-forced-aligner",
+      "proposed_correction": "Keep the two tool records (aligner library vs torchaudio API) but link both to one underlying-weights entity (MMS-300M forced-alignment checkpoint, CC-BY-NC-4.0), so the licence restriction and any evidence are counted once."
+    },
+    {
+      "finding_id": "WS06-ID-24",
+      "severity": "minor",
+      "location": "WS06-sources.csv S-WS06-316 notes (pyannote.audio release history)",
+      "claim": "'4.0.7 2026-06-30 (yanked); 4.0.6 2026-06-29'",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "PyPI pyannote.audio: both 4.0.6 files (2026-06-29) are yanked=True, and both 4.0.7 files (2026-06-30) are yanked=False. The CHANGELOG lists 4.0.7 and 4.0.5 but no 4.0.6. The yanked flag is swapped in the note. Other dates (4.2.0 2026-12-03, 4.1.1 2026-11-19, 4.1.0 2026-11-17) are confirmed.",
+      "evidence_url": "https://pypi.org/pypi/pyannote.audio/json",
+      "proposed_correction": "Change the note to '4.0.7 2026-06-30; 4.0.6 2026-06-29 (yanked)'."
+    },
+    {
+      "finding_id": "WS06-ID-25",
+      "severity": "minor",
+      "location": "WS06-benchmarks.csv B-WS06-021 to 025 (google/gemini-2.0-flash); report 3.2.2 '(Whisper large-v3, Parakeet, Gemini)'; contradiction C7",
+      "claim": "Gemini 2.0 Flash rows carry 'API (snapshot not stated)' with no lifecycle caveat; report generalises to 'Gemini'",
+      "issue_type": "outdated",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "The Gemini API deprecations page (ai.google.dev, now redirecting to aistudio.google.com/docs/deprecations) lists gemini-2.0-flash and gemini-2.0-flash-001 (released 2025-02-05) under deprecated models, shutdown date 2026-06-01 (described as earliest possible date), replacement gemini-3.6-flash. The model is no longer a current option, so the evidence is historical.",
+      "evidence_url": "https://aistudio.google.com/docs/deprecations",
+      "proposed_correction": "Add to rows B-WS06-021..025: 'model deprecated, scheduled shutdown 2026-06-01; historical evidence, not transferable to current Gemini models'. Replace 'Gemini' with 'Gemini 2.0 Flash (now deprecated)' in 3.2.2."
+    },
+    {
+      "finding_id": "WS06-ID-26",
+      "severity": "minor",
+      "location": "WS06-benchmarks.csv B-WS06-087 (elevenlabs/scribe-v2); report 3.1.1 multi-hour row",
+      "claim": "ElevenLabs Scribe v2 cited as a current closed system in long-form results",
+      "issue_type": "outdated",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "ElevenLabs models docs: scribe_v2 is 'previous generation, not deprecated', succeeded by scribe_v3 (batch) and scribe_v3_live (realtime). scribe_v1 is deprecated. The model identity is valid and still callable.",
+      "evidence_url": "https://elevenlabs.io/docs/overview/models",
+      "proposed_correction": "Annotate B-WS06-087: 'Scribe v2 (previous generation; Scribe v3 current as of 2026-12)'."
+    }
+  ],
+  "confirmed": [
+    {
+      "claim": "Silero VAD 6.3 released 2026-11-23",
+      "evidence_url": "https://pypi.org/pypi/silero-vad/json"
+    },
+    {
+      "claim": "pyannote.audio 4.2.0 released 2026-12-03 (MIT)",
+      "evidence_url": "https://pypi.org/pypi/pyannote.audio/json"
+    },
+    {
+      "claim": "whisperx 3.8.6 stable 2026-05-25; 3.8.7rc1 pre-release 2026-06-26; BSD-2-Clause",
+      "evidence_url": "https://pypi.org/pypi/whisperx/json"
+    },
+    {
+      "claim": "ctc-forced-aligner 1.0.2 released 2025-02-09",
+      "evidence_url": "https://pypi.org/pypi/ctc-forced-aligner/json"
+    },
+    {
+      "claim": "deepfilternet 0.5.6 released 2023-08-31, no later release",
+      "evidence_url": "https://pypi.org/pypi/deepfilternet/json"
+    },
+    {
+      "claim": "torchaudio 2.10.0 released 2026-01-21 (record release_date)",
+      "evidence_url": "https://pypi.org/pypi/torchaudio/json"
+    },
+    {
+      "claim": "nemo-toolkit 3.0.0 released 2026-08-07; previous release 2.7.3 on 2026-04-23",
+      "evidence_url": "https://pypi.org/pypi/nemo-toolkit/json"
+    },
+    {
+      "claim": "ten-vad wheel 1.0.6.10 exists (published 2026-11-27)",
+      "evidence_url": "https://pypi.org/pypi/ten-vad/json"
+    },
+    {
+      "claim": "Qwen/Qwen3-ForcedAligner-0.6B exists, Apache-2.0, 917,728,896 params (0.9B), created 2026-01-28",
+      "evidence_url": "https://huggingface.co/api/models/Qwen/Qwen3-ForcedAligner-0.6B"
+    },
+    {
+      "claim": "MahmoudAshraf/mms-300m-1130-forced-aligner is cc-by-nc-4.0, 158 languages in card metadata, 315M params",
+      "evidence_url": "https://huggingface.co/api/models/MahmoudAshraf/mms-300m-1130-forced-aligner"
+    },
+    {
+      "claim": "funasr/fsmn-vad exists, Apache-2.0",
+      "evidence_url": "https://huggingface.co/api/models/funasr/fsmn-vad"
+    },
+    {
+      "claim": "pyannote/segmentation-3.0 MIT, gated",
+      "evidence_url": "https://huggingface.co/api/models/pyannote/segmentation-3.0"
+    },
+    {
+      "claim": "pyannote/speaker-diarization-community-1 CC-BY-4.0, gated",
+      "evidence_url": "https://huggingface.co/api/models/pyannote/speaker-diarization-community-1"
+    },
+    {
+      "claim": "pyannote/speech-separation-ami-1.0 MIT, gated",
+      "evidence_url": "https://huggingface.co/api/models/pyannote/speech-separation-ami-1.0"
+    },
+    {
+      "claim": "speechbrain/sepformer-wham16k-enhancement Apache-2.0, created 2022-06-30",
+      "evidence_url": "https://huggingface.co/api/models/speechbrain/sepformer-wham16k-enhancement"
+    },
+    {
+      "claim": "Google Meet Media API Developer Preview discontinued, no GA, new signups closed, endpoints shut down 2027-01-15",
+      "evidence_url": "https://developers.google.com/workspace/meet"
+    },
+    {
+      "claim": "Teams Real-time Media Platform for bots is in developer preview (page updated 2026-07-22)",
+      "evidence_url": "https://learn.microsoft.com/en-us/microsoftteams/platform/bots/calls-and-meetings/requirements-considerations-application-hosted-media-bots"
+    },
+    {
+      "claim": "Zoom RTMS available for Contact Center, Meetings, Phone, Video SDK; no bots; needs credits",
+      "evidence_url": "https://developers.zoom.us/docs/rtms/"
+    },
+    {
+      "claim": "ScreenCaptureKit available iOS/iPadOS 27.0; SCStreamConfiguration.capturesAudio iOS 27.0 / macOS 13.0; captureMicrophone macOS 15.0 only",
+      "evidence_url": "https://developer.apple.com/tutorials/data/documentation/screencapturekit.json"
+    },
+    {
+      "claim": "AVAudioSession bluetoothHighQualityRecording iOS 26.0; farFieldInput iOS 26.2; AVInputPickerInteraction iOS 26.0; setPrefersEchoCancelledInput iOS 18.2",
+      "evidence_url": "https://developer.apple.com/tutorials/data/documentation/avfaudio/avaudiosession/categoryoptions-swift.struct/farfieldinput.json"
+    },
+    {
+      "claim": "NSAudioCaptureUsageDescription and AudioHardwareCreateProcessTap macOS 14.2+",
+      "evidence_url": "https://developer.apple.com/tutorials/data/documentation/coreaudio/audiohardwarecreateprocesstap(_:_:).json"
+    },
+    {
+      "claim": "Benchmark-referenced HF models exist: nvidia/canary-qwen-2.5b (2.56B, CC-BY-4.0), nvidia/parakeet-tdt-0.6b-v2, -v3 (25 langs), parakeet-ctc-1.1b, parakeet-rnnt-1.1b, parakeet-tdt-1.1b, canary-1b, facebook/wav2vec2-large-960h-lv60-self, openai/whisper-large-v2/-v3",
+      "evidence_url": "https://huggingface.co/api/models/nvidia/canary-qwen-2.5b"
+    },
+    {
+      "claim": "TEN VAD v1.0 and v1.0-ONNX released 2025-07-11 (record '2025-07' inference correct); 16 kHz, hop 160/256",
+      "evidence_url": "https://api.github.com/repos/TEN-framework/ten-vad/releases"
+    },
+    {
+      "claim": "facebookresearch/demucs archived Jan 1 2025; denoiser archived Oct 31 2023; stable-ts archived May 30 2026, development indefinitely paused",
+      "evidence_url": "https://github.com/facebookresearch/demucs"
+    },
+    {
+      "claim": "RNNoise v0.2 tag commit 2024-04-15 ('Add little model'); BSD-3-Clause",
+      "evidence_url": "https://api.github.com/repos/xiph/rnnoise/tags"
+    },
+    {
+      "claim": "NeMo Speech v3.0.0 ('NVIDIA NeMo Speech 3.0') 2026-08-07; last pre-split v2.7.3 2026-04-23; NFA still in tools/nemo_forced_aligner, 14+ languages, 1+ hour audio",
+      "evidence_url": "https://api.github.com/repos/NVIDIA-NeMo/Speech/releases"
+    },
+    {
+      "claim": "torchaudio 2.10 (2026-01-21) keeps forced_align, lfilter, RNNTLoss, CUCT, overdrive; torchaudio in maintenance phase",
+      "evidence_url": "https://github.com/pytorch/audio/issues/3902"
+    },
+    {
+      "claim": "MarbleNet v2.0: 91.5K params, 6 languages, 20 ms frames, NVIDIA Open Model License, ready for commercial use, NeMo-2.3.0",
+      "evidence_url": "https://huggingface.co/nvidia/Frame_VAD_Multilingual_MarbleNet_v2.0"
+    },
+    {
+      "claim": "Qwen3-ForcedAligner-0.6B: 11 languages (zh, en, yue, fr, de, it, ja, ko, pt, ru, es), up to 5 minutes, NAR; Qwen3-ASR Technical Report arXiv 2601.21337 (2026-01-29)",
+      "evidence_url": "https://huggingface.co/Qwen/Qwen3-ForcedAligner-0.6B"
+    },
+    {
+      "claim": "Parakeet-TDT-0.6B-v3: up to 24 min full attention (A100 80GB) or 3 h local attention; 25 European languages; CC-BY-4.0",
+      "evidence_url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3"
+    },
+    {
+      "claim": "Silero VAD README: 6000+ languages, 8000/16000 Hz, <1 ms per 30+ ms chunk, MIT; badge alt-text still says CC BY-NC 4.0",
+      "evidence_url": "https://raw.githubusercontent.com/snakers4/silero-vad/master/README.md"
+    },
+    {
+      "claim": "ctc-forced-aligner: BSD-2-Clause; default model CC-BY-NC 4.0, use another model commercially; 'English, Arabic, Russian, German, and 1126 more languages'",
+      "evidence_url": "https://raw.githubusercontent.com/MahmoudAshraf97/ctc-forced-aligner/main/README.md"
+    },
+    {
+      "claim": "WhisperX alignment defaults {en, fr, de, es, it} via torchaudio; diarization model speaker-diarization-community-1 CC-BY-4.0",
+      "evidence_url": "https://raw.githubusercontent.com/m-bain/whisperX/main/README.md"
+    },
+    {
+      "claim": "pyannote/segmentation-3.0: 10 s mono 16 kHz chunks, 3 speakers/chunk, 2/frame, MIT, gated, trained with pyannote.audio 3.0.0",
+      "evidence_url": "https://huggingface.co/pyannote/segmentation-3.0"
+    },
+    {
+      "claim": "FireRedVAD: DFSMN VAD/Stream-VAD/AED, 100+ languages, FLEURS-VAD-102 test set 'coming soon'; part of FireRedASR2S arXiv 2603.10420",
+      "evidence_url": "https://huggingface.co/FireRedTeam/FireRedVAD"
+    },
+    {
+      "claim": "NVIDIA AFX SDK: AEC and Voice Font effects deprecated; Speaker Focus, Studio Voice, denoise/dereverb, super-resolution; last updated 2026-09-22",
+      "evidence_url": "https://docs.nvidia.com/maxine/afx/index.html"
+    },
+    {
+      "claim": "Krisp VIVA SDK + RTC SDK exist; WER -46% avg / -70% background speech, baseline undisclosed",
+      "evidence_url": "https://krisp.ai/developers/"
+    },
+    {
+      "claim": "WebRTC AEC3 directory contains neural_residual_echo_estimator",
+      "evidence_url": "https://webrtc.googlesource.com/src/+/refs/heads/main/modules/audio_processing/aec3/"
+    },
+    {
+      "claim": "Android 17 = API level 37; app memory limits by device RAM; background audio hardening",
+      "evidence_url": "https://developer.android.com/about/versions/17/behavior-changes-all"
+    },
+    {
+      "claim": "Windows 11 24H2 adds Deep Noise Suppression effect GUID; RAW capture must not include AEC/AGC/NS",
+      "evidence_url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/audio/audio-signal-processing-modes"
+    },
+    {
+      "claim": "MDN BCD: getDisplayMedia Safari iOS 27, not Chrome Android; audio capture Chrome 74 only (system audio Win/ChromeOS, tab audio macOS/Linux); systemAudio Chrome 105; windowAudio Chrome 141 partial",
+      "evidence_url": "https://raw.githubusercontent.com/mdn/browser-compat-data/main/api/MediaDevices.json"
+    },
+    {
+      "claim": "Zoom RTMS for Meetings: 'Separated audio for individual and merged tracks'; auto-start; REST or JS SDK",
+      "evidence_url": "https://developers.zoom.us/docs/rtms/meetings/"
+    },
+    {
+      "claim": "macOS User Guide selector lists 'macOS 27 Golden Gate' (source note S-WS06-229 accurate)",
+      "evidence_url": "https://support.apple.com/guide/mac-help/control-access-to-the-microphone-on-mac-mchla1b1e1fe/mac"
+    },
+    {
+      "claim": "Picovoice Cobra: AccessKey required, local processing, Linux/macOS/Windows/Android/iOS/Raspberry Pi/Web; repo Apache-2.0",
+      "evidence_url": "https://picovoice.ai/docs/cobra/"
+    },
+    {
+      "claim": "MFA roadmap: 3.4 released; 4.0 planned end of 2026; 5.0 planned 2027; MIT",
+      "evidence_url": "https://montreal-forced-aligner.readthedocs.io/en/latest/changelog/index.html"
+    },
+    {
+      "claim": "speechbrain/sepformer-whamr Apache-2.0, 8 kHz single channel, 13.7 dB SI-SNRi on WHAMR!",
+      "evidence_url": "https://huggingface.co/speechbrain/sepformer-whamr"
+    },
+    {
+      "claim": "Licences on GitHub: GTCRN MIT, GSS MIT (last push 2024-05), nara_wpe MIT, ClearerVoice-Studio Apache-2.0, MFA MIT, whisperX BSD-2, ctc-forced-aligner BSD-2, rnnoise BSD-3, silero-vad MIT, pyannote-audio MIT",
+      "evidence_url": "https://api.github.com/repos/Xiaobin-Rong/gtcrn"
+    }
+  ],
+  "urls_used": [],
+  "method_note": "All 34 WS06 records checked (<=45). Sources: PyPI JSON API; Hugging Face model API, raw model cards and collections API; GitHub REST API (repos, releases, tags, commits, contents) via curl --ssl-no-revoke after a Windows schannel revocation-check error; GitHub HTML archive banners; raw GitHub READMEs/CHANGELOGs/COPYING; arXiv export API; Apple developer documentation JSON; official pages (Google Meet, Microsoft Learn, Zoom, NVIDIA, Krisp, Picovoice, Android, MDN browser-compat-data, ElevenLabs, Gemini deprecations, MFA changelog, torchaudio). All accessed 2026-12-13. WebSearch not used.",
+  "claims_checked": 133,
+  "confirmed_count": 102,
+  "cross_workstream_notes": [
+    "m-bain/whisperx exists in both WS05-models.json (asr+diarization-service, native_diarization no) and WS06-models.json (alignment, native_diarization yes). Merge into one record (see WS06-ID-03).",
+    "No other WS06 model_id was found in the WS01A/WS01B/WS01C/WS02/WS05 partial models files."
+  ]
+}

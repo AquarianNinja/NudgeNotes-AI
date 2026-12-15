@@ -1,0 +1,11 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+assemblyai-batch-lang-hindi-wer,amazon/transcribe,True,6.4,6.4,10.0,10.0,1,B-WS03-4873,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4873
+assemblyai-batch-lang-hindi-wer,assemblyai/assemblyai-stt-3-7,True,6.9,6.4,9.2754,8.8889,1,B-WS03-4853,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4853
+assemblyai-batch-lang-hindi-wer,google/gemini-3.5-transcribe,True,8.3,6.4,7.7108,7.7778,1,B-WS03-4903,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4903
+assemblyai-batch-lang-hindi-wer,microsoft/azure-transcribe,True,8.9,6.4,7.191,6.6667,1,B-WS03-4933,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4933
+assemblyai-batch-lang-hindi-wer,mistralai/voxtral-mini-2602,True,10.8,6.4,5.9259,5.5556,1,B-WS03-4883,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4883
+assemblyai-batch-lang-hindi-wer,assemblyai/universal-3-5-pro,True,12.9,6.4,4.9612,4.4444,1,B-WS03-4893,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4893
+assemblyai-batch-lang-hindi-wer,soniox/stt-async-v5,True,16.9,6.4,3.787,3.3333,1,B-WS03-4913,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4913
+assemblyai-batch-lang-hindi-wer,elevenlabs/scribe_v2,True,18.9,6.4,3.3862,2.2222,1,B-WS03-4863,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4863
+assemblyai-batch-lang-hindi-wer,openai/gpt-4o-transcribe,True,24.4,6.4,2.623,1.1111,1,B-WS03-4923,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4923
+assemblyai-batch-lang-hindi-wer,gladia/solaria-1,True,32.5,6.4,1.9692,0.0,1,B-WS03-4943,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4943

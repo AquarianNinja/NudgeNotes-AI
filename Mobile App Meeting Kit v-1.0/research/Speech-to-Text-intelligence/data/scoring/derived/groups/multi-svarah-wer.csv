@@ -1,0 +1,7 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+multi-svarah-wer,openai/whisper-large,True,7.2,7.2,10.0,10.0,1,B-WS07-090,"Indian-accented English, read + extempore + use-case",B,B-WS07-090
+multi-svarah-wer,openai/whisper-medium,True,8.3,7.2,8.6747,6.6667,1,B-WS07-091,"Indian-accented English, read + extempore + use-case",B,B-WS07-091
+multi-svarah-wer,nvidia/stt_en_conformer_ctc_large,True,14.6,7.2,4.9315,3.3333,1,B-WS07-092,"Indian-accented English, read + extempore + use-case",B,B-WS07-092
+multi-svarah-wer,google/speech-to-text,True,20.7,7.2,3.4783,0.0,1,B-WS07-094,"Indian-accented English, read + extempore + use-case",B,B-WS07-094
+multi-svarah-wer,microsoft/azure-speech-to-text,False,20.9,7.2,3.445,,1,B-WS07-093,"Indian-accented English, read + extempore + use-case",B,B-WS07-093
+multi-svarah-wer,facebook/wav2vec2-large-960h-lv60,False,24.9,7.2,2.8916,,1,B-WS07-095,"Indian-accented English, read + extempore + use-case",B,B-WS07-095

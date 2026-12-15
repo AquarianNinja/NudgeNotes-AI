@@ -1,0 +1,18 @@
+{
+ "run_id": "wf_1b3505eb-b1a",
+ "args": {
+  "root": "c:\\GitHub Repos\\NudgeNotes-AI\\research\\stt-intelligence",
+  "date": "2026-12-13",
+  "workstreams": [
+   {
+    "code": "WS07",
+    "title": "Benchmark datasets + multilingual, accent and code-switching evidence (identity lens: verify dataset existence, versions, sizes, speaker counts, recording conditions, access/licence and every newer 2024-2026 benchmark claimed to supersede the spec list; numbers lens: multilingual/code-switching WER/CER rows; commercial lens: dataset licences/access terms and API language-handling claims such as code-switching support)",
+    "files": [
+     "workstreams\\WS07-datasets-multilingual.md",
+     "data\\partials\\WS07-benchmarks.csv",
+     "data\\partials\\WS07-sources.csv"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+halas-wer,openai/whisper-large-v3,True,31.46,31.46,10.0,10.0,1,B-WS03-2018,annotated pool,B,B-WS03-2018
+halas-wer,openai/whisper-large-v3-turbo,True,37.33,31.46,8.4275,8.3333,1,B-WS03-2021,annotated pool,B,B-WS03-2021
+halas-wer,nyralabs/crisperwhisper,True,41.1,31.46,7.6545,6.6667,1,B-WS03-2024,annotated pool,B,B-WS03-2024
+halas-wer,nvidia/parakeet-tdt-0.6b-v2,True,42.91,31.46,7.3316,5.0,1,B-WS03-2033,annotated pool,B,B-WS03-2033
+halas-wer,nvidia/canary-1b,True,48.48,31.46,6.4893,3.3333,1,B-WS03-2027,annotated pool,B,B-WS03-2027
+halas-wer,openai/whisper-large-v2,True,74.16,31.46,4.2422,1.6667,1,B-WS03-2015,annotated pool,B,B-WS03-2015
+halas-wer,nvidia/canary-1b-flash,True,110.5,31.46,2.8471,0.0,1,B-WS03-2030,annotated pool,B,B-WS03-2030

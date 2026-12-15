@@ -1,0 +1,4073 @@
+[
+  {
+    "model_id": "openai/whisper-large-v3",
+    "name": "Whisper large-v3",
+    "developer": "OpenAI",
+    "category": "dedicated-asr",
+    "openness": "open-source",
+    "version": "06f233fe06e7 (2024-08-12)",
+    "release_date": "2023-11-07",
+    "architecture": "Transformer encoder-decoder (Whisper), 128 mel bins, 32 decoder layers",
+    "parameters": "1550M",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/openai/whisper-large-v3",
+    "license_weights": "Apache-2.0 (HF card licence field)",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "99 (card language list); quality varies strongly by language",
+    "language_detection": "yes",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "text prompt (prompt_ids / initial_prompt)",
+    "timestamps": "word",
+    "streaming": "simulated",
+    "batch": true,
+    "long_form": "30 s receptive field; long audio via sequential sliding-window (default in Transformers, up to ~0.5% WER better) or chunked 30 s with overlap (faster, batchable) per card",
+    "native_diarization": "no",
+    "diarization_notes": "External diarization required (e.g. pyannote/WhisperX-style pipelines).",
+    "max_speakers": null,
+    "hallucination_notes": "Card states predictions may include text not actually spoken (hallucination) and repetitive text from seq2seq decoding; mitigated partly by beam search/temperature fallback. Silence/non-speech sections are a known trigger (VAD recommended).",
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "transformers",
+        "whisper.cpp (ggml)",
+        "faster-whisper / CTranslate2",
+        "mlx (mlx-community/whisper-large-v3-mlx)"
+      ],
+      "disk_size_mb": 3087,
+      "ram_gb": 3.9,
+      "vram_gb": 4.5,
+      "quantizations": "fp16 safetensors 3087 MB; fp32 6174 MB; ggml f16 3095 MB; ggml q5_0 1081 MB (S-WS02-009)",
+      "devices": "laptop-cpu, apple-silicon, gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run unless weights pre-bundled; no runtime network calls documented for whisper.cpp/faster-whisper. Default-on telemetry (WS10 audit; disable for no-egress use): Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "Broadest language coverage of any mainstream open model (99)",
+      "Largest runtime ecosystem (whisper.cpp, faster-whisper, MLX, Core ML ports)",
+      "Prompting for vocabulary"
+    ],
+    "weaknesses": [
+      "Hallucination/repetition on silence and noise",
+      "Slow vs CTC/TDT models (OAL RTFx 146 vs ~3300 for Parakeet)",
+      "Higher English WER than 2025-2026 leaders"
+    ],
+    "source_ids": [
+      "S-WS02-001",
+      "S-WS02-004",
+      "S-WS02-009",
+      "S-WS02-010",
+      "S-WS02-011",
+      "S-WS02-096"
+    ],
+    "confidence": "high",
+    "notes": "gated: no. ram_gb = whisper.cpp README 'large ~3.9 GB' (ggml f16, S-WS02-010). vram_gb = faster-whisper fp16 large-v2 (same size/arch) 4525 MB on RTX 3070 Ti, beam 5 (S-WS02-011) - proxy, not large-v3 measured. license_code not checked in WS02 (WS09). disk_size_mb = fp16 model.safetensors. WS10 audit 2026-12-13: release_date = Hugging Face repo creation date (Hub createdAt); no vendor release date was found, so it is Not Independently Verified as the public release date."
+  },
+  {
+    "model_id": "openai/whisper-large-v3-turbo",
+    "name": "Whisper large-v3-turbo",
+    "developer": "OpenAI",
+    "category": "dedicated-asr",
+    "openness": "open-source",
+    "version": "41f01f3fe87f (2024-10-04)",
+    "release_date": "2024-10-01",
+    "architecture": "Whisper encoder-decoder; large-v3 encoder with decoder pruned 32->4 layers and fine-tuned",
+    "parameters": "809M",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/openai/whisper-large-v3-turbo",
+    "license_weights": "MIT (HF card licence field)",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-mobile",
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "99 (card language list)",
+    "language_detection": "yes",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "text prompt",
+    "timestamps": "word",
+    "streaming": "simulated",
+    "batch": true,
+    "long_form": "Same 30 s window and sequential/chunked long-form algorithms as large-v3",
+    "native_diarization": "no",
+    "diarization_notes": "External only.",
+    "max_speakers": null,
+    "hallucination_notes": "Inherits Whisper decoder hallucination/repetition risks (large-v3 card limitations); no turbo-specific measurement found.",
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "transformers",
+        "whisper.cpp (ggml)",
+        "faster-whisper / CTranslate2",
+        "mlx",
+        "WhisperKit (Core ML; large-v3-v20240930_626MB compressed variant)"
+      ],
+      "disk_size_mb": 1618,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "fp16 safetensors 1618 MB; ggml f16 1625 MB; ggml q8_0 874 MB; ggml q5_0 574 MB (S-WS02-009)",
+      "devices": "phone-flagship, laptop-cpu, apple-silicon, gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run; WhisperKit auto-downloads the recommended model per device unless bundled. Default-on telemetry (WS10 audit; disable for no-egress use): Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "~Large-v3 multilingual quality at a fraction of decode cost",
+      "Small q5/q8 ggml variants (574-874 MB)"
+    ],
+    "weaknesses": [
+      "Higher short-form EN WER than large-v3 on OAL (7.83 vs 7.44)",
+      "Whisper hallucination failure modes"
+    ],
+    "source_ids": [
+      "S-WS02-001",
+      "S-WS02-005",
+      "S-WS02-007",
+      "S-WS02-009",
+      "S-WS02-026",
+      "S-WS02-096"
+    ],
+    "confidence": "high",
+    "notes": "gated: no. Param count 809M from distil-large-v3.5 card table (S-WS02-007). No documented RAM figure for turbo found. phone-flagship based on WhisperKit recommending its 626 MB compressed turbo 'across iOS and macOS' (vendor, S-WS02-026) - no measured iPhone RAM/battery figure collected. WS10 audit 2026-12-13: release_date = Hugging Face repo creation date (Hub createdAt); no vendor release date was found, so it is Not Independently Verified as the public release date."
+  },
+  {
+    "model_id": "distil-whisper/distil-large-v3.5",
+    "name": "Distil-Whisper distil-large-v3.5",
+    "developer": "Hugging Face (distil-whisper)",
+    "category": "dedicated-asr",
+    "openness": "open-source",
+    "version": "728a7691f3ff (2026-04-13)",
+    "release_date": "2024-12-05",
+    "architecture": "Knowledge-distilled Whisper: large-v3 encoder (frozen) + 2-layer decoder",
+    "parameters": "756M",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/distil-whisper/distil-large-v3.5",
+    "license_weights": "MIT",
+    "license_code": "MIT (inherited from Whisper per card)",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "1 (English only)",
+    "language_detection": "no",
+    "code_switching": "not-supported",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "text prompt (Whisper-style)",
+    "timestamps": "segment",
+    "streaming": "simulated",
+    "batch": true,
+    "long_form": "Sequential long-form (card eval used condition_on_prev_tokens=False, return_timestamps=True) or chunked; ~1.5x faster than large-v3-turbo on long-form",
+    "native_diarization": "no",
+    "diarization_notes": "External only.",
+    "max_speakers": null,
+    "hallucination_notes": "Distil-Whisper family trained with pseudo-label filtering; no distil-large-v3.5-specific hallucination rate found.",
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "transformers",
+        "whisper.cpp",
+        "faster-whisper",
+        "speculative-decoding draft for whisper-large-v3"
+      ],
+      "disk_size_mb": 3026,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "fp32 safetensors 3026 MB (repo); ggml/CTranslate2 conversions referenced in card",
+      "devices": "laptop-cpu, apple-silicon, gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run unless pre-bundled. Default-on telemetry (WS10 audit; disable for no-egress use): Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "Fast English Whisper variant",
+      "Drop-in for whisper.cpp/faster-whisper",
+      "Speculative-decoding assistant for large-v3"
+    ],
+    "weaknesses": [
+      "English only",
+      "Long-form WER worse than large-v3-turbo per own card",
+      "Removed from OAL 2026-11-20 (reason unstated)"
+    ],
+    "source_ids": [
+      "S-WS02-001",
+      "S-WS02-002",
+      "S-WS02-007",
+      "S-WS02-096"
+    ],
+    "confidence": "high",
+    "notes": "gated: no. WS10 audit 2026-12-13: release_date = Hugging Face repo creation date (Hub createdAt); no vendor release date was found, so it is Not Independently Verified as the public release date."
+  },
+  {
+    "model_id": "nyralabs/crisperwhisper",
+    "name": "CrisperWhisper (v1)",
+    "developer": "Nyra Health",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "5a513ffabb34 (2026-07-22)",
+    "release_date": "2024-08-29",
+    "architecture": "Whisper large-v3 fine-tune with adjusted tokenizer + attention loss for DTW word timestamps",
+    "parameters": "~1550M (base_model whisper-large-v3)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/nyralabs/CrisperWhisper",
+    "license_weights": "CC-BY-NC-4.0",
+    "license_code": null,
+    "commercial_use": "no",
+    "lifecycle": "deprecated",
+    "deprecation_notes": "Card: v1 superseded by CrisperWhisper 2.0 and no longer actively maintained. 2.0 (nyralabs/CrisperWhisper2.0_large, 2026-07-15) uses 'nyra-health-non-commercial-research' licence.",
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "2 (English, German) for v1; 2.0 claims most Whisper languages",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "unknown",
+    "timestamps": "word",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "Whisper 30 s windows (custom transformers fork)",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": "Verbatim (fillers, repetitions) by design; 2.0 card claims built-in mitigation of Whisper looping hallucination (vendor claim).",
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "transformers (custom fork)"
+      ],
+      "disk_size_mb": 3220,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "fp16 safetensors 3220 MB",
+      "devices": "gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run. Default-on telemetry (WS10 audit; disable for no-egress use): Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "Verbatim transcripts and crisp word timestamps (useful for alignment/diarization merge)",
+      "Low AMI WER on OAL"
+    ],
+    "weaknesses": [
+      "Non-commercial licence (v1 and 2.0)",
+      "v1 deprecated"
+    ],
+    "source_ids": [
+      "S-WS02-001",
+      "S-WS02-008",
+      "S-WS02-096"
+    ],
+    "confidence": "medium",
+    "notes": "gated: no. Not commercially usable as stated - research/benchmark reference only. WS10 audit 2026-12-13: release_date = Hugging Face repo creation date (Hub createdAt); no vendor release date was found, so it is Not Independently Verified as the public release date."
+  },
+  {
+    "model_id": "nvidia/parakeet-tdt-0.6b-v2",
+    "name": "Parakeet TDT 0.6B v2",
+    "developer": "NVIDIA",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "c00e38779b02 (2026-11-19)",
+    "release_date": "2025-05-01",
+    "architecture": "FastConformer XL encoder + TDT (token-and-duration transducer) decoder",
+    "parameters": "600M",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2",
+    "license_weights": "CC-BY-4.0",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-mobile",
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "1 (English)",
+    "language_detection": "no",
+    "code_switching": "not-supported",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "none documented on card",
+    "timestamps": "word",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "Up to 24 min in a single pass (full attention); longer audio needs chunking",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": "Transducer (non-autoregressive-LM) decoder; no hallucination study found.",
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "NeMo (PyTorch)",
+        "sherpa-onnx (int8 export)",
+        "onnx-asr (ONNX Runtime)",
+        "FluidAudio (Core ML / ANE)",
+        "parakeet-mlx"
+      ],
+      "disk_size_mb": 2472,
+      "ram_gb": 2,
+      "vram_gb": null,
+      "quantizations": ".nemo fp32 2472 MB",
+      "devices": "phone-flagship, laptop-cpu, apple-silicon, gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run. Default-on telemetry (WS10 audit; disable for no-egress use): Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used; official ONNX Runtime builds have telemetry on by default on Linux/macOS/Android/iOS, and Android/iOS keep platform device IDs (set ORT_DISABLE_TELEMETRY=1 before initialisation or use a --no_telemetry build)."
+    },
+    "strengths": [
+      "Very high throughput (OAL RTFx ~3390)",
+      "Word/segment/char timestamps",
+      "Small telephony (mu-law) degradation per card"
+    ],
+    "weaknesses": [
+      "English only",
+      "Large WER increase at SNR 0 (AMI 25.4%) per card"
+    ],
+    "source_ids": [
+      "S-WS02-001",
+      "S-WS02-012",
+      "S-WS02-022",
+      "S-WS02-023",
+      "S-WS02-024",
+      "S-WS02-025",
+      "S-WS02-080",
+      "S-WS02-096",
+      "S-WS02-095",
+      "S-WS02-110"
+    ],
+    "confidence": "high",
+    "notes": "gated: no. ram_gb = card 'at least 2GB RAM for model to load' (S-WS02-012). Phone evidence: sherpa-onnx int8 export (Android/iOS runtime) and FluidAudio Core ML (iOS) - vendor/runtime docs, no measured phone RTF found. onnx-asr benchmark page (S-WS02-080): x64 RTFx 36.8 fp32 / 30.5 int8, Arm int8 1.1 on an Orange Pi Zero 3 (Cortex-A53), i.e. only about real time on a low-end ARM core -> not suitable for phone-low. WS10 audit 2026-12-13: release_date = card 'Release Date' section (05/01/2025); Hub repo created 2025-04-15. WS10 audit 2026-12-13: Licence obligations (not legal advice; WS09 to review): CC-BY-4.0 requires attribution (credit, licence notice or link, and an indication of changes) whenever the weights are shared, e.g. bundled in an app."
+  },
+  {
+    "model_id": "nvidia/parakeet-tdt-0.6b-v3",
+    "name": "Parakeet TDT 0.6B v3",
+    "developer": "NVIDIA",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "541d1f99c6b0 (2026-08-05)",
+    "release_date": "2025-08-14",
+    "architecture": "FastConformer XL encoder + TDT decoder, 8192-token unified SentencePiece",
+    "parameters": "600M",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3",
+    "license_weights": "CC-BY-4.0",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-mobile",
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "25 European languages (bg hr cs da nl en et fi fr de el hu it lv lt mt pl pt ro sk sl es sv ru uk)",
+    "language_detection": "yes",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "none documented on card",
+    "timestamps": "word",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "Up to 24 min with full attention (A100 80GB) or up to 3 h with local attention (card)",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": "No hallucination study found.",
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "NeMo (PyTorch)",
+        "transformers",
+        "NVIDIA NeMo-Speech.cpp (GGUF q8_0)",
+        "onnx-asr (ONNX Runtime)",
+        "sherpa-onnx",
+        "FluidAudio (Core ML / ANE, iOS + macOS)",
+        "parakeet-mlx (Apple Silicon)"
+      ],
+      "disk_size_mb": 2508,
+      "ram_gb": 2,
+      "vram_gb": null,
+      "quantizations": "safetensors 2508 MB; .nemo 2509 MB; q8_0 GGUF 714 MB (in repo)",
+      "devices": "phone-flagship, laptop-cpu, apple-silicon, gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run. Default-on telemetry (WS10 audit; disable for no-egress use): Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used; official ONNX Runtime builds have telemetry on by default on Linux/macOS/Android/iOS, and Android/iOS keep platform device IDs (set ORT_DISABLE_TELEMETRY=1 before initialisation or use a --no_telemetry build)."
+    },
+    "strengths": [
+      "Best throughput/accuracy trade-off among multilingual open models on OAL",
+      "Auto language ID across 25 EU languages",
+      "3 h single-pass with local attention"
+    ],
+    "weaknesses": [
+      "No Asian/Indic languages",
+      "Not natively streaming"
+    ],
+    "source_ids": [
+      "S-WS02-001",
+      "S-WS02-013",
+      "S-WS02-021",
+      "S-WS02-022",
+      "S-WS02-023",
+      "S-WS02-024",
+      "S-WS02-025",
+      "S-WS02-080",
+      "S-WS02-096",
+      "S-WS02-095",
+      "S-WS02-110"
+    ],
+    "confidence": "high",
+    "notes": "gated: no. ram_gb = card 'At least 2GB RAM for model to load. The bigger the RAM, the larger audio input it supports.' CPU: onnx-asr benchmark page (S-WS02-080, tier D): RTFx 35.4 fp32 / 31.4 int8 on a Ryzen 7 9800X3D, 1.0 int8 on an Orange Pi Zero 3 (Cortex-A53). Apple: FluidAudio ~190x RTF on M4 Pro (vendor). Several third-party iOS/macOS meeting apps ship it via FluidAudio (tier D). WS10 audit 2026-12-13: release_date = card 'Release Date' section (Huggingface 08/14/2025); Hub repo created 2025-08-04. WS10 audit 2026-12-13: Licence obligations (not legal advice; WS09 to review): CC-BY-4.0 requires attribution (credit, licence notice or link, and an indication of changes) whenever the weights are shared, e.g. bundled in an app."
+  },
+  {
+    "model_id": "nvidia/nemotron-speech-streaming-en-0.6b",
+    "name": "Nemotron Speech Streaming EN 0.6B",
+    "developer": "NVIDIA",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "ebe59e5a8171 (2026-08-05)",
+    "release_date": "2026-01-05",
+    "architecture": "Cache-aware FastConformer (24 layers) + RNN-T decoder",
+    "parameters": "600M",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/nvidia/nemotron-speech-streaming-en-0.6b",
+    "license_weights": "NVIDIA Open Model License",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "1 (English, trained on ~250k h en-US)",
+    "language_detection": "no",
+    "code_switching": "not-supported",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "none documented",
+    "timestamps": "unknown",
+    "streaming": "native",
+    "batch": true,
+    "long_form": "Streaming chunks processed with cache; continuous audio",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "NeMo",
+        "Riva 2.25+",
+        "NVIDIA NeMo-Speech.cpp (GGUF q8_0; CPU/CUDA/Metal/Vulkan)",
+        "sherpa-onnx (streaming)"
+      ],
+      "disk_size_mb": 2472,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "safetensors 2472 MB; .nemo 2473 MB; q8_0 GGUF 700 MB",
+      "devices": "laptop-cpu, apple-silicon, gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run. Default-on telemetry (WS10 audit; disable for no-egress use): Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used; if the build links official ONNX Runtime binaries, ORT telemetry is on by default (ORT_DISABLE_TELEMETRY=1 or a --no_telemetry build)."
+    },
+    "strengths": [
+      "True cache-aware streaming with selectable 80-1120 ms chunk at inference time",
+      "Punctuation/capitalisation in stream"
+    ],
+    "weaknesses": [
+      "English only",
+      "AMI WER rises from 11.7% (1.12 s) to 18.3% (80 ms)",
+      "Superseded by multilingual Nemotron 3.5 ASR Streaming"
+    ],
+    "source_ids": [
+      "S-WS02-014",
+      "S-WS02-021",
+      "S-WS02-025",
+      "S-WS02-078",
+      "S-WS02-096",
+      "S-WS02-095",
+      "S-WS02-104"
+    ],
+    "confidence": "high",
+    "notes": "gated: no. Card says June 4 2026 multilingual successor released (nvidia/nemotron-3.5-asr-streaming-0.6b). Device suitability beyond NVIDIA GPU not documented on card. WS10 audit 2026-12-13: release_date = first public checkpoint per the card ('older checkpoint' 01/05/2026, kept on branch nemotron-speech-streaming-jan2026); the current checkpoint was released 03/13/2026; Hub repo created 2025-12-17. WS10 audit 2026-12-13: NeMo-Speech.cpp CPU figure = 27.0 ms average compute per 160 ms chunk on an Intel Core i7-11700K (8 threads), 5.6x RTFx, WER 3.00% on a 100-utterance LibriSpeech test-clean subset (BENCHMARK.md, S-WS02-078); this is compute per chunk, not end-to-end latency. WS10 audit 2026-12-13: Licence obligations (not legal advice; WS09 to review): the NVIDIA Open Model License (last modified 2025-10-24) says 'Models are commercially usable'; redistribution must include a copy of the Agreement and NVIDIA's attribution notice in a 'Notice' text file; rights terminate automatically if technical limitations or safety guardrails are bypassed or disabled; use must follow NVIDIA's Trustworthy AI terms; NVIDIA may update the Agreement to comply with legal and regulatory requirements."
+  },
+  {
+    "model_id": "nvidia/nemotron-3.5-asr-streaming-0.6b",
+    "name": "NVIDIA Nemotron 3.5 ASR Streaming 0.6B",
+    "developer": "NVIDIA",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "ea30d66debe3 (2026-09-10)",
+    "release_date": "2026-06-04",
+    "architecture": "Cache-aware FastConformer (24 layers) + RNN-T decoder with language-ID prompt conditioning",
+    "parameters": "600M",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b",
+    "license_weights": "OpenMDW-1.1",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "40 language-locales: 19 transcription-ready, 13 broad-coverage, 8 adaptation-ready (need fine-tuning)",
+    "language_detection": "yes",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "language prompt only",
+    "timestamps": "unknown",
+    "streaming": "native",
+    "batch": true,
+    "long_form": "Continuous streaming via cache-aware chunks (80/160/320/560/1120 ms)",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "NeMo",
+        "NVIDIA NeMo-Speech.cpp (GGUF q8_0; CPU/CUDA/Metal/Vulkan)"
+      ],
+      "disk_size_mb": 2552,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "safetensors 2552 MB; .nemo 2368 MB; q8_0 GGUF 742 MB",
+      "devices": "laptop-cpu, apple-silicon, gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "NeMo-Speech.cpp CLI downloads pinned default GGUF from HF on first use unless a local path is given. Default-on telemetry (WS10 audit; disable for no-egress use): Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "Only open multilingual cache-aware streaming model from a major lab found",
+      "Auto language tagging",
+      "Native C++ GGUF runtime from NVIDIA"
+    ],
+    "weaknesses": [
+      "FLEURS avg WER ~8.8-10.4% (transcription-ready) - higher than offline models",
+      "8 locales not usable without fine-tuning"
+    ],
+    "source_ids": [
+      "S-WS02-015",
+      "S-WS02-021",
+      "S-WS02-105",
+      "S-WS02-096"
+    ],
+    "confidence": "medium",
+    "notes": "gated: no. NeMo-Speech.cpp lists CPU, Metal, Vulkan, CUDA builds (S-WS02-021); no mobile build documented. WS10 audit 2026-12-13: release_date = card 'Release Date' section (Hugging Face 06/04/2026); Hub repo created 2026-05-15. WS10 audit 2026-12-13: Licence obligations (not legal advice; WS09 to review): OpenMDW-1.1 is permissive; redistribution must keep a copy of the licence and the copyright/origin notices; rights terminate for anyone who sues alleging the model materials infringe a patent or copyright; no restrictions on outputs."
+  },
+  {
+    "model_id": "nvidia/canary-1b-v2",
+    "name": "Canary 1B v2",
+    "developer": "NVIDIA",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "d455706339a6 (2026-08-31)",
+    "release_date": "2025-08-14",
+    "architecture": "FastConformer encoder (32 layers) + Transformer decoder (8 layers), AED multitask",
+    "parameters": "978M",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/nvidia/canary-1b-v2",
+    "license_weights": "CC-BY-4.0",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "25 European languages ASR; speech translation en->24 and 24->en",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "task/language prompt tokens",
+    "timestamps": "word",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "AED models chunked for long audio (NeMo chunked inference)",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": "MUSAN non-speech: 134.7 characters/minute emitted (vendor hallucination-robustness metric; lower better).",
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "NeMo",
+        "onnx-asr (ONNX Runtime)"
+      ],
+      "disk_size_mb": 3916,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "safetensors 3916 MB; .nemo 6359 MB",
+      "devices": "laptop-cpu, gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run. Default-on telemetry (WS10 audit; disable for no-egress use): Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used; official ONNX Runtime builds have telemetry on by default on Linux/macOS/Android/iOS, and Android/iOS keep platform device IDs (set ORT_DISABLE_TELEMETRY=1 before initialisation or use a --no_telemetry build)."
+    },
+    "strengths": [
+      "Transcription + translation in one model",
+      "OAL multilingual avg 4.60 (5 langs)"
+    ],
+    "weaknesses": [
+      "Slower than Parakeet (OAL RTFx 749 vs 3330); onnx-asr CPU RTFx 8",
+      "Higher EN WER than Parakeet v3 (7.15 vs 6.32)"
+    ],
+    "source_ids": [
+      "S-WS02-001",
+      "S-WS02-016",
+      "S-WS02-024",
+      "S-WS02-096",
+      "S-WS02-095",
+      "S-WS02-110"
+    ],
+    "confidence": "high",
+    "notes": "gated: no. canary-1b (2024, CC-BY-NC) and canary-1b-flash (2025-03, CC-BY-4.0, 4 langs) are predecessors. WS10 audit 2026-12-13: release_date = card 'Release Date' section (Huggingface 08/14/2025); Hub repo created 2025-08-04. WS10 audit 2026-12-13: Licence obligations (not legal advice; WS09 to review): CC-BY-4.0 requires attribution (credit, licence notice or link, and an indication of changes) whenever the weights are shared, e.g. bundled in an app."
+  },
+  {
+    "model_id": "nvidia/canary-qwen-2.5b",
+    "name": "Canary-Qwen-2.5B",
+    "developer": "NVIDIA",
+    "category": "audio-llm",
+    "openness": "open-weight",
+    "version": "b1469e1bba1c (2026-04-21)",
+    "release_date": "2025-07-17",
+    "architecture": "SALM: FastConformer encoder (from canary-1b-flash) + linear projection + Qwen3-1.7B LLM with LoRA",
+    "parameters": "2.5B",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/nvidia/canary-qwen-2.5b",
+    "license_weights": "CC-BY-4.0",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "1 (English only; may spuriously transcribe other languages per card)",
+    "language_detection": "no",
+    "code_switching": "not-supported",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "LLM prompt (LLM mode for post-processing)",
+    "timestamps": "none",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "Short-form oriented; OAL long-form RTFx only 16.1",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": "MUSAN 138.1 chars/min (vendor); LLM decoder.",
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "NeMo"
+      ],
+      "disk_size_mb": 5119,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "safetensors 5119 MB",
+      "devices": "gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run. Default-on telemetry (WS10 audit; disable for no-egress use): Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "Among lowest open English short-form WER in OAL paper (5.63)",
+      "LLM mode can summarise transcript"
+    ],
+    "weaknesses": [
+      "English only",
+      "No timestamps",
+      "Removed from OAL 2026-12-09 (reason not stated)",
+      "Slow long-form (RTFx 16.1)"
+    ],
+    "source_ids": [
+      "S-WS02-001",
+      "S-WS02-002",
+      "S-WS02-017",
+      "S-WS02-096",
+      "S-WS02-110"
+    ],
+    "confidence": "high",
+    "notes": "gated: no. WS10 audit 2026-12-13: release_date = card 'Release Date' section (Huggingface 07/17/2025); Hub repo created 2025-06-26. WS10 audit 2026-12-13: Licence obligations (not legal advice; WS09 to review): CC-BY-4.0 requires attribution (credit, licence notice or link, and an indication of changes) whenever the weights are shared, e.g. bundled in an app."
+  },
+  {
+    "model_id": "nvidia/canary-180m-flash",
+    "name": "Canary 180M Flash",
+    "developer": "NVIDIA",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "b12ab418510d (2025-03-18)",
+    "release_date": "2025-03-11",
+    "architecture": "FastConformer encoder + Transformer decoder (AED)",
+    "parameters": "182M",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/nvidia/canary-180m-flash",
+    "license_weights": "CC-BY-4.0",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "4 (en, de, fr, es) + translation en<->de/fr/es",
+    "language_detection": "no",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "task tokens",
+    "timestamps": "word",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "Designed for <40 s inputs; NeMo chunked script for longer; timestamps on >10 s audio need chunk_len_in_secs=10",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": "MUSAN 91.52 chars/min (vendor).",
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "NeMo"
+      ],
+      "disk_size_mb": 737,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": ".nemo 737 MB",
+      "devices": "laptop-cpu, gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run. Default-on telemetry (WS10 audit; disable for no-egress use): Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "Small (182M) yet AMI 14.86% on OAL sets (vendor)",
+      "Timestamps (experimental)"
+    ],
+    "weaknesses": [
+      "Only NeMo runtime documented; no mobile export found",
+      "4 languages"
+    ],
+    "source_ids": [
+      "S-WS02-018",
+      "S-WS02-096",
+      "S-WS02-110"
+    ],
+    "confidence": "medium",
+    "notes": "gated: no. Candidate for edge only if an ONNX/mobile export is verified - not found in this pass. WS10 audit 2026-12-13: release_date = Hugging Face repo creation date (Hub createdAt); no vendor release date was found, so it is Not Independently Verified as the public release date. WS10 audit 2026-12-13: Licence obligations (not legal advice; WS09 to review): CC-BY-4.0 requires attribution (credit, licence notice or link, and an indication of changes) whenever the weights are shared, e.g. bundled in an app."
+  },
+  {
+    "model_id": "nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b",
+    "name": "NVIDIA Nemotron 3.5 Transcribe 30B-A4B",
+    "developer": "NVIDIA",
+    "category": "audio-llm",
+    "openness": "open-weight",
+    "version": "c889ab03f31f (2026-12-04)",
+    "release_date": "2026-10-28",
+    "architecture": "Speech-augmented LM: Mamba-2-Transformer hybrid MoE LLM + parallel expert encoder (Transformer ASR encoder + speaker encoder) + CTC heads",
+    "parameters": "34B total / 4.3B active (incl. audio encoder)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+    "license_weights": "OpenMDW-1.1",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-server",
+      "local-desktop"
+    ],
+    "languages": "40 (support matrix varies by task)",
+    "language_detection": "yes",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "context terms in prompt (contextual transcription)",
+    "timestamps": "word",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "Recordings up to 1 hour, 65,536-token context; encoder uses 30 s internal chunks (not a limit)",
+    "native_diarization": "yes",
+    "diarization_notes": "Speaker-attributed transcription via prompt (<spk:N> tags; the card's example prompt lists <spk:0>..<spk:3>, but its multi-speaker evaluation prompts are open-ended ('<spk:0>, <spk:1>, <spk:2>, etc.'; 'a different N to every speaker'); no maximum speaker count is stated; training includes AuMix mixtures of up to eight speakers, and the speaker encoder (Nemotron-3-Diarization) 'handles up to eight speakers') using built-in speaker encoder; word timestamps + diarization segments via vLLM timestamp middleware. Offline only. Vendor cpWER: AMI IHM 10.29, AMI SDM 17.34, CALLHOME CH109 11.50, Mixer6 14.80, NOTSOFAR-1 IHM 14.94 / SC 25.91 (full recordings).",
+    "max_speakers": null,
+    "hallucination_notes": "LLM decoder; no hallucination metric found on card in this pass.",
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "vLLM 0.32.0 + NeMo Speech (nemo_speechlm plugin)",
+        "Hugging Face Transformers",
+        "SGLang-Omni 0.2.0",
+        "NeMo-Speech.cpp / GGML (GGUF: IQ4_NL on 24 GB+ NVIDIA GPUs incl. RTX 3090/4090, or on the CPU; NVFP4 on 32 GB+ Blackwell incl. RTX 5090 and RTX PRO 6000; Linux and Windows)"
+      ],
+      "disk_size_mb": 67496,
+      "ram_gb": null,
+      "vram_gb": 80,
+      "quantizations": "BF16 67.5 GB; FP8 and NVFP4 repos; GGUF decoder IQ4_NL 20.35 GB or NVFP4 22.77 GB, plus the required shared encoder F16 1.67 GB = about 22.0 GB (IQ4_NL) or 24.4 GB (NVFP4) total download",
+      "devices": "gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run. Default-on telemetry (WS10 audit; disable for no-egress use): vLLM sends anonymous usage stats by default (VLLM_NO_USAGE_STATS=1 or DO_NOT_TRACK=1 opts out); Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "Only open-weight model found with documented native speaker-attributed transcription + word timestamps",
+      "Lowest open-weight OAL EN avg (4.71) and long-form (10.98) per vendor",
+      "1 h single pass"
+    ],
+    "weaknesses": [
+      "Large model: BF16 reference is 1x H100 80 GB; the GGUF path (NeMo-Speech.cpp) needs a 24 GB+ NVIDIA GPU with IQ4_NL (RTX 3090/4090 with the guide's 24 GB settings) or a 32 GB+ Blackwell GPU with NVFP4; CPU is possible with IQ4_NL but unmeasured",
+      "Vendor-reported numbers only; AMI/NOTSOFAR/ICSI source material in training mixture (contamination risk)",
+      "No stated speaker cap (speaker encoder handles up to 8); test meetings with more than 4 and more than 8 speakers"
+    ],
+    "source_ids": [
+      "S-WS02-002",
+      "S-WS02-019",
+      "S-WS02-021",
+      "S-WS02-092",
+      "S-WS02-094",
+      "S-WS02-096",
+      "S-WS02-105"
+    ],
+    "confidence": "medium",
+    "notes": "gated: no. vram_gb 80 = documented BF16 reference deployment (1x H100 80GB), not a measured minimum; the GGUF path is documented for GPUs with about 24 GB (vendor-documented minimum, not measured). max_speakers set to null (WS10 audit): no cap is stated; four tags appear only in the example prompt. Added to OAL 2026-10-28, FP8 2026-11-18 (S-WS02-002). WS10 audit 2026-12-13: release_date = card 'Release Date' section (Hugging Face and NGC 10/28/2026; OAL added it 28-10-2026, v1.13.1); Hub repo created 2026-10-07, before public release. WS10 audit 2026-12-13: OAL relay rows B-WS02-082..085 do not say whether they are the BF16 entry (OAL v1.13.1) or the FP8 entry (v1.16.1; English results updated in v1.16.2 with 64 clients / MTP8); their per-set values differ slightly from NVIDIA's card (AMI 7.78 vs 7.81, URGENT24 10.94 vs 11.00). WS03 to read both live rows. WS10 audit 2026-12-13: Licence obligations (not legal advice; WS09 to review): OpenMDW-1.1 is permissive; redistribution must keep a copy of the licence and the copyright/origin notices; rights terminate for anyone who sues alleging the model materials infringe a patent or copyright; no restrictions on outputs."
+  },
+  {
+    "model_id": "nvidia/multitalker-parakeet-streaming-0.6b-v1",
+    "name": "Multitalker Parakeet Streaming 0.6B v1",
+    "developer": "NVIDIA",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "8749fc71fd6e (2026-01-28)",
+    "release_date": "2025-10-15",
+    "architecture": "Cache-aware FastConformer (from Nemotron Speech Streaming) + RNN-T with speaker-kernel injection; per-speaker instances driven by Streaming Sortformer activity",
+    "parameters": "600M",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/nvidia/multitalker-parakeet-streaming-0.6b-v1",
+    "license_weights": "NVIDIA Open Model License",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-server"
+    ],
+    "languages": "1 (English)",
+    "language_detection": "no",
+    "code_switching": "not-supported",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "none",
+    "timestamps": "unknown",
+    "streaming": "native",
+    "batch": true,
+    "long_form": "Streaming",
+    "native_diarization": "no",
+    "diarization_notes": "Speaker-attributed multitalker ASR but REQUIRES external diarization (nvidia/diar_streaming_sortformer_4spk-v2/v2.1) activity as input; one model instance per speaker; handles overlap per card.",
+    "max_speakers": 4,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "NeMo"
+      ],
+      "disk_size_mb": 2490,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": ".nemo 2490 MB",
+      "devices": "gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run. Default-on telemetry (WS10 audit; disable for no-egress use): Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "Overlap-robust speaker-attributed streaming transcripts when paired with Streaming Sortformer"
+    ],
+    "weaknesses": [
+      "Compute scales with speaker count (N instances)",
+      "4-speaker ceiling inherited from Sortformer 4spk diarizer",
+      "No ASR WER/cpWER table on card"
+    ],
+    "source_ids": [
+      "S-WS02-020",
+      "S-WS02-096",
+      "S-WS02-104"
+    ],
+    "confidence": "medium",
+    "notes": "gated: no. max_speakers=4 from paired diarizer name (4spk), not stated as ASR limit. WS10 audit 2026-12-13: release_date = Hugging Face repo creation date (Hub createdAt); no vendor release date was found, so it is Not Independently Verified as the public release date. WS10 audit 2026-12-13: Licence obligations (not legal advice; WS09 to review): the NVIDIA Open Model License (last modified 2025-10-24) says 'Models are commercially usable'; redistribution must include a copy of the Agreement and NVIDIA's attribution notice in a 'Notice' text file; rights terminate automatically if technical limitations or safety guardrails are bypassed or disabled; use must follow NVIDIA's Trustworthy AI terms; NVIDIA may update the Agreement to comply with legal and regulatory requirements."
+  },
+  {
+    "model_id": "qwen/qwen3-asr-1.7b",
+    "name": "Qwen3-ASR-1.7B",
+    "developer": "Alibaba Qwen",
+    "category": "audio-llm",
+    "openness": "open-source",
+    "version": "7278e1e70fe2 (2026-01-30)",
+    "release_date": "2026-01-29",
+    "architecture": "Audio encoder (custom) + Qwen3 LLM decoder; offline/streaming unified",
+    "parameters": "1.7B (LLM size in name; checkpoint 4.70 GB bf16 = 2.35B total incl. encoder (Hub safetensors count))",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/Qwen/Qwen3-ASR-1.7B",
+    "license_weights": "Apache-2.0",
+    "license_code": "Apache-2.0 (qwen-asr package; not re-verified)",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "52: 30 languages + 22 Chinese dialects; English accents; singing/BGM",
+    "language_detection": "yes",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "context prompt (LLM)",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": true,
+    "long_form": "Card: supports long audio (raise max_new_tokens); exact limit not stated",
+    "native_diarization": "no",
+    "diarization_notes": "External only.",
+    "max_speakers": null,
+    "hallucination_notes": "LLM decoder; no hallucination metric on card.",
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "qwen-asr (transformers backend)",
+        "vLLM (batch + streaming)",
+        "transformers (Qwen/Qwen3-ASR-1.7B-hf)",
+        "transcribe.cpp (GGUF, community)"
+      ],
+      "disk_size_mb": 4699,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "bf16 safetensors 4699 MB; community GGUF ports exist (e.g. turintech/Qwen3-ASR-1.7B-Artemis-GGUF - not verified)",
+      "devices": "apple-silicon, gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "qwen-asr/vLLM auto-download weights by model name unless a local path is given (card). Default-on telemetry (WS10 audit; disable for no-egress use): vLLM sends anonymous usage stats by default (VLLM_NO_USAGE_STATS=1 or DO_NOT_TRACK=1 opts out); Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "Strongest Chinese + dialect coverage among open models",
+      "OAL paper EN avg 5.76; vendor WenetSpeech-meeting 5.88",
+      "Streaming and offline in one model (vLLM)"
+    ],
+    "weaknesses": [
+      "Streaming only via vLLM (GPU); no timestamps or batch inference while streaming",
+      "Word timestamps require a second model (ForcedAligner, 11 langs, <=5 min)",
+      "On OAL v1.18.0 relay, AMI-cleaned 8.31 vs Cohere 2 6.52"
+    ],
+    "source_ids": [
+      "S-WS02-001",
+      "S-WS02-027",
+      "S-WS02-032",
+      "S-WS02-106",
+      "S-WS02-109",
+      "S-WS02-094",
+      "S-WS02-096"
+    ],
+    "confidence": "high",
+    "notes": "gated: no. timestamps='word' only via Qwen3-ForcedAligner-0.6B. streaming='native' is vendor-documented (vLLM backend only); the streaming mechanism is not described on the card. WS10 audit 2026-12-13: release_date = QwenLM/Qwen3-ASR README news ('2026.1.29: ... We have released the Qwen3-ASR series (0.6B/1.7B) and the Qwen3-ForcedAligner-0.6B model'); Hub repo created 2026-01-28. WS10 audit 2026-12-13: card: 'streaming inference is only available with the vLLM backend. Note that streaming inference does not support batch inference or returning timestamps.' Qwen3-ForcedAligner-0.6B covers 11 of the 52 languages (zh, en, yue, fr, de, it, ja, ko, pt, ru, es), up to 5 minutes per call, non-streaming. Enum values streaming='native' and timestamps='word' kept; restrictions recorded here. Community GRPO fine-tune Musci-research/Musci-ASR-qwen-1019-hf (Apache-2.0) scores 5.70 on the 9-set OAL average in the Cohere card table but 12.32 vs this model's 12.29 on the held-out private conversational set (discovery log only)."
+  },
+  {
+    "model_id": "qwen/qwen3-asr-0.6b",
+    "name": "Qwen3-ASR-0.6B",
+    "developer": "Alibaba Qwen",
+    "category": "audio-llm",
+    "openness": "open-source",
+    "version": "5eb144179a02 (2026-01-30)",
+    "release_date": "2026-01-29",
+    "architecture": "Audio encoder + Qwen3-0.6B LLM decoder; offline/streaming unified",
+    "parameters": "0.6B (LLM size in name; checkpoint 1.88 GB bf16 = 0.94B total, Hub safetensors count)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/Qwen/Qwen3-ASR-0.6B",
+    "license_weights": "Apache-2.0",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-mobile",
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "52 (same as 1.7B)",
+    "language_detection": "yes",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "context prompt (LLM)",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": true,
+    "long_form": "Long audio supported per card",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "qwen-asr",
+        "vLLM",
+        "sherpa-onnx (INT8 export used by third-party Android/Windows apps)",
+        "transcribe.cpp (GGUF)"
+      ],
+      "disk_size_mb": 1876,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "bf16 1876 MB; sherpa-onnx INT8 ~1 GB (per third-party app note, S-WS02-025)",
+      "devices": "phone-flagship, laptop-cpu, apple-silicon, gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "qwen-asr/vLLM auto-download weights by model name; third-party Android app downloads ~1 GB model on demand. Default-on telemetry (WS10 audit; disable for no-egress use): vLLM sends anonymous usage stats by default (VLLM_NO_USAGE_STATS=1 or DO_NOT_TRACK=1 opts out); Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used; if the build links official ONNX Runtime binaries, ORT telemetry is on by default (ORT_DISABLE_TELEMETRY=1 or a --no_telemetry build)."
+    },
+    "strengths": [
+      "Multilingual incl. Chinese dialects at 0.6B",
+      "Vendor: 2000x throughput at concurrency 128",
+      "Runs via sherpa-onnx INT8 on Android (third-party evidence)"
+    ],
+    "weaknesses": [
+      "Phone evidence is tier D (third-party app README only)",
+      "OAL v1.18.0 relay avg 7.07 (worse than Parakeet v3 6.95 and Cohere Nano 5.77)",
+      "Streaming only via vLLM; no timestamps or batch inference while streaming",
+      "Word timestamps need the separate Qwen3-ForcedAligner-0.6B (11 of 52 languages, up to 5 min per call, non-streaming)"
+    ],
+    "source_ids": [
+      "S-WS02-025",
+      "S-WS02-027",
+      "S-WS02-032",
+      "S-WS02-106",
+      "S-WS02-109",
+      "S-WS02-094",
+      "S-WS02-096",
+      "S-WS02-095"
+    ],
+    "confidence": "medium",
+    "notes": "gated: no. phone-flagship based on third-party sherpa-onnx app evidence (tier D); no measured phone RTF/RAM found. WS10 audit 2026-12-13: release_date = QwenLM/Qwen3-ASR README news ('2026.1.29: ... We have released the Qwen3-ASR series (0.6B/1.7B)'); Hub repo created 2026-01-28. WS10 audit 2026-12-13: card: 'streaming inference is only available with the vLLM backend ... does not support batch inference or returning timestamps.' Enum values streaming='native' and timestamps='word' kept; restrictions recorded in weaknesses."
+  },
+  {
+    "model_id": "mistralai/voxtral-mini-3b-2507",
+    "name": "Voxtral Mini 3B (2507)",
+    "developer": "Mistral AI",
+    "category": "audio-llm",
+    "openness": "open-source",
+    "version": "3060fe34b35b (2025-07-28)",
+    "release_date": "2025-07-15",
+    "architecture": "Whisper-style audio encoder + Ministral-3B LLM decoder",
+    "parameters": "~4.7B checkpoint (3B LLM + audio encoder; 9.35 GB bf16)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/mistralai/Voxtral-Mini-3B-2507",
+    "license_weights": "Apache-2.0",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "8 highlighted (en, es, fr, pt, hi, de, nl, it); auto language detection",
+    "language_detection": "yes",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "LLM prompt / Q&A",
+    "timestamps": "segment",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "32k-token context: up to 30 min transcription, 40 min understanding",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": "LLM decoder; no metric found.",
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "vLLM >=0.10",
+        "transformers >=4.54"
+      ],
+      "disk_size_mb": 9349,
+      "ram_gb": null,
+      "vram_gb": 9.5,
+      "quantizations": "bf16 consolidated 9349 MB (plus duplicate HF-format shards)",
+      "devices": "apple-silicon, gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run. Default-on telemetry (WS10 audit; disable for no-egress use): vLLM sends anonymous usage stats by default (VLLM_NO_USAGE_STATS=1 or DO_NOT_TRACK=1 opts out); Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "30-min single-pass transcription with audio Q&A/summary",
+      "Apache-2.0"
+    ],
+    "weaknesses": [
+      "~9.5 GB VRAM",
+      "No transcribed numeric benchmarks on card (images only)",
+      "Superseded for live use by Voxtral Mini 4B Realtime"
+    ],
+    "source_ids": [
+      "S-WS02-028",
+      "S-WS02-086",
+      "S-WS02-094",
+      "S-WS02-096"
+    ],
+    "confidence": "medium",
+    "notes": "gated: no. vram_gb from card ('~9.5 GB of GPU RAM in bf16 or fp16'). timestamps 'segment' per vLLM/Mistral transcription API conventions is Not Independently Verified on this card - treat as unknown for word level. WS10 audit 2026-12-13: release_date = Mistral announcement mistral.ai/news/voxtral (datePublished 2025-07-15); Hub repo created 2025-07-01."
+  },
+  {
+    "model_id": "mistralai/voxtral-mini-4b-realtime-2602",
+    "name": "Voxtral Mini 4B Realtime 2602",
+    "developer": "Mistral AI",
+    "category": "audio-llm",
+    "openness": "open-source",
+    "version": "2769294da956 (2026-03-11)",
+    "release_date": "2026-02-04",
+    "architecture": "Causal (streaming) audio encoder trained from scratch + LLM backbone, both sliding-window attention",
+    "parameters": "~4B (8.86 GB bf16)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602",
+    "license_weights": "Apache-2.0",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "Open weights GA (Hugging Face, Apache-2.0). The hosted API twin voxtral-mini-transcribe-realtime-2602 is listed by Mistral as deprecated 2026-10-31 and retiring 2027-04-30, replaced by Voxtral Mini Transcribe Realtime 3 (API-only; no Hugging Face weights found). Lifecycle is route-specific: the API route is deprecated, the open weights are not.",
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "13 (ar, de, en, es, fr, hi, it, nl, pt, zh, ja, ko, ru)",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "none documented",
+    "timestamps": "unknown",
+    "streaming": "native",
+    "batch": true,
+    "long_form": "'Infinite' streaming via sliding windows; default vLLM max-model-len 131072 tokens (~3 h at 80 ms/token)",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "vLLM (WebSocket realtime)",
+        "transformers >=5.2",
+        "ExecuTorch (untested; MacBook demo mistral-labs/Voxtral-Mini-4B-Realtime-2602-ExecuTorch)",
+        "community: mlx-audio, voxmlx (MLX), Rust port, transcribe.cpp"
+      ],
+      "disk_size_mb": 8860,
+      "ram_gb": null,
+      "vram_gb": 16,
+      "quantizations": "bf16 8860 MB",
+      "devices": "apple-silicon, gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run. Default-on telemetry (WS10 audit; disable for no-egress use): vLLM sends anonymous usage stats by default (VLLM_NO_USAGE_STATS=1 or DO_NOT_TRACK=1 opts out); Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "Open-weight native streaming with configurable 80-2400 ms delay",
+      "FLEURS 13-lang avg 8.72% at 480 ms (vendor)",
+      "Apache-2.0"
+    ],
+    "weaknesses": [
+      "Needs >=16 GB GPU (bf16)",
+      "Arabic 22.5% WER at 480 ms",
+      "On-device paths are untested/community"
+    ],
+    "source_ids": [
+      "S-WS02-029",
+      "S-WS02-034",
+      "S-WS02-087",
+      "S-WS02-088",
+      "S-WS02-094",
+      "S-WS02-096"
+    ],
+    "confidence": "medium",
+    "notes": "gated: no. vram_gb = card 'single GPU with >= 16GB memory'. Card claims realtime 'on devices with minimal hardware' at >12.5 tokens/s - not quantified by device. WS10 audit 2026-12-13: release_date = mistral.ai/news/voxtral-transcribe-2 (datePublished 2026-02-04; 'Voxtral Realtime is open-weights under the Apache 2.0 license'); Hub repo created 2026-01-21."
+  },
+  {
+    "model_id": "mistralai/voxtral-small-24b-2507",
+    "name": "Voxtral Small 24B (2507)",
+    "developer": "Mistral AI",
+    "category": "audio-llm",
+    "openness": "open-source",
+    "version": "da5b42409f27 (2025-12-20)",
+    "release_date": "2025-07-15",
+    "architecture": "Whisper-derived audio encoder + Mistral Small 24B LLM",
+    "parameters": "24B",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/mistralai/Voxtral-Small-24B-2507",
+    "license_weights": "Apache-2.0",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-server"
+    ],
+    "languages": "8 highlighted (multilingual)",
+    "language_detection": "yes",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "LLM prompt",
+    "timestamps": "unknown",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "32k context (~30 min) per Voxtral family (Mini card); not re-read for Small",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "vLLM",
+        "transformers"
+      ],
+      "disk_size_mb": 48520,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "bf16 consolidated 48.5 GB",
+      "devices": "server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run. Default-on telemetry (WS10 audit; disable for no-egress use): vLLM sends anonymous usage stats by default (VLLM_NO_USAGE_STATS=1 or DO_NOT_TRACK=1 opts out); Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "Best open multilingual avg in OAL paper (3.70, 5 langs)"
+    ],
+    "weaknesses": [
+      "48.5 GB bf16 - server only",
+      "Slow (OAL RTFx 54.1)",
+      "OAL v1.18.0 relay AMI-cleaned 13.25"
+    ],
+    "source_ids": [
+      "S-WS02-001",
+      "S-WS02-030",
+      "S-WS02-032",
+      "S-WS02-086",
+      "S-WS02-094",
+      "S-WS02-096"
+    ],
+    "confidence": "medium",
+    "notes": "gated: no. Card README not read in detail (metadata only). WS10 audit 2026-12-13: release_date = Mistral announcement mistral.ai/news/voxtral (datePublished 2025-07-15); Hub repo created 2025-07-01."
+  },
+  {
+    "model_id": "coherelabs/cohere-transcribe-03-2026",
+    "name": "Cohere Transcribe (03-2026)",
+    "developer": "Cohere Labs",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "938b61f33a7b (2026-12-07)",
+    "release_date": "2026-03-26",
+    "architecture": "FastConformer encoder + Transformer decoder (per OAL paper Table 3)",
+    "parameters": "2.07B (Hub safetensors count; 4.13 GB checkpoint)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/CohereLabs/cohere-transcribe-03-2026",
+    "license_weights": "Apache-2.0 (Hub licence field)",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "14",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "unknown",
+    "timestamps": "none",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "OAL long-form avg 9.73 (paper)",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": "Cohere 2.0 card: HushBench non-speech clips with any output 48.71% for 03-2026 (vs 0.00% for 2.0).",
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "transformers",
+        "vLLM",
+        "transcribe.cpp (GGUF)"
+      ],
+      "disk_size_mb": 4132,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "safetensors 4132 MB",
+      "devices": "gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Gated (auto-approve): HF login + terms acceptance needed to download. Default-on telemetry (WS10 audit; disable for no-egress use): vLLM sends anonymous usage stats by default (VLLM_NO_USAGE_STATS=1 or DO_NOT_TRACK=1 opts out); Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "Was top open model in OAL paper v4 (EN avg 5.42, long-form 9.73)"
+    ],
+    "weaknesses": [
+      "Superseded by Transcribe 2.0 (not deprecated); frequent output on non-speech (HushBench 48.71%)",
+      "Gated download (auto-approve); an ungated Apache-2.0 GGUF conversion exists (handy-computer/cohere-transcribe-03-2026-gguf)"
+    ],
+    "source_ids": [
+      "S-WS02-001",
+      "S-WS02-031",
+      "S-WS02-032",
+      "S-WS02-084",
+      "S-WS02-085",
+      "S-WS02-109",
+      "S-WS02-094",
+      "S-WS02-096"
+    ],
+    "confidence": "medium",
+    "notes": "gated: auto (HF terms acceptance). Card README not readable without authentication. WS10 audit 2026-12-13: release_date = Cohere blog 'Cohere Transcribe' (datePublished 2026-03-26); Hub repo created 2026-03-24. WS10 audit 2026-12-13: lifecycle corrected deprecated -> GA. It is superseded by cohere-transcribe-2.0 (public release 2026-12-07), but Cohere's models page lists cohere-transcribe-03-2026 as Live (2026-12-13) and no deprecation was announced. Hub API: public, gated=auto, lastModified 2026-12-07, model.safetensors 4,131,862,976 bytes downloadable after accepting the terms."
+  },
+  {
+    "model_id": "coherelabs/cohere-transcribe-2.0",
+    "name": "Cohere Transcribe 2",
+    "developer": "Cohere Labs",
+    "category": "dedicated-asr",
+    "openness": "open-source",
+    "version": "e317dfd3fbb3 (2026-12-11)",
+    "release_date": "2026-12-07",
+    "architecture": "FastConformer encoder (RoPE, QK-norm, SwiGLU, RMSNorm) + lightweight GQA Transformer decoder; Bayes-risk CTC + BCE timestamp heads",
+    "parameters": "2B",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+    "license_weights": "Apache-2.0",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "14 (en, fr, de, it, es, pt, el, nl, pl, zh, ja, ko, vi, ar)",
+    "language_detection": "yes",
+    "code_switching": "documented",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "none (only language + verbatim/clean controls; no custom vocabulary)",
+    "timestamps": "word",
+    "streaming": "simulated",
+    "batch": true,
+    "long_form": "Any length; audio >35 s auto-split at quiet points and rejoined; vendor long-form 6-set avg 7.77",
+    "native_diarization": "no",
+    "diarization_notes": "Card: no speaker diarization; pair with external diarizer.",
+    "max_speakers": null,
+    "hallucination_notes": "HushBench (non-speech clips producing any output): 0.00% (vendor).",
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "transformers",
+        "vLLM (CohereLabs/cohere-transcribe-2.0-vllm; VAD-segmented WebSocket streaming)",
+        "fast-gpu-asr (FP8)",
+        "mlx-audio",
+        "transcribe.cpp / CrispASR (GGUF)",
+        "ONNX Runtime Web (community)",
+        "cohere_transcribe_rs"
+      ],
+      "disk_size_mb": 4295,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "bf16 safetensors 4295 MB; GGUF BF16 4343, Q8_0 2352, Q6_K 1838, Q5_K_M 1660, Q4_K_M 1405 MB (handy-computer); mlx-community 8-bit",
+      "devices": "laptop-cpu, apple-silicon, gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run. Default-on telemetry (WS10 audit; disable for no-egress use): vLLM sends anonymous usage stats by default (VLLM_NO_USAGE_STATS=1 or DO_NOT_TRACK=1 opts out); Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "Lowest open-weight OAL v1.18.0 9-set avg (4.97) and AMI-cleaned 6.52 per relay table",
+      "Word timestamps, verbatim mode, code-switching (SwitchLingua 7.05)",
+      "Very high throughput (vLLM H100 RTFx 4310 long audio)",
+      "Apache-2.0, not gated"
+    ],
+    "weaknesses": [
+      "Publicly released 2026-12-07 (repo created 2026-12-04); the 9-set figures in its card are vendor-supplied and no independent evaluation exists yet",
+      "No native streaming, no custom vocabulary, no diarization",
+      "Only 14 languages"
+    ],
+    "source_ids": [
+      "S-WS02-032",
+      "S-WS02-034",
+      "S-WS02-002",
+      "S-WS02-083",
+      "S-WS02-094",
+      "S-WS02-096"
+    ],
+    "confidence": "medium",
+    "notes": "gated: no. Added to OAL 2026-12-07 (S-WS02-002). code_switching 'documented' = vendor SwitchLingua evaluation. WS10 audit 2026-12-13: release_date = public release per Cohere blog 'Cohere Transcribe 2' (datePublished 2026-12-07, 'available today') and the technical report (Dec 07, 2026); OAL listed it from v1.18.1 (07-12-2026); Hub repo created 2026-12-04. WS10 audit 2026-12-13: the Cohere card table relays competitor rows from OAL v1.18.0 (04-12-2026), but this model was only listed on OAL from v1.18.1 (07-12-2026), so its 4.97 / 6.52 / 11.61 / 8718 rows are vendor-supplied; live board value not verified (WS03)."
+  },
+  {
+    "model_id": "coherelabs/cohere-transcribe-2.0-nano",
+    "name": "Cohere Transcribe 2 Nano",
+    "developer": "Cohere Labs",
+    "category": "dedicated-asr",
+    "openness": "open-source",
+    "version": "bb5db01cc629 (2026-12-11)",
+    "release_date": "2026-12-07",
+    "architecture": "Same family as Cohere Transcribe 2 (FastConformer encoder + light Transformer decoder)",
+    "parameters": "450M",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+    "license_weights": "Apache-2.0",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-mobile",
+      "local-desktop",
+      "local-server",
+      "browser"
+    ],
+    "languages": "14",
+    "language_detection": "yes",
+    "code_switching": "documented",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "none",
+    "timestamps": "word",
+    "streaming": "simulated",
+    "batch": true,
+    "long_form": "As Cohere Transcribe 2 (auto-split >35 s); vendor long-form 6-set avg 8.20",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": "HushBench 0.61% (vendor).",
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "transformers",
+        "vLLM",
+        "transcribe.cpp / CrispASR (GGUF)",
+        "ONNX (community, incl. q4)",
+        "ONNX Runtime Web (in-browser, community)",
+        "mlx-audio"
+      ],
+      "disk_size_mb": 912,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "bf16 912 MB; GGUF Q8_0 528, Q6_K 421, Q5_K_M 386, Q4_K_M 335 MB",
+      "devices": "phone-flagship, laptop-cpu, apple-silicon, gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run. Default-on telemetry (WS10 audit; disable for no-egress use): vLLM sends anonymous usage stats by default (VLLM_NO_USAGE_STATS=1 or DO_NOT_TRACK=1 opts out); Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used; if the build links official ONNX Runtime binaries, ORT telemetry is on by default (ORT_DISABLE_TELEMETRY=1 or a --no_telemetry build)."
+    },
+    "strengths": [
+      "Best sub-1B accuracy found: OAL v1.18.0 relay avg 5.77, AMI-cleaned 7.70",
+      "Small (335-528 MB quantised)",
+      "Third-party iOS/Android apps listed on card"
+    ],
+    "weaknesses": [
+      "About a week old at access (public release 2026-12-07); no independent device measurements",
+      "No native streaming / diarization / vocabulary"
+    ],
+    "source_ids": [
+      "S-WS02-032",
+      "S-WS02-033",
+      "S-WS02-034",
+      "S-WS02-083",
+      "S-WS02-094",
+      "S-WS02-096",
+      "S-WS02-095"
+    ],
+    "confidence": "medium",
+    "notes": "gated: no. phone-flagship is provisional: based on size and listed third-party mobile apps (tier D), no measured phone RTF/RAM. WS10 audit 2026-12-13: release_date = public release per Cohere blog 'Cohere Transcribe 2' (datePublished 2026-12-07) and the technical report (Dec 07, 2026: 'a 2B and a 0.5B'); OAL listed it from v1.18.1 (07-12-2026); Hub repo created 2026-12-04. WS10 audit 2026-12-13: the card's 9-set 5.77 row is vendor-supplied (model listed on OAL from v1.18.1, 07-12-2026); among open models in that table it ranks 5th, behind Cohere 2.0 4.97, ishiki-asr 5.02, TheStage 5.65 and Musci-ASR 5.70."
+  },
+  {
+    "model_id": "ibm-granite/granite-speech-5.0-2b",
+    "name": "Granite Speech 5.0 2B",
+    "developer": "IBM",
+    "category": "audio-llm",
+    "openness": "open-source",
+    "version": "cf467f6cc269 (2026-11-25)",
+    "release_date": "2026-10-20",
+    "architecture": "Speech encoder + projector + Granite 4.0 1B LLM (speech-language model)",
+    "parameters": "2.31B total (Hub safetensors count)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/ibm-granite/granite-speech-5.0-2b",
+    "license_weights": "Apache-2.0",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server",
+      "browser",
+      "local-mobile"
+    ],
+    "languages": "ASR: en, fr, de, es, pt, ja; AST to/from English (+ en->it, en->zh)",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "keyword-list biasing up to 2000 keywords",
+    "timestamps": "unknown",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "~2 min per pass recommended (VAD split); audio.cpp: up to 120 s per pass, auto-chunks, no timestamps; LiteRT-LM context 4,096 tokens (~2 min audio)",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "transformers >=4.52.1",
+        "vLLM",
+        "llama.cpp (GGUF)",
+        "Ollama (ibm/granite5-speech:2b, Q8_0 3.2 GB)",
+        "audio.cpp server",
+        "mlx-audio >=0.5.9",
+        "LiteRT-LM (litert-community/granite-speech-5.0-2b, 2.8 GB; tested on Android and macOS per card)",
+        "transformers.js / ONNX (q4, q4f16)"
+      ],
+      "disk_size_mb": 5051,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "bf16 ~5.0 GB; GGUF decoder Q2_K 769 MB, Q4_K_M 1139 MB (plus the required audio projector mmproj-model-f16.gguf 1159 MB: about 1.93 GB / 2.30 GB runnable total), Q5_1 1397 MB (more in repo); ONNX q4/q4f16 ~1.73 GB",
+      "devices": "phone-flagship, laptop-cpu, apple-silicon, gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run. Default-on telemetry (WS10 audit; disable for no-egress use): vLLM sends anonymous usage stats by default (VLLM_NO_USAGE_STATS=1 or DO_NOT_TRACK=1 opts out); Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "Largest documented keyword-biasing capacity (2000 terms) among open models found",
+      "Official GGUF and transformers.js ONNX builds"
+    ],
+    "weaknesses": [
+      "Only 6 ASR languages",
+      "~2 min segment recommendation -> needs VAD chunking",
+      "Numeric results only as images on card"
+    ],
+    "source_ids": [
+      "S-WS02-002",
+      "S-WS02-036",
+      "S-WS02-109",
+      "S-WS02-094",
+      "S-WS02-096"
+    ],
+    "confidence": "medium",
+    "notes": "gated: no. Added to OAL 2026-10-21. Punctuation/capitalisation evaluated on card (LibriSpeech-PC metrics). phone-flagship from vendor LiteRT-LM 'tested on Android' statement (no device/RTF given). audio.cpp does not return timestamps for this model; other runtimes not documented. WS10 audit 2026-12-13: release_date = card 'Release Date: October 20, 2026' (OAL added it 21-10-2026, v1.12.3); Hub repo created 2026-10-07."
+  },
+  {
+    "model_id": "ibm-granite/granite-speech-5.0-470m-turboctc",
+    "name": "Granite Speech 5.0 470M TurboCTC",
+    "developer": "IBM",
+    "category": "dedicated-asr",
+    "openness": "open-source",
+    "version": "b8e0718e5b6d (2026-11-25)",
+    "release_date": "2026-08-25",
+    "architecture": "CTC encoder, non-autoregressive greedy decoding",
+    "parameters": "470M",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/ibm-granite/granite-speech-5.0-470m-turboctc",
+    "license_weights": "Apache-2.0",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-mobile",
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "7 (en, fr, de, es, pt, it, ja) since 2026-10-21 revision; earlier revision English-only",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "none documented",
+    "timestamps": "word",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "Not stated",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": "CTC (non-autoregressive) - structurally less prone to LLM-style hallucination; no metric found.",
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "transformers >=5.16",
+        "mlx-audio",
+        "transcribe.cpp (GGUF)",
+        "audio.cpp (loads the safetensors checkpoint; returns word timestamps)",
+        "LiteRT int8 .tflite (community litert-community conversion, 518 MB; CPU only; measured on Galaxy S26, Tier D)"
+      ],
+      "disk_size_mb": 949,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "safetensors 949 MB (repo total); GGUF via transcribe.cpp",
+      "devices": "phone-flagship, laptop-cpu, apple-silicon, gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run. Default-on telemetry (WS10 audit; disable for no-egress use): Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "Fastest open model in OAL v1.18.0 relay (RTFx 21,435 pooled, H200)",
+      "AMI-cleaned 7.71 at 470M",
+      "Non-autoregressive"
+    ],
+    "weaknesses": [
+      "OAL v1.18.0 9-set avg 7.41 (behind Cohere Nano 5.77)",
+      "VoiceCodeBench entity match 58.03 (weak on code/entities)",
+      "Phone evidence: vendor claim plus one community LiteRT measurement (Galaxy S26 CPU, Tier D); mobile GPU delegate fails"
+    ],
+    "source_ids": [
+      "S-WS02-032",
+      "S-WS02-037",
+      "S-WS02-034",
+      "S-WS02-081",
+      "S-WS02-082",
+      "S-WS02-096"
+    ],
+    "confidence": "medium",
+    "notes": "gated: no. Pin revision: multilingual update changed weights on 2026-10-21. phone-flagship from vendor statement only. WS10 audit 2026-12-13: release_date = original English-only release per the card ('October 21, 2026 (original English-only release: August 25, 2026)'); the 7-language multilingual revision was released 2026-10-21; OAL added the Turbo CTC models 25-08-2026 (v1.8.1); Hub repo created 2026-08-04. WS10 audit 2026-12-13: timestamps='word' only via the audio.cpp runtime ('also returns word timestamps' when loading the safetensors checkpoint); the prebuilt audio.cpp GGUF was converted from the earlier English-only release. OAL relay rows B-WS02-126..129 describe the English-only revision 947f59a: the card says 'the leaderboard entry is still the English-only release' and reports better English WER for the multilingual update (5.51% vs 5.78%, vendor). Do not confuse with ibm-granite/granite-speech-5.0-470m-turboctc-nc (CC-BY-NC-SA-4.0, English-only, research/non-commercial) or its '-nc' community conversions (e.g. handy-computer/...-nc-gguf, iky1e/...-nc-mlx-*); use Apache-2.0 artefacts such as handy-computer/granite-speech-5.0-470m-turboctc-gguf. LiteRT conversion (litert-community, int8 518 MB): Galaxy S26 CPU 30 s window in 666.4 ms (about 45x real time), load 2.6 s, thermal state unchanged; M4 Max CPU 238.8 ms (about 126x); conversion dated 2026-09-01, so likely the English-only revision."
+  },
+  {
+    "model_id": "ibm-granite/granite-4.0-1b-speech",
+    "name": "Granite 4.0 1B Speech",
+    "developer": "IBM",
+    "category": "audio-llm",
+    "openness": "open-source",
+    "version": "bd87ab862416 (2026-04-02)",
+    "release_date": "2026-03-06",
+    "architecture": "Conformer encoder + Granite 4.0 1B LLM",
+    "parameters": "2.31B total (Hub safetensors count; '1b' refers to the granite-4.0-1b LLM; 4.6 GB checkpoint)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/ibm-granite/granite-4.0-1b-speech",
+    "license_weights": "Apache-2.0",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "6 per OAL paper",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "unknown",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "unknown",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "transformers",
+        "GGUF (ibm-granite/granite-4.0-1b-speech-GGUF)",
+        "transcribe.cpp"
+      ],
+      "disk_size_mb": 4638,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "bf16 ~4.6 GB; GGUF repo exists (sizes not read)",
+      "devices": "laptop-cpu, apple-silicon, gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run. Default-on telemetry (WS10 audit; disable for no-egress use): Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "#3 open model in OAL paper v4 (5.52) with AMI 8.44 (original split)"
+    ],
+    "weaknesses": [
+      "Card not read in detail; superseded by Granite Speech 5.0 family"
+    ],
+    "source_ids": [
+      "S-WS02-001",
+      "S-WS02-038",
+      "S-WS02-109",
+      "S-WS02-096"
+    ],
+    "confidence": "low",
+    "notes": "gated: no. Record kept for its OAL-paper evidence; prefer granite-speech-5.0-2b for new work. WS10 audit 2026-12-13: release_date = card 'Release Date: March 6, 2026'; Hub repo created 2026-02-27."
+  },
+  {
+    "model_id": "microsoft/vibevoice-asr",
+    "name": "VibeVoice-ASR",
+    "developer": "Microsoft Research",
+    "category": "audio-llm",
+    "openness": "open-source",
+    "version": "d0c9efdb8d61 (2026-01-27)",
+    "release_date": "2026-01-21",
+    "architecture": "7.5 Hz VibeVoice acoustic+semantic tokenizer encoders + decoder-only LLM (Qwen2.5-7B per BitNet report); rich transcription output",
+    "parameters": "8.67B total (Hub safetensors count; ~7B LLM + tokenizers; 17.35 GB checkpoint)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/microsoft/VibeVoice-ASR",
+    "license_weights": "MIT",
+    "license_code": "MIT (microsoft/VibeVoice, per card)",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-server",
+      "local-desktop"
+    ],
+    "languages": "50+ (card list); SFT mainly en/zh",
+    "language_detection": "unknown",
+    "code_switching": "claimed",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "customised hotwords / context",
+    "timestamps": "segment",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "Up to 60 min single pass within 64K tokens",
+    "native_diarization": "yes",
+    "diarization_notes": "Jointly outputs speaker, timestamps and content (card + vendor tech report DER/cpWER). Serialized output: overlapped speech not handled (dominant speaker transcribed).",
+    "max_speakers": null,
+    "hallucination_notes": "LLM decoder; report notes possible degradation on low-resource languages after en/zh-focused SFT.",
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "transformers",
+        "vLLM (VibeVoice plugin)"
+      ],
+      "disk_size_mb": 17350,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "bf16 17.35 GB; compressed edge variant = microsoft/vibevoice-asr-bitnet",
+      "devices": "gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run. Default-on telemetry (WS10 audit; disable for no-egress use): vLLM sends anonymous usage stats by default (VLLM_NO_USAGE_STATS=1 or DO_NOT_TRACK=1 opts out); Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "Native who/when/what for 60-min meetings in one pass",
+      "Vendor DER: AMI-SDM 13.43, AISHELL-4 6.77, AliMeeting 10.92",
+      "Hotwords"
+    ],
+    "weaknesses": [
+      "No overlap handling",
+      "Vendor-only diarization evidence; MOSS card reports VibeVoice cpCER 48.30 on podcasts (third-party vendor)",
+      "Large GPU footprint",
+      "Developer intended-use statement (microsoft/VibeVoice README): 'We do not recommend using VibeVoice in commercial or real-world applications without further testing and development. This model is intended for research and development purposes only.' Vendor statement, not a licence term (WS09 to review)"
+    ],
+    "source_ids": [
+      "S-WS02-039",
+      "S-WS02-040",
+      "S-WS02-041",
+      "S-WS02-044",
+      "S-WS02-109",
+      "S-WS02-093",
+      "S-WS02-094",
+      "S-WS02-096"
+    ],
+    "confidence": "medium",
+    "notes": "gated: no. timestamps: segment-level (speaker turns); word-level Not Independently Verified. WS10 audit 2026-12-13: release_date 2026-01-21 matches microsoft/VibeVoice README news ('2026-01-21: We open-sourced VibeVoice-ASR'). WS10 audit 2026-12-13: commercial_use 'yes' reflects the MIT licence only; see the intended-use caveat in weaknesses. Microsoft removed the VibeVoice-TTS code from the repo on 2025-09-05 after misuse."
+  },
+  {
+    "model_id": "microsoft/vibevoice-asr-bitnet",
+    "name": "VibeVoice-ASR-BitNet",
+    "developer": "Microsoft Research",
+    "category": "audio-llm",
+    "openness": "open-source",
+    "version": "66e78021ab8f (2026-07-24)",
+    "release_date": "2026-07-23",
+    "architecture": "VibeVoice-ASR with Qwen2.5-1.5B decoder; VAE tokenizer INT8 (I8_S) + ternary BitNet LM (I2_S, Q6_K embeddings)",
+    "parameters": "~1.7B LM decoder + ~0.65B VAE tokenizer (card size table: 3.32 GB + 1.31 GB = 4.62 GB FP16; 1.58 GB quantized GGUF); decoder based on Qwen2.5-1.5B",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/microsoft/VibeVoice-ASR-BitNet",
+    "license_weights": "MIT",
+    "license_code": "MIT (microsoft/VibeASR.cpp per card badge)",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "7 listed in card metadata; report evaluates en, fr, it, ko, pt, vi, zh",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "unknown",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "unknown for BitNet variant",
+    "native_diarization": "unknown",
+    "diarization_notes": "Base model is speaker-attributed, but the BitNet report evaluates WER/CER only - speaker attribution quality after quantization Not Independently Verified.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "VibeASR.cpp (CPU, SIMD AVX2 kernels)"
+      ],
+      "disk_size_mb": 1580,
+      "ram_gb": null,
+      "vram_gb": 0,
+      "quantizations": "GGUF: vae-encoder I8_S 703 MB + lm I2_S/Q6_K 993 MB (files), 1.58 GB total per report; original safetensors 10.7 GB",
+      "devices": "laptop-cpu, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run. Default-on telemetry (WS10 audit; disable for no-egress use): Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "CPU-only meeting-grade LLM ASR in 1.58 GB",
+      "Vendor: MLC-EN WER 8.25 vs Parakeet v2 8.40 and Whisper large-v3 13.57"
+    ],
+    "weaknesses": [
+      "RTF measured only on a 24-core AMD EPYC server CPU (AVX2); 'edge CPU' claim untested on laptops/phones",
+      "AISHELL-4 CER rises 19.83 -> 27.45 vs 7B",
+      "No ARM/NEON kernels documented",
+      "Developer intended-use statement (microsoft/VibeVoice README): 'We do not recommend using VibeVoice in commercial or real-world applications without further testing and development. This model is intended for research and development purposes only.' Vendor statement, not a licence term (WS09 to review)"
+    ],
+    "source_ids": [
+      "S-WS02-041",
+      "S-WS02-109",
+      "S-WS02-093",
+      "S-WS02-096"
+    ],
+    "confidence": "low",
+    "notes": "gated: no. RTF (technical report Table 3, AMD EPYC 7V13 server CPU, 5-40 s clips): 0.76-0.89 at 3 threads, 0.41-0.54 at 8 threads, 1.05-1.22 at 2 threads and 1.96-2.11 at 1 thread (not real time below 3 threads). vram_gb 0 = CPU-only design. WS10 audit 2026-12-13: release_date = microsoft/VibeVoice README news ('2026-07-23: ... We released VibeVoice-ASR-BitNet'); Hub repo created 2026-07-24 (UTC). WS10 audit 2026-12-13: commercial_use 'yes' reflects the MIT licence only; see the intended-use caveat in weaknesses. Microsoft removed the VibeVoice-TTS code from the repo on 2025-09-05 after misuse."
+  },
+  {
+    "model_id": "microsoft/vibevoice-asr-streaming-7b",
+    "name": "VibeVoice-ASR-Streaming-7B",
+    "developer": "Microsoft Research",
+    "category": "audio-llm",
+    "openness": "open-source",
+    "version": "60d858b518b4 (2026-09-03)",
+    "release_date": "2026-09-03",
+    "architecture": "Streaming variant of VibeVoice-ASR (7B)",
+    "parameters": "8.67B total (Hub safetensors count; 17.36 GB)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/microsoft/VibeVoice-ASR-Streaming-7B",
+    "license_weights": "MIT",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-server"
+    ],
+    "languages": "10 (zh, en, fr, de, it, ja, ko, pt, ru, es)",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "customised hotwords",
+    "timestamps": "unknown",
+    "streaming": "native",
+    "batch": false,
+    "long_form": "Streaming",
+    "native_diarization": "yes",
+    "diarization_notes": "Card: 'Streaming Speaker-Attributed Transcription - continuously transcribes who said what as speech arrives'. No DER/latency figures read (tech report arXiv 2609.02812 not read).",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "transformers / microsoft VibeVoice repo"
+      ],
+      "disk_size_mb": 17361,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "bf16 17.36 GB",
+      "devices": "gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run. Default-on telemetry (WS10 audit; disable for no-egress use): Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "Only open-weight model found claiming native streaming speaker-attributed ASR in a single model"
+    ],
+    "weaknesses": [
+      "No latency/DER evidence collected",
+      "7B GPU footprint",
+      "Developer intended-use statement (microsoft/VibeVoice README): 'We do not recommend using VibeVoice in commercial or real-world applications without further testing and development. This model is intended for research and development purposes only.' Vendor statement, not a licence term (WS09 to review)"
+    ],
+    "source_ids": [
+      "S-WS02-042",
+      "S-WS02-109",
+      "S-WS02-093",
+      "S-WS02-096"
+    ],
+    "confidence": "low",
+    "notes": "gated: no. Needs WS05/WS04 verification of streaming diarization quality and latency. WS10 audit 2026-12-13: release_date = microsoft/VibeVoice README news ('2026-09-03: ... We released VibeVoice-ASR-Streaming'); Hub repo created 2026-09-02. WS10 audit 2026-12-13: commercial_use 'yes' reflects the MIT licence only; see the intended-use caveat in weaknesses. Microsoft removed the VibeVoice-TTS code from the repo on 2025-09-05 after misuse."
+  },
+  {
+    "model_id": "microsoft/phi-4-multimodal-instruct",
+    "name": "Phi-4-multimodal-instruct",
+    "developer": "Microsoft",
+    "category": "audio-llm",
+    "openness": "open-source",
+    "version": "93f923e1a772 (2025-12-10)",
+    "release_date": "2025-02-24",
+    "architecture": "Phi-4-Mini LLM + audio/vision encoders with LoRA adapters (mixture of LoRAs)",
+    "parameters": "5.6B",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/microsoft/Phi-4-multimodal-instruct",
+    "license_weights": "MIT",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "Audio: en, zh, de, fr, it, ja, es, pt",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "LLM prompt",
+    "timestamps": "none",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "ASR: max ~40 s per request suggested; summarisation up to 30 min",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "transformers",
+        "vLLM (card: --trust-remote-code, --enable-lora)"
+      ],
+      "disk_size_mb": 12879,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "bf16 ~11.2 GB base + speech LoRA 923 MB",
+      "devices": "gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run. Default-on telemetry (WS10 audit; disable for no-egress use): vLLM sends anonymous usage stats by default (VLLM_NO_USAGE_STATS=1 or DO_NOT_TRACK=1 opts out); Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "OAL paper EN avg 6.02; multilingual 4.41",
+      "General multimodal assistant in same weights"
+    ],
+    "weaknesses": [
+      "40 s ASR window -> chunking required",
+      "No timestamps",
+      "Superseded on accuracy by 2026 dedicated models"
+    ],
+    "source_ids": [
+      "S-WS02-001",
+      "S-WS02-043",
+      "S-WS02-094",
+      "S-WS02-096"
+    ],
+    "confidence": "medium",
+    "notes": "gated: no. WS10 audit 2026-12-13: release_date = Hugging Face repo creation date (Hub createdAt); no vendor release date was found, so it is Not Independently Verified as the public release date."
+  },
+  {
+    "model_id": "openmoss-team/moss-transcribe-diarize",
+    "name": "MOSS-Transcribe-Diarize 0.9B",
+    "developer": "OpenMOSS Team / MOSI.AI",
+    "category": "audio-llm",
+    "openness": "open-source",
+    "version": "10304d926740 (2026-10-31)",
+    "release_date": "2026-07-09",
+    "architecture": "End-to-end audio LLM (Whisper-style input features) generating speaker-labelled, timestamped transcripts",
+    "parameters": "0.9B",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize",
+    "license_weights": "Apache-2.0",
+    "license_code": "Apache-2.0 (OpenMOSS/MOSS-Transcribe-Diarize per card; not re-verified)",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "50+",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "hotword prompting",
+    "timestamps": "segment",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "Single pass up to 90 min",
+    "native_diarization": "yes",
+    "diarization_notes": "Anonymous labels [S01], [S02], ... in one pass, no separate diarization pipeline (card). Vendor cpCER AISHELL-4 15.83, AliMeeting 22.17; won first place in the 2nd MLC-SLM Challenge (INTERSPEECH 2026, 14 languages) per card news 2026-07-14.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "transformers (moss_transcribe_diarize package)",
+        "vLLM (pinned nightly, --trust-remote-code)",
+        "SGLang Omni (recommended; CUDA 13)",
+        "transcribe.cpp (GGUF, community)"
+      ],
+      "disk_size_mb": 1833,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "bf16 1833 MB (repo total)",
+      "devices": "laptop-cpu, apple-silicon, gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run. Default-on telemetry (WS10 audit; disable for no-egress use): vLLM sends anonymous usage stats by default (VLLM_NO_USAGE_STATS=1 or DO_NOT_TRACK=1 opts out); Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "Smallest open model found with native diarization + timestamps (0.9B, 1.8 GB)",
+      "90-min single pass",
+      "OAL mirror AMI 8.40 / mean 5.17 (2026-07 methodology)"
+    ],
+    "weaknesses": [
+      "Vendor-only diarization numbers, mostly Chinese meeting sets",
+      "Overlap behaviour undocumented",
+      "Speaker cap undocumented"
+    ],
+    "source_ids": [
+      "S-WS02-044",
+      "S-WS02-034",
+      "S-WS02-002",
+      "S-WS02-094",
+      "S-WS02-096"
+    ],
+    "confidence": "medium",
+    "notes": "gated: no. laptop-cpu/apple-silicon provisional (size-based + transcribe.cpp support); no measured CPU RTF found. WS10 audit 2026-12-13: release_date 2026-07-09 = vendor news date on the card (differs from Hub repo creation). WS10 audit 2026-12-13: both the Transformers path (trust_remote_code=True, card) and the vLLM path (--trust-remote-code) execute repo code; pin revision 10304d926740 and review the remote code before use."
+  },
+  {
+    "model_id": "google/gemma-4-e4b-it",
+    "name": "Gemma 4 E4B (instruction-tuned)",
+    "developer": "Google DeepMind",
+    "category": "audio-llm",
+    "openness": "open-source",
+    "version": "4ecc2ba63bca (2026-11-03)",
+    "release_date": "2026-03-31",
+    "architecture": "Decoder LLM with Per-Layer Embeddings + ~300M audio encoder + ~150M vision encoder",
+    "parameters": "4.5B effective (8B with embeddings)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/google/gemma-4-E4B-it",
+    "license_weights": "Apache-2.0",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-mobile",
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "Multilingual (FLEURS reported); exact ASR language list not on card",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "LLM prompt",
+    "timestamps": "none",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "Audio input max 30 s per request -> external VAD chunking required",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": "General LLM; no ASR hallucination metric.",
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "transformers",
+        "GGUF QAT q4_0 (google/gemma-4-E4B-it-qat-q4_0-gguf)",
+        "mobile-transformers QAT variant (google/gemma-4-E4B-it-qat-mobile-transformers)"
+      ],
+      "disk_size_mb": 16025,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "bf16 16.0 GB repo total; QAT q4_0 GGUF (size not read)",
+      "devices": "phone-flagship, laptop-cpu, apple-silicon, gpu-workstation",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run. Default-on telemetry (WS10 audit; disable for no-egress use): Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "One on-device model for ASR + summarisation/QA",
+      "Apache-2.0"
+    ],
+    "weaknesses": [
+      "30 s audio limit",
+      "Only FLEURS WER 0.08 reported; no meeting benchmarks",
+      "Not a dedicated ASR model"
+    ],
+    "source_ids": [
+      "S-WS02-002",
+      "S-WS02-045",
+      "S-WS02-089",
+      "S-WS02-096"
+    ],
+    "confidence": "low",
+    "notes": "gated: no. Added to OAL 2026-09-11 (numbers not accessible). phone-flagship from vendor 'designed for mobile and edge devices (E2B, E4B)'. WS10 audit 2026-12-13: release_date = Google Gemma releases page ('March 31, 2026 - Release of Gemma 4 in E2B, E4B, 31B and 26B A4B sizes'); Hub repo created 2026-03-02. Sibling google/gemma-4-12B-it (Gemma 4 12B Unified, released 2026-06-03, Apache-2.0, native audio input) is logged in the WS02 discovery log only."
+  },
+  {
+    "model_id": "moonshine-ai/moonshine-streaming-tiny",
+    "name": "Moonshine Streaming Tiny",
+    "developer": "Moonshine AI (Useful Sensors)",
+    "category": "dedicated-asr",
+    "openness": "open-source",
+    "version": "f8e9dfd8c562 (2026-02-10)",
+    "release_date": "2026-01-06",
+    "architecture": "50 Hz frontend + sliding-window (ergodic) Transformer encoder, 80 ms lookahead + autoregressive decoder",
+    "parameters": "34M (card); 44.1M in the checkpoint (Hub safetensors count)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/moonshine-ai/moonshine-streaming-tiny",
+    "license_weights": "MIT",
+    "license_code": "MIT",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-mobile",
+      "local-desktop",
+      "browser"
+    ],
+    "languages": "English (this checkpoint); tiny variants for es, de, ja, zh, ar, vi, tl (2026-08-24)",
+    "language_detection": "no",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "unknown",
+    "streaming": "native",
+    "batch": true,
+    "long_form": "Streaming; autoregressive decoder so full-output latency grows with transcript length (card)",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": "Card: can hallucinate words and repeat phrases, especially on short or noisy segments; limit max output length (~6.5 tokens/s).",
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "Moonshine Voice (Python, JS/WASM, iOS, Android, macOS, Linux, Windows, Raspberry Pi)",
+        "transformers (not fully efficient streaming)"
+      ],
+      "disk_size_mb": 178,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "fp32 safetensors 176 MB; Moonshine Voice package formats not verified",
+      "devices": "phone-low, phone-mid, phone-flagship, laptop-cpu, apple-silicon",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Model download (mechanism not documented). Default-on telemetry (WS10 audit; disable for no-egress use): Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used; if the build links official ONNX Runtime binaries, ORT telemetry is on by default (ORT_DISABLE_TELEMETRY=1 or a --no_telemetry build)."
+    },
+    "strengths": [
+      "Smallest native-streaming open model in the set",
+      "MIT"
+    ],
+    "weaknesses": [
+      "Vendor 8-set avg 12.01, AMI 19.03",
+      "English-centric"
+    ],
+    "source_ids": [
+      "S-WS02-046",
+      "S-WS02-047",
+      "S-WS02-109",
+      "S-WS02-096",
+      "S-WS02-095"
+    ],
+    "confidence": "medium",
+    "notes": "gated: no. Devices from vendor intended-use statement (0.1-1 TOPS, sub-1 GB memory); no measured phone RTF/RAM found. WS10 audit 2026-12-13: release_date = Hugging Face repo creation date (Hub createdAt); no vendor release date was found, so it is Not Independently Verified as the public release date."
+  },
+  {
+    "model_id": "moonshine-ai/moonshine-streaming-small",
+    "name": "Moonshine Streaming Small",
+    "developer": "Moonshine AI (Useful Sensors)",
+    "category": "dedicated-asr",
+    "openness": "open-source",
+    "version": "2c036506f23a (2026-02-10)",
+    "release_date": "2026-01-06",
+    "architecture": "Sliding-window (ergodic) Transformer encoder, 80 ms lookahead + autoregressive decoder",
+    "parameters": "123M (card); 140.1M in the checkpoint (Hub safetensors count)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/moonshine-ai/moonshine-streaming-small",
+    "license_weights": "MIT",
+    "license_code": "MIT",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-mobile",
+      "local-desktop",
+      "browser"
+    ],
+    "languages": "English (this checkpoint); small variants for es, de, ja (2026-08-24)",
+    "language_detection": "no",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "unknown",
+    "streaming": "native",
+    "batch": true,
+    "long_form": "Streaming; decoder latency grows with transcript length",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": "Card: hallucination and phrase repetition possible on short/noisy segments.",
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "Moonshine Voice (Python, JS/WASM, iOS, Android, macOS, Linux, Windows, Raspberry Pi)",
+        "transformers"
+      ],
+      "disk_size_mb": 562,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "fp32 safetensors 561 MB",
+      "devices": "phone-mid, phone-flagship, laptop-cpu, apple-silicon",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Model download (mechanism not documented). Default-on telemetry (WS10 audit; disable for no-egress use): Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used; if the build links official ONNX Runtime binaries, ORT telemetry is on by default (ORT_DISABLE_TELEMETRY=1 or a --no_telemetry build)."
+    },
+    "strengths": [
+      "Native streaming at 123M",
+      "Vendor 8-set avg 7.84"
+    ],
+    "weaknesses": [
+      "AMI 12.54 (vendor)",
+      "No punctuation/timestamp documentation"
+    ],
+    "source_ids": [
+      "S-WS02-046",
+      "S-WS02-047",
+      "S-WS02-109",
+      "S-WS02-096",
+      "S-WS02-095"
+    ],
+    "confidence": "medium",
+    "notes": "gated: no. WS10 audit 2026-12-13: release_date = Hugging Face repo creation date (Hub createdAt); no vendor release date was found, so it is Not Independently Verified as the public release date."
+  },
+  {
+    "model_id": "moonshine-ai/moonshine-streaming-medium",
+    "name": "Moonshine Streaming Medium",
+    "developer": "Moonshine AI (Useful Sensors)",
+    "category": "dedicated-asr",
+    "openness": "open-source",
+    "version": "57b843633a8c (2026-02-11)",
+    "release_date": "2026-01-06",
+    "architecture": "Sliding-window (ergodic) Transformer encoder, 80 ms lookahead + autoregressive decoder",
+    "parameters": "245M (card); 265.9M in the checkpoint (Hub safetensors count)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/moonshine-ai/moonshine-streaming-medium",
+    "license_weights": "MIT",
+    "license_code": "MIT",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-mobile",
+      "local-desktop",
+      "browser"
+    ],
+    "languages": "English",
+    "language_detection": "no",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "unknown",
+    "streaming": "native",
+    "batch": true,
+    "long_form": "Streaming; decoder latency grows with transcript length",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": "Card: hallucination and phrase repetition possible on short/noisy segments.",
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "Moonshine Voice (Python, JS/WASM, iOS, Android, macOS, Linux, Windows, Raspberry Pi)",
+        "transformers"
+      ],
+      "disk_size_mb": 1065,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "fp32 safetensors 1064 MB",
+      "devices": "phone-flagship, laptop-cpu, apple-silicon",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Model download (mechanism not documented). Default-on telemetry (WS10 audit; disable for no-egress use): Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used; if the build links official ONNX Runtime binaries, ORT telemetry is on by default (ORT_DISABLE_TELEMETRY=1 or a --no_telemetry build)."
+    },
+    "strengths": [
+      "Vendor 8-set avg 6.65 (Whisper-large-v3-class on old sets) at 245M with native streaming"
+    ],
+    "weaknesses": [
+      "AMI 10.68 (vendor, original split)",
+      "English only"
+    ],
+    "source_ids": [
+      "S-WS02-046",
+      "S-WS02-047",
+      "S-WS02-109",
+      "S-WS02-096",
+      "S-WS02-095"
+    ],
+    "confidence": "medium",
+    "notes": "gated: no. WS10 audit 2026-12-13: release_date = Hugging Face repo creation date (Hub createdAt); no vendor release date was found, so it is Not Independently Verified as the public release date."
+  },
+  {
+    "model_id": "kyutai/stt-1b-en_fr",
+    "name": "Kyutai STT 1B (en/fr)",
+    "developer": "Kyutai",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "1c34c6b4f7e9 (2025-11-18)",
+    "release_date": "2025-06-17",
+    "architecture": "Decoder-only delayed-streams Transformer over Mimi audio tokens (12.5 Hz)",
+    "parameters": "~1B",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/kyutai/stt-1b-en_fr",
+    "license_weights": "CC-BY-4.0",
+    "license_code": "MIT (Python) / Apache-2.0 (Rust)",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-mobile",
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "2 (English, French)",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "none documented",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": true,
+    "long_form": "Card: performs well on audio up to 2 hours",
+    "native_diarization": "no",
+    "diarization_notes": "Semantic VAD (end-of-turn detection), not diarization.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "moshi (PyTorch)",
+        "Rust server (websocket)",
+        "MLX (kyutai/stt-1b-en_fr-mlx; moshi-swift on iPhone)",
+        "candle",
+        "transformers (-trfs)"
+      ],
+      "disk_size_mb": 2363,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "bf16 1978 MB + Mimi codec 385 MB; MLX variant (size not read)",
+      "devices": "phone-flagship, apple-silicon, gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run. Default-on telemetry (WS10 audit; disable for no-egress use): Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "0.5 s delay native streaming with semantic VAD",
+      "Vendor: tested on iPhone 16 Pro",
+      "Word timestamps"
+    ],
+    "weaknesses": [
+      "No WER figures in card/README",
+      "2 languages only"
+    ],
+    "source_ids": [
+      "S-WS02-048",
+      "S-WS02-049",
+      "S-WS02-096",
+      "S-WS02-110"
+    ],
+    "confidence": "medium",
+    "notes": "gated: no. Throughput claims (H100 400 real-time streams; L40S 64 connections at 3x RTF) in README do not name the model. WS10 audit 2026-12-13: release_date = Hugging Face repo creation date (Hub createdAt); no vendor release date was found, so it is Not Independently Verified as the public release date. WS10 audit 2026-12-13: Licence obligations (not legal advice; WS09 to review): CC-BY-4.0 requires attribution (credit, licence notice or link, and an indication of changes) whenever the weights are shared, e.g. bundled in an app."
+  },
+  {
+    "model_id": "kyutai/stt-2.6b-en",
+    "name": "Kyutai STT 2.6B (en)",
+    "developer": "Kyutai",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "a07aec56d22b (2025-06-26)",
+    "release_date": "2025-06-06",
+    "architecture": "Decoder-only delayed-streams Transformer over Mimi tokens",
+    "parameters": "~2.6B",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/kyutai/stt-2.6b-en",
+    "license_weights": "CC-BY-4.0",
+    "license_code": "MIT (Python) / Apache-2.0 (Rust)",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "English",
+    "language_detection": "no",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "none documented",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": true,
+    "long_form": "Card: performs well on audio up to 2 hours",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "moshi (PyTorch)",
+        "Rust server",
+        "MLX (-mlx)",
+        "candle (-candle)",
+        "transformers >=4.53 (-trfs)"
+      ],
+      "disk_size_mb": 5619,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "bf16 5234 MB + Mimi 385 MB",
+      "devices": "apple-silicon, gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run. Default-on telemetry (WS10 audit; disable for no-egress use): Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "Streaming server model with batching (Rust)"
+    ],
+    "weaknesses": [
+      "2.5 s delay",
+      "WER only from Kyutai's own DSM preprint (Tier C; repo identity inferred): old OAL 8-set average 6.4, AMI 12.2 at the 2.5 s delay"
+    ],
+    "source_ids": [
+      "S-WS02-048",
+      "S-WS02-049",
+      "S-WS02-079",
+      "S-WS02-096",
+      "S-WS02-110"
+    ],
+    "confidence": "medium",
+    "notes": "gated: no. WS10 audit 2026-12-13: release_date = Hugging Face repo creation date (Hub createdAt); no vendor release date was found, so it is Not Independently Verified as the public release date. WS10 audit 2026-12-13: DSM-ASR in arXiv 2509.08753v2 (2.6B backbone, trained for English, default 2.5 s delay, official OAL evaluation code, Whisper normaliser) is inferred to be this repo; the paper does not name it. Benchmarks B-WS02-175..177. WS10 audit 2026-12-13: Licence obligations (not legal advice; WS09 to review): CC-BY-4.0 requires attribution (credit, licence notice or link, and an indication of changes) whenever the weights are shared, e.g. bundled in an app."
+  },
+  {
+    "model_id": "funaudiollm/sensevoicesmall",
+    "name": "SenseVoice Small",
+    "developer": "Alibaba Tongyi Lab (FunAudioLLM)",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "3847d57b6bdf (2026-06-20)",
+    "release_date": "2024-07",
+    "architecture": "Non-autoregressive end-to-end encoder (ASR + LID + emotion + audio-event tags)",
+    "parameters": "Not stated (card: similar to Whisper-Small)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/FunAudioLLM/SenseVoiceSmall",
+    "license_weights": "FunASR Model Open Source License v1.1 (custom)",
+    "license_code": "MIT (FunASR toolkit) - Not Independently Verified this session",
+    "commercial_use": "unknown",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-mobile",
+      "local-desktop",
+      "local-server",
+      "browser"
+    ],
+    "languages": "ASR language options zh, yue, en, ja, ko (+auto); card claims >50 languages in training",
+    "language_detection": "yes",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "none",
+    "timestamps": "unknown",
+    "streaming": "simulated",
+    "batch": true,
+    "long_form": "VAD segmentation (fsmn-vad in FunASR; built-in VAD in llama.cpp runtime)",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": "Non-autoregressive; no metric found.",
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "funasr",
+        "funasr-onnx",
+        "libtorch",
+        "FunASR llama.cpp/GGUF runtime (CPU, built-in VAD)",
+        "sherpa-onnx (Android/iOS/WASM demos)"
+      ],
+      "disk_size_mb": 944,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "model.pt 936 MB; GGUF f16 470 MB, q8 254 MB",
+      "devices": "phone-mid, phone-flagship, laptop-cpu, apple-silicon, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Model download (ModelScope/Hub) on first run. Default-on telemetry (WS10 audit; disable for no-egress use): if the build links official ONNX Runtime binaries, ORT telemetry is on by default (ORT_DISABLE_TELEMETRY=1 or a --no_telemetry build)."
+    },
+    "strengths": [
+      "Vendor: 70 ms per 10 s of audio",
+      "Emotion + audio-event tags (laughter, applause)",
+      "Small GGUF q8 254 MB"
+    ],
+    "weaknesses": [
+      "Custom FunASR Model Licence v1.1: broad grant (use, copy, modify, share) with attribution and model-name retention; 'reference and learning purposes only' sits in the risk disclaimer (s.3); a non-disparagement clause causes 'automatic forfeiture of all licenses' (s.4.2); revisions take effect automatically (s.6); governing law left as '[Country/Region]'",
+      "5 ASR languages",
+      "No timestamps documented"
+    ],
+    "source_ids": [
+      "S-WS02-050",
+      "S-WS02-051",
+      "S-WS02-025",
+      "S-WS02-095"
+    ],
+    "confidence": "medium",
+    "notes": "gated: no. Licence contradiction: original weights under FunASR MODEL_LICENSE; the Apache-2.0-labelled SenseVoiceSmall-GGUF is published by the same FunAudioLLM organisation (the rights holder), not a third party. WS09 to decide whether it validly relicenses the weights; treat the stricter licence as binding until then. phone-* via sherpa-onnx demo APKs (community/official sherpa), not measured. WS10 audit 2026-12-13: release_date is month-level and consistent with Hub repo creation (2024-07-03); vendor release date Not Independently Verified."
+  },
+  {
+    "model_id": "funaudiollm/fun-asr-nano-2512",
+    "name": "Fun-ASR-Nano-2512",
+    "developer": "Alibaba Tongyi Lab (FunAudioLLM)",
+    "category": "audio-llm",
+    "openness": "open-source",
+    "version": "272c57b82523 (2026-06-20)",
+    "release_date": "2025-12-15",
+    "architecture": "Audio encoder + LLM decoder (GGUF package uses a Qwen3-0.6B decoder)",
+    "parameters": "800M",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/FunAudioLLM/Fun-ASR-Nano-2512",
+    "license_weights": "Apache-2.0",
+    "license_code": "Apache-2.0 (Fun-ASR GitHub LICENSE; the same file is served under FunAudioLLM/Fun-ASR and QwenAudio/Fun-ASR, consistent with a repo move)",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "zh (7 dialects, 26 regional accents), en, ja; Fun-ASR-MLT-Nano-2512 variant: 31 languages",
+    "language_detection": "unknown",
+    "code_switching": "claimed",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "hotwords",
+    "timestamps": "none",
+    "streaming": "unknown",
+    "batch": true,
+    "long_form": "VAD-based (llama.cpp runtime has built-in VAD)",
+    "native_diarization": "no",
+    "diarization_notes": "Card TODO: speaker diarization not yet supported.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "funasr / Fun-ASR repo",
+        "FunASR llama.cpp/GGUF runtime (CPU, no Python)",
+        "vLLM (tag)"
+      ],
+      "disk_size_mb": 1989,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "model.pt 1971 MB; GGUF encoder f16 469 MB + Qwen3-0.6B q4km 484 MB / q5km 551 MB / q8_0 805 MB",
+      "devices": "laptop-cpu, apple-silicon, gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Model download on first run. Default-on telemetry (WS10 audit; disable for no-egress use): vLLM sends anonymous usage stats by default (VLLM_NO_USAGE_STATS=1 or DO_NOT_TRACK=1 opts out)."
+    },
+    "strengths": [
+      "Vendor WenetSpeech Meeting WER 6.60",
+      "Chinese dialect coverage",
+      "Hotwords"
+    ],
+    "weaknesses": [
+      "No timestamps yet (card TODO)",
+      "Streaming claim not documented"
+    ],
+    "source_ids": [
+      "S-WS02-052",
+      "S-WS02-002",
+      "S-WS02-107",
+      "S-WS02-094"
+    ],
+    "confidence": "medium",
+    "notes": "gated: no. A -hf conversion was removed from OAL on 2026-12-09 (OAL changelog). Card claims 'low-latency real-time transcription' without a streaming API description. WS10 audit 2026-12-13: release_date day = Hugging Face repo creation date; the month (2025-12) is consistent with the '2512' name suffix; vendor release date Not Independently Verified."
+  },
+  {
+    "model_id": "fireredteam/fireredasr2-aed",
+    "name": "FireRedASR2-AED",
+    "developer": "FireRedTeam (Xiaohongshu)",
+    "category": "dedicated-asr",
+    "openness": "open-source",
+    "version": "2304afed56ea (2026-03-13)",
+    "release_date": "2026-02-12",
+    "architecture": "Attention-based encoder-decoder (part of FireRedASR2S with VAD, LID, punctuation modules)",
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/FireRedTeam/FireRedASR2-AED",
+    "license_weights": "Apache-2.0",
+    "license_code": "Apache-2.0 (per Hub tag; repo not re-verified)",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "Mandarin, Chinese dialects/accents, English, code-switching; singing",
+    "language_detection": "yes",
+    "code_switching": "claimed",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "unknown",
+    "timestamps": "unknown",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "FireRedVAD segmentation in the FireRedASR2S pipeline",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "fireredasr2s (PyTorch)"
+      ],
+      "disk_size_mb": 4732,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "model.pth.tar 4.73 GB",
+      "devices": "gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run. Default-on telemetry (WS10 audit; disable for no-egress use): Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "Vendor Mandarin avg CER 3.05, dialects 11.67",
+      "LID 100+ languages, punctuation module"
+    ],
+    "weaknesses": [
+      "Chinese/English only",
+      "Parameter count not stated in card"
+    ],
+    "source_ids": [
+      "S-WS02-053",
+      "S-WS02-096"
+    ],
+    "confidence": "medium",
+    "notes": "gated: no. punctuation via separate FireRedPunc module; LID via FireRedLID. LLM variant (FireRedASR2-LLM, Qwen2-7B-Instruct based, 18.9 GB) in discovery log. WS10 audit 2026-12-13: release_date 2026-02-12 matches a vendor date according to the WS10 verifier (not re-checked in the fix pass)."
+  },
+  {
+    "model_id": "dataoceanai/dolphin-small",
+    "name": "Dolphin small",
+    "developer": "Dataocean AI / Tsinghua University",
+    "category": "dedicated-asr",
+    "openness": "open-source",
+    "version": "1df1f4f848fa (2026-05-13)",
+    "release_date": "2025-03",
+    "architecture": "Joint CTC-attention; E-Branchformer encoder + Transformer decoder (Whisper/OWSM-style)",
+    "parameters": "372M",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/DataoceanAI/dolphin-small",
+    "license_weights": "Apache-2.0",
+    "license_code": "Apache-2.0",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server",
+      "browser"
+    ],
+    "languages": "40 Eastern languages + 22 Chinese dialects",
+    "language_detection": "yes",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "none",
+    "timestamps": "unknown",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "30 s padding option; long-audio handling not documented",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "dataoceanai-dolphin (pip)",
+        "sherpa-onnx (Dolphin-base WASM demo)"
+      ],
+      "disk_size_mb": 1491,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "small.pt 1.49 GB",
+      "devices": "laptop-cpu, gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Model download on first run. Default-on telemetry (WS10 audit; disable for no-egress use): if the build links official ONNX Runtime binaries, ORT telemetry is on by default (ORT_DISABLE_TELEMETRY=1 or a --no_telemetry build)."
+    },
+    "strengths": [
+      "Asian/Middle-East language breadth with region tokens"
+    ],
+    "weaknesses": [
+      "Vendor avg WER 25.2 (small)",
+      "Medium/large not released"
+    ],
+    "source_ids": [
+      "S-WS02-054",
+      "S-WS02-025",
+      "S-WS02-095"
+    ],
+    "confidence": "low",
+    "notes": "gated: no. release_date = paper (arXiv 2503.20212, 2025-03); this HF repo created 2026-05-13 (mirror under DataoceanAI1). WS10 audit 2026-12-13: release_date (2025-03) is month-level and matches the Dolphin paper (arXiv 2503.20212) cited on the card; this Hub repo was created 2026-05-13; exact public release date Not Independently Verified."
+  },
+  {
+    "model_id": "zai-org/glm-asr-nano-2512",
+    "name": "GLM-ASR-Nano-2512",
+    "developer": "Z.ai (Zhipu)",
+    "category": "audio-llm",
+    "openness": "open-source",
+    "version": "61ba4e0b3309 (2026-04-07)",
+    "release_date": "2025-12-09",
+    "architecture": "Speech encoder + LLM decoder (seq2seq in transformers)",
+    "parameters": "1.5B (card); 2.26B in the checkpoint (Hub safetensors count)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/zai-org/GLM-ASR-Nano-2512",
+    "license_weights": "MIT",
+    "license_code": "Apache-2.0 (zai-org/GLM-ASR GitHub LICENSE)",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "Mandarin, English, Cantonese and other dialects",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "unknown",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "unknown",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "transformers (from source)"
+      ],
+      "disk_size_mb": 4523,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "bf16 4.5 GB",
+      "devices": "gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run. Default-on telemetry (WS10 audit; disable for no-egress use): Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "Low-volume / whispered speech robustness claim",
+      "Cantonese"
+    ],
+    "weaknesses": [
+      "OAL mirror AMI 16.15 (original split), mean 7.03",
+      "Self-reported WenetSpeech Meeting 6.73 vs 8.21 when FunASR team evaluated the open checkpoint"
+    ],
+    "source_ids": [
+      "S-WS02-055",
+      "S-WS02-052",
+      "S-WS02-109",
+      "S-WS02-107",
+      "S-WS02-096"
+    ],
+    "confidence": "medium",
+    "notes": "gated: no. WS10 audit 2026-12-13: release_date day = Hugging Face repo creation date; the month (2025-12) is consistent with the '2512' name suffix; vendor release date Not Independently Verified."
+  },
+  {
+    "model_id": "ai-sage/gigaam-v4",
+    "name": "GigaAM-v4",
+    "developer": "SberDevices (ai-sage)",
+    "category": "dedicated-asr",
+    "openness": "open-source",
+    "version": "180301a192bb (2026-11-27)",
+    "release_date": "2026-11-26",
+    "architecture": "Zapformer encoder with dual-head RNN-T (main) or CTC; raw + formatted outputs",
+    "parameters": "238M (RNN-T) / 234M (CTC)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/ai-sage/GigaAM-v4",
+    "license_weights": "MIT",
+    "license_code": "MIT (per Hub; repo not re-verified)",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "2 (Russian, English)",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "unknown",
+    "timestamps": "unknown",
+    "streaming": "native",
+    "batch": true,
+    "long_form": "unknown",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": "Transducer/CTC; no metric found.",
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "transformers (trust_remote_code)",
+        "ONNX export (full-context and streaming graphs)",
+        "onnx-asr (GigaAM family; version support not verified)"
+      ],
+      "disk_size_mb": 492,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "safetensors 486 MB; ONNX export",
+      "devices": "laptop-cpu, apple-silicon, gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run; trust_remote_code executes repo code. Default-on telemetry (WS10 audit; disable for no-egress use): Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used; official ONNX Runtime builds have telemetry on by default on Linux/macOS/Android/iOS, and Android/iOS keep platform device IDs (set ORT_DISABLE_TELEMETRY=1 before initialisation or use a --no_telemetry build)."
+    },
+    "strengths": [
+      "Vendor AMI-Cleaned 7.47 and 7-set avg 7.28 at 238M (full context)",
+      "Native streaming 160/320/640 ms (640 ms: AMI-Cleaned 8.47)"
+    ],
+    "weaknesses": [
+      "Only ru/en",
+      "Vendor-run comparisons"
+    ],
+    "source_ids": [
+      "S-WS02-056",
+      "S-WS02-024",
+      "S-WS02-096",
+      "S-WS02-095"
+    ],
+    "confidence": "medium",
+    "notes": "gated: no. Mobile plausible (238M, ONNX streaming) but no device measurement for v4; onnx-asr Cortex-A53 figures are for an unspecified GigaAM version. WS10 audit 2026-12-13: release_date = Hugging Face repo creation date (Hub createdAt); no vendor release date was found, so it is Not Independently Verified as the public release date."
+  },
+  {
+    "model_id": "ai-sage/gigaam-multilingual-v2",
+    "name": "GigaAM Multilingual v2",
+    "developer": "SberDevices (ai-sage)",
+    "category": "dedicated-asr",
+    "openness": "open-source",
+    "version": "c9d7aee4afe9 (2026-11-27)",
+    "release_date": "2026-11-26",
+    "architecture": "Dual-head RNN-T with optional language conditioning",
+    "parameters": "776M",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/ai-sage/GigaAM-Multilingual-v2",
+    "license_weights": "MIT",
+    "license_code": "MIT (per Hub)",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "21 (ru, en, kk, ky, uz, be, fr, es, ba, ka, hy, ro, tk, az, tg, de, it, nl, pl, pt, tt)",
+    "language_detection": "yes",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "unknown",
+    "timestamps": "unknown",
+    "streaming": "native",
+    "batch": true,
+    "long_form": "unknown",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "transformers (trust_remote_code)"
+      ],
+      "disk_size_mb": 1580,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "safetensors 1575 MB",
+      "devices": "laptop-cpu, gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run; trust_remote_code. Default-on telemetry (WS10 audit; disable for no-egress use): Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "Vendor 21-language avg WER 3.96 (full context), 5.58 at 640 ms streaming",
+      "Covers Central Asian/Caucasus languages poorly served elsewhere"
+    ],
+    "weaknesses": [
+      "English 5.42 vs Qwen3-ASR 4.55 in same vendor table",
+      "Test sets unnamed in section read"
+    ],
+    "source_ids": [
+      "S-WS02-057",
+      "S-WS02-096"
+    ],
+    "confidence": "medium",
+    "notes": "gated: no. WS10 audit 2026-12-13: release_date = Hugging Face repo creation date (Hub createdAt); no vendor release date was found, so it is Not Independently Verified as the public release date."
+  },
+  {
+    "model_id": "hf-audio/omniasr-llm-7b-v2",
+    "name": "Omnilingual ASR LLM 7B v2 (Transformers)",
+    "developer": "Meta AI (HF conversion by Hugging Face)",
+    "category": "audio-llm",
+    "openness": "open-source",
+    "version": "fb443900ac5b (2026-11-13)",
+    "release_date": "2026-11-13",
+    "architecture": "wav2vec2-style encoder + LLM decoder with optional language conditioning",
+    "parameters": "7.80B",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/hf-audio/omniasr-llm-7b-v2",
+    "license_weights": "Apache-2.0",
+    "license_code": "Apache-2.0",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-server"
+    ],
+    "languages": "1,600+ (1,648 language tags)",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "language conditioning",
+    "timestamps": "unknown",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "unknown",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "transformers (install from source)",
+        "facebookresearch/omnilingual-asr (original)"
+      ],
+      "disk_size_mb": 31249,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "fp32 safetensors 31.2 GB",
+      "devices": "gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run. Default-on telemetry (WS10 audit; disable for no-egress use): Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "Long-tail language coverage",
+      "OAL paper multilingual 4.39"
+    ],
+    "weaknesses": [
+      "OAL paper English 8.14, RTFx 66",
+      "31 GB"
+    ],
+    "source_ids": [
+      "S-WS02-001",
+      "S-WS02-058",
+      "S-WS02-096"
+    ],
+    "confidence": "medium",
+    "notes": "gated: no. release_date = HF conversion date; Meta v2 release date not verified. WS10 audit 2026-12-13: release_date = Hugging Face repo creation date (Hub createdAt); no vendor release date was found, so it is Not Independently Verified as the public release date."
+  },
+  {
+    "model_id": "hf-audio/omniasr-ctc-300m-v2",
+    "name": "Omnilingual ASR CTC 300M v2 (Transformers)",
+    "developer": "Meta AI (HF conversion by Hugging Face)",
+    "category": "dedicated-asr",
+    "openness": "open-source",
+    "version": "fb9c4942543c (2026-11-13)",
+    "release_date": "2026-11-13",
+    "architecture": "wav2vec2-style encoder + CTC head, greedy non-autoregressive",
+    "parameters": "325M",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/hf-audio/omniasr-ctc-300m-v2",
+    "license_weights": "Apache-2.0",
+    "license_code": "Apache-2.0",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "1,600+",
+    "language_detection": "no",
+    "code_switching": "unknown",
+    "punctuation_casing": "no",
+    "keyword_prompting": "none",
+    "timestamps": "unknown",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "unknown (card example pads to 30 s)",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": "CTC; no metric found.",
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "transformers (install from source)"
+      ],
+      "disk_size_mb": 1305,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "fp32 1.3 GB",
+      "devices": "laptop-cpu, gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run. Default-on telemetry (WS10 audit; disable for no-egress use): Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "Smallest Omnilingual variant for rare languages"
+    ],
+    "weaknesses": [
+      "Lowercase, no punctuation, no language hint"
+    ],
+    "source_ids": [
+      "S-WS02-058",
+      "S-WS02-096"
+    ],
+    "confidence": "medium",
+    "notes": "gated: no. WS10 audit 2026-12-13: release_date = Hugging Face repo creation date (Hub createdAt); no vendor release date was found, so it is Not Independently Verified as the public release date."
+  },
+  {
+    "model_id": "facebook/mms-1b-all",
+    "name": "MMS-1B-all",
+    "developer": "Meta AI",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "3d33597edbda (2023-06-15)",
+    "release_date": "2023-05-27",
+    "architecture": "wav2vec2 1B + per-language adapters (CTC)",
+    "parameters": "~1B",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/facebook/mms-1b-all",
+    "license_weights": "CC-BY-NC-4.0",
+    "license_code": null,
+    "commercial_use": "no",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "158 language tags in Hub metadata (adapter-based)",
+    "language_detection": "no",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "none",
+    "timestamps": "unknown",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "unknown",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "transformers"
+      ],
+      "disk_size_mb": 3860,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "model.safetensors 3.86 GB (+ adapters)",
+      "devices": "laptop-cpu, gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run. Default-on telemetry (WS10 audit; disable for no-egress use): Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "Representative wav2vec2/XLS-R-family model"
+    ],
+    "weaknesses": [
+      "Non-commercial licence",
+      "Superseded by Apache-2.0 Omnilingual ASR"
+    ],
+    "source_ids": [
+      "S-WS02-059",
+      "S-WS02-096"
+    ],
+    "confidence": "low",
+    "notes": "gated: no. Stands in for the wav2vec2/XLS-R seed family; no accuracy evidence collected. WS10 audit 2026-12-13: release_date = Hugging Face repo creation date (Hub createdAt); no vendor release date was found, so it is Not Independently Verified as the public release date."
+  },
+  {
+    "model_id": "reazon-research/reazonspeech-k2-v2",
+    "name": "ReazonSpeech k2 v2",
+    "developer": "Reazon Holdings",
+    "category": "dedicated-asr",
+    "openness": "open-source",
+    "version": "291488c8151b (2024-08-01)",
+    "release_date": "2024-07-28",
+    "architecture": "Zipformer RNN-T (character-based), next-gen Kaldi",
+    "parameters": "159.34M",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/reazon-research/reazonspeech-k2-v2",
+    "license_weights": "Apache-2.0",
+    "license_code": "Apache-2.0 (reazonspeech library - not re-verified)",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-mobile",
+      "local-desktop",
+      "browser"
+    ],
+    "languages": "Japanese",
+    "language_detection": "no",
+    "code_switching": "not-supported",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "none",
+    "timestamps": "unknown",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "Clips up to ~30 s (card); VAD required for longer audio",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "reazonspeech library",
+        "sherpa-onnx (ReazonSpeech Zipformer WASM/VAD demo)"
+      ],
+      "disk_size_mb": 775,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "ONNX fp32 encoder 592 MB, int8 155 MB",
+      "devices": "phone-mid, phone-flagship, laptop-cpu, apple-silicon",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Model download on first run. Default-on telemetry (WS10 audit; disable for no-egress use): if the build links official ONNX Runtime binaries, ORT telemetry is on by default (ORT_DISABLE_TELEMETRY=1 or a --no_telemetry build)."
+    },
+    "strengths": [
+      "Small int8 ONNX for Japanese on-device"
+    ],
+    "weaknesses": [
+      "30 s clip limit",
+      "No accuracy evidence collected"
+    ],
+    "source_ids": [
+      "S-WS02-061",
+      "S-WS02-025",
+      "S-WS02-095"
+    ],
+    "confidence": "low",
+    "notes": "gated: no. Phone suitability inferred from int8 ONNX + sherpa-onnx support, not measured. WS10 audit 2026-12-13: release_date = Hugging Face repo creation date (Hub createdAt); no vendor release date was found, so it is Not Independently Verified as the public release date."
+  },
+  {
+    "model_id": "thestageai/thewhisper-large-v3-turbo",
+    "name": "TheWhisper Large V3 Turbo",
+    "developer": "TheStage AI",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "6990767a4b1c (2026-12-11)",
+    "release_date": "2025-10-27",
+    "architecture": "Fine-tuned Whisper large-v3-turbo (encoder-decoder) + compiled ElasticModels engines",
+    "parameters": "809M",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo",
+    "license_weights": "CC-BY-4.0 (repo); engine/SDK terms via TheStage account (not verified)",
+    "license_code": null,
+    "commercial_use": "restricted",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-mobile",
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "39 language tags; FLEURS 39-language evaluation",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "unknown",
+    "timestamps": "word",
+    "streaming": "simulated",
+    "batch": true,
+    "long_form": "10/15/20/30 s windows; longer audio cut into overlapping windows and merged",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": "Vendor eval re-decodes a clip with no_repeat_ngram_size=3 when output exceeds 6 words/s (repetition guard).",
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "transformers (plain checkpoint, no token)",
+        "TheStage ElasticModels (NVIDIA GPUs, Linux)",
+        "thestage_speechkit (NVIDIA, Apple ANE via TheStage Apple SDK, macOS 15+)",
+        "TheStage Android SDK (Snapdragon)"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "Engines XL (equivalent) / L / M / S per GPU; repo total 96 GB of per-GPU engines",
+      "devices": "phone-flagship, apple-silicon, gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Plain CC-BY-4.0 checkpoint: none after download (Transformers, no TheStage token). Engines/SDKs: the Android SDK needs android.permission.INTERNET 'for token validation and engine downloads'; Apple SDK: 'Initial engine downloads require network access. Token validation and offline behavior depend on the SDK release and license'; some GPU sessions are paid offers ('LicensingError: Paid session offer'). Default-on telemetry (WS10 audit; disable for no-egress use): Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "OAL v1.18.2 relay: 9-set 5.65 vs 8.75 for original turbo; AMI 7.01 vs 13.88",
+      "Long-form mean 10.68 vs 12.82"
+    ],
+    "weaknesses": [
+      "Optimised engines tied to vendor token/licensing",
+      "Mobile claims vendor-only"
+    ],
+    "source_ids": [
+      "S-WS02-062",
+      "S-WS02-032",
+      "S-WS02-096",
+      "S-WS02-110"
+    ],
+    "confidence": "medium",
+    "notes": "gated: no. Plain fine-tuned checkpoint is the offline-safe path. WS10 audit 2026-12-13: release_date = Hugging Face repo creation date (Hub createdAt); no vendor release date was found, so it is Not Independently Verified as the public release date. WS10 audit 2026-12-13: Licence obligations (not legal advice; WS09 to review): CC-BY-4.0 requires attribution (credit, licence notice or link, and an indication of changes) whenever the weights are shared, e.g. bundled in an app."
+  },
+  {
+    "model_id": "openai/whisper-small",
+    "name": "Whisper small",
+    "developer": "OpenAI",
+    "category": "dedicated-asr",
+    "openness": "open-source",
+    "version": "973afd24965f (2024-02-29)",
+    "release_date": "2022-09-26",
+    "architecture": "Encoder-decoder Transformer",
+    "parameters": "244M",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/openai/whisper-small",
+    "license_weights": "Apache-2.0",
+    "license_code": "MIT (openai/whisper) - not re-verified",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-mobile",
+      "local-desktop",
+      "browser"
+    ],
+    "languages": "99",
+    "language_detection": "yes",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "prompt",
+    "timestamps": "segment",
+    "streaming": "simulated",
+    "batch": true,
+    "long_form": "30 s windows; chunked/sequential long-form",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": "Seq2seq Whisper family; see whisper-large-v3 record.",
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "whisper.cpp",
+        "faster-whisper (CTranslate2)",
+        "WhisperKit (Core ML)",
+        "transformers / transformers.js",
+        "sherpa-onnx"
+      ],
+      "disk_size_mb": 488,
+      "ram_gb": 0.852,
+      "vram_gb": null,
+      "quantizations": "ggml f16 488 MB, q8_0 265 MB, q5_1 190 MB",
+      "devices": "phone-mid, phone-flagship, laptop-cpu, apple-silicon",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Model download on first run. Default-on telemetry (WS10 audit; disable for no-egress use): Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used; if the build links official ONNX Runtime binaries, ORT telemetry is on by default (ORT_DISABLE_TELEMETRY=1 or a --no_telemetry build)."
+    },
+    "strengths": [
+      "Most widely ported small model",
+      "whisper.cpp ~852 MB RAM"
+    ],
+    "weaknesses": [
+      "Accuracy well below 2026 small models (no current OAL figure collected)"
+    ],
+    "source_ids": [
+      "S-WS02-006",
+      "S-WS02-009",
+      "S-WS02-010",
+      "S-WS02-011",
+      "S-WS02-026",
+      "S-WS02-004",
+      "S-WS02-096",
+      "S-WS02-095"
+    ],
+    "confidence": "medium",
+    "notes": "gated: no. ram_gb from whisper.cpp README memory table. WS10 audit 2026-12-13: release_date = Hugging Face repo creation date (Hub createdAt); no vendor release date was found, so it is Not Independently Verified as the public release date."
+  },
+  {
+    "model_id": "kotoba-tech/kotoba-whisper-v2.2",
+    "name": "Kotoba-Whisper v2.2",
+    "developer": "Kotoba Technologies",
+    "category": "dedicated-asr",
+    "openness": "open-source",
+    "version": "9d33482a0eb9 (2024-10-23)",
+    "release_date": "2024-10-18",
+    "architecture": "Whisper-based Japanese ASR + optional diarization/punctuation pipeline",
+    "parameters": "756M (Hub safetensors count)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/kotoba-tech/kotoba-whisper-v2.2",
+    "license_weights": "Apache-2.0",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "Japanese",
+    "language_detection": "no",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "unknown",
+    "timestamps": "segment",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "chunk_length_s=15 in pipeline example",
+    "native_diarization": "no",
+    "diarization_notes": "Pipeline-level diarization via diarizers + pyannote (gated pyannote models must be accepted); not in the ASR weights.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "transformers pipeline",
+        "pyannote.audio + diarizers",
+        "punctuators"
+      ],
+      "disk_size_mb": 3032,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "fp32 3.03 GB",
+      "devices": "laptop-cpu, gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download; pyannote models require HF login + terms acceptance before first download. Default-on telemetry (WS10 audit; disable for no-egress use): Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "Japanese-specialised with diarized output pipeline"
+    ],
+    "weaknesses": [
+      "Diarization depends on external gated models",
+      "No accuracy evidence collected"
+    ],
+    "source_ids": [
+      "S-WS02-063",
+      "S-WS02-109",
+      "S-WS02-096"
+    ],
+    "confidence": "low",
+    "notes": "gated: no (ASR model); pyannote dependencies gated. WS10 audit 2026-12-13: release_date = Hugging Face repo creation date (Hub createdAt); no vendor release date was found, so it is Not Independently Verified as the public release date."
+  },
+  {
+    "model_id": "alphacephei/vosk-model-small-en-us-0.15",
+    "name": "Vosk small en-us 0.15",
+    "developer": "Alpha Cephei",
+    "category": "dedicated-asr",
+    "openness": "open-source",
+    "version": "0.15",
+    "release_date": null,
+    "architecture": "Kaldi-based",
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://alphacephei.com/vosk/models",
+    "license_weights": "Apache-2.0",
+    "license_code": "Apache-2.0 (Vosk API) - not re-verified",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-mobile",
+      "local-desktop"
+    ],
+    "languages": "English (US); other Vosk models cover many languages",
+    "language_detection": "no",
+    "code_switching": "not-supported",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "unknown",
+    "streaming": "unknown",
+    "batch": true,
+    "long_form": "unknown",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "Vosk API (Kaldi)"
+      ],
+      "disk_size_mb": 40,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "phone-low, phone-mid, laptop-cpu",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Model download from alphacephei.com"
+    },
+    "strengths": [
+      "40 MB; vendor: 'for Android and RPi'"
+    ],
+    "weaknesses": [
+      "Vendor WER 9.85 LibriSpeech clean / 10.38 TED-LIUM - far behind neural 2026 models",
+      "Larger en-us-0.22 (1.8 GB) callcenter WER 29.78"
+    ],
+    "source_ids": [
+      "S-WS02-064"
+    ],
+    "confidence": "low",
+    "notes": "model_id is not a Hugging Face repo id (hosted at alphacephei.com). Some Vosk models are AGPL/LGPL - check per model."
+  },
+  {
+    "model_id": "banafo/kroko-asr",
+    "name": "Kroko ASR community models",
+    "developer": "Banafo (Kroko)",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "d45212aeb212 (2025-10-06)",
+    "release_date": "2025-01-29",
+    "architecture": "Streaming Zipformer (transducer)",
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/Banafo/Kroko-ASR",
+    "license_weights": "CC-BY-SA, version unstated (community models, per card); repo LICENSE file is empty (0 bytes); Hub metadata license_name 'test'",
+    "license_code": "Apache-2.0 (engine)",
+    "commercial_use": "restricted",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-mobile",
+      "local-desktop",
+      "browser"
+    ],
+    "languages": "10 languages shipped as community models: de, en, es, fr, it, iw (Hebrew), nl, pt, sv, tr (19 model files)",
+    "language_detection": "no",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "unknown",
+    "streaming": "native",
+    "batch": true,
+    "long_form": "Streaming",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "Kroko engine (ONNX Runtime)",
+        "sherpa-onnx-compatible (not verified)",
+        "WASM"
+      ],
+      "disk_size_mb": 156,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "~156 MB per community model file",
+      "devices": "phone-mid, phone-flagship, laptop-cpu",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Model download; commercial models need separate licence. Default-on telemetry (WS10 audit; disable for no-egress use): official ONNX Runtime builds have telemetry on by default on Linux/macOS/Android/iOS, and Android/iOS keep platform device IDs (set ORT_DISABLE_TELEMETRY=1 before initialisation or use a --no_telemetry build)."
+    },
+    "strengths": [
+      "Android + browser streaming"
+    ],
+    "weaknesses": [
+      "No accuracy evidence collected",
+      "Share-alike licence; best models commercial/gated"
+    ],
+    "source_ids": [
+      "S-WS02-065",
+      "S-WS02-095"
+    ],
+    "confidence": "low",
+    "notes": "gated: no (Kroko-ASR); Kroko-ASR-XL-EN-Offline gated under kroko-community-model-license-2.1. WS10 audit 2026-12-13: release_date = Hugging Face repo creation date (Hub createdAt); no vendor release date was found, so it is Not Independently Verified as the public release date. WS10 audit 2026-12-13: the card says community models are 'Licensed under CC-BY-SA' and 'Perfect for hobby projects, research, or free tiers' (commercial/OEM models sold separately). CC-BY-SA itself permits commercial use with attribution and share-alike, so commercial_use 'restricted' reflects licence ambiguity and vendor positioning, pending WS09."
+  },
+  {
+    "model_id": "cactus-compute/whistle",
+    "name": "Whistle",
+    "developer": "Cactus Compute",
+    "category": "dedicated-asr",
+    "openness": "open-source",
+    "version": "88cb00eeb892 (2026-11-18)",
+    "release_date": "2026-09-30",
+    "architecture": "Not stated on card",
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/Cactus-Compute/whistle",
+    "license_weights": "Apache-2.0",
+    "license_code": "Apache-2.0 (cactus-compute/cactus LICENSE; README: 'including the prebuilt runtime binaries')",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-mobile",
+      "local-desktop",
+      "browser"
+    ],
+    "languages": "7 (en, de, fr, es, it, nl, pl)",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "word",
+    "streaming": "unknown",
+    "batch": true,
+    "long_form": "unknown",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "cactus-compute package / Cactus engine",
+        "WebAssembly (tag)"
+      ],
+      "disk_size_mb": 17,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "whistle.cact 16.9 MB (deployable artefact); checkpoints/whistle.safetensors 220.6 MB and checkpoints/whistle_cq4.safetensors 220.6 MB",
+      "devices": "phone-low, phone-mid, phone-flagship, laptop-cpu",
+      "offline_inference_verified": "unknown",
+      "internet_dependencies": "Package downloads and caches engine + weights on first use. Default-on telemetry (WS10 audit; disable for no-egress use): Cactus Python usage counts are on by default (CACTUS_TELEMETRY=0 disables)."
+    },
+    "strengths": [
+      "16.9 MB with word timestamps (vendor)"
+    ],
+    "weaknesses": [
+      "No benchmarks collected (vendor website not fetched)",
+      "Architecture undocumented on card"
+    ],
+    "source_ids": [
+      "S-WS02-067",
+      "S-WS02-097",
+      "S-WS02-107"
+    ],
+    "confidence": "low",
+    "notes": "gated: no. Size resolved (WS10 audit): the card's 16.9 MB is the shipped whistle.cact artefact (16,919,407 bytes, repo root); checkpoints/ holds two separate 220.6 MB safetensors files (whistle.safetensors and whistle_cq4.safetensors). WS10 audit 2026-12-13: release_date = Hugging Face repo creation date (Hub createdAt); no vendor release date was found, so it is Not Independently Verified as the public release date."
+  },
+  {
+    "model_id": "moondream/parakeet-ultra",
+    "name": "Parakeet Ultra",
+    "developer": "Moondream",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "73175eb7aeb0 (2026-09-23)",
+    "release_date": "2026-09-22",
+    "architecture": "FastConformer-TDT (post-trained parakeet-tdt-0.6b-v3)",
+    "parameters": "0.6B",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/moondream/parakeet-ultra",
+    "license_weights": "CC-BY-4.0",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "25 European languages",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "word",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "Photon cuts recordings at pauses into <=30 s segments (no external VAD)",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "Moondream Photon (NVIDIA GPU for reported numbers)",
+        "FluidAudio Core ML port (parakeet-ultra-coreml)"
+      ],
+      "disk_size_mb": 1257,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "fp32 1.26 GB; ternary sibling Parakeet Redux 178 MB for CPUs/Apple silicon",
+      "devices": "apple-silicon, gpu-workstation, server",
+      "offline_inference_verified": "unknown",
+      "internet_dependencies": "Photon downloads the checkpoint from Hugging Face on first use and caches it; 'Local Photon models do not require a Moondream API key' (docs.moondream.ai/transcription). Photon transcription runs on supported NVIDIA GPUs only; the docs list four ASR checkpoints (whisper-large-v3-turbo, Qwen3-ASR-0.6B/1.7B, parakeet-tdt-0.6b-v3) but not parakeet-ultra, which the card loads with md.photon('moondream/parakeet-ultra'). The Photon runtime licence is not declared and its telemetry is not documented. 'Free for local use' and 'Ampere or newer' (reported by the WS10 verifier) could not be re-fetched (moondream.ai/photon unreachable)."
+    },
+    "strengths": [
+      "Vendor: beats parakeet-tdt-0.6b-v3 on all groups (FLEURS-25 9.55 vs 11.62)"
+    ],
+    "weaknesses": [
+      "OAL v1.18.0 relay 9-set 6.56",
+      "Photon runtime licence undeclared; Photon ASR is NVIDIA-GPU-only (the FluidAudio Core ML port covers Apple devices)"
+    ],
+    "source_ids": [
+      "S-WS02-074",
+      "S-WS02-022",
+      "S-WS02-032",
+      "S-WS02-103",
+      "S-WS02-110"
+    ],
+    "confidence": "low",
+    "notes": "gated: no. WS10 audit 2026-12-13: release_date = Hugging Face repo creation date (Hub createdAt); no vendor release date was found, so it is Not Independently Verified as the public release date. WS10 audit 2026-12-13: Licence obligations (not legal advice; WS09 to review): CC-BY-4.0 requires attribution (credit, licence notice or link, and an indication of changes) whenever the weights are shared, e.g. bundled in an app."
+  },
+  {
+    "model_id": "reson8/rumble-2-flash",
+    "name": "Rumble-2-Flash",
+    "developer": "Reson8",
+    "category": "audio-llm",
+    "openness": "open-source",
+    "version": "95bd5f9133a2 (2026-11-19)",
+    "release_date": "2026-10-14",
+    "architecture": "Qwen3-ASR fine-tune (audio encoder + Qwen3 LLM decoder; model_type qwen3_asr; Hub base_model Qwen/Qwen3-ASR-0.6B, tag base_model:finetune); the repo also ships a CTC head (358 MB)",
+    "parameters": "0.5B (vendor card badge); 508.6M BF16 (Hub safetensors count)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/Reson8/Rumble-2-Flash",
+    "license_weights": "Apache-2.0",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "45 language tags",
+    "language_detection": "yes",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "unknown",
+    "streaming": "unknown",
+    "batch": true,
+    "long_form": "unknown",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "Hugging Face Transformers",
+        "vLLM"
+      ],
+      "disk_size_mb": 1386,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "gpu-workstation, server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Hub download on first run. Default-on telemetry (WS10 audit; disable for no-egress use): vLLM sends anonymous usage stats by default (VLLM_NO_USAGE_STATS=1 or DO_NOT_TRACK=1 opts out); Python runtimes that load weights by Hub repo id use huggingface_hub: HF libraries send usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1), and hf_hub_download makes an HTTP revalidation request even for cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "OAL v1.18.0 relay RTFx 6,338 with 9-set 6.60"
+    ],
+    "weaknesses": [
+      "Vendor and relay evidence only",
+      "Streaming, timestamps and punctuation are not documented on the card"
+    ],
+    "source_ids": [
+      "S-WS02-075",
+      "S-WS02-032",
+      "S-WS02-057",
+      "S-WS02-094",
+      "S-WS02-096"
+    ],
+    "confidence": "low",
+    "notes": "gated: no. WS10 audit 2026-12-13: release_date = Hugging Face repo creation date (Hub createdAt); no vendor release date was found, so it is Not Independently Verified as the public release date. WS10 audit 2026-12-13: card read (rev 95bd5f9133a2): badges Parameters 0.5B, Languages 45, License Apache 2.0; fine-tune of Qwen/Qwen3-ASR-0.6B; Transformers and vLLM usage documented; language can be omitted 'to detect automatically'; the card states OAL release 18-11-2026 (v1.16.1) average WER 6.60, RTFx 6338. Category changed dedicated-asr -> audio-llm to match its Qwen3-ASR parent (WS02 rule: LLM decoder => audio-llm)."
+  },
+  {
+    "model_id": "picovoice/leopard",
+    "name": "Picovoice Leopard (proprietary on-device SDK)",
+    "developer": "Picovoice",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "v3.0.0 (2025-12-09)",
+    "release_date": null,
+    "architecture": "Not disclosed",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": "Proprietary (Picovoice account / AccessKey terms)",
+    "license_code": "Apache-2.0 (repository label; engine binaries' terms not stated)",
+    "commercial_use": "restricted",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-mobile",
+      "local-desktop",
+      "browser"
+    ],
+    "languages": "8 (en, fr, de, it, ja, ko, pt, es); others for commercial customers",
+    "language_detection": "no",
+    "code_switching": "unknown",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "custom models via Picovoice Console",
+    "timestamps": "word",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "unknown",
+    "native_diarization": "yes",
+    "diarization_notes": "enable_speaker_diarization flag; speaker_tag per word (v2.0.0+). Quality not evaluated.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "Leopard SDK (C, Python, Android, iOS, Web, ...)"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "phone-mid, phone-flagship, laptop-cpu, apple-silicon",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "AccessKey validated with Picovoice licence servers - README: 'would need internet connectivity to validate your AccessKey' (recognition itself offline); usage limits enforced via AccessKey"
+    },
+    "strengths": [
+      "Word timestamps + diarization in an on-device SDK across mobile/desktop/web/RPi"
+    ],
+    "weaknesses": [
+      "Model files (.pv, e.g. lib/common/leopard_params.pv 37.7 MB; de 34.5 MB, ko 61.1 MB) are downloadable from the public repo but run only inside the proprietary engine with an AccessKey validated online; usage limits are enforced per account; no public pricing (picovoice.ai/pricing redirects to /contact)",
+      "No accuracy numbers collected"
+    ],
+    "source_ids": [
+      "S-WS02-066",
+      "S-WS02-111"
+    ],
+    "confidence": "medium",
+    "notes": "Labelled separately: proprietary on-device SDK, excluded from downloadable top 10. Cheetah (streaming sibling) not verified this session. WS10 audit 2026-12-13: weights_available kept false: the model files are downloadable but not usable outside the proprietary engine."
+  },
+  {
+    "model_id": "apple/dictationtranscriber",
+    "name": "Apple DictationTranscriber / on-device SFSpeechRecognizer",
+    "developer": "Apple",
+    "category": "os-engine",
+    "openness": "proprietary",
+    "version": "DictationTranscriber 26.0+; SFSpeechRecognizer on-device iOS 13+/macOS 10.15+",
+    "release_date": null,
+    "architecture": "Not disclosed (system dictation models)",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": "Apple platform terms",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-mobile",
+      "local-desktop"
+    ],
+    "languages": "supportedLocales; excludes network-only SFSpeechRecognizer locales",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "contextualStrings + custom vocabulary (SFSpeechLanguageModel)",
+    "timestamps": "unknown",
+    "streaming": "native",
+    "batch": true,
+    "long_form": "unknown",
+    "native_diarization": "unknown",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "Speech framework"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "phone-mid, phone-flagship, apple-silicon",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Asset download; SFSpeechRecognizer requires network when supportsOnDeviceRecognition is false"
+    },
+    "strengths": [
+      "Older-device compatibility; custom vocabulary; far-field hint"
+    ],
+    "weaknesses": [
+      "No accuracy evidence collected"
+    ],
+    "source_ids": [
+      "S-WS02-069",
+      "S-WS02-068"
+    ],
+    "confidence": "medium",
+    "notes": "OS engine."
+  },
+  {
+    "model_id": "google/mlkit-genai-speech-recognition",
+    "name": "ML Kit GenAI Speech Recognition",
+    "developer": "Google",
+    "category": "os-engine",
+    "openness": "proprietary",
+    "version": "1.0.0-beta1",
+    "release_date": null,
+    "architecture": "Advanced: on-device Gemini model; Basic: traditional on-device model",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": "ML Kit GenAI API Additional Terms of Service (last modified 2025-05-14)",
+    "license_code": null,
+    "commercial_use": "restricted",
+    "lifecycle": "beta",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-mobile"
+    ],
+    "languages": "Advanced 21 locales; Basic 15 locales (many beta)",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": true,
+    "long_form": "Max length not stated",
+    "native_diarization": "unknown",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "ML Kit (Android, minSdk 26)"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "phone-flagship",
+      "offline_inference_verified": "unknown",
+      "internet_dependencies": "Model download when status DOWNLOADABLE; page does not state fully-offline operation. ML Kit Android SDKs send diagnostics and usage analytics to Google over HTTPS (device and app information, device or per-installation identifiers, performance metrics; genai-speech-recognition also sends configured languages); this must be disclosed (Play Data safety; the GenAI terms make the developer responsible for informing users). AICore also needs network access after device setup: the guide's 'Common setup issues' says AICore may not have finished initialization 'including downloading latest configurations from server' (S-WS02-071; re-checked in the WS10 re-review, 2026-12-13)."
+    },
+    "strengths": [
+      "Gemini-Nano-class model with streaming word timing"
+    ],
+    "weaknesses": [
+      "Beta, no SLA",
+      "Advanced mode limited to listed flagship devices; unlocked bootloaders unsupported",
+      "GenAI terms: users must be 18+; not for apps directed to or likely to be accessed by under-18s; Prohibited Use Policy applies; no clinical or medical-advice use; no extraction of model weights; Google may rate-limit production use"
+    ],
+    "source_ids": [
+      "S-WS02-071",
+      "S-WS02-098",
+      "S-WS02-099"
+    ],
+    "confidence": "medium",
+    "notes": "OS engine. Word timing only in streaming mode (not for ONE_SHOT file sources). WS10 audit 2026-12-13: commercial_use changed yes -> restricted: commercial use is allowed but bounded by the GenAI Additional Terms (age limits, prohibited uses, possible rate limits) and the API is Beta with no SLA or deprecation policy. Not legal advice; WS09 to review."
+  },
+  {
+    "model_id": "microsoft/windows-media-speechrecognition",
+    "name": "Windows.Media.SpeechRecognition",
+    "developer": "Microsoft",
+    "category": "os-engine",
+    "openness": "proprietary",
+    "version": "Windows 10.0.10240+",
+    "release_date": null,
+    "architecture": "Not disclosed",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": "Windows terms",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop"
+    ],
+    "languages": "SupportedTopicLanguages / SupportedGrammarLanguages",
+    "language_detection": "no",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "custom grammars (list/SRGS)",
+    "timestamps": "unknown",
+    "streaming": "native",
+    "batch": false,
+    "long_form": "ContinuousRecognitionSession",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "WinRT API"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "laptop-cpu",
+      "offline_inference_verified": "unknown",
+      "internet_dependencies": "Topic (dictation) constraints use 'pre-defined, web-service grammars' -> free-form dictation is not offline; local only for custom grammars"
+    },
+    "strengths": [
+      "Built into Windows"
+    ],
+    "weaknesses": [
+      "Free-form dictation via web service"
+    ],
+    "source_ids": [
+      "S-WS02-073"
+    ],
+    "confidence": "low",
+    "notes": "OS engine. Windows Live Captions not verified."
+  },
+  {
+    "model_id": "w3c/web-speech-api-processlocally",
+    "name": "Web Speech API on-device recognition (processLocally)",
+    "developer": "W3C Web Speech API (browser implementations)",
+    "category": "os-engine",
+    "openness": "proprietary",
+    "version": "SpeechRecognition.processLocally",
+    "release_date": null,
+    "architecture": "Browser-dependent",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": "Browser vendor terms",
+    "license_code": null,
+    "commercial_use": "unknown",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "browser"
+    ],
+    "languages": "Language packs via available()/install() (details not retrieved)",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "unknown",
+    "streaming": "native",
+    "batch": false,
+    "long_form": "unknown",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "Browser"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "laptop-cpu",
+      "offline_inference_verified": "unknown",
+      "internet_dependencies": "processLocally=true forces on-device; default lets the browser use remote servers; language-pack install likely needs network (not verified)"
+    },
+    "strengths": [
+      "Zero-install browser path"
+    ],
+    "weaknesses": [
+      "Desktop browsers only: Chrome/Edge 139+, Opera 123+, Firefox 160+; not supported in Safari, iOS Safari, Android browsers or WebViews (MDN BCD, 2026-12-13)"
+    ],
+    "source_ids": [
+      "S-WS02-072",
+      "S-WS02-101"
+    ],
+    "confidence": "low",
+    "notes": "Browser engine listed with OS engines. WS10 audit 2026-12-13: MDN browser-compat-data: processLocally, available() and install() are standards-track, not experimental, not deprecated; Chrome 139 (2025-08-05), Edge 139 (2025-08-07), Opera 123 (2025-10-28), Firefox 160 (2026-11-10); version_added false for Chrome Android, Firefox Android, Opera Android, Safari, Safari iOS, Samsung Internet, WebView Android and WebView iOS. lifecycle 'GA' = shipped standards-track API on those desktop browsers."
+  },
+  {
+    "model_id": "apple/speechtranscriber",
+    "name": "Apple SpeechAnalyzer + SpeechTranscriber",
+    "developer": "Apple",
+    "category": "os-engine",
+    "openness": "proprietary",
+    "version": "introduced iOS/iPadOS/macOS/tvOS/visionOS 26.0",
+    "release_date": null,
+    "architecture": "Not disclosed",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": "Apple platform terms",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-mobile",
+      "local-desktop"
+    ],
+    "languages": "supportedLocales (device-dependent; list not retrieved)",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "segment",
+    "streaming": "native",
+    "batch": true,
+    "long_form": "File (AssetInputSequenceProvider) and live capture input",
+    "native_diarization": "unknown",
+    "diarization_notes": "No speaker module in pages reviewed.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "Speech framework (Swift)"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "phone-flagship, apple-silicon",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Locale assets (ML models) downloaded from Apple's servers via AssetInventory before first use; system may unsubscribe unused assets"
+    },
+    "strengths": [
+      "No model shipping in app; shared system models"
+    ],
+    "weaknesses": [
+      "Device support varies (isAvailable); fallback DictationTranscriber",
+      "No published accuracy collected"
+    ],
+    "source_ids": [
+      "S-WS02-068",
+      "S-WS02-102"
+    ],
+    "confidence": "medium",
+    "notes": "OS engine - separate table, not in downloadable top 10. WS10 audit 2026-12-13: timestamps changed unknown -> 'segment' as a conservative lower bound: SpeechTranscriber.ResultAttributeOption.audioTimeRange 'Includes time-code attributes in a transcription's attributed string', but Apple does not state the granularity (word vs phrase). transcriptionConfidence 'Includes confidence attributes'. iOS/macOS 26.0+."
+  },
+  {
+    "model_id": "google/android-speechrecognizer",
+    "name": "Android SpeechRecognizer (on-device)",
+    "developer": "Google (Android)",
+    "category": "os-engine",
+    "openness": "proprietary",
+    "version": "android.speech.SpeechRecognizer createOnDeviceSpeechRecognizer",
+    "release_date": null,
+    "architecture": "Not disclosed (device RecognitionService)",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": "Platform terms",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "Pending deprecation of two methods only: createOnDeviceSpeechRecognizer(Context) and isOnDeviceRecognitionAvailable(Context) are marked 'Deprecated in API level 10000', and 10000 is Build.VERSION_CODES.CUR_DEVELOPMENT ('a current development build, which has not yet turned into an official release'). No replacement is named. The class, createSpeechRecognizer, checkRecognitionSupport and triggerModelDownload are not deprecated (reference updated 2026-12-04).",
+    "deployment": [
+      "local-mobile"
+    ],
+    "languages": "Device/service dependent; checkRecognitionSupport",
+    "language_detection": "yes",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "unknown",
+    "streaming": "native",
+    "batch": false,
+    "long_form": "Class docs: not intended for continuous recognition",
+    "native_diarization": "no",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "Android framework"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "phone-mid, phone-flagship",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "triggerModelDownload for language models; default SpeechRecognizer 'likely to stream audio to remote servers'"
+    },
+    "strengths": [
+      "Language detection/switch extras"
+    ],
+    "weaknesses": [
+      "Not for continuous meeting capture (docs)",
+      "On-device factory and check methods carry a pending deprecation (API level 10000, unreleased); no replacement named"
+    ],
+    "source_ids": [
+      "S-WS02-070",
+      "S-WS02-100"
+    ],
+    "confidence": "medium",
+    "notes": "OS engine. EXTRA_ENABLE_LANGUAGE_SWITCH (automatic language switching between chunks) exists; intra-utterance code-switching not documented. WS10 audit 2026-12-13: lifecycle corrected deprecated -> GA (only two methods are flagged, at an unreleased API level). The main reason not to use it for meetings remains the documented 'not intended to be used for continuous recognition'."
+  }
+]

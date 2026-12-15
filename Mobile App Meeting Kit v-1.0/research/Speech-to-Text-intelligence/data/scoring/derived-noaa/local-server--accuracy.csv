@@ -1,0 +1,209 @@
+board,criterion,model_id,score,tier,source,s,weight,value,best,evidence,condition_or_note
+local-server,accuracy,coherelabs/cohere-transcribe-03-2026,8.277,C,assemblyai-batch-ami-ihm-wer,9.1111,0.48,9.0,8.2,B-WS03-4146,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-server,accuracy,coherelabs/cohere-transcribe-03-2026,8.277,C,assemblyai-batch-earnings21-wer,6.3725,0.48,10.2,6.5,B-WS03-4149,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-server,accuracy,coherelabs/cohere-transcribe-03-2026,8.277,C,assemblyai-batch-earnings22-wer,5.2041,0.48,9.8,5.1,B-WS03-4150,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-server,accuracy,coherelabs/cohere-transcribe-03-2026,8.277,C,assemblyai-batch-webinars-clean-wer,10.0,0.48,5.9,5.9,B-WS03-3839,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-server,accuracy,coherelabs/cohere-transcribe-03-2026,8.277,C,assemblyai-batch-primock57-wer,3.7981,0.24,20.8,7.9,B-WS03-4152,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-server,accuracy,coherelabs/cohere-transcribe-03-2026,8.277,C,assemblyai-batch-respiratory-consult-wer,6.7308,0.24,10.4,7.0,B-WS03-4159,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-server,accuracy,coherelabs/cohere-transcribe-03-2026,8.277,C,assemblyai-batch-numbers-conversation-wer,8.5417,0.24,4.8,4.1,B-WS03-4158,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-server,accuracy,coherelabs/cohere-transcribe-03-2026,8.277,C,assemblyai-batch-commonvoice-clean-wer,6.2903,0.36,6.2,3.9,B-WS03-3830,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-server,accuracy,coherelabs/cohere-transcribe-03-2026,8.277,C,assemblyai-batch-general-audio-clean-wer,9.3258,0.36,8.9,8.3,B-WS03-3835,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-server,accuracy,coherelabs/cohere-transcribe-03-2026,8.277,C,assemblyai-batch-librispeech-clean-wer,10.0,0.18,1.3,1.3,B-WS03-3831,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-server,accuracy,coherelabs/cohere-transcribe-03-2026,8.277,C,assemblyai-batch-librispeech-other-wer,10.0,0.18,2.4,2.4,B-WS03-3832,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-server,accuracy,coherelabs/cohere-transcribe-03-2026,8.277,C,assemblyai-batch-broadcast-news-clean-wer,10.0,0.18,4.3,4.3,B-WS03-3834,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-server,accuracy,coherelabs/cohere-transcribe-03-2026,8.277,C,assemblyai-batch-meanwhile-wer,7.4359,0.18,3.9,2.9,B-WS03-3833,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-server,accuracy,coherelabs/cohere-transcribe-03-2026,8.277,C,assemblyai-batch-entity-names,7.6351,0.18,14.8,11.3,B-WS03-4384,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-server,accuracy,coherelabs/cohere-transcribe-03-2026,8.277,C,assemblyai-batch-entity-organizations,6.7742,0.18,18.6,12.6,B-WS03-4385,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-server,accuracy,coherelabs/cohere-transcribe-03-2026,8.277,C,assemblyai-batch-entity-locations,9.0278,0.18,7.2,6.5,B-WS03-4386,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-server,accuracy,coherelabs/cohere-transcribe-03-2026,8.277,C,assemblyai-batch-entity-medical-terms,5.4037,0.18,16.1,8.7,B-WS03-4388,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-server,accuracy,coherelabs/cohere-transcribe-03-2026,8.277,C,oal-ce-ami-esb-wer,10.0,0.68,8.13,8.13,B-WS03-2056,"short-form (<=30 s segments), batch"
+local-server,accuracy,coherelabs/cohere-transcribe-03-2026,8.277,C,oal-ce-earnings22-esb-wer,9.3554,0.68,10.86,10.16,B-WS03-2057,"short-form (<=30 s segments), batch"
+local-server,accuracy,coherelabs/cohere-transcribe-03-2026,8.277,C,oal-ce-gigaspeech-wer,9.3576,0.255,9.34,8.74,B-WS03-2058,"short-form (<=30 s segments), batch"
+local-server,accuracy,coherelabs/cohere-transcribe-03-2026,8.277,C,oal-ce-librispeech-clean-wer,10.0,0.255,1.25,1.25,B-WS03-2059,"short-form (<=30 s segments), batch"
+local-server,accuracy,coherelabs/cohere-transcribe-03-2026,8.277,C,oal-ce-librispeech-other-wer,10.0,0.255,2.37,2.37,B-WS03-2060,"short-form (<=30 s segments), batch"
+local-server,accuracy,coherelabs/cohere-transcribe-03-2026,8.277,C,oal-ce-spgispeech-wer,6.3312,0.255,3.08,1.95,B-WS03-2063,"short-form (<=30 s segments), batch"
+local-server,accuracy,coherelabs/cohere-transcribe-03-2026,8.277,C,oal-ce-tedlium3-wer,9.1566,0.255,2.49,2.28,B-WS03-2064,"short-form (<=30 s segments), batch"
+local-server,accuracy,coherelabs/cohere-transcribe-03-2026,8.277,C,oal-ce-voxpopuli-wer,9.2675,0.255,5.87,5.44,B-WS03-2065,"short-form (<=30 s segments), batch"
+local-server,accuracy,coherelabs/cohere-transcribe-03-2026,8.277,C,oal-arxiv-v4-longform-avg-wer,7.5231,0.8,9.73,7.32,B-WS03-1837,"paper Table 5 entry 'Cohere Labs Transcribe'; full recordings, model-specific chunking"
+local-server,accuracy,coherelabs/cohere-transcribe-03-2026,8.277,C,oal-v1180-relay-ami-cleaned-wer,8.7037,0.48,7.02,6.11,B-WS02-091,short-form
+local-server,accuracy,coherelabs/cohere-transcribe-03-2026,8.277,C,oal-v1180-relay-private-conversational-wer,8.7556,0.48,13.42,11.75,B-WS02-092,short-form
+local-server,accuracy,distil-whisper/distil-large-v3.5,6.7121,B,oal-ce-ami-esb-wer,5.5571,0.68,14.63,8.13,B-WS03-2179,"short-form (<=30 s segments), batch"
+local-server,accuracy,distil-whisper/distil-large-v3.5,6.7121,B,oal-ce-earnings22-esb-wer,8.9991,0.68,11.29,10.16,B-WS03-2180,"short-form (<=30 s segments), batch"
+local-server,accuracy,distil-whisper/distil-large-v3.5,6.7121,B,oal-ce-gigaspeech-wer,8.8821,0.255,9.84,8.74,B-WS03-2181,"short-form (<=30 s segments), batch"
+local-server,accuracy,distil-whisper/distil-large-v3.5,6.7121,B,oal-ce-librispeech-clean-wer,5.2743,0.255,2.37,1.25,B-WS03-2182,"short-form (<=30 s segments), batch"
+local-server,accuracy,distil-whisper/distil-large-v3.5,6.7121,B,oal-ce-librispeech-other-wer,4.7024,0.255,5.04,2.37,B-WS03-2183,"short-form (<=30 s segments), batch"
+local-server,accuracy,distil-whisper/distil-large-v3.5,6.7121,B,oal-ce-spgispeech-wer,6.7944,0.255,2.87,1.95,B-WS03-2186,"short-form (<=30 s segments), batch"
+local-server,accuracy,distil-whisper/distil-large-v3.5,6.7121,B,oal-ce-tedlium3-wer,6.2637,0.255,3.64,2.28,B-WS03-2187,"short-form (<=30 s segments), batch"
+local-server,accuracy,distil-whisper/distil-large-v3.5,6.7121,B,oal-ce-voxpopuli-wer,6.7662,0.255,8.04,5.44,B-WS03-2188,"short-form (<=30 s segments), batch"
+local-server,accuracy,distil-whisper/distil-large-v3.5,6.7121,B,oal-arxiv-v4-longform-avg-wer,6.2564,0.8,11.7,7.32,B-WS03-1847,"paper Table 5 entry 'Distil-Whisper Large v3.5'; full recordings, model-specific chunking"
+local-server,accuracy,espnet/owsm_ctc_v3.1_1b,6.0697,B,oal-ce-ami-esb-wer,5.2082,0.68,15.61,8.13,B-WS03-2189,"short-form (<=30 s segments), batch"
+local-server,accuracy,espnet/owsm_ctc_v3.1_1b,6.0697,B,oal-ce-earnings22-esb-wer,7.3945,0.68,13.74,10.16,B-WS03-2190,"short-form (<=30 s segments), batch"
+local-server,accuracy,espnet/owsm_ctc_v3.1_1b,6.0697,B,oal-ce-gigaspeech-wer,7.3569,0.255,11.88,8.74,B-WS03-2191,"short-form (<=30 s segments), batch"
+local-server,accuracy,espnet/owsm_ctc_v3.1_1b,6.0697,B,oal-ce-librispeech-clean-wer,5.3191,0.255,2.35,1.25,B-WS03-2192,"short-form (<=30 s segments), batch"
+local-server,accuracy,espnet/owsm_ctc_v3.1_1b,6.0697,B,oal-ce-librispeech-other-wer,4.6019,0.255,5.15,2.37,B-WS03-2193,"short-form (<=30 s segments), batch"
+local-server,accuracy,espnet/owsm_ctc_v3.1_1b,6.0697,B,oal-ce-spgispeech-wer,6.7944,0.255,2.87,1.95,B-WS03-2196,"short-form (<=30 s segments), batch"
+local-server,accuracy,espnet/owsm_ctc_v3.1_1b,6.0697,B,oal-ce-tedlium3-wer,4.6341,0.255,4.92,2.28,B-WS03-2197,"short-form (<=30 s segments), batch"
+local-server,accuracy,espnet/owsm_ctc_v3.1_1b,6.0697,B,oal-ce-voxpopuli-wer,6.4762,0.255,8.4,5.44,B-WS03-2198,"short-form (<=30 s segments), batch"
+local-server,accuracy,espnet/owsm_ctc_v4_1b,6.5578,B,oal-ce-ami-esb-wer,6.2061,0.68,13.1,8.13,B-WS03-2199,"short-form (<=30 s segments), batch"
+local-server,accuracy,espnet/owsm_ctc_v4_1b,6.5578,B,oal-ce-earnings22-esb-wer,7.4378,0.68,13.66,10.16,B-WS03-2200,"short-form (<=30 s segments), batch"
+local-server,accuracy,espnet/owsm_ctc_v4_1b,6.5578,B,oal-ce-gigaspeech-wer,8.0702,0.255,10.83,8.74,B-WS03-2201,"short-form (<=30 s segments), batch"
+local-server,accuracy,espnet/owsm_ctc_v4_1b,6.5578,B,oal-ce-librispeech-clean-wer,4.8263,0.255,2.59,1.25,B-WS03-2202,"short-form (<=30 s segments), batch"
+local-server,accuracy,espnet/owsm_ctc_v4_1b,6.5578,B,oal-ce-librispeech-other-wer,4.8466,0.255,4.89,2.37,B-WS03-2203,"short-form (<=30 s segments), batch"
+local-server,accuracy,espnet/owsm_ctc_v4_1b,6.5578,B,oal-ce-spgispeech-wer,7.6471,0.255,2.55,1.95,B-WS03-2206,"short-form (<=30 s segments), batch"
+local-server,accuracy,espnet/owsm_ctc_v4_1b,6.5578,B,oal-ce-tedlium3-wer,5.1467,0.255,4.43,2.28,B-WS03-2207,"short-form (<=30 s segments), batch"
+local-server,accuracy,espnet/owsm_ctc_v4_1b,6.5578,B,oal-ce-voxpopuli-wer,7.4014,0.255,7.35,5.44,B-WS03-2208,"short-form (<=30 s segments), batch"
+local-server,accuracy,fermionresearch/phonon-2,8.1001,C,local-fluidaudio-m5pro-ls-clean-wer,8.6235,0.18,2.47,2.13,B-WS08-064,runtime=FluidAudio Core ML (ANE)
+local-server,accuracy,fermionresearch/phonon-2,8.1001,C,local-fluidaudio-m5pro-ls-other-wer,8.2468,0.18,4.62,3.81,B-WS08-065,runtime=FluidAudio Core ML (ANE)
+local-server,accuracy,fermionresearch/phonon-2,8.1001,C,local-fluidaudio-m5pro-earnings22-1h-wer,7.8488,0.48,17.2,13.5,B-WS08-069,runtime=FluidAudio Core ML (ANE); long-form
+local-server,accuracy,hf-audio/omniasr-llm-7b-v2,6.7199,A,oal-arxiv-v4-shortform-avg-wer,6.7199,0.3,8.14,5.47,B-WS03-1741,paper Table 3 entry 'Meta Omnilingual ASR LLM 7B v2'
+local-server,accuracy,ibm-granite/granite-4.0-1b-speech,9.9094,A,oal-arxiv-v4-shortform-avg-wer,9.9094,0.3,5.52,5.47,B-WS03-1704,paper Table 3 entry 'IBM Granite Speech 4.0 1B'
+local-server,accuracy,ibm-granite/granite-speech-3.3-2b,9.1167,A,oal-arxiv-v4-shortform-avg-wer,9.1167,0.3,6.0,5.47,B-WS03-1713,paper Table 3 entry 'IBM Granite Speech 3.3 2B'
+local-server,accuracy,ibm-granite/granite-speech-3.3-8b,9.4965,A,oal-arxiv-v4-shortform-avg-wer,9.4965,0.3,5.76,5.47,B-WS03-1708,paper Table 3 entry 'IBM Granite Speech 3.3 8B'
+local-server,accuracy,ibm-granite/granite-speech-5.0-470m-turboctc,7.9617,C,oal-v1180-relay-ami-cleaned-wer,7.9248,0.48,7.71,6.11,B-WS02-127,short-form
+local-server,accuracy,ibm-granite/granite-speech-5.0-470m-turboctc,7.9617,C,oal-v1180-relay-private-conversational-wer,7.9986,0.48,14.69,11.75,B-WS02-128,short-form
+local-server,accuracy,ishiki-labs/ishiki-asr-1.0,10.0,C,oal-v1180-relay-ami-cleaned-wer,10.0,0.48,6.11,6.11,B-WS02-079,short-form
+local-server,accuracy,ishiki-labs/ishiki-asr-1.0,10.0,C,oal-v1180-relay-private-conversational-wer,10.0,0.48,11.75,11.75,B-WS02-080,short-form
+local-server,accuracy,microsoft/phi-4-multimodal-instruct,8.1457,B,oal-ce-ami-esb-wer,7.3309,0.68,11.09,8.13,B-WS03-2348,"short-form (<=30 s segments), batch"
+local-server,accuracy,microsoft/phi-4-multimodal-instruct,8.1457,B,oal-ce-earnings22-esb-wer,10.0,0.68,10.16,10.16,B-WS03-2349,"short-form (<=30 s segments), batch"
+local-server,accuracy,microsoft/phi-4-multimodal-instruct,8.1457,B,oal-ce-gigaspeech-wer,9.3676,0.255,9.33,8.74,B-WS03-2350,"short-form (<=30 s segments), batch"
+local-server,accuracy,microsoft/phi-4-multimodal-instruct,8.1457,B,oal-ce-librispeech-clean-wer,7.3964,0.255,1.69,1.25,B-WS03-2351,"short-form (<=30 s segments), batch"
+local-server,accuracy,microsoft/phi-4-multimodal-instruct,8.1457,B,oal-ce-librispeech-other-wer,6.2042,0.255,3.82,2.37,B-WS03-2352,"short-form (<=30 s segments), batch"
+local-server,accuracy,microsoft/phi-4-multimodal-instruct,8.1457,B,oal-ce-spgispeech-wer,6.3725,0.255,3.06,1.95,B-WS03-2355,"short-form (<=30 s segments), batch"
+local-server,accuracy,microsoft/phi-4-multimodal-instruct,8.1457,B,oal-ce-tedlium3-wer,7.7551,0.255,2.94,2.28,B-WS03-2356,"short-form (<=30 s segments), batch"
+local-server,accuracy,microsoft/phi-4-multimodal-instruct,8.1457,B,oal-ce-voxpopuli-wer,9.0066,0.255,6.04,5.44,B-WS03-2357,"short-form (<=30 s segments), batch"
+local-server,accuracy,mistralai/voxtral-small-24b-2507,6.6194,C,oal-arxiv-v4-shortform-avg-wer,8.2628,0.3,6.62,5.47,B-WS03-1725,paper Table 3 entry 'Mistral AI Voxtral Small 24B'
+local-server,accuracy,mistralai/voxtral-small-24b-2507,6.6194,C,oal-v1180-relay-ami-cleaned-wer,4.6113,0.48,13.25,6.11,B-WS02-095,short-form
+local-server,accuracy,mistralai/voxtral-small-24b-2507,6.6194,C,oal-v1180-relay-private-conversational-wer,7.6003,0.48,15.46,11.75,B-WS02-096,short-form
+local-server,accuracy,moondream/parakeet-ultra,9.0064,C,local-fluidaudio-m5pro-ls-clean-wer,10.0,0.18,2.13,2.13,B-WS08-057,runtime=FluidAudio Core ML (ANE)
+local-server,accuracy,moondream/parakeet-ultra,9.0064,C,local-fluidaudio-m5pro-ls-other-wer,10.0,0.18,3.81,3.81,B-WS08-058,runtime=FluidAudio Core ML (ANE)
+local-server,accuracy,moondream/parakeet-ultra,9.0064,C,local-fluidaudio-m5pro-earnings22-1h-wer,10.0,0.48,13.5,13.5,B-WS08-062,runtime=FluidAudio Core ML (ANE); long-form
+local-server,accuracy,moondream/parakeet-ultra,9.0064,C,oal-v1180-relay-ami-cleaned-wer,7.2565,0.48,8.42,6.11,B-WS02-111,short-form
+local-server,accuracy,moondream/parakeet-ultra,9.0064,C,oal-v1180-relay-private-conversational-wer,9.0177,0.48,13.03,11.75,B-WS02-112,short-form
+local-server,accuracy,moonshine-ai/moonshine-base,8.4836,B,local-feng-oal7-w8a8-wer,8.4836,0.1785,10.09,8.56,B-WS08-308,"simulated integer PTQ; w8-a8 RTN; per-group weights, per-tensor activations"
+local-server,accuracy,moonshine-ai/moonshine-tiny,6.5594,B,local-feng-oal7-w8a8-wer,6.5594,0.1785,13.05,8.56,B-WS08-303,"simulated integer PTQ; w8-a8 RTN; per-group weights, per-tensor activations"
+local-server,accuracy,musci-research/musci-asr-qwen-1019-hf,9.4471,C,oal-v1180-relay-ami-cleaned-wer,9.3568,0.48,6.53,6.11,B-WS02-172,short-form
+local-server,accuracy,musci-research/musci-asr-qwen-1019-hf,9.4471,C,oal-v1180-relay-private-conversational-wer,9.5373,0.48,12.32,11.75,B-WS02-173,short-form
+local-server,accuracy,nvidia/canary-1b-flash,7.9677,B,oal-ce-ami-esb-wer,6.2014,0.68,13.11,8.13,B-WS03-2466,"short-form (<=30 s segments), batch"
+local-server,accuracy,nvidia/canary-1b-flash,7.9677,B,oal-ce-earnings22-esb-wer,7.9561,0.68,12.77,10.16,B-WS03-2467,"short-form (<=30 s segments), batch"
+local-server,accuracy,nvidia/canary-1b-flash,7.9677,B,oal-ce-gigaspeech-wer,8.8731,0.255,9.85,8.74,B-WS03-2468,"short-form (<=30 s segments), batch"
+local-server,accuracy,nvidia/canary-1b-flash,7.9677,B,oal-ce-librispeech-clean-wer,8.4459,0.255,1.48,1.25,B-WS03-2469,"short-form (<=30 s segments), batch"
+local-server,accuracy,nvidia/canary-1b-flash,7.9677,B,oal-ce-librispeech-other-wer,8.2578,0.255,2.87,2.37,B-WS03-2470,"short-form (<=30 s segments), batch"
+local-server,accuracy,nvidia/canary-1b-flash,7.9677,B,oal-ce-spgispeech-wer,10.0,0.255,1.95,1.95,B-WS03-2473,"short-form (<=30 s segments), batch"
+local-server,accuracy,nvidia/canary-1b-flash,7.9677,B,oal-ce-tedlium3-wer,7.3077,0.255,3.12,2.28,B-WS03-2474,"short-form (<=30 s segments), batch"
+local-server,accuracy,nvidia/canary-1b-flash,7.9677,B,oal-ce-voxpopuli-wer,9.6625,0.255,5.63,5.44,B-WS03-2475,"short-form (<=30 s segments), batch"
+local-server,accuracy,nvidia/canary-1b-v2,7.0201,B,oal-ce-ami-esb-wer,5.0781,0.68,16.01,8.13,B-WS03-2476,"short-form (<=30 s segments), batch"
+local-server,accuracy,nvidia/canary-1b-v2,7.0201,B,oal-ce-earnings22-esb-wer,8.6175,0.68,11.79,10.16,B-WS03-2477,"short-form (<=30 s segments), batch"
+local-server,accuracy,nvidia/canary-1b-v2,7.0201,B,oal-ce-gigaspeech-wer,8.0776,0.255,10.82,8.74,B-WS03-2478,"short-form (<=30 s segments), batch"
+local-server,accuracy,nvidia/canary-1b-v2,7.0201,B,oal-ce-librispeech-clean-wer,5.7339,0.255,2.18,1.25,B-WS03-2479,"short-form (<=30 s segments), batch"
+local-server,accuracy,nvidia/canary-1b-v2,7.0201,B,oal-ce-librispeech-other-wer,6.6573,0.255,3.56,2.37,B-WS03-2480,"short-form (<=30 s segments), batch"
+local-server,accuracy,nvidia/canary-1b-v2,7.0201,B,oal-ce-spgispeech-wer,8.5526,0.255,2.28,1.95,B-WS03-2483,"short-form (<=30 s segments), batch"
+local-server,accuracy,nvidia/canary-1b-v2,7.0201,B,oal-ce-tedlium3-wer,5.3147,0.255,4.29,2.28,B-WS03-2484,"short-form (<=30 s segments), batch"
+local-server,accuracy,nvidia/canary-1b-v2,7.0201,B,oal-ce-voxpopuli-wer,8.704,0.255,6.25,5.44,B-WS03-2485,"short-form (<=30 s segments), batch"
+local-server,accuracy,nvidia/canary-qwen-2.5b,7.403,A,oal-arxiv-v4-shortform-avg-wer,9.7158,0.3,5.63,5.47,B-WS03-1706,paper Table 3 entry 'NVIDIA Canary Qwen 2.5B'
+local-server,accuracy,nvidia/canary-qwen-2.5b,7.403,A,oal-arxiv-v4-longform-avg-wer,6.5357,0.8,11.2,7.32,B-WS03-1843,"paper Table 5 entry 'NVIDIA Canary Qwen 2.5B'; full recordings, model-specific chunking"
+local-server,accuracy,nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b,8.4425,C,oal-v1180-relay-ami-cleaned-wer,7.8535,0.48,7.78,6.11,B-WS02-083,short-form
+local-server,accuracy,nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b,8.4425,C,oal-v1180-relay-private-conversational-wer,9.0315,0.48,13.01,11.75,B-WS02-084,short-form
+local-server,accuracy,nvidia/parakeet-ctc-0.6b,5.3431,A,oal-arxiv-v4-longform-avg-wer,5.3431,0.8,13.7,7.32,B-WS03-1852,"paper Table 5 entry 'NVIDIA Parakeet CTC 0.6B'; full recordings, model-specific chunking"
+local-server,accuracy,nvidia/parakeet-ctc-1.1b,6.1428,A,oal-arxiv-v4-shortform-avg-wer,7.3919,0.3,7.4,5.47,B-WS03-1735,paper Table 3 entry 'NVIDIA Parakeet CTC 1.1B'
+local-server,accuracy,nvidia/parakeet-ctc-1.1b,6.1428,A,oal-arxiv-v4-longform-avg-wer,5.6744,0.8,12.9,7.32,B-WS03-1849,"paper Table 5 entry 'NVIDIA Parakeet CTC 1.1B'; full recordings, model-specific chunking"
+local-server,accuracy,nvidia/parakeet-tdt-0.6b-v2,8.1529,B,oal-ce-ami-esb-wer,7.2849,0.68,11.16,8.13,B-WS03-2516,"short-form (<=30 s segments), batch"
+local-server,accuracy,nvidia/parakeet-tdt-0.6b-v2,8.1529,B,oal-ce-earnings22-esb-wer,9.1121,0.68,11.15,10.16,B-WS03-2517,"short-form (<=30 s segments), batch"
+local-server,accuracy,nvidia/parakeet-tdt-0.6b-v2,8.1529,B,oal-ce-gigaspeech-wer,8.9733,0.255,9.74,8.74,B-WS03-2518,"short-form (<=30 s segments), batch"
+local-server,accuracy,nvidia/parakeet-tdt-0.6b-v2,8.1529,B,oal-ce-librispeech-clean-wer,7.3964,0.255,1.69,1.25,B-WS03-2519,"short-form (<=30 s segments), batch"
+local-server,accuracy,nvidia/parakeet-tdt-0.6b-v2,8.1529,B,oal-ce-librispeech-other-wer,7.4295,0.255,3.19,2.37,B-WS03-2520,"short-form (<=30 s segments), batch"
+local-server,accuracy,nvidia/parakeet-tdt-0.6b-v2,8.1529,B,oal-ce-spgispeech-wer,8.9862,0.255,2.17,1.95,B-WS03-2523,"short-form (<=30 s segments), batch"
+local-server,accuracy,nvidia/parakeet-tdt-0.6b-v2,8.1529,B,oal-ce-tedlium3-wer,6.7456,0.255,3.38,2.28,B-WS03-2524,"short-form (<=30 s segments), batch"
+local-server,accuracy,nvidia/parakeet-tdt-0.6b-v2,8.1529,B,oal-ce-voxpopuli-wer,9.1429,0.255,5.95,5.44,B-WS03-2525,"short-form (<=30 s segments), batch"
+local-server,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,assemblyai-batch-ami-ihm-wer,7.7358,0.48,10.6,8.2,B-WS03-4074,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-server,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,assemblyai-batch-earnings21-wer,6.6327,0.48,9.8,6.5,B-WS03-4077,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-server,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,assemblyai-batch-earnings22-wer,4.2857,0.48,11.9,5.1,B-WS03-4078,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-server,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,assemblyai-batch-webinars-clean-wer,5.0862,0.48,11.6,5.9,B-WS03-3938,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-server,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,assemblyai-batch-primock57-wer,6.124,0.24,12.9,7.9,B-WS03-4080,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-server,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,assemblyai-batch-respiratory-consult-wer,7.0,0.24,10.0,7.0,B-WS03-4087,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-server,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,assemblyai-batch-numbers-conversation-wer,6.4062,0.24,6.4,4.1,B-WS03-4086,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-server,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,assemblyai-batch-commonvoice-clean-wer,5.3425,0.36,7.3,3.9,B-WS03-3929,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-server,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,assemblyai-batch-general-audio-clean-wer,6.8033,0.36,12.2,8.3,B-WS03-3934,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-server,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,assemblyai-batch-librispeech-clean-wer,6.8421,0.18,1.9,1.3,B-WS03-3930,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-server,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,assemblyai-batch-librispeech-other-wer,6.6667,0.18,3.6,2.4,B-WS03-3931,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-server,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,assemblyai-batch-broadcast-news-clean-wer,4.433,0.18,9.7,4.3,B-WS03-3933,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-server,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,assemblyai-batch-meanwhile-wer,5.9184,0.18,4.9,2.9,B-WS03-3932,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-server,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,assemblyai-batch-entity-names,6.5318,0.18,17.3,11.3,B-WS03-4468,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-server,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,assemblyai-batch-entity-organizations,5.2282,0.18,24.1,12.6,B-WS03-4469,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-server,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,assemblyai-batch-entity-locations,6.7708,0.18,9.6,6.5,B-WS03-4470,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-server,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,assemblyai-batch-entity-medical-terms,4.0278,0.18,21.6,8.7,B-WS03-4472,"vendor-run batch API, default settings, language auto-detect unless noted"
+local-server,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,local-fluidaudio-m5pro-ls-clean-wer,9.3833,0.18,2.27,2.13,B-WS08-050,runtime=FluidAudio Core ML (ANE)
+local-server,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,local-fluidaudio-m5pro-ls-other-wer,9.2476,0.18,4.12,3.81,B-WS08-051,runtime=FluidAudio Core ML (ANE)
+local-server,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,local-fluidaudio-m5pro-earnings22-1h-wer,8.1818,0.48,16.5,13.5,B-WS08-055,runtime=FluidAudio Core ML (ANE); long-form
+local-server,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,oal-arxiv-v4-shortform-avg-wer,8.6551,0.3,6.32,5.47,B-WS03-1720,paper Table 3 entry 'NVIDIA Parakeet TDT 0.6B v3'
+local-server,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,oal-arxiv-v4-longform-avg-wer,6.8411,0.8,10.7,7.32,B-WS03-1839,"paper Table 5 entry 'NVIDIA Parakeet TDT 0.6B v3'; full recordings, model-specific chunking"
+local-server,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,oal-v1180-relay-ami-cleaned-wer,6.7814,0.48,9.01,6.11,B-WS02-119,short-form
+local-server,accuracy,nvidia/parakeet-tdt-0.6b-v3,6.7045,C,oal-v1180-relay-private-conversational-wer,8.7687,0.48,13.4,11.75,B-WS02-120,short-form
+local-server,accuracy,nvidia/stt_en_fastconformer_ctc_large,5.5414,B,oal-ce-ami-esb-wer,4.3686,0.68,18.61,8.13,B-WS03-2566,"short-form (<=30 s segments), batch"
+local-server,accuracy,nvidia/stt_en_fastconformer_ctc_large,5.5414,B,oal-ce-earnings22-esb-wer,5.4014,0.68,18.81,10.16,B-WS03-2567,"short-form (<=30 s segments), batch"
+local-server,accuracy,nvidia/stt_en_fastconformer_ctc_large,5.5414,B,oal-ce-gigaspeech-wer,7.1816,0.255,12.17,8.74,B-WS03-2568,"short-form (<=30 s segments), batch"
+local-server,accuracy,nvidia/stt_en_fastconformer_ctc_large,5.5414,B,oal-ce-librispeech-clean-wer,6.4767,0.255,1.93,1.25,B-WS03-2569,"short-form (<=30 s segments), batch"
+local-server,accuracy,nvidia/stt_en_fastconformer_ctc_large,5.5414,B,oal-ce-librispeech-other-wer,5.8663,0.255,4.04,2.37,B-WS03-2570,"short-form (<=30 s segments), batch"
+local-server,accuracy,nvidia/stt_en_fastconformer_ctc_large,5.5414,B,oal-ce-spgispeech-wer,3.8538,0.255,5.06,1.95,B-WS03-2573,"short-form (<=30 s segments), batch"
+local-server,accuracy,nvidia/stt_en_fastconformer_ctc_large,5.5414,B,oal-ce-tedlium3-wer,4.7899,0.255,4.76,2.28,B-WS03-2574,"short-form (<=30 s segments), batch"
+local-server,accuracy,nvidia/stt_en_fastconformer_ctc_large,5.5414,B,oal-ce-voxpopuli-wer,8.5804,0.255,6.34,5.44,B-WS03-2575,"short-form (<=30 s segments), batch"
+local-server,accuracy,nyralabs/crisperwhisper,8.2009,A,oal-arxiv-v4-shortform-avg-wer,8.2009,0.3,6.67,5.47,B-WS02-012,batch
+local-server,accuracy,openai/whisper-base,6.6653,C,local-picovoice-batch-ls-clean-wer,7.6744,0.18,4.3,3.3,B-WS03-1889,batch engine 'Whisper Base'
+local-server,accuracy,openai/whisper-base,6.6653,C,local-picovoice-batch-ls-other-wer,5.1923,0.18,10.4,5.4,B-WS03-1890,batch engine 'Whisper Base'
+local-server,accuracy,openai/whisper-base,6.6653,C,local-picovoice-batch-tedlium-wer,8.5185,0.18,5.4,4.6,B-WS03-1891,batch engine 'Whisper Base'
+local-server,accuracy,openai/whisper-base,6.6653,C,local-picovoice-batch-cv-en-wer,5.0279,0.36,17.9,9.0,B-WS03-1892,batch engine 'Whisper Base'
+local-server,accuracy,openai/whisper-base,6.6653,C,local-feng-oal7-w8a8-wer,8.1446,0.1785,10.51,8.56,B-WS08-293,"simulated integer PTQ; w8-a8 RTN; per-group weights, per-tensor activations"
+local-server,accuracy,openai/whisper-base,6.6653,C,local-suhler-ls-clean-quanto-int8-wer,6.6863,0.1275,5.1,3.41,B-WS08-234,runtime=Transformers + Quanto dynamic int8
+local-server,accuracy,openai/whisper-base,6.6653,C,local-suhler-ls-other-quanto-int8-wer,7.2351,0.1275,14.72,10.65,B-WS08-235,runtime=Transformers + Quanto dynamic int8
+local-server,accuracy,openai/whisper-large-v2,6.2121,C,local-openai-fleurs-en-wer,6.2121,0.36,3.96,2.46,B-WS01A-063,batch
+local-server,accuracy,openai/whisper-large-v3,7.0955,C,local-picovoice-batch-ls-clean-wer,8.9189,0.18,3.7,3.3,B-WS03-1874,batch engine 'Whisper Large V3'
+local-server,accuracy,openai/whisper-large-v3,7.0955,C,local-picovoice-batch-ls-other-wer,10.0,0.18,5.4,5.4,B-WS03-1875,batch engine 'Whisper Large V3'
+local-server,accuracy,openai/whisper-large-v3,7.0955,C,local-picovoice-batch-tedlium-wer,10.0,0.18,4.6,4.6,B-WS03-1876,batch engine 'Whisper Large V3'
+local-server,accuracy,openai/whisper-large-v3,7.0955,C,local-picovoice-batch-cv-en-wer,10.0,0.36,9.0,9.0,B-WS03-1877,batch engine 'Whisper Large V3'
+local-server,accuracy,openai/whisper-large-v3,7.0955,C,oal-ce-ami-esb-wer,5.0972,0.68,15.95,8.13,B-WS03-2616,"short-form (<=30 s segments), batch"
+local-server,accuracy,openai/whisper-large-v3,7.0955,C,oal-ce-earnings22-esb-wer,8.9991,0.68,11.29,10.16,B-WS03-2617,"short-form (<=30 s segments), batch"
+local-server,accuracy,openai/whisper-large-v3,7.0955,C,oal-ce-gigaspeech-wer,8.7226,0.255,10.02,8.74,B-WS03-2618,"short-form (<=30 s segments), batch"
+local-server,accuracy,openai/whisper-large-v3,7.0955,C,oal-ce-librispeech-clean-wer,6.2189,0.255,2.01,1.25,B-WS03-2619,"short-form (<=30 s segments), batch"
+local-server,accuracy,openai/whisper-large-v3,7.0955,C,oal-ce-librispeech-other-wer,6.0614,0.255,3.91,2.37,B-WS03-2620,"short-form (<=30 s segments), batch"
+local-server,accuracy,openai/whisper-large-v3,7.0955,C,oal-ce-spgispeech-wer,6.6327,0.255,2.94,1.95,B-WS03-2623,"short-form (<=30 s segments), batch"
+local-server,accuracy,openai/whisper-large-v3,7.0955,C,oal-ce-tedlium3-wer,5.9067,0.255,3.86,2.28,B-WS03-2624,"short-form (<=30 s segments), batch"
+local-server,accuracy,openai/whisper-large-v3,7.0955,C,oal-ce-voxpopuli-wer,5.7023,0.255,9.54,5.44,B-WS03-2625,"short-form (<=30 s segments), batch"
+local-server,accuracy,openai/whisper-large-v3,7.0955,C,oal-arxiv-v4-longform-avg-wer,6.5357,0.8,11.2,7.32,B-WS03-1845,"paper Table 5 entry 'OpenAI Whisper Large v3'; full recordings, model-specific chunking"
+local-server,accuracy,openai/whisper-large-v3,7.0955,C,oal-v1180-relay-ami-cleaned-wer,4.4828,0.48,13.63,6.11,B-WS02-099,short-form
+local-server,accuracy,openai/whisper-large-v3,7.0955,C,oal-v1180-relay-private-conversational-wer,7.5032,0.48,15.66,11.75,B-WS02-100,short-form
+local-server,accuracy,openai/whisper-large-v3-turbo,6.7449,A,oal-arxiv-v4-shortform-avg-wer,6.986,0.3,7.83,5.47,B-WS03-1739,paper Table 3 entry 'OpenAI Whisper Large v3 Turbo'
+local-server,accuracy,openai/whisper-large-v3-turbo,6.7449,A,oal-arxiv-v4-longform-avg-wer,6.6545,0.8,11.0,7.32,B-WS03-1841,"paper Table 5 entry 'OpenAI Whisper Large v3 Turbo'; full recordings, model-specific chunking"
+local-server,accuracy,openai/whisper-medium,9.2713,C,local-picovoice-batch-ls-clean-wer,10.0,0.18,3.3,3.3,B-WS03-1879,batch engine 'Whisper Medium'
+local-server,accuracy,openai/whisper-medium,9.2713,C,local-picovoice-batch-ls-other-wer,8.7097,0.18,6.2,5.4,B-WS03-1880,batch engine 'Whisper Medium'
+local-server,accuracy,openai/whisper-medium,9.2713,C,local-picovoice-batch-tedlium-wer,10.0,0.18,4.6,4.6,B-WS03-1881,batch engine 'Whisper Medium'
+local-server,accuracy,openai/whisper-medium,9.2713,C,local-picovoice-batch-cv-en-wer,8.8235,0.36,10.2,9.0,B-WS03-1882,batch engine 'Whisper Medium'
+local-server,accuracy,openai/whisper-tiny,4.9155,C,local-picovoice-batch-ls-clean-wer,5.5932,0.18,5.9,3.3,B-WS03-1894,batch engine 'Whisper Tiny'
+local-server,accuracy,openai/whisper-tiny,4.9155,C,local-picovoice-batch-ls-other-wer,3.913,0.18,13.8,5.4,B-WS03-1895,batch engine 'Whisper Tiny'
+local-server,accuracy,openai/whisper-tiny,4.9155,C,local-picovoice-batch-tedlium-wer,6.9697,0.18,6.6,4.6,B-WS03-1896,batch engine 'Whisper Tiny'
+local-server,accuracy,openai/whisper-tiny,4.9155,C,local-picovoice-batch-cv-en-wer,3.6885,0.36,24.4,9.0,B-WS03-1897,batch engine 'Whisper Tiny'
+local-server,accuracy,openai/whisper-tiny,4.9155,C,local-feng-oal7-w8a8-wer,6.3928,0.1785,13.39,8.56,B-WS08-288,"simulated integer PTQ; w8-a8 RTN; per-group weights, per-tensor activations"
+local-server,accuracy,openai/whisper-tiny,4.9155,C,local-suhler-ls-clean-quanto-int8-wer,4.4634,0.1275,7.64,3.41,B-WS08-240,runtime=Transformers + Quanto dynamic int8
+local-server,accuracy,openai/whisper-tiny,4.9155,C,local-suhler-ls-other-quanto-int8-wer,4.3222,0.1275,24.64,10.65,B-WS08-241,runtime=Transformers + Quanto dynamic int8
+local-server,accuracy,qwen/qwen3-asr-0.6b,7.6359,C,oal-v1180-relay-ami-cleaned-wer,6.5488,0.48,9.33,6.11,B-WS02-123,short-form
+local-server,accuracy,qwen/qwen3-asr-0.6b,7.6359,C,oal-v1180-relay-private-conversational-wer,8.7231,0.48,13.47,11.75,B-WS02-124,short-form
+local-server,accuracy,qwen/qwen3-asr-1.7b,8.5357,C,oal-ce-ami-esb-wer,7.6989,0.68,10.56,8.13,B-WS03-2125,"short-form (<=30 s segments), batch"
+local-server,accuracy,qwen/qwen3-asr-1.7b,8.5357,C,oal-ce-earnings22-esb-wer,9.9122,0.68,10.25,10.16,B-WS03-2126,"short-form (<=30 s segments), batch"
+local-server,accuracy,qwen/qwen3-asr-1.7b,8.5357,C,oal-ce-gigaspeech-wer,10.0,0.255,8.74,8.74,B-WS03-2127,"short-form (<=30 s segments), batch"
+local-server,accuracy,qwen/qwen3-asr-1.7b,8.5357,C,oal-ce-librispeech-clean-wer,7.6687,0.255,1.63,1.25,B-WS03-2128,"short-form (<=30 s segments), batch"
+local-server,accuracy,qwen/qwen3-asr-1.7b,8.5357,C,oal-ce-librispeech-other-wer,6.9706,0.255,3.4,2.37,B-WS03-2129,"short-form (<=30 s segments), batch"
+local-server,accuracy,qwen/qwen3-asr-1.7b,8.5357,C,oal-ce-spgispeech-wer,6.8662,0.255,2.84,1.95,B-WS03-2132,"short-form (<=30 s segments), batch"
+local-server,accuracy,qwen/qwen3-asr-1.7b,8.5357,C,oal-ce-tedlium3-wer,10.0,0.255,2.28,2.28,B-WS03-2133,"short-form (<=30 s segments), batch"
+local-server,accuracy,qwen/qwen3-asr-1.7b,8.5357,C,oal-ce-voxpopuli-wer,8.5669,0.255,6.35,5.44,B-WS03-2134,"short-form (<=30 s segments), batch"
+local-server,accuracy,qwen/qwen3-asr-1.7b,8.5357,C,oal-v1180-relay-ami-cleaned-wer,7.3526,0.48,8.31,6.11,B-WS02-087,short-form
+local-server,accuracy,qwen/qwen3-asr-1.7b,8.5357,C,oal-v1180-relay-private-conversational-wer,9.5606,0.48,12.29,11.75,B-WS02-088,short-form
+local-server,accuracy,reson8/rumble-2-flash,7.7774,C,oal-v1180-relay-ami-cleaned-wer,6.6126,0.48,9.24,6.11,B-WS02-115,short-form
+local-server,accuracy,reson8/rumble-2-flash,7.7774,C,oal-v1180-relay-private-conversational-wer,8.9422,0.48,13.14,11.75,B-WS02-116,short-form
+local-server,accuracy,thestageai/thewhisper-large-v3-turbo,9.1306,C,oal-v1180-relay-ami-cleaned-wer,8.7161,0.48,7.01,6.11,B-WS02-107,short-form
+local-server,accuracy,thestageai/thewhisper-large-v3-turbo,9.1306,C,oal-v1180-relay-private-conversational-wer,9.5451,0.48,12.31,11.75,B-WS02-108,short-form
+local-server,accuracy,zai-org/glm-asr-nano-2512,7.2335,B,oal-ce-ami-esb-wer,5.0341,0.68,16.15,8.13,B-WS03-2693,"short-form (<=30 s segments), batch"
+local-server,accuracy,zai-org/glm-asr-nano-2512,7.2335,B,oal-ce-earnings22-esb-wer,9.1697,0.68,11.08,10.16,B-WS03-2694,"short-form (<=30 s segments), batch"
+local-server,accuracy,zai-org/glm-asr-nano-2512,7.2335,B,oal-ce-gigaspeech-wer,8.9825,0.255,9.73,8.74,B-WS03-2695,"short-form (<=30 s segments), batch"
+local-server,accuracy,zai-org/glm-asr-nano-2512,7.2335,B,oal-ce-librispeech-clean-wer,5.814,0.255,2.15,1.25,B-WS03-2696,"short-form (<=30 s segments), batch"
+local-server,accuracy,zai-org/glm-asr-nano-2512,7.2335,B,oal-ce-librispeech-other-wer,5.362,0.255,4.42,2.37,B-WS03-2697,"short-form (<=30 s segments), batch"
+local-server,accuracy,zai-org/glm-asr-nano-2512,7.2335,B,oal-ce-spgispeech-wer,9.375,0.255,2.08,1.95,B-WS03-2700,"short-form (<=30 s segments), batch"
+local-server,accuracy,zai-org/glm-asr-nano-2512,7.2335,B,oal-ce-tedlium3-wer,7.3548,0.255,3.1,2.28,B-WS03-2701,"short-form (<=30 s segments), batch"
+local-server,accuracy,zai-org/glm-asr-nano-2512,7.2335,B,oal-ce-voxpopuli-wer,7.2149,0.255,7.54,5.44,B-WS03-2702,"short-form (<=30 s segments), batch"

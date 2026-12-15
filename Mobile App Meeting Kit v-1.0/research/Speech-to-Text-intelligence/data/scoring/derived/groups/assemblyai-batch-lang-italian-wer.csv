@@ -1,0 +1,14 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+assemblyai-batch-lang-italian-wer,elevenlabs/scribe_v2,True,3.0,3.0,10.0,10.0,1,B-WS03-4860,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4860
+assemblyai-batch-lang-italian-wer,assemblyai/assemblyai-stt-3-7,True,3.4,3.0,8.8235,9.1667,1,B-WS03-4850,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4850
+assemblyai-batch-lang-italian-wer,openai/gpt-4o-transcribe,True,3.7,3.0,8.1081,8.3333,1,B-WS03-4920,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4920
+assemblyai-batch-lang-italian-wer,assemblyai/universal-3-5-pro,True,3.8,3.0,7.8947,7.5,1,B-WS03-4890,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4890
+assemblyai-batch-lang-italian-wer,coherelabs/cohere-transcribe-03-2026,True,3.9,3.0,7.6923,6.6667,1,B-WS03-4966,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4966
+assemblyai-batch-lang-italian-wer,mistralai/voxtral-mini-2602,True,4.0,3.0,7.5,5.8333,1,B-WS03-4880,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4880
+assemblyai-batch-lang-italian-wer,amazon/transcribe,True,4.2,3.0,7.1429,5.0,1,B-WS03-4870,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4870
+assemblyai-batch-lang-italian-wer,nvidia/parakeet-tdt-0.6b-v3,True,4.5,3.0,6.6667,4.1667,1,B-WS03-4959,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4959
+assemblyai-batch-lang-italian-wer,google/gemini-3.5-transcribe,True,4.7,3.0,6.383,3.3333,1,B-WS03-4900,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4900
+assemblyai-batch-lang-italian-wer,soniox/stt-async-v5,True,5.0,3.0,6.0,2.5,1,B-WS03-4910,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4910
+assemblyai-batch-lang-italian-wer,gladia/solaria-1,True,5.4,3.0,5.5556,1.6667,1,B-WS03-4940,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4940
+assemblyai-batch-lang-italian-wer,speechmatics/enhanced,True,5.4,3.0,5.5556,0.8333,1,B-WS03-4975,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4975
+assemblyai-batch-lang-italian-wer,microsoft/azure-transcribe,True,8.2,3.0,3.6585,0.0,1,B-WS03-4930,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4930

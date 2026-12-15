@@ -1,0 +1,455 @@
+{
+  "workstream": "WS01C",
+  "lens": "commercial-legal-privacy-platform",
+  "auditor": "WS10",
+  "audit_date": "2026-12-13",
+  "status": "complete",
+  "method_notes": "Claims listed first (planned_claims P01-P39) then verified 2026-12-13 against live primary pages. Main path: curl + local HTML-to-text (python -I, downloads in fresh temp dirs). Fallback: WebFetch where curl failed the schannel revocation check (CRYPT_E_NO_REVOCATION_CHECK) on fal.ai, openai.com, ovhcloud.com, baseten.co, assets.ngc.nvidia.com; the revocation check was never bypassed. Unreachable: groq.com legal pages, deepgram.com/pricing (TLS + HTTP 503), mistral.ai/pricing (503; docs.mistral.ai used instead). Filter-blocked and not attempted: DeepInfra, Fireworks, Novita, Prime Intellect, Groq marketing pages.",
+  "planned_claims": [
+    "P01 Groq whisper-large-v3 $0.111/h and whisper-large-v3-turbo $0.04/h; 10 s minimum billed length",
+    "P02 Groq file limits 25 MB free / 100 MB dev tier, larger via URL",
+    "P03 Groq free-plan whisper limits 20 RPM / 2K RPD / 7.2K ASH / 28.8K ASD; dev plan 300 RPM + 200K ASH (v3), 400 RPM + 400K ASH (turbo)",
+    "P04 Groq data: not retained by default, up to 30-day reliability/abuse logs unless ZDR; training use not captured",
+    "P05 Groq distil-whisper-large-v3-en shut down 2025-08-23",
+    "P06 Cloudflare whisper-large-v3-turbo 46.63 neurons/min = $0.000513/min = $0.0308/h; $0.011 per 1,000 neurons; 10,000 free neurons/day",
+    "P07 Cloudflare @cf/openai/whisper $0.000453/min (41.14 neurons/min) = $0.0272/h",
+    "P08 Cloudflare @cf/deepgram/nova-3 $0.0052/min HTTP and $0.0092/min WebSocket; flux $0.0077/min WebSocket; flux mip_opt_out default false",
+    "P09 Cloudflare ASR task limit 720 requests/minute",
+    "P10 Cloudflare Workers AI: zero data retention for standard inference; no training on Customer Content",
+    "P11 Cloudflare whisper-tiny-en Beta and deprecated 2026-11-20",
+    "P12 Together: whisper-large-v3 and parakeet-tdt-0.6b-v3 $0.0015/min standard and $0.0035/min realtime; Nemotron streaming $0.0045/min realtime only; per-second billing",
+    "P13 Together limits 80 MB upload / 1 GB URL / 4 h per request",
+    "P14 Together privacy: new orgs start with ZDR; training opt-in off by default; full precision; US geo via us-api.together.ai; EU via dedicated/VPC; batch files 7 days",
+    "P15 fal cohere-transcribe $0.00006944444/s = $0.25/h; fal whisper/wizper per compute-second with $0 displayed",
+    "P16 fal privacy policy (updated 2026-07-22): no inference-payload retention period stated; no training statement",
+    "P17 Replicate API predictions deleted after 1 h; web predictions kept indefinitely; training use not stated",
+    "P18 Replicate hardware prices T4 $0.000225/s, L40S $0.000975/s, A100 80GB $0.0014/s, H100 $0.001525/s",
+    "P19 HF Inference Providers: no markup; PRO $2/month credits; hf-inference billed by compute time, mostly CPU since July 2025; speech routing 'powered by OpenRouter'",
+    "P20 Lemonfox $5/month incl. 30 h, $0.50 per extra 3 h ($0.1667/h); EU +20%; 100 MB / 1 GB URL; speaker_labels max 4; 'deleted immediately after processing'; 1-month free trial",
+    "P21 OVHcloud whisper-large-v3 $0.1626/h, 3 h / 2048 MB; turbo $0.05087/h; pages state Apache 2.0",
+    "P22 NVIDIA build trial terms: free development API, rate-limited; parakeet-ctc-1.1b 'NVIDIA Community Model License'; parakeet-tdt-0.6b-v2 'NVIDIA AI Foundation Models Community License'; whisper 'audio input will not be stored'",
+    "P23 NVIDIA canary-1b-asr endpoint deprecated",
+    "P24 Baseten GPU prices (RTX PRO 6000 $0.06667/min = $4.00/h, H100 $6.50/h, L4 $0.85/h, A100 $4.00/h, B200 $9.98/h); Baseten Whisper page 'License MIT'",
+    "P25 OpenAI whisper-1 $0.006/min, Deprecated, no shutdown date captured; rate limits",
+    "P26 Whisper large-v3 weights licence Apache-2.0 per HF card; C3 verdict that Baseten MIT label is erroneous",
+    "P27 Whisper large-v3-turbo MIT per HF card; OVH Apache 2.0 label is erroneous",
+    "P28 Licences: parakeet-tdt-0.6b-v3 CC-BY-4.0; canary-qwen-2.5b CC-BY-4.0; Qwen3-ASR Apache-2.0; Voxtral Apache-2.0; Cohere Transcribe Apache-2.0 + gated; MOSS Apache-2.0; Phi-4-MM MIT; Granite 4.1 Apache-2.0",
+    "P29 Nemotron 3.5 Transcribe / ASR streaming OpenMDW-1.1 - commercial use status ('needs legal review'; commercial_use unknown)",
+    "P30 nemotron-speech-streaming-en-0.6b NVIDIA Open Model License",
+    "P31 Licences not checked by workstream: parakeet-ctc-1.1b, parakeet-rnnt-1.1b, canary-1b (null)",
+    "P32 commercial_use = unknown throughout (self-check PASS)",
+    "P33 BYOK = yes on every route; no ToS restriction on key sharing checked",
+    "P34 Deepgram direct comparators $0.258/h batch, $0.462/h streaming; Cloudflare ~20% Nova-3 markup",
+    "P35 Mistral own-API prices (voxtral-small-2507 $0.24/h; voxtral-mini-transcribe-realtime-2602 $0.36/h) from AA only",
+    "P36 OpenRouter Voxtral Small audio price unit 'not stated' / ZDR tag on Mistral endpoint",
+    "P37 Cohere own API price (AA field 0) not captured",
+    "P38 Microsoft Foundry openai-whisper-large-v3 v8 GA; batch coming soon",
+    "P39 NVIDIA 'production = self-host NIM (NVIDIA AI Enterprise licence)'"
+  ],
+  "findings": [
+    {
+      "finding_id": "F-WS01C-COM-018",
+      "severity": "critical",
+      "location": "WS01C-models.json mistralai/voxtral-mini-4b-realtime-2602 > routes[Mistral (developer's own API) voxtral-mini-transcribe-realtime-2602] (no lifecycle/deprecation note; record lifecycle 'GA'); report §3.1 Mistral row, §3.3 streaming table (top open-weight streamer), §3.6 item 4 ('Mistral's own Voxtral Realtime API'); B-WS01C-164..170",
+      "claim": "Mistral's own realtime API voxtral-mini-transcribe-realtime-2602 is a current open-weight streaming route at $0.36/h (AA), the most accurate open-weight streamer",
+      "issue_type": "deprecated",
+      "verdict": "corrected",
+      "evidence": "Mistral docs Models page, 'Deprecated & retired models' table: 'Voxtral Mini Transcribe Realtime | 26.02 | voxtral-mini-transcribe-realtime-2602 voxtral-mini-realtime-latest | [Deprecation] Oct 31, 2026 | [Retirement] Apr 30, 2027 | [Alternative] Voxtral Mini Transcribe Realtime 3'. The current Mistral pricing page lists only the successor: 'Voxtral Mini Transcribe Realtime 3 $0.008 /Min' (= $0.48/h), with 'Regional inference (+10%)' for EU endpoints; no current first-party price for the 2602 id, so the $0.36/h figure rests on AA only. Same table: voxtral-mini-2602 deprecated Oct 31, 2026 (retire Apr 30, 2027); Voxtral Mini 25.07 and voxtral-mini-2507 retired May 31, 2026. Rated critical because a deprecated route (retirement in ~4.5 months) is presented as a current option in the decision summary; it is still callable until 2027-04-30 and the open weights on HF are unaffected.",
+      "evidence_url": "https://docs.mistral.ai/models ; https://docs.mistral.ai/inference/pricing",
+      "proposed_correction": "Add to the Mistral route: lifecycle 'deprecated 2026-10-31, retirement 2027-04-30; successor Voxtral Mini Transcribe Realtime 3 ($0.008/min = $0.48/h list; whether its weights are open is not verified)'. Mark the $0.36/h as AA-only historical. Flag in §3.3/§3.6 that the AA streaming result applies to a deprecated API version and that the HF checkpoint (self-host/Baseten/JumpStart) is the durable route."
+    },
+    {
+      "finding_id": "F-WS01C-COM-001",
+      "severity": "important",
+      "location": "WS01C-models.json nvidia/nemotron-3.5-asr-streaming-0.6b + nvidia/nemotron-3-asr-streaming-0.6b > routes[Together AI].price_stream_usd_per_hour/price_notes; report §3.1 NVIDIA table, §3.3, §3.6 item 4, §4 C5",
+      "claim": "Together Nemotron 3 / 3.5 ASR Streaming cost $0.0045 per audio minute = $0.27/h (realtime only); C5 verdict 'use Together's page' (AA $0 is a data gap)",
+      "issue_type": "pricing",
+      "verdict": "corrected",
+      "evidence": "Two Together first-party pages disagree. docs.together.ai/docs/serverless/models lists both 'nvidia/nemotron-3-asr-streaming-0.6b' and 'nvidia/nemotron-3.5-asr-streaming-0.6b' at '$0.0045 per audio min (realtime only)'. But www.together.ai/pricing (Transcribe table) lists 'NVIDIA Nemotron 3 ASR Streaming 0.6B $0.0015' and 'NVIDIA Nemotron 3.5 ASR $0.0015', and the model pages state 'NVIDIA Nemotron 3 ASR Streaming 0.6B ... On Together AI it costs $0.0015 per min' and 'NVIDIA Nemotron 3.5 ASR ... costs $0.0015 per min' (both marked streaming-only/WebSocket). Accessed 2026-12-13. The workstream used only the docs page and did not preserve the conflict (brief rule 8).",
+      "evidence_url": "https://www.together.ai/models/nemotron-3-asr-streaming-0-6b ; https://www.together.ai/models/nvidia-nemotron-35-asr ; https://www.together.ai/pricing ; https://docs.together.ai/docs/serverless/models",
+      "proposed_correction": "Record both first-party prices: $0.0045/min = $0.27/h (docs serverless catalogue) vs $0.0015/min = $0.09/h (together.ai pricing and model pages). Mark the Together Nemotron streaming price as 'conflicting first-party sources - confirm with Together/invoice'. Update C5 to a three-way conflict (AA $0, docs $0.27/h, pricing page $0.09/h) and soften §3.6 item 4 (Nemotron streaming may be the cheapest Together realtime route, not the most expensive)."
+    },
+    {
+      "finding_id": "F-WS01C-COM-002",
+      "severity": "important",
+      "location": "WS01C-models.json deepgram/nova-3 > routes[Cloudflare Workers AI (partner)].training_use; report §4 C4",
+      "claim": "Deepgram Model Improvement Program (mip_opt_out) status on the Cloudflare nova-3 route 'not stated for nova-3'; C4 presents mip_opt_out as a Flux-only exception; conservative choice is to send mip_opt_out=true",
+      "issue_type": "privacy",
+      "verdict": "corrected",
+      "evidence": "The Cloudflare @cf/deepgram/nova-3 model page lists a 'mip_opt_out' boolean parameter: 'Opts out requests from the Deepgram Model Improvement Program. Refer to our Docs for pricing impacts before setting this to true.' The flux page has the same parameter ('default: false ... Refer to Deepgram Docs for pricing impacts before setting this to true'). Deepgram's MIP doc says 'Add mip_opt_out=true as a query parameter of all API requests that you want to be excluded from the Model Improvement Program. Data from opted-out requests is retained only for the duration necessary to process the request.' Cloudflare's data-usage page separately says third-party models 'may be subject to ... license terms between you and the model provider'.",
+      "evidence_url": "https://developers.cloudflare.com/workers-ai/models/nova-3/ ; https://developers.cloudflare.com/workers-ai/models/flux/ ; https://developers.deepgram.com/docs/the-deepgram-model-improvement-partnership-program ; https://developers.cloudflare.com/workers-ai/platform/data-usage/",
+      "proposed_correction": "State that both Cloudflare Deepgram partner routes (nova-3 and flux) expose mip_opt_out (default false on flux; nova-3 default not shown), i.e. requests appear to enter Deepgram's Model Improvement Program unless opted out. Add Cloudflare's own warning that opting out may change price ('Refer to ... Docs for pricing impacts'), so the C4 mitigation (mip_opt_out=true) is not cost-neutral."
+    },
+    {
+      "finding_id": "F-WS01C-COM-005",
+      "severity": "important",
+      "location": "WS01C-models.json all fal.ai routes (fal-ai/whisper, fal-ai/wizper, fal-ai/cohere-transcribe, nvidia/nemotron-asr-multilingual/asr) > data_retention; report §3.4 fal row",
+      "claim": "fal: 'Retention period for inference payloads not stated' (inferred only from Team-member visibility in the Privacy Policy)",
+      "issue_type": "privacy",
+      "verdict": "corrected",
+      "evidence": "fal's Privacy Policy (Last Updated July 22, 2026) links its Data Retention section to fal docs 'Data Retention & Storage', which states: 'Request inputs and outputs are stored in the platform for 90 days by default.' Payload storage can be disabled per request with header 'X-Fal-Store-IO: 0' (or as an account default via the fal account team); CDN media expiry is configurable via 'X-Fal-Object-Lifecycle-Preference'; Zero Data Retention is not on by default and is arranged via configuration / fal sales. The page also says the model deployment owner controls application logging.",
+      "evidence_url": "https://fal.ai/docs/documentation/model-apis/media-expiration ; https://fal.ai/legal/privacy-policy",
+      "proposed_correction": "fal data_retention: 'Request inputs/outputs stored 90 days by default (request history); disable per request with X-Fal-Store-IO: 0; CDN file expiry configurable; ZDR available only by arrangement (not default); app logs controlled by the deployment owner.' For meeting audio, recommend always sending X-Fal-Store-IO: 0 and a short object-lifecycle expiry."
+    },
+    {
+      "finding_id": "F-WS01C-COM-007",
+      "severity": "important",
+      "location": "report §4 C3 (Whisper large-v3 licence) and §3.1 Whisper large-v3 heading; WS01C-models.json openai/whisper-large-v3.license_weights; sources S-WS01C-063",
+      "claim": "Whisper large-v3 weights are Apache-2.0 per the HF card; Baseten's 'License MIT' is erroneous metadata because Baseten 'conflated the Whisper code licence with the weights licence' (code repository not fetched)",
+      "issue_type": "license",
+      "verdict": "refuted",
+      "evidence": "OpenAI's official repository README (github.com/openai/whisper, License section): 'Whisper's code and model weights are released under the MIT License.' The LICENSE file is 'MIT License, Copyright (c) 2022 OpenAI'. Replicate's openai/whisper README repeats: 'The code and model weights of Whisper are released under the MIT License.' The HF Hub API still shows cardData.license = apache-2.0 for openai/whisper-large-v3 (and large-v2, tiny.en) and mit for large-v3-turbo. So Baseten's MIT label matches OpenAI's own primary statement; the conflict is between two OpenAI-published sources (GitHub README vs HF card metadata), not a Baseten error. Not critical: both MIT and Apache-2.0 are permissive and allow commercial use and redistribution.",
+      "evidence_url": "https://raw.githubusercontent.com/openai/whisper/main/README.md ; https://raw.githubusercontent.com/openai/whisper/main/LICENSE ; https://huggingface.co/api/models/openai/whisper-large-v3 ; https://replicate.com/openai/whisper",
+      "proposed_correction": "license_weights for Whisper checkpoints: 'MIT per OpenAI GitHub README (code and weights); HF card metadata lists Apache-2.0 for large-v3/large-v2/tiny.en and MIT for large-v3-turbo - both permissive; commercial use permitted under either.' Rewrite C3: Baseten (MIT) is consistent with OpenAI's README; only the OVH turbo 'Apache 2.0' label conflicts with both OpenAI sources."
+    },
+    {
+      "finding_id": "F-WS01C-COM-012",
+      "severity": "important",
+      "location": "report §3.4 'BYOK' paragraph ('An app can therefore let users bring their own key on every host'); WS01C-models.json every route .byok = 'yes'",
+      "claim": "Every route authenticates with a per-account key/IAM/HF token, so an app can let users bring their own key on every host",
+      "issue_type": "unsupported",
+      "verdict": "corrected",
+      "evidence": "Technical feasibility is right, but no host ToS was checked and some restrict credential sharing: (1) OpenAI Services Agreement (Updated Dec 1, 2025; Effective Jan 1, 2026) s3.3: 'Customer will not, and will not permit End Users to: ... (g) buy, sell, or transfer API keys from, to, or with a third party;' and s3.1 'Customer will not share Account access credentials or individual login credentials between multiple users.' (2) Replicate Terms s2.x: Customer shall not 'share or disclose Login Credentials to anyone other than the specific Authorized User for which the Login Credentials were generated', where Login Credentials include any 'security key, security token'; plus no making the Services available to any person 'in connection with ... software as a service'. (3) Cloudflare Self-Serve Subscription Agreement (Last Updated Sept 12, 2025) s2.3 expressly contemplates it: 'If you permit third parties to access your Cloudflare account (e.g., by providing your API token or using OAuth), you do so at your sole risk'. (4) Hugging Face ToS (effective Sept 15, 2022) bars disclosing your password to third parties; tokens not addressed. (5) Together ToS: no API-key clause found (bars transfer/resale of the Services). (6) Groq legal docs are on groq.com, unreachable here (TLS failure behind corporate filter, not circumvented) - Unverifiable; DeepInfra/Prime Intellect/Fireworks/Novita blocked - Unverifiable. Not legal advice.",
+      "evidence_url": "https://openai.com/policies/services-agreement/ ; https://replicate.com/terms ; https://www.cloudflare.com/terms/ ; https://huggingface.co/terms-of-service ; https://www.together.ai/terms-of-service",
+      "proposed_correction": "Change byok from 'yes' to 'technically yes; ToS review needed' per host, and replace the BYOK paragraph with a per-host table: OpenAI - ToS restricts transferring API keys to third parties (prefer user-side direct calls or legal review); Replicate - ToS bars disclosing tokens beyond the Authorized User; Cloudflare - permitted at user's risk (use scoped tokens); HF/Together - no explicit token clause found; Groq/DeepInfra/Prime Intellect - Unverifiable here. Add 'not legal advice; confirm with counsel'."
+    },
+    {
+      "finding_id": "F-WS01C-COM-013",
+      "severity": "important",
+      "location": "WS01C-models.json openai/whisper-large-v2.deprecation_notes ('no shutdown date captured') + lifecycle 'GA' + routes[OpenAI whisper-1]; report §3.1 'Other Whisper routes', §3.4 OpenAI row ('Deprecated')",
+      "claim": "OpenAI whisper-1 marked Deprecated; no shutdown date captured",
+      "issue_type": "deprecated",
+      "verdict": "corrected",
+      "evidence": "OpenAI Deprecations page, Upcoming deprecations table: '| Feb 26, 2027 | whisper-1 | Deprecated | gpt-live-transcribe or gpt-transcribe | Aug 26, 2026 |' (shutdown date, model, status, replacement, notice date). The same notice covers gpt-4o-transcribe, gpt-4o-mini-transcribe(-2025-12-15) and gpt-4o-transcribe-diarize. The whisper-1 model page itself shows only 'Status: Deprecated', $0.006/min and the tier rate limits (confirmed).",
+      "evidence_url": "https://developers.openai.com/api/docs/deprecations ; https://developers.openai.com/api/docs/models/whisper-1",
+      "proposed_correction": "deprecation_notes: 'OpenAI whisper-1 deprecated (notice 2026-08-26); shutdown 2027-02-26; replacements gpt-live-transcribe / gpt-transcribe.' Mark the whisper-1 route lifecycle 'deprecated' with that date; the model record lifecycle (open weights) can stay as is. Update S-WS01C-088 URL to developers.openai.com (platform.openai.com now 301-redirects)."
+    },
+    {
+      "finding_id": "F-WS01C-COM-014",
+      "severity": "important",
+      "location": "WS01C-models.json routes 'NVIDIA API Catalog (build.nvidia.com)' for openai/whisper-large-v3, nvidia/parakeet-ctc-1.1b, nvidia/parakeet-tdt-0.6b-v2, nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b, nvidia/nemotron-3.5-asr-streaming-0.6b > data_retention/training_use; report §3.4 NVIDIA build row ('audio not stored'; training 'Not captured')",
+      "claim": "NVIDIA build trial: 'Your audio input will not be stored by NVIDIA' (data_retention); training use 'Not captured'",
+      "issue_type": "privacy",
+      "verdict": "corrected",
+      "evidence": "The playground sentence is real but scoped: 'Your audio input will not be stored by NVIDIA and will only be used to generate the output on this page.' The governing NVIDIA API Trial Terms of Service (v. September 19, 2025) add: s2.3 NVIDIA 'will not store or use User Content or Generated Content at the end of each API Service session' except s2.4; but s3.3 'NVIDIA will collect the following data, without identifying specific users, to operate and improve the API Services ...: ... (iv) User Content and Generated Content to improve NVIDIA products and services, including AI models. Your use of the API Services will be logged for security, fraud or abuse monitoring'; s2.6(a) users must not include 'personal data (unless expressly permitted by an API Service)'; s4.3 'you will not upload any personal information relating to an identifiable individual'; s1.2/1.4 trial only, 'not in production' without a Subscription.",
+      "evidence_url": "https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf ; https://build.nvidia.com/openai/whisper-large-v3",
+      "proposed_correction": "NVIDIA trial routes: data_retention 'Not stored after session per Trial ToS s2.3, but logged for security/abuse (s3.3)'; training_use 'Trial ToS s3.3(iv): User Content and Generated Content collected (de-identified) to improve NVIDIA products incl. AI models'; add 'Trial ToS bars uploading personal data unless the service expressly permits it - do not send real meeting audio'. Keep 'not a production route'."
+    },
+    {
+      "finding_id": "F-WS01C-COM-019",
+      "severity": "important",
+      "location": "report §4 C3 verdict for Parakeet ('Using the cloud route is governed by the route's terms, not the checkpoint licence')",
+      "claim": "Using a cloud route is governed by the route's terms, not by the checkpoint licence",
+      "issue_type": "license",
+      "verdict": "refuted",
+      "evidence": "Primary sources say both layers apply. NVIDIA build pages: 'GOVERNING TERMS: Your use of this API is governed by the NVIDIA API Trial Service Terms of Use; and the use of this model is governed by the NVIDIA Community Model License' (parakeet-ctc) / 'NVIDIA AI Foundation Models Community License' (whisper-large-v3, parakeet-tdt-v2). NVIDIA Trial ToS s9: 'you are responsible for your compliance with third-party AI model licenses.' Cloudflare data-usage: third-party models 'may be subject to open source, acceptable use policies, or other license terms between you and the model provider. Review the license terms applicable to each model.' Replicate Terms s5.1: rights in Output 'subject to any Third Party Terms (as determined by the Models you use ...)'. Microsoft Foundry: 'Your use of the model ... is subject to the license terms for the model.' The statement is also not hedged as non-legal advice.",
+      "evidence_url": "https://build.nvidia.com/nvidia/parakeet-ctc-1_1b-asr ; https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf ; https://developers.cloudflare.com/workers-ai/platform/data-usage/ ; https://replicate.com/terms ; https://learn.microsoft.com/en-us/azure/foundry-classic/how-to/concept-data-privacy",
+      "proposed_correction": "Replace with: 'Hosted use is governed by the host's service terms AND the model licence the host attaches (which may differ from the HF checkpoint licence, e.g. NVIDIA Community / AI Foundation Models licences); both must be reviewed. Not legal advice.'"
+    },
+    {
+      "finding_id": "F-WS01C-COM-003",
+      "severity": "minor",
+      "location": "WS01C-models.json openai/whisper-large-v3 + openai/whisper-large-v3-turbo > routes[Groq].max_file_size; report §3.1 Whisper large-v3 table 'Limits'",
+      "claim": "Groq: '25 MB direct upload (free tier) / 100 MB (dev tier); larger via url parameter'",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "Groq STT docs: 'Max File Size: 25 MB (free tier), 100MB (dev tier)' and separately 'Max Attachment File Size: 25 MB. If you need to process larger files, use the url parameter to specify a url to the file instead.' Direct uploads are therefore capped at 25 MB on every tier; the 100 MB dev-tier maximum needs the url parameter. Groq models page also shows 100 MB max file size.",
+      "evidence_url": "https://console.groq.com/docs/speech-to-text",
+      "proposed_correction": "max_file_size: 'Direct upload (attachment) 25 MB on all tiers; maximum file size 25 MB free / 100 MB dev tier, files over 25 MB must be passed via the url parameter.'"
+    },
+    {
+      "finding_id": "F-WS01C-COM-004",
+      "severity": "minor",
+      "location": "WS01C-models.json openai/whisper-large-v3 + turbo > routes[Groq].regions_residency (null) and training_use (null); report §3.4 Groq row ('Regions / residency: Not captured')",
+      "claim": "Groq regions/residency 'Not captured'",
+      "issue_type": "other",
+      "verdict": "corrected",
+      "evidence": "The cited source S-WS01C-003 (Your Data in GroqCloud) states: 'All customer data is retained in Google Cloud Platform (GCP) buckets located in the United States ... Customers can rely on standard contractual clauses (SCCs) for transfers between third countries and the U.S.' It also states batch input/output files are retained up to 30 days and that ZDR disables retention-dependent features. The page contains no statement on training use; Groq's Services Agreement/Privacy Policy are on groq.com, which fails TLS revocation checks behind the corporate filter (not circumvented), so training use stays Unverifiable.",
+      "evidence_url": "https://console.groq.com/docs/your-data",
+      "proposed_correction": "regions_residency: 'Retained customer data (logs, batch files) stored in GCP buckets in the US; SCCs for transfers; processing region not stated.' Keep training_use as Not Independently Verified (legal docs on groq.com not reachable here)."
+    },
+    {
+      "finding_id": "F-WS01C-COM-006",
+      "severity": "minor",
+      "location": "WS01C-models.json openai/whisper-large-v3 > routes[fal.ai fal-ai/whisper].price_notes; report §3.1 Whisper large-v3 table (fal 'Host-side features: diarize')",
+      "claim": "fal-ai/whisper offers diarize/num_speakers; billed per compute second (no diarization surcharge mentioned)",
+      "issue_type": "pricing",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "fal-ai/whisper llms.txt: 'diarize' boolean 'Whether to diarize the audio file. Defaults to false.' and the page notes that enabling it adds cost based on diarization inference time; displayed price is '$0 per compute seconds'. Fetched via WebFetch 2026-12-13 (curl to fal.ai failed TLS revocation check).",
+      "evidence_url": "https://fal.ai/models/fal-ai/whisper/llms.txt",
+      "proposed_correction": "Add to price_notes: 'diarize=true adds charges for diarization inference time (fal page); total cost per audio hour therefore higher than the AA estimate, which is for plain transcription.'"
+    },
+    {
+      "finding_id": "F-WS01C-COM-008",
+      "severity": "minor",
+      "location": "WS01C-models.json nvidia/canary-1b.license_weights (null); nvidia/parakeet-ctc-1.1b.license_weights ('HF licence not checked'); nvidia/parakeet-rnnt-1.1b.license_weights (null)",
+      "claim": "Licences for canary-1b, parakeet-ctc-1.1b (HF) and parakeet-rnnt-1.1b not checked / null",
+      "issue_type": "license",
+      "verdict": "corrected",
+      "evidence": "HF Hub API cardData.license: nvidia/canary-1b = cc-by-nc-4.0 (NON-COMMERCIAL); nvidia/parakeet-ctc-1.1b = cc-by-4.0; nvidia/parakeet-rnnt-1.1b = cc-by-4.0 (all ungated). Accessed 2026-12-13.",
+      "evidence_url": "https://huggingface.co/api/models/nvidia/canary-1b ; https://huggingface.co/api/models/nvidia/parakeet-ctc-1.1b ; https://huggingface.co/api/models/nvidia/parakeet-rnnt-1.1b",
+      "proposed_correction": "Set canary-1b license_weights 'CC-BY-NC-4.0 (HF card) - non-commercial', commercial_use 'no' for the checkpoint (hosted endpoint already deprecated; NIM self-host governed by NVIDIA terms). Set parakeet-ctc-1.1b and parakeet-rnnt-1.1b HF checkpoint licence 'CC-BY-4.0' (keep the NVIDIA Community Model License note for the hosted NIM artefact)."
+    },
+    {
+      "finding_id": "F-WS01C-COM-009",
+      "severity": "minor",
+      "location": "WS01C-models.json all open-weight records .commercial_use ('unknown'); report §6 self-check row 'Commercial redistributability needs licence verification: PASS'; §3.6 item 3 ('OpenMDW-1.1 licence needs legal review')",
+      "claim": "commercial_use is 'unknown' throughout and this passes the licence-verification criterion; OpenMDW-1.1 needs legal review",
+      "issue_type": "license",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "The licence texts are permissive: OpenMDW-1.1 (openmdw.ai/license/1-1) grants 'permission ... free of charge, to deal in the Model Materials without restriction, including under all copyright, patent, database, and trade secret rights', conditioned on retaining the agreement and notices when distributing, with a patent/copyright-litigation termination clause and 'does not impose any restrictions ... with respect to any use ... of any outputs'; it also makes the user 'solely responsible for clearing rights of other persons'. Apache-2.0, MIT and CC-BY-4.0 (attribution required) likewise permit commercial use. Only canary-1b (CC-BY-NC-4.0) is non-commercial. Leaving all as 'unknown' is safe but is an abstention, not a verification, so the self-check PASS is overstated. Not legal advice.",
+      "evidence_url": "https://openmdw.ai/license/1-1/ ; https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+      "proposed_correction": "Change self-check row to PARTIAL (licences recorded, commercial status deferred to licensing workstream). Optionally set commercial_use 'yes (checkpoint licence; route ToS governs hosted use)' for Apache-2.0/MIT/CC-BY-4.0/OpenMDW-1.1 checkpoints and 'no' for canary-1b; replace 'OpenMDW-1.1 needs legal review' with a summary of its actual terms plus 'not legal advice'."
+    },
+    {
+      "finding_id": "F-WS01C-COM-010",
+      "severity": "minor",
+      "location": "WS01C-models.json openai/whisper-large-v3 > routes[Replicate openai/whisper].price_notes; sources S-WS01C-034",
+      "claim": "Replicate openai/whisper '~$0.0013 per typical run (769 runs per $1)'",
+      "issue_type": "outdated",
+      "verdict": "corrected",
+      "evidence": "Replicate model page on 2026-12-13: 'This model costs approximately $0.0025 to run on Replicate, or 400 runs per $1, but this varies depending on your inputs ... runs on Nvidia T4 GPU hardware. Predictions typically complete within 12 seconds.' The figure is a rolling estimate (workstream captured it one day earlier); it was not used for a $/h conversion.",
+      "evidence_url": "https://replicate.com/openai/whisper",
+      "proposed_correction": "Replace with 'per-run estimate is dynamic (~$0.0013 on 2026-12-12, ~$0.0025 / 400 runs per $1 on 2026-12-13); audio length per run undisclosed, not convertible to $/audio-hour.'"
+    },
+    {
+      "finding_id": "F-WS01C-COM-011",
+      "severity": "minor",
+      "location": "WS01C-models.json openai/whisper-large-v3 + turbo > routes[OVHcloud AI Endpoints].data_retention/training_use/regions_residency/rate_limits; turbo route max_file_size/max_duration (null); report §3.4 OVHcloud row",
+      "claim": "OVHcloud: retention 'Not captured', training use 'Not captured', 'EU-headquartered; serving region not captured'; turbo limits not recorded",
+      "issue_type": "other",
+      "verdict": "corrected",
+      "evidence": "OVHcloud AI Endpoints product page: 'Our AI Endpoints services are hosted and run in the European Union.'; 'Zero data retention: We keep only the data required for billing purposes.'; 'Your data is never used to train our models, and we only keep what is strictly necessary for billing.'; 'Flow limit: 400 requests per minute per project'. The turbo catalogue page lists max audio duration 3h and max file size 2048 MB (same as large-v3) and licence 'Apache 2.0'. Fetched via WebFetch 2026-12-13 (curl failed TLS revocation check).",
+      "evidence_url": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/ ; https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/whisper-large-v3-turbo/",
+      "proposed_correction": "OVH routes: regions_residency 'Hosted and run in the EU (vendor statement; data centre not named)'; data_retention 'Vendor states zero data retention except billing data'; training_use 'Vendor states data never used to train models'; rate_limits '400 requests/min per project'; turbo max_file_size 2048 MB, max_duration 3 h. Label as Tier C vendor statements (marketing page, no DPA checked)."
+    },
+    {
+      "finding_id": "F-WS01C-COM-015",
+      "severity": "minor",
+      "location": "WS01C-models.json nvidia/parakeet-tdt-0.6b-v2 > routes[NVIDIA API Catalog].price_notes ('Production use means self-hosting the NIM (NVIDIA AI Enterprise licence)'); openai/whisper-large-v3 NVIDIA route ('production = self-host NIM container'); report §3.4 ('Production means self-hosting NIM')",
+      "claim": "Production use of NVIDIA catalogue models means self-hosting the NIM under an NVIDIA AI Enterprise licence",
+      "issue_type": "misleading-comparison",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "NVIDIA API Trial ToS s1.4: 'You must have a separate service subscription (\"Subscription\") from NVIDIA or a third-party service provider (\"Service Provider\") to use the API Service in production ... Unless you purchase a Subscription ..., you may only use the API Service for internal testing and evaluation purposes, not in production.' So production can also be a paid Subscription from NVIDIA or a Service Provider, not only self-hosting. The 'NVIDIA AI Enterprise' licence name was not verified in this audit. Also, the hosted Whisper page states 'the use of this model is governed by the NVIDIA AI Foundation Models Community License' (same artefact-licence issue as C3 Parakeet, not mentioned for Whisper).",
+      "evidence_url": "https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf ; https://build.nvidia.com/openai/whisper-large-v3",
+      "proposed_correction": "Reword to 'Trial ToS: internal testing/evaluation only; production requires a paid Subscription from NVIDIA or a Service Provider, or self-hosting the NIM (licence terms not verified here).' Add the NVIDIA AI Foundation Models Community License note to the NVIDIA Whisper route and to C3."
+    },
+    {
+      "finding_id": "F-WS01C-COM-016",
+      "severity": "minor",
+      "location": "WS01C-models.json Together AI routes .price_notes / report §3.5 Together row ('All models: Hosted at full precision, not distilled')",
+      "claim": "Together: all models hosted at full precision (applies to the ASR routes)",
+      "issue_type": "other",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Quote is accurate (privacy page: 'Models on Together are hosted at full precision. Together does not distill them...'). But Together's own serverless models table has a 'Quantization' column listing FP8 and NVFP4 for many chat models (e.g. DeepSeek V4.1 Flash FP8, Kimi K3.1 Pro NVFP4); the audio table has no precision column. The blanket statement is therefore contradicted for some LLMs (or means 'author-published precision') and is only a vendor statement for ASR. Also: the us-api.together.ai guarantee 'covers only where those requests are processed, not where data is stored, logged, or routed', and ZDR disables passthrough models.",
+      "evidence_url": "https://docs.together.ai/docs/privacy-and-security ; https://docs.together.ai/docs/serverless/models",
+      "proposed_correction": "§3.5: 'Together states full precision (privacy page) but its serverless table lists FP8/NVFP4 for several chat models; ASR precision not listed - treat as vendor claim.' Add the us-api processing-only caveat to the Together residency text."
+    },
+    {
+      "finding_id": "F-WS01C-COM-017",
+      "severity": "minor",
+      "location": "WS01C-models.json Replicate routes .training_use ('Not stated on Replicate data-retention page'); report §3.4 Replicate row ('Training use: Not stated')",
+      "claim": "Replicate training use not stated",
+      "issue_type": "other",
+      "verdict": "corrected",
+      "evidence": "Replicate Terms s5.2 'Consent to Use Customer Data': licence to use Customer Data (Inputs and Outputs) 'to the extent necessary to provide the Output, train and generate Customer Derivative Models, provide the Services under these Terms, and create and compile Resultant Data', where Resultant Data is 'aggregated and anonymized' usage data; s5.1 Customer owns Customer Data and Output (commercial use permitted subject to model licences). No grant to train Replicate's general models was found. Interpretation, not legal advice.",
+      "evidence_url": "https://replicate.com/terms",
+      "proposed_correction": "training_use: 'Terms s5.2 limit use of inputs/outputs to providing the service, customer-requested derivative (fine-tuned) models and aggregated/anonymised Resultant Data; no general-model training grant found.'"
+    },
+    {
+      "finding_id": "F-WS01C-COM-020",
+      "severity": "minor",
+      "location": "WS01C-models.json coherelabs/cohere-transcribe-03-2026 > routes[Cohere (developer's own API)].price_notes ('AA price field 0 (Cohere pricing not captured)'); record notes ('fal is the only verified third-party host'); report §3.1 Cohere rows",
+      "claim": "Cohere own-API price unknown (AA shows 0); fal is the only verified third-party host",
+      "issue_type": "pricing",
+      "verdict": "corrected",
+      "evidence": "Cohere docs (Transcribe page, Availability): 'You can access Cohere Transcribe models via our API for free, low-setup experimentation subject to rate limits ... For production deployment without rate limits, provision a dedicated Model Vault ... Model Vault is priced per GPU, per hour'. Model details: cohere-transcribe-03-2026 'Maximum file size: 25MB', 'License: Apache 2.0'; models page lists it 'Live'. Cohere models page: 'Cohere Transcribe (cohere-transcribe-03-2026) is available on Microsoft Foundry under coherelabs-cohere-transcribe-03-2026'. Cohere also recommends Transcribe 2 for new projects (newer models outside this lens; passed to identity reviewers).",
+      "evidence_url": "https://docs.cohere.com/docs/transcribe ; https://docs.cohere.com/docs/models",
+      "proposed_correction": "Cohere route: 'Free API for experimentation, rate-limited (explains AA $0); production via Model Vault billed per GPU-hour; 25 MB file limit.' Add Microsoft Foundry ('coherelabs-cohere-transcribe-03-2026', vendor-stated, not verified on Foundry) as a further host candidate; drop 'only verified third-party host' or qualify it."
+    },
+    {
+      "finding_id": "F-WS01C-COM-021",
+      "severity": "minor",
+      "location": "report §3.4 row 'SageMaker, Bedrock Marketplace, Microsoft Foundry: Customer-controlled (runs in the customer's account) | n/a | Customer-chosen region'; WS01C-models.json microsoft/phi-4-multimodal-instruct > routes[Microsoft Foundry (Serverless API or Managed Compute)] data_retention/training_use null",
+      "claim": "Microsoft Foundry routes are customer-controlled deployments in the customer's account",
+      "issue_type": "privacy",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "True for managed compute ('You manage the infrastructure for these managed compute resources'). For serverless API deployments (offered for Phi-4-multimodal) Microsoft hosts the model: 'Microsoft acts as the data processor for prompts and outputs ... Microsoft doesn't share these prompts and outputs with the model provider ... doesn't use these prompts and outputs to train or improve Microsoft models, the model provider's models, or any third party's models. Models are stateless ... Prompts and outputs are processed within the geography specified during deployment' (may move between regions within the geography).",
+      "evidence_url": "https://learn.microsoft.com/en-us/azure/foundry-classic/how-to/concept-data-privacy",
+      "proposed_correction": "Split the Foundry row: managed compute = customer-managed; serverless (Phi-4-MM) = Microsoft-hosted processor, no sharing with model provider, no training, stateless, processed within chosen geography. Fill the Phi-4 route data_retention/training_use accordingly."
+    },
+    {
+      "finding_id": "F-WS01C-COM-022",
+      "severity": "minor",
+      "location": "report §3.4 HF router row ('Passes through to the provider's policy'); WS01C-models.json Hugging Face Inference Providers router routes",
+      "claim": "HF router retention/training simply pass through to the provider's policy",
+      "issue_type": "privacy",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "HF security page: 'Hugging Face does not store any user data for training purposes. We do not store the request body or response when routing requests through Hugging Face. Logs are kept for debugging purposes for up to 30 days, but no user data or tokens are stored.' HF routing page: 'For language models, speech and embeddings, OpenRouter picks a provider serving the model.' So there is an HF (and, for provider selection, OpenRouter) routing layer; OpenRouter's handling of speech payloads on this path is not documented on the HF pages checked.",
+      "evidence_url": "https://huggingface.co/docs/inference-providers/security ; https://huggingface.co/docs/inference-providers/routing",
+      "proposed_correction": "HF row: 'HF does not store bodies/responses; debug logs <=30 days without user data; provider policy then applies; speech provider selection is delegated to OpenRouter (data handling of that hop not documented) - pin the provider with a :provider suffix for privacy-sensitive audio.'"
+    },
+    {
+      "finding_id": "F-WS01C-COM-023",
+      "severity": "minor",
+      "location": "report §4 C5 ('about 20% markup on Nova-3'); §3.1 'Proprietary partner models'; B-WS01C-203/209/212",
+      "claim": "Deepgram direct prices $0.258/h batch and $0.462/h streaming (AA), so Cloudflare charges ~20% more for Nova-3",
+      "issue_type": "pricing",
+      "verdict": "unverifiable",
+      "evidence": "Arithmetic is correct given the inputs (0.312/0.258 = 1.21; 0.552/0.462 = 1.19). The Deepgram first-party price could not be checked: deepgram.com/pricing fails the TLS revocation check via curl and WebFetch returned HTTP 503 (not circumvented). developers.deepgram.com (reachable) MIP page has no price list. Cloudflare's own figures ($0.0052/min HTTP, $0.0092/min WebSocket, $0.0077/min Flux) are confirmed.",
+      "evidence_url": "https://developers.cloudflare.com/workers-ai/platform/pricing/ ; https://deepgram.com/pricing (unreachable)",
+      "proposed_correction": "Keep the comparison labelled 'Deepgram direct price from AA (Tier B), not first-party verified'; note that Deepgram pricing tiers/plans (and any MIP opt-out pricing impact) could change the markup."
+    },
+    {
+      "finding_id": "F-WS01C-COM-024",
+      "severity": "minor",
+      "location": "WS01C-models.json DeepInfra and Prime Intellect routes (price_batch_usd_per_hour 0.027 / 0.12 / 0.18 / 0.06 from AA; retention/training null); report §3.6 item 3 (Nemotron 3.5 Transcribe on DeepInfra ~$0.12/h)",
+      "claim": "DeepInfra prices (AA-listed) and DeepInfra/Prime Intellect policies",
+      "issue_type": "missing-source",
+      "verdict": "unverifiable",
+      "evidence": "Not attempted: deepinfra.com, api.deepinfra.com, primeintellect.ai, docs.primeintellect.ai are blocked by the corporate web filter (per task instruction, not circumvented). Workstream source for these prices is AA (S-WS01C-077), which was not re-fetched under this lens. The workstream already labels these AA-only / Not Independently Verified, which is correct. Decision relevance: §3.6 item 3 headlines Nemotron 3.5 Transcribe on DeepInfra; price, retention, training-use and ToS (incl. BYOK) for that route remain unverified by both workstream and audit.",
+      "proposed_correction": "Keep labels; add to §3.6 item 3 that DeepInfra's price, data-retention, training-use and ToS are unverified and must be checked before adoption."
+    }
+  ],
+  "confirmed": [
+    {
+      "claim": "P01 Groq whisper-large-v3 $0.111/h and whisper-large-v3-turbo $0.04/h; minimum billed length 10 s; turbo has no translation",
+      "evidence_url": "https://console.groq.com/docs/speech-to-text"
+    },
+    {
+      "claim": "P03 Groq free plan 20 RPM / 2K RPD / 7.2K ASH / 28.8K ASD for both Whisper models; developer plan 200K ASH + 300 RPM (v3), 400K ASH + 400 RPM (turbo); 100 MB",
+      "evidence_url": "https://console.groq.com/docs/rate-limits ; https://console.groq.com/docs/models"
+    },
+    {
+      "claim": "P04 Groq: customer data not retained by default; reliability/abuse logs up to 30 days; ZDR available to all customers and covers /audio/transcriptions",
+      "evidence_url": "https://console.groq.com/docs/your-data"
+    },
+    {
+      "claim": "P05 Groq distil-whisper-large-v3-en shutdown 08/23/25, replacement whisper-large-v3-turbo",
+      "evidence_url": "https://console.groq.com/docs/deprecations"
+    },
+    {
+      "claim": "P06 Cloudflare whisper-large-v3-turbo $0.000513/audio-min (46.63 neurons) at $0.011/1,000 neurons -> $0.0308/h; 10,000 free neurons/day on Free and Paid plans (pricing table rounds to $0.0005)",
+      "evidence_url": "https://developers.cloudflare.com/workers-ai/platform/pricing/ ; https://developers.cloudflare.com/workers-ai/models/whisper-large-v3-turbo/"
+    },
+    {
+      "claim": "P07 Cloudflare @cf/openai/whisper $0.000453/audio-min (41.14 neurons) -> $0.0272/h",
+      "evidence_url": "https://developers.cloudflare.com/workers-ai/models/whisper/"
+    },
+    {
+      "claim": "P08 Cloudflare nova-3 $0.0052/min HTTP, $0.0092/min WebSocket; flux $0.0077/min WebSocket, linear16 only, mip_opt_out default false",
+      "evidence_url": "https://developers.cloudflare.com/workers-ai/platform/pricing/ ; https://developers.cloudflare.com/workers-ai/models/flux/"
+    },
+    {
+      "claim": "P09 Cloudflare Automatic Speech Recognition task 720 requests per minute (page last updated Dec 11, 2026)",
+      "evidence_url": "https://developers.cloudflare.com/workers-ai/platform/limits/"
+    },
+    {
+      "claim": "P10 Cloudflare Workers AI: zero data retention for standard inference; 'Cloudflare does not use Customer Content processed by Workers AI to train AI models' (page updated Oct 16, 2026)",
+      "evidence_url": "https://developers.cloudflare.com/workers-ai/platform/data-usage/"
+    },
+    {
+      "claim": "P11 Cloudflare whisper-tiny-en Beta, Deprecated 11/20/2026",
+      "evidence_url": "https://developers.cloudflare.com/workers-ai/models/whisper-tiny-en/"
+    },
+    {
+      "claim": "P12 Together whisper-large-v3 and parakeet-tdt-0.6b-v3 $0.0015/min standard, $0.0035/min realtime",
+      "evidence_url": "https://docs.together.ai/docs/serverless/models ; https://www.together.ai/pricing"
+    },
+    {
+      "claim": "P13 Together limits: 80 MB direct upload (HTTP 413), 1 GB URL fetch, 4 h per request; diarize with min_speakers/max_speakers",
+      "evidence_url": "https://docs.together.ai/docs/inference/transcription/overview ; https://docs.together.ai/docs/inference/transcription/features"
+    },
+    {
+      "claim": "P14 Together: new organizations start with ZDR; training opt-in off by default; US geo inference via us-api.together.ai for select serverless models; EU via VPC/dedicated",
+      "evidence_url": "https://docs.together.ai/docs/privacy-and-security"
+    },
+    {
+      "claim": "P15 fal-ai/cohere-transcribe '$0.00006944444 per seconds' (basis unstated; x3600 = $0.25/h, workstream correctly flags 'presumed audio seconds'); fal-ai/whisper '$0 per compute seconds'; diarize, num_speakers, chunk_level, batch_size 1-64",
+      "evidence_url": "https://fal.ai/models/fal-ai/cohere-transcribe/llms.txt ; https://fal.ai/models/fal-ai/whisper/llms.txt"
+    },
+    {
+      "claim": "P16 fal Privacy Policy last updated July 22, 2026; Team Account members may view AI model requests including input and output data; account personal data deleted within 30 days of closure",
+      "evidence_url": "https://fal.ai/legal/privacy-policy"
+    },
+    {
+      "claim": "P17 Replicate: API prediction inputs, outputs, files and logs removed after one hour by default; web-created predictions kept indefinitely",
+      "evidence_url": "https://replicate.com/docs/topics/predictions/data-retention"
+    },
+    {
+      "claim": "P18 Replicate GPU prices: T4 $0.000225/s, L40S $0.000975/s ($3.51/h), A100 80GB $0.0014/s ($5.04/h), H100 $0.001525/s ($5.49/h)",
+      "evidence_url": "https://replicate.com/pricing"
+    },
+    {
+      "claim": "P19 HF Inference Providers: no markup ('same rates as the provider, with no additional fees'); PRO $2.00 monthly credits; hf-inference billed compute time x hardware price; 'As of July 2025, hf-inference focuses mostly on CPU inference'; speech routed via 'OpenRouter picks a provider'; STT endpoint router.huggingface.co/v1/audio/transcriptions",
+      "evidence_url": "https://huggingface.co/docs/inference-providers/pricing ; https://huggingface.co/docs/inference-providers/routing"
+    },
+    {
+      "claim": "P20 Lemonfox: $5/month incl. 10M credits = 30 h STT; $0.50 per extra 1M credits = 3 h; EU endpoint eu-api.lemonfox.ai with 20% surcharge ($0.60 per 3 h); 100 MB upload / 1 GB URL; speaker_labels max 4 speakers; 1-month free trial; 'All data is deleted immediately after processing' (privacy policy adds: 'We never store or log the content of the requests ... unless it is necessary for the operation of the service or required by law')",
+      "evidence_url": "https://www.lemonfox.ai/ ; https://www.lemonfox.ai/apis/speech-to-text ; https://www.lemonfox.ai/privacy"
+    },
+    {
+      "claim": "P21 OVHcloud whisper-large-v3 $0.1626/hour of audio, 3h, 2048 MB, added Jul 15, 2025, page licence 'Apache 2.0'; turbo $0.05087/hour of audio, 0.81B, page licence 'Apache 2.0'",
+      "evidence_url": "https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/whisper-large-v3/ ; https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/whisper-large-v3-turbo/"
+    },
+    {
+      "claim": "P27 openai/whisper-large-v3-turbo HF card licence mit (so OVH 'Apache 2.0' label conflicts with both HF card and OpenAI README)",
+      "evidence_url": "https://huggingface.co/api/models/openai/whisper-large-v3-turbo"
+    },
+    {
+      "claim": "P28 HF licence metadata matches workstream for: parakeet-tdt-0.6b-v3/v2 cc-by-4.0; canary-qwen-2.5b cc-by-4.0; Qwen3-ASR-1.7B/0.6B apache-2.0; CohereLabs/cohere-transcribe-03-2026 apache-2.0 with gated=auto; Voxtral Mini 4B Realtime/Small 24B/Mini 3B apache-2.0; MOSS-Transcribe-Diarize apache-2.0; Phi-4-multimodal-instruct mit; granite-speech-4.1-2b apache-2.0; parakeet-ultra cc-by-4.0; distil-large-v3 mit",
+      "evidence_url": "https://huggingface.co/api/models/<repo> (21 repos queried 2026-12-13)"
+    },
+    {
+      "claim": "P29/P30 Nemotron 3.5 Transcribe and Nemotron 3.5 ASR Streaming: license other / openmdw-1.1 (link openmdw.ai/license/1-1); Nemotron-3-Diarization openmdw-1.1; nemotron-speech-streaming-en-0.6b nvidia-open-model-license; all ungated",
+      "evidence_url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B ; https://huggingface.co/api/models/nvidia/nemotron-speech-streaming-en-0.6b"
+    },
+    {
+      "claim": "P25 OpenAI whisper-1: 'Status: Deprecated', $0.006/min, rate limits Free 3 RPM / 200 RPD, Build 2,500 RPM, Launch 7,500 RPM, Grow 10,000 RPM; page does not name the open checkpoint",
+      "evidence_url": "https://developers.openai.com/api/docs/models/whisper-1"
+    },
+    {
+      "claim": "P22 NVIDIA build: free development API, 'Your API requests may be rate limited. Traffic from other users may cause throttling.'; parakeet-ctc-1.1b model use governed by 'NVIDIA Community Model License'; parakeet-tdt-0.6b-v2 by 'NVIDIA AI Foundation Models Community License'; parakeet v2 playground upload max 5 minutes; Whisper playground 'Your audio input will not be stored by NVIDIA'",
+      "evidence_url": "https://build.nvidia.com/nvidia/parakeet-ctc-1_1b-asr ; https://build.nvidia.com/nvidia/parakeet-tdt-0_6b-v2 ; https://build.nvidia.com/openai/whisper-large-v3"
+    },
+    {
+      "claim": "P23 NVIDIA canary-1b-asr: 'Deprecated' badge and 'This NIM Endpoint has been deprecated'",
+      "evidence_url": "https://build.nvidia.com/nvidia/canary-1b-asr"
+    },
+    {
+      "claim": "P24 Baseten dedicated GPU prices: L4 $0.01414/min (~$0.85/h), A100 $4.00/h, H100 $0.10833/min ($6.50/h), RTX PRO 6000 $0.06667/min ($4.00/h), B200 $9.98/h; Whisper library page 'License MIT', 1800x RTF claim, RTX PRO 6000 concurrency 8 (real-time) / 16 (batch); derived $4.00/1800, $4.00/64, $4.00/32 arithmetic correct",
+      "evidence_url": "https://www.baseten.co/pricing/ ; https://www.baseten.co/library/whisper/"
+    },
+    {
+      "claim": "P35 Mistral voxtral-small-2507: GA, Apache 2.0, audio input $0.004/min (= AA's $0.24/h) plus $0.1/M input and $0.3/M output tokens",
+      "evidence_url": "https://docs.mistral.ai/models/model-cards/voxtral-small-25-07 ; https://docs.mistral.ai/inference/pricing"
+    },
+    {
+      "claim": "P36 OpenRouter Voxtral Small 24B: single provider Mistral, tag 'mistral/zdr', pricing prompt 0.0000001, completion 0.0000003, audio 0.0001; OpenRouter's documented pricing object ('USD per token/request/unit') does not define an 'audio' key, so the unit is indeed undocumented",
+      "evidence_url": "https://openrouter.ai/api/v1/models/mistralai/voxtral-small-24b-2507/endpoints ; https://openrouter.ai/docs/overview/models"
+    },
+    {
+      "claim": "P38 Microsoft Foundry openai-whisper-large-v3: Version 8, Generally available, batch samples 'coming soon'; licence deferred to HF model card",
+      "evidence_url": "https://ai.azure.com/catalog/models/openai-whisper-large-v3"
+    },
+    {
+      "claim": "Together serverless billing: 'Speech-to-text and text-to-speech: Per second of audio', no minimums; Deepgram Nova-3/Flux dedicated-only on Together",
+      "evidence_url": "https://docs.together.ai/docs/serverless/overview#pricing ; https://docs.together.ai/docs/inference/transcription/overview"
+    },
+    {
+      "claim": "fal Wizper: '[Experimental] Whisper v3 Large -- but optimized by our inference wizards. Same WER, double the performance!', '$0 per compute seconds', max_segment_len 10-29",
+      "evidence_url": "https://fal.ai/models/fal-ai/wizper/llms.txt"
+    },
+    {
+      "claim": "All 20 AA price rows convert correctly (pricePer1kMinutes x 0.06 = $/h) and all first-party conversions (Groq, Cloudflare neurons, Together, fal, Lemonfox, OVH, Cloudflare free allocation ~214 min/day) are arithmetically correct",
+      "evidence_url": "data/partials/WS01C-benchmarks.csv (rows B-WS01C-001..018, 040..042, 051..212)"
+    },
+    {
+      "claim": "Cohere Transcribe 03-2026: Apache 2.0 (Cohere docs and HF metadata), HF repo gated=auto, 14 languages, 25 MB on Cohere API",
+      "evidence_url": "https://docs.cohere.com/docs/transcribe ; https://huggingface.co/api/models/CohereLabs/cohere-transcribe-03-2026"
+    }
+  ],
+  "notes": "claims_checked counts claim groups (confirmed groups + findings); several groups bundle many atomic checks (20 AA price-row conversions, 21 HF licence-metadata lookups, per-GPU price lists). AA values were checked for conversion arithmetic only, not re-fetched. Platform-capture and consent sub-lens: not applicable (WS01C makes no capture/consent statements); legal statements checked were C3 licence verdicts, the BYOK paragraph and the OpenMDW hedge. Highest-impact items: Mistral voxtral-mini-transcribe-realtime-2602 API deprecated 2026-10-31, retiring 2027-04-30 (critical); BYOK-on-every-host unsupported (OpenAI Services Agreement 3.3(g), Replicate credential clause); NVIDIA API trial uses inputs to improve models and bars personal data, unsuitable for meeting audio; fal stores request I/O 90 days by default; Together Nemotron streaming price conflict ($0.0045 vs $0.0015/min); OpenAI whisper-1 shutdown 2027-02-26; Cloudflare/Deepgram MIP opt-out has pricing impact; C3 'route terms not checkpoint licence' refuted; Whisper weights MIT per OpenAI README. Out-of-lens observations for other reviewers: Cohere Transcribe 2 and Transcribe 2 Nano ('Open-weight 450M') exist and Cohere recommends Transcribe 2 for new projects (possible missing records); Cohere Transcribe 03-2026 also on Microsoft Foundry; Mistral successor 'Voxtral Mini Transcribe Realtime 3' open-weight status not verified. Licence and ToS readings are quotations for product review, not legal advice.",
+  "claims_checked": 58,
+  "confirmed_count": 34
+}

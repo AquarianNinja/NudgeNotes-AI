@@ -1,0 +1,4 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+multi-hike-fleurs-ko-cer,openai/gpt-4o-transcribe,True,2.5,2.5,10.0,10.0,1,B-WS07-008,monolingual control in HiKE,B,B-WS07-008
+multi-hike-fleurs-ko-cer,openai/whisper-large,True,3.2,2.5,7.8125,5.0,1,B-WS07-010,monolingual control in HiKE,B,B-WS07-010
+multi-hike-fleurs-ko-cer,funaudiollm/sensevoicesmall,True,6.4,2.5,3.9062,0.0,1,B-WS07-012,monolingual control in HiKE,B,B-WS07-012

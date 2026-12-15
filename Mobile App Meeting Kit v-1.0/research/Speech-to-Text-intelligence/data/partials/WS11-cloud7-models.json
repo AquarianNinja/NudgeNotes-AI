@@ -1,0 +1,389 @@
+[
+ {
+  "model_id": "nari/qwen3-asr-fast",
+  "name": "Nari Labs Qwen3-ASR Fast (hosted, qwen3-asr-fast)",
+  "developer": "Nari Labs (serving); underlying Qwen3-ASR model by Qwen team (Alibaba)",
+  "category": "dedicated-asr",
+  "openness": "open-weight",
+  "version": "API model id 'qwen3-asr-fast' (Fast class). Underlying Qwen3-ASR checkpoint/size and revision not stated in Nari docs",
+  "release_date": null,
+  "architecture": "Qwen3-ASR (audio encoder + LLM decoder; offline recognizer) served in streaming mode with Nari's DEVL draft-then-verify scheduler (per vendor paper); serving details beyond the paper not disclosed",
+  "parameters": null,
+  "weights_available": null,
+  "weights_url": null,
+  "license_weights": null,
+  "license_code": null,
+  "commercial_use": "yes",
+  "lifecycle": "GA",
+  "deprecation_notes": "No deprecation notice found (docs have no changelog or status page; /changelog returns 404). 'GA' is inferred: the docs carry no GA, preview or beta label for either STT model. Nari Terms (effective 2026-09-17) say services may change or include beta features.",
+  "deployment": [
+   "cloud-hosted-open-weight"
+  ],
+  "languages": "30 language codes accepted by the API (ar, cs, da, de, el, en, es, fa, fi, fil, fr, hi, hu, id, it, ja, ko, mk, ms, nl, pl, pt, ro, ru, sv, th, tr, vi, yue, zh) or automatic recognition when language is omitted",
+  "language_detection": "yes",
+  "code_switching": "unknown",
+  "punctuation_casing": "yes",
+  "keyword_prompting": "prompt (free-text names/terminology applied to every utterance)",
+  "timestamps": "word",
+  "streaming": "native",
+  "batch": false,
+  "long_form": "Realtime WebSocket only; each utterance limited to 36 s of input audio (auto-finalised with commit_reason max_duration, connection stays open); idle timeout 60 s; one connection can carry many utterances. No batch/file endpoint documented",
+  "native_diarization": "no",
+  "diarization_notes": "No diarization or speaker fields documented in the realtime API or AsyncAPI spec",
+  "max_speakers": null,
+  "hallucination_notes": null,
+  "routes": [
+   {
+    "provider": "Nari Labs",
+    "model_identifier": "qwen3-asr-fast",
+    "endpoint": "wss://api.narilabs.com/v1/realtime?intent=transcription",
+    "api_types": [
+     "WebSocket"
+    ],
+    "streaming": "native",
+    "price_batch_usd_per_hour": null,
+    "price_stream_usd_per_hour": 0.12,
+    "price_notes": "USD 0.12 per input audio hour (Fast class, positioned for sub-50 ms server-side time-to-final-segment); sibling Standard model 'qwen3-asr' USD 0.06/h. Prepaid USD credits that do not expire; billed on accepted input audio duration including silence (audio accepted before an interrupted connection is still charged). Volume discounts on request",
+    "free_tier": "None stated (prepaid credits)",
+    "max_file_size": null,
+    "max_duration": "36 s per utterance (session limit); 128 KiB per JSON message",
+    "formats": "Raw 16 kHz mono PCM16 little-endian, base64 in JSON input_audio_buffer.append events; no WAV header",
+    "rate_limits": "Paid Tier 1 (single credit purchase >= USD 100): 20 concurrent STT connections per organization per API region, shared by Standard and Fast; Enterprise custom",
+    "regions_residency": "Rate limits are 'per organization in each API region' but regions are not listed; Privacy Policy: processing in the United States and other countries",
+    "data_retention": "No specific retention period stated; Privacy Policy says it 'does not promise zero retention or immediate deletion of every backup'",
+    "training_use": "Privacy Policy/Terms (effective 2026-09-17): customer content is stored de-identified for analytics, benchmarking, research and product development, and Nari 'may in the future' use it for model training, fine-tuning and evaluation after notice and consent where required (policy: 'not a representation that training on customer content is currently taking place'); subject to any written agreement; no API opt-out described",
+    "byok": "yes",
+    "auth": "API key (Authorization: Bearer header on the WebSocket handshake)",
+    "sdks": "None; raw WebSocket (Python websockets examples)",
+    "source_ids": [
+     "S-WS11CLOUD7-001",
+     "S-WS11CLOUD7-002",
+     "S-WS11CLOUD7-003",
+     "S-WS11CLOUD7-004",
+     "S-WS11CLOUD7-005"
+    ],
+    "verified_on": "2026-12-13"
+   }
+  ],
+  "strengths": [
+   "Very low streaming price (USD 0.12/h; Standard tier USD 0.06/h)",
+   "Fast final-segment latency is its design target (vendor: sub-50 ms server-side TTFS); Coval probe shows ~38-42 ms TTFS (single clip, us-east-1; WS03 rows B-WS03-3049/-3051, source S-WS03-026)",
+   "Word timestamps (asynchronous alignment), prompt biasing, server VAD or manual commit"
+  ],
+  "weaknesses": [
+   "Underlying Qwen3-ASR size/revision not disclosed in product docs",
+   "Streaming-only, 16 kHz PCM16 only, 36 s utterance cap; no batch/file API",
+   "No diarization",
+   "Privacy terms allow de-identified customer content for future training; no retention period",
+   "Small new provider; concurrency 20 connections at Paid Tier 1"
+  ],
+  "source_ids": [
+   "S-WS11CLOUD7-001",
+   "S-WS11CLOUD7-002",
+   "S-WS11CLOUD7-003",
+   "S-WS11CLOUD7-004",
+   "S-WS11CLOUD7-005",
+   "S-WS11CLOUD7-006",
+   "S-WS11CLOUD7-007"
+  ],
+  "confidence": "high",
+  "notes": "Identity verified: Nari docs list STT model id 'qwen3-asr-fast' (and 'qwen3-asr'); the Coval runner calls this exact id on the same endpoint, so the orphan id is correct. Nari's own DEVL paper (arXiv 2611.20064, 2026-11-15) states DEVL 'powers our hosted Qwen3-ASR service' (Coval: 1st TTFS 44 ms median, 2nd WER 3.6% in Sept 2026) and its experiments serve Qwen3-ASR-1.7B on one A100, but neither the paper nor the docs state that the hosted API checkpoint is Qwen3-ASR-1.7B, so it is NOT aliased to qwen/qwen3-asr-1.7b (possible future route if Nari confirms). openness reflects the underlying Qwen3-ASR family (published open weights, Apache-2.0 per catalog); weights_available left null because the served checkpoint may be a modified/unspecified one. The Standard 'qwen3-asr' id is a separate API id not covered by benchmark rows; not recorded here. Release date not published (paper: developed summer 2026; on Coval by Sept 2026). punctuation_casing 'yes' rests only on the docs' example output ('Hello, welcome to Nari Labs.'); no formatting option or statement is documented.",
+  "verification_status": "official-verified"
+ },
+ {
+  "model_id": "bytedance/doubao-asr",
+  "name": "Doubao ASR 1.0 (Volcengine big-model ASR 1.0; 'Doubao-ASR' in Qwen3-ASR report)",
+  "developer": "ByteDance (Volcengine / ByteDance Seed)",
+  "category": "dedicated-asr",
+  "openness": "proprietary",
+  "version": "Doubao streaming speech recognition model 1.0 (X-Api-Resource-Id volc.bigasr.sauc.duration / volc.bigasr.sauc.concurrent) and Doubao recording-file recognition model 1.0 (volc.bigasr.auc). Benchmark label 'Doubao-ASR' / 'Doubao-ASR-1.0' (Qwen team); which of the two 1.0 APIs was called is not stated",
+  "release_date": null,
+  "architecture": "Not disclosed on Volcengine pages; the Qwen3-ASR report cites the Seed-ASR paper (Bai et al., 2024; LLM-based speech recognition) for 'Doubao-ASR'",
+  "parameters": null,
+  "weights_available": false,
+  "weights_url": null,
+  "license_weights": null,
+  "license_code": null,
+  "commercial_use": "yes",
+  "lifecycle": "GA",
+  "deprecation_notes": "LEGACY GENERATION, no vendor deprecation. Superseded by Doubao speech recognition model 2.0 (released 2025-12 per Volcengine product news; catalog record bytedance/seed-asr-2.0). Volcengine lists the 1.0 'big-model streaming/file ASR' prices under '历史模型价格' (historical model prices; the streaming entry is still labelled 正式版, production edition), and the model list reportedly documents only 2.0 resource IDs, while the streaming (2026-08-06) and file (2026-06-26) API docs still accept the 1.0 volc.bigasr.* resource IDs. No deprecation, 下线 (offline) or shutdown notice and no shutdown date on the pricing page (2026-11-23), product news (2026-11-23), product overview or API docs. Skeptic pass changed lifecycle from 'deprecated' (a workstream mapping of the 'historical' label) to 'GA' because no vendor deprecation exists; prefer 2.0 for new integration",
+  "deployment": [
+   "cloud-api"
+  ],
+  "languages": "Shared 1.0/2.0 API docs: with no language set, Mandarin Chinese + English + Chinese dialects (Shanghainese, Minnan, Sichuan, Shaanxi, Cantonese and others); stream-input (nostream) mode accepts a language code (ja-JP, id-ID, es-MX, pt-BR, de-DE, fr-FR, ko-KR, fil-PH, ms-MY, th-TH, ar-SA, it-IT, ...) and enable_auto_lang covers 25 languages. Docs do not separate language support by model generation",
+  "language_detection": "yes",
+  "code_switching": "claimed",
+  "punctuation_casing": "yes",
+  "keyword_prompting": "context field: hotwords (bidirectional streaming 100 tokens; stream-input and file up to 5,000 words) and dialogue context (800 tokens / 20 turns); hotword tables in console",
+  "timestamps": "word",
+  "streaming": "native",
+  "batch": true,
+  "long_form": "File recognition: audio <=5 h (product overview), <512 MB; streaming: long audio supported over one WebSocket; stream-input mode returns results after 15 s of audio or on the last packet",
+  "native_diarization": "yes",
+  "diarization_notes": "enable_speaker_info (CN/EN only; requires default/zh-CN language) with ssd_version '200'; the streaming API doc says this is recommended with ASR 2.0 and 'not recommended' with ASR 1.0; file API says results are good within 10 speakers; overlapping speech not separated (catalog WS01B)",
+  "max_speakers": null,
+  "hallucination_notes": null,
+  "routes": [
+   {
+    "provider": "Volcengine (ByteDance, mainland China)",
+    "model_identifier": "X-Api-Resource-Id volc.bigasr.sauc.duration (hourly) / volc.bigasr.sauc.concurrent (concurrency-priced)",
+    "endpoint": "wss://openspeech.bytedance.com/api/v3/sauc/bigmodel ; wss://openspeech.bytedance.com/api/v3/sauc/bigmodel_async ; wss://openspeech.bytedance.com/api/v3/sauc/bigmodel_nostream",
+    "api_types": [
+     "WebSocket",
+     "SDK"
+    ],
+    "streaming": "native",
+    "price_batch_usd_per_hour": null,
+    "price_stream_usd_per_hour": 0.6736,
+    "price_notes": "Historical-model price list: 大模型流式语音识别 PAYG CNY 4.5/h; prepaid 1-year packs CNY 4.4/h (30 h) down to CNY 2.4/h (300,000 h) = USD 0.659-0.359/h; concurrency edition CNY 1,500/concurrency/month (USD 224.53) with no per-hour fee; default 10 concurrency, extra CNY 100/concurrency/month. Converted at ECB 2026-12-11 cross rate 6.6806 CNY/USD. Current 2.0 streaming is CNY 1/h",
+    "free_tier": "Not verified",
+    "max_file_size": null,
+    "max_duration": null,
+    "formats": "Shared API doc: 100-200 ms packets recommended (200 ms optimal for bidirectional mode); codec list not captured",
+    "rate_limits": "Default 10 concurrency (historical price list)",
+    "regions_residency": "Mainland China (openspeech.bytedance.com); Volcengine account required (Not Independently Verified for foreign entities)",
+    "data_retention": "Not stated on ASR pages reviewed; terms allow log retention for statutory periods where content moderation applies",
+    "training_use": "Generative model service terms 3.13: no storing/using customer data to train or optimise the service except with written consent, troubleshooting, legal compliance or moderation",
+    "byok": "yes",
+    "auth": "X-Api-App-Key (APP ID) + X-Api-Access-Key (access token) on the old console; X-Api-Key on the new console",
+    "sdks": "Volcengine big-model streaming ASR SDK (iOS/Android) and demos",
+    "source_ids": [
+     "S-WS11CLOUD7-008",
+     "S-WS11CLOUD7-009",
+     "S-WS11CLOUD7-014"
+    ],
+    "verified_on": "2026-12-13"
+   },
+   {
+    "provider": "Volcengine (ByteDance, mainland China)",
+    "model_identifier": "X-Api-Resource-Id volc.bigasr.auc (file recognition model 1.0, standard)",
+    "endpoint": "https://openspeech.bytedance.com/api/v3/auc/bigmodel/submit ; https://openspeech.bytedance.com/api/v3/auc/bigmodel/query",
+    "api_types": [
+     "REST"
+    ],
+    "streaming": "none",
+    "price_batch_usd_per_hour": 0.3443,
+    "price_stream_usd_per_hour": null,
+    "price_notes": "Historical-model price list: 大模型录音文件识别（标准版） PAYG CNY 2.3/h; prepaid CNY 2.2/h (30 h) down to CNY 1.2/h (300,000 h) = USD 0.329-0.180/h. Converted at 6.6806 CNY/USD. The same list prices legacy turbo at CNY 4.5/h and idle at CNY 1.2/h, but the current model list files the turbo (volc.bigasr.auc_turbo) and idle (volc.bigasr.auc_idle) IDs under the 2.0 family, so they are not attributed to 1.0 here",
+    "free_tier": "Not verified",
+    "max_file_size": "<512 MB",
+    "max_duration": "<=5 h",
+    "formats": null,
+    "rate_limits": "20 QPS; <=500 h of audio submitted per half hour",
+    "regions_residency": "Mainland China (openspeech.bytedance.com)",
+    "data_retention": "Not stated on ASR pages reviewed",
+    "training_use": "Generative model service terms 3.13 (see streaming route)",
+    "byok": "yes",
+    "auth": "X-Api-App-Key + X-Api-Access-Key (old console) or X-Api-Key (new console)",
+    "sdks": null,
+    "source_ids": [
+     "S-WS11CLOUD7-008",
+     "S-WS11CLOUD7-010",
+     "S-WS11CLOUD7-014"
+    ],
+    "verified_on": "2026-12-13"
+   }
+  ],
+  "strengths": [
+   "Strong Mandarin/dialect and singing results in the Qwen team's comparison (competitor-run, Tier C)",
+   "Word timestamps, hotwords/context, streaming and file modes"
+  ],
+  "weaknesses": [
+   "Legacy generation: 4.5x the price of 2.0 streaming (CNY 4.5/h vs 1/h) and reportedly no longer in the current model list (model-list body not re-readable in skeptic pass)",
+   "Mainland-China endpoint only; vendor does not recommend diarization with ASR 1.0",
+   "Retention terms not published on ASR pages"
+  ],
+  "source_ids": [
+   "S-WS11CLOUD7-008",
+   "S-WS11CLOUD7-009",
+   "S-WS11CLOUD7-010",
+   "S-WS11CLOUD7-011",
+   "S-WS11CLOUD7-012",
+   "S-WS11CLOUD7-013",
+   "S-WS11CLOUD7-014",
+   "S-WS11CLOUD7-015",
+   "S-WS11CLOUD7-016",
+   "S-WS11CLOUD7-019"
+  ],
+  "confidence": "medium",
+  "notes": "Identity: the Qwen3-ASR report and card (2026-01) label the baseline 'Doubao-ASR' and, in the song table, 'Doubao-ASR-1.0', and cite the Seed-ASR paper; Doubao ASR 2.0 was only released in 2025-12, so this record is defined as the 1.0 generation. CAVEAT (skeptic pass): only the song table (Table 7) carries the '-1.0' suffix; Tables 3/4 say plain 'Doubao-ASR', the report's v1 is dated 2026-01-29 (1-2 months after the 2.0 release) and no API call date is given, so assigning the unversioned rows to 1.0 is an inference, not stated by the authors. Neither source names the API route (streaming vs file) or access date, so the two 1.0 routes are both listed. ROW HYGIENE: of the 8 benchmark rows under this orphan id, the single StepFun row labelled 'Doubao ASR 2.0' (S-WS01B-111; confirmed on the StepFun page) belongs to catalog bytedance/seed-asr-2.0 and should be re-keyed; the 7 Qwen-team rows fit this record. The catalog (WS01B) records BytePlus international routes only for ASR 2.0; no international 1.0 route was found in this pass (BytePlus not re-checked). Prices on Volcengine are CNY list prices excluding any tax; BYOK = customer's own Volcengine account credentials.",
+  "verification_status": "official-verified"
+ },
+ {
+  "model_id": "bytedance/doubao",
+  "name": "Doubao speech recognition (generation and API not stated; MOSS benchmark label 'Doubao')",
+  "developer": "ByteDance (Volcengine)",
+  "category": "dedicated-asr",
+  "openness": "proprietary",
+  "version": "Not stated by the benchmark source. MOSS report calls it 'Doubao Speech Recognition Model' and links the generic Volcengine big-model ASR overview, which covers both 1.0 (volc.bigasr.*) and 2.0 (volc.seedasr.*) generations and both streaming and file modes",
+  "release_date": null,
+  "architecture": null,
+  "parameters": null,
+  "weights_available": false,
+  "weights_url": null,
+  "license_weights": null,
+  "license_code": null,
+  "commercial_use": "yes",
+  "lifecycle": "unknown",
+  "deprecation_notes": "Family label. If the run used the 1.0 generation it is now a historical-price model (see bytedance/doubao-asr); if 2.0, see bytedance/seed-asr-2.0 (GA, released 2025-12)",
+  "deployment": [
+   "cloud-api"
+  ],
+  "languages": "See candidate records; MOSS evaluated Chinese meeting sets (AISHELL-4, AliMeeting) plus internal Podcast and Movies sets",
+  "language_detection": "unknown",
+  "code_switching": "unknown",
+  "punctuation_casing": "yes",
+  "keyword_prompting": "unknown",
+  "timestamps": "unknown",
+  "streaming": "unknown",
+  "batch": true,
+  "long_form": "MOSS fed long-form meeting recordings (AISHELL-4, AliMeeting); how the Doubao API was called (file vs streaming, chunking) is not stated",
+  "native_diarization": "yes",
+  "diarization_notes": "cpCER values imply speaker-attributed output, so a Volcengine speaker-diarization option (enable_speaker_info, CN/EN) was presumably used; settings not stated by MOSS",
+  "max_speakers": null,
+  "hallucination_notes": null,
+  "routes": [
+   {
+    "provider": "Volcengine (ByteDance, mainland China)",
+    "model_identifier": "Not stated (candidates: volc.seedasr.auc / volc.bigasr.auc file recognition, or volc.seedasr.sauc.* / volc.bigasr.sauc.* streaming)",
+    "endpoint": "https://openspeech.bytedance.com/api/v3/auc/bigmodel/submit (file) or wss://openspeech.bytedance.com/api/v3/sauc/bigmodel* (streaming) - route not stated",
+    "api_types": [
+     "REST",
+     "WebSocket"
+    ],
+    "streaming": null,
+    "price_batch_usd_per_hour": null,
+    "price_stream_usd_per_hour": null,
+    "price_notes": "Unresolvable without the generation: 2.0 file CNY 0.8/h (USD 0.1197), 2.0 streaming CNY 1/h (USD 0.1497); 1.0 file standard CNY 2.3/h (USD 0.3443), 1.0 streaming CNY 4.5/h (USD 0.6736); ECB 2026-12-11 cross rate 6.6806 CNY/USD",
+    "free_tier": null,
+    "max_file_size": null,
+    "max_duration": null,
+    "formats": null,
+    "rate_limits": null,
+    "regions_residency": "Mainland China",
+    "data_retention": "Not stated on ASR pages reviewed",
+    "training_use": "Generative model service terms 3.13: no storing/using customer data for training or optimisation except with consent, troubleshooting, legal compliance or moderation",
+    "byok": "yes",
+    "auth": "Volcengine API credentials (X-Api-Key, or App Key + Access Key)",
+    "sdks": null,
+    "source_ids": [
+     "S-WS11CLOUD7-008",
+     "S-WS11CLOUD7-013",
+     "S-WS11CLOUD7-014"
+    ],
+    "verified_on": "2026-12-13"
+   }
+  ],
+  "strengths": [],
+  "weaknesses": [
+   "Benchmark label does not identify the model generation, mode or diarization settings, so results cannot be attributed to a callable model"
+  ],
+  "source_ids": [
+   "S-WS11CLOUD7-008",
+   "S-WS11CLOUD7-012",
+   "S-WS11CLOUD7-013",
+   "S-WS11CLOUD7-014",
+   "S-WS11CLOUD7-017",
+   "S-WS11CLOUD7-018"
+  ],
+  "confidence": "low",
+  "notes": "FAMILY LABEL, NOT A DISTINCT MODEL. The MOSS-Transcribe-Diarize card (2026-07) labels the system 'Doubao'; the MOSS technical report (arXiv 2601.01554, v1 2026-01-04, v7 current) calls it 'Doubao Speech Recognition Model' with a footnote to https://www.volcengine.com/docs/6561/1354871, a generic product overview covering both generations. The first report version (2026-01-04) came only weeks after Doubao ASR 2.0 was released (2025-12), and the run date is not given, so the result cannot be assigned to bytedance/doubao-asr (1.0) or bytedance/seed-asr-2.0. The Doubao product family itself is confirmed on official Volcengine pages, but verification_status is set to 'leaderboard-only' because the exact model behind this label is known only from the third-party benchmark; do not count it as a separate verified cloud model or rank it as a current option.",
+  "verification_status": "leaderboard-only"
+ },
+ {
+  "model_id": "ibm/watson-speech-to-text",
+  "name": "IBM Watson Speech to Text (service default model, no model parameter)",
+  "developer": "IBM",
+  "category": "dedicated-asr",
+  "openness": "proprietary",
+  "version": "Service default used when 'model' is omitted. Release notes (2022-03-15, 2022-08-19, 2023-02-15) say next-generation en-US_Multimedia 'will become the default' when previous-generation en-US_BroadbandModel is removed (all previous-generation models discontinued 2023-08-01), but no later entry confirms the switch; the models-use page (updated 2025-02-17) still says en-US_BroadbandModel (stale/contradictory). Current default Not Independently Verified. Model in force at the undated Picovoice run: most likely en-US_BroadbandModel (see notes)",
+  "release_date": null,
+  "architecture": "Not disclosed",
+  "parameters": null,
+  "weights_available": false,
+  "weights_url": null,
+  "license_weights": null,
+  "license_code": null,
+  "commercial_use": "yes",
+  "lifecycle": "GA",
+  "deprecation_notes": "Previous-generation models (including the former default en-US_BroadbandModel) were deprecated 2023-02-15 and discontinued from 2023-08-01. Next-generation en-US_Multimedia/en-US_Telephony are GA; IBM now promotes Large Speech Models (English LSM GA 2024-05-15; catalog ibm/watson-stt-lsm). No deprecation notice for next-generation models or the service found in release notes to 2026-06-29",
+  "deployment": [
+   "cloud-api",
+   "local-server"
+  ],
+  "languages": "Default model is US English only; other languages require an explicit model parameter (Lite plan advertises 38 pre-trained models across generations)",
+  "language_detection": "unknown",
+  "code_switching": "unknown",
+  "punctuation_casing": "unknown",
+  "keyword_prompting": "Custom language/acoustic models and grammars (Plus/Premium); 'hints' parameter GA 2025-10-07 per release notes (model coverage not verified). Next-generation models (incl. en-US_Multimedia) do not support acoustic_customization_id or keywords/keywords_threshold (models-ng page)",
+  "timestamps": "word",
+  "streaming": "native",
+  "batch": true,
+  "long_form": "Not verified this pass (synchronous HTTP, asynchronous /v1/recognitions jobs and WebSocket interfaces exist)",
+  "native_diarization": "yes",
+  "diarization_notes": "speaker_labels with supported narrowband and broadband (multimedia) models; max six speakers (variable performance above two, undefined above six); works with WebSocket interim results. Language coverage contradictory on the same page: 'available for all languages' vs 'restricted to a subset of the available languages' (multichannel section); en-WW_Medical_Telephony does not support it. Picovoice did not request speaker labels",
+  "max_speakers": 6,
+  "hallucination_notes": null,
+  "routes": [
+   {
+    "provider": "IBM Cloud",
+    "model_identifier": "(model parameter omitted) -> service default; expected en-US_Multimedia per release notes ('will become the default'; no confirming entry), models-use page still says en-US_BroadbandModel; Not Independently Verified",
+    "endpoint": "{instance_url}/v1/recognize (HTTP POST and WebSocket); asynchronous {instance_url}/v1/recognitions",
+    "api_types": [
+     "REST",
+     "WebSocket",
+     "SDK"
+    ],
+    "streaming": "native",
+    "price_batch_usd_per_hour": null,
+    "price_stream_usd_per_hour": null,
+    "price_notes": "Per-minute Plus/Premium prices not rendered on the product pricing page and the docs pricing topic returned HTTP 500; Not Independently Verified",
+    "free_tier": "Lite: 500 minutes/month",
+    "max_file_size": null,
+    "max_duration": null,
+    "formats": "Picovoice sends audio/flac; full format list not re-verified",
+    "rate_limits": "Plus: unlimited minutes, 100 concurrent transcriptions; Premium: unlimited concurrency",
+    "regions_residency": "IBM Cloud regions (not enumerated this pass); HIPAA support for Premium plans hosted in Washington DC",
+    "data_retention": "Requests/results logged by default for most Watson services; data tagged with X-Watson-Metadata customer_id can be deleted via DELETE /v1/user_data; deleting the service instance deletes its data",
+    "training_use": "Logged data used 'only to improve the services for future users' unless opted out per request (X-Watson-Learning-Opt-Out: true) or at account level",
+    "byok": "yes",
+    "auth": "IBM Cloud IAM API key -> bearer token",
+    "sdks": "IBM Watson SDKs (Picovoice uses Python ibm-watson SpeechToTextV1)",
+    "source_ids": [
+     "S-WS11CLOUD7-020",
+     "S-WS11CLOUD7-021",
+     "S-WS11CLOUD7-023",
+     "S-WS11CLOUD7-024",
+     "S-WS11CLOUD7-026",
+     "S-WS11CLOUD7-027"
+    ],
+    "verified_on": "2026-12-13"
+   }
+  ],
+  "strengths": [
+   "Long-lived enterprise service with WebSocket streaming, speaker labels (<=6) and 500 free minutes/month",
+   "Customisation (custom language/acoustic models) and on-premises IBM Software Hub / Cloud Pak for Data option"
+  ],
+  "weaknesses": [
+   "Default model is a fixed US-English model; omitting 'model' gives no language detection",
+   "Request logging for service improvement is on by default (opt-out header required)",
+   "Prices not verifiable on public pages this pass",
+   "Picovoice WER (avg 22.0%) likely reflects the discontinued previous-generation default"
+  ],
+  "source_ids": [
+   "S-WS11CLOUD7-020",
+   "S-WS11CLOUD7-021",
+   "S-WS11CLOUD7-022",
+   "S-WS11CLOUD7-023",
+   "S-WS11CLOUD7-024",
+   "S-WS11CLOUD7-025",
+   "S-WS11CLOUD7-026",
+   "S-WS11CLOUD7-027",
+   "S-WS11CLOUD7-028",
+   "S-WS11CLOUD7-029"
+  ],
+  "confidence": "medium",
+  "notes": "Identity: Picovoice's IBMWatsonSpeechToTextEngine calls recognize() with no model parameter, so this record is 'whatever the service default was at run time'. BENCHMARK-ERA CAVEAT (inference, not proven): the IBM WER values in Picovoice's README barely moved (<=0.6 pt) between the 2022-02-03 README (11.08/26.38/11.89/38.81) and the 2024-01-12 commit that introduced a new normaliser (10.9/26.2/11.7/39.4), while Amazon Transcribe and Azure roughly halved their WER in that same commit, and the engine caches IBM responses on disk for reuse. This pattern fits re-scoring of transcripts from the <=2022 run, i.e. the previous-generation en-US_BroadbandModel that was the default then and was discontinued 2023-08-01. Treat the 5 Picovoice rows as historical and not as the accuracy of today's default (en-US_Multimedia) or of IBM's LSMs (ibm/watson-stt-lsm); not aliased to either. The harness also keeps only results[0] of each response (possible truncation if IBM split a file into several results despite end_of_phrase_silence_time=15). CONTRADICTION preserved: models-use page (2025-02-17) names en-US_BroadbandModel as default; release notes (2022-2023) say en-US_Multimedia becomes default on its removal and that previous-generation models were discontinued 2023-08-01 - most likely the models-use text is stale. 'local-server' reflects IBM Software Hub / Cloud Pak for Data installs, where the default model is configurable (defaultSTTModel).",
+  "verification_status": "official-verified"
+ }
+]

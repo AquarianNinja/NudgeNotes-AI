@@ -1,0 +1,14 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+assemblyai-batch-respiratory-consult-wer,microsoft/azure-transcribe,True,7.0,7.0,10.0,10.0,1,B-WS03-4105,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4105
+assemblyai-batch-respiratory-consult-wer,amazon/transcribe,True,7.1,7.0,9.8592,9.1667,1,B-WS03-4051,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4051
+assemblyai-batch-respiratory-consult-wer,assemblyai/assemblyai-stt-3-7,True,8.7,7.0,8.046,8.3333,1,B-WS03-3997,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3997
+assemblyai-batch-respiratory-consult-wer,assemblyai/universal-3-5-pro,True,8.8,7.0,7.9545,7.5,1,B-WS03-4033,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4033
+assemblyai-batch-respiratory-consult-wer,speechmatics/enhanced,True,9.0,7.0,7.7778,6.6667,1,B-WS03-4212,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4212
+assemblyai-batch-respiratory-consult-wer,google/gemini-3.5-transcribe,True,9.1,7.0,7.6923,5.8333,1,B-WS03-4229,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4229
+assemblyai-batch-respiratory-consult-wer,soniox/stt-async-v5,True,9.5,7.0,7.3684,5.0,1,B-WS03-4069,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4069
+assemblyai-batch-respiratory-consult-wer,nvidia/parakeet-tdt-0.6b-v3,True,10.0,7.0,7.0,4.1667,1,B-WS03-4087,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4087
+assemblyai-batch-respiratory-consult-wer,gladia/solaria-1,True,10.1,7.0,6.9307,3.3333,1,B-WS03-4177,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4177
+assemblyai-batch-respiratory-consult-wer,coherelabs/cohere-transcribe-03-2026,True,10.4,7.0,6.7308,2.5,1,B-WS03-4159,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4159
+assemblyai-batch-respiratory-consult-wer,elevenlabs/scribe_v2,True,10.4,7.0,6.7308,1.6667,1,B-WS03-4015,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4015
+assemblyai-batch-respiratory-consult-wer,mistralai/voxtral-mini-2602,True,10.4,7.0,6.7308,0.8333,1,B-WS03-4123,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4123
+assemblyai-batch-respiratory-consult-wer,openai/gpt-4o-transcribe,True,11.2,7.0,6.25,0.0,1,B-WS03-4195,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4195

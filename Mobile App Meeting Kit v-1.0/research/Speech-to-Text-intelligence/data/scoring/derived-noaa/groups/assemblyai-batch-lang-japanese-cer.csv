@@ -1,0 +1,12 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+assemblyai-batch-lang-japanese-cer,assemblyai/assemblyai-stt-3-7,True,8.3,8.3,10.0,10.0,1,B-WS03-4854,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4854
+assemblyai-batch-lang-japanese-cer,elevenlabs/scribe_v2,True,9.3,8.3,8.9247,9.0,1,B-WS03-4864,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4864
+assemblyai-batch-lang-japanese-cer,amazon/transcribe,True,10.9,8.3,7.6147,8.0,1,B-WS03-4874,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4874
+assemblyai-batch-lang-japanese-cer,mistralai/voxtral-mini-2602,True,10.9,8.3,7.6147,7.0,1,B-WS03-4884,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4884
+assemblyai-batch-lang-japanese-cer,coherelabs/cohere-transcribe-03-2026,True,11.4,8.3,7.2807,6.0,1,B-WS03-4969,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4969
+assemblyai-batch-lang-japanese-cer,assemblyai/universal-3-5-pro,True,12.1,8.3,6.8595,5.0,1,B-WS03-4894,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4894
+assemblyai-batch-lang-japanese-cer,openai/gpt-4o-transcribe,True,12.1,8.3,6.8595,4.0,1,B-WS03-4924,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4924
+assemblyai-batch-lang-japanese-cer,soniox/stt-async-v5,True,12.4,8.3,6.6935,3.0,1,B-WS03-4914,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4914
+assemblyai-batch-lang-japanese-cer,gladia/solaria-1,True,13.6,8.3,6.1029,2.0,1,B-WS03-4944,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4944
+assemblyai-batch-lang-japanese-cer,google/gemini-3.5-transcribe,True,13.7,8.3,6.0584,1.0,1,B-WS03-4904,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4904
+assemblyai-batch-lang-japanese-cer,microsoft/azure-transcribe,True,17.1,8.3,4.8538,0.0,1,B-WS03-4934,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4934

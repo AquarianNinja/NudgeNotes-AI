@@ -1,0 +1,12 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+lebryk-voxpopuli-reference-accept,moonshotai/kimi-audio-7b-instruct,True,0.07,0.07,10.0,10.0,1,B-WS03-2054,reference-disagreement probe (accept-ref),B,B-WS03-2054
+lebryk-voxpopuli-reference-accept,openai/whisper-large-v3,True,0.08,0.07,8.75,9.0,1,B-WS03-2055,reference-disagreement probe (accept-ref),B,B-WS03-2055
+lebryk-voxpopuli-reference-accept,mistralai/voxtral-mini-3b-2507,True,0.09,0.07,7.7778,8.0,1,B-WS03-2053,reference-disagreement probe (accept-ref),B,B-WS03-2053
+lebryk-voxpopuli-reference-accept,moonshine-ai/moonshine-streaming-medium,True,0.14,0.07,5.0,7.0,1,B-WS03-2052,reference-disagreement probe (accept-ref),B,B-WS03-2052
+lebryk-voxpopuli-reference-accept,qwen/qwen3-asr-0.6b,True,0.19,0.07,3.6842,6.0,1,B-WS03-2051,reference-disagreement probe (accept-ref),B,B-WS03-2051
+lebryk-voxpopuli-reference-accept,microsoft/phi-4-multimodal-instruct,True,0.38,0.07,1.8421,5.0,1,B-WS03-2049,reference-disagreement probe (accept-ref),B,B-WS03-2049
+lebryk-voxpopuli-reference-accept,nvidia/parakeet-tdt-0.6b-v2,True,0.38,0.07,1.8421,4.0,1,B-WS03-2050,reference-disagreement probe (accept-ref),B,B-WS03-2050
+lebryk-voxpopuli-reference-accept,bosonai/higgs-audio-v3-8b-stt-v2,True,0.39,0.07,1.7949,3.0,1,B-WS03-2048,reference-disagreement probe (accept-ref),B,B-WS03-2048
+lebryk-voxpopuli-reference-accept,nvidia/canary-qwen-2.5b,True,0.41,0.07,1.7073,2.0,1,B-WS03-2047,reference-disagreement probe (accept-ref),B,B-WS03-2047
+lebryk-voxpopuli-reference-accept,ibm-granite/granite-speech-4.1-2b,True,0.42,0.07,1.6667,1.0,1,B-WS03-2046,reference-disagreement probe (accept-ref),B,B-WS03-2046
+lebryk-voxpopuli-reference-accept,coherelabs/cohere-transcribe-03-2026,True,0.52,0.07,1.3462,0.0,1,B-WS03-2045,reference-disagreement probe (accept-ref),B,B-WS03-2045

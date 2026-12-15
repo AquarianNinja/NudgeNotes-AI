@@ -1,0 +1,43 @@
+board,model_id,criterion,score,tier,evidence,rationale
+value-local,alphacephei/vosk-model-en-us,speed,8.0506,C,B-WS03-1988,log2 over 1 group(s): local-picovoice-stream-cpu-corehours=33.6 (best 8.7) s=8.05
+value-local,alphacephei/vosk-model-small-en-us-0.15,speed,9.5726,C,B-WS03-1990,log2 over 1 group(s): local-picovoice-stream-cpu-corehours=11.7 (best 8.7) s=9.57
+value-local,coherelabs/cohere-transcribe-03-2026,speed,6.9701,B,B-WS03-1702;B-WS03-1838;B-WS03-1770;B-WS02-093,"log2 over 4 group(s): oal-arxiv-v4-shortform-rtfx-a100=525 (best 6400) s=6.39, oal-arxiv-v4-longform-rtfx-a100=418 (best 4383) s=6.61, oal-arxiv-v4-multilingual-rtfx-a100=491 (best 1720) s=8.19, oal-v1180-relay-rtfx-h200=924 (best 21435) s=5.46"
+value-local,distil-whisper/distil-large-v3.5,speed,5.1404,A,B-WS03-1734;B-WS03-1848,"log2 over 2 group(s): oal-arxiv-v4-shortform-rtfx-a100=202 (best 6400) s=5.01, oal-arxiv-v4-longform-rtfx-a100=156 (best 4383) s=5.19"
+value-local,fermionresearch/phonon-2,speed,10.0,C,B-WS08-068,log2 over 1 group(s): local-fluidaudio-m5pro-earnings22-1h-rtfx=480 (best 480) s=10.00
+value-local,hf-audio/omniasr-ctc-7b-v2,speed,6.5279,A,B-WS03-1832,log2 over 1 group(s): oal-arxiv-v4-multilingual-rtfx-a100=155 (best 1720) s=6.53
+value-local,hf-audio/omniasr-llm-7b-v2,speed,3.572,A,B-WS03-1742;B-WS03-1783,"log2 over 2 group(s): oal-arxiv-v4-shortform-rtfx-a100=66 (best 6400) s=3.40, oal-arxiv-v4-multilingual-rtfx-a100=21.2 (best 1720) s=3.66"
+value-local,ibm-granite/granite-4.0-1b-speech,speed,5.4854,A,B-WS03-1705,log2 over 1 group(s): oal-arxiv-v4-shortform-rtfx-a100=280 (best 6400) s=5.49
+value-local,ibm-granite/granite-speech-3.3-2b,speed,5.4383,A,B-WS03-1714,log2 over 1 group(s): oal-arxiv-v4-shortform-rtfx-a100=271 (best 6400) s=5.44
+value-local,ibm-granite/granite-speech-3.3-8b,speed,4.5361,A,B-WS03-1709,log2 over 1 group(s): oal-arxiv-v4-shortform-rtfx-a100=145 (best 6400) s=4.54
+value-local,ibm-granite/granite-speech-5.0-470m-turboctc,speed,10.0,C,B-WS02-129,log2 over 1 group(s): oal-v1180-relay-rtfx-h200=21435 (best 21435) s=10.00
+value-local,ishiki-labs/ishiki-asr-1.0,speed,3.7467,C,B-WS02-081,log2 over 1 group(s): oal-v1180-relay-rtfx-h200=281 (best 21435) s=3.75
+value-local,meta/omniasr_llm_7b,speed,3.6981,A,B-WS03-1804,log2 over 1 group(s): oal-arxiv-v4-multilingual-rtfx-a100=21.8 (best 1720) s=3.70
+value-local,microsoft/phi-4-multimodal-instruct,speed,5.2255,A,B-WS03-1716;B-WS03-1790,"log2 over 2 group(s): oal-arxiv-v4-shortform-rtfx-a100=151 (best 6400) s=4.59, oal-arxiv-v4-multilingual-rtfx-a100=78.2 (best 1720) s=5.54"
+value-local,mistralai/voxtral-small-24b-2507,speed,3.8234,B,B-WS03-1726;B-WS03-1763;B-WS02-097,"log2 over 3 group(s): oal-arxiv-v4-shortform-rtfx-a100=54.1 (best 6400) s=3.11, oal-arxiv-v4-multilingual-rtfx-a100=42 (best 1720) s=4.64, oal-v1180-relay-rtfx-h200=101 (best 21435) s=2.27"
+value-local,moondream/parakeet-ultra,speed,8.8136,C,B-WS08-061;B-WS02-113,"log2 over 2 group(s): local-fluidaudio-m5pro-earnings22-1h-rtfx=457 (best 480) s=9.93, oal-v1180-relay-rtfx-h200=1198 (best 21435) s=5.84"
+value-local,moonshine-ai/moonshine-base,speed,10.0,C,B-WS08-375,log2 over 1 group(s): local-voxnexus-camon40pro-rtf=0.0542 (best 0.0542) s=10.00
+value-local,moonshine-ai/moonshine-streaming-medium,speed,4.7287,C,B-WS03-1996,log2 over 1 group(s): local-picovoice-stream-cpu-corehours=336 (best 8.7) s=4.73
+value-local,moonshine-ai/moonshine-streaming-small,speed,5.3266,C,B-WS03-1994,log2 over 1 group(s): local-picovoice-stream-cpu-corehours=222 (best 8.7) s=5.33
+value-local,moonshine-ai/moonshine-streaming-tiny,speed,6.4345,C,B-WS03-1992,log2 over 1 group(s): local-picovoice-stream-cpu-corehours=103 (best 8.7) s=6.43
+value-local,musci-research/musci-asr-qwen-1019-hf,speed,5.2104,C,B-WS02-174,log2 over 1 group(s): oal-v1180-relay-rtfx-h200=775 (best 21435) s=5.21
+value-local,nvidia/canary-1b-v2,speed,8.0084,A,B-WS03-1732;B-WS03-1797,"log2 over 2 group(s): oal-arxiv-v4-shortform-rtfx-a100=749 (best 6400) s=6.90, oal-arxiv-v4-multilingual-rtfx-a100=634 (best 1720) s=8.56"
+value-local,nvidia/canary-qwen-2.5b,speed,3.0437,A,B-WS03-1707;B-WS03-1844,"log2 over 2 group(s): oal-arxiv-v4-shortform-rtfx-a100=418 (best 6400) s=6.06, oal-arxiv-v4-longform-rtfx-a100=16.1 (best 4383) s=1.91"
+value-local,nvidia/nemotron-3.5-asr-streaming-0.6b,speed,5.1962,C,B-WS03-1998,log2 over 1 group(s): local-picovoice-stream-cpu-corehours=243 (best 8.7) s=5.20
+value-local,nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b,speed,4.498,C,B-WS02-085,log2 over 1 group(s): oal-v1180-relay-rtfx-h200=473 (best 21435) s=4.50
+value-local,nvidia/parakeet-ctc-0.6b,speed,10.0,B,B-WS01C-036;B-WS03-1853,"log2 over 2 group(s): local-nvidia-nim-h100-32streams-rtfx=3707.4 (best 3707.4) s=10.00, oal-arxiv-v4-longform-rtfx-a100=4383 (best 4383) s=10.00"
+value-local,nvidia/parakeet-ctc-1.1b,speed,9.1908,A,B-WS03-1736;B-WS03-1850,"log2 over 2 group(s): oal-arxiv-v4-shortform-rtfx-a100=2730 (best 6400) s=8.77, oal-arxiv-v4-longform-rtfx-a100=2790 (best 4383) s=9.35"
+value-local,nvidia/parakeet-tdt-0.6b-v2,speed,9.0832,A,B-WS03-1718,log2 over 1 group(s): oal-arxiv-v4-shortform-rtfx-a100=3390 (best 6400) s=9.08
+value-local,nvidia/parakeet-tdt-0.6b-v3,speed,9.0076,C,B-WS08-054;B-WS03-1721;B-WS03-1840;B-WS03-1818;B-WS02-121,"log2 over 5 group(s): local-fluidaudio-m5pro-earnings22-1h-rtfx=335 (best 480) s=9.48, oal-arxiv-v4-shortform-rtfx-a100=3330 (best 6400) s=9.06, oal-arxiv-v4-longform-rtfx-a100=1000 (best 4383) s=7.87, oal-arxiv-v4-multilingual-rtfx-a100=1720 (best 1720) s=10.00, oal-v1180-relay-rtfx-h200=14320 (best 21435) s=9.42"
+value-local,nvidia/stt_en_fastconformer_ctc_large,speed,10.0,A,B-WS03-1744,log2 over 1 group(s): oal-arxiv-v4-shortform-rtfx-a100=6400 (best 6400) s=10.00
+value-local,nyralabs/crisperwhisper,speed,3.7502,A,B-WS03-1728,log2 over 1 group(s): oal-arxiv-v4-shortform-rtfx-a100=84.1 (best 6400) s=3.75
+value-local,openai/whisper-base,speed,6.052,C,B-WS03-1980;B-WS03-1984,"log2 over 2 group(s): local-picovoice-batch-cpu-corehours=32.3 (best 2.6) s=6.37, local-picovoice-stream-cpu-corehours=166.8 (best 8.7) s=5.74"
+value-local,openai/whisper-base.en,speed,8.2596,C,B-WS08-369,log2 over 1 group(s): local-voxnexus-camon40pro-rtf=0.1811 (best 0.0542) s=8.26
+value-local,openai/whisper-large-v3,speed,4.9532,B,B-WS01C-032;B-WS03-1738;B-WS03-1846;B-WS03-1811;B-WS02-101,"log2 over 5 group(s): local-nvidia-nim-h100-32streams-rtfx=370 (best 3707.4) s=6.68, oal-arxiv-v4-shortform-rtfx-a100=146 (best 6400) s=4.55, oal-arxiv-v4-longform-rtfx-a100=68.6 (best 4383) s=4.00, oal-arxiv-v4-multilingual-rtfx-a100=111 (best 1720) s=6.05, oal-v1180-relay-rtfx-h200=471 (best 21435) s=4.49"
+value-local,openai/whisper-large-v3-turbo,speed,5.0813,A,B-WS03-1740;B-WS03-1842,"log2 over 2 group(s): oal-arxiv-v4-shortform-rtfx-a100=200 (best 6400) s=5.00, oal-arxiv-v4-longform-rtfx-a100=148 (best 4383) s=5.11"
+value-local,openai/whisper-medium,speed,4.1287,C,B-WS03-1976,log2 over 1 group(s): local-picovoice-batch-cpu-corehours=152.2 (best 2.6) s=4.13
+value-local,openai/whisper-small,speed,5.3286,C,B-WS03-1978;B-WS08-372,"log2 over 2 group(s): local-picovoice-batch-cpu-corehours=98.8 (best 2.6) s=4.75, local-voxnexus-camon40pro-rtf=0.6211 (best 0.0542) s=6.48"
+value-local,openai/whisper-tiny,speed,7.1283,C,B-WS03-1982;B-WS03-1986,"log2 over 2 group(s): local-picovoice-batch-cpu-corehours=15.8 (best 2.6) s=7.40, local-picovoice-stream-cpu-corehours=76.7 (best 8.7) s=6.86"
+value-local,qwen/qwen3-asr-0.6b,speed,5.1631,C,B-WS02-125,log2 over 1 group(s): oal-v1180-relay-rtfx-h200=750 (best 21435) s=5.16
+value-local,qwen/qwen3-asr-1.7b,speed,5.5282,B,B-WS03-1711;B-WS03-1825;B-WS02-089,"log2 over 3 group(s): oal-arxiv-v4-shortform-rtfx-a100=148 (best 6400) s=4.57, oal-arxiv-v4-multilingual-rtfx-a100=113 (best 1720) s=6.07, oal-v1180-relay-rtfx-h200=836 (best 21435) s=5.32"
+value-local,reson8/rumble-2-flash,speed,8.2421,C,B-WS02-117,log2 over 1 group(s): oal-v1180-relay-rtfx-h200=6338 (best 21435) s=8.24
+value-local,thestageai/thewhisper-large-v3-turbo,speed,5.8543,C,B-WS02-109,log2 over 1 group(s): oal-v1180-relay-rtfx-h200=1211 (best 21435) s=5.85

@@ -1,0 +1,1034 @@
+[
+ {
+  "model_id": "nvidia/parakeet-ctc-0.6b",
+  "name": "Parakeet CTC 0.6B (English)",
+  "developer": "NVIDIA (NeMo team, jointly with Suno.ai per card)",
+  "category": "dedicated-asr",
+  "openness": "open-weight",
+  "version": "HF sha ad09ba1cc627 (last modified 2025-09-25); card performance table version 1.22.0",
+  "release_date": "2023-12",
+  "architecture": "FastConformer-CTC (XL), 8x depthwise-separable convolutional subsampling, CTC loss; SentencePiece Unigram tokenizer (vocab 1024)",
+  "parameters": "0.6B (card: 'around 600M'); safetensors F32 count 608,848,897",
+  "weights_available": true,
+  "weights_url": "https://huggingface.co/nvidia/parakeet-ctc-0.6b",
+  "license_weights": "CC-BY-4.0",
+  "license_code": null,
+  "commercial_use": "yes",
+  "lifecycle": "GA",
+  "deprecation_notes": null,
+  "deployment": [
+   "local-desktop",
+   "local-server",
+   "cloud-hosted-open-weight"
+  ],
+  "languages": "1 (English); outputs lower-case English alphabet",
+  "language_detection": "no",
+  "code_switching": "not-supported",
+  "punctuation_casing": "no",
+  "keyword_prompting": "unknown",
+  "timestamps": "unknown",
+  "streaming": "none",
+  "batch": true,
+  "long_form": "Not stated on card. The Open ASR Leaderboard long-form track (arXiv 2510.06961 v4 snapshot) ran it on full recordings with model-specific chunking (orphan rows B-WS03-1852/1853).",
+  "native_diarization": "no",
+  "diarization_notes": null,
+  "max_speakers": null,
+  "hallucination_notes": null,
+  "routes": [
+   {
+    "provider": "Microsoft Foundry model catalog (Hugging Face collection; customer-deployed AzureML endpoint)",
+    "model_identifier": "nvidia/parakeet-ctc-0.6b (request form field model=<HF Hub id> per catalog page; catalog entry nvidia-parakeet-ctc-0.6b, Version 7, lifecycle Generally available (GA))",
+    "endpoint": "Customer-deployed AzureML endpoint (catalog page https://ai.azure.com/catalog/models/nvidia-parakeet-ctc-0.6b)",
+    "api_types": [
+     "REST"
+    ],
+    "streaming": "none",
+    "price_batch_usd_per_hour": null,
+    "price_stream_usd_per_hour": null,
+    "price_notes": "Catalog page gives no model price (generic Azure pricing link only); cost is the customer's endpoint compute, not quantified on the page.",
+    "free_tier": null,
+    "max_file_size": null,
+    "max_duration": null,
+    "formats": "multipart/form-data file: flac, mp3, mp4, mpeg, mpga, m4a, ogg, wav, webm; response_format json | text | srt | verbose_json | vtt",
+    "rate_limits": null,
+    "regions_residency": null,
+    "data_retention": null,
+    "training_use": null,
+    "byok": "yes",
+    "auth": "AzureML endpoint token (per catalog page)",
+    "sdks": null,
+    "source_ids": [
+     "S-WS11OPEN2-046"
+    ],
+    "verified_on": "2026-12-13"
+   }
+  ],
+  "local": {
+   "runtimes": [
+    "NeMo (EncDecCTCModelBPE)",
+    "HF Transformers (AutoModelForCTC / pipeline)"
+   ],
+   "disk_size_mb": 2436,
+   "ram_gb": null,
+   "vram_gb": null,
+   "quantizations": "FP32 only (model.safetensors 2,435.5 MB and .nemo 2,436.1 MB)",
+   "devices": "laptop-cpu, gpu-workstation, server (card Transformers example falls back to CPU)",
+   "offline_inference_verified": "documented",
+   "internet_dependencies": "Hugging Face Hub download on first run"
+  },
+  "strengths": [
+   "CC-BY-4.0, ungated, commercial use allowed",
+   "Runs in NeMo and natively in HF Transformers",
+   "Vendor model-index WER (greedy, no LM): AMI-IHM 16.3, Earnings-22 14.14, GigaSpeech 10.35, LS test-clean 1.87, LS test-other 3.76"
+  ],
+  "weaknesses": [
+   "English only; lower-case output without punctuation/casing (needs separate PnC/ITN)",
+   "Dec-2023 checkpoint, older than current Parakeet releases",
+   "No streaming, timestamps or keyword boosting documented on the card"
+  ],
+  "source_ids": [
+   "S-WS11OPEN2-001",
+   "S-WS11OPEN2-002",
+   "S-WS11OPEN2-046",
+   "S-WS11OPEN2-021",
+   "S-WS11OPEN2-027",
+   "S-WS11OPEN2-045"
+  ],
+  "confidence": "high",
+  "notes": "Identity confirmed on HF card + Hub API (repo created 2023-12-28; release date is a proxy, the card gives none). Card perf table header omits the LS test-other column, so values look shifted; the structured model-index is AMI 16.3, Earnings-22 14.14, GigaSpeech 10.35, LS-clean 1.87, LS-other 3.76, SPGI 4.11, TED-LIUM 3.78, VoxPopuli 7.0, CV9 10.57. NVIDIA ASR NIM lists a 'Parakeet 0.6b CTC English (en-US)' container (parakeet-0-6b-ctc-en-us; FP16; streaming + offline; Sortformer diarizer profiles), but NVIDIA does not say it packages this HF checkpoint, the HF card says 'this model isn't supported yet by Riva', and the NIM bundles a separate PnC model. So the NIM is not added as a route, and orphan rows B-WS01C-036/037/038 (NIM throughput/latency) should be treated as a possibly different checkpoint. HF community-evals listing: rank 34, mean 7.69 (verified=false). build.nvidia.com returned HTTP 503 on 2026-12-13 (hosted trial not checked). No HF Inference Provider mapping.",
+  "verification_status": "official-verified"
+ },
+ {
+  "model_id": "nvidia/canary-1b-flash",
+  "name": "Canary 1B Flash",
+  "developer": "NVIDIA (NeMo)",
+  "category": "dedicated-asr",
+  "openness": "open-weight",
+  "version": "HF sha 2b6e4d2dacb1 (last modified 2026-06-29); card model version 'canary-1b-flash' (nemo-main)",
+  "release_date": "2025-03",
+  "architecture": "Attention encoder-decoder (Canary): FastConformer encoder (32 layers) + Transformer decoder (4 layers); concatenated SentencePiece tokenizer; task tokens for target language, task, timestamps and PnC",
+  "parameters": "883M (card); safetensors F32 count 811,049,984",
+  "weights_available": true,
+  "weights_url": "https://huggingface.co/nvidia/canary-1b-flash",
+  "license_weights": "CC-BY-4.0",
+  "license_code": null,
+  "commercial_use": "yes",
+  "lifecycle": "GA",
+  "deprecation_notes": "Not deprecated; card banner points users to the newer nvidia/canary-1b-v2 (25 European languages).",
+  "deployment": [
+   "local-desktop",
+   "local-server"
+  ],
+  "languages": "4 for ASR (en, de, fr, es) + speech translation en<->de/fr/es",
+  "language_detection": "no",
+  "code_switching": "unknown",
+  "punctuation_casing": "yes",
+  "keyword_prompting": "none documented (task tokens only)",
+  "timestamps": "word",
+  "streaming": "none",
+  "batch": true,
+  "long_form": "Designed for inputs under 40 s; NeMo speech_to_text_aed_chunked_infer.py chunks and stitches longer audio (chunk_len_in_secs=40; 10 s recommended when timestamps are on)",
+  "native_diarization": "no",
+  "diarization_notes": null,
+  "max_speakers": null,
+  "hallucination_notes": "Vendor: 60.92 characters/min on the MUSAN 48 h noise-only set. Independent HALAS (arXiv 2606.23048, Tier B; orphan rows B-WS03-2028..2030): 30.4% of utterances hallucinated, 3.1% looping, WER 110.5% on an adversarially selected Earnings-22 pool. AfriSpeech-Dialog long-form WER 48.5% (B-WS07-110) suggests long-form degradation.",
+  "routes": [],
+  "local": {
+   "runtimes": [
+    "NeMo (EncDecMultiTaskModel)"
+   ],
+   "disk_size_mb": 3541,
+   "ram_gb": null,
+   "vram_gb": null,
+   "quantizations": "FP32 (.nemo 3,540.7 MB; model.safetensors 3,244.3 MB)",
+   "devices": "gpu-workstation, server (card: Ampere, Blackwell, Jetson, Hopper, Lovelace, Pascal, Turing, Volta; Linux, Linux4Tegra, Windows)",
+   "offline_inference_verified": "documented",
+   "internet_dependencies": "Hugging Face Hub download on first run"
+  },
+  "strengths": [
+   "Fast AED: vendor RTFx 1045.75 (A100) / 1669.07 (H100) at batch 128 on Open ASR sets",
+   "Punctuation/capitalisation toggle and experimental word + segment timestamps",
+   "CC-BY-4.0, available for commercial use (card)",
+   "Speech translation between English and de/fr/es"
+  ],
+  "weaknesses": [
+   "Only 4 languages; source language must be given (no LID)",
+   "Native window under 40 s; long audio needs chunking",
+   "High hallucination rate on hard Earnings-22 segments in independent HALAS study",
+   "NeMo-only runtime documented; superseded by Canary 1B V2"
+  ],
+  "source_ids": [
+   "S-WS11OPEN2-003",
+   "S-WS11OPEN2-004",
+   "S-WS11OPEN2-005",
+   "S-WS11OPEN2-021",
+   "S-WS11OPEN2-049",
+   "S-WS11OPEN2-045"
+  ],
+  "confidence": "high",
+  "notes": "Separate HF repo and weights from catalog nvidia/canary-1b, nvidia/canary-1b-v2 and nvidia/canary-180m-flash. Release date: HF repo created 2025-03-07, companion arXiv 2503.05931 submitted the same day. Vendor Open ASR table (whisper-normalizer, greedy): AMI 13.11, GigaSpeech 9.85, LS-clean 1.48, LS-other 2.87, Earnings-22 12.79, SPGI 1.95, TED-LIUM 3.12, VoxPopuli 5.63; MLS de/es/fr 4.36/2.69/4.47; MCV-16.1 en/de/es/fr 6.99/4.09/3.62/6.15. Parameter discrepancy: card says 883M, safetensors header 811.0M. Root cause not established (the card may count tensors the safetensors export leaves out). Not in the NVIDIA ASR NIM support matrix (2026-11-30); Microsoft Foundry slug nvidia-canary-1b-flash shows no data; no HF Inference Provider mapping; build.nvidia.com HTTP 503 on 2026-12-13. HF community-evals listing: rank 15, mean 6.35 (verified=false).",
+  "verification_status": "official-verified"
+ },
+ {
+  "model_id": "nvidia/parakeet-tdt-1.1b",
+  "name": "Parakeet TDT 1.1B (English)",
+  "developer": "NVIDIA (NeMo team, jointly with Suno.ai per card)",
+  "category": "dedicated-asr",
+  "openness": "open-weight",
+  "version": "HF sha 53276c6469d1 (last modified 2025-12-03); card performance table version 1.22.0",
+  "release_date": "2024-01",
+  "architecture": "FastConformer-TDT (XXL): Token-and-Duration Transducer predicting durations up to 4 frames to skip blanks",
+  "parameters": "1.1B (card: 'around 1.1B'); .nemo only, no safetensors parameter header",
+  "weights_available": true,
+  "weights_url": "https://huggingface.co/nvidia/parakeet-tdt-1.1b",
+  "license_weights": "CC-BY-4.0",
+  "license_code": null,
+  "commercial_use": "yes",
+  "lifecycle": "GA",
+  "deprecation_notes": null,
+  "deployment": [
+   "local-desktop",
+   "local-server",
+   "cloud-hosted-open-weight"
+  ],
+  "languages": "1 (English); outputs lower-case English alphabet",
+  "language_detection": "no",
+  "code_switching": "not-supported",
+  "punctuation_casing": "no",
+  "keyword_prompting": "unknown",
+  "timestamps": "unknown",
+  "streaming": "none",
+  "batch": true,
+  "long_form": "Not stated on card",
+  "native_diarization": "no",
+  "diarization_notes": null,
+  "max_speakers": null,
+  "hallucination_notes": null,
+  "routes": [
+   {
+    "provider": "Microsoft Foundry model catalog (Hugging Face collection; customer-deployed AzureML endpoint)",
+    "model_identifier": "nvidia/parakeet-tdt-1.1b (request form field model=<HF Hub id> per catalog page; catalog entry nvidia-parakeet-tdt-1.1b, Version 7, lifecycle Generally available (GA))",
+    "endpoint": "Customer-deployed AzureML endpoint (catalog page https://ai.azure.com/catalog/models/nvidia-parakeet-tdt-1.1b)",
+    "api_types": [
+     "REST"
+    ],
+    "streaming": "none",
+    "price_batch_usd_per_hour": null,
+    "price_stream_usd_per_hour": null,
+    "price_notes": "No model price on catalog page (generic Azure pricing link); cost is the customer's endpoint compute, not quantified.",
+    "free_tier": null,
+    "max_file_size": null,
+    "max_duration": null,
+    "formats": "multipart/form-data file: flac, mp3, mp4, mpeg, mpga, m4a, ogg, wav, webm; response_format json | text | srt | verbose_json | vtt",
+    "rate_limits": null,
+    "regions_residency": null,
+    "data_retention": null,
+    "training_use": null,
+    "byok": "yes",
+    "auth": "Bearer token to AzureML endpoint (per catalog page)",
+    "sdks": null,
+    "source_ids": [
+     "S-WS11OPEN2-047"
+    ],
+    "verified_on": "2026-12-13"
+   }
+  ],
+  "local": {
+   "runtimes": [
+    "NeMo (EncDecRNNTBPEModel)"
+   ],
+   "disk_size_mb": 4283,
+   "ram_gb": null,
+   "vram_gb": null,
+   "quantizations": "FP32 .nemo only (4,283.1 MB)",
+   "devices": "gpu-workstation, server",
+   "offline_inference_verified": "documented",
+   "internet_dependencies": "Hugging Face Hub download on first run"
+  },
+  "strengths": [
+   "Best vendor-reported accuracy of the 2023-24 English Parakeet set (model-index AMI-IHM 15.9, LS test-other 2.62, CV9 5.97)",
+   "CC-BY-4.0, ungated",
+   "Available as a GA Microsoft Foundry catalog entry"
+  ],
+  "weaknesses": [
+   "English only, lower-case, no punctuation/casing",
+   "NeMo-only (.nemo; no safetensors or Transformers support on card)",
+   "Independent medical study: MetricGAN+ enhancement worsened semWER 10.86 -> 16.79 at SNR 10 dB (B-WS06-019/020)"
+  ],
+  "source_ids": [
+   "S-WS11OPEN2-006",
+   "S-WS11OPEN2-007",
+   "S-WS11OPEN2-047",
+   "S-WS11OPEN2-021",
+   "S-WS11OPEN2-045"
+  ],
+  "confidence": "high",
+  "notes": "Different size from catalog nvidia/parakeet-tdt-0.6b-v2/v3. HF repo created 2024-01-25 (release-date proxy). Card table header omits LS test-other; structured model-index: AMI 15.9, Earnings-22 14.65, GigaSpeech 9.55, LS-clean 1.39, LS-other 2.62, SPGI 3.42, TED-LIUM 3.56, VoxPopuli 5.48, CV9 5.97. Card: 'this model isn't supported yet by Riva'; not in the NVIDIA ASR NIM support matrix. HF community-evals listing: rank 22, mean 7.015 (verified=false). No HF Inference Provider mapping.",
+  "verification_status": "official-verified"
+ },
+ {
+  "model_id": "nvidia/parakeet-rnnt-0.6b",
+  "name": "Parakeet RNNT 0.6B (English)",
+  "developer": "NVIDIA (NeMo team, jointly with Suno.ai per card)",
+  "category": "dedicated-asr",
+  "openness": "open-weight",
+  "version": "HF sha 1b6b548f70b9 (last modified 2026-07-06); card performance table version 1.22.0",
+  "release_date": "2023-12",
+  "architecture": "FastConformer-Transducer (RNNT, XL)",
+  "parameters": "0.6B (card: 'around 600M'); safetensors F32 count 616,741,377",
+  "weights_available": true,
+  "weights_url": "https://huggingface.co/nvidia/parakeet-rnnt-0.6b",
+  "license_weights": "CC-BY-4.0",
+  "license_code": null,
+  "commercial_use": "yes",
+  "lifecycle": "GA",
+  "deprecation_notes": null,
+  "deployment": [
+   "local-desktop",
+   "local-server",
+   "cloud-hosted-open-weight"
+  ],
+  "languages": "1 (English); outputs lower-case English alphabet",
+  "language_detection": "no",
+  "code_switching": "not-supported",
+  "punctuation_casing": "no",
+  "keyword_prompting": "unknown",
+  "timestamps": "unknown",
+  "streaming": "none",
+  "batch": true,
+  "long_form": "Not stated on card",
+  "native_diarization": "no",
+  "diarization_notes": null,
+  "max_speakers": null,
+  "hallucination_notes": null,
+  "routes": [
+   {
+    "provider": "Microsoft Foundry model catalog (Hugging Face collection; customer-deployed AzureML endpoint)",
+    "model_identifier": "nvidia/parakeet-rnnt-0.6b (request form field model=<HF Hub id> per catalog page; catalog entry nvidia-parakeet-rnnt-0.6b, Version 7, lifecycle Generally available (GA))",
+    "endpoint": "Customer-deployed AzureML endpoint (catalog page https://ai.azure.com/catalog/models/nvidia-parakeet-rnnt-0.6b)",
+    "api_types": [
+     "REST"
+    ],
+    "streaming": "none",
+    "price_batch_usd_per_hour": null,
+    "price_stream_usd_per_hour": null,
+    "price_notes": "No model price on catalog page; cost is the customer's endpoint compute, not quantified.",
+    "free_tier": null,
+    "max_file_size": null,
+    "max_duration": null,
+    "formats": "multipart/form-data file: flac, mp3, mp4, mpeg, mpga, m4a, ogg, wav, webm; response_format json | text | srt | verbose_json | vtt",
+    "rate_limits": null,
+    "regions_residency": null,
+    "data_retention": null,
+    "training_use": null,
+    "byok": "yes",
+    "auth": "AzureML endpoint token (per catalog page)",
+    "sdks": null,
+    "source_ids": [
+     "S-WS11OPEN2-048"
+    ],
+    "verified_on": "2026-12-13"
+   }
+  ],
+  "local": {
+   "runtimes": [
+    "NeMo (EncDecRNNTBPEModel)",
+    "HF Transformers >=5.13.0 (AutoModelForRNNT)"
+   ],
+   "disk_size_mb": 2467,
+   "ram_gb": null,
+   "vram_gb": null,
+   "quantizations": "FP32 only (model.safetensors 2,467.1 MB and .nemo 2,467.7 MB)",
+   "devices": "gpu-workstation, server; CPU possible via Transformers device_map (not benchmarked on card)",
+   "offline_inference_verified": "documented",
+   "internet_dependencies": "Hugging Face Hub download on first run"
+  },
+  "strengths": [
+   "CC-BY-4.0; NeMo and Transformers (>=5.13.0) support",
+   "Token-level timestamps available through the Transformers RNNT processor (card example)"
+  ],
+  "weaknesses": [
+   "English only, lower-case, no punctuation/casing",
+   "Weakest AMI of the 2023-24 Parakeet English set (model-index AMI-IHM 17.55)",
+   "No streaming documented"
+  ],
+  "source_ids": [
+   "S-WS11OPEN2-008",
+   "S-WS11OPEN2-009",
+   "S-WS11OPEN2-048",
+   "S-WS11OPEN2-021",
+   "S-WS11OPEN2-045"
+  ],
+  "confidence": "high",
+  "notes": "Different size from catalog nvidia/parakeet-rnnt-1.1b. HF repo created 2023-12-28 (release-date proxy). Timestamps: the card documents only token-level timestamps ('Timestamped tokens' via processor.decode with durations), so word-level is left as unknown. Structured model-index: AMI 17.55, Earnings-22 14.78, GigaSpeech 10.07, LS-clean 1.63, LS-other 3.06, SPGI 3.47, TED-LIUM 3.86, VoxPopuli 6.05, CV9 8.07. Card: 'isn't supported yet by Riva'; not in the ASR NIM support matrix (the NIM RNNT is the separate 1.1b multilingual model). HF community-evals listing: rank 33, mean 7.495 (verified=false).",
+  "verification_status": "official-verified"
+ },
+ {
+  "model_id": "nvidia/parakeet-tdt_ctc-110m",
+  "name": "Parakeet TDT-CTC 110M PnC (English)",
+  "developer": "NVIDIA (NeMo team, jointly with Suno.ai per card)",
+  "category": "dedicated-asr",
+  "openness": "open-weight",
+  "version": "HF sha 431a349f3051 (last modified 2025-02-18); card performance table version 2.0",
+  "release_date": "2024-09",
+  "architecture": "Hybrid FastConformer TDT-CTC (Large, full attention); TDT decoder by default, CTC selectable with decoding_type='ctc'",
+  "parameters": "114M (card: 'around 114M'; badge 110M)",
+  "weights_available": true,
+  "weights_url": "https://huggingface.co/nvidia/parakeet-tdt_ctc-110m",
+  "license_weights": "CC-BY-4.0",
+  "license_code": null,
+  "commercial_use": "yes",
+  "lifecycle": "GA",
+  "deprecation_notes": null,
+  "deployment": [
+   "local-desktop",
+   "local-server",
+   "cloud-hosted-open-weight"
+  ],
+  "languages": "1 (English) with punctuation and capitalisation",
+  "language_detection": "no",
+  "code_switching": "not-supported",
+  "punctuation_casing": "yes",
+  "keyword_prompting": "unknown",
+  "timestamps": "unknown",
+  "streaming": "none",
+  "batch": true,
+  "long_form": "Card: full-attention model can transcribe up to 20 minutes of audio in one pass",
+  "native_diarization": "no",
+  "diarization_notes": null,
+  "max_speakers": null,
+  "hallucination_notes": null,
+  "routes": [
+   {
+    "provider": "Microsoft Foundry model catalog (Hugging Face collection; customer-deployed AzureML endpoint)",
+    "model_identifier": "nvidia/parakeet-tdt_ctc-110m (request form field model=<HF Hub id> per catalog page; catalog entry nvidia-parakeet-tdt-ctc-110m, Version 7, lifecycle Generally available (GA))",
+    "endpoint": "Customer-deployed AzureML endpoint (catalog page https://ai.azure.com/catalog/models/nvidia-parakeet-tdt-ctc-110m)",
+    "api_types": [
+     "REST"
+    ],
+    "streaming": "none",
+    "price_batch_usd_per_hour": null,
+    "price_stream_usd_per_hour": null,
+    "price_notes": "No model price on catalog page; cost is the customer's endpoint compute, not quantified.",
+    "free_tier": null,
+    "max_file_size": null,
+    "max_duration": null,
+    "formats": "multipart/form-data file: flac, mp3, mp4, mpeg, mpga, m4a, ogg, wav, webm; response_format json | text | srt | verbose_json | vtt",
+    "rate_limits": null,
+    "regions_residency": null,
+    "data_retention": null,
+    "training_use": null,
+    "byok": "yes",
+    "auth": "AzureML endpoint token (per catalog page)",
+    "sdks": null,
+    "source_ids": [
+     "S-WS11OPEN2-049"
+    ],
+    "verified_on": "2026-12-13"
+   }
+  ],
+  "local": {
+   "runtimes": [
+    "NeMo (ASRModel)"
+   ],
+   "disk_size_mb": 459,
+   "ram_gb": null,
+   "vram_gb": null,
+   "quantizations": "FP32 .nemo only (459.2 MB)",
+   "devices": "gpu-workstation, server (CPU use not stated on card)",
+   "offline_inference_verified": "documented",
+   "internet_dependencies": "Hugging Face Hub download on first run"
+  },
+  "strengths": [
+   "Small (about 114M, 459 MB) with punctuation and capitalisation",
+   "Vendor average RTFx about 5300 on Open ASR sets (A100)",
+   "Up to 20 min in a single pass (card)"
+  ],
+  "weaknesses": [
+   "English only",
+   "NeMo-only (.nemo); no mobile/ONNX export documented on card",
+   "No streaming documented; accuracy below larger Parakeets (card LS test-other 5.2)"
+  ],
+  "source_ids": [
+   "S-WS11OPEN2-010",
+   "S-WS11OPEN2-011",
+   "S-WS11OPEN2-049",
+   "S-WS11OPEN2-021",
+   "S-WS11OPEN2-045"
+  ],
+  "confidence": "high",
+  "notes": "HF repo created 2024-09-17 (release-date proxy). Card table (greedy, no LM): AMI 15.88, Earnings-22 12.42, GigaSpeech 10.52, LS-clean 2.4, LS-other 5.2, SPGI 2.54, TED-LIUM 4.16, VoxPopuli 6.91. Card says it was fine-tuned for 20,000 steps 'over parakeet-tdt-1.1' (quoted as written; it does not explain how a 114M model derives from a 1.1B one); 36K h training (27K private + 9K public PnC). Foundry slug uses hyphens (nvidia-parakeet-tdt-ctc-110m); the underscore slug returns an empty page. Not in the ASR NIM support matrix. HF community-evals listing: rank 32, mean 7.49 (verified=false).",
+  "verification_status": "official-verified"
+ },
+ {
+  "model_id": "nvidia/parakeet-unified-en-0.6b",
+  "name": "Parakeet Unified EN 0.6B",
+  "developer": "NVIDIA (NeMo)",
+  "category": "dedicated-asr",
+  "openness": "open-weight",
+  "version": "HF sha fe53cd885760 (last modified 2026-06-09); runtime engine NeMo 2.7.3",
+  "release_date": "2026-04-07",
+  "architecture": "Unified FastConformer encoder (24 layers) + RNNT decoder, trained jointly for offline and chunked streaming (chunked self-attention masks with right context, dynamic chunked convolutions, mode-consistency regularisation MCR-RNNT); all parameters shared between modes",
+  "parameters": "600M (card)",
+  "weights_available": true,
+  "weights_url": "https://huggingface.co/nvidia/parakeet-unified-en-0.6b",
+  "license_weights": "NVIDIA Open Model License Agreement",
+  "license_code": null,
+  "commercial_use": "yes",
+  "lifecycle": "GA",
+  "deprecation_notes": null,
+  "deployment": [
+   "local-desktop",
+   "local-server"
+  ],
+  "languages": "1 (English, en-US), with punctuation and capitalisation",
+  "language_detection": "no",
+  "code_switching": "not-supported",
+  "punctuation_casing": "yes",
+  "keyword_prompting": "unknown",
+  "timestamps": "unknown",
+  "streaming": "native",
+  "batch": true,
+  "long_form": "Card: maximum input length 'specific to GPU memory'. The third-party CoreML port uses 15 s offline windows merged on a 2 s overlap.",
+  "native_diarization": "no",
+  "diarization_notes": null,
+  "max_speakers": null,
+  "hallucination_notes": null,
+  "routes": [],
+  "local": {
+   "runtimes": [
+    "NeMo 2.7.3 (ASRModel; buffered streaming scripts / PipelineBuilder)",
+    "FluidAudio Swift SDK via third-party CoreML conversion FluidInference/parakeet-unified-en-0.6b-coreml"
+   ],
+   "disk_size_mb": 2474,
+   "ram_gb": null,
+   "vram_gb": null,
+   "quantizations": "FP32 .nemo (2,474.1 MB); third-party CoreML FP16 plus INT8 encoder (about 595 MB encoder)",
+   "devices": "gpu-workstation, server (card: Ampere, Blackwell, Hopper, Volta; tested V100, A100, A6000, DGX Spark; Linux); apple-silicon via third-party CoreML port",
+   "offline_inference_verified": "documented",
+   "internet_dependencies": "Hugging Face Hub download on first run"
+  },
+  "strengths": [
+   "One checkpoint for offline and streaming, with latency selectable from 2.08 s down to 0.16 s",
+   "Vendor Open ASR average WER: offline 5.91, 2.08 s 6.14, 1.12 s 6.29, 0.56 s 6.52, 0.24 s 7.35",
+   "Built-in punctuation and capitalisation",
+   "Commercially usable (NVIDIA Open Model License); Apple-silicon CoreML port exists (third-party)"
+  ],
+  "weaknesses": [
+   "English only",
+   "Current pipeline supports only buffered streaming (left context recomputed per chunk), which costs more compute than cache-aware streaming",
+   "Degrades at very low latency (0.16 s 8.44, 0.08 s 15.63 average WER); card recommends nemotron-speech-streaming-en-0.6b for 80 ms",
+   "Inference only; training pipeline not yet released"
+  ],
+  "source_ids": [
+   "S-WS11OPEN2-012",
+   "S-WS11OPEN2-013",
+   "S-WS11OPEN2-014",
+   "S-WS11OPEN2-015",
+   "S-WS11OPEN2-016",
+   "S-WS11OPEN2-021"
+  ],
+  "confidence": "high",
+  "notes": "Release date from the card ('Hugging Face [04/07/2026]'). The card's model-index has two result sets: offline (AMI 10.14, E22 11.16, Giga 10.05, LS-c 1.63, LS-o 3.11, SPGI 2.04, TED 3.39, VoxPopuli 5.77; mean 5.91) and one matching the 1.12 s streaming column (mean 6.29). Licence contradiction: the third-party FluidInference CoreML card says 'Released under the CC-BY-4.0 license', but NVIDIA's upstream card says the NVIDIA Open Model License Agreement governs. Treat the upstream OML as governing, including its attribution notice and guardrail-termination clause. The orphan benchmark rows (B-WS08-081..084) were measured on that CoreML format conversion (INT8 encoder, Apple M5 Pro), not on the NeMo original. The FluidInference card reports LibriSpeech test-clean batch overall RTFx 143.6x (median 130.0x), while registry row B-WS08-082 says 123.3x. Likely a different run or version; not reconciled. Not in the ASR NIM support matrix; no Foundry or HF Inference Provider route.",
+  "verification_status": "official-verified"
+ },
+ {
+  "model_id": "nvidia/audio-flamingo-3",
+  "name": "Audio Flamingo 3 (AF3)",
+  "developer": "NVIDIA",
+  "category": "audio-llm",
+  "openness": "open-weight",
+  "version": "v3.0 (card). Original repo sha ee26c5842398 (last modified 2025-11-28); Transformers-format repo nvidia/audio-flamingo-3-hf sha 7d4bae64ee29 (last modified 2026-04-13)",
+  "release_date": "2025-07-10",
+  "architecture": "Large audio-language model: AF-Whisper unified audio encoder + MLP audio adaptor + decoder-only LLM backbone (Qwen2.5-7B); optional AF-Think LoRA adapter for reasoning; AF3-Chat (separate repo) adds streaming TTS",
+  "parameters": "8.3B (BF16 safetensors count 8,267,215,360 in the -hf repo)",
+  "weights_available": true,
+  "weights_url": "https://huggingface.co/nvidia/audio-flamingo-3",
+  "license_weights": "NVIDIA OneWay Noncommercial License (portions of dataset generation also subject to the Qwen Research License and OpenAI Terms of Use)",
+  "license_code": "MIT (NVIDIA/audio-flamingo repository README)",
+  "commercial_use": "no",
+  "lifecycle": "research",
+  "deprecation_notes": null,
+  "deployment": [
+   "local-server"
+  ],
+  "languages": "English per card metadata ('en'); multilingual ASR not documented",
+  "language_detection": "unknown",
+  "code_switching": "unknown",
+  "punctuation_casing": "unknown",
+  "keyword_prompting": "prompt (free-text instruction, e.g. 'Transcribe the input speech.')",
+  "timestamps": "unknown",
+  "streaming": "none",
+  "batch": true,
+  "long_form": "Processes audio in 30-second windows with a 10-minute total cap per sample; longer inputs are truncated (card)",
+  "native_diarization": "no",
+  "diarization_notes": null,
+  "max_speakers": null,
+  "hallucination_notes": "No hallucination metric on the card. Transcription answers come wrapped in canned phrasing ('The spoken content of the audio is \"...\"'), and the Transformers processor's strip_prefix=True removes it. Independent HiKE (arXiv 2509.24613v4; orphan row B-WS07-006): Korean-English code-switching MER 80.7%.",
+  "routes": [],
+  "local": {
+   "runtimes": [
+    "HF Transformers (AudioFlamingo3ForConditionalGeneration via nvidia/audio-flamingo-3-hf)",
+    "vLLM (audio extra; card claims 5-7x faster than Transformers)",
+    "Original NVILA-based code (GitHub NVIDIA/audio-flamingo)"
+   ],
+   "disk_size_mb": 16535,
+   "ram_gb": null,
+   "vram_gb": null,
+   "quantizations": "BF16 (single model.safetensors 16,534.5 MB in -hf repo; original repo about 17,962 MB incl. sound tower and adapters)",
+   "devices": "gpu-workstation, server (card: NVIDIA Ampere A100, Hopper H100; Linux; test hardware A100 80 GB)",
+   "offline_inference_verified": "documented",
+   "internet_dependencies": "Hugging Face Hub download on first run"
+  },
+  "strengths": [
+   "Broad audio understanding (speech, sound, music) with reasoning and long audio up to 10 minutes",
+   "Runs in HF Transformers and vLLM; MIT-licensed code",
+   "Trained only on open-source audio data (card/paper)"
+  ],
+  "weaknesses": [
+   "Non-commercial research licence, so it cannot be used in a commercial product",
+   "8.3B audio-LLM: heavy GPU needs and slower than dedicated ASR models",
+   "Very poor on Korean-English code-switching (HiKE MER 80.7%)",
+   "No timestamps, diarization or streaming documented"
+  ],
+  "source_ids": [
+   "S-WS11OPEN2-017",
+   "S-WS11OPEN2-018",
+   "S-WS11OPEN2-019",
+   "S-WS11OPEN2-020"
+  ],
+  "confidence": "high",
+  "notes": "Identity matches the orphan HiKE row ('Audio-Flamingo-3 8.3B'). nvidia/audio-flamingo-3-hf is the Transformers packaging of the same model (AF3 card: 'integrated to HuggingFace Transformers. Check out the model card here'), so it is kept in this record. nvidia/audio-flamingo-3-chat is a separate checkpoint and is not covered. Card badge text says arXiv 2503.03983 while the link goes to 2507.08128 (the AF3 paper). No Microsoft Foundry, HF Inference Provider or NIM route found; an HF Space demo exists. build.nvidia.com returned HTTP 503 on 2026-12-13 and was not checked.",
+  "verification_status": "official-verified"
+ },
+ {
+  "model_id": "nvidia/nemotron-asr-streaming",
+  "name": "NVIDIA ASR NIM nemotron-asr-streaming (en-US)",
+  "developer": "NVIDIA",
+  "category": "dedicated-asr",
+  "openness": "open-weight",
+  "version": "NIM container nemotron-asr-streaming:1.5.0 (Speech NIM release 26.11.0), profile type=en-US. build.nvidia.com states the en-US profile is nvidia/nemotron-speech-streaming-en-0.6b (Nemotron 3 ASR); the checkpoint revision inside the 1.5.0 container is not stated",
+  "release_date": "2026-03",
+  "architecture": "Cache-aware FastConformer encoder + RNN-T decoder (Nemotron 3 ASR = nvidia/nemotron-speech-streaming-en-0.6b, per its HF card and build.nvidia.com); the NIM serves an INT8 build; release notes 26.11.0 reference 'Native Cache-Aware RNNT Beam Decoding'",
+  "parameters": "600M (HF card / build.nvidia.com)",
+  "weights_available": true,
+  "weights_url": "https://huggingface.co/nvidia/nemotron-speech-streaming-en-0.6b",
+  "license_weights": "NVIDIA Open Model License Agreement for the model (HF card; build.nvidia.com model card). The NIM container is governed by the NVIDIA Software License Agreement, and self-hosting Speech NIMs requires an NVIDIA AI Enterprise licence. The build.nvidia.com page footer names OpenMDW-1.1 (probably the type=multi Nemotron 3.5 profile); contradiction preserved",
+  "license_code": null,
+  "commercial_use": "yes",
+  "lifecycle": "GA",
+  "deprecation_notes": null,
+  "deployment": [
+   "local-server"
+  ],
+  "languages": "English (en-US) for type=en-US. The same container's type=multi (40 locales, automatic language ID) is a separate model, not covered by this record",
+  "language_detection": "no",
+  "code_switching": "not-supported",
+  "punctuation_casing": "yes",
+  "keyword_prompting": "unknown",
+  "timestamps": "unknown",
+  "streaming": "native",
+  "batch": false,
+  "long_form": "Streaming-only: offline Recognize and HTTP file-upload endpoints are unsupported; session length limits not stated",
+  "native_diarization": "no",
+  "diarization_notes": "Not native to the ASR model. The NIM pipeline can add a separate eight-speaker Sortformer diarizer (support matrix: 'Nemotron ASR Streaming profiles with speaker diarization use the eight-speaker Sortformer model'; max_speaker_count is an upper bound). Release 26.11.0 validates realtime diarization speaker limits; known issue: diarization accuracy can decrease with more than four speakers. The support-matrix profile table for this container shows no diarizer key, so which profiles enable it is not stated.",
+  "max_speakers": null,
+  "hallucination_notes": null,
+  "routes": [
+   {
+    "provider": "Self-hosted NVIDIA ASR NIM (customer GPU infrastructure)",
+    "model_identifier": "nemotron-asr-streaming (NIM_TAGS_SELECTOR name=nemotron-asr-streaming,type=en-US; optional batch_size 32 | 128 | 512, default 128)",
+    "endpoint": "Customer host: gRPC StreamingRecognize on port 50051; Realtime WebSocket API on HTTP port 9000 (image nvcr.io/nim/nvidia/nemotron-asr-streaming)",
+    "api_types": [
+     "gRPC",
+     "WebSocket"
+    ],
+    "streaming": "native",
+    "price_batch_usd_per_hour": null,
+    "price_stream_usd_per_hour": null,
+    "price_notes": "No per-hour price. Self-hosting requires an NVIDIA AI Enterprise licence (licence price not captured) plus the customer's own GPU cost.",
+    "free_tier": null,
+    "max_file_size": null,
+    "max_duration": null,
+    "formats": null,
+    "rate_limits": "Capacity set by profile: batch 32/128/512; the 512 profile targets a 48 GB-class GPU and 'supports up to 4096 concurrent pipeline streams'",
+    "regions_residency": "Customer-controlled (self-hosted)",
+    "data_retention": "Customer-controlled (self-hosted)",
+    "training_use": "n/a (self-hosted)",
+    "byok": "n/a",
+    "auth": null,
+    "sdks": null,
+    "source_ids": [
+     "S-WS11OPEN2-022",
+     "S-WS11OPEN2-021",
+     "S-WS11OPEN2-025",
+     "S-WS11OPEN2-051"
+    ],
+    "verified_on": "2026-12-13"
+   }
+  ],
+  "local": {
+   "runtimes": [
+    "NVIDIA ASR NIM container (nvcr.io/nim/nvidia/nemotron-asr-streaming)"
+   ],
+   "disk_size_mb": null,
+   "ram_gb": null,
+   "vram_gb": "Support-matrix GPU memory per en-US profile: 4 GB (batch 32), 13 GB (batch 128), 23 GB (batch 512, but deploy only on GPUs with >=48 GB). General ASR NIM requirement: compute capability >=8.0 and >=16 GB VRAM. FP8 builds fail below CC 8.9 unless FP16 fallback is allowed",
+   "quantizations": "INT8 for all profiles; FP8 builds optional (nn.use_trt_fp8=True plus a manifest)",
+   "devices": "server (NVIDIA GPU; Blackwell and DGX Spark listed; WSL2 not supported)",
+   "offline_inference_verified": "unknown",
+   "internet_dependencies": "NGC entitlement (NGC_API_KEY); the container downloads and optimises the model at startup (ASR NIM overview). A Model Caching page exists, but air-gapped operation is not addressed on the pages read (prerequisites page silent), so offline operation is not verified"
+  },
+  "strengths": [
+   "Very high streaming concurrency (vendor, H100, 160 ms chunks): 2,048 streams at 63.8 ms average chunk latency (batch 128); 2,900 streams at 93.0 ms (batch 512)",
+   "Low per-chunk processing latency (vendor: 6.6 ms average at 1 stream, batch 32)",
+   "Built-in punctuation and capitalisation; optional realtime diarization through a bundled, separate eight-speaker Sortformer model",
+   "gRPC StreamingRecognize and Realtime WebSocket APIs"
+  ],
+  "weaknesses": [
+   "Self-hosting requires an NVIDIA AI Enterprise licence and an NVIDIA GPU (CC >=8.0; FP8 builds need CC >=8.9)",
+   "Self-hosted NIM is streaming only, with no offline or file endpoints",
+   "NIM docs do not state which checkpoint revision the 1.5.0 container ships (build.nvidia.com maps en-US to nvidia/nemotron-speech-streaming-en-0.6b)",
+   "Vendor-only latency figures that exclude network and chunk accumulation (performance runs list an n-gram language model)"
+  ],
+  "source_ids": [
+   "S-WS11OPEN2-021",
+   "S-WS11OPEN2-022",
+   "S-WS11OPEN2-023",
+   "S-WS11OPEN2-024",
+   "S-WS11OPEN2-025",
+   "S-WS11OPEN2-026",
+   "S-WS11OPEN2-050",
+   "S-WS11OPEN2-051",
+   "S-WS11OPEN2-052"
+  ],
+  "confidence": "medium",
+  "notes": "DUPLICATE IDENTITY (skeptic pass 2026-12-13). 'nemotron-asr-streaming' is NVIDIA's NIM/catalogue name, not a separate model. build.nvidia.com/nvidia/nemotron-asr-streaming (fetched 2026-12-13, S-WS11OPEN2-051) says 'This NIM contains 2 profiles: nvidia/nemotron-speech-streaming-en-0.6b (Nemotron 3 ASR - English) - nvidia/nemotron-3.5-asr-streaming-0.6b (Nemotron 3.5 ASR - 40 language-locales)', with en-US as the default profile and type=multi as 3.5. The HF card of nvidia/nemotron-speech-streaming-en-0.6b (S-WS11OPEN2-052) calls the model 'Nemotron-ASR-Streaming' / 'nvidia/nemotron-asr-streaming' and lists its release via build.nvidia.com, Hugging Face and the NGC collection nemotron-asr-streaming. This refutes the earlier note that NVIDIA does not name the packaged checkpoint (build.nvidia.com had returned HTTP 503 to the discovery agent; WS01C source S-WS01C-096 already recorded the same mapping). The record is kept under the orphan id so benchmark rows join; openness, weights, licence, architecture and parameters now follow the underlying model. Release date contradiction: 03/12/2026 (build.nvidia.com) vs 03/13/2026 (HF card release section); the older January 2026 checkpoint lives on the HF branch nemotron-speech-streaming-jan2026. Batch contradiction: the self-hosted NIM deploy guide says offline Recognize and HTTP file upload are unsupported (batch=false here), while the HF card shows the hosted build.nvidia.com API used through offline_recognize. Lifecycle GA follows the canonical record and the absence of any preview label in the support matrix. The orphan row B-WS01C-039 (6.6 ms) matches the performance page (6.6031 ms, en-US, batch 32, 1 stream, 160 ms chunk, H100); it measures the INT8 NIM build of the canonical model.",
+  "verification_status": "official-verified",
+  "alias_of": "nvidia/nemotron-speech-streaming-en-0.6b",
+  "count_as_distinct_model": false,
+  "merge_hint": "Duplicate of nvidia/nemotron-speech-streaming-en-0.6b (NIM en-US profile). Re-key B-WS01C-039 to that id with condition 'self-hosted NIM nemotron-asr-streaming:1.x en-US, INT8, 160 ms chunk, batch 32'; add the self-hosted NIM route (gRPC StreamingRecognize / Realtime WebSocket, NVAIE licence) to the canonical record; then drop this record. The type=multi profile belongs to nvidia/nemotron-3.5-asr-streaming-0.6b."
+ },
+ {
+  "model_id": "trelis/streaming-transcription-1",
+  "name": "Trelis Streaming Transcription 1",
+  "developer": "Trelis",
+  "category": "audio-llm",
+  "openness": "open-weight",
+  "version": "HF sha 5877b44b1217 (last modified 2026-12-12); API pinned id streaming-transcription-1",
+  "release_date": "2026-12-10",
+  "architecture": "Qwen3-ASR architecture (config: Qwen3ASRForConditionalGeneration, model_type qwen3_asr; audio encoder 24 layers, d_model 1024; Qwen3 text decoder hidden 2048 x 28 layers) adapted to interleaved Wait-k (k=1) streaming with a block-causal sliding-window encoder: 480 ms chunks of 6 acoustic tokens at 12.5 Hz, 96-token (7.68 s) left context, zero lookahead",
+  "parameters": "2.35B (BF16 safetensors count 2,349,217,408)",
+  "weights_available": true,
+  "weights_url": "https://huggingface.co/Trelis/streaming-transcription-1",
+  "license_weights": "Apache-2.0",
+  "license_code": null,
+  "commercial_use": "yes",
+  "lifecycle": "GA",
+  "deprecation_notes": null,
+  "deployment": [
+   "cloud-api",
+   "local-server"
+  ],
+  "languages": "20 native (ar, de, el, en, es, fr, hi, id, it, ja, ko, nl, pl, pt, ru, sv, th, tr, vi, zh). The hosted API routes 46 languages in total, incl. Irish, via unspecified other models. config support_languages lists 30 (inherited field)",
+  "language_detection": "yes",
+  "code_switching": "documented",
+  "punctuation_casing": "unknown",
+  "keyword_prompting": "none documented (system-prompt toggles mode=verbatim|clean, script=hinglish, optional language)",
+  "timestamps": "unknown",
+  "streaming": "native",
+  "batch": true,
+  "long_form": "Streaming runs continuously (session cap not stated). API HTTP endpoint: clips up to 28 s synchronous; longer files up to 4 hours via async batch",
+  "native_diarization": "no",
+  "diarization_notes": "Card limitation: designed for single-speaker or pre-separated audio; run speaker separation or multi-speaker transcription first for overlapping speech",
+  "max_speakers": null,
+  "hallucination_notes": null,
+  "routes": [
+   {
+    "provider": "Trelis (api.trelis.com)",
+    "model_identifier": "streaming-transcription-1 (pinned). The default alias 'streaming-transcription' routes to latest; also listed are aliases trelis-asr-turn-v1 and trelis-stream-fast (mapping not stated)",
+    "endpoint": "wss://api.trelis.com/v1/audio/transcriptions/stream (streaming); POST https://api.trelis.com/v1/audio/transcriptions (<=28 s sync; up to 4 h async batch)",
+    "api_types": [
+     "WebSocket",
+     "REST"
+    ],
+    "streaming": "native",
+    "price_batch_usd_per_hour": null,
+    "price_stream_usd_per_hour": 0.05,
+    "price_notes": "$0.05 per audio hour (page title 'Streaming Transcription API ($0.05/hr)'), billed per streamed second to the exact microdollar with no $0.001 minimum; prepaid credits with optional auto top-up. The HTTP companion example uses model=streaming-transcription (default alias) and has no separate price. Trelis lists separate batch products at $0.02/hr (single-speaker batch; Hindi & Hinglish batch) that are not stated to use this model.",
+    "free_tier": "None stated (prepaid credits)",
+    "max_file_size": null,
+    "max_duration": "HTTP: 28 s synchronous; async batch up to 4 h; streaming session cap not stated",
+    "formats": "Mono pcm_s16le, pcm_f32le, pcm_mulaw or pcm_alaw at 8-48 kHz (default 16 kHz)",
+    "rate_limits": null,
+    "regions_residency": null,
+    "data_retention": "Zero data retention: 'streamed audio and transcripts are never stored or used for training'",
+    "training_use": "no",
+    "byok": "yes",
+    "auth": "API key (tk_live_...) as Authorization: Bearer header or WebSocket subprotocol trelis.auth",
+    "sdks": "None listed (Python websockets example)",
+    "source_ids": [
+     "S-WS11OPEN2-030",
+     "S-WS11OPEN2-028"
+    ],
+    "verified_on": "2026-12-13"
+   }
+  ],
+  "local": {
+   "runtimes": [
+    "PyTorch + safetensors (the card shows weight and tokenizer loading and prompt setup only; no streaming inference implementation is published on the card)"
+   ],
+   "disk_size_mb": 4699,
+   "ram_gb": null,
+   "vram_gb": null,
+   "quantizations": "BF16",
+   "devices": null,
+   "offline_inference_verified": "unknown",
+   "internet_dependencies": "Hugging Face Hub download"
+  },
+  "strengths": [
+   "True causal streaming: 480 ms chunks, zero lookahead; vendor p50 turn_end 506 ms (285 ms eager_end) vs 631 ms for Scribe v3 Live",
+   "Very low hosted price ($0.05 per audio hour) and a stated zero-data-retention policy",
+   "Apache-2.0 open weights",
+   "Verbatim/clean filler toggle, automatic language ID across 20 languages, Romanized Hinglish output"
+  ],
+  "weaknesses": [
+   "Brand new (repo created 2026-12-10) with no independent evidence yet; all benchmarks vendor-run (Tier C), several on 'Trelis Internal Benchmarks'",
+   "In its own real-world table it is not best on any of 8 slices (ElevenLabs scribe_v3_live lowest on 6, Google gemini-transcribe-live-1 on 2)",
+   "Single-speaker design; no diarization or word timestamps documented",
+   "Self-reported Open ASR numbers use offline full-utterance decoding, not the streaming mode"
+  ],
+  "source_ids": [
+   "S-WS11OPEN2-028",
+   "S-WS11OPEN2-029",
+   "S-WS11OPEN2-030",
+   "S-WS11OPEN2-044",
+   "S-WS11OPEN2-045"
+  ],
+  "confidence": "medium",
+  "notes": "Developer branding on trelis.com and HF is 'Trelis'; the coordinator label 'Trelis Research' was not re-verified. The card says the model was 'post-trained' but names no base checkpoint (HF base_model empty), although the config is the Qwen3-ASR architecture; no base is asserted here. Self-reported Open ASR Leaderboard YAML (2026-12-12): mean WER 6.17, RTFx 216.74, AMI 9.46, Earnings-22 11.12, GigaSpeech 8.43, LS-c 1.72, LS-o 4.98, SPGI 2.91, TED 2.55, VoxPopuli 8.15, CV 16.92, VoxPopuli-cleaned-AA 3.43. The YAML notes these used 'offline full-utterance greedy decoding'. The HF community-evals listing shows rank 13 (verified=false; source = own card). The official Space changelog through 12-12-2026 mentions only Trelis/tara, not this model. Hosted routing of non-native languages means API results outside the 20 native languages may come from other models. Lifecycle GA because the API is priced and live with no beta or preview label seen.",
+  "verification_status": "official-verified"
+ },
+ {
+  "model_id": "edge0/ark-asr-0.6b",
+  "name": "ARK-ASR 0.6B",
+  "developer": "Edge0 (Hugging Face org formerly AutoArk-AI; code by AutoArk)",
+  "category": "audio-llm",
+  "openness": "open-source",
+  "version": "HF sha 45776b56d58c (last modified 2026-06-27); card: corresponds to the 'Ark-Base+TD+OPD' checkpoint",
+  "release_date": "2026-05-25",
+  "architecture": "Audio-conditioned autoregressive LM: Whisper-style audio encoder with RoPE (config: 32 layers, d_model 1280, 128 mel) + MLP adapter + Qwen2 decoder (hidden 896, 24 layers); custom arkasr remote code; trained with teacher-data adaptation + on-policy distillation from a Qwen3-ASR-style teacher on 100k h of audio",
+  "parameters": "0.6B decoder LLM; about 1.30B total (BF16 safetensors count 1,299,463,168)",
+  "weights_available": true,
+  "weights_url": "https://huggingface.co/Edge0/ARK-ASR-0.6B",
+  "license_weights": "Apache-2.0",
+  "license_code": "Apache-2.0 (AutoArk/open-audio-opd)",
+  "commercial_use": "yes",
+  "lifecycle": "GA",
+  "deprecation_notes": null,
+  "deployment": [
+   "local-desktop",
+   "local-server"
+  ],
+  "languages": "19 (zh, en, de, ja, fr, ko, es, pl, it, ro, hu, cs, nl, fi, hr, sk, sl, et, lt)",
+  "language_detection": "unknown",
+  "code_switching": "unknown",
+  "punctuation_casing": "unknown",
+  "keyword_prompting": "none documented",
+  "timestamps": "unknown",
+  "streaming": "none",
+  "batch": true,
+  "long_form": "Examples cap audio at 30 s (audio_max_length=30*16000); no long-form chunking documented",
+  "native_diarization": "no",
+  "diarization_notes": null,
+  "max_speakers": null,
+  "hallucination_notes": null,
+  "routes": [],
+  "local": {
+   "runtimes": [
+    "HF Transformers (trust_remote_code)",
+    "open-audio-opd inference/eval scripts",
+    "ONNX Runtime INT8 (official Edge0/ark-asr-0.6b-int8-onnx)"
+   ],
+   "disk_size_mb": 2599,
+   "ram_gb": null,
+   "vram_gb": null,
+   "quantizations": "BF16 (2,599 MB safetensors); official INT8 ONNX package about 1,769 MB",
+   "devices": "gpu-workstation, server; laptop-cpu (card example falls back to CPU fp32; INT8 ONNX package tagged edge-inference)",
+   "offline_inference_verified": "documented",
+   "internet_dependencies": "Hugging Face Hub download; trust_remote_code runs repository Python code"
+  },
+  "strengths": [
+   "Apache-2.0 weights and training/inference code",
+   "19 languages including Chinese, English and 17 European languages",
+   "Owner-reported Open ASR mean WER 5.53 (8 splits incl. TED-LIUM) / 5.97 (7 splits)",
+   "Official INT8 ONNX edge package"
+  ],
+  "weaknesses": [
+   "Needs trust_remote_code (custom code execution)",
+   "30 s audio cap in examples; no streaming, timestamps or diarization documented",
+   "Benchmark values are self-reported and internally inconsistent (card 6.55 average vs leaderboard YAML 5.97/5.53)",
+   "Little independent evidence"
+  ],
+  "source_ids": [
+   "S-WS11OPEN2-031",
+   "S-WS11OPEN2-032",
+   "S-WS11OPEN2-037",
+   "S-WS11OPEN2-038",
+   "S-WS11OPEN2-039",
+   "S-WS11OPEN2-040",
+   "S-WS11OPEN2-041",
+   "S-WS11OPEN2-044",
+   "S-WS11OPEN2-045"
+  ],
+  "confidence": "medium",
+  "notes": "HF AutoArk-AI/ARK-ASR-0.6B returns a 307 redirect to Edge0/ARK-ASR-0.6B (org renamed), and the card code still uses the AutoArk-AI path. Edge0 lists it as the 0.6B tier of its 'Audio8-ASR' family. The official Open ASR Leaderboard Space added 'AutoArk AI models (0.6B, 3B)' in its 24-06-2026 version; no removal of the 0.6B appears through the 12-12-2026 version (the 3B was removed 25-11-2026). The HF community-evals listing shows rank 7, mean 5.53 (verified=false). Contradiction: the card table (open-audio-opd evaluation: AMI 11.54, E22 10.07, Giga 8.95, LS-c 1.87, LS-o 3.89, SPGI 2.89, VoxPopuli 6.63; average 6.55) disagrees with the eval YAML dated 2026-06-17 (AMI 10.02, E22 9.77, Giga 8.00, LS-c 1.53, LS-o 3.51, SPGI 2.63, VoxPopuli 6.31; 7-split mean 5.97; 5.53 with TED-LIUM 2.45). Hypothesis: different evaluation pipeline or normaliser (paper pipeline vs leaderboard), or a checkpoint update; unresolved. No hosted API found (Edge0 site: on-device, no per-use fees); discovery search was inconclusive (DuckDuckGo bot challenge; Bing results irrelevant).",
+  "verification_status": "official-verified"
+ },
+ {
+  "model_id": "edge0/ark-asr-3b",
+  "name": "ARK-ASR 3B",
+  "developer": "Edge0 (Hugging Face org formerly AutoArk-AI; code by AutoArk)",
+  "category": "audio-llm",
+  "openness": "open-source",
+  "version": "HF sha 1e28271b79ed (last modified 2026-06-27)",
+  "release_date": "2026-06-22",
+  "architecture": "Audio-conditioned autoregressive LM: Whisper-style audio encoder with RoPE (config: 32 layers, d_model 1280, 128 mel) + MLP adapter + Qwen decoder (hidden 2048, 36 layers, vocab 151,936); custom arkasr remote code",
+  "parameters": "3B-scale decoder LLM; about 4.06B total (BF16 safetensors count 4,063,438,848)",
+  "weights_available": true,
+  "weights_url": "https://huggingface.co/Edge0/ARK-ASR-3B",
+  "license_weights": "Apache-2.0",
+  "license_code": "Apache-2.0 (AutoArk/open-audio-opd)",
+  "commercial_use": "yes",
+  "lifecycle": "GA",
+  "deprecation_notes": "Not deprecated by the developer (still published on Hugging Face and listed on the Edge0 org page). Separately, it was removed from the official Open ASR Leaderboard Space in its 25-11-2026 version (reason not stated).",
+  "deployment": [
+   "local-desktop",
+   "local-server"
+  ],
+  "languages": "19 (zh, en, de, ja, fr, ko, es, pl, it, ro, hu, cs, nl, fi, hr, sk, sl, et, lt)",
+  "language_detection": "unknown",
+  "code_switching": "unknown",
+  "punctuation_casing": "unknown",
+  "keyword_prompting": "none documented",
+  "timestamps": "unknown",
+  "streaming": "none",
+  "batch": true,
+  "long_form": "Examples cap audio at 30 s (audio_max_length=30*16000); no long-form chunking documented",
+  "native_diarization": "no",
+  "diarization_notes": null,
+  "max_speakers": null,
+  "hallucination_notes": null,
+  "routes": [],
+  "local": {
+   "runtimes": [
+    "HF Transformers (trust_remote_code)",
+    "vLLM online service (open-audio-opd scripts/vllm; /asr and OpenAI-style /v1/audio/transcriptions)"
+   ],
+   "disk_size_mb": 8127,
+   "ram_gb": null,
+   "vram_gb": null,
+   "quantizations": "BF16 (2 safetensors shards, 8,127 MB)",
+   "devices": "gpu-workstation, server",
+   "offline_inference_verified": "documented",
+   "internet_dependencies": "Hugging Face Hub download; trust_remote_code runs repository Python code"
+  },
+  "strengths": [
+   "Owner-reported Open ASR 7-split mean WER 5.04% (4.76% across 8 splits incl. TED-LIUM) at RTFx 490.98; rank 1 in the HF community-evals listing (verified=false)",
+   "Apache-2.0 weights and code",
+   "Self-hostable vLLM service with an OpenAI-compatible transcription endpoint"
+  ],
+  "weaknesses": [
+   "Removed from the official Open ASR Leaderboard Space (25-11-2026; reason not stated)",
+   "Headline numbers are owner-authored eval YAML, not independently confirmed",
+   "Needs trust_remote_code; 30 s cap; no streaming, timestamps or diarization documented"
+  ],
+  "source_ids": [
+   "S-WS11OPEN2-033",
+   "S-WS11OPEN2-034",
+   "S-WS11OPEN2-038",
+   "S-WS11OPEN2-039",
+   "S-WS11OPEN2-040",
+   "S-WS11OPEN2-044",
+   "S-WS11OPEN2-045"
+  ],
+  "confidence": "medium",
+  "notes": "Contradiction resolved: the card's 5.04% is the mean of 7 splits (TED-LIUM was removed from the Open ASR Leaderboard on 20 May 2026), while the YAML mean_wer of 4.76 is the 8-split mean including tedlium_wer 2.79. The arithmetic reconciles (35.31/7 = 5.04; 38.10/8 = 4.76). Official Space changelog: added 24-06-2026 ('AutoArk AI models (0.6B, 3B)'), removed 25-11-2026 ('remove bosonai/higgs-audio-v3-stt, Edge0/ARK-ASR-3B and HojoAI/Hojo-ASR-V1'). The official results CSV is not publicly readable (HTTP 401). Registry note S-WS03-018 records the eval YAML as owner-authored. The 3B is not mentioned in the open-audio-opd README (only the 0.6B). The Edge0 site badge 'Hugging Face Top 1' does not say which variant it refers to. AutoArk-AI/ARK-ASR-3B returns a 307 redirect here. No hosted API found.",
+  "verification_status": "official-verified"
+ },
+ {
+  "model_id": "edge0/audio8-asr-0.1b",
+  "name": "Audio8-ASR 0.1B",
+  "developer": "Edge0 (Hugging Face org formerly AutoArk-AI)",
+  "category": "audio-llm",
+  "openness": "open-weight",
+  "version": "HF sha 8487da63d581 (last modified 2026-07-15). Card: model tensors are byte-identical to the internal 'teacher0p6B-step3000' export minus a redundant tied LM-head tensor",
+  "release_date": "2026-07-10",
+  "architecture": "Compact autoregressive ASR: Qwen3-ASR audio encoder (config: 18 layers, d_model 896) + MLP adapter/projector + 8-layer Qwen-style causal LM (hidden 512); custom arkasr remote code; optional decode-time hotword logit boosting",
+  "parameters": "0.104B LM (103,502,336); 0.324B end-to-end unique (323,990,528)",
+  "weights_available": true,
+  "weights_url": "https://huggingface.co/Edge0/Audio8-ASR-0.1B",
+  "license_weights": "CC-BY-NC-4.0",
+  "license_code": "CC-BY-NC-4.0 (repository LICENSE; custom modelling code ships in the same repo)",
+  "commercial_use": "no",
+  "lifecycle": "GA",
+  "deprecation_notes": "Not deprecated by the developer (still published on Hugging Face and listed on the Edge0 org page). Separately, it was removed from the official Open ASR Leaderboard Space in its 09-12-2026 version (v1.18.2; reason not stated).",
+  "deployment": [
+   "local-mobile",
+   "local-desktop",
+   "local-server"
+  ],
+  "languages": "7 (en, zh, fr, ja, yue, de, ko)",
+  "language_detection": "unknown",
+  "code_switching": "unknown",
+  "punctuation_casing": "unknown",
+  "keyword_prompting": "hotwords (decode-time logit boosting via hotword trie; no fine-tuning)",
+  "timestamps": "unknown",
+  "streaming": "none",
+  "batch": true,
+  "long_form": "Default examples target short-form ASR and truncate audio at 30 s",
+  "native_diarization": "no",
+  "diarization_notes": null,
+  "max_speakers": null,
+  "hallucination_notes": "Card warns that hotword boosting can over-bias decoding when boost values are too high.",
+  "routes": [],
+  "local": {
+   "runtimes": [
+    "HF Transformers (trust_remote_code)",
+    "ONNX Runtime (official Edge0/Audio8-ASR-0.1B-onnx-runtime; INT8/INT4)",
+    "iOS CoreML / Apple Neural Engine (official Edge0/Audio8-ASR-0.1B-iOS-ANE)"
+   ],
+   "disk_size_mb": 648,
+   "ram_gb": "About 1.1 GB peak (ONNX Runtime package) and about 0.2 GB peak (iOS package), per vendor, depending on device and workload",
+   "vram_gb": null,
+   "quantizations": "BF16 (648 MB safetensors); ONNX INT8 and INT4 variants; CoreML/ANE iOS package (about 437 MB repo)",
+   "devices": "iPhone (tier not specified), laptop-cpu (ONNX Runtime), gpu-workstation/server (Transformers)",
+   "offline_inference_verified": "documented",
+   "internet_dependencies": "Hugging Face Hub download; trust_remote_code runs repository Python code"
+  },
+  "strengths": [
+   "Very small (0.32B end-to-end) with official iOS ANE and ONNX edge packages",
+   "Owner-reported Open ASR 7-split mean WER 7.03% at RTFx 741.15 (H200)",
+   "Hotword boosting without fine-tuning"
+  ],
+  "weaknesses": [
+   "CC-BY-NC-4.0: non-commercial use only",
+   "Removed from the official Open ASR Leaderboard Space (09-12-2026; reason not stated)",
+   "30 s cap; 7 languages; needs trust_remote_code"
+  ],
+  "source_ids": [
+   "S-WS11OPEN2-035",
+   "S-WS11OPEN2-036",
+   "S-WS11OPEN2-037",
+   "S-WS11OPEN2-039",
+   "S-WS11OPEN2-040",
+   "S-WS11OPEN2-042",
+   "S-WS11OPEN2-043",
+   "S-WS11OPEN2-044",
+   "S-WS11OPEN2-045"
+  ],
+  "confidence": "high",
+  "notes": "Official Space changelog: 'Add AutoArk-AI/Audio8-ASR-0.1B' in the 16-07-2026 version; 'Remove nvidia/canary-qwen-2.5b, Edge0/Audio8-ASR-0.1B and FunAudioLLM/Fun-ASR-Nano-2512-hf' in 09-12-2026 (v1.18.2). This confirms the WS07 audit. The HF community-evals listing still shows it (rank 24, mean 7.03, verified=false) because that listing reads the repo's own YAML. Card evaluation setup: dataset revision b6bdcd0beb34f8975dc659796176d88f43aff502, standalone Transformers on H200 HF Jobs, BF16, eager attention, greedy, max_new_tokens=256, 30 s cap; per-split AMI-cleaned 10.99, E22 12.31, Giga-cleaned 8.48, LS-c 2.70, LS-o 6.59, SPGI 3.73, VoxPopuli-cleaned-AA 4.39; internal WenetSpeech meeting/net CER 8.842/7.976. The arXiv 2605.28139 tag links it to the ARK OPD work, but the paper itself covers the 0.6B. The Edge0 site badge 'Smallest viable open-source model' does not name the variant, and this checkpoint's licence is non-commercial. AutoArk-AI/Audio8-ASR-0.1B returns a 307 redirect here. Edge0/Audio8-ASR-Infinite is a separate model, not covered.",
+  "verification_status": "official-verified"
+ }
+]

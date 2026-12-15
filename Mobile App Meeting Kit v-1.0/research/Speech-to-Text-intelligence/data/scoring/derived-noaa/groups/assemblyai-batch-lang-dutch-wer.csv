@@ -1,0 +1,14 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+assemblyai-batch-lang-dutch-wer,elevenlabs/scribe_v2,True,3.8,3.8,10.0,10.0,1,B-WS03-4862,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4862
+assemblyai-batch-lang-dutch-wer,assemblyai/assemblyai-stt-3-7,True,4.0,3.8,9.5,9.1667,1,B-WS03-4852,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4852
+assemblyai-batch-lang-dutch-wer,assemblyai/universal-3-5-pro,True,4.3,3.8,8.8372,8.3333,1,B-WS03-4892,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4892
+assemblyai-batch-lang-dutch-wer,amazon/transcribe,True,4.8,3.8,7.9167,7.5,1,B-WS03-4872,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4872
+assemblyai-batch-lang-dutch-wer,mistralai/voxtral-mini-2602,True,5.0,3.8,7.6,6.6667,1,B-WS03-4882,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4882
+assemblyai-batch-lang-dutch-wer,soniox/stt-async-v5,True,5.3,3.8,7.1698,5.8333,1,B-WS03-4912,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4912
+assemblyai-batch-lang-dutch-wer,openai/gpt-4o-transcribe,True,5.4,3.8,7.037,5.0,1,B-WS03-4922,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4922
+assemblyai-batch-lang-dutch-wer,coherelabs/cohere-transcribe-03-2026,True,5.5,3.8,6.9091,4.1667,1,B-WS03-4968,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4968
+assemblyai-batch-lang-dutch-wer,google/gemini-3.5-transcribe,True,5.9,3.8,6.4407,3.3333,1,B-WS03-4902,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4902
+assemblyai-batch-lang-dutch-wer,gladia/solaria-1,True,6.5,3.8,5.8462,2.5,1,B-WS03-4942,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4942
+assemblyai-batch-lang-dutch-wer,nvidia/parakeet-tdt-0.6b-v3,True,7.0,3.8,5.4286,1.6667,1,B-WS03-4961,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4961
+assemblyai-batch-lang-dutch-wer,microsoft/azure-transcribe,True,10.0,3.8,3.8,0.8333,1,B-WS03-4932,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4932
+assemblyai-batch-lang-dutch-wer,speechmatics/enhanced,True,11.7,3.8,3.2479,0.0,1,B-WS03-4977,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4977

@@ -1,0 +1,4 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+local-voxnexus-camon40pro-rtf,moonshine-ai/moonshine-base,True,0.0542,0.0542,10.0,10.0,1,B-WS08-375,runtime=sherpa-onnx; offline,C,B-WS08-375
+local-voxnexus-camon40pro-rtf,openai/whisper-base.en,True,0.1811,0.0542,2.9928,5.0,1,B-WS08-369,runtime=sherpa-onnx; offline,C,B-WS08-369
+local-voxnexus-camon40pro-rtf,openai/whisper-small,True,0.6211,0.0542,0.8726,0.0,1,B-WS08-372,runtime=sherpa-onnx; offline,C,B-WS08-372

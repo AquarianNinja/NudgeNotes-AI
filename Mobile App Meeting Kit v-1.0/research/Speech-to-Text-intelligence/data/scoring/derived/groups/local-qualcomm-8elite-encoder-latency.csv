@@ -1,0 +1,4 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+local-qualcomm-8elite-encoder-latency,openai/whisper-tiny,True,14.201,14.201,10.0,10.0,1,B-WS08-179,QAIRT 2.51 QNN context binary; AI Hub v0.68.0; float; encoder,C,B-WS08-179
+local-qualcomm-8elite-encoder-latency,openai/whisper-small,True,65.891,14.201,2.1552,5.0,1,B-WS08-171,QAIRT 2.51 QNN context binary; AI Hub v0.68.0; float; encoder,C,B-WS08-171
+local-qualcomm-8elite-encoder-latency,openai/whisper-large-v3-turbo,True,299.953,14.201,0.4734,0.0,1,B-WS08-143,QAIRT 2.51 QNN context binary; AI Hub v0.68.0; float; encoder,C,B-WS08-143

@@ -1,0 +1,20 @@
+label,model_id,group,RTFx on A100 (log),Average WER (%) — lower is better,pareto_optimal,benchmark_ids
+cohere-transcribe-03-2026,coherelabs/cohere-transcribe-03-2026,open-weight model,525.0,5.42,yes,B-WS03-1701;B-WS03-1702
+granite-4.0-1b-speech,ibm-granite/granite-4.0-1b-speech,open-weight model,280.0,5.52,dominated,B-WS03-1704;B-WS03-1705
+canary-qwen-2.5b,nvidia/canary-qwen-2.5b,open-weight model,418.0,5.63,dominated,B-WS03-1706;B-WS03-1707
+granite-speech-3.3-8b,ibm-granite/granite-speech-3.3-8b,open-weight model,145.0,5.76,dominated,B-WS03-1708;B-WS03-1709
+qwen3-asr-1.7b,qwen/qwen3-asr-1.7b,open-weight model,148.0,5.76,dominated,B-WS03-1710;B-WS03-1711
+granite-speech-3.3-2b,ibm-granite/granite-speech-3.3-2b,open-weight model,271.0,6.0,dominated,B-WS03-1713;B-WS03-1714
+phi-4-multimodal-instruct,microsoft/phi-4-multimodal-instruct,open-weight model,151.0,6.02,dominated,B-WS03-1715;B-WS03-1716
+parakeet-tdt-0.6b-v2,nvidia/parakeet-tdt-0.6b-v2,open-weight model,3390.0,6.05,yes,B-WS03-1717;B-WS03-1718
+parakeet-tdt-0.6b-v3,nvidia/parakeet-tdt-0.6b-v3,open-weight model,3330.0,6.32,dominated,B-WS03-1720;B-WS03-1721
+canary-1b,nvidia/canary-1b,open-weight model,235.0,6.5,dominated,B-WS03-1723;B-WS03-1724
+voxtral-small-24b-2507,mistralai/voxtral-small-24b-2507,open-weight model,54.1,6.62,dominated,B-WS03-1725;B-WS03-1726
+crisperwhisper,nyralabs/crisperwhisper,open-weight model,84.1,6.67,dominated,B-WS03-1727;B-WS03-1728
+canary-1b-v2,nvidia/canary-1b-v2,open-weight model,749.0,7.15,dominated,B-WS03-1731;B-WS03-1732
+distil-large-v3.5,distil-whisper/distil-large-v3.5,open-weight model,202.0,7.21,dominated,B-WS03-1733;B-WS03-1734
+parakeet-ctc-1.1b,nvidia/parakeet-ctc-1.1b,open-weight model,2730.0,7.4,dominated,B-WS03-1735;B-WS03-1736
+whisper-large-v3,openai/whisper-large-v3,open-weight model,146.0,7.44,dominated,B-WS03-1737;B-WS03-1738
+whisper-large-v3-turbo,openai/whisper-large-v3-turbo,open-weight model,200.0,7.83,dominated,B-WS03-1739;B-WS03-1740
+omniasr-llm-7b-v2,hf-audio/omniasr-llm-7b-v2,open-weight model,66.0,8.14,dominated,B-WS03-1741;B-WS03-1742
+stt_en_fastconformer_ctc_large,nvidia/stt_en_fastconformer_ctc_large,open-weight model,6400.0,8.96,yes,B-WS03-1743;B-WS03-1744

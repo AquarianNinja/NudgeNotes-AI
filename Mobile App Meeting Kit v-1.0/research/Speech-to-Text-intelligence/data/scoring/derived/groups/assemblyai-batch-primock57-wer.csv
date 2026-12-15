@@ -1,0 +1,14 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+assemblyai-batch-primock57-wer,amazon/transcribe,True,7.9,7.9,10.0,10.0,1,B-WS03-4044,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4044
+assemblyai-batch-primock57-wer,microsoft/azure-transcribe,True,9.1,7.9,8.6813,9.1667,1,B-WS03-4098,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4098
+assemblyai-batch-primock57-wer,assemblyai/assemblyai-stt-3-7,True,9.8,7.9,8.0612,8.3333,1,B-WS03-3990,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3990
+assemblyai-batch-primock57-wer,elevenlabs/scribe_v2,True,10.4,7.9,7.5962,7.5,1,B-WS03-4008,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4008
+assemblyai-batch-primock57-wer,google/gemini-3.5-transcribe,True,10.6,7.9,7.4528,6.6667,1,B-WS03-4223,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4223
+assemblyai-batch-primock57-wer,assemblyai/universal-3-5-pro,True,11.0,7.9,7.1818,5.8333,1,B-WS03-4026,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4026
+assemblyai-batch-primock57-wer,speechmatics/enhanced,True,11.0,7.9,7.1818,5.0,1,B-WS03-4205,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4205
+assemblyai-batch-primock57-wer,soniox/stt-async-v5,True,12.1,7.9,6.5289,4.1667,1,B-WS03-4062,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4062
+assemblyai-batch-primock57-wer,nvidia/parakeet-tdt-0.6b-v3,True,12.9,7.9,6.124,3.3333,1,B-WS03-4080,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4080
+assemblyai-batch-primock57-wer,gladia/solaria-1,True,13.7,7.9,5.7664,2.5,1,B-WS03-4170,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4170
+assemblyai-batch-primock57-wer,mistralai/voxtral-mini-2602,True,14.2,7.9,5.5634,1.6667,1,B-WS03-4116,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4116
+assemblyai-batch-primock57-wer,openai/gpt-4o-transcribe,True,14.3,7.9,5.5245,0.8333,1,B-WS03-4188,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4188
+assemblyai-batch-primock57-wer,coherelabs/cohere-transcribe-03-2026,True,20.8,7.9,3.7981,0.0,1,B-WS03-4152,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4152

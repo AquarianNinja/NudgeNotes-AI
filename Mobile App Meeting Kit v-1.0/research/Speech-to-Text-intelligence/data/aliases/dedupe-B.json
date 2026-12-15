@@ -1,0 +1,14 @@
+{
+ "aliases": {
+  "zoom/scribe": "zoom/zoom-scribe-en",
+  "zoom/scribe-live": "zoom/zoom-scribe-en",
+  "mistral/voxtral-mini-transcribe-3-0": "mistralai/voxtral-mini-transcribe-3-0",
+  "reson8/rumble-2-realtime": "reson8/rumble-2",
+  "aws/transcribe": "amazon/transcribe",
+  "usefulsensors/moonshine-base": "moonshine-ai/moonshine-base",
+  "qwen/qwen2-audio": "qwen/qwen2-audio-7b",
+  "nvidia/nemotron-asr-streaming": "nvidia/nemotron-speech-streaming-en-0.6b",
+  "reson8/reson8": "reson8/resonant-1"
+ },
+ "_note": "WS12 dedupe batch B, 2026-12-14"
+}

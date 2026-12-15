@@ -1,0 +1,97 @@
+{
+ "batch": "baseline1b",
+ "kind": "baseline",
+ "items": [
+  {
+   "orphan_id": "speechbrain/asr-wav2vec2-librispeech",
+   "klass": "academic-baseline",
+   "vendor": "SpeechBrain",
+   "suggested_name": "SpeechBrain wav2vec2 LibriSpeech CTC"
+  },
+  {
+   "orphan_id": "nvidia/stt_en_conformer_ctc_large",
+   "klass": "academic-baseline",
+   "vendor": "NVIDIA",
+   "suggested_name": "NeMo Conformer-CTC Large (English)",
+   "note": "Legacy NeMo checkpoint (2022), superseded by Parakeet; open weights on HF."
+  },
+  {
+   "orphan_id": "nvidia/stt_en_conformer_ctc_small",
+   "klass": "academic-baseline",
+   "vendor": "NVIDIA",
+   "suggested_name": "NeMo Conformer-CTC Small (English)",
+   "note": "Legacy NeMo checkpoint, superseded by Parakeet."
+  },
+  {
+   "orphan_id": "nvidia/stt_en_fastconformer_ctc_large",
+   "klass": "academic-baseline",
+   "vendor": "NVIDIA",
+   "suggested_name": "NeMo FastConformer-CTC Large (English)",
+   "note": "2023 NeMo FastConformer checkpoint, superseded by Parakeet."
+  },
+  {
+   "orphan_id": "nvidia/stt_en_fastconformer_transducer_large",
+   "klass": "academic-baseline",
+   "vendor": "NVIDIA",
+   "suggested_name": "NeMo FastConformer-Transducer Large (English)",
+   "note": "NeMo FastConformer checkpoint, superseded by Parakeet."
+  },
+  {
+   "orphan_id": "google/lstm-rnnt-400kh-(internal)",
+   "klass": "academic-baseline",
+   "vendor": "Google",
+   "suggested_name": "Google LSTM RNN-T (400k h, internal)",
+   "note": "Internal research model (Narayanan et al.); never released."
+  },
+  {
+   "orphan_id": "aggregate/ffasr-15-leading-systems",
+   "klass": "system-or-pipeline",
+   "vendor": "multiple (FFASR aggregate)",
+   "suggested_name": "FFASR aggregate of 15 leading systems",
+   "note": "Aggregate statistic across systems, not a model."
+  },
+  {
+   "orphan_id": "libricss/hybrid-asr-baseline-2020",
+   "klass": "system-or-pipeline",
+   "vendor": "Microsoft (Chen et al.)",
+   "suggested_name": "LibriCSS hybrid ASR baseline (2020)"
+  },
+  {
+   "orphan_id": "ustc-nercslip/notsofar1-system",
+   "klass": "system-or-pipeline",
+   "vendor": "USTC-NERCSLIP",
+   "suggested_name": "USTC-NERCSLIP NOTSOFAR-1 challenge system"
+  },
+  {
+   "orphan_id": "but-jhu/notsofar1-system",
+   "klass": "system-or-pipeline",
+   "vendor": "BUT / JHU",
+   "suggested_name": "BUT-JHU NOTSOFAR-1 challenge system"
+  },
+  {
+   "orphan_id": "ntt/notsofar1-system",
+   "klass": "system-or-pipeline",
+   "vendor": "NTT",
+   "suggested_name": "NTT NOTSOFAR-1 challenge system"
+  },
+  {
+   "orphan_id": "stcon/notsofar1-system",
+   "klass": "system-or-pipeline",
+   "vendor": "STCON (team label)",
+   "suggested_name": "STCON NOTSOFAR-1 challenge system"
+  },
+  {
+   "orphan_id": "microsoft/notsofar1-baseline",
+   "klass": "system-or-pipeline",
+   "vendor": "Microsoft (NOTSOFAR-1 organisers)",
+   "suggested_name": "NOTSOFAR-1 baseline system"
+  },
+  {
+   "orphan_id": "ms-notsofar1-baseline",
+   "klass": "system-or-pipeline",
+   "vendor": "Microsoft (NOTSOFAR-1 organisers)",
+   "suggested_name": "NOTSOFAR-1 baseline system",
+   "note": "Probably the same baseline as microsoft/notsofar1-baseline; consolidate the ids (malformed id without vendor slug)."
+  }
+ ]
+}

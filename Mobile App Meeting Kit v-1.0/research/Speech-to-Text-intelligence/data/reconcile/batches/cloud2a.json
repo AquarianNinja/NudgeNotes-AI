@@ -1,0 +1,55 @@
+{
+ "batch": "cloud2a",
+ "kind": "cloud",
+ "items": [
+  {
+   "orphan_id": "google/gemini-2.5-pro",
+   "klass": "cloud-api",
+   "vendor": "Google",
+   "suggested_name": "Gemini 2.5 Pro",
+   "note": "General-purpose LLM used for transcription. Google deprecations page lists shutdown 2026-12-01 (WS07 audit)."
+  },
+  {
+   "orphan_id": "google/gemini-3-pro",
+   "klass": "cloud-api",
+   "vendor": "Google",
+   "suggested_name": "Gemini 3 Pro (Preview)",
+   "note": "Google's deprecations page lists no 'gemini-3-pro', only gemini-3-pro-preview (shutdown 2026-03-09, replacement gemini-3.1-pro-preview) per WS07 audit. General LLM."
+  },
+  {
+   "orphan_id": "google/gemini-3.1-pro-preview",
+   "klass": "cloud-api",
+   "vendor": "Google",
+   "suggested_name": "Gemini 3.1 Pro Preview",
+   "note": "AA entries at High and Low reasoning settings; general LLM."
+  },
+  {
+   "orphan_id": "google/gemini-2.5-flash",
+   "klass": "cloud-api",
+   "vendor": "Google",
+   "suggested_name": "Gemini 2.5 Flash",
+   "note": "General LLM; shutdown 2026-12-01 per Google deprecations page (WS07 audit)."
+  },
+  {
+   "orphan_id": "google/gemini-2.5-flash-lite",
+   "klass": "cloud-api",
+   "vendor": "Google",
+   "suggested_name": "Gemini 2.5 Flash-Lite",
+   "note": "General LLM (AA entry)."
+  },
+  {
+   "orphan_id": "google/gemini-3-flash-preview",
+   "klass": "cloud-api",
+   "vendor": "Google",
+   "suggested_name": "Gemini 3 Flash Preview",
+   "note": "AA 'Gemini 3 Flash (High)'; general LLM."
+  },
+  {
+   "orphan_id": "google/gemini-3.1-flash-lite",
+   "klass": "cloud-api",
+   "vendor": "Google",
+   "suggested_name": "Gemini 3.1 Flash-Lite Preview",
+   "note": "AA 'Gemini 3.1 Flash-Lite Preview (Minimal)'; general LLM."
+  }
+ ]
+}

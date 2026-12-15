@@ -1,0 +1,5 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+multi-perle-cs-4pair-wer,elevenlabs/scribe_v2,True,13.2,13.2,10.0,10.0,1,B-WS07-040,LLM-selected CS utterances; production API May 2026,B,B-WS07-040
+multi-perle-cs-4pair-wer,openai/gpt-4o-transcribe,True,38.6,13.2,3.4197,6.6667,1,B-WS07-041,as above,B,B-WS07-041
+multi-perle-cs-4pair-wer,google/chirp_3,True,39.4,13.2,3.3503,3.3333,1,B-WS07-042,as above,B,B-WS07-042
+multi-perle-cs-4pair-wer,microsoft/azure-transcribe,True,43.6,13.2,3.0275,0.0,1,B-WS07-043,as above,B,B-WS07-043

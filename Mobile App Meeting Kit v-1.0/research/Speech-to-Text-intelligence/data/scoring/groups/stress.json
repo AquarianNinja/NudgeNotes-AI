@@ -1,0 +1,557 @@
+{
+ "_doc": "Comparison groups for the 'stress' evaluator family (streaming / voice-agent benchmarks and robustness stress tests): Coval, Pipecat stt-benchmark, HALAS, Lebryk et al., Mistral Voxtral Realtime vendor report, Silero VAD vendor tables. Curated 2026-12-13 (attempt 1). Keys left out on purpose are listed in each group's rationale or in the curator summary.",
+ "groups": [
+  {
+   "group_id": "coval-sttv3-wer-stream",
+   "title": "Coval — stt-v3 voice-agent turns (pipecat-ai stt-benchmark-data), pooled WER, streaming",
+   "rationale": "One open runner (Coval), one dataset (877-897 spontaneous single-speaker voice-agent turns, model-generated references fixed by ear), one normaliser (whisper EnglishTextNormalizer + Coval rules NORM_VERSION 5, jiwer 4.0.0), every provider streamed from us-east-1 in 100 ms chunks, pooled WER over the latest 30-day sweeps. Conversational spontaneous close-talk speech, so level 2; measures streaming final-transcript accuracy. [2026-12-14 wiring decision W3: same pipecat-ai audio is also scored by pipecat-semwer-pooled-stream; each weighted 0.5 so the audio counts once]",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "median",
+   "tags": [
+    "wer-stream"
+   ],
+   "include": [
+    {
+     "evaluator": "^Coval Benchmarks",
+     "dataset": "^Coval stt-v3 \\(",
+     "metric": "^WER$",
+     "condition": "^streaming, quality sweep"
+    }
+   ],
+   "weight_multiplier": 0.5
+  },
+  {
+   "group_id": "coval-wildasr-clipping-wer",
+   "title": "Coval — WildASR clipping (peak-clipped FLEURS-derived clips), pooled WER, streaming",
+   "rationale": "Same Coval harness, normaliser and streaming configuration for every provider; the clipping split is the WildASR clean set with peak clipping applied, i.e. a signal-distortion stress test. FLEURS-derived read speech under a synthetic perturbation, so level 3; tagged noise-robust (clipping) and robust-stream (streaming accuracy under stress).",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "median",
+   "tags": [
+    "noise-robust",
+    "robust-stream"
+   ],
+   "include": [
+    {
+     "evaluator": "^Coval Benchmarks",
+     "dataset": "^Coval stt-wildasr-clipping",
+     "metric": "^WER$",
+     "condition": "^streaming, quality sweep"
+    }
+   ]
+  },
+  {
+   "group_id": "coval-wildasr-farfield-wer",
+   "title": "Coval — WildASR far-field (re-rendered at distance), pooled WER, streaming",
+   "rationale": "Same Coval harness, normaliser and streaming configuration; clips of the WildASR clean set re-rendered as if recorded at a distance (simulated room/distance), the condition WS03 found most separating together with clipping. Simulated far-field on FLEURS-derived read speech, so level 3 (not a real meeting room); tagged farfield and robust-stream.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "median",
+   "tags": [
+    "farfield",
+    "robust-stream"
+   ],
+   "include": [
+    {
+     "evaluator": "^Coval Benchmarks",
+     "dataset": "^Coval stt-wildasr-farfield",
+     "metric": "^WER$",
+     "condition": "^streaming, quality sweep"
+    }
+   ]
+  },
+  {
+   "group_id": "coval-wildasr-noisegap-wer",
+   "title": "Coval — WildASR noise-gap (intermittent noise bursts + inserted silences), pooled WER, streaming",
+   "rationale": "Same Coval harness, normaliser and streaming configuration; the clean WildASR clips with intermittent noise bursts and inserted silences, which stresses both additive-noise robustness and endpointing/insertions in streaming. Synthetic perturbation of FLEURS-derived speech, level 3; tagged noise-robust and robust-stream.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "median",
+   "tags": [
+    "noise-robust",
+    "robust-stream"
+   ],
+   "include": [
+    {
+     "evaluator": "^Coval Benchmarks",
+     "dataset": "^Coval stt-wildasr-noisegap",
+     "metric": "^WER$",
+     "condition": "^streaming, quality sweep"
+    }
+   ]
+  },
+  {
+   "group_id": "coval-wildasr-phonecodec-wer",
+   "title": "Coval — WildASR phone codec (two telephony codec conditions pooled), pooled WER, streaming",
+   "rationale": "Same Coval harness, normaliser and streaming configuration; the clean WildASR clips passed through two telephony compression codecs (Coval pools both into one split, identically for every provider). Codec simulation on read speech, level 3; tagged telephony and robust-stream.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "median",
+   "tags": [
+    "telephony",
+    "robust-stream"
+   ],
+   "include": [
+    {
+     "evaluator": "^Coval Benchmarks",
+     "dataset": "^Coval stt-wildasr-phonecodec",
+     "metric": "^WER$",
+     "condition": "^streaming, quality sweep"
+    }
+   ]
+  },
+  {
+   "group_id": "coval-wildasr-accent-wer",
+   "title": "Coval — WildASR accent (844-845 accented English clips), pooled WER, streaming",
+   "rationale": "Same Coval harness, normaliser and streaming configuration; 844-845 accented English clips. Accented-speech set, level 3; tagged accent and robust-stream (included in robust-stream so that the streaming-robustness criterion, which takes robust-stream first, keeps the accent evidence for streamed products).",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "median",
+   "tags": [
+    "accent",
+    "robust-stream"
+   ],
+   "include": [
+    {
+     "evaluator": "^Coval Benchmarks",
+     "dataset": "^Coval stt-wildasr-accent",
+     "metric": "^WER$",
+     "condition": "^streaming, quality sweep"
+    }
+   ]
+  },
+  {
+   "group_id": "coval-wildasr-clean-wer",
+   "title": "Coval — WildASR clean control (FLEURS-derived read speech), pooled WER, streaming",
+   "rationale": "Clean control split of the WildASR perturbation sets in the same Coval harness; it is read speech and only the baseline against which the perturbed splits are read, so it is charted but feeds no board (its perturbations are scored in the coval-wildasr-* groups).",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "median",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^Coval Benchmarks",
+     "dataset": "^Coval stt-wildasr-clean",
+     "metric": "^WER$",
+     "condition": "^streaming, quality sweep"
+    }
+   ]
+  },
+  {
+   "group_id": "coval-pooled-wer",
+   "title": "Coval — pooled WER over all sets (stt-v3 + WildASR clean/clipping/far-field/noise-gap/phone-codec + accent), streaming",
+   "rationale": "Coval's composite over the component sets that are scored separately above (n=3106 items per model, latest finished sweep). Charted only: tagging it as well as its components would double count (scoring brief §3.1).",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "median",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^Coval Benchmarks",
+     "dataset": "^Coval STT pooled",
+     "metric": "^WER$"
+    }
+   ]
+  },
+  {
+   "group_id": "coval-probe-ttfs-p50",
+   "title": "Coval — stt-probe-v1 time to final (TTFS) p50 after end of speech, cloud streaming",
+   "rationale": "Final-transcript latency measured from a shared VAD end-of-speech anchor to the final segment, connection set-up excluded, one fixed clip probed every 30 min (n=47 in the last 24 h) from one region (us-east-1) for every provider: one evaluator, one clip, one anchor definition. Cloud network latency, so latency-stream-cloud; the 3 sweep-latency rows (different item set, used only where probe data is absent) are not selected.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "ms",
+   "route_policy": "median",
+   "tags": [
+    "latency-stream-cloud"
+   ],
+   "include": [
+    {
+     "evaluator": "^Coval Benchmarks",
+     "dataset": "^Coval stt-probe-v1",
+     "metric": "^latency_final_ms_p50$"
+    }
+   ]
+  },
+  {
+   "group_id": "coval-probe-ttfs-p95",
+   "title": "Coval — stt-probe-v1 time to final (TTFS) p95 after end of speech, cloud streaming",
+   "rationale": "Tail of the same Coval probe measurement as coval-probe-ttfs-p50 (separate group per percentile). Down-weighted (0.5) because a p95 over 47 probes of a single clip rests on 2-3 samples.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "weight_multiplier": 0.5,
+   "expected_unit": "ms",
+   "route_policy": "median",
+   "tags": [
+    "latency-stream-cloud"
+   ],
+   "include": [
+    {
+     "evaluator": "^Coval Benchmarks",
+     "dataset": "^Coval stt-probe-v1",
+     "metric": "^latency_final_ms_p95$"
+    }
+   ]
+  },
+  {
+   "group_id": "coval-probe-ttft-p50",
+   "title": "Coval — stt-probe-v1 time to first partial (TTFT) p50 from stream start",
+   "rationale": "First-partial latency measured from stream start (includes leading audio before the first word), same probe clip for every provider; useful only for relative liveness of captions, not end-of-speech latency, so chart-only.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "ms",
+   "route_policy": "median",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^Coval Benchmarks",
+     "dataset": "^Coval stt-probe-v1",
+     "metric": "^latency_first_partial_ms_p50$"
+    }
+   ]
+  },
+  {
+   "group_id": "coval-probe-ttft-p95",
+   "title": "Coval — stt-probe-v1 time to first partial (TTFT) p95 from stream start",
+   "rationale": "Tail of the Coval first-partial probe (from stream start); chart-only for the same reason as coval-probe-ttft-p50.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "ms",
+   "route_policy": "median",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^Coval Benchmarks",
+     "dataset": "^Coval stt-probe-v1",
+     "metric": "^latency_first_partial_ms_p95$"
+    }
+   ]
+  },
+  {
+   "group_id": "pipecat-semwer-pooled-stream",
+   "title": "Pipecat stt-benchmark — 1,000 English user turns, pooled semantic WER (LLM judge), streaming",
+   "rationale": "One open harness (real Pipecat 1.17.0 pipeline, Silero VAD, AWS us-west-2, vendor-co-tuned integration defaults), one dataset (1,000 single spontaneous English turns, Gemini-generated + human-reviewed references), one metric (pooled semantic WER, Claude Sonnet 5.5 judge ignoring punctuation/fillers/number formats), all services streamed: level 2, wer-stream. Three WS01A copies of the same README snapshot (B-WS01A-019/049/056, identical values) supply the catalogued ids for services WS03 recorded under alias ids; the alias rows and the superseded 2026-11 Deepgram Nova-3 row (re-measured 2026-12-10 on the new model version) are excluded. The 'stt-rt-v4' rows are excluded in every Pipecat group: v4 was removed on 2026-06-30 and the id routes to stt-rt-v5, so Pipecat's 2026-11 v4 run measured stt-rt-v5 a second time (catalog merge_hint; WS10 ID-19), which would put one model in the group under two ids. [2026-12-14 wiring decision W3: same pipecat-ai audio is also scored by coval-sttv3-wer-stream; each weighted 0.5 so the audio counts once]",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "median",
+   "tags": [
+    "wer-stream"
+   ],
+   "include": [
+    {
+     "evaluator": "^Pipecat stt-benchmark",
+     "metric": "^semantic_WER_pooled$"
+    },
+    {
+     "benchmark_ids": [
+      "B-WS01A-019",
+      "B-WS01A-049",
+      "B-WS01A-056"
+     ]
+    }
+   ],
+   "exclude": [
+    {
+     "model_id": "^soniox/stt-rt-v4$"
+    },
+    {
+     "benchmark_ids": [
+      "B-WS03-3209",
+      "B-WS03-3167",
+      "B-WS03-3223",
+      "B-WS03-3195"
+     ]
+    }
+   ],
+   "weight_multiplier": 0.5
+  },
+  {
+   "group_id": "pipecat-ttfs-p50",
+   "title": "Pipecat stt-benchmark — time to final (TTFS) p50 after speech end, cloud streaming",
+   "rationale": "TTFS = last final transcript minus speech end in a real Pipecat pipeline (finalise sent after the live VAD's 0.2 s stop, so ~200 ms is built into every value), 1,000 turns, one client region (us-west-2) for every service: one evaluator, one anchor, one configuration. Cloud network latency: latency-stream-cloud. The superseded 2026-11 Deepgram Nova-3 row is excluded (re-measured 2026-12-10).",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "ms",
+   "route_policy": "median",
+   "tags": [
+    "latency-stream-cloud"
+   ],
+   "include": [
+    {
+     "evaluator": "^Pipecat stt-benchmark",
+     "metric": "^latency_final_ms_p50$"
+    }
+   ],
+   "exclude": [
+    {
+     "model_id": "^soniox/stt-rt-v4$"
+    },
+    {
+     "benchmark_ids": [
+      "B-WS03-3210"
+     ]
+    }
+   ]
+  },
+  {
+   "group_id": "pipecat-ttfs-p95",
+   "title": "Pipecat stt-benchmark — time to final (TTFS) p95 after speech end, cloud streaming",
+   "rationale": "Tail of the same Pipecat TTFS measurement (1,000 turns, so the p95 is well populated); separate group per percentile, latency-stream-cloud. Superseded 2026-11 Deepgram Nova-3 row excluded. [2026-12-14 wiring decision W2: p95 groups weighted 0.5 for every evaluator (matches coval-probe-ttfs-p95)]",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "ms",
+   "route_policy": "median",
+   "tags": [
+    "latency-stream-cloud"
+   ],
+   "include": [
+    {
+     "evaluator": "^Pipecat stt-benchmark",
+     "metric": "^latency_final_ms_p95$"
+    }
+   ],
+   "exclude": [
+    {
+     "model_id": "^soniox/stt-rt-v4$"
+    },
+    {
+     "benchmark_ids": [
+      "B-WS03-3211"
+     ]
+    }
+   ],
+   "weight_multiplier": 0.5
+  },
+  {
+   "group_id": "pipecat-ttfs-p99",
+   "title": "Pipecat stt-benchmark — time to final (TTFS) p99 after speech end",
+   "rationale": "Extreme tail of the Pipecat TTFS measurement (what an agent waits for services without a finalisation signal); charted only so that p50 and p95 are not joined by a third, highly correlated latency group.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "ms",
+   "route_policy": "median",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^Pipecat stt-benchmark",
+     "metric": "^latency_final_ms_p99$"
+    }
+   ],
+   "exclude": [
+    {
+     "model_id": "^soniox/stt-rt-v4$"
+    },
+    {
+     "benchmark_ids": [
+      "B-WS03-3212"
+     ]
+    }
+   ]
+  },
+  {
+   "group_id": "pipecat-turn-perfect-rate",
+   "title": "Pipecat stt-benchmark — share of turns with zero semantic errors",
+   "rationale": "Same transcripts and judge as pipecat-semwer-pooled-stream, expressed per turn; charted only because scoring it as well would count the same transcripts twice. Superseded 2026-11 Deepgram Nova-3 row excluded.",
+   "direction": "higher",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "median",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^Pipecat stt-benchmark",
+     "metric": "^turn_perfect_rate$"
+    }
+   ],
+   "exclude": [
+    {
+     "model_id": "^soniox/stt-rt-v4$"
+    },
+    {
+     "benchmark_ids": [
+      "B-WS03-3207"
+     ]
+    }
+   ]
+  },
+  {
+   "group_id": "pipecat-transcript-success-rate",
+   "title": "Pipecat stt-benchmark — share of turns for which the service returned a transcript",
+   "rationale": "Service reliability in the same Pipecat run (99.8-100% for every service, so it cannot discriminate under a ratio transform); charted only.",
+   "direction": "higher",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "median",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^Pipecat stt-benchmark",
+     "metric": "^stt_transcript_success_rate$"
+    }
+   ],
+   "exclude": [
+    {
+     "model_id": "^soniox/stt-rt-v4$"
+    }
+   ]
+  },
+  {
+   "group_id": "halas-hallucination-rate",
+   "title": "HALAS — human-annotated hallucination rate, hard Earnings-22 segments (7 open models)",
+   "rationale": "One paper (arXiv 2606.23048), one annotated pool (3,611 Earnings-22 segments selected for high inter-model disagreement), one human span-annotation protocol, utterance-level rate. Earnings calls are level 2; the hard-segment selection inflates absolute rates (not deployment frequencies) but the relative comparison is the paper's purpose: tagged hallucination.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "% of utterances",
+   "route_policy": "best",
+   "tags": [
+    "hallucination"
+   ],
+   "include": [
+    {
+     "evaluator": "^HALAS authors",
+     "metric": "^hallucination_rate$"
+    }
+   ]
+  },
+  {
+   "group_id": "halas-looping-rate",
+   "title": "HALAS — human-annotated looping (repetition) rate, hard Earnings-22 segments",
+   "rationale": "Same HALAS pool and annotation as halas-hallucination-rate; looping is a distinct long-output failure but may overlap the hallucination annotation, and the rates are tiny (0.2-3.1%, a few files) so the ratio transform is volatile: tagged hallucination with weight_multiplier 0.5.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "weight_multiplier": 0.5,
+   "expected_unit": "% of utterances",
+   "route_policy": "best",
+   "tags": [
+    "hallucination"
+   ],
+   "include": [
+    {
+     "evaluator": "^HALAS authors",
+     "metric": "^looping_rate$"
+    }
+   ]
+  },
+  {
+   "group_id": "halas-wer",
+   "title": "HALAS — WER on the hard (disagreement-selected) Earnings-22 pool",
+   "rationale": "WER (BasicTextNormalizer) on segments chosen because these same models disagree, so it is adversarially selected and insertion-dominated (up to 110%); not representative accuracy evidence, charted only.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^HALAS authors",
+     "metric": "^WER$"
+    }
+   ]
+  },
+  {
+   "group_id": "lebryk-voxpopuli-reference-accept",
+   "title": "Lebryk et al. — share of disagreement spans where the model reproduces the wrong VoxPopuli reference",
+   "rationale": "One paper (arXiv 2608.19936), one set of human-annotated reference edits on VoxPopuli-Cleaned-AA, one decoding/normaliser setup: a benchmark-fitting indicator (lower = less fitted to reference errors), not an accuracy or robustness measure, so charted only. VoxPopuli is parliamentary speech (level 4).",
+   "direction": "lower",
+   "relevance_level": 4,
+   "expected_unit": "fraction",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^Lebryk et al",
+     "metric": "^benchmark_reference_accept_rate$"
+    }
+   ]
+  },
+  {
+   "group_id": "mistral-vxrt-fleurs13-stream",
+   "title": "Mistral Voxtral Realtime report (vendor) — FLEURS 13-language macro WER/CER, streaming / realtime APIs",
+   "rationale": "Vendor-run harness (Tier C) comparing streaming systems on the same 13 FLEURS languages (CER for ja/zh) with one pipeline: Voxtral Mini 4B Realtime at its 480 ms delay setting and the gpt-4o-mini-transcribe and Scribe v2 realtime APIs. Offline/batch rows (Voxtral Mini 2602, Whisper) and the 240/960/2400 ms delay rows are not selected (one configuration per group). FLEURS multilingual read speech: level 3, multilingual.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "multilingual"
+   ],
+   "include": [
+    {
+     "evaluator": "^Mistral AI \\(vendor\\) Voxtral Realtime",
+     "dataset": "^FLEURS$",
+     "metric": "^WER$",
+     "condition": "^(streaming, 480 ms delay|realtime API)$"
+    }
+   ]
+  },
+  {
+   "group_id": "mistral-vxrt-mcv12-stream",
+   "title": "Mistral Voxtral Realtime report (vendor) — Common Voice 12-language macro WER, streaming / realtime APIs",
+   "rationale": "Same vendor harness and the same three streaming configurations as mistral-vxrt-fleurs13-stream on Mozilla Common Voice (version not stated; Arabic excluded for all systems). Crowd-sourced multilingual read speech: level 3, multilingual. Batch rows and other delay settings not selected.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "multilingual"
+   ],
+   "include": [
+    {
+     "evaluator": "^Mistral AI \\(vendor\\) Voxtral Realtime",
+     "dataset": "^Mozilla Common Voice",
+     "metric": "^WER$",
+     "condition": "^(streaming, 480 ms delay|realtime API)$"
+    }
+   ]
+  },
+  {
+   "group_id": "silero-vad-multidomain-rocauc",
+   "title": "Silero (vendor) — VAD frame ROC-AUC on the Silero multi-domain validation set (17 h)",
+   "rationale": "Vendor-run comparison of voice-activity detectors (preprocessing models, not ASR) on one 17 h multi-domain set at 16 kHz / 31.25 ms frames (S-WS06-302); the current Silero v6 row is used instead of the v5 row. No board scores VAD quality, so charted only.",
+   "direction": "higher",
+   "relevance_level": 3,
+   "expected_unit": "ratio",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "benchmark_ids": [
+      "B-WS06-300",
+      "B-WS06-302",
+      "B-WS06-303",
+      "B-WS06-304"
+     ]
+    }
+   ]
+  }
+ ]
+}

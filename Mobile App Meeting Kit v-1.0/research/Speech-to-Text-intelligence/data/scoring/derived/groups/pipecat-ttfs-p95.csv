@@ -1,0 +1,24 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+pipecat-ttfs-p95,cartesia/ink-2,True,285.0,285.0,10.0,10.0,1,B-WS03-3204,streaming via Pipecat Cartesia integration defaults (co-tuned with vendor); model 'ink-2',B,B-WS03-3204
+pipecat-ttfs-p95,elevenlabs/scribe_v2_realtime,True,292.0,285.0,9.7603,9.5455,1,B-WS03-3218,streaming via Pipecat ElevenLabs integration defaults (co-tuned with vendor); model 'scribe_v2_realtime',B,B-WS03-3218
+pipecat-ttfs-p95,rime/stt,True,294.0,285.0,9.6939,9.0909,1,B-WS03-3274,streaming via Pipecat Rime integration defaults (co-tuned with vendor); model 'N/A',B,B-WS03-3274
+pipecat-ttfs-p95,soniox/stt-rt-v5,True,346.0,285.0,8.237,8.6364,1,B-WS03-3302,streaming via Pipecat Soniox integration defaults (co-tuned with vendor); model 'stt-rt-v5',B,B-WS03-3302
+pipecat-ttfs-p95,soniox/stt-rt-v6,True,350.0,285.0,8.1429,8.1818,1,B-WS03-3288,streaming via Pipecat Soniox integration defaults (co-tuned with vendor); model 'stt-rt-v6',B,B-WS03-3288
+pipecat-ttfs-p95,speechmatics/linden-1,True,386.0,285.0,7.3834,7.7273,1,B-WS03-3309,streaming via Pipecat Speechmatics integration defaults (co-tuned with vendor); model 'linden-1',B,B-WS03-3309
+pipecat-ttfs-p95,zoom/zoom-scribe-en,True,392.0,285.0,7.2704,7.2727,1,B-WS03-3323,streaming via Pipecat Zoom integration defaults (co-tuned with vendor); model 'zoom-scribe-en',B,B-WS03-3323
+pipecat-ttfs-p95,assemblyai/universal-3-6-pro,True,399.0,285.0,7.1429,6.8182,1,B-WS03-3183,streaming via Pipecat AssemblyAI integration defaults (co-tuned with vendor); model 'universal-3-6-pro',B,B-WS03-3183
+pipecat-ttfs-p95,assemblyai/assemblyai-stt-3-7-realtime-agent,True,412.0,285.0,6.9175,6.3636,1,B-WS03-3169,streaming via Pipecat AssemblyAI integration defaults (co-tuned with vendor); model 'assemblyai-stt-3-7-realtime-agent',B,B-WS03-3169
+pipecat-ttfs-p95,google/gemini-transcribe-live-1,True,506.0,285.0,5.6324,5.9091,1,B-WS03-3351,streaming via Pipecat Google integration defaults (co-tuned with vendor); model 'Gemini Transcribe Live 1',B,B-WS03-3351
+pipecat-ttfs-p95,gradium/default,True,532.0,285.0,5.3571,5.4545,1,B-WS03-3239,streaming via Pipecat Gradium integration defaults (co-tuned with vendor); model 'default',B,B-WS03-3239
+pipecat-ttfs-p95,google/gemini-3.5-transcribe,True,533.0,285.0,5.3471,5.0,1,B-WS03-3225,streaming via Pipecat Google integration defaults (co-tuned with vendor); model 'gemini-3.5-transcribe-live',B,B-WS03-3225
+pipecat-ttfs-p95,assemblyai/universal-3-5-pro,True,547.0,285.0,5.2102,4.5455,1,B-WS03-3176,streaming via Pipecat AssemblyAI integration defaults (co-tuned with vendor); model 'universal-3-5-pro',B,B-WS03-3176
+pipecat-ttfs-p95,zoom/zoom-scribe-multilingual,True,553.0,285.0,5.1537,4.0909,1,B-WS03-3337,streaming via Pipecat Zoom integration defaults (co-tuned with vendor); model 'zoom-scribe-multilingual',B,B-WS03-3337
+pipecat-ttfs-p95,zoom/zoom-scribe-en-pro,True,586.0,285.0,4.8635,3.6364,1,B-WS03-3330,streaming via Pipecat Zoom integration defaults (co-tuned with vendor); model 'zoom-scribe-en-pro',B,B-WS03-3330
+pipecat-ttfs-p95,smallest/pulse,True,732.0,285.0,3.8934,3.1818,1,B-WS03-3281,streaming via Pipecat Smallest AI integration defaults (co-tuned with vendor); model 'pulse',B,B-WS03-3281
+pipecat-ttfs-p95,mistralai/voxtral-mini-4b-realtime-2602,True,783.0,285.0,3.6398,2.7273,1,B-WS03-3253,streaming via Pipecat Mistral integration defaults (co-tuned with vendor); model 'voxtral-mini-transcribe-realtime-2602',B,B-WS03-3253
+pipecat-ttfs-p95,openai/gpt-realtime-whisper,True,934.0,285.0,3.0514,2.2727,1,B-WS03-3267,streaming via Pipecat OpenAI integration defaults (co-tuned with vendor); model 'gpt-realtime-whisper',B,B-WS03-3267
+pipecat-ttfs-p95,google/latest-long,True,946.0,285.0,3.0127,1.8182,1,B-WS03-3232,streaming via Pipecat Google integration defaults (co-tuned with vendor); model 'latest-long',B,B-WS03-3232
+pipecat-ttfs-p95,openai/gpt-4o-transcribe,True,1058.0,285.0,2.6938,1.3636,1,B-WS03-3260,streaming via Pipecat OpenAI integration defaults (co-tuned with vendor); model 'gpt-4o-transcribe',B,B-WS03-3260
+pipecat-ttfs-p95,amazon/transcribe,True,1062.0,285.0,2.6836,0.9091,1,B-WS03-3190,streaming via Pipecat AWS integration defaults (co-tuned with vendor); model 'N/A',B,B-WS03-3190
+pipecat-ttfs-p95,meta/muse-voice-transcribe-1.0,True,1106.0,285.0,2.5769,0.4545,1,B-WS03-3246,streaming via Pipecat Meta integration defaults (co-tuned with vendor); model 'muse-voice-transcribe-1.0',B,B-WS03-3246
+pipecat-ttfs-p95,microsoft/azure-transcribe,True,1134.0,285.0,2.5132,0.0,1,B-WS03-3197,streaming via Pipecat Azure integration defaults (co-tuned with vendor); model 'N/A',B,B-WS03-3197

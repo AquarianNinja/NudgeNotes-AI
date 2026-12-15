@@ -1,0 +1,34 @@
+{
+ "batch": "cloud8",
+ "kind": "cloud",
+ "items": [
+  {
+   "orphan_id": "rev/fusion",
+   "klass": "cloud-api",
+   "vendor": "Rev",
+   "suggested_name": "Rev 'fusion' (as labelled on the Open ASR Leaderboard)",
+   "note": "Open ASR Leaderboard snapshot 2026-03-27; different label from 'machine' (Reverb); model identity not verified."
+  },
+  {
+   "orphan_id": "openmoss/moss-transcribe-diarize-pro",
+   "klass": "cloud-api",
+   "vendor": "MOSI (OpenMOSS)",
+   "suggested_name": "MOSS Transcribe Diarize Pro",
+   "note": "Not released as weights; the official MOSS-Transcribe-Diarize model card links the Pro version to the MOSI platform playground (platform.mosi.cn). API id unverified. Different model from open-weight openmoss-team/moss-transcribe-diarize."
+  },
+  {
+   "orphan_id": "anonymous/commercial-engine-2023",
+   "klass": "unknown",
+   "vendor": "unknown (anonymised)",
+   "suggested_name": "Anonymised commercial ASR engine (EdAcc, 2023)",
+   "note": "Vendor identity withheld by the EdAcc authors; cannot be reconciled."
+  },
+  {
+   "orphan_id": "unknown/conformer-large-120m",
+   "klass": "unknown",
+   "vendor": "unknown",
+   "suggested_name": "Conformer large 120M (Svarah, 2023)",
+   "note": "Possibly a NeMo Conformer-Large checkpoint (~120M params), not verified."
+  }
+ ]
+}

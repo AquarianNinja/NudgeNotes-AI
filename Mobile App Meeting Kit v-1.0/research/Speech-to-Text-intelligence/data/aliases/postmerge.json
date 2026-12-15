@@ -1,0 +1,7 @@
+{
+ "aliases": {
+  "soniox/realtime": "soniox/stt-rt-v5",
+  "ms-notsofar1-baseline": "microsoft/notsofar1-baseline"
+ },
+ "_note": "WS12 post-merge duplicate fix, 2026-12-14. soniox/realtime is the WS11 alias record for AssemblyAI's label 'Soniox Realtime' (run 2026-09-21..09-23), already resolved to stt-rt-v5 by its own notes and alias_of field (WS11 cloud4 + skeptic pass) but never added to an alias file; it shared the route 'soniox :: stt-rt-v5' with soniox/stt-rt-v5 and held no benchmark rows. ms-notsofar1-baseline is the WS11 alias record (record_kind 'alias', alias_of microsoft/notsofar1-baseline) for a malformed id of the NOTSOFAR-1 official baseline; its 2 rows (B-WS06-052/053) repeat the organiser values already keyed to the canonical (B-WS05-854/856), and its merge_hint asked for exactly this re-key. Log: data/reconcile/conflict-resolutions-postmerge.md."
+}

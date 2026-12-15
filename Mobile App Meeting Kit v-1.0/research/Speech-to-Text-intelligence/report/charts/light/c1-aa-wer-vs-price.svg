@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 560" width="860" height="560" role="img" aria-label="Batch accuracy vs list price (Artificial Analysis)">
+
+<style>
+  svg { --surface:#ffffff; --ink:#191919; --ink2:#666666; --grid:#e7e7e7; --axis:#c2c2c2;
+        --s1:#257de0; --s2:#f47230; --s3:#00b894; --front:#191919; --seq0:#cce3fd; --seq1:#0e3d7e; }
+  @media not all {
+    svg { --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --grid:#303030; --axis:#474747;
+          --s1:#338ced; --s2:#e76624; --s3:#00a888; --front:#efefef; }
+  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--ink); }
+  .t2 { fill: var(--ink2); font-size: 11px; }
+  .title { font-size: 15px; font-weight: 600; }
+  .sub { fill: var(--ink2); font-size: 11.5px; }
+  .grid { stroke: var(--grid); stroke-width: 1; }
+  .axis { stroke: var(--axis); stroke-width: 1; }
+  .lbl { font-size: 10.5px; }
+  .front { stroke: var(--front); stroke-width: 1.5; fill: none; stroke-dasharray: 4 3; opacity: .7; }
+  .ring { stroke: var(--surface); stroke-width: 2; }
+</style>
+
+<rect width="860" height="560" fill="var(--surface)"/>
+<text x="78" y="26" class="title">Batch accuracy vs list price (Artificial Analysis)</text>
+<text x="78" y="45" class="sub">AA-WER Index v2.2 (AgentTalk 50% · VoxPopuli 25% · Earnings-22 25%, English) vs USD per audio hour; one point per model×host</text>
+<line x1="78" x2="830" y1="414.1" y2="414.1" class="grid"/>
+<text x="70" y="418.1" class="t2" text-anchor="end">2</text>
+<line x1="78" x2="830" y1="311.9" y2="311.9" class="grid"/>
+<text x="70" y="315.9" class="t2" text-anchor="end">5</text>
+<line x1="78" x2="830" y1="234.5" y2="234.5" class="grid"/>
+<text x="70" y="238.5" class="t2" text-anchor="end">10</text>
+<line x1="78" x2="830" y1="157.2" y2="157.2" class="grid"/>
+<text x="70" y="161.2" class="t2" text-anchor="end">20</text>
+<line x1="96.3" x2="96.3" y1="70" y2="468" class="grid"/>
+<text x="96.3" y="484" class="t2" text-anchor="middle">0.02</text>
+<line x1="244.4" x2="244.4" y1="70" y2="468" class="grid"/>
+<text x="244.4" y="484" class="t2" text-anchor="middle">0.05</text>
+<line x1="356.3" x2="356.3" y1="70" y2="468" class="grid"/>
+<text x="356.3" y="484" class="t2" text-anchor="middle">0.1</text>
+<line x1="468.3" x2="468.3" y1="70" y2="468" class="grid"/>
+<text x="468.3" y="484" class="t2" text-anchor="middle">0.2</text>
+<line x1="616.4" x2="616.4" y1="70" y2="468" class="grid"/>
+<text x="616.4" y="484" class="t2" text-anchor="middle">0.5</text>
+<line x1="728.4" x2="728.4" y1="70" y2="468" class="grid"/>
+<text x="728.4" y="484" class="t2" text-anchor="middle">1</text>
+<line x1="78" x2="830" y1="468" y2="468" class="axis"/>
+<line x1="78" x2="78" y1="70" y2="468" class="axis"/>
+<text x="454.0" y="506" class="t2" text-anchor="middle">List price, USD per audio hour (log)</text>
+<text transform="translate(20 269.0) rotate(-90)" class="t2" text-anchor="middle">AA-WER (%, log) — lower is better</text>
+<path d="M132.4,330.6 L273.8,341.4 L273.8,341.4 L289.7,354.0 L356.7,417.1 L441.3,430.5" class="front"><title>Pareto frontier (non-dominated models)</title></path>
+<circle cx="441.3" cy="430.5" r="5" fill="var(--s1)" class="ring"><title>Fun-Realtime-ASR-preview — List price, USD per audio hour (log): 0.1692; AA-WER (%, log) — lower is better: 1.728 · Pareto-optimal</title></circle>
+<circle cx="340.4" cy="200.9" r="5" fill="var(--s1)" class="ring"><title>Qwen3.5 Omni Flash — List price, USD per audio hour (log): 0.0906; AA-WER (%, log) — lower is better: 13.52</title></circle>
+<circle cx="456.6" cy="315.1" r="5" fill="var(--s1)" class="ring"><title>Nova 2 Pro — List price, USD per audio hour (log): 0.186; AA-WER (%, log) — lower is better: 4.86</title></circle>
+<circle cx="645.8" cy="333.5" r="5" fill="var(--s1)" class="ring"><title>Amazon Transcribe — List price, USD per audio hour (log): 0.6; AA-WER (%, log) — lower is better: 4.12</title></circle>
+<circle cx="476.2" cy="388.8" r="5" fill="var(--s1)" class="ring"><title>AssemblyAI-STT-3.7 — List price, USD per audio hour (log): 0.21; AA-WER (%, log) — lower is better: 2.51</title></circle>
+<circle cx="421.9" cy="341.9" r="5" fill="var(--s1)" class="ring"><title>Universal, AssemblyAI — List price, USD per audio hour (log): 0.15; AA-WER (%, log) — lower is better: 3.82</title></circle>
+<circle cx="599.4" cy="369.3" r="5" fill="var(--s1)" class="ring"><title>Universal-3.5 Pro — List price, USD per audio hour (log): 0.45; AA-WER (%, log) — lower is better: 2.99</title></circle>
+<circle cx="476.2" cy="364.5" r="5" fill="var(--s1)" class="ring"><title>Universal-3 Pro — List price, USD per audio hour (log): 0.21; AA-WER (%, log) — lower is better: 3.12</title></circle>
+<circle cx="483.9" cy="404.5" r="5" fill="var(--s1)" class="ring"><title>Scribe v2 — List price, USD per audio hour (log): 0.2202; AA-WER (%, log) — lower is better: 2.18</title></circle>
+<circle cx="468.3" cy="417.0" r="5" fill="var(--s1)" class="ring"><title>Scribe v3, ElevenLabs — List price, USD per audio hour (log): 0.2; AA-WER (%, log) — lower is better: 1.95</title></circle>
+<circle cx="683.8" cy="334.9" r="5" fill="var(--s1)" class="ring"><title>Solaria-1, Gladia — List price, USD per audio hour (log): 0.759; AA-WER (%, log) — lower is better: 4.07</title></circle>
+<circle cx="450.2" cy="360.7" r="5" fill="var(--s1)" class="ring"><title>Solaria-3, Gladia — List price, USD per audio hour (log): 0.1788; AA-WER (%, log) — lower is better: 3.23</title></circle>
+<circle cx="721.8" cy="107.5" r="5" fill="var(--s1)" class="ring"><title>Chirp — List price, USD per audio hour (log): 0.96; AA-WER (%, log) — lower is better: 31.21</title></circle>
+<circle cx="721.8" cy="328.2" r="5" fill="var(--s1)" class="ring"><title>Chirp 3, Google — List price, USD per audio hour (log): 0.96; AA-WER (%, log) — lower is better: 4.32</title></circle>
+<circle cx="422.3" cy="308.8" r="5" fill="var(--s1)" class="ring"><title>Gemini 2.5 Flash — List price, USD per audio hour (log): 0.1504; AA-WER (%, log) — lower is better: 5.14</title></circle>
+<circle cx="208.3" cy="308.2" r="5" fill="var(--s1)" class="ring"><title>Gemini 2.5 Flash Lite — List price, USD per audio hour (log): 0.04; AA-WER (%, log) — lower is better: 5.17</title></circle>
+<circle cx="623.1" cy="374.2" r="5" fill="var(--s1)" class="ring"><title>Gemini 2.5 Pro — List price, USD per audio hour (log): 0.5213; AA-WER (%, log) — lower is better: 2.86</title></circle>
+<circle cx="504.6" cy="371.5" r="5" fill="var(--s1)" class="ring"><title>Gemini 3 Flash (High) — List price, USD per audio hour (log): 0.2504; AA-WER (%, log) — lower is better: 2.93</title></circle>
+<circle cx="289.7" cy="354.0" r="5" fill="var(--s1)" class="ring"><title>Gemini 3.1 Flash-Lite Preview (Minimal) — List price, USD per audio hour (log): 0.0662; AA-WER (%, log) — lower is better: 3.43 · Pareto-optimal</title></circle>
+<circle cx="604.0" cy="349.2" r="5" fill="var(--s1)" class="ring"><title>Gemini 3.1 Pro Preview (Low) — List price, USD per audio hour (log): 0.4632; AA-WER (%, log) — lower is better: 3.58</title></circle>
+<circle cx="628.8" cy="384.9" r="5" fill="var(--s1)" class="ring"><title>Gemini 3.5 Transcribe — List price, USD per audio hour (log): 0.54; AA-WER (%, log) — lower is better: 2.6</title></circle>
+<circle cx="461.7" cy="404.3" r="5" fill="var(--s1)" class="ring"><title>Gemini Transcribe 1 — List price, USD per audio hour (log): 0.192; AA-WER (%, log) — lower is better: 2.184</title></circle>
+<circle cx="688.2" cy="277.7" r="5" fill="var(--s1)" class="ring"><title>Gradium Speech-to-Text — List price, USD per audio hour (log): 0.78; AA-WER (%, log) — lower is better: 6.79</title></circle>
+<rect x="650.6" y="329.3" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>WhisperX — List price, USD per audio hour (log): 0.6354; AA-WER (%, log) — lower is better: 4.11</title></rect>
+<circle cx="563.3" cy="382.7" r="5" fill="var(--s1)" class="ring"><title>Azure Speech 11-2026 — List price, USD per audio hour (log): 0.36; AA-WER (%, log) — lower is better: 2.65</title></circle>
+<circle cx="563.3" cy="394.7" r="5" fill="var(--s1)" class="ring"><title>MAI-Transcribe-1.5 — List price, USD per audio hour (log): 0.36; AA-WER (%, log) — lower is better: 2.38</title></circle>
+<circle cx="356.7" cy="411.9" r="5" fill="var(--s1)" class="ring"><title>MAI-Transcribe-2 — List price, USD per audio hour (log): 0.1002; AA-WER (%, log) — lower is better: 2.04</title></circle>
+<circle cx="356.7" cy="417.1" r="5" fill="var(--s1)" class="ring"><title>MAI-Transcribe-2.5 — List price, USD per audio hour (log): 0.1002; AA-WER (%, log) — lower is better: 1.948 · Pareto-optimal</title></circle>
+<circle cx="451.3" cy="348.9" r="5" fill="var(--s1)" class="ring"><title>Voxtral Mini Transcribe 2 — List price, USD per audio hour (log): 0.18; AA-WER (%, log) — lower is better: 3.59</title></circle>
+<rect x="269.3" y="336.9" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>Voxtral Mini — List price, USD per audio hour (log): 0.06; AA-WER (%, log) — lower is better: 3.84 · Pareto-optimal</title></rect>
+<rect x="269.3" y="336.9" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>voxtral-mini-3b-2507 — List price, USD per audio hour (log): 0.06; AA-WER (%, log) — lower is better: 3.84 · Pareto-optimal</title></rect>
+<circle cx="476.2" cy="402.5" r="5" fill="var(--s1)" class="ring"><title>Voxtral Mini Transcribe 3 — List price, USD per audio hour (log): 0.21; AA-WER (%, log) — lower is better: 2.22</title></circle>
+<rect x="493.3" y="373.3" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>Voxtral Small — List price, USD per audio hour (log): 0.24; AA-WER (%, log) — lower is better: 2.77</title></rect>
+<rect x="446.8" y="348.8" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>Voxtral Small — List price, USD per audio hour (log): 0.18; AA-WER (%, log) — lower is better: 3.45</title></rect>
+<rect x="446.8" y="348.8" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>voxtral-small-24b-2507 — List price, USD per audio hour (log): 0.18; AA-WER (%, log) — lower is better: 3.45</title></rect>
+<rect x="493.3" y="373.3" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>voxtral-small-24b-2507 — List price, USD per audio hour (log): 0.24; AA-WER (%, log) — lower is better: 2.77</title></rect>
+<circle cx="497.8" cy="409.2" r="5" fill="var(--s1)" class="ring"><title>Voxtral Small Transcribe 3 — List price, USD per audio hour (log): 0.24; AA-WER (%, log) — lower is better: 2.09</title></circle>
+<circle cx="132.4" cy="330.6" r="5" fill="var(--s1)" class="ring"><title>Modulate STT Batch English VFast — List price, USD per audio hour (log): 0.025; AA-WER (%, log) — lower is better: 4.23 · Pareto-optimal</title></circle>
+<rect x="540.3" y="325.0" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>Canary Qwen 2.5B, NVIDIA — List price, USD per audio hour (log): 0.321; AA-WER (%, log) — lower is better: 4.27</title></rect>
+<rect x="540.3" y="325.0" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>canary-qwen-2.5b — List price, USD per audio hour (log): 0.321; AA-WER (%, log) — lower is better: 4.27</title></rect>
+<rect x="381.3" y="349.8" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>Nemotron 3.5 Transcribe — List price, USD per audio hour (log): 0.12; AA-WER (%, log) — lower is better: 3.42</title></rect>
+<rect x="381.3" y="349.8" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>nvidia-nemotron-3.5-transcribe-30b-a4b — List price, USD per audio hour (log): 0.12; AA-WER (%, log) — lower is better: 3.42</title></rect>
+<rect x="334.8" y="317.9" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>parakeet-tdt-0.6b-v3 — List price, USD per audio hour (log): 0.09; AA-WER (%, log) — lower is better: 4.55</title></rect>
+<circle cx="451.3" cy="324.4" r="5" fill="var(--s1)" class="ring"><title>GPT-4o Mini Transcribe — List price, USD per audio hour (log): 0.18; AA-WER (%, log) — lower is better: 4.47</title></circle>
+<circle cx="563.3" cy="337.9" r="5" fill="var(--s1)" class="ring"><title>GPT-4o Transcribe — List price, USD per audio hour (log): 0.36; AA-WER (%, log) — lower is better: 3.96</title></circle>
+<circle cx="516.8" cy="357.9" r="5" fill="var(--s1)" class="ring"><title>GPT Transcribe, OpenAI — List price, USD per audio hour (log): 0.27; AA-WER (%, log) — lower is better: 3.31</title></circle>
+<rect x="558.8" y="330.6" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>Whisper Large v2 — List price, USD per audio hour (log): 0.36; AA-WER (%, log) — lower is better: 4.06</title></rect>
+<rect x="427.4" y="327.9" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>Whisper Large v2 — List price, USD per audio hour (log): 0.1596; AA-WER (%, log) — lower is better: 4.16</title></rect>
+<rect x="558.8" y="330.6" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>whisper-large-v2 — List price, USD per audio hour (log): 0.36; AA-WER (%, log) — lower is better: 4.06</title></rect>
+<rect x="427.4" y="327.9" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>whisper-large-v2 — List price, USD per audio hour (log): 0.1596; AA-WER (%, log) — lower is better: 4.16</title></rect>
+<rect x="294.7" y="314.5" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>Wizper Large v3 — List price, USD per audio hour (log): 0.0702; AA-WER (%, log) — lower is better: 4.69</title></rect>
+<rect x="368.7" y="319.4" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>Whisper Large v3 — List price, USD per audio hour (log): 0.111; AA-WER (%, log) — lower is better: 4.49</title></rect>
+<rect x="449.0" y="229.4" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>Whisper Large v3 — List price, USD per audio hour (log): 0.1824; AA-WER (%, log) — lower is better: 10.06</title></rect>
+<rect x="140.3" y="279.7" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>Whisper Large v3 — List price, USD per audio hour (log): 0.027; AA-WER (%, log) — lower is better: 6.41</title></rect>
+<rect x="368.7" y="319.4" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>whisper-large-v3 — List price, USD per audio hour (log): 0.111; AA-WER (%, log) — lower is better: 4.49</title></rect>
+<rect x="334.8" y="318.4" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>whisper-large-v3 — List price, USD per audio hour (log): 0.09; AA-WER (%, log) — lower is better: 4.53</title></rect>
+<rect x="578.6" y="330.4" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>whisper-large-v3 — List price, USD per audio hour (log): 0.4068; AA-WER (%, log) — lower is better: 4.07</title></rect>
+<rect x="294.7" y="314.5" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>whisper-large-v3 — List price, USD per audio hour (log): 0.0702; AA-WER (%, log) — lower is better: 4.69</title></rect>
+<rect x="140.3" y="279.7" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>whisper-large-v3 — List price, USD per audio hour (log): 0.027; AA-WER (%, log) — lower is better: 6.41</title></rect>
+<rect x="449.0" y="229.4" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>whisper-large-v3 — List price, USD per audio hour (log): 0.1824; AA-WER (%, log) — lower is better: 10.06</title></rect>
+<rect x="433.9" y="293.8" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>whisper-large-v3 — List price, USD per audio hour (log): 0.1662; AA-WER (%, log) — lower is better: 5.65</title></rect>
+<rect x="650.6" y="329.3" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>whisper-large-v3 — List price, USD per audio hour (log): 0.6354; AA-WER (%, log) — lower is better: 4.11</title></rect>
+<rect x="203.8" y="316.2" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>Whisper Large v3 Turbo — List price, USD per audio hour (log): 0.04; AA-WER (%, log) — lower is better: 4.62</title></rect>
+<rect x="706.9" y="296.2" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>Whisper Large v3 Turbo, Telnyx — List price, USD per audio hour (log): 0.9; AA-WER (%, log) — lower is better: 5.53</title></rect>
+<rect x="203.8" y="316.2" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>whisper-large-v3-turbo — List price, USD per audio hour (log): 0.04; AA-WER (%, log) — lower is better: 4.62</title></rect>
+<rect x="706.9" y="296.2" width="9" height="9" rx="1.5" fill="var(--s2)" class="ring"><title>whisper-large-v3-turbo — List price, USD per audio hour (log): 0.9; AA-WER (%, log) — lower is better: 5.53</title></rect>
+<circle cx="775.6" cy="355.3" r="5" fill="var(--s1)" class="ring"><title>Resonant-1 — List price, USD per audio hour (log): 1.3398; AA-WER (%, log) — lower is better: 3.39</title></circle>
+<circle cx="775.1" cy="381.5" r="5" fill="var(--s1)" class="ring"><title>Rumble-2 — List price, USD per audio hour (log): 1.3352; AA-WER (%, log) — lower is better: 2.68</title></circle>
+<circle cx="468.2" cy="293.0" r="5" fill="var(--s1)" class="ring"><title>Rev AI — List price, USD per audio hour (log): 0.1998; AA-WER (%, log) — lower is better: 5.92</title></circle>
+<circle cx="497.8" cy="357.3" r="5" fill="var(--s1)" class="ring"><title>Smallest AI Pulse — List price, USD per audio hour (log): 0.24; AA-WER (%, log) — lower is better: 3.33</title></circle>
+<circle cx="497.8" cy="354.6" r="5" fill="var(--s1)" class="ring"><title>Smallest AI Pulse Pro — List price, USD per audio hour (log): 0.24; AA-WER (%, log) — lower is better: 3.41</title></circle>
+<circle cx="355.7" cy="342.2" r="5" fill="var(--s1)" class="ring"><title>Soniox v5 Async — List price, USD per audio hour (log): 0.0996; AA-WER (%, log) — lower is better: 3.81</title></circle>
+<circle cx="692.3" cy="335.4" r="5" fill="var(--s1)" class="ring"><title>Speechmatics Enhanced — List price, USD per audio hour (log): 0.7998; AA-WER (%, log) — lower is better: 4.05</title></circle>
+<circle cx="497.8" cy="314.8" r="5" fill="var(--s1)" class="ring"><title>Speechmatics Melia — List price, USD per audio hour (log): 0.24; AA-WER (%, log) — lower is better: 4.87</title></circle>
+<circle cx="599.4" cy="309.2" r="5" fill="var(--s1)" class="ring"><title>Speechmatics Standard — List price, USD per audio hour (log): 0.45; AA-WER (%, log) — lower is better: 5.12</title></circle>
+<circle cx="451.3" cy="319.5" r="5" fill="var(--s1)" class="ring"><title>StepAudio 2.5 ASR, StepFun — List price, USD per audio hour (log): 0.18; AA-WER (%, log) — lower is better: 4.67</title></circle>
+<circle cx="580.3" cy="389.2" r="5" fill="var(--s1)" class="ring"><title>StepAudio 3 ASR, StepFun — List price, USD per audio hour (log): 0.4; AA-WER (%, log) — lower is better: 2.5</title></circle>
+<circle cx="558.8" cy="378.6" r="5" fill="var(--s1)" class="ring"><title>Zoom Scribe V2 Pro — List price, USD per audio hour (log): 0.35; AA-WER (%, log) — lower is better: 2.75</title></circle>
+<circle cx="580.3" cy="410.8" r="5" fill="var(--s1)" class="ring"><title>Zoom Scribe V2.1 Pro — List price, USD per audio hour (log): 0.4; AA-WER (%, log) — lower is better: 2.06</title></circle>
+<text x="140.4" y="322.6" class="lbl" text-anchor="start">Modulate STT Batch Englis…</text>
+<text x="281.8" y="354.4" class="lbl" text-anchor="start">Voxtral Mini</text>
+<text x="265.8" y="354.4" class="lbl" text-anchor="end">voxtral-mini-3b-2507</text>
+<text x="297.7" y="367.0" class="lbl" text-anchor="start">Gemini 3.1 Flash-Lite Pre…</text>
+<text x="364.7" y="409.1" class="lbl" text-anchor="start">MAI-Transcribe-2.5</text>
+<text x="449.3" y="422.5" class="lbl" text-anchor="start">Fun-Realtime-ASR-preview</text>
+<circle cx="83" cy="522" r="5" fill="var(--s1)"/>
+<text x="94" y="526" class="t2">proprietary API</text>
+<rect x="207" y="517" width="9" height="9" rx="1.5" fill="var(--s2)"/>
+<text x="223" y="526" class="t2">open-weight (hosted)</text>
+<path d="M375,522 L401,522" class="front"/><text x="407" y="526" class="t2">Pareto frontier</text>
+<text x="78" y="548" class="t2">Source: artificialanalysis.ai STT leaderboard, page snapshot 2026-12-12. Single evaluator; prices are list prices.</text>
+</svg>

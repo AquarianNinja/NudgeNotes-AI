@@ -1,0 +1,6 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+multi-okocha-enyo-cs-wer,moonshotai/kimi-audio-7b-instruct,True,66.2,66.2,10.0,10.0,1,B-WS07-019,as above,B,B-WS07-019
+multi-okocha-enyo-cs-wer,qwen/qwen3-asr-1.7b,True,67.6,66.2,9.7929,7.5,1,B-WS07-020,as above,B,B-WS07-020
+multi-okocha-enyo-cs-wer,openai/whisper-large-v3,True,71.2,66.2,9.2978,5.0,1,B-WS07-022,as above,B,B-WS07-022
+multi-okocha-enyo-cs-wer,ibm-granite/granite-speech-4.1-2b,True,73.5,66.2,9.0068,2.5,1,B-WS07-024,as above,B,B-WS07-024
+multi-okocha-enyo-cs-wer,qwen/qwen2.5-omni-7b,True,202.9,66.2,3.2627,0.0,1,B-WS07-025,as above; primary prompt,B,B-WS07-025

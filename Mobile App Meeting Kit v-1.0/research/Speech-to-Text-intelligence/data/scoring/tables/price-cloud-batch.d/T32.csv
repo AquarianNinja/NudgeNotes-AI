@@ -1,0 +1,2 @@
+model_id,value,tier,evidence,note
+amazon/transcribe,0.36,C,S-WS13TABT32-037;S-WS01A-052;S-WS01A-051,"US East (N. Virginia) standard batch: Price List TranscribeAudio USD 0.0001 per second (publication 2026-11-21) = USD 0.36 per audio hour; the pricing page example says batch 'is priced at $0.006 per minute' (re-read 2026-12-14). Word timestamps are standard output, and 'This pricing includes ... speaker diarization', so no surcharge. Billed per second with no minimum; up to two channels billed once. Free tier (60 min/month, 12 months) excluded. Other Regions may differ."

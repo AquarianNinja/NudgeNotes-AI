@@ -1,0 +1,15 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+oal-ce-spgispeech-wer,nvidia/canary-1b-flash,True,1.95,1.95,10.0,10.0,1,B-WS03-2473,"short-form (<=30 s segments), batch",B,B-WS03-2473
+oal-ce-spgispeech-wer,nvidia/canary-1b,True,2.06,1.95,9.466,9.2308,1,B-WS03-2463,"short-form (<=30 s segments), batch",B,B-WS03-2463
+oal-ce-spgispeech-wer,zai-org/glm-asr-nano-2512,True,2.08,1.95,9.375,8.4615,1,B-WS03-2700,"short-form (<=30 s segments), batch",B,B-WS03-2700
+oal-ce-spgispeech-wer,nvidia/parakeet-tdt-0.6b-v2,True,2.17,1.95,8.9862,7.6923,1,B-WS03-2523,"short-form (<=30 s segments), batch",B,B-WS03-2523
+oal-ce-spgispeech-wer,nvidia/canary-1b-v2,True,2.28,1.95,8.5526,6.9231,1,B-WS03-2483,"short-form (<=30 s segments), batch",B,B-WS03-2483
+oal-ce-spgispeech-wer,espnet/owsm_ctc_v4_1b,True,2.55,1.95,7.6471,6.1538,1,B-WS03-2206,"short-form (<=30 s segments), batch",B,B-WS03-2206
+oal-ce-spgispeech-wer,qwen/qwen3-asr-1.7b,True,2.84,1.95,6.8662,5.3846,1,B-WS03-2132,"short-form (<=30 s segments), batch",B,B-WS03-2132
+oal-ce-spgispeech-wer,distil-whisper/distil-large-v3.5,True,2.87,1.95,6.7944,4.6154,1,B-WS03-2186,"short-form (<=30 s segments), batch",B,B-WS03-2186
+oal-ce-spgispeech-wer,espnet/owsm_ctc_v3.1_1b,True,2.87,1.95,6.7944,3.8462,1,B-WS03-2196,"short-form (<=30 s segments), batch",B,B-WS03-2196
+oal-ce-spgispeech-wer,nvidia/parakeet-rnnt-1.1b,True,2.93,1.95,6.6553,3.0769,1,B-WS03-2513,"short-form (<=30 s segments), batch",B,B-WS03-2513
+oal-ce-spgispeech-wer,openai/whisper-large-v3,True,2.94,1.95,6.6327,2.3077,1,B-WS03-2623,"short-form (<=30 s segments), batch",B,B-WS03-2623
+oal-ce-spgispeech-wer,microsoft/phi-4-multimodal-instruct,True,3.06,1.95,6.3725,1.5385,1,B-WS03-2355,"short-form (<=30 s segments), batch",B,B-WS03-2355
+oal-ce-spgispeech-wer,coherelabs/cohere-transcribe-03-2026,True,3.08,1.95,6.3312,0.7692,1,B-WS03-2063,"short-form (<=30 s segments), batch",B,B-WS03-2063
+oal-ce-spgispeech-wer,nvidia/stt_en_fastconformer_ctc_large,True,5.06,1.95,3.8538,0.0,1,B-WS03-2573,"short-form (<=30 s segments), batch",B,B-WS03-2573

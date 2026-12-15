@@ -1,0 +1,210 @@
+model_id,name,developer,category,openness,deployment,lifecycle,workstreams
+advanced-media/amivoice-api,AmiVoice API (AmiVoice Cloud Platform),"Advanced Media, Inc. (Japan)",dedicated-asr,proprietary,cloud-api,GA,WS01B
+ai-sage/gigaam-multilingual-v2,GigaAM Multilingual v2,SberDevices (ai-sage),dedicated-asr,open-source,local-desktop;local-server,GA,WS02
+ai-sage/gigaam-v4,GigaAM-v4,SberDevices (ai-sage),dedicated-asr,open-source,local-desktop;local-server,GA,WS02
+alibaba/fun-asr,"Fun-ASR (file, flash and realtime API)",Alibaba Cloud (Tongyi Fun) - China,dedicated-asr,proprietary,cloud-api,GA,WS01B
+alibaba/paraformer-v2,Paraformer v2 (file and realtime),Alibaba Cloud (DAMO/Tongyi) - China,dedicated-asr,proprietary,cloud-api,GA,WS01B
+alibaba/qwen-audio-3.0-asr-flash,Qwen-Audio 3.0 ASR Flash (sync / filetrans / streaming),Alibaba Cloud (Qwen) - China,dedicated-asr,proprietary,cloud-api,GA,WS01B
+alibaba/qwen-audio-3.1-asr-flash,Qwen-Audio 3.1 ASR Flash (sync / filetrans / streaming / message),Alibaba Cloud (Qwen) - China,dedicated-asr,proprietary,cloud-api,GA,WS01B
+alibaba/qwen3-asr-flash,Qwen3-ASR-Flash (API),Alibaba Cloud (Qwen) - China,dedicated-asr,proprietary,cloud-api,GA,WS01B
+alibabasglab/mossformer2_se_48k,MossFormer2 SE 48K (ClearerVoice-Studio),Alibaba Tongyi Lab,preprocessing,open-weight,local-desktop;local-server,GA,WS06
+alphacephei/vosk-model-small-en-us-0.15,Vosk small en-us 0.15,Alpha Cephei,dedicated-asr,open-source,local-mobile;local-desktop,GA,WS02
+amazon/transcribe,"Amazon Transcribe (standard; batch, streaming, sync; Call Analytics variant)",Amazon Web Services,dedicated-asr,proprietary,cloud-api,GA,WS01A
+apple/dictationtranscriber,Apple DictationTranscriber / on-device SFSpeechRecognizer,Apple,os-engine,proprietary,local-mobile;local-desktop,GA,WS02
+apple/speechtranscriber,Apple SpeechAnalyzer + SpeechTranscriber,Apple,os-engine,proprietary,local-mobile;local-desktop,GA,WS02
+assemblyai/assemblyai-stt-3-7,AssemblyAI-STT-3.7 (pre-recorded),AssemblyAI,dedicated-asr,proprietary,cloud-api,GA,WS01A;WS05
+assemblyai/assemblyai-stt-3-7-realtime,AssemblyAI-STT-3.7-Realtime (and -Realtime-Agent variant),AssemblyAI,dedicated-asr,proprietary,cloud-api,GA,WS01A
+assemblyai/universal-2,Universal-2,AssemblyAI,dedicated-asr,proprietary,cloud-api,GA,WS01A
+assemblyai/universal-3-5-pro,Universal-3.5 Pro,AssemblyAI,dedicated-asr,proprietary,cloud-api,deprecated,WS01A
+assemblyai/universal-3-6-pro,Universal-3.6 Pro Realtime,AssemblyAI,dedicated-asr,proprietary,cloud-api,GA,WS01A
+asteroid-team/asteroid,Asteroid source separation toolkit,asteroid-team (community),preprocessing,open-source,local-desktop;local-server,unknown,WS06
+aws/transcribe,Amazon Transcribe (speaker partitioning),Amazon Web Services,asr+diarization-service,proprietary,cloud-api,GA,WS05
+azure/speech-to-text,"Azure AI Speech diarization (real-time ConversationTranscriber, fast + batch transcription)",Microsoft,asr+diarization-service,proprietary,cloud-api,GA,WS05
+banafo/kroko-asr,Kroko ASR community models,Banafo (Kroko),dedicated-asr,open-weight,local-mobile;local-desktop;browser,GA,WS02
+but-fit/diarizen-wavlm-base-s80-md,DiariZen Base-s80,BUT Speech@FIT,diarization,open-weight,local-desktop;local-server,research,WS05
+but-fit/diarizen-wavlm-large-s80-md,DiariZen Large-s80 (v1),BUT Speech@FIT,diarization,open-weight,local-server;local-desktop,research,WS05
+but-fit/diarizen-wavlm-large-s80-md-v2,DiariZen Large-s80 v2,Brno University of Technology (BUT Speech@FIT),diarization,open-weight,local-server;local-desktop,research,WS05
+but-fit/dicow_v3_3_large,DiCoW v3.3 large (Diarization-Conditioned Whisper),Brno University of Technology,asr+diarization-service,open-weight,local-server,research,WS05
+bytedance/seed-asr-2.0,Seed ASR 2.0 / Doubao ASR 2.0 (streaming and file),ByteDance Seed (China),dedicated-asr,proprietary,cloud-api,GA,WS01B
+cactus-compute/whistle,Whistle,Cactus Compute,dedicated-asr,open-source,local-mobile;local-desktop;browser,GA,WS02
+cartesia/ink-2,Ink 2,Cartesia,dedicated-asr,proprietary,cloud-api,GA,WS01A
+cartesia/ink-preview,Ink Preview,Cartesia,dedicated-asr,proprietary,cloud-api,preview,WS01A
+cartesia/ink-whisper,Ink Whisper,Cartesia,dedicated-asr,proprietary,cloud-api,GA,WS01A
+cntxt/munsit,Munsit (Arabic STT),CNTXT AI (Munsit product; HQ not verified),dedicated-asr,proprietary,cloud-api,GA,WS01B
+cntxt/munsit-en-ar,Munsit EN-AR (Arabic-English code-switching STT),CNTXT AI,dedicated-asr,proprietary,cloud-api,GA,WS01B
+coherelabs/cohere-transcribe-03-2026,Cohere Transcribe (03-2026),Cohere Labs,dedicated-asr,open-weight,cloud-hosted-open-weight;local-desktop;local-server,GA,WS01C;WS02
+coherelabs/cohere-transcribe-2.0,Cohere Transcribe 2,Cohere Labs,dedicated-asr,open-source,local-desktop;local-server,GA,WS02
+coherelabs/cohere-transcribe-2.0-nano,Cohere Transcribe 2 Nano,Cohere Labs,dedicated-asr,open-source,local-mobile;local-desktop;local-server;browser,GA,WS02
+dataoceanai/dolphin-small,Dolphin small,Dataocean AI / Tsinghua University,dedicated-asr,open-source,local-desktop;local-server;browser,GA,WS02
+deepgram/flux,Deepgram Flux (partner routes only),Deepgram,dedicated-asr,proprietary,cloud-api,unknown,WS01C
+deepgram/flux-general-en,"Flux (English, general)",Deepgram,dedicated-asr,proprietary,cloud-api;local-server,GA,WS01A
+deepgram/nova-3,Nova-3,Deepgram,dedicated-asr,proprietary,cloud-api;local-server,GA,WS01A;WS01C;WS05
+desh2608/gss,GSS (GPU guided source separation),Desh Raj,preprocessing,open-source,local-server,research,WS06
+diarizers-community/diarizationlm-gemma-4-e4b-v2,DiarizationLM Gemma 4 E4B v2,diarizers-community,diarization,open-weight,local-server;local-desktop,research,WS05
+distil-whisper/distil-large-v3,Distil-Whisper distil-large-v3,Hugging Face (distil-whisper),dedicated-asr,open-weight,cloud-hosted-open-weight,unknown,WS01C
+distil-whisper/distil-large-v3.5,Distil-Whisper distil-large-v3.5,Hugging Face (distil-whisper),dedicated-asr,open-source,local-desktop;local-server,GA,WS02
+elevenlabs/scribe-v3,ElevenLabs Scribe v3 / Scribe v3 Live diarization,ElevenLabs,asr+diarization-service,proprietary,cloud-api,GA,WS05
+elevenlabs/scribe_v2,Scribe v2,ElevenLabs,dedicated-asr,proprietary,cloud-api,GA,WS01A
+elevenlabs/scribe_v2_realtime,Scribe v2 Realtime,ElevenLabs,dedicated-asr,proprietary,cloud-api,GA,WS01A
+elevenlabs/scribe_v3,Scribe v3,ElevenLabs,dedicated-asr,proprietary,cloud-api,GA,WS01A
+elevenlabs/scribe_v3_live,Scribe v3 Live,ElevenLabs,dedicated-asr,proprietary,cloud-api,GA,WS01A
+facebook/mms-1b-all,MMS-1B-all,Meta AI,dedicated-asr,open-weight,local-desktop;local-server,GA,WS02
+facebookresearch/demucs,Demucs v4 (htdemucs),Meta AI,preprocessing,open-source,local-desktop;local-server,retired,WS06
+facebookresearch/denoiser,Meta Denoiser (causal Demucs speech enhancement),Meta AI,preprocessing,open-weight,local-desktop,retired,WS06
+fano/eend-ta,EEND-TA (Fano Labs),Fano Labs,diarization,proprietary,,research,WS05
+fgnt/nara_wpe,NARA-WPE,Paderborn University (fgnt),preprocessing,open-source,local-desktop;local-server,GA,WS06
+fireredteam/fireredasr2-aed,FireRedASR2-AED,FireRedTeam (Xiaohongshu),dedicated-asr,open-source,local-desktop;local-server,GA,WS02
+fireredteam/fireredvad,"FireRedVAD (VAD, Stream-VAD, AED)",FireRedTeam,vad,open-weight,local-desktop;local-server,GA,WS06
+funasr/fsmn-vad,FSMN-VAD,Alibaba FunASR (ModelScope),vad,open-weight,local-desktop;local-server,GA,WS06
+funaudiollm/fun-asr-nano-2512,Fun-ASR-Nano-2512,Alibaba Tongyi Lab (FunAudioLLM),audio-llm,open-source,local-desktop;local-server,GA,WS02
+funaudiollm/sensevoicesmall,SenseVoice Small,Alibaba Tongyi Lab (FunAudioLLM),dedicated-asr,open-weight,local-mobile;local-desktop;local-server;browser,GA,WS02
+gladia/solaria-1,Gladia Solaria-1,Gladia (France),dedicated-asr,proprietary,cloud-api,GA,WS01B;WS05
+gladia/solaria-3,Gladia Solaria-3,Gladia (France),dedicated-asr,proprietary,cloud-api,GA,WS01B
+gnani/prisma-v2.5,Gnani Prisma v2.5,"Gnani.ai (Bengaluru, India)",dedicated-asr,proprietary,cloud-api,GA,WS01B
+gnani/prisma-v3.0,Gnani Prisma v3.0,"Gnani.ai (Bengaluru, India)",dedicated-asr,proprietary,cloud-api,GA,WS01B
+google/android-speechrecognizer,Android SpeechRecognizer (on-device),Google (Android),os-engine,proprietary,local-mobile,deprecated,WS02
+google/chirp_2,Chirp 2 (Cloud Speech-to-Text V2),Google,dedicated-asr,proprietary,cloud-api,GA,WS01A
+google/chirp_3,Chirp 3: Transcription (Cloud Speech-to-Text V2),Google,dedicated-asr,proprietary,cloud-api,GA,WS01A;WS05
+google/diarizationlm-8b-fisher-v2,DiarizationLM 8B Fisher v2,Google (not an official product),diarization,open-weight,local-server,research,WS05
+google/gemini-3.5-transcribe,Gemini 3.5 Transcribe (+ Live variant),Google,dedicated-asr,proprietary,cloud-api,GA,WS01A
+google/gemini-transcribe-1,Gemini Transcribe 1,Google,dedicated-asr,proprietary,cloud-api,GA,WS01A
+google/gemini-transcribe-live-1,Gemini Transcribe Live 1,Google,dedicated-asr,proprietary,cloud-api,GA,WS01A
+google/gemma-4-e4b-it,Gemma 4 E4B (instruction-tuned),Google DeepMind,audio-llm,open-source,local-mobile;local-desktop;local-server,GA,WS02
+google/mlkit-genai-speech-recognition,ML Kit GenAI Speech Recognition,Google,os-engine,proprietary,local-mobile,beta,WS02
+gradium/default,"Gradium Speech-to-Text (model_name ""default"")","Gradium (Paris, France; Kyutai founders' spin-off; US office since 2026-07)",dedicated-asr,proprietary,cloud-api,GA,WS01B
+hf-audio/omniasr-ctc-300m-v2,Omnilingual ASR CTC 300M v2 (Transformers),Meta AI (HF conversion by Hugging Face),dedicated-asr,open-source,local-desktop;local-server,GA,WS02
+hf-audio/omniasr-llm-7b-v2,Omnilingual ASR LLM 7B v2 (Transformers),Meta AI (HF conversion by Hugging Face),audio-llm,open-source,local-server,GA,WS02
+ibm-granite/granite-4.0-1b-speech,Granite 4.0 1B Speech,IBM,audio-llm,open-source,local-desktop;local-server,GA,WS02
+ibm-granite/granite-speech-4.1-2b,IBM Granite Speech 4.1 2B,IBM,audio-llm,open-weight,cloud-hosted-open-weight;local-server,GA,WS01C
+ibm-granite/granite-speech-5.0-2b,Granite Speech 5.0 2B,IBM,audio-llm,open-source,local-desktop;local-server;browser;local-mobile,GA,WS02
+ibm-granite/granite-speech-5.0-470m-turboctc,Granite Speech 5.0 470M TurboCTC,IBM,dedicated-asr,open-source,local-mobile;local-desktop;local-server,GA,WS02
+ibm/watson-stt-lsm,IBM Watson Speech to Text - Large Speech Models (LSM),IBM,dedicated-asr,proprietary,cloud-api;local-server,GA,WS01A
+iflytek/rtasr,iFLYTEK Real-time ASR (global platform),iFLYTEK (China),dedicated-asr,proprietary,cloud-api,GA,WS01B
+jianfch/stable-ts,stable-ts,jianfch,alignment,open-source,local-desktop;local-server,retired,WS06
+juanmc2005/diart,Diart (streaming diarization framework),Universite Paris-Saclay / CNRS (Coria et al.),diarization,open-source,local-desktop;local-server,unknown,WS05
+k2-fsa/sherpa-onnx-speaker-diarization,sherpa-onnx speaker diarization,k2-fsa (Next-gen Kaldi),diarization,open-source,local-mobile;local-desktop;browser;local-server,GA,WS05
+kotoba-tech/kotoba-whisper-v2.2,Kotoba-Whisper v2.2,Kotoba Technologies,dedicated-asr,open-source,local-desktop;local-server,GA,WS02
+krisp/voice-sdk,Krisp AI Voice SDK (VIVA and RTC),Krisp,preprocessing,proprietary,local-mobile;local-desktop;local-server;browser,GA,WS06
+kyutai/stt-1b-en_fr,Kyutai STT 1B (en/fr),Kyutai,dedicated-asr,open-weight,local-mobile;local-desktop;local-server,GA,WS02
+kyutai/stt-2.6b-en,Kyutai STT 2.6B (en),Kyutai,dedicated-asr,open-weight,local-desktop;local-server,GA,WS02
+lelapa/vulavula-transcribe,Vulavula Transcribe,Lelapa AI (South Africa),dedicated-asr,proprietary,cloud-api,GA,WS01B
+linto-ai/whisper-timestamped,whisper-timestamped,LINAGORA (linto-ai),alignment,open-source,local-desktop;local-server,GA,WS06
+lowerquality/gentle,Gentle,lowerquality,alignment,open-source,local-desktop;local-server,unknown,WS06
+m-bain/whisperx,WhisperX pipeline,Max Bain et al.,asr+diarization-service,open-source,local-desktop;local-server,GA,WS05;WS06
+mahmoudashraf97/ctc-forced-aligner,ctc-forced-aligner,Mahmoud Ashraf,alignment,open-weight,local-desktop;local-server,GA,WS06
+microsoft/azure-llm-speech,Azure LLM Speech,Microsoft,audio-llm,proprietary,cloud-api,unknown,WS01A
+microsoft/azure-transcribe,Azure Speech standard speech-to-text ('Azure Transcribe' base models),Microsoft,dedicated-asr,proprietary,cloud-api;local-server,GA,WS01A
+microsoft/mai-transcribe-2,MAI-Transcribe-2,Microsoft (Microsoft AI),dedicated-asr,proprietary,cloud-api,unknown,WS01A
+microsoft/mai-transcribe-2.5,MAI-Transcribe-2.5,Microsoft (Microsoft AI),dedicated-asr,proprietary,cloud-api,unknown,WS01A
+microsoft/phi-4-multimodal-instruct,Phi-4-multimodal-instruct,Microsoft,audio-llm,open-weight,cloud-hosted-open-weight;local-server;local-desktop,GA,WS01C;WS02
+microsoft/vibevoice-asr,VibeVoice-ASR,Microsoft Research,audio-llm,open-source,local-server;local-desktop,GA,WS02;WS05
+microsoft/vibevoice-asr-bitnet,VibeVoice-ASR-BitNet,Microsoft Research,audio-llm,open-source,local-desktop;local-server,GA,WS02
+microsoft/vibevoice-asr-streaming-7b,VibeVoice-ASR-Streaming-7B,Microsoft Research,audio-llm,open-source,local-server,GA,WS02;WS05
+microsoft/windows-media-speechrecognition,Windows.Media.SpeechRecognition,Microsoft,os-engine,proprietary,local-desktop,GA,WS02
+minimax/asr-1.0,MiniMax ASR,MiniMax (China-headquartered; international platform platform.minimax.io - operating entity not checked),dedicated-asr,proprietary,cloud-api,GA,WS01B
+mistral/voxtral-mini-transcribe-3-0,Mistral Voxtral Mini Transcribe 3 (+ Realtime 3) diarization,Mistral AI,asr+diarization-service,proprietary,cloud-api,GA,WS05
+mistralai/voxtral-mini-2602,Voxtral Mini Transcribe 2,Mistral AI (France),dedicated-asr,proprietary,cloud-api,deprecated,WS01B
+mistralai/voxtral-mini-3b-2507,Voxtral Mini 3B 2507,Mistral AI,audio-llm,open-weight,cloud-hosted-open-weight;local-server;local-desktop,GA,WS01C;WS02
+mistralai/voxtral-mini-4b-realtime-2602,Voxtral Mini 4B Realtime (Voxtral Realtime 26.02),Mistral AI (France),dedicated-asr,open-weight,cloud-api;local-server;local-desktop;cloud-hosted-open-weight,deprecated,WS01B;WS01C;WS02
+mistralai/voxtral-mini-transcribe-3-0,Voxtral Mini Transcribe 3,Mistral AI (France),dedicated-asr,proprietary,cloud-api,preview,WS01B
+mistralai/voxtral-mini-transcribe-realtime-3-0,Voxtral Mini Transcribe Realtime 3,Mistral AI (France),dedicated-asr,proprietary,cloud-api,preview,WS01B
+mistralai/voxtral-small-24b-2507,"Voxtral Small (24B, 25.07)",Mistral AI (France),audio-llm,open-weight,cloud-api;local-server,GA,WS01B;WS01C;WS02
+mistralai/voxtral-small-transcribe-3-0,Voxtral Small Transcribe 3,Mistral AI (France),dedicated-asr,proprietary,cloud-api,preview,WS01B
+modelscope/3d-speaker-diarization,3D-Speaker diarization recipe,Alibaba Tongyi Lab (ModelScope),diarization,open-source,local-server;local-desktop,GA,WS05
+montrealcorpustools/montreal-forced-aligner,Montreal Forced Aligner,MontrealCorpusTools,alignment,open-source,local-desktop;local-server,GA,WS06
+moondream/parakeet-ultra,Parakeet-Ultra (Moondream fine-tune of Parakeet TDT 0.6B v3),Moondream,dedicated-asr,open-weight,cloud-hosted-open-weight;local-server;local-desktop,GA,WS01C;WS02
+moonshine-ai/moonshine-streaming-medium,Moonshine Streaming Medium,Moonshine AI (Useful Sensors),dedicated-asr,open-source,local-mobile;local-desktop;browser,GA,WS02
+moonshine-ai/moonshine-streaming-small,Moonshine Streaming Small,Moonshine AI (Useful Sensors),dedicated-asr,open-source,local-mobile;local-desktop;browser,GA,WS02
+moonshine-ai/moonshine-streaming-tiny,Moonshine Streaming Tiny,Moonshine AI (Useful Sensors),dedicated-asr,open-source,local-mobile;local-desktop;browser,GA,WS02
+narcotic-sh/senko,Senko diarization pipeline,Senko maintainers (community),diarization,open-source,local-desktop;local-server,GA,WS05
+naver/clova-speech,NAVER CLOVA Speech,NAVER Cloud (South Korea),dedicated-asr,proprietary,cloud-api,GA,WS01B
+nvidia/afx-sdk,NVIDIA Audio Effects SDK (Maxine AFX),NVIDIA,preprocessing,proprietary,local-desktop;local-server,GA,WS06
+nvidia/canary-180m-flash,Canary 180M Flash,NVIDIA,dedicated-asr,open-weight,local-desktop;local-server,GA,WS02
+nvidia/canary-1b,Canary 1B (multilingual),NVIDIA,dedicated-asr,open-weight,cloud-hosted-open-weight;local-server,deprecated,WS01C
+nvidia/canary-1b-v2,Canary 1B v2,NVIDIA,dedicated-asr,open-weight,local-desktop;local-server,GA,WS02
+nvidia/canary-qwen-2.5b,Canary-Qwen 2.5B,NVIDIA,audio-llm,open-weight,cloud-hosted-open-weight;local-server;local-desktop,GA,WS01C;WS02
+nvidia/diar_sortformer_4spk-v1,Sortformer 4spk v1 (offline),NVIDIA,diarization,open-weight,local-server,research,WS05
+nvidia/diar_streaming_sortformer_4spk-v2,Streaming Sortformer 4spk v2,NVIDIA,diarization,open-weight,local-server;local-desktop,deprecated,WS05
+nvidia/diar_streaming_sortformer_4spk-v2.1,Streaming Sortformer 4spk v2.1,NVIDIA,diarization,open-weight,local-server;local-desktop;local-mobile,GA,WS05
+nvidia/frame_vad_multilingual_marblenet_v2.0,Frame-VAD Multilingual MarbleNet v2.0,NVIDIA,vad,open-weight,local-desktop;local-server,GA,WS06
+nvidia/multitalker-parakeet-streaming-0.6b-v1,Multitalker Parakeet Streaming 0.6B v1,NVIDIA,dedicated-asr,open-weight,local-server;local-desktop,GA,WS02;WS05
+nvidia/nemo-clustering-msdd,NeMo cascaded diarizer (clustering + MSDD),NVIDIA,diarization,open-source,local-server,GA,WS05
+nvidia/nemo-forced-aligner,NeMo Forced Aligner (NFA),NVIDIA,alignment,open-source,local-desktop;local-server,GA,WS06
+nvidia/nemotron-3-asr-streaming-0.6b,NVIDIA Nemotron 3 ASR Streaming 0.6B (Together listing; public weights not located),NVIDIA,dedicated-asr,open-weight,cloud-hosted-open-weight,unknown,WS01C
+nvidia/nemotron-3-diarization,Nemotron 3 Diarization,NVIDIA,diarization,open-weight,local-server;local-desktop;local-mobile,GA,WS05
+nvidia/nemotron-3.5-asr-streaming-0.6b,NVIDIA Nemotron 3.5 ASR Streaming 0.6B (multilingual),NVIDIA,dedicated-asr,open-weight,cloud-hosted-open-weight;local-desktop;local-server,GA,WS01C;WS02
+nvidia/nemotron-speech-streaming-en-0.6b,Nemotron Speech Streaming EN 0.6B,NVIDIA,dedicated-asr,open-weight,local-desktop;local-server,GA,WS02
+nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b,NVIDIA Nemotron 3.5 Transcribe 30B-A4B,NVIDIA,audio-llm,open-weight,cloud-hosted-open-weight;local-server;local-desktop,GA,WS01C;WS02
+nvidia/parakeet-ctc-1.1b,Parakeet CTC 1.1B (English),NVIDIA,dedicated-asr,open-weight,cloud-hosted-open-weight;local-server,GA,WS01C
+nvidia/parakeet-rnnt-1.1b,Parakeet RNNT 1.1B,NVIDIA + Suno.ai,dedicated-asr,open-weight,cloud-hosted-open-weight,unknown,WS01C
+nvidia/parakeet-tdt-0.6b-v2,Parakeet TDT 0.6B v2 (English),NVIDIA,dedicated-asr,open-weight,cloud-hosted-open-weight;local-server;local-mobile;local-desktop,GA,WS01C;WS02
+nvidia/parakeet-tdt-0.6b-v3,Parakeet TDT 0.6B v3,NVIDIA,dedicated-asr,open-weight,cloud-hosted-open-weight;local-mobile;local-desktop;local-server,GA,WS01C;WS02
+nyralabs/crisperwhisper,CrisperWhisper (v1),Nyra Health,dedicated-asr,open-weight,local-desktop;local-server,deprecated,WS02
+openai/gpt-4o-mini-transcribe,GPT-4o mini Transcribe,OpenAI,dedicated-asr,proprietary,cloud-api,deprecated,WS01A
+openai/gpt-4o-transcribe,GPT-4o Transcribe,OpenAI,dedicated-asr,proprietary,cloud-api,deprecated,WS01A
+openai/gpt-4o-transcribe-diarize,GPT-4o Transcribe Diarize,OpenAI,asr+diarization-service,proprietary,cloud-api,deprecated,WS01A;WS05
+openai/gpt-live-transcribe,GPT-Live-Transcribe,OpenAI,dedicated-asr,proprietary,cloud-api,GA,WS01A
+openai/gpt-realtime-whisper,GPT-Realtime-Whisper,OpenAI,dedicated-asr,proprietary,cloud-api,GA,WS01A
+openai/gpt-transcribe,GPT-Transcribe,OpenAI,dedicated-asr,proprietary,cloud-api,GA,WS01A
+openai/whisper,Whisper (Cloudflare @cf/openai/whisper; checkpoint size not disclosed),OpenAI,dedicated-asr,open-weight,cloud-hosted-open-weight,unknown,WS01C
+openai/whisper-large-v2,Whisper large-v2 (OpenAI API whisper-1),OpenAI,dedicated-asr,open-weight,cloud-api;cloud-hosted-open-weight;local-desktop;local-server,deprecated,WS01A;WS01C
+openai/whisper-large-v3,Whisper large-v3,OpenAI,dedicated-asr,open-weight,cloud-hosted-open-weight;local-desktop;local-server,GA,WS01C;WS02
+openai/whisper-large-v3-turbo,Whisper large-v3-turbo,OpenAI,dedicated-asr,open-weight,cloud-hosted-open-weight;local-mobile;local-desktop;local-server,GA,WS01C;WS02
+openai/whisper-small,Whisper small,OpenAI,dedicated-asr,open-source,local-mobile;local-desktop;browser,GA,WS02
+openai/whisper-tiny.en,Whisper tiny.en,OpenAI,dedicated-asr,open-weight,cloud-hosted-open-weight,deprecated,WS01C
+openmoss-team/moss-transcribe-diarize,MOSS-Transcribe-Diarize,OpenMOSS,audio-llm,open-weight,cloud-hosted-open-weight;local-desktop;local-server,GA,WS01C;WS02;WS05
+picovoice/cobra,Cobra VAD,Picovoice,vad,proprietary,local-mobile;local-desktop;local-server;browser,GA,WS06
+picovoice/falcon,Picovoice Falcon Speaker Diarization,Picovoice,diarization,proprietary,local-mobile;local-desktop;browser,GA,WS05
+picovoice/leopard,Picovoice Leopard (proprietary on-device SDK),Picovoice,dedicated-asr,proprietary,local-mobile;local-desktop;browser,GA,WS02
+pyannote/segmentation-3.0,pyannote segmentation 3.0,pyannote (Herve Bredin),vad,open-weight,local-desktop;local-server,GA,WS06
+pyannote/speaker-diarization,pyannote speaker-diarization (original 2.x pipeline),pyannote,diarization,open-weight,local-desktop;local-server,deprecated,WS05
+pyannote/speaker-diarization-3.1,pyannote speaker-diarization 3.1 (legacy),pyannote,diarization,open-weight,local-desktop;local-server,GA,WS05
+pyannote/speaker-diarization-community-1,pyannote speaker-diarization community-1,pyannoteAI (pyannote.audio maintainers),diarization,open-weight,local-desktop;local-server;local-mobile,GA,WS05
+pyannote/speech-separation-ami-1.0,pyannote PixIT speech separation (AMI),pyannote (Joonas Kalda),preprocessing,open-weight,local-desktop;local-server,research,WS06
+pyannoteai/live-1,pyannoteAI live-1 (streaming diarization),pyannoteAI,diarization,proprietary,cloud-api,unknown,WS05
+pyannoteai/precision-2,pyannoteAI Precision-2,pyannoteAI,diarization,proprietary,cloud-api;local-server,GA,WS05
+pyannoteai/precision-3,pyannoteAI Precision-3,pyannoteAI,diarization,proprietary,cloud-api;local-server,GA,WS05
+qwen/qwen3-asr-0.6b,Qwen3-ASR-0.6B,Alibaba Qwen,audio-llm,open-weight,cloud-hosted-open-weight;local-server;local-mobile;local-desktop,GA,WS01C;WS02
+qwen/qwen3-asr-1.7b,Qwen3-ASR-1.7B,Alibaba Qwen,audio-llm,open-weight,cloud-hosted-open-weight;local-server;local-desktop,GA,WS01C;WS02
+qwen/qwen3-forcedaligner-0.6b,Qwen3-ForcedAligner-0.6B,Alibaba Qwen,alignment,open-weight,local-desktop;local-server,GA,WS06
+reazon-research/reazonspeech-k2-v2,ReazonSpeech k2 v2,Reazon Holdings,dedicated-asr,open-source,local-mobile;local-desktop;browser,GA,WS02
+resemble-ai/resemble-enhance,Resemble Enhance,Resemble AI,preprocessing,open-weight,local-desktop;local-server,unknown,WS06
+reson8/rumble-2-flash,Rumble-2-Flash,Reson8,dedicated-asr,open-source,local-desktop;local-server,GA,WS02
+rev/reverb,Rev Reverb ASR (Rev.ai 'machine' transcriber),Rev,dedicated-asr,proprietary,cloud-api,GA,WS01A
+revai/reverb-diarization-v2,Rev Reverb diarization v2,Rev,diarization,open-weight,local-server;local-desktop,GA,WS05
+reverie/stt,"Reverie Speech-to-Text (File, Batch, Streaming)","Reverie Language Technologies (Bengaluru, India)",dedicated-asr,proprietary,cloud-api,GA,WS01B
+rikorose/deepfilternet,DeepFilterNet (DeepFilterNet3),Hendrik Schroeter,preprocessing,open-source,local-desktop;local-server,GA,WS06
+rtzr/sommers,RTZR Sommers STT,"ReturnZero Inc. (Seoul, Korea; makers of VITO and Callabo)",dedicated-asr,proprietary,cloud-api,GA,WS01B
+rtzr/whisper,"RTZR Whisper (Korean fine-tuned, multilingual)",ReturnZero Inc. (Korea),dedicated-asr,proprietary,cloud-api,GA,WS01B
+sarvam/saaras-v4,Sarvam Saaras v4,Sarvam AI (India),dedicated-asr,proprietary,cloud-api,GA,WS01B
+smallest/pulse,Pulse STT,"Smallest AI (Smallest, Inc.; Delaware entity, San Francisco address; India-founded with Mumbai inference region)",dedicated-asr,proprietary,cloud-api,GA,WS01B
+smallest/pulse-pro,Pulse Pro,"Smallest AI (Smallest, Inc.)",dedicated-asr,proprietary,cloud-api,GA,WS01B
+snakers4/silero-vad,Silero VAD,Silero Team,vad,open-weight,local-desktop;local-server,GA,WS06
+soniox/stt-async-v5,Soniox speaker diarization (async + real-time),Soniox,asr+diarization-service,proprietary,cloud-api,GA,WS05
+soniox/stt-async-v6,Soniox STT async v6,Soniox,dedicated-asr,proprietary,cloud-api,GA,WS01A
+soniox/stt-rt-v6,Soniox STT real-time v6,Soniox,dedicated-asr,proprietary,cloud-api,GA,WS01A
+speechbrain/sepformer-wham16k-enhancement,SepFormer speech enhancement (WHAM! 16k),SpeechBrain,preprocessing,open-weight,local-desktop;local-server,GA,WS06
+speechbrain/sepformer-whamr,SepFormer (WHAMR!),SpeechBrain,preprocessing,open-weight,local-desktop;local-server,GA,WS06
+speechmatics/enhanced,Speechmatics Enhanced,Speechmatics (UK),dedicated-asr,proprietary,cloud-api;local-server,GA,WS01B;WS05
+speechmatics/linden-1,Speechmatics Linden 1 (Agent STT),Speechmatics (UK),dedicated-asr,proprietary,cloud-api,unknown,WS01B
+speechmatics/melia-1,Speechmatics Melia 1,Speechmatics (UK),dedicated-asr,proprietary,cloud-api,unknown,WS01B
+speechmatics/oak-1,Speechmatics Oak 1 (medical multilingual),Speechmatics (UK),dedicated-asr,proprietary,cloud-api,unknown,WS01B
+speechmatics/standard,Speechmatics Standard,Speechmatics (UK),dedicated-asr,proprietary,cloud-api;local-server,GA,WS01B
+stepfun/stepaudio-2.5-asr,StepAudio 2.5 ASR,"StepFun (Shanghai, China)",dedicated-asr,proprietary,cloud-api,unknown,WS01B
+stepfun/stepaudio-3-asr-max,StepAudio 3 ASR Max,"StepFun (Shanghai, China)",dedicated-asr,proprietary,cloud-api,unknown,WS01B
+ten-framework/ten-vad,TEN VAD,TEN-framework (Agora),vad,open-weight,local-mobile;local-desktop;local-server;browser,GA,WS06
+tencent/16k_multi_lang,Tencent Cloud ASR large-model multilingual engine (16k_multi_lang),Tencent (China),dedicated-asr,proprietary,cloud-api,GA,WS01B
+tencent/16k_zh_large,Tencent Cloud ASR large-model engine (16k_zh_large),Tencent (China),dedicated-asr,proprietary,cloud-api,GA,WS01B
+thestageai/thewhisper-large-v3-turbo,TheWhisper Large V3 Turbo,TheStage AI,dedicated-asr,open-weight,local-mobile;local-desktop;local-server,GA,WS02
+torchaudio/mms_fa,torchaudio forced_align + MMS_FA bundle,PyTorch / Meta MMS,alignment,open-weight,local-desktop;local-server,GA,WS06
+voicegain/kappa,Voicegain Kappa,Voicegain,dedicated-asr,proprietary,cloud-api,GA,WS01A
+voicegain/omega,Voicegain Omega,Voicegain,dedicated-asr,proprietary,cloud-api,GA,WS01A
+w3c/web-speech-api-processlocally,Web Speech API on-device recognition (processLocally),W3C Web Speech API (browser implementations),os-engine,proprietary,browser,unknown,WS02
+webrtc/aec3,WebRTC AEC3 (audio_processing),WebRTC project (Google),preprocessing,open-source,local-mobile;local-desktop;local-server;browser,GA,WS06
+webrtc/webrtc-vad,WebRTC VAD (py-webrtcvad wrapper),WebRTC project (Google); wrapper by John Wiseman,vad,open-source,local-mobile;local-desktop;local-server;browser,GA,WS06
+westlake/ls-eend,LS-EEND (Long-form Streaming EEND),"Westlake University (Di Liang, Xiaofei Li)",diarization,open-weight,local-desktop;local-mobile,research,WS05
+xiaobin-rong/gtcrn,GTCRN,Xiaobin Rong et al.,preprocessing,open-source,local-desktop,research,WS06
+xiph/rnnoise,RNNoise,Xiph.Org (Jean-Marc Valin),preprocessing,open-source,local-desktop;local-server,GA,WS06
+xiph/speexdsp,SpeexDSP,Xiph.Org,preprocessing,open-source,local-desktop;local-server,GA,WS06
+zai-org/glm-asr-nano-2512,GLM-ASR-Nano-2512,Z.ai (Zhipu),audio-llm,open-source,local-desktop;local-server,GA,WS02
+zai/glm-asr-2512,GLM-ASR-2512,"Z.ai (Zhipu AI, China)",dedicated-asr,proprietary,cloud-api,unknown,WS01B

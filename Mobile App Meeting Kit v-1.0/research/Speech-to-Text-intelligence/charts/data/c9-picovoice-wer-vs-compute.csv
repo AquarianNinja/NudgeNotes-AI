@@ -1,0 +1,13 @@
+label,model_id,group,Core-hours per 100 h audio (log),Average WER (%) — lower is better,pareto_optimal,benchmark_ids
+whisper-medium,openai/whisper-medium,local engine,152.2,6.1,yes,B-WS03-1883;B-WS03-1976
+whisper-small,openai/whisper-small,local engine,98.8,7.0,yes,B-WS03-1888;B-WS03-1978
+cheetah,picovoice/cheetah,local engine,8.7,7.7,yes,B-WS03-1963;B-WS03-2002
+nemotron-3.5-asr-streaming-0.6b,nvidia/nemotron-3.5-asr-streaming-0.6b,local engine,243.0,7.8,dominated,B-WS03-1923;B-WS03-1998
+leopard,picovoice/leopard,local engine,2.6,9.7,yes,B-WS03-1903;B-WS03-2000
+moonshine-streaming-medium,moonshine-ai/moonshine-streaming-medium,local engine,336.0,10.6,dominated,B-WS03-1958;B-WS03-1996
+vosk-model-en-us,alphacephei/vosk-model-en-us,local engine,33.6,11.5,dominated,B-WS03-1943;B-WS03-1988
+moonshine-streaming-small,moonshine-ai/moonshine-streaming-small,local engine,222.0,13.4,dominated,B-WS03-1953;B-WS03-1994
+vosk-model-small-en-us-0.15,alphacephei/vosk-model-small-en-us-0.15,local engine,11.7,18.4,dominated,B-WS03-1938;B-WS03-1990
+whisper-base,openai/whisper-base,local engine,166.8,19.8,dominated,B-WS03-1933;B-WS03-1984
+whisper-tiny,openai/whisper-tiny,local engine,76.7,22.4,dominated,B-WS03-1928;B-WS03-1986
+moonshine-streaming-tiny,moonshine-ai/moonshine-streaming-tiny,local engine,103.0,23.9,dominated,B-WS03-1948;B-WS03-1992

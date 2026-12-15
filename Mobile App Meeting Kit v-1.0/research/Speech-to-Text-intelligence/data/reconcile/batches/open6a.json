@@ -1,0 +1,38 @@
+{
+ "batch": "open6a",
+ "kind": "open",
+ "items": [
+  {
+   "orphan_id": "qwen/qwen2-audio",
+   "klass": "open-weight",
+   "vendor": "Alibaba Qwen",
+   "suggested_name": "Qwen2-Audio (checkpoint not stated)",
+   "note": "WildASR paper; base vs Instruct not stated."
+  },
+  {
+   "orphan_id": "qwen/qwen2-audio-7b",
+   "klass": "open-weight",
+   "vendor": "Alibaba Qwen",
+   "suggested_name": "Qwen2-Audio 7B"
+  },
+  {
+   "orphan_id": "qwen/qwen2.5-omni-7b",
+   "klass": "open-weight",
+   "vendor": "Alibaba Qwen",
+   "suggested_name": "Qwen2.5-Omni 7B"
+  },
+  {
+   "orphan_id": "qwen/qwen3-omni-30b-a3b",
+   "klass": "open-weight",
+   "vendor": "Alibaba Qwen",
+   "suggested_name": "Qwen3-Omni 30B-A3B (variant not stated)",
+   "note": "HF has Instruct, Thinking and Captioner variants; the paper does not say which."
+  },
+  {
+   "orphan_id": "bosonai/higgs-audio-v3-8b-stt",
+   "klass": "open-weight",
+   "vendor": "Boson AI",
+   "suggested_name": "Higgs Audio v3 8B STT"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+assemblyai-batch-entity-credit-card-numbers,google/gemini-3.5-transcribe,True,5.3,5.3,10.0,10.0,1,B-WS03-4332,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4332
+assemblyai-batch-entity-credit-card-numbers,amazon/transcribe,True,11.8,5.3,4.4915,9.0909,1,B-WS03-4368,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4368
+assemblyai-batch-entity-credit-card-numbers,assemblyai/universal-3-5-pro,True,15.3,5.3,3.4641,8.1818,1,B-WS03-4344,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4344
+assemblyai-batch-entity-credit-card-numbers,soniox/stt-async-v5,True,15.9,5.3,3.3333,7.2727,1,B-WS03-4356,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4356
+assemblyai-batch-entity-credit-card-numbers,mistralai/voxtral-mini-2602,True,16.2,5.3,3.2716,6.3636,1,B-WS03-4380,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4380
+assemblyai-batch-entity-credit-card-numbers,openai/gpt-4o-transcribe,True,17.7,5.3,2.9944,5.4545,1,B-WS03-4428,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4428
+assemblyai-batch-entity-credit-card-numbers,speechmatics/enhanced,True,20.1,5.3,2.6368,4.5455,1,B-WS03-4440,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4440
+assemblyai-batch-entity-credit-card-numbers,microsoft/azure-transcribe,True,20.6,5.3,2.5728,3.6364,1,B-WS03-4452,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4452
+assemblyai-batch-entity-credit-card-numbers,coherelabs/cohere-transcribe-03-2026,True,21.2,5.3,2.5,2.7273,1,B-WS03-4392,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4392
+assemblyai-batch-entity-credit-card-numbers,nvidia/parakeet-tdt-0.6b-v3,True,23.9,5.3,2.2176,1.8182,1,B-WS03-4476,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4476
+assemblyai-batch-entity-credit-card-numbers,gladia/solaria-1,True,24.5,5.3,2.1633,0.9091,1,B-WS03-4404,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4404
+assemblyai-batch-entity-credit-card-numbers,elevenlabs/scribe_v2,True,42.2,5.3,1.2559,0.0,1,B-WS03-4464,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4464

@@ -1,0 +1,14 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+assemblyai-batch-spoken-email-wer,google/gemini-3.5-transcribe,True,4.5,4.5,10.0,10.0,1,B-WS03-4230,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4230
+assemblyai-batch-spoken-email-wer,elevenlabs/scribe_v2,True,4.6,4.5,9.7826,9.1667,1,B-WS03-4016,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4016
+assemblyai-batch-spoken-email-wer,assemblyai/assemblyai-stt-3-7,True,4.8,4.5,9.375,8.3333,1,B-WS03-3998,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3998
+assemblyai-batch-spoken-email-wer,assemblyai/universal-3-5-pro,True,5.3,4.5,8.4906,7.5,1,B-WS03-4034,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4034
+assemblyai-batch-spoken-email-wer,soniox/stt-async-v5,True,6.2,4.5,7.2581,6.6667,1,B-WS03-4070,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4070
+assemblyai-batch-spoken-email-wer,openai/gpt-4o-transcribe,True,6.4,4.5,7.0312,5.8333,1,B-WS03-4196,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4196
+assemblyai-batch-spoken-email-wer,mistralai/voxtral-mini-2602,True,6.8,4.5,6.6176,5.0,1,B-WS03-4124,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4124
+assemblyai-batch-spoken-email-wer,coherelabs/cohere-transcribe-03-2026,True,7.4,4.5,6.0811,4.1667,1,B-WS03-4160,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4160
+assemblyai-batch-spoken-email-wer,gladia/solaria-1,True,7.6,4.5,5.9211,3.3333,1,B-WS03-4178,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4178
+assemblyai-batch-spoken-email-wer,amazon/transcribe,True,8.1,4.5,5.5556,2.5,1,B-WS03-4052,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4052
+assemblyai-batch-spoken-email-wer,nvidia/parakeet-tdt-0.6b-v3,True,8.6,4.5,5.2326,1.6667,1,B-WS03-4088,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4088
+assemblyai-batch-spoken-email-wer,speechmatics/enhanced,True,9.4,4.5,4.7872,0.8333,1,B-WS03-4213,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4213
+assemblyai-batch-spoken-email-wer,microsoft/azure-transcribe,True,10.9,4.5,4.1284,0.0,1,B-WS03-4106,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4106

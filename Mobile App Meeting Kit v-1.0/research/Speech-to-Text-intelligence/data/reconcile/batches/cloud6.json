@@ -1,0 +1,90 @@
+{
+ "batch": "cloud6",
+ "kind": "cloud",
+ "items": [
+  {
+   "orphan_id": "lokutor/conv-2.0",
+   "klass": "cloud-api",
+   "vendor": "Lokutor",
+   "suggested_name": "Lokutor Conv 2.0",
+   "note": "AA streaming entry ('Conv 2.0 Streaming'); vendor docs not checked."
+  },
+  {
+   "orphan_id": "modulate/velma-2-stt-streaming-english-v2",
+   "klass": "cloud-api",
+   "vendor": "Modulate",
+   "suggested_name": "Velma-2 STT Streaming English v2",
+   "note": "AA streaming entry; vendor docs not checked."
+  },
+  {
+   "orphan_id": "modulate/velma-2-stt-batch-english-vfast",
+   "klass": "cloud-api",
+   "vendor": "Modulate",
+   "suggested_name": "Velma-2 STT Batch English VFast",
+   "note": "AA batch entry; separate id from the streaming model."
+  },
+  {
+   "orphan_id": "sprag/rhythm",
+   "klass": "cloud-api",
+   "vendor": "Sprag",
+   "suggested_name": "Sprag Rhythm",
+   "note": "AA streaming entry ('Rhythm Realtime'); vendor docs not checked."
+  },
+  {
+   "orphan_id": "yoob/yoob-asr-turbo-v1",
+   "klass": "cloud-api",
+   "vendor": "Yoob",
+   "suggested_name": "Yoob ASR Turbo v1",
+   "note": "AA streaming entry; vendor docs not checked."
+  },
+  {
+   "orphan_id": "aircaps/aircaps-live-1",
+   "klass": "cloud-api",
+   "vendor": "AirCaps",
+   "suggested_name": "AirCaps Live 1",
+   "note": "Coval rows only; vendor docs not checked."
+  },
+  {
+   "orphan_id": "guava/daytona-stt",
+   "klass": "cloud-api",
+   "vendor": "Guava",
+   "suggested_name": "Guava Daytona STT",
+   "note": "Coval rows only; vendor docs not checked."
+  },
+  {
+   "orphan_id": "polyai/dialog-owl-1.0",
+   "klass": "cloud-api",
+   "vendor": "PolyAI",
+   "suggested_name": "PolyAI Dialog Owl 1.0",
+   "note": "Coval rows only; vendor docs not checked."
+  },
+  {
+   "orphan_id": "saidwire/saidwire-en-2026-10-30",
+   "klass": "cloud-api",
+   "vendor": "SaidWire",
+   "suggested_name": "SaidWire EN (2026-10-30)",
+   "note": "Coval rows; dated snapshot id."
+  },
+  {
+   "orphan_id": "rime/stt",
+   "klass": "cloud-api",
+   "vendor": "Rime",
+   "suggested_name": "Rime STT",
+   "note": "Pipecat benchmark (2026-11); model id not stated."
+  },
+  {
+   "orphan_id": "krisp/krisp-realtime-stt-agents-v1",
+   "klass": "cloud-api",
+   "vendor": "Krisp",
+   "suggested_name": "Krisp Realtime STT for Agents v1",
+   "note": "Coval rows. Catalog krisp/voice-sdk is a composite SDK record (category preprocessing), not this STT model. Cloud vs on-device SDK deployment not verified."
+  },
+  {
+   "orphan_id": "krisp/krisp-realtime-stt-humans-v1",
+   "klass": "cloud-api",
+   "vendor": "Krisp",
+   "suggested_name": "Krisp Realtime STT for Humans v1",
+   "note": "Coval rows. Not catalog krisp/voice-sdk (composite preprocessing SDK). Cloud vs on-device SDK deployment not verified."
+  }
+ ]
+}

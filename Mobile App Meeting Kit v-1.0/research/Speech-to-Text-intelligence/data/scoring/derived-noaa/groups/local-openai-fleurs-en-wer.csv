@@ -1,0 +1,4 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+local-openai-fleurs-en-wer,openai/gpt-4o-transcribe,True,2.46,2.46,10.0,10.0,1,B-WS01A-059,batch,C,B-WS01A-059
+local-openai-fleurs-en-wer,openai/gpt-4o-mini-transcribe,True,2.86,2.46,8.6014,5.0,1,B-WS01A-061,batch,C,B-WS01A-061
+local-openai-fleurs-en-wer,openai/whisper-large-v2,True,3.96,2.46,6.2121,0.0,1,B-WS01A-063,batch,C,B-WS01A-063

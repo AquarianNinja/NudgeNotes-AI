@@ -1,0 +1,43 @@
+{
+ "batch": "open5b",
+ "kind": "open",
+ "items": [
+  {
+   "orphan_id": "ibm-granite/granite-speech-3.3-2b",
+   "klass": "open-weight",
+   "vendor": "IBM",
+   "suggested_name": "Granite Speech 3.3 2B",
+   "note": "Earlier version than catalog Granite Speech 4.x / 5.0."
+  },
+  {
+   "orphan_id": "ibm-granite/granite-speech-3.3-8b",
+   "klass": "open-weight",
+   "vendor": "IBM",
+   "suggested_name": "Granite Speech 3.3 8B"
+  },
+  {
+   "orphan_id": "liquidai/lfm3-audio-2b",
+   "klass": "open-weight",
+   "vendor": "Liquid AI",
+   "suggested_name": "LFM3-Audio 2B"
+  },
+  {
+   "orphan_id": "liquidai/lfm3-omni-2b",
+   "klass": "open-weight",
+   "vendor": "Liquid AI",
+   "suggested_name": "LFM3-Omni 2B"
+  },
+  {
+   "orphan_id": "moonshotai/kimi-audio-7b",
+   "klass": "open-weight",
+   "vendor": "Moonshot AI",
+   "suggested_name": "Kimi-Audio 7B (base)"
+  },
+  {
+   "orphan_id": "moonshotai/kimi-audio-7b-instruct",
+   "klass": "open-weight",
+   "vendor": "Moonshot AI",
+   "suggested_name": "Kimi-Audio 7B Instruct"
+  }
+ ]
+}

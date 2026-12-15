@@ -1,0 +1,6 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+multi-qwen3asr-wenetspeech-meeting-cer,qwen/qwen3-asr-1.7b,True,5.88,5.88,10.0,10.0,1,B-WS07-140,Mandarin real meeting recordings (far-field),C,B-WS07-140
+multi-qwen3asr-wenetspeech-meeting-cer,qwen/qwen3-asr-0.6b,True,6.88,5.88,8.5465,7.5,1,B-WS07-139,Mandarin real meeting recordings (far-field),C,B-WS07-139
+multi-qwen3asr-wenetspeech-meeting-cer,google/gemini-2.5-pro,True,13.47,5.88,4.3653,5.0,1,B-WS07-137,Mandarin real meeting recordings (far-field),C,B-WS07-137
+multi-qwen3asr-wenetspeech-meeting-cer,openai/whisper-large-v3,True,19.11,5.88,3.0769,2.5,1,B-WS07-138,Mandarin real meeting recordings (far-field),C,B-WS07-138
+multi-qwen3asr-wenetspeech-meeting-cer,openai/gpt-4o-transcribe,True,32.27,5.88,1.8221,0.0,1,B-WS07-136,Mandarin real meeting recordings (far-field),C,B-WS07-136

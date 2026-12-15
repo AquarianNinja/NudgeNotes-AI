@@ -1,0 +1,440 @@
+{
+  "workstream": "WS08",
+  "lens": "commercial-legal-privacy-platform",
+  "auditor": "WS10 independent audit (commercial/legal/privacy/platform lens)",
+  "audit_date": "2026-12-13",
+  "status": "complete",
+  "method_notes": "Primary sources fetched live on 2026-12-13: raw LICENSE/README files (raw.githubusercontent.com), GitHub REST API (unauthenticated, curl --ssl-no-revoke), Hugging Face model API, Apple developer JSON docs, Android/Google developer pages, arXiv API. WebSearch not used for confirmation.",
+  "planned_claims": [
+    "K01 whisper.cpp code licence MIT",
+    "K02 faster-whisper MIT; CTranslate2 MIT",
+    "K03 Argmax OSS (argmax-oss-swift) MIT; repo renamed from argmaxinc/WhisperKit",
+    "K04 FluidAudio Apache-2.0 code; Sortformer weights under NVIDIA Open Model License",
+    "K05 mlx-examples/whisper MIT; parakeet-mlx Apache-2.0; mlx-audio MIT",
+    "K06 lightning-whisper-mlx has no licence; last push 2024-05-08",
+    "K07 ANEForge MIT; relies on private Apple framework symbols",
+    "K08 ONNX Runtime MIT",
+    "K09 onnx-asr MIT",
+    "K10 sherpa-onnx Apache-2.0",
+    "K11 Transformers.js Apache-2.0",
+    "K12 ExecuTorch 'BSD'",
+    "K13 Qualcomm AI Hub cards (Whisper-Large-V3-Turbo/Small/Small-Quantized/Tiny, Zipformer) licence apache-2.0 (incl. compiled assets?)",
+    "K14 OpenVINO GenAI Apache-2.0",
+    "K15 llama.cpp MIT",
+    "K16 Moonshine: code MIT; models MIT except legacy non-English non-streaming models (Moonshine Community License, non-commercial)",
+    "K17 Kyutai DSM: code MIT (Python)/Apache (Rust); weights CC-BY-4.0",
+    "K18 Vosk Apache-2.0",
+    "K19 Cactus Apache-2.0 'including the prebuilt runtime binaries'",
+    "K20 NeMo Speech Apache-2.0",
+    "K21 vLLM Apache-2.0",
+    "K22 TensorRT-LLM licence (not re-verified by WS08)",
+    "K23 LiteRT-LM licence (not re-verified by WS08)",
+    "K24 WhisperX BSD-2-Clause; diarization needs HF token + gated pyannote agreement (speaker-diarization-community-1)",
+    "K25 insanely-fast-whisper Apache-2.0",
+    "K26 Qualcomm GenieX BSD-3-Clause (formerly nexa-sdk)",
+    "K27 VoxNexus models under VoxNexus ASR Community License 1.0 (non-commercial; free commercial registration)",
+    "N01 faster-whisper auto-downloads converted models from HF Hub on first use",
+    "N02 Argmax OSS/WhisperKit auto-downloads models from HF on first run",
+    "N03 FluidAudio ModelHub.offlineMode = true blocks all network fetches",
+    "N04 Transformers.js loads models (HF Hub) and WASM binaries from CDN by default",
+    "N05 Cactus downloads engine and weights on first use",
+    "N06 Telemetry: 'none of the runtime READMEs read state telemetry' (check ORT, vLLM, OpenVINO, HF hub)",
+    "N07 Qualcomm AI Hub account needed only for compiling/profiling",
+    "N08 Apple SpeechAnalyzer assets downloaded from Apple servers via AssetInventory; shared; per-app locale reservations",
+    "N09 ML Kit GenAI: model download required; Google API terms not reviewed",
+    "P01 Android NNAPI deprecated in Android 15",
+    "P02 ORT DirectML EP sustained engineering; new development moved to WinML",
+    "P03 ORT ROCm EP deprecated",
+    "P04 ORT CoreML/VitisAI/RKNPU/CANN EPs preview",
+    "P05 Android SpeechRecognizer on-device factories 'Deprecated in API level 10000'; not intended for continuous recognition",
+    "P06 ML Kit GenAI Speech Recognition: Beta; Basic API 31+ 15 locales; Advanced (Gemini Nano) device list + 22 locales; not on unlocked bootloaders",
+    "P07 Apple SpeechAnalyzer availability iOS/iPadOS/macOS/tvOS/visionOS/Mac Catalyst 26.0+",
+    "P08 DictationTranscriber works on older devices; contextual strings/custom vocabulary; far-field hint",
+    "P09 vLLM default limits 600 s / 25 MB; env vars VLLM_MAX_AUDIO_DECODE_DURATION_S / VLLM_MAX_AUDIO_CLIP_FILESIZE_MB",
+    "P10 CTranslate2 Apple MPS experimental (opt-in)",
+    "P11 Transformers.js WebGPU 'still experimental in many browsers'; default dtypes q8 (WASM) / fp32 (WebGPU)"
+  ],
+  "findings": [
+    {
+      "finding_id": "WS08-COM-F01",
+      "severity": "critical",
+      "location": "WS08-edge-runtimes.md §3.1.1 (ONNX Runtime row 'Internet dependency: None intrinsic'), §3.8 (sherpa-onnx/onnx-asr rows 'Other network needs: None'), §3.8 closing 'Telemetry' sentence",
+      "claim": "ONNX Runtime has no intrinsic internet dependency; none of the runtime READMEs read state telemetry",
+      "issue_type": "privacy",
+      "verdict": "refuted",
+      "evidence": "ONNX Runtime README has a 'Data/Telemetry' section: 'This project may collect usage data and send it to Microsoft'. docs/Privacy.md (identical at tag v1.32.0, the version WS08 cites) says: 'Telemetry is turned ON by default in the official builds'; Windows app builds use ETW, while 'other Windows builds including our official releases, supported Linux architectures, macOS, Android, and iOS' use the 1DS SDK which sends trace events 'to Microsoft's telemetry backend over HTTPS'; 'Android and iOS retain the SDK's platform device IDs'. Only WebAssembly, tvOS, visionOS, Mac Catalyst, AIX and RISC-V builds omit telemetry. Opt-out: build with --no_telemetry or set ORT_DISABLE_TELEMETRY=1 before ORT initialises; the API switch may come after 'a minimal initialization event'. Git history: POSIX telemetry added 2026-07-24 (#27379); native builds defaulted to 1DS 2026-10-08 (#32384); v1.32.0 release notes mention cpp_client_telemetry 3.10.309.1 and Windows 1DS telemetry fixes. Corroborated downstream: the onnx-asr 'Privacy and Offline Use' page (https://istupakov.github.io/onnx-asr/privacy/) tells users to set HF_HUB_DISABLE_TELEMETRY=1 and ORT_DISABLE_TELEMETRY=1, noting 'An initialization event may already have been emitted' if only the API switch is used. WS08 lists onnx-asr with 'Other network/account needs: None'. Version scoping from Privacy.md at each release tag: v1.28.2 'No data collection is performed when using your private builds', and official builds used only platform telemetry (Windows ETW). From v1.29.0 (PyPI 2026-08-17), official Linux/macOS/Android/iOS builds use 1DS, ON by default. From v1.31.0, private builds also default to 1DS on supported native platforms. Downstream exposure: onnx-asr uses the official onnxruntime PyPI wheels (latest 1.32.0), so it is affected by default. Transformers.js 4.3.2 on Node pins onnxruntime-node 1.30.0 (official), so it is affected; the browser path uses onnxruntime-web/WASM, which has no telemetry. sherpa-onnx pins ORT 1.28.2 rebuilt by its maintainer (csukuangfj/onnxruntime-libs), so it is likely unaffected under the v1.28.2 policy until it upgrades. The ORT QNN plugin EP README also says its Windows distributions may collect usage data. Balance: Privacy.md also says 'In all cases, collection is subject to user consent', and its boilerplate says 'Your use of the software operates as your consent to these practices'. That puts the notice and consent obligations on the integrating app (an interpretation, not legal advice). Custom model metadata is not uploaded via 1DS.",
+      "evidence_url": "https://github.com/microsoft/onnxruntime/blob/v1.32.0/docs/Privacy.md",
+      "proposed_correction": "Replace 'None intrinsic' for ONNX Runtime with: 'Official builds since v1.29.0 send telemetry to Microsoft by default (1DS over HTTPS on Linux/macOS/Android/iOS, with platform device IDs on mobile; ETW on Windows). Private builds default to it since v1.31.0. Disable with ORT_DISABLE_TELEMETRY=1 (set before init) or build with --no_telemetry. WASM, tvOS, visionOS, Mac Catalyst and RISC-V builds have no telemetry.' Add a per-runtime note: onnx-asr (official wheels) and Transformers.js on Node (onnxruntime-node 1.30.0) are affected by default; sherpa-onnx (pinned ORT 1.28.2 private build) is likely not, but re-check when it upgrades; browser Transformers.js is not affected. Rewrite the closing telemetry sentence, since ORT, vLLM, Cactus, OpenVINO tooling, ML Kit and the HF Hub libraries all document telemetry. Flag this to WS09 (offline guarantees / telemetry)."
+    },
+    {
+      "finding_id": "WS08-COM-F02",
+      "severity": "important",
+      "location": "WS08-edge-runtimes.md §3.8 (vLLM / NeMo row 'Other network / account needs'), §3.8 telemetry sentence, §3.6.3 'Local servers' row",
+      "claim": "vLLM needs no network beyond HF downloads (gated checkpoints may need an HF token); no runtime documents telemetry",
+      "issue_type": "privacy",
+      "verdict": "refuted",
+      "evidence": "vLLM docs/usage/usage_stats.md (main): 'vLLM collects anonymous usage data by default' (hardware, model architecture, dtype, configuration, a uuid). envs.py: VLLM_USAGE_STATS_SERVER default 'https://stats.vllm.ai', VLLM_NO_USAGE_STATS default False. Opt-out: VLLM_NO_USAGE_STATS=1, DO_NOT_TRACK=1, or the file ~/.config/vllm/do_not_track.",
+      "evidence_url": "https://github.com/vllm-project/vllm/blob/main/docs/usage/usage_stats.md",
+      "proposed_correction": "In the vLLM row add: 'Anonymous usage stats are sent to stats.vllm.ai by default. Set VLLM_NO_USAGE_STATS=1 or DO_NOT_TRACK=1 for on-prem or offline deployments.'"
+    },
+    {
+      "finding_id": "WS08-COM-F03",
+      "severity": "important",
+      "location": "WS08-edge-runtimes.md §3.1.1 (Cactus row), §3.8 (Cactus row), §3.8 telemetry sentence",
+      "claim": "Telemetry: none of the runtime READMEs read state telemetry (Cactus README S-WS08-022 was read)",
+      "issue_type": "privacy",
+      "verdict": "refuted",
+      "evidence": "The Cactus README, the same source WS08 cites as S-WS08-022, says: 'Anonymous Python usage counts can be disabled with CACTUS_TELEMETRY=0', so telemetry is on by default. It also confirms 'The package downloads and caches the engine and requested model weights on first use' and the licence 'Apache 2.0, including the prebuilt runtime binaries' (LICENSE is Apache-2.0; HF Cactus-Compute/cactus and Cactus-Compute/whistle are tagged apache-2.0).",
+      "evidence_url": "https://github.com/cactus-compute/cactus/blob/main/README.md",
+      "proposed_correction": "Cactus row: add 'Anonymous usage counts on by default; opt out with CACTUS_TELEMETRY=0'. Change the 'Can run fully offline? Not verified' entry to note that the engine binary itself is downloaded on first use."
+    },
+    {
+      "finding_id": "WS08-COM-F04",
+      "severity": "minor",
+      "location": "WS08-edge-runtimes.md §3.1.1 (Moonshine Voice licence cell), §3.8 (Moonshine row), §6 commercial-redistribution row",
+      "claim": "Legacy non-English non-streaming Moonshine models are under the Moonshine Community License, non-commercial",
+      "issue_type": "license",
+      "verdict": "corrected",
+      "evidence": "The LICENSE header itself calls it 'a non-commercial license' and lists the affected models exhaustively: Arabic Base/Tiny, Japanese Base/Tiny, Korean Base/Tiny, Mandarin Base/Tiny, Spanish Base, Ukrainian Base/Tiny, Vietnamese Base/Tiny. But Section III of the agreement (last updated 2025-06-15) grants a royalty-free Commercial Use License. It requires registration at moonshine.ai/community-license, terminates once the licensee and its affiliates exceed USD 1,000,000 annual revenue (an enterprise licence is then needed), requires a 'Powered by Moonshine AI' display plus a NOTICE file, and bars using outputs to build foundation generative models. English models and all streaming models are MIT. The TTS/G2P models and data are outside the MIT default.",
+      "evidence_url": "https://github.com/moonshine-ai/moonshine/blob/main/LICENSE",
+      "proposed_correction": "Reword to: 'restricted: free for research/non-commercial use, and for commercial use only by registered licensees under USD 1M annual revenue with \"Powered by Moonshine AI\" attribution; larger companies need an enterprise licence'. Name the affected languages/sizes and note that English and streaming models are MIT."
+    },
+    {
+      "finding_id": "WS08-COM-F05",
+      "severity": "minor",
+      "location": "WS08-edge-runtimes.md §3.1.2 vLLM row; §3.6.3 'Local servers' row",
+      "claim": "vLLM refuses audio longer than 600 s and uploads larger than 25 MB by default; change with VLLM_MAX_AUDIO_DECODE_DURATION_S / VLLM_MAX_AUDIO_CLIP_FILESIZE_MB",
+      "issue_type": "other",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "vllm/envs.py (main): VLLM_MAX_AUDIO_CLIP_FILESIZE_MB default 25, applied to every audio input, 'rejected before decoding'. VLLM_MAX_AUDIO_DECODE_DURATION_S default 600, enforced during decoding. There is also a third cap, VLLM_MAX_AUDIO_DECODE_BYTES, default 268,435,456 (256 MiB of float32 PCM; the comment says it is 'sufficient for 600s mono 48 kHz float32'). One hour of 48 kHz mono float32 (~691 MB) would exceed it.",
+      "evidence_url": "https://github.com/vllm-project/vllm/blob/main/vllm/envs.py",
+      "proposed_correction": "Add VLLM_MAX_AUDIO_DECODE_BYTES (256 MiB default) to the list of limits to raise for meeting-length audio."
+    },
+    {
+      "finding_id": "WS08-COM-F06",
+      "severity": "minor",
+      "location": "WS08-edge-runtimes.md §3.1.1 OpenVINO GenAI row ('Export-time HF download'); §3.8 OpenVINO GenAI row; §3.8 telemetry sentence",
+      "claim": "OpenVINO GenAI: only network need is the export-time HF download; no telemetry documented",
+      "issue_type": "privacy",
+      "verdict": "corrected",
+      "evidence": "The OpenVINO README (openvinotoolkit/openvino) has a 'Telemetry' section: it 'collects software performance and usage data ... directly by OpenVINO or through the use of Google Analytics 4', with opt-out via 'opt_in_out --opt_out'. The OpenVINO Telemetry docs page says 'Anonymous telemetry data is collected by default'. The tools that collect are the Model conversion API, Model Downloader, Accuracy Checker, POT, NNCF, Model Converter and Model Quantizer, and data is retained up to 14 months. Runtime inference / GenAI is not in that list, so the impact is on developer and export machines (e.g. the optimum-cli INT8 export path, which uses NNCF), not end-user devices. The OpenVINO GenAI LICENSE is Apache-2.0 (confirmed).",
+      "evidence_url": "https://docs.openvino.ai/2026/about-openvino/additional-resources/telemetry.html",
+      "proposed_correction": "Add to the OpenVINO row: 'Export/conversion tooling (model conversion API, NNCF) sends anonymous telemetry to Google Analytics by default; opt out with opt_in_out --opt_out on build machines. Not documented for runtime inference.'"
+    },
+    {
+      "finding_id": "WS08-COM-F07",
+      "severity": "minor",
+      "location": "WS08-edge-runtimes.md §3.1.1 FluidAudio row (licence cell); §3.8 FluidAudio row",
+      "claim": "FluidAudio: Apache-2.0 (code); Sortformer weights under the NVIDIA Open Model License",
+      "issue_type": "license",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "The FluidAudio README and LICENSE are Apache-2.0, and the README says Sortformer is 'Licensed under NVIDIA Open Model License'. But the FluidInference/diar-streaming-sortformer-coreml HF repo is tagged cc-by-4.0, matching upstream nvidia/diar_streaming_sortformer_4spk-v2 (cc-by-4.0), while upstream v2.1 is nvidia-open-model-license. The two FluidAudio sources disagree, probably because of the v2 vs v2.1 checkpoint. Both licences allow commercial use: the NVIDIA OML (Last Modified 2025-10-24) says 'Models are commercially usable' and requires a NOTICE line and a guardrail-preservation clause. Other FluidAudio artefacts carry their own upstream licences, not Apache: Parakeet TDT v2/v3 Core ML cc-by-4.0; Nemotron streaming en 0.6B and Parakeet realtime EOU 120M Core ML nvidia-open-model-license; SenseVoice-small Core ML 'sensevoice-upstream' (other); speaker-diarization-coreml 'other'. The README line 'open-source models (MIT/Apache 2.0)' is therefore inaccurate for several shipped models.",
+      "evidence_url": "https://huggingface.co/api/models/FluidInference/diar-streaming-sortformer-coreml",
+      "proposed_correction": "Licence cell: 'Code Apache-2.0. Model artefacts keep their upstream licences: Parakeet CC-BY-4.0 (attribution); Nemotron streaming/EOU NVIDIA OML (NOTICE + guardrail clause); SenseVoice upstream FunASR licence; Sortformer CC-BY-4.0 (v2 conversion on HF) vs NVIDIA OML (README) — unresolved, both commercial-OK.' Hand the per-model licences to WS09."
+    },
+    {
+      "finding_id": "WS08-COM-F08",
+      "severity": "minor",
+      "location": "WS08-edge-runtimes.md §3.1.2 TensorRT-LLM row ('not re-verified'); §5 item 9; §6 commercial-redistribution row",
+      "claim": "TensorRT-LLM licence not re-verified",
+      "issue_type": "missing-source",
+      "verdict": "corrected",
+      "evidence": "The TensorRT-LLM LICENSE (main) reads: 'This project is licensed under the Apache 2.0 license, unless otherwise specified.' Seven directories of prebuilt kernels (cpp/tensorrt_llm/kernels/trtllmGenKernels/fmha/lib, internal_cutlass_kernels, contextFusedMultiHeadAttention/cubin, trtllmGenKernels/fmha/cubin, and the batchedGemm/gemm/gemmGatedAct export cubins) are instead 'licensed under the NVIDIA Software License Agreement, with product specific terms for NVIDIA AI products'.",
+      "evidence_url": "https://github.com/NVIDIA/TensorRT-LLM/blob/main/LICENSE",
+      "proposed_correction": "Licence: 'Apache-2.0, except prebuilt kernel binaries (cubins/libs in 7 listed directories) under the NVIDIA Software License Agreement + Product-Specific Terms for AI Products. Review before redistributing builds.' Remove TensorRT-LLM from the §5.9 'not re-verified' list."
+    },
+    {
+      "finding_id": "WS08-COM-F09",
+      "severity": "minor",
+      "location": "WS08-edge-runtimes.md §5 item 9; §6 commercial-redistribution row; §2.1 row 22 (LiteRT-LM)",
+      "claim": "LiteRT-LM licence not re-verified",
+      "issue_type": "missing-source",
+      "verdict": "corrected",
+      "evidence": "The google-ai-edge/LiteRT-LM LICENSE (main) is the Apache License 2.0 text.",
+      "evidence_url": "https://github.com/google-ai-edge/LiteRT-LM/blob/main/LICENSE",
+      "proposed_correction": "Record LiteRT-LM as Apache-2.0 (code) and remove it from the §5.9 gap list. Gemma model weights, which LiteRT-LM serves, have their own terms (WS09)."
+    },
+    {
+      "finding_id": "WS08-COM-F10",
+      "severity": "important",
+      "location": "WS08-sources.csv S-WS08-057 notes; WS08-edge-runtimes.md §3.6.1 (VoxNexus rows) and §3.6.3 entry-Android guidance (VoxNexus 0.19-0.59 cited as viable)",
+      "claim": "VoxNexus models are under the VoxNexus ASR Community License 1.0 (non-commercial; free commercial registration)",
+      "issue_type": "license",
+      "verdict": "corrected",
+      "evidence": "The licence file in the HF repos (voxnexusai/VoxNexus-ASR-en-24M-v1, card license_name voxnexus-asr-community-1.0, repo gated=auto) is 'VoxNexus ASR Community License 1.0, Release Date: December 9, 2026', issued by CYBERNEXUS TECHNOLOGY PTE. LTD. (Singapore). It is not a non-commercial licence. §2.1 grants a royalty-free licence to use, modify, distribute and host. §3.1 requires registration before the first Commercial Use, via voxnexus.ai/community-license/register or the HF access form; registration 'takes effect immediately', and VoxNexus 'does not approve or reject'. §3.3: every Commercial Entity in a supply chain registers, and integrators must name their downstream customers. §3.4: no registration is needed for evaluation, research or end users. §4.2 requires a prominent 'Powered by VoxNexus' attribution. §6 is an acceptable-use policy, including no transcription 'without the notice or consent required by applicable law'. Governing law is Singapore with SIAC arbitration. No revenue or user cap was found. The paper (arXiv:2612.14803v1, published 2026-12-09) is confirmed to exist.",
+      "evidence_url": "https://huggingface.co/voxnexusai/VoxNexus-ASR-en-24M-v1/resolve/main/LICENSE",
+      "proposed_correction": "Change the S-WS08-057 note to: 'Models under VoxNexus ASR Community License 1.0: commercial use royalty-free after mandatory self-registration (each commercial entity in the chain) plus \"Powered by VoxNexus\" attribution; AUP includes a consent/notice duty for transcription; HF repo gated (auto).' Commercial status should be 'restricted (registration + attribution)', not 'non-commercial'. Pass to WS02/WS09 for the model record."
+    },
+    {
+      "finding_id": "WS08-COM-F11",
+      "severity": "important",
+      "location": "WS08-edge-runtimes.md §3.1.3 ML Kit GenAI row; §3.8 ML Kit row ('Google API terms (not reviewed)'; 'Can run fully offline? Yes, after download'); §4 C13",
+      "claim": "ML Kit GenAI Speech Recognition: Google API terms not reviewed; runs fully offline after model download",
+      "issue_type": "privacy",
+      "verdict": "corrected",
+      "evidence": "The API page says it 'is offered in beta, and is not subject to any SLA or deprecation policy. Changes may be made to this API that break backward compatibility' (artifact genai-speech-recognition:1.0.0-beta1). The ML Kit GenAI API Additional Terms of Service (last modified 2025-05-14) require that 'You must be 18 years of age or older', and the API must not be used in a service 'directed towards or is likely to be accessed by individuals under the age of 18'. They also forbid production use of Services labelled 'Preview', 'Experimental Access' or 'any other similar designation'. Whether 'Beta' counts as similar is not stated (needs counsel; not legal advice). Use 'in clinical practice' or to provide medical advice is barred, as is building 'models or products that compete with the Services (e.g., Gemini Nano or the ML Kit GenAI API)'. Developers must inform users about 'Google's processing of metrics data'. The ML Kit Android data disclosure (last modified 2025-05-14) says ML Kit Android SDKs 'collect device information, app information, performance metrics, and other data for diagnostics and usage analytics', sent over HTTPS. Inference itself is on-device. The page also notes AICore downloads its configuration from a server after setup or reset.",
+      "evidence_url": "https://developers.google.com/ml-kit/genai-terms",
+      "proposed_correction": "Replace 'Google API terms (not reviewed)' with: 'Beta, with no SLA or deprecation policy. GenAI Additional Terms: 18+ only, not for apps likely used by under-18s; no production use of Preview/Experimental-labelled features; no clinical/medical-advice use; no competing models/products. The SDK sends diagnostics and usage analytics to Google, so the app must disclose it.' Change the offline cell to 'Inference on-device after download; the SDK still sends diagnostics/usage metrics.' Not legal advice; route to WS09."
+    },
+    {
+      "finding_id": "WS08-COM-F12",
+      "severity": "minor",
+      "location": "WS08-edge-runtimes.md §3.1.3 ML Kit GenAI row (Advanced mode '22 locales')",
+      "claim": "ML Kit GenAI Advanced mode (Gemini Nano): 22 locales; Basic mode 15 locales",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "The live 'Supported languages' table lists 21 Advanced locales (ar-SA, cmn-Hans-CN, cmn-Hant-TW, da-DK, de-DE, en-US, es-ES, fr-FR, hi-IN, id-ID, it-IT, ja-JP, ko-KR, nl-NL, pl-PL, pt-PT, ru-RU, sv-SE, th-TH, tr-TR, vi-VN), 9 of them marked beta. It lists 15 Basic locales, 14 marked beta (en-US is the only non-beta Basic locale), and adds 'Additional locales are available'. The API 31+ requirement for Basic, the Pixel 10/11 + SM8750/SM8845/SM8850/SM8950/SM8975 + MT6991/6993/6995 + Exynos 2600 device list, the unlocked-bootloader exclusion, and 'word timing feature is supported only when using streaming audio sources' are all confirmed.",
+      "evidence_url": "https://developers.google.com/ml-kit/genai/speech-recognition/android",
+      "proposed_correction": "Change '22 locales' to '21 listed locales (9 beta)'. Note that 14 of the 15 Basic locales are beta (only en-US is GA)."
+    },
+    {
+      "finding_id": "WS08-COM-F13",
+      "severity": "minor",
+      "location": "WS08-edge-runtimes.md §3.1.3 Apple DictationTranscriber row ('Same OS versions')",
+      "claim": "DictationTranscriber available on the same OS versions as SpeechAnalyzer (iOS, iPadOS, macOS, tvOS, visionOS, Mac Catalyst 26.0+)",
+      "issue_type": "platform",
+      "verdict": "corrected",
+      "evidence": "Apple doc JSON metadata: SpeechAnalyzer and SpeechTranscriber list iOS, iPadOS, Mac Catalyst, macOS, tvOS and visionOS 26.0. DictationTranscriber lists iOS, iPadOS, Mac Catalyst, macOS and visionOS 26.0, with no tvOS. Its doc also says it 'does not support languages or locales that SFSpeechRecognizer only supports via network access'. AssetInventory says assets are 'machine-learning models downloaded from Apple's servers', and the system 'retains and updates it automatically, and shares it with other apps', so the model revision can change without the app shipping an update.",
+      "evidence_url": "https://developer.apple.com/documentation/speech/dictationtranscriber",
+      "proposed_correction": "DictationTranscriber: 'iOS/iPadOS/macOS/visionOS/Mac Catalyst 26.0+ (no tvOS)'. Add to the OS-engine rows: 'models are auto-updated by the system, so the revision is not pinned; re-validate accuracy after OS updates.'"
+    },
+    {
+      "finding_id": "WS08-COM-F14",
+      "severity": "minor",
+      "location": "WS08-edge-runtimes.md §3.1.1 Hugging Face-downloading rows (faster-whisper, WhisperX, mlx-*, onnx-asr, NeMo, vLLM); §3.8 'Other network / account needs: None' cells",
+      "claim": "Python runtimes that auto-download from the HF Hub have no other network needs; no telemetry documented",
+      "issue_type": "privacy",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "huggingface_hub environment-variable docs (main): 'By default, some data is collected by HF libraries (transformers, datasets, gradio,..) to monitor usage ... the core implementation happens in huggingface_hub (see send_telemetry)'. HF_HUB_DISABLE_TELEMETRY=1 (or DO_NOT_TRACK) disables it, 'This also disables the transfer performance reports that hf_xet sends to the Xet storage service'. HF_HUB_OFFLINE=1 means 'no HTTP calls will be made to the Hugging Face Hub' and loads cached files only. The onnx-asr privacy page recommends exactly these variables.",
+      "evidence_url": "https://github.com/huggingface/huggingface_hub/blob/main/docs/source/en/package_reference/environment_variables.md",
+      "proposed_correction": "Add to §3.8: 'HF Hub-based downloaders send download/telemetry traffic, including hf_xet transfer reports. For offline builds set HF_HUB_OFFLINE=1 and HF_HUB_DISABLE_TELEMETRY=1, and ship models in local directories.'"
+    },
+    {
+      "finding_id": "WS08-COM-F15",
+      "severity": "minor",
+      "location": "WS08-edge-runtimes.md §2.1 row 14 (ANEForge: 'App Store acceptance risk is this report's inference, not a documented fact'); §3.2 ANEForge row ('Not shippable (inference)')",
+      "claim": "ANEForge App Store risk is only an inference",
+      "issue_type": "platform",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Apple App Review Guidelines 2.5.1: 'Apps may only use public APIs and must run on the currently shipping OS.' The ANEForge README says it 'Relies on private framework symbols that may change without notice', and 'the framework symbols this project calls are private, undocumented, and may change at any time'. whisper.cpp has upstreamed an optional ANEForge encoder backend (README 'ANEForge support', PR #3905).",
+      "evidence_url": "https://developer.apple.com/app-store/review/guidelines/",
+      "proposed_correction": "Replace the inference wording with: 'App Store distribution conflicts with App Review Guideline 2.5.1 (public APIs only). Direct-distributed macOS builds are not covered by App Review but face breakage risk from private-symbol changes.' Note that whisper.cpp now ships an optional ANEForge backend, so do not enable it in App Store builds."
+    },
+    {
+      "finding_id": "WS08-COM-F16",
+      "severity": "minor",
+      "location": "WS08-edge-runtimes.md §3.1.3 Android SpeechRecognizer row",
+      "claim": "Class doc says SpeechRecognizer is not intended for continuous recognition (poor fit for hour-long meetings)",
+      "issue_type": "privacy",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "The class doc gives the reason: 'The implementation of this API is likely to stream audio to remote servers to perform speech recognition. As such this API is not intended to be used for continuous recognition, which would consume a significant amount of battery and bandwidth.' 'Deprecated in API level 10000' is confirmed for createOnDeviceSpeechRecognizer and isOnDeviceRecognitionAvailable. No replacement is named on the page.",
+      "evidence_url": "https://developer.android.com/reference/android/speech/SpeechRecognizer",
+      "proposed_correction": "Add a privacy caveat: 'the default (non-on-device) SpeechRecognizer is documented as likely to stream audio to remote servers; only createOnDeviceSpeechRecognizer is local, and that factory is marked deprecated in an upcoming API level.'"
+    },
+    {
+      "finding_id": "WS08-COM-F17",
+      "severity": "minor",
+      "location": "WS08-edge-runtimes.md §3.1.1 whisper.cpp row ('VitisAI encoder on Ryzen AI 300/400 NPUs'; 'VitisAI encoder caches come from a separate HF download'); §2.1 row 28 (AMD Ryzen AI)",
+      "claim": "whisper.cpp VitisAI path is the documented ASR route on Ryzen AI NPUs (licence implicitly whisper.cpp MIT)",
+      "issue_type": "license",
+      "verdict": "unverifiable",
+      "evidence": "The whisper.cpp README says the VitisAI path also needs AMD XRT (the NPU driver) and the 'FlexML runtime (flexmlrt)', downloaded from github.com/lemonade-sdk/whisper.cpp-rocm/releases/tag/deps; that release page shows no licence or EULA. The encoder caches (.rai) come from the AMD HF collection 'ryzen-ai-whisper-npu-optimized-onnx-models' (7 models), whose licence metadata is inconsistent: amd/whisper-large-turbo-onnx-npu is tagged mit, while amd/whisper-base-onnx-npu declares no licence. I could not find redistribution terms for flexmlrt or the untagged caches.",
+      "evidence_url": "https://github.com/ggml-org/whisper.cpp/blob/master/README.md",
+      "proposed_correction": "Add: 'The VitisAI path depends on AMD XRT plus a FlexML runtime binary from a third-party release (licence not stated) and AMD .rai caches with incomplete licence metadata. Redistribution rights are not verified, so treat it as an opt-in, user-installed acceleration path.'"
+    },
+    {
+      "finding_id": "WS08-COM-F18",
+      "severity": "minor",
+      "location": "WS08-edge-runtimes.md §3.1.1 Qualcomm AI Hub Models row (licence 'Per card'); §3.8 Qualcomm row ('AI Hub account needed only for compiling/profiling (not verified)')",
+      "claim": "Qualcomm AI Hub assets: licence per card (apache-2.0 front-matter); account needed only for compile/profile",
+      "issue_type": "license",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Confirmed: the cards' front-matter says license: apache-2.0, none are gated, and the pre-exported v0.68.0 assets download from public S3 without auth (HTTP 200, about 2.0 GB for the turbo QNN context binary). The ai-hub-models README says a Qualcomm ID and API token are needed only for export/compile/profile on hosted devices, and the code is BSD-3. Caveats: (1) the card 'License' section cites only the 'original implementation' licence, linking to the HF transformers Apache-2.0 LICENSE even for Zipformer (an icefall model); OpenAI Whisper weights are MIT upstream. (2) Running the assets needs the Qualcomm AI Runtime SDK (QAIRT). The ORT QNN EP is now a separate Qualcomm-maintained MIT plugin (onnxruntime-qnn >=2.0.0), and its Windows distributions 'may collect usage data'. QAIRT's own licence and redistribution terms could not be verified: QPM needs a login, and discovery searches failed.",
+      "evidence_url": "https://huggingface.co/qualcomm/Whisper-Large-V3-Turbo",
+      "proposed_correction": "Drop '(not verified)' from the account statement. Add: 'Deploying the assets requires QAIRT runtime libraries (Qualcomm licence, terms not verified). The ORT QNN EP is now a separate plugin package (onnxruntime-qnn>=2.0.0, MIT); its Windows builds may send telemetry.'"
+    },
+    {
+      "finding_id": "WS08-COM-F19",
+      "severity": "minor",
+      "location": "WS08-edge-runtimes.md §2.1 row 7 (Argmax Pro SDK 2: 'Licence terms not reviewed'); §3.3 matrix cell Parakeet x WK = 'P' (Pro only); §3.8 Argmax OSS row ('Pro SDK = commercial licence')",
+      "claim": "Argmax Pro SDK is a commercial licence; terms not reviewed",
+      "issue_type": "pricing",
+      "verdict": "corrected",
+      "evidence": "Argmax pricing page (live): Basic Plan is free, 'Open-source (MIT License)', and 'forever-free and does not require an account or payment method'. Pro Plan is USD 1.33/device/month billed monthly or USD 1.00/device/month billed yearly, with minimums of 1,000 monthly licences (monthly) or 10,000 (yearly), and a USD 14 paid 14-day trial with 30 device licences. 'An active device is considered any unique device that has initialized the Pro SDK inside your app within a calendar month.' No rate, concurrency or volume limits apply. Connectivity FAQ: 'Basic Plan can be used without internet connection after the initial download of the model files. Pro Plan requires internet connection only once every 30 days in order to renew the device license. Enterprise Plan may request custom connectivity requirements (including fully offline).' The Argmax SDK 2 blog (2026-04-07) confirms Pro is commercial, with a 14-day trial on the Argmax Platform.",
+      "evidence_url": "https://www.argmaxinc.com/pricing",
+      "proposed_correction": "Replace 'Licence terms not reviewed' with the plan facts above. Add to the matrix legend for 'P': 'Parakeet on WhisperKit needs Pro: about USD 1.00-1.33 per active device per month, 1,000-licence monthly minimum, and an online licence renewal every 30 days (Enterprise can be fully offline).' Note that FluidAudio offers an MIT/Apache path for Parakeet on Apple with no such check."
+    },
+    {
+      "finding_id": "WS08-COM-F20",
+      "severity": "minor",
+      "location": "WS08-edge-runtimes.md §3.1.1 Vosk row ('Apache-2.0'; 'Small ~50 MB models'); §3.8 Vosk row",
+      "claim": "Vosk: Apache-2.0; small ~50 MB models; no other licence needs",
+      "issue_type": "license",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "The runtime licence is Apache-2.0 (vosk-api COPYING). But the official model list (alphacephei.com/vosk/models, 77 model rows parsed) shows mixed model licences: 63 Apache 2.0, 3 MIT, 4 AGPL (e.g. vosk-model-en-us-daanzu-20200905, vosk-model-fr-0.6-linto-2.2.0, vosk-model-ar-0.22-linto-1.1.0), 2 LGPL-3.0 (zamia), 1 GPLv3, and 4 CC-BY-NC-SA, which is non-commercial (vosk-model-small-fr-pguyot-0.3, vosk-model-tl-ph-generic-0.6, vosk-model-nl-spraakherkenning-0.6 and its -lgraph).",
+      "evidence_url": "https://alphacephei.com/vosk/models",
+      "proposed_correction": "Add: 'Vosk model licences vary per model. Most are Apache-2.0, but some are AGPL/GPL/LGPL (copyleft) and some CC-BY-NC-SA (non-commercial), so check each model before bundling.' Hand per-model licences to WS09."
+    }
+  ],
+  "confirmed": [
+    {
+      "claim": "Qualcomm AI Hub Whisper-Large-V3-Turbo / Whisper-Small-Quantized / Whisper-Small / Whisper-Tiny / Zipformer HF cards declare license: apache-2.0 in front-matter; not gated",
+      "evidence_url": "https://huggingface.co/api/models/qualcomm/Whisper-Large-V3-Turbo"
+    },
+    {
+      "claim": "Qualcomm pre-exported assets download from public S3 without an account (HTTP 200 on v0.68.0 QNN context binary); AI Hub Workbench account + API token needed only for export/compile/profile on hosted devices; ai-hub-models repo code BSD-3",
+      "evidence_url": "https://github.com/qualcomm/ai-hub-models/blob/main/README.md"
+    },
+    {
+      "claim": "Cactus licence Apache-2.0 including prebuilt runtime binaries; downloads engine and weights on first use",
+      "evidence_url": "https://github.com/cactus-compute/cactus/blob/main/README.md"
+    },
+    {
+      "claim": "Moonshine code MIT; models MIT by default; legacy non-English non-streaming models under Moonshine Community License (characterised by repo as non-commercial)",
+      "evidence_url": "https://github.com/moonshine-ai/moonshine/blob/main/LICENSE"
+    },
+    {
+      "claim": "ONNX Runtime licence MIT",
+      "evidence_url": "https://github.com/microsoft/onnxruntime/blob/main/LICENSE"
+    },
+    {
+      "claim": "vLLM licence Apache-2.0; default 25 MB file and 600 s decode-duration audio limits with the env var names stated",
+      "evidence_url": "https://github.com/vllm-project/vllm/blob/main/vllm/envs.py"
+    },
+    {
+      "claim": "FluidAudio code Apache-2.0; ModelHub.offlineMode = true makes fetchWithAuth/download/fetchFile throw networkDisabled (no network); default auto-download from HuggingFace",
+      "evidence_url": "https://github.com/FluidInference/FluidAudio/blob/main/README.md"
+    },
+    {
+      "claim": "WhisperX BSD-2-Clause; diarization requires HF token and accepting the user agreement for pyannote/speaker-diarization-community-1 (HF gated=auto, cc-by-4.0)",
+      "evidence_url": "https://github.com/m-bain/whisperX/blob/main/README.md"
+    },
+    {
+      "claim": "Kyutai DSM: Python code MIT, Rust backend Apache, web client MIT; STT weights CC-BY-4.0 (stt-1b-en_fr, stt-2.6b-en, -candle, -mlx all cc-by-4.0, not gated)",
+      "evidence_url": "https://github.com/kyutai-labs/delayed-streams-modeling/blob/main/README.md"
+    },
+    {
+      "claim": "Argmax OSS: github.com/argmaxinc/WhisperKit 301-redirects to argmaxinc/argmax-oss-swift; README 'Argmax OSS is released under the MIT License'; WhisperKit automatically downloads the recommended model; Pro SDK is a separate commercial product",
+      "evidence_url": "https://github.com/argmaxinc/argmax-oss-swift/blob/main/README.md"
+    },
+    {
+      "claim": "faster-whisper MIT; WhisperModel('large-v3') auto-downloads the CTranslate2 model from the Hugging Face Hub",
+      "evidence_url": "https://github.com/SYSTRAN/faster-whisper/blob/master/README.md"
+    },
+    {
+      "claim": "CTranslate2 MIT; FP16/BF16/INT16/INT8/AWQ INT4; Apple Metal experimental via device='mps', explicit opt-in (auto selects CPU); ROCm wheels",
+      "evidence_url": "https://github.com/OpenNMT/CTranslate2/blob/master/README.md"
+    },
+    {
+      "claim": "Transformers.js Apache-2.0 (npm 4.3.2 latest, published 2026-10-27); hosted models + WASM binaries from jsDelivr CDN by default; q8 default WASM, fp32 default WebGPU; 'WebGPU API is still experimental in many browsers'; self-host via env.localModelPath / env.allowRemoteModels=false / env.backends.onnx.wasm.wasmPaths",
+      "evidence_url": "https://github.com/huggingface/transformers.js/blob/main/README.md"
+    },
+    {
+      "claim": "ExecuTorch licence is a BSD-style licence ('BSD License For ExecuTorch software', Meta + contributors)",
+      "evidence_url": "https://github.com/pytorch/executorch/blob/main/LICENSE"
+    },
+    {
+      "claim": "whisper.cpp MIT; llama.cpp MIT; sherpa-onnx Apache-2.0; onnx-asr MIT; mlx-examples MIT; MLX MIT; mlx-audio MIT (LICENSE file, not just badge); parakeet-mlx Apache-2.0 (GitHub API, default branch master); NeMo Speech Apache-2.0; insanely-fast-whisper Apache-2.0; Qualcomm GenieX BSD-3-Clause; Vosk Apache-2.0 (COPYING); ANEForge MIT",
+      "evidence_url": "https://raw.githubusercontent.com/ggml-org/whisper.cpp/master/LICENSE"
+    },
+    {
+      "claim": "lightning-whisper-mlx: GitHub licence null, no licence text in README, PyPI 0.0.10 licence None; last push 2024-05-08",
+      "evidence_url": "https://api.github.com/repos/mustafaaljadery/lightning-whisper-mlx"
+    },
+    {
+      "claim": "ANEForge: research project; 'Relies on private framework symbols that may change without notice'; MIT",
+      "evidence_url": "https://github.com/sbryngelson/ANEForge/blob/main/README.md"
+    },
+    {
+      "claim": "Android NNAPI 'is deprecated' ... 'was deprecated in Android 15'; recommends migrating e.g. to TF Lite GPU runtime",
+      "evidence_url": "https://developer.android.com/ndk/guides/neuralnetworks"
+    },
+    {
+      "claim": "Android SpeechRecognizer: createOnDeviceSpeechRecognizer and isOnDeviceRecognitionAvailable show 'Deprecated in API level 10000'; class doc: 'not intended to be used for continuous recognition'",
+      "evidence_url": "https://developer.android.com/reference/android/speech/SpeechRecognizer"
+    },
+    {
+      "claim": "VoxNexus-ASR-v1 paper exists: arXiv:2612.14803v1 published 2026-12-09 (Chen et al.)",
+      "evidence_url": "https://arxiv.org/abs/2612.14803"
+    },
+    {
+      "claim": "ML Kit GenAI Speech Recognition is Beta; Basic mode = Android API 31+; Advanced mode = Pixel 10/11 + SM8750/SM8845/SM8850/SM8950/SM8975, MT6991/6993/6995, Exynos 2600 (Galaxy S26/Z Flip8/Z Fold8); not supported on unlocked bootloaders; word timing only for streaming sources; on-device model download required",
+      "evidence_url": "https://developers.google.com/ml-kit/genai/speech-recognition/android"
+    },
+    {
+      "claim": "Apple SpeechAnalyzer/SpeechTranscriber available iOS, iPadOS, Mac Catalyst, macOS, tvOS, visionOS 26.0; AssetInventory: assets are ML models downloaded from Apple's servers, system-managed, shared with other apps, limited locale reservations per app",
+      "evidence_url": "https://developer.apple.com/documentation/speech/assetinventory"
+    },
+    {
+      "claim": "SpeechTranscriber: use isAvailable/supportedLocales to check device support, else use DictationTranscriber; DictationTranscriber compatible with older devices, contextualStrings, custom vocabulary (SFSpeechLanguageModel), farField ContentHint",
+      "evidence_url": "https://developer.apple.com/documentation/speech/speechtranscriber"
+    },
+    {
+      "claim": "ORT EP status: DirectML 'in sustained engineering ... new feature development has moved to WinML'; ROCm EP deprecated; CoreML, Vitis-AI, Rockchip NPU, CANN (and ACL, Arm NN, TVM, Azure) tagged preview",
+      "evidence_url": "https://onnxruntime.ai/docs/execution-providers/"
+    },
+    {
+      "claim": "whisper.cpp: models fetched via models/download-ggml-model.sh (HF); VitisAI .rai caches via separate download-vitisai-model script from AMD HF collection; OpenVINO 2026.3.0 recommended; Core ML first run slow (ANE compile); Silero VAD silero-v6.2.0 model; no telemetry statement in README",
+      "evidence_url": "https://github.com/ggml-org/whisper.cpp/blob/master/README.md"
+    },
+    {
+      "claim": "WhisperKit bundled-model path exists in source: WhisperKitConfig(modelFolder:, download: Bool = true default) - can be set download=false with a local modelFolder",
+      "evidence_url": "https://github.com/argmaxinc/argmax-oss-swift/blob/main/Sources/WhisperKit/Core/Configurations.swift"
+    },
+    {
+      "claim": "OpenVINO GenAI LICENSE Apache-2.0",
+      "evidence_url": "https://github.com/openvinotoolkit/openvino.genai/blob/master/LICENSE"
+    },
+    {
+      "claim": "Apple App Review Guideline 2.5.1: 'Apps may only use public APIs and must run on the currently shipping OS'",
+      "evidence_url": "https://developer.apple.com/app-store/review/guidelines/"
+    },
+    {
+      "claim": "github.com/NexaAI/nexa-sdk 301-redirects to github.com/qualcomm/GenieX; GenieX LICENSE BSD 3-Clause",
+      "evidence_url": "https://github.com/qualcomm/GenieX"
+    },
+    {
+      "claim": "FluidAudio: Windows alternative 'in development' (fluid-server)",
+      "evidence_url": "https://github.com/FluidInference/FluidAudio/blob/main/README.md"
+    },
+    {
+      "claim": "No telemetry statement in ExecuTorch, llama.cpp, mlx-audio or sherpa-onnx READMEs (sherpa-onnx 'No telemetry' hit belongs to a third-party app listing)",
+      "evidence_url": "https://github.com/pytorch/executorch/blob/main/README.md"
+    },
+    {
+      "claim": "ONNX Runtime latest release 1.32.0 (PyPI upload 2026-11-13); README licence MIT",
+      "evidence_url": "https://pypi.org/pypi/onnxruntime/json"
+    },
+    {
+      "claim": "FluidAudio pyannote Core ML conversion licensed 'scoped-cc-by-4.0' with NOTICE; parakeet-mlx default model mlx-community/parakeet-tdt-0.6b-v3 is CC-BY-4.0 (attribution); mistralai/Voxtral-Mini-4B-Realtime-2602 Apache-2.0",
+      "evidence_url": "https://huggingface.co/api/models/FluidInference/speaker-diarization-coreml"
+    }
+  ],
+  "unverifiable": [
+    {
+      "claim": "Qualcomm AI Runtime SDK (QAIRT) licence / redistribution terms for QNN runtime libraries",
+      "tried": "QPM page (login/JS), DuckDuckGo HTML (HTTP 202 challenge), Bing HTML (irrelevant locale results)"
+    },
+    {
+      "claim": "Redistribution terms of AMD FlexML runtime (flexmlrt) and untagged AMD .rai encoder caches",
+      "tried": "lemonade-sdk/whisper.cpp-rocm release page 'deps' (no licence text), HF API for amd/whisper-base-onnx-npu (no licence) and amd/whisper-large-turbo-onnx-npu (mit)"
+    },
+    {
+      "claim": "NVIDIA Riva / Speech NIM licensing and licence-check/internet behaviour (WS08 gap G, row 20)",
+      "tried": "docs.nvidia.com/nim/riva/asr/latest getting-started, prerequisites and EULA URLs all served the generic 'Speech NIM Microservices Overview' content; no licence or NGC-key text extracted. Gap remains open."
+    }
+  ],
+  "summary": {
+    "claims_checked": 60,
+    "confirmed_outright": 41,
+    "confirmed_with_caveat_findings": 7,
+    "corrected_refuted_or_unverifiable_findings": 13,
+    "findings_total": 20,
+    "by_severity": {
+      "critical": 1,
+      "important": 4,
+      "minor": 15
+    },
+    "top_issue": "Telemetry is not absent: ONNX Runtime (official builds since v1.29.0, all native platforms, on by default), vLLM (usage stats on by default), Cactus (usage counts on by default), OpenVINO tooling, ML Kit SDK diagnostics and HF Hub libraries all document telemetry, contradicting WS08 §3.8."
+  }
+}

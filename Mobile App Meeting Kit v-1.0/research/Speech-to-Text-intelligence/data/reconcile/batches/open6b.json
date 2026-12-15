@@ -1,0 +1,41 @@
+{
+ "batch": "open6b",
+ "kind": "open",
+ "items": [
+  {
+   "orphan_id": "ishiki-labs/ishiki-asr-1.0",
+   "klass": "open-weight",
+   "vendor": "Ishiki Labs",
+   "suggested_name": "Ishiki ASR 1.0",
+   "note": "HF ishiki-labs/ishiki-asr-1.0 (13.31B params, CC-BY-4.0)."
+  },
+  {
+   "orphan_id": "google/gemma-3n",
+   "klass": "open-weight",
+   "vendor": "Google DeepMind",
+   "suggested_name": "Gemma 3n (variant not stated)",
+   "note": "HiKE paper says 'Gemma-3n 8B' (probably E4B, ~8B raw params) but not base vs -it; not catalog gemma-4-e4b-it."
+  },
+  {
+   "orphan_id": "alphacephei/vosk-model-en-us",
+   "klass": "open-weight",
+   "vendor": "Alpha Cephei",
+   "suggested_name": "Vosk en-us 0.22 (large)",
+   "note": "Picovoice engine pins VOSK_STREAMING_LARGE to vosk-model-en-us-0.22; distributed from alphacephei.com, not HF."
+  },
+  {
+   "orphan_id": "alphacephei/vosk-model-small",
+   "klass": "open-weight",
+   "vendor": "Alpha Cephei",
+   "suggested_name": "Vosk small models (family)",
+   "note": "Vendor footprint claim about small models in general; language and version not stated; not aliased to vosk-model-small-en-us-0.15."
+  },
+  {
+   "orphan_id": "picovoice/cheetah",
+   "klass": "open-weight",
+   "vendor": "Picovoice",
+   "suggested_name": "Picovoice Cheetah (streaming, on-device)",
+   "note": "Proprietary on-device SDK with an AccessKey-licensed model file, NOT open weights; klass reflects downloadable on-device deployment. Streaming sibling of catalog picovoice/leopard, a separate product."
+  }
+ ]
+}

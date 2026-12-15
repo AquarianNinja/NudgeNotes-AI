@@ -1,0 +1,14 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+assemblyai-batch-librispeech-other-wer,coherelabs/cohere-transcribe-03-2026,True,2.4,2.4,10.0,10.0,1,B-WS03-3832,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3832
+assemblyai-batch-librispeech-other-wer,assemblyai/assemblyai-stt-3-7,True,2.7,2.4,8.8889,9.1667,1,B-WS03-3843,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3843
+assemblyai-batch-librispeech-other-wer,assemblyai/universal-3-5-pro,True,2.7,2.4,8.8889,8.3333,1,B-WS03-3821,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3821
+assemblyai-batch-librispeech-other-wer,elevenlabs/scribe_v2,True,2.8,2.4,8.5714,7.5,1,B-WS03-3898,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3898
+assemblyai-batch-librispeech-other-wer,amazon/transcribe,True,3.3,2.4,7.2727,6.6667,1,B-WS03-3920,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3920
+assemblyai-batch-librispeech-other-wer,mistralai/voxtral-mini-2602,True,3.3,2.4,7.2727,5.8333,1,B-WS03-3854,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3854
+assemblyai-batch-librispeech-other-wer,nvidia/parakeet-tdt-0.6b-v3,True,3.6,2.4,6.6667,5.0,1,B-WS03-3931,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3931
+assemblyai-batch-librispeech-other-wer,openai/gpt-4o-transcribe,True,3.9,2.4,6.1538,4.1667,1,B-WS03-3865,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3865
+assemblyai-batch-librispeech-other-wer,gladia/solaria-1,True,4.0,2.4,6.0,3.3333,1,B-WS03-3964,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3964
+assemblyai-batch-librispeech-other-wer,google/gemini-3.5-transcribe,True,4.7,2.4,5.1064,2.5,1,B-WS03-3909,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3909
+assemblyai-batch-librispeech-other-wer,speechmatics/enhanced,True,4.8,2.4,5.0,1.6667,1,B-WS03-3876,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3876
+assemblyai-batch-librispeech-other-wer,microsoft/azure-transcribe,True,5.2,2.4,4.6154,0.8333,1,B-WS03-3953,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3953
+assemblyai-batch-librispeech-other-wer,soniox/stt-async-v5,True,6.4,2.4,3.75,0.0,1,B-WS03-3887,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3887

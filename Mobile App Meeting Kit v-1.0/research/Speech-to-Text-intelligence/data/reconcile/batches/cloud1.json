@@ -1,0 +1,27 @@
+{
+ "batch": "cloud1",
+ "kind": "cloud",
+ "items": [
+  {
+   "orphan_id": "spacexai/grok-stt",
+   "klass": "cloud-api",
+   "vendor": "xAI",
+   "suggested_name": "xAI Grok STT (model version not stated)",
+   "note": "AssemblyAI (Aug-Nov 2026) and Coval label 'grok-stt' (host slug spacexai). xAI documents one STT model, grok-voice-transcribe-2.0 (REST /v1/stt and WSS); whether grok-stt ran that model is not verified, so not merged. No xAI record in catalog."
+  },
+  {
+   "orphan_id": "xai/grok-stt",
+   "klass": "cloud-api",
+   "vendor": "xAI",
+   "suggested_name": "xAI Grok STT (model version not stated)",
+   "note": "Same label as spacexai/grok-stt (AssemblyAI vendor-run, 2026-10/11); consolidate the two ids. Relation to grok-voice-transcribe-2.0 unverified."
+  },
+  {
+   "orphan_id": "spacexai/grok-voice-transcribe-2.0",
+   "klass": "cloud-api",
+   "vendor": "xAI",
+   "suggested_name": "xAI Grok Voice Transcribe 2.0",
+   "note": "Suggested id xai/grok-voice-transcribe-2.0. WS01A identity audit verified it on docs.grok.com/developers HTML pages: one id for REST batch ($0.10/h) and WSS streaming ($0.20/h). The .md doc pages are blocked by the corporate filter here (not retried)."
+  }
+ ]
+}

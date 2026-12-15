@@ -1,0 +1,515 @@
+[
+  {
+    "model_id": "aircaps/aircaps-live-1",
+    "name": "AirCaps AI Live-1",
+    "developer": "AirCaps AI",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "aircaps-live-1 (API model id; no dated snapshot or revision documented)",
+    "release_date": null,
+    "architecture": "Not disclosed",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "No deprecation notice. Publicly priced with self-serve free hours; no preview, beta or early-access label on the Live-1 pages (the separate A5S Streaming v1 is the early-access model). GA is inferred from that absence, not stated.",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "9: English, Spanish, French, German, Portuguese, Hindi, Japanese, Korean, Chinese (language codes en (default), es, fr, de, pt, hi, ja, ko, zh, or 'auto')",
+    "language_detection": "yes",
+    "code_switching": "documented",
+    "punctuation_casing": "yes",
+    "keyword_prompting": "keyterms (up to 60 entries, each at most 100 characters); custom_vocabulary is refused (invalid_start)",
+    "timestamps": "unknown",
+    "streaming": "native",
+    "batch": false,
+    "long_form": "Streaming only. Session up to 1 hour (session_limit_ms 3600000); audio must be sent at real-time pace (faster-than-real-time audio is refused); 45 s idle timeout. Finals on client 'finalize' or model end-of-turn detection (presets with max_turn_silence_ms).",
+    "native_diarization": "no",
+    "diarization_notes": "'Speaker labels and names: Unavailable'. A start message with diarization or speaker_identification is refused with invalid_start. Background voices are suppressed by default (background_suppression=true); the vendor says to set it false for meetings, room microphones or shared lines. AirCaps points to its separate A5S Streaming v1 model for speaker-labelled captions.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "AirCaps AI",
+        "model_identifier": "aircaps-live-1",
+        "endpoint": "GET https://api.aircaps.com/v1/realtime/endpoint?model=aircaps-live-1 returns the low-latency websocket_url (example wss://rt1.aircaps.ai/v1/realtime); wss://api.aircaps.com/v1/realtime also accepts Live-1 sessions",
+        "api_types": [
+          "WebSocket",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": 0.2,
+        "price_notes": "$0.20 per audio hour, counted per millisecond of audio streamed in each session; paid from prepaid credits after the free hours. Volume pricing via sales.",
+        "free_tier": "5 hours of free usage per account, shared by all AirCaps models",
+        "max_file_size": null,
+        "max_duration": "1 hour per streaming session",
+        "formats": "Raw PCM s16le, 16 kHz, mono, binary 20 ms frames (320 samples, 640 bytes); WAV headers, MP3 and other containers not accepted",
+        "rate_limits": "1 concurrent Live-1 session per account by default; real-time pace enforced; 45 s idle timeout; higher limits via sales",
+        "regions_residency": "Processed 'In the United States'",
+        "data_retention": "Streaming audio and transcripts are stored and deleted on the account's async retention after the session ends (30 days by default; paid accounts can set 1 hour to 30 days). Not stored at all when the account has opted out of model training (zero data retention for live streaming).",
+        "training_use": "Yes by default on Free and Paid plans (including deidentified data); paid accounts can opt out in the console (Settings > Data controls); free accounts cannot opt out themselves; no per-request opt-out; Enterprise by agreement",
+        "byok": "n/a",
+        "auth": "API key (server side); short-lived tokens for client-side streaming",
+        "sdks": "pipecat-aircaps (Pipecat, PyPI, BSD-2-Clause), livekit-plugins-aircaps (LiveKit Agents), Vapi custom transcriber",
+        "source_ids": [
+          "S-WS12ORPHB-001",
+          "S-WS12ORPHB-002",
+          "S-WS12ORPHB-003",
+          "S-WS12ORPHB-004",
+          "S-WS12ORPHB-005",
+          "S-WS12ORPHB-006",
+          "S-WS12ORPHB-008"
+        ],
+        "verified_on": "2026-12-14"
+      }
+    ],
+    "strengths": [
+      "Third-party (Coval, S-WS03-026 / S-WS12ORPHB-009): pooled streaming WER 1.548% over 3,106 items; mean time to final segment 25 ms over 30 days (2nd of 33), about 15 ms from 2026-12-05",
+      "Documented mid-sentence code-switching across 9 languages with per-token language labels",
+      "Model-side end-of-turn detection with presets, plus client finalize",
+      "Low list price: $0.20 per streamed audio hour, 5 free hours"
+    ],
+    "weaknesses": [
+      "No diarization or speaker labels on this model",
+      "Background voices are suppressed by default; must be switched off for meetings and room audio",
+      "Customer audio is used for training by default; free accounts cannot opt out; streams are stored unless the account opts out",
+      "One concurrent session and a 1-hour session cap by default; raw 16 kHz PCM only",
+      "No word or segment timestamps documented in the Live-1 transcript messages",
+      "Coval history is short: daily trend starts 2026-11-17; the vendor research note (S-WS12ORPHB-007) is vendor-run (Tier C)"
+    ],
+    "source_ids": [
+      "S-WS12ORPHB-001",
+      "S-WS12ORPHB-002",
+      "S-WS12ORPHB-003",
+      "S-WS12ORPHB-004",
+      "S-WS12ORPHB-005",
+      "S-WS12ORPHB-006",
+      "S-WS12ORPHB-007",
+      "S-WS12ORPHB-008",
+      "S-WS12ORPHB-009",
+      "S-WS03-026",
+      "S-WS11CLOUD6-031"
+    ],
+    "confidence": "medium",
+    "notes": "Release date not found. Earliest public traces: Coval daily latency trend from 2026-11-17 (S-WS12ORPHB-009) and pipecat-aircaps 0.1.0 on PyPI 2026-11-19 (S-WS12ORPHB-008; package now described as 'AirCaps Live 1 speech-to-text'); vendor research note updated 2026-12-07. Coval's runner adapter calls api.aircaps.com/v1/realtime/endpoint with model aircaps-live-1 (S-WS11CLOUD6-031), matching the documented id, so the 14 Coval rows (S-WS03-026) measure this model. timestamps is 'unknown' because the realtime reference documents no timing fields for Live-1 messages (S-WS12ORPHB-006); absence is not an explicit 'not supported' statement. Meeting use: no diarization and default background-voice suppression make it a poor fit for multi-speaker meeting capture without changes.",
+    "verification_status": "official-verified",
+    "alias_of": null,
+    "merge_hint": "New record for orphan aircaps/aircaps-live-1 (14 Coval rows, S-WS03-026). Distinct from AirCaps A5S Streaming v1 and A5S Async v1 (different model ids)."
+  },
+  {
+    "model_id": "polyai/dialog-owl-1.0",
+    "name": "PolyAI Dialog Owl 1.0",
+    "developer": "PolyAI",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "'dialog-owl-1.0' is the model string Coval's runner sends (S-WS11CLOUD6-031); not confirmed on a PolyAI page (blocked)",
+    "release_date": null,
+    "architecture": "Not disclosed",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "unknown",
+    "lifecycle": "unknown",
+    "deprecation_notes": "Coval's page shows measurements only from 2026-11-22 to 2026-11-26 and 'LAST RUN NOV 26, 2026' (S-WS12ORPHB-010), so availability after 2026-11-26 is unknown. The Owl host timed out from this network on 2026-12-14 (curl exit 28), which says nothing either way.",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "Unknown",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "unknown",
+    "streaming": "native",
+    "batch": null,
+    "long_form": null,
+    "native_diarization": "unknown",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "PolyAI",
+        "model_identifier": "dialog-owl-1.0 (as sent by Coval's runner; unverified on a PolyAI page)",
+        "endpoint": "wss://owl.polyai-tools.com/v1/realtime?intent=transcription (from Coval's polyai.py adapter; OpenAI-Realtime-shaped transcription socket)",
+        "api_types": [
+          "WebSocket"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Unknown - poly.ai and docs.poly.ai return the corporate web filter's 'Access Denied' (HTTP 503) in this environment; not re-verified (blocked), not circumvented",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": "Coval lists Region US; PolyAI's own statement unknown - poly.ai and docs.poly.ai return the corporate web filter's 'Access Denied' (HTTP 503) in this environment; not re-verified (blocked), not circumvented",
+        "data_retention": "Unknown - poly.ai and docs.poly.ai return the corporate web filter's 'Access Denied' (HTTP 503) in this environment; not re-verified (blocked), not circumvented",
+        "training_use": "Unknown - poly.ai and docs.poly.ai return the corporate web filter's 'Access Denied' (HTTP 503) in this environment; not re-verified (blocked), not circumvented",
+        "byok": "unknown",
+        "auth": "API key (Coval config field polyai_owl_api_key)",
+        "sdks": null,
+        "source_ids": [
+          "S-WS11CLOUD6-031",
+          "S-WS12ORPHB-010",
+          "S-WS03-026"
+        ],
+        "verified_on": "2026-12-14"
+      }
+    ],
+    "strengths": [
+      "Third-party only (Coval, S-WS03-026): pooled streaming WER 1.883% over 3,106 items; time to final segment p50 52.3 ms over sweep items"
+    ],
+    "weaknesses": [
+      "Existence, id and availability not confirmed on any PolyAI page (poly.ai and docs.poly.ai blocked here); every product attribute unknown",
+      "Coval data covers only 2026-11-22 to 2026-11-26 (last run 2026-11-26); possibly withdrawn or access-limited since",
+      "Latency figures come from sweep items, not Coval's fixed latency probe (probe data absent for this model)"
+    ],
+    "source_ids": [
+      "S-WS12ORPHB-010",
+      "S-WS12ORPHB-024",
+      "S-WS11CLOUD6-031",
+      "S-WS03-026"
+    ],
+    "confidence": "low",
+    "notes": "Only evidence is Coval: the model page (S-WS12ORPHB-010) and Coval's Apache-2.0 runner adapter polyai.py (S-WS11CLOUD6-031), which names the endpoint and model string. No Owl model on Hugging Face (PolyAI's org lists Dialog-DCN-1, BigVGAN-L and pheme only) or in PolyAI-LDN's public GitHub repos (S-WS12ORPHB-024). PolyAI's site and docs are blocked by the corporate web filter: not re-verified (blocked), not circumvented. Re-check docs.poly.ai from an unfiltered network before using this model in any ranking.",
+    "verification_status": "leaderboard-only",
+    "alias_of": null,
+    "merge_hint": "New record for orphan polyai/dialog-owl-1.0 (14 Coval rows, S-WS03-026). Mark leaderboard-only; exclude from recommendations until a PolyAI page confirms it."
+  },
+  {
+    "model_id": "amazon/nova-2-pro",
+    "name": "Amazon Nova 2 Pro (Preview)",
+    "developer": "Amazon (AWS)",
+    "category": "audio-llm",
+    "openness": "proprietary",
+    "version": "Preview. Bedrock id 'us.amazon.nova-2-pro-preview-20251202-v1:0' as run by Artificial Analysis (S-WS01C-132); this id is not confirmed on an AWS page",
+    "release_date": "2025-12-02",
+    "architecture": "Not disclosed (multimodal foundation model; AWS lists input modalities text, image, video and audio)",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "unknown",
+    "lifecycle": "preview",
+    "deprecation_notes": "AWS labels it 'Amazon Nova 2 Pro (Preview)' on the Bedrock pricing page (S-WS12ORPHB-012). No Nova 2 Pro model card in the Bedrock Amazon model-card list (S-WS12ORPHB-014), and the Nova 2 user guide overview describes only Nova 2 Lite, Nova 2 Sonic and Nova Multimodal Embeddings (S-WS12ORPHB-015), both re-read 2026-12-14.",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "Unknown (not stated for speech input)",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "unknown",
+    "streaming": "unknown",
+    "batch": true,
+    "long_form": "Artificial Analysis ran it through the non-streaming Bedrock API with audio chunked into 9-minute segments (S-WS01C-132). AWS audio-length limits for this model not found.",
+    "native_diarization": "unknown",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Amazon Bedrock",
+        "model_identifier": "us.amazon.nova-2-pro-preview-20251202-v1:0 (as listed by Artificial Analysis; not confirmed on an AWS page)",
+        "endpoint": "Amazon Bedrock Runtime (per Artificial Analysis); no AWS page for this model's endpoint found",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Token-priced; no per-hour price because AWS states no audio-to-token rate for Nova 2 Pro. USD per 1M tokens, input (all modalities incl. audio) / text output: Global cross-region Standard 1.25 / 10.00, Priority 2.1875 / 17.50, Flex 0.625 / 5.00, Batch 0.625 / 5.00; Geo/in-region Standard 1.375 / 11.00, Priority 2.40625 / 19.25, Flex and Batch 0.6875 / 5.50 (AWS price list publication 2026-12-11). Artificial Analysis's $0.186/h (3.1 USD per 1000 min) is AA's own normalisation, not an AWS price.",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": "Global cross-region inference and Geo/in-region pricing are both listed; specific regions for Nova 2 Pro not stated on the pages read",
+        "data_retention": null,
+        "training_use": null,
+        "byok": "n/a",
+        "auth": "AWS IAM",
+        "sdks": null,
+        "source_ids": [
+          "S-WS12ORPHB-012",
+          "S-WS12ORPHB-013",
+          "S-WS01C-132"
+        ],
+        "verified_on": "2026-12-14"
+      }
+    ],
+    "strengths": [
+      "Artificial Analysis (S-WS01C-132): AA-WER Index 4.86%, AA-AgentTalk 4.011%, VoxPopuli-Cleaned-AA 5.255%, Earnings22-Cleaned-AA 6.171%; speed factor 23.88x real time (batch API wall clock)"
+    ],
+    "weaknesses": [
+      "Preview model; the API id and release date come only from Artificial Analysis",
+      "No AWS model card or user-guide page for Nova 2 Pro found; speech capabilities (languages, timestamps, diarization) undocumented",
+      "Token pricing with no stated audio token rate, so the cost per audio hour cannot be computed from AWS pages"
+    ],
+    "source_ids": [
+      "S-WS12ORPHB-012",
+      "S-WS12ORPHB-013",
+      "S-WS12ORPHB-014",
+      "S-WS12ORPHB-015",
+      "S-WS01C-132"
+    ],
+    "confidence": "low",
+    "notes": "AWS confirms a product 'Amazon Nova 2 Pro (Preview)' that accepts audio input and publishes its token prices (S-WS12ORPHB-012, S-WS12ORPHB-013), but no AWS page shows its model id, so verification_status is leaderboard-only under the brief's rule. release_date 2025-12-02 is Artificial Analysis's listing and matches the date in AA's model id; not confirmed by AWS. The 7 AA rows (S-WS01C-132, filed as S-WS03-008) are AA data for internal use only (WS10 COM-05).",
+    "verification_status": "leaderboard-only",
+    "alias_of": null,
+    "merge_hint": "New record for orphan amazon/nova-2-pro (7 Artificial Analysis rows). Keep separate from Amazon Nova 2 Lite and Nova 2 Sonic records."
+  },
+  {
+    "model_id": "musci-research/musci-asr-qwen-1019-hf",
+    "name": "Musci-ASR-qwen-1019 (Transformers-native -hf conversion)",
+    "developer": "Musci-research (Hugging Face community organisation)",
+    "category": "audio-llm",
+    "openness": "open-weight",
+    "version": "HF Musci-research/Musci-ASR-qwen-1019-hf @ 90caacb67144 (last modified 2026-10-30); converted from Musci-research/Musci-ASR-qwen-1019 @ 0fdbc84b7dcccba011158700bf0860125e5de40a with the official Transformers convert_qwen3_asr_to_hf.py at commit 2e12b325d5c4 (Transformers 5.21.0.dev0); no additional training in the conversion",
+    "release_date": "2026-10-27",
+    "architecture": "Qwen3-ASR architecture (Transformers Qwen3ASRForConditionalGeneration); GRPO fine-tune of Qwen3-ASR-1.7B-HF, 'not an official Qwen release'",
+    "parameters": "2.04B stored (2,038,052,480 BF16 parameters in safetensors; tied input embedding and output head stored once)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/Musci-research/Musci-ASR-qwen-1019-hf",
+    "license_weights": "Apache-2.0",
+    "license_code": "Apache-2.0 (no code in the repo; loads with Hugging Face Transformers)",
+    "commercial_use": "yes",
+    "lifecycle": "unknown",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-server",
+      "local-desktop"
+    ],
+    "languages": "Not stated on the card. Fine-tuned on 'an internal mixture built from the public Open ASR Leaderboard training datasets and non-native English speaker training datasets'; evaluated on English sets only. (Base Qwen3-ASR-1.7B: 30 languages + 22 Chinese dialects, not re-tested after the fine-tune.)",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "unknown",
+    "streaming": "unknown",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "no",
+    "diarization_notes": "ASR only; no diarization described on the card",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "Hugging Face Transformers (version that includes the native Qwen3-ASR implementation; qwen-asr package and trust_remote_code not required)"
+      ],
+      "disk_size_mb": 4088,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "BF16 safetensors only (model.safetensors 4,076,193,080 bytes; repo total 4,087,635,303 bytes)",
+      "devices": "gpu-workstation",
+      "offline_inference_verified": "unknown",
+      "internet_dependencies": "from_pretrained by Hub repo id downloads the weights unless a local path is given; huggingface_hub sends usage telemetry by default (HF_HUB_DISABLE_TELEMETRY=1) and revalidates cached files unless HF_HUB_OFFLINE=1 or a local path is used."
+    },
+    "strengths": [
+      "Card (vendor-run, Tier C): Open ASR Leaderboard harness on 9 public English sets, average WER 4.36 and RTFx 658.3 (1x H200, BF16, batch 256)",
+      "Apache-2.0 weights, ungated, native Transformers loading"
+    ],
+    "weaknesses": [
+      "Community fine-tune, not an official Qwen release; one-organisation provenance",
+      "Fine-tuned on Open ASR Leaderboard training datasets plus internal data: leaderboard-tuning and contamination risk on OAL-style test sets",
+      "Languages, streaming and timestamps not documented after the fine-tune"
+    ],
+    "source_ids": [
+      "S-WS02-076",
+      "S-WS12ORPHB-016",
+      "S-WS11OPEN6B-020",
+      "S-WS02-032"
+    ],
+    "confidence": "medium",
+    "notes": "The -hf repo (created 2026-10-27) and its source Musci-research/Musci-ASR-qwen-1019 (created 2026-10-15) hold the same model; the -hf id is used because the 4 benchmark rows (S-WS02-032) are keyed to it. release_date is the -hf repo creation date. The card's 9-set mix (AMI-Cleaned, Earnings22-Cleaned-AA-chunked, GigaSpeech-Cleaned, LibriSpeech clean/other, SPGISpeech, URGENT2024, Voice Arena Monsoon en-IN, VoxPopuli-AA-Cleaned) differs from the OAL 9-set average in row B-WS02-171 (5.70), so the two averages are not comparable; the AMI-Cleaned 6.53 matches in both.",
+    "verification_status": "official-verified",
+    "alias_of": null,
+    "merge_hint": "New record for orphan musci-research/musci-asr-qwen-1019-hf (4 rows, S-WS02-032). A future row keyed musci-research/musci-asr-qwen-1019 (source checkpoint) should be aliased here."
+  },
+  {
+    "model_id": "intron/sahara-v2",
+    "name": "Intron Sahara v2",
+    "developer": "Intron Health",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "Sahara-v2 (vendor label); predecessors Sahara v1 and v1.5; the homepage now promotes Sahara v2.5",
+    "release_date": null,
+    "architecture": "Not disclosed",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "unknown",
+    "lifecycle": "unknown",
+    "deprecation_notes": "No deprecation notice found, but Intron's homepage now promotes Sahara v2.5 (S-WS12ORPHB-018), so v2 appears superseded. The Intron Voice API documents no model or version parameter (S-WS12ORPHB-019), so whether v2 is still served, and whether it can be pinned, is unknown.",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "Vendor Sahara-v2 benchmark table: African-accented English, Swahili-English code-switching and 20 African languages (Swahili, Hausa, Zulu, Yoruba, Kinyarwanda, Igbo, Luganda, Xhosa, Shona, Tswana, African French, Akan, Twi, Sesotho, Fulani, Arabic, Ga, Amharic, Afrikaans, Sepedi)",
+    "language_detection": "unknown",
+    "code_switching": "claimed",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "unknown",
+    "streaming": "unknown",
+    "batch": null,
+    "long_form": null,
+    "native_diarization": "unknown",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Intron Health (Intron Voice API)",
+        "model_identifier": "none documented (no model or Sahara version parameter on the STT pages read)",
+        "endpoint": "Intron Voice API: STT file upload, sync file upload and streaming WebSocket (docs.voice.intron.io)",
+        "api_types": [
+          "REST",
+          "WebSocket"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Credit-based account (credits balance endpoint); no per-hour price found on the pages read",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": null,
+        "sdks": null,
+        "source_ids": [
+          "S-WS12ORPHB-019"
+        ],
+        "verified_on": "2026-12-14"
+      }
+    ],
+    "strengths": [
+      "Vendor-reported (Tier C, conflict of interest): AfriSpeech-200 Afri subset WER 11.83%, AfriSpeech-Dialog 12.02% (S-WS07-048)",
+      "Broad African-language and accented-English focus; vendor claims an offline deployment option for enterprises"
+    ],
+    "weaknesses": [
+      "All benchmark rows are vendor-authored (Intron Health authors; S-WS07-004, S-WS07-048)",
+      "AfriSwitch 12-language average WER 59.90% (S-WS07-004)",
+      "Appears superseded by Sahara v2.5; API does not expose a version id"
+    ],
+    "source_ids": [
+      "S-WS12ORPHB-017",
+      "S-WS12ORPHB-018",
+      "S-WS12ORPHB-019",
+      "S-WS07-004",
+      "S-WS07-048"
+    ],
+    "confidence": "low",
+    "notes": "Official-verified only in the sense that Intron's own page names 'Sahara-v2' as a product with its own benchmark table (S-WS12ORPHB-017); no API id. The vendor page claims Sahara-v2 can 'Run fully offline' for remote or high-security environments (enterprise offering; not documented in the public API docs), so deployment lists only cloud-api. The 3 rows (2 AfriSpeech-MultiBench, 1 AfriSwitch) come from papers whose authors are all Intron Health (Tier C per WS10 N-13). Sahara v2.5 may be filed separately (orphan batch A); do not alias the two.",
+    "verification_status": "official-verified",
+    "alias_of": null,
+    "merge_hint": "New record for orphan intron/sahara-v2 (3 vendor-authored rows). Keep separate from any intron/sahara-v2.5 record."
+  },
+  {
+    "model_id": "sarvam/saaras-v3",
+    "name": "Sarvam Saaras v3 (legacy)",
+    "developer": "Sarvam AI (India)",
+    "category": "dedicated-asr",
+    "openness": "proprietary",
+    "version": "saaras:v3 (labelled legacy; saaras:v4 is the default)",
+    "release_date": null,
+    "architecture": null,
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "unknown",
+    "deprecation_notes": "Sarvam's Saaras page (read 2026-12-13) lists 'saaras:v4 default (v3 legacy)'; migration is changing the model value. No shutdown date found. Not re-verified on 2026-12-14: docs.sarvam.ai and sarvam.ai return the corporate filter's 'Access Denied' (blocked), not circumvented.",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "Unknown for v3 specifically (v4 pages describe 22 scheduled Indian languages + English, with Global English new in v4)",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "none (keyterms are documented as v4 only)",
+    "timestamps": "unknown",
+    "streaming": "unknown",
+    "batch": null,
+    "long_form": null,
+    "native_diarization": "unknown",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Sarvam AI",
+        "model_identifier": "saaras:v3",
+        "endpoint": "Same Sarvam speech-to-text APIs as saaras:v4 (model value selects v3); per-mode v3 support not confirmed",
+        "api_types": [
+          "REST",
+          "WebSocket",
+          "SDK"
+        ],
+        "streaming": null,
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "No per-model price stated for saaras:v3 on the pages read; not re-verified 2026-12-14 (blocked)",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": "Workspace-level settings as for saaras:v4 (S-WS01B-069); not re-verified 2026-12-14 (blocked)",
+        "training_use": "Account-level terms as for saaras:v4 (S-WS01B-168, S-WS01B-169); not re-verified 2026-12-14 (blocked)",
+        "byok": "n/a",
+        "auth": "As for saaras:v4 (same Sarvam API)",
+        "sdks": null,
+        "source_ids": [
+          "S-WS01B-065",
+          "S-WS01B-069",
+          "S-WS01B-168",
+          "S-WS01B-169"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [
+      "Competitor-run (Smallest AI, S-WS01B-100): ESB 9-set aggregate WER 7.83%, AMI 13.08%"
+    ],
+    "weaknesses": [
+      "Legacy version; saaras:v4 is the default",
+      "Only benchmark rows are a competitor's run with no evaluation date",
+      "Feature set of v3 not documented separately"
+    ],
+    "source_ids": [
+      "S-WS01B-065",
+      "S-WS01B-069",
+      "S-WS01B-100",
+      "S-WS01B-168",
+      "S-WS01B-169"
+    ],
+    "confidence": "low",
+    "notes": "Model id confirmed by Sarvam's own Saaras page (S-WS01B-065: 'saaras:v4 default (v3 legacy)'), read 2026-12-13 by WS01B; that page is blocked by the corporate filter on 2026-12-14, so not re-verified (blocked). The 2 rows (S-WS01B-100) are from Smallest AI's Pulse model card, a competitor benchmarking Sarvam (Tier C); evaluation date not stated. Do not alias to sarvam/saaras-v4 (different version; Sarvam keeps both selectable).",
+    "verification_status": "official-verified",
+    "alias_of": null,
+    "merge_hint": "New record for orphan sarvam/saaras-v3 (2 rows). Keep separate from sarvam/saaras-v4."
+  }
+]

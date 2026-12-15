@@ -1,0 +1,4 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+multi-srb-audioproc-nwerd,openai/whisper-large-v2,True,12.7,12.7,10.0,10.0,1,B-WS06-014,resampling/gain/low-pass/high-pass,B,B-WS06-014
+multi-srb-audioproc-nwerd,nvidia/canary-1b,True,18.2,12.7,6.978,5.0,1,B-WS06-015,resampling/gain/low-pass/high-pass,B,B-WS06-015
+multi-srb-audioproc-nwerd,openai/whisper-base,True,88.8,12.7,1.4302,0.0,1,B-WS06-013,resampling/gain/low-pass/high-pass,B,B-WS06-013

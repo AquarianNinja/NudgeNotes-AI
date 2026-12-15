@@ -1,0 +1,14 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+assemblyai-batch-spoken-numbers-clean-wer,assemblyai/assemblyai-stt-3-7,True,2.9,2.9,10.0,10.0,1,B-WS03-3849,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3849
+assemblyai-batch-spoken-numbers-clean-wer,soniox/stt-async-v5,True,3.6,2.9,8.0556,9.1667,1,B-WS03-3893,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3893
+assemblyai-batch-spoken-numbers-clean-wer,openai/gpt-4o-transcribe,True,4.0,2.9,7.25,8.3333,1,B-WS03-3871,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3871
+assemblyai-batch-spoken-numbers-clean-wer,gladia/solaria-1,True,4.5,2.9,6.4444,7.5,1,B-WS03-3970,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3970
+assemblyai-batch-spoken-numbers-clean-wer,assemblyai/universal-3-5-pro,True,4.9,2.9,5.9184,6.6667,1,B-WS03-3827,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3827
+assemblyai-batch-spoken-numbers-clean-wer,coherelabs/cohere-transcribe-03-2026,True,5.0,2.9,5.8,5.8333,1,B-WS03-3838,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3838
+assemblyai-batch-spoken-numbers-clean-wer,mistralai/voxtral-mini-2602,True,5.0,2.9,5.8,5.0,1,B-WS03-3860,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3860
+assemblyai-batch-spoken-numbers-clean-wer,google/gemini-3.5-transcribe,True,6.8,2.9,4.2647,4.1667,1,B-WS03-3915,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3915
+assemblyai-batch-spoken-numbers-clean-wer,amazon/transcribe,True,6.9,2.9,4.2029,3.3333,1,B-WS03-3926,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3926
+assemblyai-batch-spoken-numbers-clean-wer,speechmatics/enhanced,True,8.4,2.9,3.4524,2.5,1,B-WS03-3882,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3882
+assemblyai-batch-spoken-numbers-clean-wer,elevenlabs/scribe_v2,True,9.4,2.9,3.0851,1.6667,1,B-WS03-3904,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3904
+assemblyai-batch-spoken-numbers-clean-wer,microsoft/azure-transcribe,True,9.7,2.9,2.9897,0.8333,1,B-WS03-3959,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3959
+assemblyai-batch-spoken-numbers-clean-wer,nvidia/parakeet-tdt-0.6b-v3,True,10.3,2.9,2.8155,0.0,1,B-WS03-3937,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3937

@@ -1,0 +1,4 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+multi-srb-spatial-nwerd,openai/whisper-large-v2,True,4.5,4.5,10.0,10.0,1,B-WS06-011,echo + simulated RIR + real RIR,B,B-WS06-011
+multi-srb-spatial-nwerd,nvidia/parakeet-rnnt-1.1b,True,11.8,4.5,3.8136,5.0,1,B-WS06-003,echo + simulated RIR + real RIR,B,B-WS06-003
+multi-srb-spatial-nwerd,nvidia/canary-1b,True,15.3,4.5,2.9412,0.0,1,B-WS06-007,echo + simulated RIR + real RIR,B,B-WS06-007

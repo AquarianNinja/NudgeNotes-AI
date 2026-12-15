@@ -1,0 +1,11 @@
+benchmark_id,new_model_id,note
+B-WS07-043,microsoft/azure-transcribe,"WS12 orphans-A: Perle AI (arXiv 2605.19069v3, Table 9) called the Azure Speech SDK v1.x continuous recognition with continuous LID and no model parameter in May 2026, before SDK model selection (1.52, Sept 2026), so the default standard base model; same reasoning as the confirmed alias microsoft/azure-speech-realtime (S-WS12ORPHA-039)"
+B-WS07-145,microsoft/azure-transcribe,"WS12 orphans-A: Perle AI German-English subset, same Azure configuration as B-WS07-043 (S-WS12ORPHA-039)"
+B-WS07-048,azure/speech-to-text,"WS12 orphans-A: Indic DiarBench (arXiv 2607.23808) Azure STT cpWER 60.8; the same paper's Azure rows B-WS05-837..839 already sit on azure/speech-to-text (B-WS05-838 is the same cpWER 60.8, count once); data/aliases/dedupe-C.json then maps azure/speech-to-text to microsoft/azure-transcribe"
+B-WS06-063,openai/whisper-large-v3,WS12 orphans-A: Huo et al. (arXiv 2607.11157v2) name 'Whisper large-v3' as the recognizer; Table 3 VB FRCRN Whisper 6.44/5.57/6.46 (S-WS12ORPHA-037)
+B-WS06-064,openai/whisper-large-v3,"WS12 orphans-A: Huo et al. Table 3, Whisper large-v3 best point 5.57 (S-WS12ORPHA-037)"
+B-WS06-065,openai/whisper-large-v3,"WS12 orphans-A: Huo et al. Table 3, Whisper large-v3 full magnitude 6.46 (S-WS12ORPHA-037)"
+B-WS06-105,openai/whisper-large-v3,WS12 orphans-A: PROBABLE revision. CAFE (arXiv 2411.13424v1) abstract chains the large-v2 -> large-v3 upgrade with the later WhisperOriginal decoding that gave WER 0.538; Table 8 does not label the checkpoint (S-WS12ORPHA-038)
+B-WS06-066,facebook/wav2vec2-large-960h-lv60-self,WS12 orphans-A: Huo et al. name 'wav2vec 2.0-large-960h-lv60-self' as the primary wav2vec 2.0 recognizer; Table 3 row 'VB FRCRN w2v2 .85 17.13 10.20 10.42' (w2v2-R is a separate robust checkpoint) (S-WS12ORPHA-037)
+B-WS07-045,sarvam/asr-pipeline,"WS12 orphans-A: Indic DiarBench 'Sarvam ASR' (version unresolved); catalog record sarvam/asr-pipeline was created for exactly this system and holds the same paper's rows B-WS05-825..827, -849, -850; this cpWER 38.8 duplicates B-WS05-826 (count once)"
+B-WS07-053,sarvam/asr-pipeline,WS12 orphans-A: Indic DiarBench Hindi cpWER 31 for the same unversioned 'Sarvam ASR' system (Figure 2a)

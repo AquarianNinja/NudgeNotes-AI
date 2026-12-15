@@ -1,0 +1,4 @@
+model_id,value,tier,evidence,note
+google/gemini-transcribe-1,1,C,S-WS01A-040;S-WS13TABT12-004,"Cloud-only API model (Gemini API and Google Cloud Gemini platform); no weights, on-device or self-hosted build."
+google/gemini-3.5-transcribe,1,C,S-WS01A-045;S-WS13TABT12-005,Cloud-only API model (Gemini API and Google Cloud Gemini platform); no weights or local build.
+google/latest-long,1,C,S-WS11CLOUD2B-018;S-WS11CLOUD2B-017,Cloud-only Google Cloud Speech-to-Text model; no weights or local build.

@@ -1,0 +1,4 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+assemblyai-stream-cs-miami-es-en-wer,soniox/stt-rt-v6,True,22.04,22.04,10.0,10.0,1,B-WS01A-039,streaming; default settings,C,B-WS01A-039
+assemblyai-stream-cs-miami-es-en-wer,assemblyai/assemblyai-stt-3-7-realtime,True,24.5,22.04,8.9959,5.0,1,B-WS01A-040,streaming; default settings,C,B-WS01A-040
+assemblyai-stream-cs-miami-es-en-wer,elevenlabs/scribe_v3_live,True,25.72,22.04,8.5692,0.0,1,B-WS01A-041,streaming; default settings,C,B-WS01A-041

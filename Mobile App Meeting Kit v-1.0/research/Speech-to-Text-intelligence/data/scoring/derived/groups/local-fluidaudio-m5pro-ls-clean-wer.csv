@@ -1,0 +1,4 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+local-fluidaudio-m5pro-ls-clean-wer,moondream/parakeet-ultra,True,2.13,2.13,10.0,10.0,1,B-WS08-057,runtime=FluidAudio Core ML (ANE),C,B-WS08-057
+local-fluidaudio-m5pro-ls-clean-wer,nvidia/parakeet-tdt-0.6b-v3,True,2.27,2.13,9.3833,5.0,1,B-WS08-050,runtime=FluidAudio Core ML (ANE),C,B-WS08-050
+local-fluidaudio-m5pro-ls-clean-wer,fermionresearch/phonon-2,True,2.47,2.13,8.6235,0.0,1,B-WS08-064,runtime=FluidAudio Core ML (ANE),C,B-WS08-064

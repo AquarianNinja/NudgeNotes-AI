@@ -1,0 +1,391 @@
+{
+ "task": "WS11 adversarial verification of alias proposals in data/reconcile/map-proposal.json (attempt 1)",
+ "verified_on": "2026-12-13",
+ "status": "complete",
+ "verdicts": [
+  {
+   "orphan_id": "mistral/voxtral-mini-2602",
+   "catalog_id": "mistralai/voxtral-mini-2602",
+   "proposal_confidence": "high",
+   "verdict": "confirmed",
+   "reason": "Same Mistral API id voxtral-mini-2602; only the vendor slug differs. Mistral's Deprecated & retired table lists 'Voxtral Mini Transcribe 2' version 26.02 with API ids voxtral-mini-2602 and voxtral-mini-latest, so the AssemblyAI rows (run Aug-Nov 2026 via the voxtral-mini-latest alias) and the AA rows (hostApiId voxtral-mini-2602, release 2026-02-04) are the same snapshot. Voxtral Mini Transcribe 3 uses a different alias (voxtral-mini-transcribe-latest).",
+   "evidence": [
+    "https://docs.mistral.ai/getting-started/models/models_overview/ (deprecated table, read 2026-12-13)"
+   ],
+   "caveats": null
+  },
+  {
+   "orphan_id": "mistral/voxtral-mini-transcribe-realtime-3",
+   "catalog_id": "mistralai/voxtral-mini-transcribe-realtime-3-0",
+   "proposal_confidence": "high",
+   "verdict": "confirmed",
+   "reason": "AA rows are 'Voxtral Mini Transcribe Realtime 3' at 480 ms and 960 ms, release 2026-10-20, which matches the catalog's v3.0 record. Mistral's model page lists one model, voxtral-mini-transcribe-realtime-3-0 (v3.0, alias voxtral-mini-transcribe-realtime-latest), with 'configurable latency'. The realtime docs expose the delay as the request parameter target_streaming_delay_ms, so 480 ms and 960 ms are settings of one model, not two models. The older 'Voxtral Mini Transcribe Realtime' 26.02 (voxtral-mini-transcribe-realtime-2602) is a different model with a different release date, and these rows do not belong to it.",
+   "evidence": [
+    "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-0 (read 2026-12-13)",
+    "https://docs.mistral.ai/capabilities/audio_transcription/realtime_transcription (target_streaming_delay_ms; read 2026-12-13)"
+   ],
+   "caveats": "Mistral's model page lists alias voxtral-mini-transcribe-realtime-latest only; the '-3' alias in the catalog route was not seen on the page. Keep the delay setting (480/960 ms) in each row's condition."
+  },
+  {
+   "orphan_id": "mistral/voxtral-small-transcribe-3-0",
+   "catalog_id": "mistralai/voxtral-small-transcribe-3-0",
+   "proposal_confidence": "high",
+   "verdict": "confirmed",
+   "reason": "Identical Mistral API id voxtral-small-transcribe-3-0 (AA hostApiId, release 2026-10-20); only the vendor slug differs. Mistral's model page gives v3.0, alias voxtral-small-transcribe-latest.",
+   "evidence": [
+    "https://docs.mistral.ai/models/voxtral-small-transcribe-3-0 (read 2026-12-13)"
+   ],
+   "caveats": null
+  },
+  {
+   "orphan_id": "mistral/voxtral-mini-transcribe-2",
+   "catalog_id": "mistralai/voxtral-mini-2602",
+   "proposal_confidence": "medium",
+   "verdict": "confirmed",
+   "reason": "The AssemblyAI label 'Voxtral Mini Transcribe 2' (batch, default settings, run 2026-10/11) names a product. Mistral's models table has exactly one snapshot of it: version 26.02, API ids voxtral-mini-2602 and voxtral-mini-latest, deprecated 2026-10-31 and retiring 2027-04-30. In Oct-Nov 2026 no other Transcribe 2 snapshot existed. The successor, Transcribe 3, has a different name and alias, and the realtime 26.02 model is streaming-only, so the batch label cannot refer to either.",
+   "evidence": [
+    "https://docs.mistral.ai/getting-started/models/models_overview/ (read 2026-12-13)"
+   ],
+   "caveats": "AssemblyAI does not print the API id; the identity rests on the product name plus the single snapshot."
+  },
+  {
+   "orphan_id": "mistral/voxtral-mini-transcribe-v2",
+   "catalog_id": "mistralai/voxtral-mini-2602",
+   "proposal_confidence": "medium",
+   "verdict": "confirmed",
+   "reason": "Mistral's Voxtral Realtime report (arXiv 2602.11298, v3 dated 2026-04-06) uses 'Voxtral Mini Transcribe V2, a state-of-the-art offline transcription model' as the offline baseline (FLEURS 5.90, MCV 8.07). The report is by the vendor and dates from Feb-Apr 2026. The only Transcribe 2 snapshot is 26.02 (voxtral-mini-2602), released 2026-02-04. WS10 (WS07-ID-02) already re-keyed B-WS07-128/129 to this id.",
+   "evidence": [
+    "https://arxiv.org/html/2602.11298v3 (read 2026-12-13)",
+    "https://docs.mistral.ai/getting-started/models/models_overview/"
+   ],
+   "caveats": "The report does not print an API id. The rows are already re-keyed in model-benchmarks.csv, so the alias only covers stale references."
+  },
+  {
+   "orphan_id": "smallestai/pulse",
+   "catalog_id": "smallest/pulse",
+   "proposal_confidence": "high",
+   "verdict": "confirmed",
+   "reason": "Same vendor API id 'pulse': AA hostApiId=pulse for both batch and realtime, and Pipecat model 'pulse'. Smallest's model card says model=pulse selects both pre-recorded (HTTP) and streaming (WSS). The catalog record smallest/pulse covers both modes under that id. Pulse 2.0 and Pulse Pro have their own model cards and are not this id.",
+   "evidence": [
+    "https://docs.smallest.ai/model-cards/speech-to-text/pulse (read 2026-12-13)"
+   ],
+   "caveats": "The same card's FAQ says 'Pulse runs two independent inference paths' (streaming covers 21 languages, batch 34). Batch and streaming may therefore not share identical weights under the one id. Keep the batch/streaming condition on every row and do not pool them; the catalog may need a split later. The Coval rows do not show which version was run (rolling id; the changelog lists updates on 2026-08-26 and 2026-11-02)."
+  },
+  {
+   "orphan_id": "smallestai/pulse-pro",
+   "catalog_id": "smallest/pulse-pro",
+   "proposal_confidence": "high",
+   "verdict": "confirmed",
+   "reason": "Same API id 'pulse-pro' (AA hostApiId=pulse-pro, batch, release 2026-01-01); only the vendor slug differs. Smallest describes Pulse Pro as English-only and batch-only, which matches the AA batch rows.",
+   "evidence": [
+    "https://docs.smallest.ai/model-cards/speech-to-text/pulse (read 2026-12-13)"
+   ],
+   "caveats": null
+  },
+  {
+   "orphan_id": "gradium/speech-to-text",
+   "catalog_id": "gradium/default",
+   "proposal_confidence": "high",
+   "verdict": "confirmed",
+   "reason": "Every orphan row uses the model_name 'default': AA hostApiId=default for the batch ('Gradium Speech-to-Text') and realtime entries, Pipecat model 'default', and Coval id 'default'. The catalog record (WS01B, official-verified from docs.gradium.ai) says 'default' is the single STT model on both REST and WebSocket and that stt-translate is a separate model. No row uses stt-translate. 'Speech-to-Text' is a product label, not another model.",
+   "evidence": [
+    "catalog record gradium/default (S-WS01B-087..089)",
+    "AA hostApiId in model-benchmarks.csv rows B-WS03-509 etc."
+   ],
+   "caveats": "docs.gradium.ai could not be fetched in this pass (the fetch tool refused the domain), so this re-check rests on the WS01B record and the evaluator ids. Rolling id: 15-language support was released 2026-12, which may fall inside AA's 7-day window."
+  },
+  {
+   "orphan_id": "sarvam/saaras:v4",
+   "catalog_id": "sarvam/saaras-v4",
+   "proposal_confidence": "high",
+   "verdict": "confirmed",
+   "reason": "The orphan id is the literal API string saaras:v4 (AA hostApiId=saaras:v4, 'Saaras v4 Realtime'). The catalog record's route uses the same model value saaras:v4 for REST, batch and the realtime WebSocket. The two ids differ only in formatting (':' vs '-').",
+   "evidence": [
+    "catalog record sarvam/saaras-v4 route (S-WS01B-065, S-WS01B-068)"
+   ],
+   "caveats": "docs.sarvam.ai returned HTTP 503 on the re-check, so this rests on the WS01B record and the AA id."
+  },
+  {
+   "orphan_id": "elevenlabs/scribe-v2",
+   "catalog_id": "elevenlabs/scribe_v2",
+   "proposal_confidence": "high",
+   "verdict": "confirmed",
+   "reason": "The Open ASR Leaderboard paper v4 (models as of 2026-03-27) lists 'ElevenLabs Scribe v2' (long-form 7.32). The leaderboard harness passes MODEL='elevenlabs/scribe_v2' to elevenlabs_provider.py, which calls only the batch client.speech_to_text.convert(model_id=...) and makes no realtime or WebSocket call. That makes it the batch API id scribe_v2, not scribe_v2_realtime, which is a separate catalog record.",
+   "evidence": [
+    "https://arxiv.org/html/2510.06961v4",
+    "https://raw.githubusercontent.com/huggingface/open_asr_leaderboard/main/api/run_api_longform.sh",
+    "https://raw.githubusercontent.com/huggingface/open_asr_leaderboard/main/api/providers/elevenlabs_provider.py (read 2026-12-13)"
+   ],
+   "caveats": "The harness sets tag_audio_events=True. Record that as a condition, not as a model difference."
+  },
+  {
+   "orphan_id": "nyrahealth/crisperwhisper",
+   "catalog_id": "nyralabs/crisperwhisper",
+   "proposal_confidence": "high",
+   "verdict": "confirmed",
+   "reason": "An HF API request for nyrahealth/CrisperWhisper resolves to nyralabs/CrisperWhisper, sha 5a513ffabb34, which is the catalog version: the organisation was renamed. The commit history shows no weight change since 2024; the 2024-10 commits touch the tokenizer and config, and the 2026 commits are eval results and a deprecation notice. Both evaluations (leaderboard snapshot 2026-03-27, HALAS 2026-06) predate CrisperWhisper 2.0 (2026-07-15, separate repo), so they measured v1.",
+   "evidence": [
+    "https://huggingface.co/api/models/nyrahealth/CrisperWhisper",
+    "https://huggingface.co/api/models/nyralabs/CrisperWhisper/commits/main (read 2026-12-13)"
+   ],
+   "caveats": null
+  },
+  {
+   "orphan_id": "alphacephei/vosk-model-small-en-us",
+   "catalog_id": "alphacephei/vosk-model-small-en-us-0.15",
+   "proposal_confidence": "high",
+   "verdict": "confirmed",
+   "reason": "Picovoice engine.py maps the English Vosk small engine to 'vosk-model-small-en-us-0.15' (requirements pin vosk==0.3.45). All 9 orphan rows are English test sets or English resource measurements. The KO/JA/ZH small models are different files and are not among these rows.",
+   "evidence": [
+    "https://raw.githubusercontent.com/Picovoice/speech-to-text-benchmark/master/engine.py",
+    "https://raw.githubusercontent.com/Picovoice/speech-to-text-benchmark/master/requirements.txt (read 2026-12-13)"
+   ],
+   "caveats": "Picovoice does not state its run date."
+  },
+  {
+   "orphan_id": "usefulsensors/moonshine-streaming-tiny",
+   "catalog_id": "moonshine-ai/moonshine-streaming-tiny",
+   "proposal_confidence": "high",
+   "verdict": "confirmed",
+   "reason": "An HF API request for UsefulSensors/moonshine-streaming-tiny resolves to moonshine-ai/moonshine-streaming-tiny, sha f8e9dfd8c562, the catalog version. Picovoice runs ModelArch.TINY_STREAMING through moonshine-voice==0.0.49 (PyPI 2026-02-23), which downloads quantized English streaming weights from download.moonshine.ai. The Moonshine CHANGELOG records only re-quantization and republishing of the English streaming models (0.1.1 quantization accuracy, 0.1.5 frontend packaging, 0.1.6 untied output projection; LibriSpeech WER 'unchanged') and no retrained checkpoint. A quantized build of the same checkpoint counts as the same model.",
+   "evidence": [
+    "https://huggingface.co/api/models/UsefulSensors/moonshine-streaming-tiny",
+    "https://raw.githubusercontent.com/Picovoice/speech-to-text-benchmark/master/engine.py",
+    "https://raw.githubusercontent.com/moonshine-ai/moonshine/main/core/moonshine-model-catalog.cpp",
+    "https://raw.githubusercontent.com/moonshine-ai/moonshine/main/CHANGELOGS.md",
+    "https://pypi.org/pypi/moonshine-voice/json (read 2026-12-13)"
+   ],
+   "caveats": "Picovoice measured an int-quantized ORT build, not the HF safetensors, so record runtime=moonshine-voice 0.0.49 quantized in the condition."
+  },
+  {
+   "orphan_id": "usefulsensors/moonshine-streaming-small",
+   "catalog_id": "moonshine-ai/moonshine-streaming-small",
+   "proposal_confidence": "high",
+   "verdict": "confirmed",
+   "reason": "An HF API request for UsefulSensors/moonshine-streaming-small resolves to moonshine-ai/moonshine-streaming-small, sha 2c036506f23a, the catalog version. Picovoice runs ModelArch.SMALL_STREAMING via moonshine-voice==0.0.49. The vendor changelog shows only re-quantization of the English streaming weights and no retraining. Same model, quantized build.",
+   "evidence": [
+    "https://huggingface.co/api/models/UsefulSensors/moonshine-streaming-small",
+    "https://raw.githubusercontent.com/Picovoice/speech-to-text-benchmark/master/engine.py",
+    "https://raw.githubusercontent.com/moonshine-ai/moonshine/main/CHANGELOGS.md"
+   ],
+   "caveats": "Picovoice measured a quantized ORT runtime build."
+  },
+  {
+   "orphan_id": "usefulsensors/moonshine-streaming-medium",
+   "catalog_id": "moonshine-ai/moonshine-streaming-medium",
+   "proposal_confidence": "high",
+   "verdict": "confirmed",
+   "reason": "An HF API request for UsefulSensors/moonshine-streaming-medium resolves to moonshine-ai/moonshine-streaming-medium, sha 57b843633a8c, the catalog version. Picovoice runs ModelArch.MEDIUM_STREAMING via moonshine-voice==0.0.49. The vendor changelog shows only re-quantization of the English streaming weights and no retraining. Same model, quantized build.",
+   "evidence": [
+    "https://huggingface.co/api/models/UsefulSensors/moonshine-streaming-medium",
+    "https://raw.githubusercontent.com/Picovoice/speech-to-text-benchmark/master/engine.py",
+    "https://raw.githubusercontent.com/moonshine-ai/moonshine/main/CHANGELOGS.md"
+   ],
+   "caveats": "Picovoice measured a quantized ORT runtime build."
+  },
+  {
+   "orphan_id": "facebook/omniasr_llm_7b_v2",
+   "catalog_id": "hf-audio/omniasr-llm-7b-v2",
+   "proposal_confidence": "high",
+   "verdict": "confirmed",
+   "reason": "The catalog repo README says 'This is a Transformers-compatible conversion of omniASR_LLM_7B_v2' and names no other variant (not Unlimited, not ZS). The leaderboard paper v4 row is 'Meta Omnilingual ASR LLM 7B v2' (multilingual 4.39), which is the same named v2 checkpoint in fairseq2 format. A format conversion counts as the same model and version. WS10 already re-keyed B-WS07-062 to this id.",
+   "evidence": [
+    "https://huggingface.co/hf-audio/omniasr-llm-7b-v2/raw/main/README.md",
+    "https://arxiv.org/html/2510.06961v4 (read 2026-12-13)"
+   ],
+   "caveats": "The conversion is not stated to be numerically verified. The leaderboard ran the fairseq2 original (2026-03), not the Transformers port (created 2026-11-13)."
+  },
+  {
+   "orphan_id": "microsoft/vibevoice-asr-hf",
+   "catalog_id": "microsoft/vibevoice-asr",
+   "proposal_confidence": "medium",
+   "verdict": "confirmed",
+   "reason": "microsoft/VibeVoice-ASR-HF is Microsoft's own 'VibeVoice-ASR (Transformers-compatible version)', created 2026-03-02, after the original repo's last change on 2026-01-27. The parameter difference (8,674,021,857 vs 8,330,325,888) is explained by the weight index: the original includes model.acoustic_tokenizer.decoder weights, and the HF port has no decoder keys, only the acoustic and semantic encoders, the LM and the projector. The port drops an unused TTS-side decoder and keeps the ASR path. Same model and revision.",
+   "evidence": [
+    "https://huggingface.co/api/models/microsoft/VibeVoice-ASR-HF",
+    "https://huggingface.co/api/models/microsoft/VibeVoice-ASR",
+    "https://huggingface.co/microsoft/VibeVoice-ASR/raw/main/model.safetensors.index.json",
+    "https://huggingface.co/microsoft/VibeVoice-ASR-HF/raw/main/model.safetensors.index.json (read 2026-12-13)"
+   ],
+   "caveats": "The README does not state numeric equivalence. Rows are HF community-eval YAML on the port (date unknown); tag them as measured on the Transformers port."
+  },
+  {
+   "orphan_id": "hf-audio/moss-transcribe-diarize-hf",
+   "catalog_id": "openmoss-team/moss-transcribe-diarize",
+   "proposal_confidence": "medium",
+   "verdict": "confirmed",
+   "reason": "Both repos have 908,513,280 BF16 parameters and the same tags. Upstream weights were last uploaded on 2026-07-08 ('Upload iter 399 ... checkpoint'), and every later upstream commit up to 2026-10-31 is README, config or docs. The port was created on 2026-10-14 from that checkpoint. All 9 orphan rows have exactly the same values and dates (2026-07-25) as the upstream S-WS03-018 rows.",
+   "evidence": [
+    "https://huggingface.co/api/models/hf-audio/moss-transcribe-diarize-hf",
+    "https://huggingface.co/api/models/OpenMOSS-Team/MOSS-Transcribe-Diarize/commits/main (read 2026-12-13)"
+   ],
+   "caveats": "The 9 rows duplicate rows already filed under the upstream record (WS10 ID-07 DUPLICATE flag). After aliasing, de-duplicate them or keep them excluded from aggregates; do not count them twice."
+  },
+  {
+   "orphan_id": "fluidinference/parakeet-ultra-coreml",
+   "catalog_id": "moondream/parakeet-ultra",
+   "proposal_confidence": "medium",
+   "verdict": "confirmed",
+   "reason": "The HF card for FluidInference/parakeet-ultra-coreml declares base_model moondream/parakeet-ultra (library fluidaudio; Core ML Encoder/Decoder/Joint/Preprocessor). It was created 2026-09-24, after upstream's last modification on 2026-09-23, so it converts the current upstream revision. A Core ML format conversion counts as the same model. WS10 (WS08-ID-07) already re-keyed B-WS08-056..062 to the upstream id.",
+   "evidence": [
+    "https://huggingface.co/api/models/FluidInference/parakeet-ultra-coreml",
+    "https://huggingface.co/api/models/moondream/parakeet-ultra (read 2026-12-13)"
+   ],
+   "caveats": "Conversion precision is not stated. Keep runtime=FluidAudio Core ML (ANE) in each row's condition."
+  },
+  {
+   "orphan_id": "google/gemini-3.5-transcribe-live",
+   "catalog_id": "google/gemini-3.5-transcribe",
+   "proposal_confidence": "medium",
+   "verdict": "refuted",
+   "reason": "This is a separately named streaming model with its own API id, and Google does not say it is the same model as the file endpoint, so under the programme rule it is a separate record. The Gemini 3.5 Transcribe page lists gemini-3.5-transcribe (Unary) and gemini-3.5-transcribe-live (Live API) as separate 'Versions'. Its only shared wording is 'supports the following features across its two endpoints', which is not a statement of one model. The pricing page lists the two separately with different token prices ($2.00 vs $3.50 per 1M input). It calls the Live id a 'Previous-generation streaming speech-to-text model' with its own successor, Gemini Transcribe Live 1. The catalog already keeps that successor generation as two records (gemini-transcribe-1 / gemini-transcribe-live-1).",
+   "evidence": [
+    "https://aistudio.google.com/docs/models/gemini-3.5-transcribe (read 2026-12-13)",
+    "https://aistudio.google.com/docs/pricing (S-WS03-043)"
+   ],
+   "caveats": "The catalog record google/gemini-3.5-transcribe itself bundles the Live variant ('kept as one record'), which conflicts with the one-model rule. Recommend creating a separate google/gemini-3.5-transcribe-live record (route gemini-3.5-transcribe-live, Live API pricing) and moving the Live route and its 39 streaming rows there."
+  },
+  {
+   "orphan_id": "stepfun/stepaudio-2.5-asr-stream",
+   "catalog_id": "stepfun/stepaudio-2.5-asr",
+   "proposal_confidence": "medium",
+   "verdict": "uncertain",
+   "reason": "StepFun's page says 'StepAudio 2.5 ASR offers two access methods overseas' and lists one architecture (4B MTP), with model ids stepaudio-2.5-asr (HTTP+SSE) and stepaudio-2.5-asr-stream (WebSocket). That points to one model. However, it never says both ids run the same weights, and the stream id has its own API id. The two also differ in substance: the WebSocket path has server-side VAD and per-word timing, which the one-shot path does not list, and the list prices are about 8x apart ($0.05/h vs $0.40/h). A streaming-specific checkpoint cannot be ruled out.",
+   "evidence": [
+    "https://platform.stepfun.ai/docs/en/guides/models/stepaudio-2.5-asr (read 2026-12-13)"
+   ],
+   "caveats": "Do not merge until StepFun states that both ids serve the same model, or keep a separate stepfun/stepaudio-2.5-asr-stream record for the 18 AA streaming rows."
+  },
+  {
+   "orphan_id": "rev/machine",
+   "catalog_id": "rev/reverb",
+   "proposal_confidence": "medium",
+   "verdict": "confirmed",
+   "reason": "Both AA entries use transcriber=machine (hostApiId=machine). Async: Rev's transcribers page says that with machine (or no option) 'transcription will be performed by the Reverb ASR model', the default for all ASR requests, and that v1 was deprecated 2022-09-08. Streaming: Rev's streaming 'Transcription Options' page says machine uses 'the default model in effect for the user'. That default is Reverb for accounts created after 2022-07-25, for existing PAYG accounts after 2022-08-25, and for enterprise accounts after 2023-01-25. machine_v2 is always Reverb. So streaming 'machine' was Reverb for every account type throughout 2026 when the AA rows were measured (7-day medians to 2026-12-12). Neither mode has a separately named model id, so it is one record.",
+   "evidence": [
+    "https://docs.rev.ai/api/asynchronous/transcribers/",
+    "https://docs.rev.ai/api/streaming/transcribers/ (read 2026-12-13)"
+   ],
+   "caveats": "Rev's page still says v1 is 'available only to some users and for a limited period of time'. A legacy account still pinned to v1 cannot be excluded completely, although every documented default switched by 2023-01-25. Keep the batch and streaming conditions separate in aggregation. Reverb is English-only."
+  },
+  {
+   "orphan_id": "speechmatics/enhanced-realtime",
+   "catalog_id": "speechmatics/enhanced",
+   "proposal_confidence": "medium",
+   "verdict": "confirmed",
+   "reason": "Speechmatics' models page: 'The Batch and Realtime APIs share a set of models you choose between with the model property', and enhanced and standard are listed for both APIs. 'Enhanced Realtime' is AssemblyAI's label for model='enhanced' over the realtime API (runs 2026-08-20..10-15), not a separate model id. The catalog record is the rolling SaaS 'enhanced' model and has a realtime route. WS10 (ID-011) already re-keyed these rows here.",
+   "evidence": [
+    "https://docs.speechmatics.com/speech-to-text/models.md (read 2026-12-13)"
+   ],
+   "caveats": "Rolling SaaS model with no public snapshot id. Keep the STREAMING condition on the rows."
+  },
+  {
+   "orphan_id": "speechmatics/standard-realtime",
+   "catalog_id": "speechmatics/standard",
+   "proposal_confidence": "medium",
+   "verdict": "confirmed",
+   "reason": "Speechmatics' models page says Batch and Realtime 'share a set of models' selected with the model property, and standard is the default when model is unset. 'Standard Realtime' is AssemblyAI's label for that model on the realtime API (runs 2026-08-20..10-15), not a separate model id.",
+   "evidence": [
+    "https://docs.speechmatics.com/speech-to-text/models.md (read 2026-12-13)"
+   ],
+   "caveats": "Rolling SaaS model. Keep the STREAMING condition on the rows."
+  },
+  {
+   "orphan_id": "aws/transcribe-streaming",
+   "catalog_id": "amazon/transcribe",
+   "proposal_confidence": "medium",
+   "verdict": "confirmed",
+   "reason": "Amazon Transcribe exposes no model names or ids, in batch or streaming. Streaming (StartStreamTranscription) is an API mode of the same service, and the catalog record amazon/transcribe explicitly covers batch, streaming and sync. No separately named streaming model exists, so under the programme rule this is the same record. The orphan is AssemblyAI's label 'AWS Transcribe Streaming' at default settings (runs 2026-08-20..10-15).",
+   "evidence": [
+    "catalog record amazon/transcribe (S-WS01A-053, S-WS01A-054)",
+    "S-WS05-028 (AssemblyAI Table 25)"
+   ],
+   "caveats": "Identity holds only at service level. AWS does not say whether streaming and batch run the same acoustic model (their language lists differ), so never pool streaming and batch rows. The rows currently sit under the duplicate WS05 record aws/transcribe (WS10 ID-011). Merge aws/transcribe into amazon/transcribe so these rows do not split across two records."
+  },
+  {
+   "orphan_id": "azure/realtime-stt",
+   "catalog_id": "microsoft/azure-transcribe",
+   "proposal_confidence": "medium",
+   "verdict": "confirmed",
+   "reason": "AssemblyAI ran 'Azure Realtime STT' at default settings, 2026-08-19..09-11 (Table 25). Azure real-time recognition had no model parameter until Speech SDK 1.52 (2026-September release, 'Added streaming model selection'). With no model selected, the service uses the default standard base model for the locale. That is the rolling service the catalog record defines, and its route includes real-time via the Speech SDK.",
+   "evidence": [
+    "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/releasenotes (SDK 1.52 entry; read 2026-12-13)",
+    "catalog record microsoft/azure-transcribe"
+   ],
+   "caveats": "Service-level identity only; no per-run base-model id is published. The rows currently sit under the duplicate WS05 record azure/speech-to-text (WS10 ID-011). Merge it into microsoft/azure-transcribe."
+  },
+  {
+   "orphan_id": "microsoft/azure-speech-realtime",
+   "catalog_id": "microsoft/azure-transcribe",
+   "proposal_confidence": "medium",
+   "verdict": "confirmed",
+   "reason": "AA's hostApiId is azure.cognitiveservices.speech (Real time, SDK 1.31.0). That SDK predates the model selection added in SDK 1.52, so AA's rolling measurements to 2026-12-12 use the default standard real-time base model. Pipecat's Azure integration runs with model 'N/A', meaning no model is selected and the default applies. Both are the rolling standard service the catalog record covers.",
+   "evidence": [
+    "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/releasenotes (read 2026-12-13)",
+    "model-benchmarks.csv AA/Pipecat rows"
+   ],
+   "caveats": "Service-level identity only. If Microsoft has changed the default real-time model since SDK 1.52, later rows could reflect it; nothing found says the default changed."
+  },
+  {
+   "orphan_id": "microsoft/azure-batch-transcription",
+   "catalog_id": "microsoft/azure-transcribe",
+   "proposal_confidence": "medium",
+   "verdict": "confirmed",
+   "reason": "AssemblyAI ran Azure batch transcription at default settings (Aug-Nov 2026, English-first locale candidate list). Batch transcription with no model URI uses the default standard base model. Whisper and LLM Speech need explicit selection (a Whisper base-model URI, or enhancedMode on fast transcription only), so default batch runs cannot be either of them. The catalog record covers the batch route.",
+   "evidence": [
+    "catalog record microsoft/azure-transcribe (S-WS01A-026, S-WS01A-029)",
+    "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/llm-speech (read 2026-12-13)"
+   ],
+   "caveats": "Service-level identity; dated base-model ids are not reported by AssemblyAI."
+  },
+  {
+   "orphan_id": "microsoft/azure-speech",
+   "catalog_id": "microsoft/azure-transcribe",
+   "proposal_confidence": "low",
+   "verdict": "uncertain",
+   "reason": "Picovoice's engine calls the Azure Speech SDK with only key, region and language (no model), so it measured the default standard model, in both batch and real-time engines. However, the README gives no run date and no cloud API version. The requirements pin azure-cognitiveservices-speech==1.46.0, but the published tables may predate that pin. The base-model generation actually measured is therefore unknown, and attributing these 11 rows to the current rolling record could mix in an older generation.",
+   "evidence": [
+    "https://raw.githubusercontent.com/Picovoice/speech-to-text-benchmark/master/engine.py",
+    "https://raw.githubusercontent.com/Picovoice/speech-to-text-benchmark/master/README.md",
+    "https://raw.githubusercontent.com/Picovoice/speech-to-text-benchmark/master/requirements.txt (read 2026-12-13)"
+   ],
+   "caveats": "Acceptable to attach as 'historical, generation unknown' rows if the merger keeps them out of current-model rankings."
+  },
+  {
+   "orphan_id": "microsoft/azure-speech-11-2026",
+   "catalog_id": "microsoft/azure-llm-speech",
+   "proposal_confidence": "medium",
+   "verdict": "uncertain",
+   "reason": "The only link is the name. Microsoft's LLM Speech page says 'The current release is Azure LLM Speech 11-2026', but AA's label is 'Azure Speech 11-2026', without 'LLM'. Neither AA's leaderboard nor its Azure model page gives a description, API id or mode. The AA price ($6.00 per 1,000 min, about $0.36/h) is the fast-transcription meter, which both the default 'Azure Transcribe' fast model and LLM Speech (enhanced mode) use, so price does not tell them apart. MAI-Transcribe-1.5 is also listed at $6.00. AA might be benchmarking default fast transcription with a date label.",
+   "evidence": [
+    "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/llm-speech (read 2026-12-13)",
+    "https://artificialanalysis.ai/speech-to-text and /speech-to-text/models/azure (read 2026-12-13)"
+   ],
+   "caveats": "Resolve by asking AA, or by finding an AA methodology note that says whether enhancedMode was enabled."
+  },
+  {
+   "orphan_id": "openai/whisper-(api,-2023)",
+   "catalog_id": "openai/whisper-large-v2",
+   "proposal_confidence": "medium",
+   "verdict": "confirmed",
+   "reason": "Koenecke et al. (arXiv 2402.08021v2) ran 'the default Whisper API' on 2023-04-01, 2023-04-28, 2023-05-03 and 2023-12-11. Throughout 2023 the OpenAI transcription API had a single model id, whisper-1. OpenAI's API reference describes whisper-1 as 'powered by our open source Whisper V2 model', and OpenAI never moved whisper-1 to v3. The catalog record openai/whisper-large-v2 includes the whisper-1 route.",
+   "evidence": [
+    "https://arxiv.org/html/2402.08021v2 (read 2026-12-13)",
+    "catalog record openai/whisper-large-v2 route whisper-1 (S-WS01C-108)"
+   ],
+   "caveats": "The paper does not print the model id. Hosted whisper-1 may apply OpenAI-side pre- and post-processing, so label the row as API-hosted."
+  }
+ ],
+ "counts": {
+  "confirmed": 27,
+  "refuted": 1,
+  "uncertain": 3
+ },
+ "method": "Each proposal was tested against the orphan's benchmark rows (model-benchmarks.csv, orphans.csv), the catalog record (model-catalog.json), and live official pages (vendor docs, HF Hub API, evaluator harness code), checking size, version/snapshot, release date, streaming vs batch product, and language variant. Contract rule applied: a separately named streaming model with its own API id is a separate record unless official docs say it is the same model; quantized or format-converted hosts of the same checkpoint count as the same model. Only 'confirmed' verdicts go into data/model-aliases.json.",
+ "notes": [
+  "Rows of several orphans were already re-keyed in model-benchmarks.csv by WS10 (speechmatics/*-realtime, aws/transcribe-streaming -> aws/transcribe, azure/realtime-stt -> azure/speech-to-text, fluidinference/parakeet-ultra-coreml, mistral/voxtral-mini-transcribe-v2, facebook/omniasr_llm_7b_v2); the aliases still map stale references.",
+  "Duplicate catalog records still to merge (not decided here): aws/transcribe vs amazon/transcribe; azure/speech-to-text vs microsoft/azure-transcribe; mistral/voxtral-mini-transcribe-3-0 (WS05) vs mistralai/voxtral-mini-transcribe-3-0 / -realtime-3-0.",
+  "hf-audio/moss-transcribe-diarize-hf rows are exact duplicates of upstream rows; de-duplicate after aliasing."
+ ],
+ "access_date": "2026-12-13"
+}

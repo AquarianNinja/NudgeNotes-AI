@@ -1,0 +1,244 @@
+{
+ "_doc": "Evaluator family 'oal' (Hugging Face Open ASR Leaderboard: HF Community Evals YAML, arXiv 2510.06961 v4 snapshot, relays in model cards). Curated 2026-12-13 (attempt 1). Two eras are kept apart: pre-2026-06-24 (old Whisper-style English normaliser, A100, ESB pre-cleaning sets) and the post-change v1.18.0 board (kaldialign compound-merge normaliser, H200, cleaned/private sets) relayed in the Cohere Transcribe 2 card. Deliberately excluded keys are listed in the curator summary.",
+ "tag_vocabulary": [],
+ "groups": [
+  {
+   "group_id": "oal-ce-ami-esb-wer",
+   "title": "Open ASR Leaderboard (pre-2026-06 era) - AMI test (ESB config, IHM, pre-cleaning), short-form WER, leaderboard-confirmed Community Evals entries",
+   "rationale": "Only Community Evals rows tiered B (leaderboard origin confirmed by an HF-staff PR or by the entry's mean matching the arXiv v4 snapshot), all from the old normaliser era (runs include TED-LIUM, removed 2026-05-20); owner-authored or unverified (tier C) YAMLs are left out because they cannot be separated from self-reports. ESB AMI is the close-talk IHM condition, i.e. conversational meeting speech but not far-field.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": ["wer-batch"],
+   "include": [{"evaluator": "^HF Community Evals", "dataset": "^AMI Meeting Corpus$", "subset": "pre-cleaning", "metric": "^WER$", "tier": "^B$"}]
+  },
+  {
+   "group_id": "oal-ce-earnings22-esb-wer",
+   "title": "Open ASR Leaderboard (pre-2026-06 era) - Earnings22 ESB ~5 h short-segment subset, original references, short-form WER, leaderboard-confirmed entries",
+   "rationale": "Same selection as the AMI group (tier B Community Evals rows, old normaliser, pre Earnings22-Cleaned-AA-chunked switch of 2026-08-21). Earnings calls are spontaneous multi-speaker business speech, the closest public proxy to meeting content in this leaderboard.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": ["wer-batch"],
+   "include": [{"evaluator": "^HF Community Evals", "dataset": "^Earnings22$", "subset": "ESB ~5 h", "metric": "^WER$", "tier": "^B$"}]
+  },
+  {
+   "group_id": "oal-ce-gigaspeech-wer",
+   "title": "Open ASR Leaderboard (pre-2026-06 era) - GigaSpeech test (pre-cleaning), short-form WER, leaderboard-confirmed entries",
+   "rationale": "Tier B Community Evals rows of the old normaliser era on the original GigaSpeech test (before the 2026-07-07 switch to Gigaspeech-Cleaned). Podcast/YouTube broadcast-style speech.",
+   "direction": "lower",
+   "relevance_level": 4,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": ["wer-batch"],
+   "include": [{"evaluator": "^HF Community Evals", "dataset": "^GigaSpeech$", "subset": "pre-cleaning", "metric": "^WER$", "tier": "^B$"}]
+  },
+  {
+   "group_id": "oal-ce-librispeech-clean-wer",
+   "title": "Open ASR Leaderboard (pre-2026-06 era) - LibriSpeech test.clean (ESB), short-form WER, leaderboard-confirmed entries",
+   "rationale": "Tier B Community Evals rows of the old normaliser era; read audiobook speech, kept separate from test.other.",
+   "direction": "lower",
+   "relevance_level": 4,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": ["wer-batch"],
+   "include": [{"evaluator": "^HF Community Evals", "dataset": "^LibriSpeech$", "subset": "^test\\.clean", "metric": "^WER$", "tier": "^B$"}]
+  },
+  {
+   "group_id": "oal-ce-librispeech-other-wer",
+   "title": "Open ASR Leaderboard (pre-2026-06 era) - LibriSpeech test.other (ESB), short-form WER, leaderboard-confirmed entries",
+   "rationale": "Tier B Community Evals rows of the old normaliser era; harder read audiobook speech, kept separate from test.clean.",
+   "direction": "lower",
+   "relevance_level": 4,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": ["wer-batch"],
+   "include": [{"evaluator": "^HF Community Evals", "dataset": "^LibriSpeech$", "subset": "^test\\.other", "metric": "^WER$", "tier": "^B$"}]
+  },
+  {
+   "group_id": "oal-ce-spgispeech-wer",
+   "title": "Open ASR Leaderboard (pre-2026-06 era) - SPGISpeech test (ESB), short-form WER, leaderboard-confirmed entries",
+   "rationale": "Tier B Community Evals rows of the old normaliser era; SPGISpeech is professionally transcribed, largely prepared earnings-call speech treated as read/broadcast by the scoring brief.",
+   "direction": "lower",
+   "relevance_level": 4,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": ["wer-batch"],
+   "include": [{"evaluator": "^HF Community Evals", "dataset": "^SPGISpeech$", "metric": "^WER$", "tier": "^B$"}]
+  },
+  {
+   "group_id": "oal-ce-tedlium3-wer",
+   "title": "Open ASR Leaderboard (pre-2026-06 era) - TED-LIUM v3 test (ESB), short-form WER, leaderboard-confirmed entries",
+   "rationale": "Tier B Community Evals rows of the old normaliser era; TED-LIUM was removed from the leaderboard on 2026-05-20, so these values all predate the normaliser change. Prepared single-speaker talks.",
+   "direction": "lower",
+   "relevance_level": 4,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": ["wer-batch"],
+   "include": [{"evaluator": "^HF Community Evals", "dataset": "^TED-LIUM v3$", "metric": "^WER$", "tier": "^B$"}]
+  },
+  {
+   "group_id": "oal-ce-voxpopuli-wer",
+   "title": "Open ASR Leaderboard (pre-2026-06 era) - VoxPopuli test, original references (ESB), short-form WER, leaderboard-confirmed entries",
+   "rationale": "Tier B Community Evals rows of the old normaliser era on the original (uncleaned) references; the AA-cleaned VoxPopuli row is a different reference set and is not included. Parliamentary speech.",
+   "direction": "lower",
+   "relevance_level": 4,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": ["wer-batch"],
+   "include": [{"evaluator": "^HF Community Evals", "dataset": "^VoxPopuli$", "subset": "original references", "metric": "^WER$", "tier": "^B$"}]
+  },
+  {
+   "group_id": "oal-arxiv-v4-shortform-avg-wer",
+   "title": "Open ASR Leaderboard arXiv 2510.06961 v4 snapshot (2026-03-27) - short-form English 8-set macro-average WER (models without published components)",
+   "rationale": "One snapshot, one A100 run, old normaliser; B-WS02-012 is the same paper value (6.67) under the catalogued CrisperWhisper id and replaces the orphan-id duplicate B-WS03-1727. Models whose 8 per-dataset components are in the oal-ce-* groups (their YAML means equal these snapshot values) are excluded here so the composite and its components are never both counted; this leaves API and open models whose components are not in the data.",
+   "direction": "lower",
+   "relevance_level": 4,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": ["wer-batch"],
+   "include": [
+    {"evaluator": "^HF Open ASR Leaderboard \\(arXiv 2510\\.06961 v4 snapshot\\)$", "dataset": "^Open ASR Leaderboard short-form English average", "metric": "^WER$"},
+    {"benchmark_ids": ["B-WS02-012"]}
+   ],
+   "exclude": [
+    {"model_id": "^(coherelabs/cohere-transcribe-03-2026|distil-whisper/distil-large-v3\\.5|microsoft/phi-4-multimodal-instruct|nvidia/canary-1b|nvidia/canary-1b-v2|nvidia/parakeet-tdt-0\\.6b-v2|openai/whisper-large-v3|qwen/qwen3-asr-1\\.7b|nvidia/stt_en_fastconformer_ctc_large)$"},
+    {"benchmark_ids": ["B-WS03-1727"]}
+   ]
+  },
+  {
+   "group_id": "oal-arxiv-v4-longform-avg-wer",
+   "title": "Open ASR Leaderboard arXiv 2510.06961 v4 snapshot - long-form English average WER (Earnings21, Earnings22, TED-LIUM v3 long-form, CORAAL; full recordings)",
+   "rationale": "One snapshot, old normaliser, full recordings with model-specific chunking; components are not published, so the average is the finest available. Mostly long earnings calls and conversational CORAAL interviews, so it measures long-audio stability on conversational speech.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": ["wer-batch", "longform"],
+   "include": [{"evaluator": "^HF Open ASR Leaderboard \\(arXiv 2510\\.06961 v4 snapshot\\)$", "dataset": "^Open ASR Leaderboard long-form English", "metric": "^WER$"}]
+  },
+  {
+   "group_id": "oal-arxiv-v4-multilingual-de-wer",
+   "title": "Open ASR Leaderboard arXiv v4 snapshot - multilingual track, German (average over CoVoST-2, FLEURS, MLS)",
+   "rationale": "Per-language component of the multilingual average (the average itself is not used); one snapshot, pre-2026-06 multilingual normaliser, A100.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": ["multilingual"],
+   "include": [{"evaluator": "^HF Open ASR Leaderboard \\(arXiv 2510\\.06961 v4 snapshot\\)$", "dataset": "^Open ASR Leaderboard multilingual", "subset": "^de$", "metric": "^WER$"}]
+  },
+  {
+   "group_id": "oal-arxiv-v4-multilingual-fr-wer",
+   "title": "Open ASR Leaderboard arXiv v4 snapshot - multilingual track, French (average over CoVoST-2, FLEURS, MLS)",
+   "rationale": "Per-language component of the multilingual average (the average itself is not used); one snapshot, pre-2026-06 multilingual normaliser, A100.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": ["multilingual"],
+   "include": [{"evaluator": "^HF Open ASR Leaderboard \\(arXiv 2510\\.06961 v4 snapshot\\)$", "dataset": "^Open ASR Leaderboard multilingual", "subset": "^fr$", "metric": "^WER$"}]
+  },
+  {
+   "group_id": "oal-arxiv-v4-multilingual-it-wer",
+   "title": "Open ASR Leaderboard arXiv v4 snapshot - multilingual track, Italian (average over CoVoST-2, FLEURS, MLS)",
+   "rationale": "Per-language component of the multilingual average (the average itself is not used); one snapshot, pre-2026-06 multilingual normaliser, A100.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": ["multilingual"],
+   "include": [{"evaluator": "^HF Open ASR Leaderboard \\(arXiv 2510\\.06961 v4 snapshot\\)$", "dataset": "^Open ASR Leaderboard multilingual", "subset": "^it$", "metric": "^WER$"}]
+  },
+  {
+   "group_id": "oal-arxiv-v4-multilingual-es-wer",
+   "title": "Open ASR Leaderboard arXiv v4 snapshot - multilingual track, Spanish (average over CoVoST-2, FLEURS, MLS)",
+   "rationale": "Per-language component of the multilingual average (the average itself is not used); one snapshot, pre-2026-06 multilingual normaliser, A100.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": ["multilingual"],
+   "include": [{"evaluator": "^HF Open ASR Leaderboard \\(arXiv 2510\\.06961 v4 snapshot\\)$", "dataset": "^Open ASR Leaderboard multilingual", "subset": "^es$", "metric": "^WER$"}]
+  },
+  {
+   "group_id": "oal-arxiv-v4-multilingual-pt-wer",
+   "title": "Open ASR Leaderboard arXiv v4 snapshot - multilingual track, Portuguese (average over CoVoST-2, FLEURS, MLS)",
+   "rationale": "Per-language component of the multilingual average (the average itself is not used); one snapshot, pre-2026-06 multilingual normaliser, A100.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": ["multilingual"],
+   "include": [{"evaluator": "^HF Open ASR Leaderboard \\(arXiv 2510\\.06961 v4 snapshot\\)$", "dataset": "^Open ASR Leaderboard multilingual", "subset": "^pt$", "metric": "^WER$"}]
+  },
+  {
+   "group_id": "oal-arxiv-v4-shortform-rtfx-a100",
+   "title": "Open ASR Leaderboard arXiv v4 snapshot - short-form English RTFx, 1x A100-SXM4-80GB, batch 64",
+   "rationale": "Batch throughput from the same snapshot run as the WER (open models only; API entries have no RTFx here), one hardware class. Community Evals RTFx rows are not used: their hardware is not stated and eras are mixed.",
+   "direction": "higher",
+   "relevance_level": 4,
+   "expected_unit": "x",
+   "route_policy": "best",
+   "tags": ["speed-local-gpu"],
+   "include": [{"evaluator": "^HF Open ASR Leaderboard \\(arXiv 2510\\.06961 v4 snapshot\\)$", "dataset": "^Open ASR Leaderboard short-form English average", "metric": "^RTFx$", "hardware": "A100"}]
+  },
+  {
+   "group_id": "oal-arxiv-v4-longform-rtfx-a100",
+   "title": "Open ASR Leaderboard arXiv v4 snapshot - long-form English RTFx (full recordings), 1x A100-SXM4-80GB",
+   "rationale": "Throughput on full long recordings from the same snapshot and hardware; captures chunking overhead that short-form RTFx hides (e.g. Canary-Qwen 418 short vs 16 long), which matters for hour-long meetings.",
+   "direction": "higher",
+   "relevance_level": 2,
+   "expected_unit": "x",
+   "route_policy": "best",
+   "tags": ["speed-local-gpu"],
+   "include": [{"evaluator": "^HF Open ASR Leaderboard \\(arXiv 2510\\.06961 v4 snapshot\\)$", "dataset": "^Open ASR Leaderboard long-form English", "metric": "^RTFx$", "hardware": "A100"}]
+  },
+  {
+   "group_id": "oal-arxiv-v4-multilingual-rtfx-a100",
+   "title": "Open ASR Leaderboard arXiv v4 snapshot - multilingual track RTFx, 1x A100-SXM4-80GB",
+   "rationale": "Throughput of the multilingual run (CoVoST-2, FLEURS, MLS) from the same snapshot and hardware; a distinct workload from the English runs, not a composite of them.",
+   "direction": "higher",
+   "relevance_level": 3,
+   "expected_unit": "x",
+   "route_policy": "best",
+   "tags": ["speed-local-gpu"],
+   "include": [{"evaluator": "^HF Open ASR Leaderboard \\(arXiv 2510\\.06961 v4 snapshot\\)$", "dataset": "^Open ASR Leaderboard multilingual", "metric": "^RTFx$", "hardware": "A100"}]
+  },
+  {
+   "group_id": "oal-v1180-relay-ami-cleaned-wer",
+   "title": "Open ASR Leaderboard v1.18.0 (post-2026-06 normaliser, H200) - AMI-Cleaned test, short-form WER, competitor rows relayed in the Cohere Transcribe 2 card",
+   "rationale": "Post-change era, kept apart from the pre-change groups; all rows come from one relay of one board version (2026-12-04), tier C because the live board could not be read. Cohere's own 2.0/Nano rows are vendor-supplied under another evaluator and are not in this group; the Nemotron row does not state BF16 vs FP8.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": ["wer-batch"],
+   "include": [{"evaluator": "^Open ASR Leaderboard v1\\.18\\.0 \\(relayed in Cohere Transcribe 2 card\\)$", "dataset": "^AMI \\(OAL AMI-Cleaned\\)$", "metric": "^WER$"}]
+  },
+  {
+   "group_id": "oal-v1180-relay-private-conversational-wer",
+   "title": "Open ASR Leaderboard v1.18.0 (post-2026-06 normaliser, H200) - private held-out conversational set, WER, relayed in the Cohere Transcribe 2 card",
+   "rationale": "Same relay and board version as the AMI-Cleaned group (tier C); held-out conversational English, so contamination risk is lower than for the public sets. The Gladia-cited private-track rows are a different relay/version and are not mixed in.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": ["wer-batch"],
+   "include": [{"evaluator": "^Open ASR Leaderboard v1\\.18\\.0 \\(relayed in Cohere Transcribe 2 card\\)$", "dataset": "^OAL Private \\(conversational\\)$", "metric": "^WER$"}]
+  },
+  {
+   "group_id": "oal-v1180-relay-rtfx-h200",
+   "title": "Open ASR Leaderboard v1.18.0 - pooled RTFx over the 7 public English sets, 1x H200, fastest published configuration, relayed in the Cohere Transcribe 2 card",
+   "rationale": "H200 is a different hardware class from the A100 snapshot, so this is a separate speed group; open models only, one relay of one board version (tier C).",
+   "direction": "higher",
+   "relevance_level": 4,
+   "expected_unit": "x",
+   "route_policy": "best",
+   "tags": ["speed-local-gpu"],
+   "include": [{"evaluator": "^Open ASR Leaderboard v1\\.18\\.0 \\(relayed in Cohere Transcribe 2 card\\)$", "dataset": "^OAL EN 7 public sets$", "metric": "^RTFx$", "hardware": "H200"}]
+  }
+ ]
+}

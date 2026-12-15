@@ -1,0 +1,1112 @@
+{
+ "groups": [
+  {
+   "group_id": "diar-openbench-aishell4-der",
+   "title": "Argmax OpenBench - AISHELL-4, DER (no collar, overlap scored, vendor defaults)",
+   "rationale": "AISHELL-4 is far-field Mandarin meeting-room audio (4-8 speakers). One Argmax OpenBench run (S-WS05-018, 2026-09-22; AWS 2025-02-17): same harness, no collar, overlap scored, vendor defaults; cloud APIs tier B, Argmax SpeakerKit rows (community-1, Sortformer v2.1, Nemotron 3) tier C; Deepgram ran the deprecated v1 diarizer (diarize=true). Deepgram's 96/95 % DER is excluded: OpenBench attributes it to language auto-detect failing on Mandarin (configuration artefact).",
+   "direction": "lower",
+   "relevance_level": 1,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^Argmax OpenBench \\(vendor-run harness\\)$",
+     "dataset": "^AISHELL\\-4$",
+     "subset": "^$",
+     "metric": "^DER$",
+     "condition": "no collar; pyannote global aggregation"
+    }
+   ],
+   "exclude": [
+    {
+     "model_id": "^deepgram/nova-3$"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-openbench-ami-ihm-fa-der",
+   "title": "Argmax OpenBench - AMI IHM (forced-alignment refs), DER (no collar, overlap scored, vendor defaults)",
+   "rationale": "AMI headset-mix (close-talk) meetings on forced-alignment (FA) references; down-weighted x0.5 because FA references favour FA-trained systems (Nemotron 3 / Sortformer; WS05 C3, S-WS05-025). One Argmax OpenBench run (S-WS05-018, 2026-09-22; AWS 2025-02-17): same harness, no collar, overlap scored, vendor defaults; cloud APIs tier B, Argmax SpeakerKit rows (community-1, Sortformer v2.1, Nemotron 3) tier C; Deepgram ran the deprecated v1 diarizer (diarize=true).",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^Argmax OpenBench \\(vendor-run harness\\)$",
+     "dataset": "^AMI$",
+     "subset": "^IHM\\ \\(forced\\-alignment\\ refs\\)$",
+     "metric": "^DER$",
+     "condition": "no collar; pyannote global aggregation"
+    }
+   ],
+   "weight_multiplier": 0.5
+  },
+  {
+   "group_id": "diar-openbench-ami-sdm-fa-der",
+   "title": "Argmax OpenBench - AMI SDM (forced-alignment refs), DER (no collar, overlap scored, vendor defaults)",
+   "rationale": "AMI single-distant-microphone meetings on forced-alignment (FA) references; down-weighted x0.5 because FA references favour FA-trained systems (Nemotron 3 / Sortformer; WS05 C3, S-WS05-025). One Argmax OpenBench run (S-WS05-018, 2026-09-22; AWS 2025-02-17): same harness, no collar, overlap scored, vendor defaults; cloud APIs tier B, Argmax SpeakerKit rows (community-1, Sortformer v2.1, Nemotron 3) tier C; Deepgram ran the deprecated v1 diarizer (diarize=true).",
+   "direction": "lower",
+   "relevance_level": 1,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^Argmax OpenBench \\(vendor-run harness\\)$",
+     "dataset": "^AMI$",
+     "subset": "^SDM\\ \\(forced\\-alignment\\ refs\\)$",
+     "metric": "^DER$",
+     "condition": "no collar; pyannote global aggregation"
+    }
+   ],
+   "weight_multiplier": 0.5
+  },
+  {
+   "group_id": "diar-openbench-ava-avd-der",
+   "title": "Argmax OpenBench - AVA-AVD, DER (no collar, overlap scored, vendor defaults)",
+   "rationale": "AVA-AVD is movie audio (scripted/acted dialogue with music and effects), i.e. broadcast-like. One Argmax OpenBench run (S-WS05-018, 2026-09-22; AWS 2025-02-17): same harness, no collar, overlap scored, vendor defaults; cloud APIs tier B, Argmax SpeakerKit rows (community-1, Sortformer v2.1, Nemotron 3) tier C; Deepgram ran the deprecated v1 diarizer (diarize=true).",
+   "direction": "lower",
+   "relevance_level": 4,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^Argmax OpenBench \\(vendor-run harness\\)$",
+     "dataset": "^AVA\\-AVD$",
+     "subset": "^$",
+     "metric": "^DER$",
+     "condition": "no collar; pyannote global aggregation"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-openbench-alimeeting-der",
+   "title": "Argmax OpenBench - AliMeeting, DER (no collar, overlap scored, vendor defaults)",
+   "rationale": "AliMeeting is Mandarin meeting-room audio (2-4 speakers, heavy overlap). One Argmax OpenBench run (S-WS05-018, 2026-09-22; AWS 2025-02-17): same harness, no collar, overlap scored, vendor defaults; cloud APIs tier B, Argmax SpeakerKit rows (community-1, Sortformer v2.1, Nemotron 3) tier C; Deepgram ran the deprecated v1 diarizer (diarize=true). Deepgram's 96/95 % DER is excluded: OpenBench attributes it to language auto-detect failing on Mandarin (configuration artefact).",
+   "direction": "lower",
+   "relevance_level": 1,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^Argmax OpenBench \\(vendor-run harness\\)$",
+     "dataset": "^AliMeeting$",
+     "subset": "^$",
+     "metric": "^DER$",
+     "condition": "no collar; pyannote global aggregation"
+    }
+   ],
+   "exclude": [
+    {
+     "model_id": "^deepgram/nova-3$"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-openbench-callhome-der",
+   "title": "Argmax OpenBench - CALLHOME, DER (no collar, overlap scored, vendor defaults)",
+   "rationale": "CALLHOME is multilingual conversational telephone speech. One Argmax OpenBench run (S-WS05-018, 2026-09-22; AWS 2025-02-17): same harness, no collar, overlap scored, vendor defaults; cloud APIs tier B, Argmax SpeakerKit rows (community-1, Sortformer v2.1, Nemotron 3) tier C; Deepgram ran the deprecated v1 diarizer (diarize=true).",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^Argmax OpenBench \\(vendor-run harness\\)$",
+     "dataset": "^CALLHOME$",
+     "subset": "^$",
+     "metric": "^DER$",
+     "condition": "no collar; pyannote global aggregation"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-openbench-dihard3-der",
+   "title": "Argmax OpenBench - DIHARD III, DER (no collar, overlap scored, vendor defaults)",
+   "rationale": "DIHARD III mixes 11 conversational domains (telephone, interviews, meetings, restaurant, web video). One Argmax OpenBench run (S-WS05-018, 2026-09-22; AWS 2025-02-17): same harness, no collar, overlap scored, vendor defaults; cloud APIs tier B, Argmax SpeakerKit rows (community-1, Sortformer v2.1, Nemotron 3) tier C; Deepgram ran the deprecated v1 diarizer (diarize=true).",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^Argmax OpenBench \\(vendor-run harness\\)$",
+     "dataset": "^DIHARD\\ III$",
+     "subset": "^$",
+     "metric": "^DER$",
+     "condition": "no collar; pyannote global aggregation"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-openbench-earnings21-der",
+   "title": "Argmax OpenBench - Earnings-21, DER (no collar, overlap scored, vendor defaults)",
+   "rationale": "Earnings-21 is earnings-call audio (many speakers, telephone-bridge quality). One Argmax OpenBench run (S-WS05-018, 2026-09-22; AWS 2025-02-17): same harness, no collar, overlap scored, vendor defaults; cloud APIs tier B, Argmax SpeakerKit rows (community-1, Sortformer v2.1, Nemotron 3) tier C; Deepgram ran the deprecated v1 diarizer (diarize=true).",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^Argmax OpenBench \\(vendor-run harness\\)$",
+     "dataset": "^Earnings\\-21$",
+     "subset": "^$",
+     "metric": "^DER$",
+     "condition": "no collar; pyannote global aggregation"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-openbench-ego4d-der",
+   "title": "Argmax OpenBench - Ego4D, DER (no collar, overlap scored, vendor defaults)",
+   "rationale": "Ego4D is egocentric everyday conversation from head-worn cameras (noisy, distant, in-the-wild) - a stress condition, not meeting audio. One Argmax OpenBench run (S-WS05-018, 2026-09-22; AWS 2025-02-17): same harness, no collar, overlap scored, vendor defaults; cloud APIs tier B, Argmax SpeakerKit rows (community-1, Sortformer v2.1, Nemotron 3) tier C; Deepgram ran the deprecated v1 diarizer (diarize=true).",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^Argmax OpenBench \\(vendor-run harness\\)$",
+     "dataset": "^Ego4D$",
+     "subset": "^$",
+     "metric": "^DER$",
+     "condition": "no collar; pyannote global aggregation"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-openbench-msdwild-der",
+   "title": "Argmax OpenBench - MSDWild, DER (no collar, overlap scored, vendor defaults)",
+   "rationale": "MSDWild is in-the-wild multi-party video conversation - a stress condition, not meeting audio. One Argmax OpenBench run (S-WS05-018, 2026-09-22; AWS 2025-02-17): same harness, no collar, overlap scored, vendor defaults; cloud APIs tier B, Argmax SpeakerKit rows (community-1, Sortformer v2.1, Nemotron 3) tier C; Deepgram ran the deprecated v1 diarizer (diarize=true).",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^Argmax OpenBench \\(vendor-run harness\\)$",
+     "dataset": "^MSDWild$",
+     "subset": "^$",
+     "metric": "^DER$",
+     "condition": "no collar; pyannote global aggregation"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-openbench-voxconverse-der",
+   "title": "Argmax OpenBench - VoxConverse, DER (no collar, overlap scored, vendor defaults)",
+   "rationale": "VoxConverse is multi-party broadcast/YouTube debate and talk-show audio (up to 21 speakers) - spontaneous multi-party but broadcast domain, used as a many-speaker stress condition. One Argmax OpenBench run (S-WS05-018, 2026-09-22; AWS 2025-02-17): same harness, no collar, overlap scored, vendor defaults; cloud APIs tier B, Argmax SpeakerKit rows (community-1, Sortformer v2.1, Nemotron 3) tier C; Deepgram ran the deprecated v1 diarizer (diarize=true).",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^Argmax OpenBench \\(vendor-run harness\\)$",
+     "dataset": "^VoxConverse$",
+     "subset": "^$",
+     "metric": "^DER$",
+     "condition": "no collar; pyannote global aggregation"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-openbench-aishell4-spkcount",
+   "title": "Argmax OpenBench - AISHELL-4, speaker-count accuracy (% of files with exact speaker count)",
+   "rationale": "AISHELL-4 is far-field Mandarin meeting-room audio (4-8 speakers). Speaker-count accuracy = share of files where the system outputs exactly the reference number of speakers, same OpenBench run and tiers as the DER groups (S-WS05-018). Deepgram excluded (language auto-detect failure on Mandarin, see DER group). Sortformer v2.1's 0 % (B-WS05-526; 4-speaker cap) is excluded only because the scorer skips non-positive values.",
+   "direction": "higher",
+   "relevance_level": 1,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-speakercount"
+   ],
+   "include": [
+    {
+     "evaluator": "^Argmax OpenBench \\(vendor-run harness\\)$",
+     "dataset": "^AISHELL\\-4$",
+     "subset": "^$",
+     "metric": "^speaker_count_accuracy$"
+    }
+   ],
+   "exclude": [
+    {
+     "model_id": "^deepgram/nova-3$"
+    },
+    {
+     "benchmark_ids": [
+      "B-WS05-526"
+     ]
+    }
+   ]
+  },
+  {
+   "group_id": "diar-openbench-ami-ihm-fa-spkcount",
+   "title": "Argmax OpenBench - AMI IHM (forced-alignment refs), speaker-count accuracy (% of files with exact speaker count)",
+   "rationale": "AMI headset-mix (close-talk) meetings on forced-alignment (FA) references. Speaker-count accuracy = share of files where the system outputs exactly the reference number of speakers, same OpenBench run and tiers as the DER groups (S-WS05-018). [2026-12-14 wiring decision W4: same AMI meetings as the sdm spkcount group; each weighted 0.5 (like their DER twins)]",
+   "direction": "higher",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-speakercount"
+   ],
+   "include": [
+    {
+     "evaluator": "^Argmax OpenBench \\(vendor-run harness\\)$",
+     "dataset": "^AMI$",
+     "subset": "^IHM\\ \\(forced\\-alignment\\ refs\\)$",
+     "metric": "^speaker_count_accuracy$"
+    }
+   ],
+   "weight_multiplier": 0.5
+  },
+  {
+   "group_id": "diar-openbench-ami-sdm-fa-spkcount",
+   "title": "Argmax OpenBench - AMI SDM (forced-alignment refs), speaker-count accuracy (% of files with exact speaker count)",
+   "rationale": "AMI single-distant-microphone meetings on forced-alignment (FA) references. Speaker-count accuracy = share of files where the system outputs exactly the reference number of speakers, same OpenBench run and tiers as the DER groups (S-WS05-018). [2026-12-14 wiring decision W4: same AMI meetings as the ihm spkcount group; each weighted 0.5 (like their DER twins)]",
+   "direction": "higher",
+   "relevance_level": 1,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-speakercount"
+   ],
+   "include": [
+    {
+     "evaluator": "^Argmax OpenBench \\(vendor-run harness\\)$",
+     "dataset": "^AMI$",
+     "subset": "^SDM\\ \\(forced\\-alignment\\ refs\\)$",
+     "metric": "^speaker_count_accuracy$"
+    }
+   ],
+   "weight_multiplier": 0.5
+  },
+  {
+   "group_id": "diar-openbench-ava-avd-spkcount",
+   "title": "Argmax OpenBench - AVA-AVD, speaker-count accuracy (% of files with exact speaker count)",
+   "rationale": "AVA-AVD is movie audio (scripted/acted dialogue with music and effects), i.e. broadcast-like. Speaker-count accuracy = share of files where the system outputs exactly the reference number of speakers, same OpenBench run and tiers as the DER groups (S-WS05-018).",
+   "direction": "higher",
+   "relevance_level": 4,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-speakercount"
+   ],
+   "include": [
+    {
+     "evaluator": "^Argmax OpenBench \\(vendor-run harness\\)$",
+     "dataset": "^AVA\\-AVD$",
+     "subset": "^$",
+     "metric": "^speaker_count_accuracy$"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-openbench-alimeeting-spkcount",
+   "title": "Argmax OpenBench - AliMeeting, speaker-count accuracy (% of files with exact speaker count)",
+   "rationale": "AliMeeting is Mandarin meeting-room audio (2-4 speakers, heavy overlap). Speaker-count accuracy = share of files where the system outputs exactly the reference number of speakers, same OpenBench run and tiers as the DER groups (S-WS05-018). Deepgram excluded (language auto-detect failure on Mandarin, see DER group).",
+   "direction": "higher",
+   "relevance_level": 1,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-speakercount"
+   ],
+   "include": [
+    {
+     "evaluator": "^Argmax OpenBench \\(vendor-run harness\\)$",
+     "dataset": "^AliMeeting$",
+     "subset": "^$",
+     "metric": "^speaker_count_accuracy$"
+    }
+   ],
+   "exclude": [
+    {
+     "model_id": "^deepgram/nova-3$"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-openbench-callhome-spkcount",
+   "title": "Argmax OpenBench - CALLHOME, speaker-count accuracy (% of files with exact speaker count)",
+   "rationale": "CALLHOME is multilingual conversational telephone speech. Speaker-count accuracy = share of files where the system outputs exactly the reference number of speakers, same OpenBench run and tiers as the DER groups (S-WS05-018).",
+   "direction": "higher",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-speakercount"
+   ],
+   "include": [
+    {
+     "evaluator": "^Argmax OpenBench \\(vendor-run harness\\)$",
+     "dataset": "^CALLHOME$",
+     "subset": "^$",
+     "metric": "^speaker_count_accuracy$"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-openbench-dihard3-spkcount",
+   "title": "Argmax OpenBench - DIHARD III, speaker-count accuracy (% of files with exact speaker count)",
+   "rationale": "DIHARD III mixes 11 conversational domains (telephone, interviews, meetings, restaurant, web video). Speaker-count accuracy = share of files where the system outputs exactly the reference number of speakers, same OpenBench run and tiers as the DER groups (S-WS05-018).",
+   "direction": "higher",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-speakercount"
+   ],
+   "include": [
+    {
+     "evaluator": "^Argmax OpenBench \\(vendor-run harness\\)$",
+     "dataset": "^DIHARD\\ III$",
+     "subset": "^$",
+     "metric": "^speaker_count_accuracy$"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-openbench-earnings21-spkcount",
+   "title": "Argmax OpenBench - Earnings-21, speaker-count accuracy (% of files with exact speaker count)",
+   "rationale": "Earnings-21 is earnings-call audio (many speakers, telephone-bridge quality). Speaker-count accuracy = share of files where the system outputs exactly the reference number of speakers, same OpenBench run and tiers as the DER groups (S-WS05-018).",
+   "direction": "higher",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-speakercount"
+   ],
+   "include": [
+    {
+     "evaluator": "^Argmax OpenBench \\(vendor-run harness\\)$",
+     "dataset": "^Earnings\\-21$",
+     "subset": "^$",
+     "metric": "^speaker_count_accuracy$"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-openbench-ego4d-spkcount",
+   "title": "Argmax OpenBench - Ego4D, speaker-count accuracy (% of files with exact speaker count)",
+   "rationale": "Ego4D is egocentric everyday conversation from head-worn cameras (noisy, distant, in-the-wild) - a stress condition, not meeting audio. Speaker-count accuracy = share of files where the system outputs exactly the reference number of speakers, same OpenBench run and tiers as the DER groups (S-WS05-018).",
+   "direction": "higher",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-speakercount"
+   ],
+   "include": [
+    {
+     "evaluator": "^Argmax OpenBench \\(vendor-run harness\\)$",
+     "dataset": "^Ego4D$",
+     "subset": "^$",
+     "metric": "^speaker_count_accuracy$"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-openbench-msdwild-spkcount",
+   "title": "Argmax OpenBench - MSDWild, speaker-count accuracy (% of files with exact speaker count)",
+   "rationale": "MSDWild is in-the-wild multi-party video conversation - a stress condition, not meeting audio. Speaker-count accuracy = share of files where the system outputs exactly the reference number of speakers, same OpenBench run and tiers as the DER groups (S-WS05-018).",
+   "direction": "higher",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-speakercount"
+   ],
+   "include": [
+    {
+     "evaluator": "^Argmax OpenBench \\(vendor-run harness\\)$",
+     "dataset": "^MSDWild$",
+     "subset": "^$",
+     "metric": "^speaker_count_accuracy$"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-openbench-voxconverse-spkcount",
+   "title": "Argmax OpenBench - VoxConverse, speaker-count accuracy (% of files with exact speaker count)",
+   "rationale": "VoxConverse is multi-party broadcast/YouTube debate and talk-show audio (up to 21 speakers) - spontaneous multi-party but broadcast domain, used as a many-speaker stress condition. Speaker-count accuracy = share of files where the system outputs exactly the reference number of speakers, same OpenBench run and tiers as the DER groups (S-WS05-018).",
+   "direction": "higher",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-speakercount"
+   ],
+   "include": [
+    {
+     "evaluator": "^Argmax OpenBench \\(vendor-run harness\\)$",
+     "dataset": "^VoxConverse$",
+     "subset": "^$",
+     "metric": "^speaker_count_accuracy$"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-nvidia-paper-ami-mhm-fa-der",
+   "title": "NVIDIA Nemotron 3 paper - AMI test MHM (forced-alignment refs), collar 0, DER (offline / 30.4 s latency)",
+   "rationale": "AMI headset-mix (MHM, close-talk) meetings on forced-alignment references, collar 0, overlap scored. Down-weighted x0.5: FA references favour the developer's FA-trained models (WS05 C3). One table of the Nemotron 3 Diarization paper (S-WS05-024, NVIDIA+BUT, tier B, developer-authored): DiariZen large-s80 offline (NVIDIA's run) vs Sortformer v2.1 and Nemotron 3 at the offline-equivalent 30.4 s latency the paper compares, same references and scoring.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-batch"
+   ],
+   "include": [
+    {
+     "benchmark_ids": [
+      "B-WS05-115",
+      "B-WS05-090",
+      "B-WS05-066"
+     ]
+    }
+   ],
+   "weight_multiplier": 0.5
+  },
+  {
+   "group_id": "diar-nvidia-paper-alimeeting-near-fa-der",
+   "title": "NVIDIA Nemotron 3 paper - AliMeeting test near (forced-alignment refs), collar 0, DER (offline / 30.4 s latency)",
+   "rationale": "AliMeeting near-field (headset) channel on forced-alignment references, collar 0, overlap scored. Down-weighted x0.5: FA references favour the developer's FA-trained models (WS05 C3). One table of the Nemotron 3 Diarization paper (S-WS05-024, NVIDIA+BUT, tier B, developer-authored): DiariZen large-s80 offline (NVIDIA's run) vs Sortformer v2.1 and Nemotron 3 at the offline-equivalent 30.4 s latency the paper compares, same references and scoring.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-batch"
+   ],
+   "include": [
+    {
+     "benchmark_ids": [
+      "B-WS05-114",
+      "B-WS05-088",
+      "B-WS05-064"
+     ]
+    }
+   ],
+   "weight_multiplier": 0.5
+  },
+  {
+   "group_id": "diar-nvidia-paper-notsofar-mhm-fa-der",
+   "title": "NVIDIA Nemotron 3 paper - NOTSOFAR-1 MHM full (forced-alignment refs), collar 0, DER (offline / 30.4 s latency)",
+   "rationale": "NOTSOFAR-1 meetings in the paper's MHM (headset-mix, close-talk; label not defined in WS05) condition on forced-alignment references, collar 0, overlap scored. Down-weighted x0.5: FA references favour the developer's FA-trained models (WS05 C3). One table of the Nemotron 3 Diarization paper (S-WS05-024, NVIDIA+BUT, tier B, developer-authored): DiariZen large-s80 offline (NVIDIA's run) vs Sortformer v2.1 and Nemotron 3 at the offline-equivalent 30.4 s latency the paper compares, same references and scoring.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-batch"
+   ],
+   "include": [
+    {
+     "benchmark_ids": [
+      "B-WS05-116",
+      "B-WS05-092",
+      "B-WS05-068"
+     ]
+    }
+   ],
+   "weight_multiplier": 0.5
+  },
+  {
+   "group_id": "diar-nvidia-paper-dihard3-der",
+   "title": "NVIDIA Nemotron 3 paper - DIHARD III eval full, collar 0, DER (offline / 30.4 s latency)",
+   "rationale": "DIHARD III eval (11 conversational domains) with standard references, collar 0, overlap scored. One table of the Nemotron 3 Diarization paper (S-WS05-024, NVIDIA+BUT, tier B, developer-authored): DiariZen large-s80 offline (NVIDIA's run) vs Sortformer v2.1 and Nemotron 3 at the offline-equivalent 30.4 s latency the paper compares, same references and scoring.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-batch"
+   ],
+   "include": [
+    {
+     "benchmark_ids": [
+      "B-WS05-112",
+      "B-WS05-086",
+      "B-WS05-062"
+     ]
+    }
+   ]
+  },
+  {
+   "group_id": "diar-nvidia-paper-callhome-p2-der",
+   "title": "NVIDIA Nemotron 3 paper - CALLHOME part 2 full, collar 0.25 s, DER (offline / 30.4 s latency)",
+   "rationale": "CALLHOME part 2 (telephone conversations) with the customary 0.25 s collar, overlap scored. One table of the Nemotron 3 Diarization paper (S-WS05-024, NVIDIA+BUT, tier B, developer-authored): DiariZen large-s80 offline (NVIDIA's run) vs Sortformer v2.1 and Nemotron 3 at the offline-equivalent 30.4 s latency the paper compares, same references and scoring.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-batch"
+   ],
+   "include": [
+    {
+     "benchmark_ids": [
+      "B-WS05-113",
+      "B-WS05-087",
+      "B-WS05-063"
+     ]
+    }
+   ]
+  },
+  {
+   "group_id": "diar-eth-2spk-der",
+   "title": "ETH Zurich benchmark - pooled CALLHOME+VoxConverse+AMI+AliMeeting, 2 speakers, DER (collar 0.25 s, overlap scored)",
+   "rationale": "Two-speaker files of the pool (mostly CALLHOME telephone dialogues). Independent ETH Zurich study (S-WS05-016, tier B): pyannote.metrics, collar 0.25 s, overlap scored, defaults, pooled CALLHOME+VoxConverse+AMI+AliMeeting; Sortformer v2 = full-length run (chunked duplicates excluded), v1 = >12 min inputs chunked at VAD gaps. Bins are disjoint partitions of one study (x0.5 each); the language partition and the 1-speaker bin are not used, so no audio counts twice.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "weight_multiplier": 0.5,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^ETH Zurich \\(independent\\)$",
+     "dataset": "^ETH combined \\(CALLHOME\\+VoxConverse\\+AMI\\+AliMeeting\\)$",
+     "subset": "^2\\ speakers$",
+     "metric": "^DER$"
+    }
+   ],
+   "exclude": [
+    {
+     "model_id": "^nvidia/diar_streaming_sortformer_4spk-v2$",
+     "condition": "chunked at Silero"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-eth-3spk-der",
+   "title": "ETH Zurich benchmark - pooled CALLHOME+VoxConverse+AMI+AliMeeting, 3 speakers, DER (collar 0.25 s, overlap scored)",
+   "rationale": "Three-speaker files of the pool (mixed telephone / meeting / broadcast). Independent ETH Zurich study (S-WS05-016, tier B): pyannote.metrics, collar 0.25 s, overlap scored, defaults, pooled CALLHOME+VoxConverse+AMI+AliMeeting; Sortformer v2 = full-length run (chunked duplicates excluded), v1 = >12 min inputs chunked at VAD gaps. Bins are disjoint partitions of one study (x0.5 each); the language partition and the 1-speaker bin are not used, so no audio counts twice.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "weight_multiplier": 0.5,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^ETH Zurich \\(independent\\)$",
+     "dataset": "^ETH combined \\(CALLHOME\\+VoxConverse\\+AMI\\+AliMeeting\\)$",
+     "subset": "^3\\ speakers$",
+     "metric": "^DER$"
+    }
+   ],
+   "exclude": [
+    {
+     "model_id": "^nvidia/diar_streaming_sortformer_4spk-v2$",
+     "condition": "chunked at Silero"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-eth-4spk-der",
+   "title": "ETH Zurich benchmark - pooled CALLHOME+VoxConverse+AMI+AliMeeting, 4 speakers, DER (collar 0.25 s, overlap scored)",
+   "rationale": "Four-speaker files of the pool (mixed; includes AMI and AliMeeting meetings - composition not published). Independent ETH Zurich study (S-WS05-016, tier B): pyannote.metrics, collar 0.25 s, overlap scored, defaults, pooled CALLHOME+VoxConverse+AMI+AliMeeting; Sortformer v2 = full-length run (chunked duplicates excluded), v1 = >12 min inputs chunked at VAD gaps. Bins are disjoint partitions of one study (x0.5 each); the language partition and the 1-speaker bin are not used, so no audio counts twice.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "weight_multiplier": 0.5,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^ETH Zurich \\(independent\\)$",
+     "dataset": "^ETH combined \\(CALLHOME\\+VoxConverse\\+AMI\\+AliMeeting\\)$",
+     "subset": "^4\\ speakers$",
+     "metric": "^DER$"
+    }
+   ],
+   "exclude": [
+    {
+     "model_id": "^nvidia/diar_streaming_sortformer_4spk-v2$",
+     "condition": "chunked at Silero"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-eth-5plus-der",
+   "title": "ETH Zurich benchmark - pooled CALLHOME+VoxConverse+AMI+AliMeeting, 5+ speakers, DER (collar 0.25 s, overlap scored)",
+   "rationale": "Files with 5+ speakers; WS05 reports this bin is ~94 % VoxConverse broadcast, so it is a many-speaker stress condition, not meeting evidence. Independent ETH Zurich study (S-WS05-016, tier B): pyannote.metrics, collar 0.25 s, overlap scored, defaults, pooled CALLHOME+VoxConverse+AMI+AliMeeting; Sortformer v2 = full-length run (chunked duplicates excluded), v1 = >12 min inputs chunked at VAD gaps. Bins are disjoint partitions of one study (x0.5 each); the language partition and the 1-speaker bin are not used, so no audio counts twice.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "weight_multiplier": 0.5,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "diar-quality-batch"
+   ],
+   "include": [
+    {
+     "evaluator": "^ETH Zurich \\(independent\\)$",
+     "dataset": "^ETH combined \\(CALLHOME\\+VoxConverse\\+AMI\\+AliMeeting\\)$",
+     "subset": "^5\\+\\ speakers$",
+     "metric": "^DER$"
+    }
+   ],
+   "exclude": [
+    {
+     "model_id": "^nvidia/diar_streaming_sortformer_4spk-v2$",
+     "condition": "chunked at Silero"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-pyannote-self-aishell4-der",
+   "title": "pyannoteAI self-reported - AISHELL-4, DER (collar 0, overlap scored, fully automatic)",
+   "rationale": "pyannoteAI self-benchmark, tier C: community-1 card S-WS05-001 (3.1, community-1, precision-2) plus precision-3 docs table S-WS05-072, which reproduces the S-WS05-001 values, so the same Full protocol (collar 0) is inferred - Not Independently Verified; duplicate 3.1-card rows (S-WS05-002) excluded. Chart only: all systems are from one developer, so ratio-to-best would give its best variant 10/10 with no cross-vendor comparison.",
+   "direction": "lower",
+   "relevance_level": 1,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^pyannoteAI \\(self-reported\\)$",
+     "source_id": "^S-WS05-(001|072)$",
+     "dataset": "^AISHELL\\-4$",
+     "subset": "^$",
+     "metric": "^DER$"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-pyannote-self-ami-ihm-der",
+   "title": "pyannoteAI self-reported - AMI IHM (headset mix), DER (collar 0, overlap scored, fully automatic)",
+   "rationale": "pyannoteAI self-benchmark, tier C: community-1 card S-WS05-001 (3.1, community-1, precision-2) plus precision-3 docs table S-WS05-072, which reproduces the S-WS05-001 values, so the same Full protocol (collar 0) is inferred - Not Independently Verified; duplicate 3.1-card rows (S-WS05-002) excluded. Chart only: all systems are from one developer, so ratio-to-best would give its best variant 10/10 with no cross-vendor comparison.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^pyannoteAI \\(self-reported\\)$",
+     "source_id": "^S-WS05-(001|072)$",
+     "dataset": "^AMI$",
+     "subset": "^IHM\\ \\(headset\\ mix\\)$",
+     "metric": "^DER$"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-pyannote-self-ami-sdm-der",
+   "title": "pyannoteAI self-reported - AMI SDM, DER (collar 0, overlap scored, fully automatic)",
+   "rationale": "pyannoteAI self-benchmark, tier C: community-1 card S-WS05-001 (3.1, community-1, precision-2) plus precision-3 docs table S-WS05-072, which reproduces the S-WS05-001 values, so the same Full protocol (collar 0) is inferred - Not Independently Verified; duplicate 3.1-card rows (S-WS05-002) excluded. Chart only: all systems are from one developer, so ratio-to-best would give its best variant 10/10 with no cross-vendor comparison.",
+   "direction": "lower",
+   "relevance_level": 1,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^pyannoteAI \\(self-reported\\)$",
+     "source_id": "^S-WS05-(001|072)$",
+     "dataset": "^AMI$",
+     "subset": "^SDM$",
+     "metric": "^DER$"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-pyannote-self-ava-avd-der",
+   "title": "pyannoteAI self-reported - AVA-AVD, DER (collar 0, overlap scored, fully automatic)",
+   "rationale": "pyannoteAI self-benchmark, tier C: community-1 card S-WS05-001 (3.1, community-1, precision-2) plus precision-3 docs table S-WS05-072, which reproduces the S-WS05-001 values, so the same Full protocol (collar 0) is inferred - Not Independently Verified; duplicate 3.1-card rows (S-WS05-002) excluded. Chart only: all systems are from one developer, so ratio-to-best would give its best variant 10/10 with no cross-vendor comparison.",
+   "direction": "lower",
+   "relevance_level": 4,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^pyannoteAI \\(self-reported\\)$",
+     "source_id": "^S-WS05-(001|072)$",
+     "dataset": "^AVA\\-AVD$",
+     "subset": "^$",
+     "metric": "^DER$"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-pyannote-self-alimeeting-ch1-der",
+   "title": "pyannoteAI self-reported - AliMeeting channel 1, DER (collar 0, overlap scored, fully automatic)",
+   "rationale": "pyannoteAI self-benchmark, tier C: community-1 card S-WS05-001 (3.1, community-1, precision-2) plus precision-3 docs table S-WS05-072, which reproduces the S-WS05-001 values, so the same Full protocol (collar 0) is inferred - Not Independently Verified; duplicate 3.1-card rows (S-WS05-002) excluded. Chart only: all systems are from one developer, so ratio-to-best would give its best variant 10/10 with no cross-vendor comparison.",
+   "direction": "lower",
+   "relevance_level": 1,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^pyannoteAI \\(self-reported\\)$",
+     "source_id": "^S-WS05-(001|072)$",
+     "dataset": "^AliMeeting$",
+     "subset": "^channel\\ 1$",
+     "metric": "^DER$"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-pyannote-self-callhome-p2-der",
+   "title": "pyannoteAI self-reported - CALLHOME part 2, DER (collar 0, overlap scored, fully automatic)",
+   "rationale": "pyannoteAI self-benchmark, tier C: community-1 card S-WS05-001 (3.1, community-1, precision-2) plus precision-3 docs table S-WS05-072, which reproduces the S-WS05-001 values, so the same Full protocol (collar 0) is inferred - Not Independently Verified; duplicate 3.1-card rows (S-WS05-002) excluded. Chart only: all systems are from one developer, so ratio-to-best would give its best variant 10/10 with no cross-vendor comparison.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^pyannoteAI \\(self-reported\\)$",
+     "source_id": "^S-WS05-(001|072)$",
+     "dataset": "^CALLHOME$",
+     "subset": "^part\\ 2$",
+     "metric": "^DER$"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-pyannote-self-dihard3-der",
+   "title": "pyannoteAI self-reported - DIHARD III full, DER (collar 0, overlap scored, fully automatic)",
+   "rationale": "pyannoteAI self-benchmark, tier C: community-1 card S-WS05-001 (3.1, community-1, precision-2) plus precision-3 docs table S-WS05-072, which reproduces the S-WS05-001 values, so the same Full protocol (collar 0) is inferred - Not Independently Verified; duplicate 3.1-card rows (S-WS05-002) excluded. Chart only: all systems are from one developer, so ratio-to-best would give its best variant 10/10 with no cross-vendor comparison.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^pyannoteAI \\(self-reported\\)$",
+     "source_id": "^S-WS05-(001|072)$",
+     "dataset": "^DIHARD\\ III$",
+     "subset": "^full$",
+     "metric": "^DER$"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-pyannote-self-ego4d-dev-der",
+   "title": "pyannoteAI self-reported - Ego4D dev, DER (collar 0, overlap scored, fully automatic)",
+   "rationale": "pyannoteAI self-benchmark, tier C: community-1 card S-WS05-001 (3.1, community-1, precision-2) plus precision-3 docs table S-WS05-072, which reproduces the S-WS05-001 values, so the same Full protocol (collar 0) is inferred - Not Independently Verified; duplicate 3.1-card rows (S-WS05-002) excluded. Chart only: all systems are from one developer, so ratio-to-best would give its best variant 10/10 with no cross-vendor comparison.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^pyannoteAI \\(self-reported\\)$",
+     "source_id": "^S-WS05-(001|072)$",
+     "dataset": "^Ego4D$",
+     "subset": "^dev$",
+     "metric": "^DER$"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-pyannote-self-msdwild-der",
+   "title": "pyannoteAI self-reported - MSDWild, DER (collar 0, overlap scored, fully automatic)",
+   "rationale": "pyannoteAI self-benchmark, tier C: community-1 card S-WS05-001 (3.1, community-1, precision-2) plus precision-3 docs table S-WS05-072, which reproduces the S-WS05-001 values, so the same Full protocol (collar 0) is inferred - Not Independently Verified; duplicate 3.1-card rows (S-WS05-002) excluded. Chart only: all systems are from one developer, so ratio-to-best would give its best variant 10/10 with no cross-vendor comparison.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^pyannoteAI \\(self-reported\\)$",
+     "source_id": "^S-WS05-(001|072)$",
+     "dataset": "^MSDWild$",
+     "subset": "^$",
+     "metric": "^DER$"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-pyannote-self-ramc-der",
+   "title": "pyannoteAI self-reported - MagicData-RAMC, DER (collar 0, overlap scored, fully automatic)",
+   "rationale": "pyannoteAI self-benchmark, tier C: community-1 card S-WS05-001 (3.1, community-1, precision-2) plus precision-3 docs table S-WS05-072, which reproduces the S-WS05-001 values, so the same Full protocol (collar 0) is inferred - Not Independently Verified; duplicate 3.1-card rows (S-WS05-002) excluded. Chart only: all systems are from one developer, so ratio-to-best would give its best variant 10/10 with no cross-vendor comparison.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^pyannoteAI \\(self-reported\\)$",
+     "source_id": "^S-WS05-(001|072)$",
+     "dataset": "^MagicData\\-RAMC$",
+     "subset": "^$",
+     "metric": "^DER$"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-pyannote-self-repere-p2-der",
+   "title": "pyannoteAI self-reported - REPERE phase2, DER (collar 0, overlap scored, fully automatic)",
+   "rationale": "pyannoteAI self-benchmark, tier C: community-1 card S-WS05-001 (3.1, community-1, precision-2) plus precision-3 docs table S-WS05-072, which reproduces the S-WS05-001 values, so the same Full protocol (collar 0) is inferred - Not Independently Verified; duplicate 3.1-card rows (S-WS05-002) excluded. Chart only: all systems are from one developer, so ratio-to-best would give its best variant 10/10 with no cross-vendor comparison.",
+   "direction": "lower",
+   "relevance_level": 4,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^pyannoteAI \\(self-reported\\)$",
+     "source_id": "^S-WS05-(001|072)$",
+     "dataset": "^REPERE$",
+     "subset": "^phase2$",
+     "metric": "^DER$"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-pyannote-self-voxconverse-der",
+   "title": "pyannoteAI self-reported - VoxConverse v0.3, DER (collar 0, overlap scored, fully automatic)",
+   "rationale": "pyannoteAI self-benchmark, tier C: community-1 card S-WS05-001 (3.1, community-1, precision-2) plus precision-3 docs table S-WS05-072, which reproduces the S-WS05-001 values, so the same Full protocol (collar 0) is inferred - Not Independently Verified; duplicate 3.1-card rows (S-WS05-002) excluded. Chart only: all systems are from one developer, so ratio-to-best would give its best variant 10/10 with no cross-vendor comparison.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^pyannoteAI \\(self-reported\\)$",
+     "source_id": "^S-WS05-(001|072)$",
+     "dataset": "^VoxConverse$",
+     "subset": "^v0\\.3$",
+     "metric": "^DER$"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-but-self-aishell4-der",
+   "title": "BUT DiariZen README - AISHELL-4 converted to mono, DER (collar 0, overlap scored)",
+   "rationale": "BUT DiariZen README table (S-WS05-009, tier C): base-s80, large-s80 and large-s80-v2, collar 0, Full protocol, no domain adaptation. Chart only: all systems are from one developer, so ratio-to-best would give its best variant 10/10 with no cross-vendor comparison.",
+   "direction": "lower",
+   "relevance_level": 1,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^BUT \\(self-reported\\)$",
+     "dataset": "^AISHELL\\-4$",
+     "subset": "^converted\\ to\\ mono$",
+     "metric": "^DER$"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-but-self-ami-sdm-der",
+   "title": "BUT DiariZen README - AMI SDM, DER (collar 0, overlap scored)",
+   "rationale": "BUT DiariZen README table (S-WS05-009, tier C): base-s80, large-s80 and large-s80-v2, collar 0, Full protocol, no domain adaptation. Chart only: all systems are from one developer, so ratio-to-best would give its best variant 10/10 with no cross-vendor comparison.",
+   "direction": "lower",
+   "relevance_level": 1,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^BUT \\(self-reported\\)$",
+     "dataset": "^AMI$",
+     "subset": "^SDM$",
+     "metric": "^DER$"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-but-self-alimeeting-far-der",
+   "title": "BUT DiariZen README - AliMeeting far, DER (collar 0, overlap scored)",
+   "rationale": "BUT DiariZen README table (S-WS05-009, tier C): base-s80, large-s80 and large-s80-v2, collar 0, Full protocol, no domain adaptation. Chart only: all systems are from one developer, so ratio-to-best would give its best variant 10/10 with no cross-vendor comparison.",
+   "direction": "lower",
+   "relevance_level": 1,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^BUT \\(self-reported\\)$",
+     "dataset": "^AliMeeting$",
+     "subset": "^far$",
+     "metric": "^DER$"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-but-self-dihard3-der",
+   "title": "BUT DiariZen README - DIHARD III full, DER (collar 0, overlap scored)",
+   "rationale": "BUT DiariZen README table (S-WS05-009, tier C): base-s80, large-s80 and large-s80-v2, collar 0, Full protocol, no domain adaptation. Chart only: all systems are from one developer, so ratio-to-best would give its best variant 10/10 with no cross-vendor comparison.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^BUT \\(self-reported\\)$",
+     "dataset": "^DIHARD\\ III$",
+     "subset": "^full$",
+     "metric": "^DER$"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-but-self-msdwild-der",
+   "title": "BUT DiariZen README - MSDWild, DER (collar 0, overlap scored)",
+   "rationale": "BUT DiariZen README table (S-WS05-009, tier C): base-s80, large-s80 and large-s80-v2, collar 0, Full protocol, no domain adaptation. Chart only: all systems are from one developer, so ratio-to-best would give its best variant 10/10 with no cross-vendor comparison.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^BUT \\(self-reported\\)$",
+     "dataset": "^MSDWild$",
+     "subset": "^$",
+     "metric": "^DER$"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-but-self-ramc-der",
+   "title": "BUT DiariZen README - MagicData-RAMC, DER (collar 0, overlap scored)",
+   "rationale": "BUT DiariZen README table (S-WS05-009, tier C): base-s80, large-s80 and large-s80-v2, collar 0, Full protocol, no domain adaptation. Chart only: all systems are from one developer, so ratio-to-best would give its best variant 10/10 with no cross-vendor comparison.",
+   "direction": "lower",
+   "relevance_level": 2,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^BUT \\(self-reported\\)$",
+     "dataset": "^MagicData\\-RAMC$",
+     "subset": "^$",
+     "metric": "^DER$"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-but-self-notsofar-sc-der",
+   "title": "BUT DiariZen README - NOTSOFAR-1 single-channel, DER (collar 0, overlap scored)",
+   "rationale": "BUT DiariZen README table (S-WS05-009, tier C): base-s80, large-s80 and large-s80-v2, collar 0, Full protocol, no domain adaptation. Chart only: all systems are from one developer, so ratio-to-best would give its best variant 10/10 with no cross-vendor comparison.",
+   "direction": "lower",
+   "relevance_level": 1,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^BUT \\(self-reported\\)$",
+     "dataset": "^NOTSOFAR\\-1$",
+     "subset": "^single\\-channel$",
+     "metric": "^DER$"
+    }
+   ]
+  },
+  {
+   "group_id": "diar-but-self-voxconverse-der",
+   "title": "BUT DiariZen README - VoxConverse, DER (collar 0, overlap scored)",
+   "rationale": "BUT DiariZen README table (S-WS05-009, tier C): base-s80, large-s80 and large-s80-v2, collar 0, Full protocol, no domain adaptation. Chart only: all systems are from one developer, so ratio-to-best would give its best variant 10/10 with no cross-vendor comparison.",
+   "direction": "lower",
+   "relevance_level": 3,
+   "expected_unit": "%",
+   "route_policy": "best",
+   "tags": [
+    "chart-only"
+   ],
+   "include": [
+    {
+     "evaluator": "^BUT \\(self-reported\\)$",
+     "dataset": "^VoxConverse$",
+     "subset": "^$",
+     "metric": "^DER$"
+    }
+   ]
+  }
+ ]
+}

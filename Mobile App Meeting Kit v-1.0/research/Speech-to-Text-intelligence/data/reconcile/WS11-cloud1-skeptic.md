@@ -1,0 +1,47 @@
+# WS11-cloud1 skeptic pass (attempt 1)
+
+Date: 2026-12-13. Files: `data/partials/WS11-cloud1-models.json` (3 records), `data/partials/WS11-cloud1-sources.csv` (24 sources).
+Method: re-open the cited official pages with WebFetch and try to refute identity, lifecycle, streaming, native diarization and price for each record. model_id values are never changed.
+
+## Progress
+
+- Started. Skeleton written before any web checks.
+- Access: every docs.grok.com and grok.com URL (S-WS11CLOUD1-001 to -017, -023, -024) returned HTTP 503 to WebFetch on repeated tries during this pass. curl cannot be used here (schannel revocation-check failure on every host). WS01A records that an earlier 503 on this domain was the local content filter, so I did not try mirrors or archives of these pages. Vendor-side checks therefore used xAI's own GitHub (xai-org) plus the third-party pages.
+
+## Re-checked and confirmed (no change)
+
+- **Identity of grok-voice-transcribe-2.0 (official, from xai-org GitHub).** The official TypeScript SDK `xai-org/xai-sdk-ts` has package name `@grok/sdk` and describes itself as "The official TypeScript SDK for the SpaceXSI API" (package.json, main, pushed 2026-12-10). Its generated `src/generated/voice.ts` lists the known TranscriptionModelId values `grok-voice-transcribe-2.0` and `grok-voice-transcribe-1.0`. `scripts/generate-voice.mjs` reads the ids from the docs' "Model Selection" table and keeps `grok-voice-transcribe-1.0` only as a legacy id that "the docs no longer list but the API still accepts". This matches the record: 2.0 is the only documented id, and 1.0 is retired and routed. No newer STT id (2.1, 3.0) appears as of 2026-12-10. `src/resources/voice.ts`: `transcribe()` is a POST to `/stt` with multipart form data.
+- **Streaming, streaming diarization and streaming price (official).** The cookbook `xai-org/xai-cookbook/examples/meeting-to-action-items` README metadata lists `models: [grok-voice-transcribe-2.0, grok-4.7]` and says "Streaming transcription costs $0.20 an hour". `typescript/src/transcribe.ts` opens `wss://api.x.ai/v1/stt` with `model=grok-voice-transcribe-2.0` and `diarize=true`. It reads `speaker` as an optional number and adds 1 for display, so 0-based API labels are consistent with the record. `streaming: native`, `native_diarization: yes` and `price_stream_usd_per_hour: 0.2` hold.
+- **Batch price.** The Artificial Analysis non-streaming leaderboard and the `grok-stt` family page show only "Grok Voice Transcribe 2.0" (SpaceXAI), at $1.67 per 1,000 min (about $0.10/h) and AA-WER 2.29%. No other Grok version is listed. The family page confirms that `grok-stt` is AA's URL slug for the family. The AA page alone would not count as official verification. It corroborates the official sources above.
+- **Coval runner (S-WS11CLOUD1-018).** The file at commit 1db4741 is Apache-2.0 and has `model: str = "grok-stt"` (used only in the provider name). `_ws_url` builds `wss://api.x.ai/v1/stt` with sample_rate, encoding=pcm, interim_results=true, endpointing=200, language=en, filler_words=true, diarize=false, and no `model` key. The GitHub API lists exactly 9 commits for the path (2026-06-11 to 2026-10-22). Commit 8d72871 (2026-09-15) "Drop model allowlists from pass-through providers" supports the claim that the first version had an allowlist.
+- **Coval model page (S-WS11CLOUD1-019).** It shows display "Grok STT", provider SpaceXAI, key grok-stt, "SpaceXAI's managed streaming speech-to-text offering", measurements 2026-11-19 to 2026-12-13 (WER last measured 2026-11-19, TTFS 2026-12-13), and official resource docs.x.ai/docs/guides/voice. All match.
+- **AssemblyAI pre-recorded "Grok STT" rows (S-WS11CLOUD1-020).** Confirmed on the live page: missed-entity mean 44.78%, 14th of 14 systems, with money 66.73, phone 82.29, credit card 87.32, email 86.60 and URL 80.77 ("production pre-recorded API, default settings · September 2026"). DER mean 15.43 (AMI 21.52, CallHome 17.35, DiPCo 20.22, NOTSOFAR 8.92, VoxConverse 10.65, MSDWild 13.94) and cpWER mean 36.03 (AMI 32.32, CallHome 24.34, DiPCo 43.35, NOTSOFAR 44.12) are dated "October 2026". These match the B-WS05-757/758 means and the rounded WS03 duplicates. Realtime Table 25 lists "Grok Voice Transcribe 2.0 (new)" with runs 2026-10-17 to 2026-10-18. Table 22 quotes Coval's "SpaceXAI Grok STT" at rank 19 of 31 (read 2026-11-20).
+
+- **verification_status kept as `official-verified` on all 3 records.** For 2.0 it rests on vendor sources (xai-org SDK and cookbook, plus the producer's docs reads), not on AA. For the two `grok-stt` label records it rests on the official product name "Grok STT" (launch post S-015, not re-opened because of the 503) and on both resolves_to targets being official ids. It does not rest on the Coval or AssemblyAI listings. `count_as_distinct_model: false` and `alias_of` stay as they are, so the vendor is not double-counted. This follows the precedent of elevenlabs/scribe and soniox/realtime.
+- **Lifecycle.** GA (inferred) is kept for all three. No source seen contradicts it. 1.0 is treated as legacy-but-accepted by the official SDK generator, consistent with "EOL 2026-10-02, routed to 2.0".
+
+## Changes made
+
+All edits were made with one script and keep every model_id and verification_status.
+
+1. **2.0 `deprecation_notes`**: appended that the release notes could not be re-opened (503). The official SDK id list (2026-12-10) still holds only 2.0 plus legacy 1.0, with no newer STT id (S-026).
+2. **2.0 `diarization_notes`**: appended an official cookbook caveat. In streaming, interim results carry no speaker labels, which arrive only with finals (S-027).
+3. **2.0 `hallucination_notes`**: the AssemblyAI "empty transcripts on short bilingual clips, runs 2026-09-06 to 2026-10-14" claim is now marked Not Independently Verified, because it was not re-found in four full-page WebFetch chunks. I added what the page does show: the dagger footnote "The vendor's API failed repeatedly on the remaining datasets" on the Grok STT verbatim and code-switching means, and the realtime Figure 1 non-speech response rate of 11.0% and Table 4 dropped short responses of 1.73% for Grok Voice Transcribe 2.0 (Tier C).
+4. **2.0 `weaknesses[4]`**: the claim that per-word confidence is "absent from the API response schema" was refuted as a flat statement. The official SDK type `TranscriptionWord` declares `confidence?: number` (S-025). It is now recorded as a contradiction against the producer's REST-reference read (S-004).
+5. **2.0 `weaknesses[3]`**: added AssemblyAI's quote of the Pipecat README (read 2026-11-20), TTFS median 1,322 ms and p95 1,895 ms, against WS03's 2026-11-23..26 snapshot. The root cause is the read date, since README rows are upserted.
+6. **2.0 `routes[0].sdks`**: the TS SDK is now tied to repo xai-org/xai-sdk-ts (POST /stt; it wraps batch only). "Python xai_sdk not verified" was replaced with the repo-tree finding that it has no STT, voice or audio files (S-028). The same Python change was made on both grok-stt records.
+7. **2.0 `notes`**: appended a skeptic-pass summary.
+8. **spacexai/grok-stt and xai/grok-stt `version`, `routes[0].endpoint`, `hallucination_notes`**: AssemblyAI's "job config lists model 'stt'" and the empty-transcript quote are now marked as not re-found. The live page says only "production pre-recorded API, default settings". I added the confirmed dagger footnote with the 10.42% and 37.84% means.
+9. **spacexai/grok-stt `notes` (b) and `benchmark_row_mapping[1].basis`**: the cited xAI run range 2026-09-06 to 2026-10-14 is marked not re-found. The mapping recommendation still stands, because the live captions ("September 2026", "April to September 2026") already straddle the 2.0 launch on 2026-09-17. I also appended the verification_status rationale.
+10. **xai/grok-stt `notes`**: the "October 2026" caption is confirmed and the run range marked not re-found. I appended the live per-dataset DER and cpWER values, which reproduce 15.43 and 36.03.
+11. **source_ids**: added S-WS11CLOUD1-025 to -028 to all 3 records and their routes.
+12. **sources.csv**: added rows S-025 (xai-sdk-ts package.json, types.ts, resources/voice.ts), S-026 (generated voice.ts and generate-voice.mjs), S-027 (xai-cookbook meeting-to-action-items) and S-028 (xai-sdk-python tree), all Tier C official repos. Appended skeptic notes to S-020 (confirmed versus not re-found; "Table 9" numbering does not match the live page) and to S-004 (the confidence conflict). Appended "[Skeptic 2026-12-13: HTTP 503 on re-open; not re-verified.]" to S-001..017, S-023 and S-024.
+
+## Not re-verified in this pass
+
+- All docs.grok.com and grok.com pages (S-001..017, S-023, S-024): HTTP 503 on every try. The following official-docs-only details therefore rest on the producer's 2026-12-13 read: the release-note dates (GA 2026-04-15, 2.0 on 2026-09-17, 1.0 EOL on 2026-10-02), the 500 MB limit, the 38-language table, rate limits and clusters, the retention and ZDR terms, and the $0.05/h redaction surcharge.
+- The AssemblyAI pre-recorded systems table (xAI model 'stt', runs 2026-09-06 to 2026-10-14) and the empty-transcript statement. These may be in a linked technical report or in collapsed markup.
+
+## Validation
+
+The JSON parses (3 records) and the CSV header is exact, with 28 rows of 9 fields each. Every S-WS11CLOUD1 id cited in the JSON is defined, and every defined id is cited. The scratch directory %TEMP%\ws11-cloud1 was deleted after use.

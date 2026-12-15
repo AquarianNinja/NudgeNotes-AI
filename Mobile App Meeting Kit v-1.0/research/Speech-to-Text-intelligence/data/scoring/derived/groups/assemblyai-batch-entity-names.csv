@@ -1,0 +1,13 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+assemblyai-batch-entity-names,elevenlabs/scribe_v2,True,11.3,11.3,10.0,10.0,1,B-WS03-4456,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4456
+assemblyai-batch-entity-names,assemblyai/universal-3-5-pro,True,13.1,11.3,8.626,9.0909,1,B-WS03-4336,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4336
+assemblyai-batch-entity-names,soniox/stt-async-v5,True,14.1,11.3,8.0142,8.1818,1,B-WS03-4348,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4348
+assemblyai-batch-entity-names,gladia/solaria-1,True,14.4,11.3,7.8472,7.2727,1,B-WS03-4396,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4396
+assemblyai-batch-entity-names,coherelabs/cohere-transcribe-03-2026,True,14.8,11.3,7.6351,6.3636,1,B-WS03-4384,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4384
+assemblyai-batch-entity-names,google/gemini-3.5-transcribe,True,14.9,11.3,7.5839,5.4545,1,B-WS03-4324,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4324
+assemblyai-batch-entity-names,mistralai/voxtral-mini-2602,True,16.3,11.3,6.9325,4.5455,1,B-WS03-4372,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4372
+assemblyai-batch-entity-names,amazon/transcribe,True,16.6,11.3,6.8072,3.6364,1,B-WS03-4360,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4360
+assemblyai-batch-entity-names,speechmatics/enhanced,True,16.8,11.3,6.7262,2.7273,1,B-WS03-4432,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4432
+assemblyai-batch-entity-names,nvidia/parakeet-tdt-0.6b-v3,True,17.3,11.3,6.5318,1.8182,1,B-WS03-4468,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4468
+assemblyai-batch-entity-names,microsoft/azure-transcribe,True,17.9,11.3,6.3128,0.9091,1,B-WS03-4444,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4444
+assemblyai-batch-entity-names,openai/gpt-4o-transcribe,True,19.2,11.3,5.8854,0.0,1,B-WS03-4420,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4420

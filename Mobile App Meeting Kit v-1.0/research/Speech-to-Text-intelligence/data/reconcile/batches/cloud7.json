@@ -1,0 +1,90 @@
+{
+ "batch": "cloud7",
+ "kind": "cloud",
+ "items": [
+  {
+   "orphan_id": "nari/qwen3-asr-fast",
+   "klass": "cloud-api",
+   "vendor": "Nari Labs",
+   "suggested_name": "Nari Labs Qwen3-ASR Fast (hosted)",
+   "note": "Coval rows (workstream note): hosted Qwen3-ASR variant by Nari Labs; size and revision not stated, so not aliased to qwen/qwen3-asr-0.6b or -1.7b."
+  },
+  {
+   "orphan_id": "bytedance/doubao-asr",
+   "klass": "cloud-api",
+   "vendor": "ByteDance (Volcano Engine)",
+   "suggested_name": "Doubao ASR (version mixed)",
+   "note": "8 rows: 7 'Doubao-ASR' from the Qwen team (2026-01; for one, a later table names Doubao-ASR-1.0) and 1 'Doubao ASR 2.0' (probably the StepFun row). Only the 2.0 row could be re-keyed to catalog bytedance/seed-asr-2.0."
+  },
+  {
+   "orphan_id": "bytedance/doubao",
+   "klass": "cloud-api",
+   "vendor": "ByteDance (Volcano Engine)",
+   "suggested_name": "Doubao (API model not stated)",
+   "note": "MOSI.AI comparison (2026-07); version not stated."
+  },
+  {
+   "orphan_id": "sarvam/saaras",
+   "klass": "cloud-api",
+   "vendor": "Sarvam AI",
+   "suggested_name": "Sarvam Saaras (version not stated)",
+   "note": "Family label; papers do not state the version (current default is saaras:v4), so not aliased."
+  },
+  {
+   "orphan_id": "sarvam/saaras-v3",
+   "klass": "cloud-api",
+   "vendor": "Sarvam AI",
+   "suggested_name": "Sarvam Saaras v3",
+   "note": "Legacy version; not catalog sarvam/saaras-v4."
+  },
+  {
+   "orphan_id": "ibm/watson-speech-to-text",
+   "klass": "cloud-api",
+   "vendor": "IBM",
+   "suggested_name": "IBM Watson Speech to Text (default model)",
+   "note": "Picovoice engine sets no model parameter (service default); run date not stated, so not aliased to ibm/watson-stt-lsm."
+  },
+  {
+   "orphan_id": "amazon/nova-2-pro",
+   "klass": "cloud-api",
+   "vendor": "Amazon",
+   "suggested_name": "Amazon Nova 2 Pro (preview)",
+   "note": "AA hostApiId us.amazon.nova-2-pro-preview-20251202-v1:0 (Bedrock); general multimodal LLM, not Amazon Transcribe."
+  },
+  {
+   "orphan_id": "intron/sahara-v2",
+   "klass": "cloud-api",
+   "vendor": "Intron Health",
+   "suggested_name": "Intron Sahara V2",
+   "note": "Developer's own model (conflict of interest); API id not verified."
+  },
+  {
+   "orphan_id": "intron/sahara-v2.5",
+   "klass": "cloud-api",
+   "vendor": "Intron Health",
+   "suggested_name": "Intron Sahara V2.5",
+   "note": "AfriSwitch (2026-08), developer's own model; API id not verified."
+  },
+  {
+   "orphan_id": "pyannoteai/hosted-api",
+   "klass": "cloud-api",
+   "vendor": "pyannoteAI",
+   "suggested_name": "pyannoteAI hosted API (early 2025; probably Precision-1)",
+   "note": "Values copied from pyannote README (commit 93ad8b9, early 2025); model generation not stated. Catalog has precision-2, precision-3 and live-1 only."
+  },
+  {
+   "orphan_id": "mistralai/unspecified-voxtral",
+   "klass": "cloud-api",
+   "vendor": "Mistral AI",
+   "suggested_name": "Mistral Voxtral (version not stated)",
+   "note": "Gladia comparison labels 'Mistral STT' / 'Mistral Voxtral' with no version or route."
+  },
+  {
+   "orphan_id": "speechmatics/unspecified",
+   "klass": "cloud-api",
+   "vendor": "Speechmatics",
+   "suggested_name": "Speechmatics (model and tier not stated)",
+   "note": "Gladia comparison; operating point not stated."
+  }
+ ]
+}

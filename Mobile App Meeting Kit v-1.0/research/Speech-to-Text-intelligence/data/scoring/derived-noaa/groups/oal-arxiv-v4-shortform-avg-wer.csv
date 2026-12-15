@@ -1,0 +1,17 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+oal-arxiv-v4-shortform-avg-wer,zoom/scribe_v1,True,5.47,5.47,10.0,10.0,1,B-WS03-1703,paper Table 3 entry 'Zoom Scribe v1',A,B-WS03-1703
+oal-arxiv-v4-shortform-avg-wer,ibm-granite/granite-4.0-1b-speech,True,5.52,5.47,9.9094,9.3333,1,B-WS03-1704,paper Table 3 entry 'IBM Granite Speech 4.0 1B',A,B-WS03-1704
+oal-arxiv-v4-shortform-avg-wer,nvidia/canary-qwen-2.5b,True,5.63,5.47,9.7158,8.6667,1,B-WS03-1706,paper Table 3 entry 'NVIDIA Canary Qwen 2.5B',A,B-WS03-1706
+oal-arxiv-v4-shortform-avg-wer,ibm-granite/granite-speech-3.3-8b,True,5.76,5.47,9.4965,8.0,1,B-WS03-1708,paper Table 3 entry 'IBM Granite Speech 3.3 8B',A,B-WS03-1708
+oal-arxiv-v4-shortform-avg-wer,elevenlabs/scribe_v2,True,5.83,5.47,9.3825,7.3333,1,B-WS03-1712,paper Table 3 entry 'ElevenLabs Scribe v2',A,B-WS03-1712
+oal-arxiv-v4-shortform-avg-wer,ibm-granite/granite-speech-3.3-2b,True,6.0,5.47,9.1167,6.6667,1,B-WS03-1713,paper Table 3 entry 'IBM Granite Speech 3.3 2B',A,B-WS03-1713
+oal-arxiv-v4-shortform-avg-wer,assemblyai/universal-3-pro,True,6.21,5.47,8.8084,6.0,1,B-WS03-1719,paper Table 3 entry 'AssemblyAI Universal 3 Pro',A,B-WS03-1719
+oal-arxiv-v4-shortform-avg-wer,nvidia/parakeet-tdt-0.6b-v3,True,6.32,5.47,8.6551,5.3333,1,B-WS03-1720,paper Table 3 entry 'NVIDIA Parakeet TDT 0.6B v3',A,B-WS03-1720
+oal-arxiv-v4-shortform-avg-wer,google/chirp_2,True,6.42,5.47,8.5202,4.6667,1,B-WS03-1722,paper Table 3 entry 'Google Chirp v2',A,B-WS03-1722
+oal-arxiv-v4-shortform-avg-wer,mistralai/voxtral-small-24b-2507,True,6.62,5.47,8.2628,4.0,1,B-WS03-1725,paper Table 3 entry 'Mistral AI Voxtral Small 24B',A,B-WS03-1725
+oal-arxiv-v4-shortform-avg-wer,nyralabs/crisperwhisper,True,6.67,5.47,8.2009,3.3333,1,B-WS02-012,batch,A,B-WS02-012
+oal-arxiv-v4-shortform-avg-wer,speechmatics/enhanced,True,6.91,5.47,7.9161,2.6667,1,B-WS03-1729,paper Table 3 entry 'Speechmatics Enhanced',A,B-WS03-1729
+oal-arxiv-v4-shortform-avg-wer,rev/fusion,True,7.12,5.47,7.6826,2.0,1,B-WS03-1730,paper Table 3 entry 'RevAI Fusion',A,B-WS03-1730
+oal-arxiv-v4-shortform-avg-wer,nvidia/parakeet-ctc-1.1b,True,7.4,5.47,7.3919,1.3333,1,B-WS03-1735,paper Table 3 entry 'NVIDIA Parakeet CTC 1.1B',A,B-WS03-1735
+oal-arxiv-v4-shortform-avg-wer,openai/whisper-large-v3-turbo,True,7.83,5.47,6.986,0.6667,1,B-WS03-1739,paper Table 3 entry 'OpenAI Whisper Large v3 Turbo',A,B-WS03-1739
+oal-arxiv-v4-shortform-avg-wer,hf-audio/omniasr-llm-7b-v2,True,8.14,5.47,6.7199,0.0,1,B-WS03-1741,paper Table 3 entry 'Meta Omnilingual ASR LLM 7B v2',A,B-WS03-1741

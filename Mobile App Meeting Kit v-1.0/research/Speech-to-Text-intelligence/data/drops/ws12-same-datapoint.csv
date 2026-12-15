@@ -1,0 +1,17 @@
+benchmark_id,kept_id,note
+B-WS07-054,B-WS05-872,MLC-SLM 2 Task 1 eval tcpMER 14.93 recorded by WS07 and WS05 (identity-and-conflicts-summary item 3); kept the WS05 copy
+B-WS07-055,B-WS05-874,MLC-SLM 2 Task 1 eval tcpMER 15.84 recorded twice; kept the WS05 copy
+B-WS07-056,B-WS05-877,MLC-SLM 2 Task 1 dev tcpMER 79.15 recorded twice; kept the WS05 copy
+B-WS07-052,B-WS05-847,Indic DiarBench cpWER 58.9 recorded twice; kept the copy selected by scoring group multi-diarbench-cpwer
+B-WS07-048,B-WS05-838,Indic DiarBench cpWER 60.8 recorded twice; kept the copy selected by scoring group multi-diarbench-cpwer
+B-WS07-045,B-WS05-826,Indic DiarBench cpWER 38.8 recorded twice; kept the copy selected by scoring group multi-diarbench-cpwer
+B-WS07-141,B-WS03-1798,Open ASR Leaderboard multilingual WER 4.68 recorded twice; kept the WS03 copy (WS03 owns the OAL extraction)
+B-WS03-3167,B-WS01A-019,Pipecat semantic_WER_pooled 0.60 recorded twice; kept the copy selected by scoring group pipecat-semwer-pooled-stream
+B-WS01A-042,B-WS03-3314,Pipecat semantic_WER_pooled 0.58 recorded twice; kept the copy selected by scoring group pipecat-semwer-pooled-stream
+B-WS01A-045,B-WS03-3321,Pipecat semantic_WER_pooled 0.48 recorded twice; kept the copy selected by scoring group pipecat-semwer-pooled-stream
+B-WS06-052,B-WS05-854,NOTSOFAR-1 eval single-channel baseline tcpWER 41.4 recorded twice; kept the WS05 copy
+B-WS06-053,B-WS05-856,NOTSOFAR-1 eval multi-channel baseline tcpWER 28.3 recorded twice; kept the WS05 copy
+B-WS03-4562,B-WS03-3809,AssemblyAI benchmark Grok STT mean DER 15.4 recorded twice in WS03 (summary table and mean of per-dataset table); kept the summary-table copy
+B-WS05-757,B-WS03-3809,AssemblyAI benchmark Grok STT mean DER 15.43 (WS05 at 2 d.p.) repeats the WS03 summary-table value; kept the WS03 copy
+B-WS03-4521,B-WS03-3808,AssemblyAI benchmark Grok STT mean cpWER 36.0 recorded twice in WS03; kept the summary-table copy
+B-WS05-758,B-WS03-3808,AssemblyAI benchmark Grok STT mean cpWER 36.03 (WS05 at 2 d.p.) repeats the WS03 summary-table value; kept the WS03 copy

@@ -1,0 +1,48 @@
+{
+ "batch": "cloud5a",
+ "kind": "cloud",
+ "items": [
+  {
+   "orphan_id": "assemblyai/assemblyai-stt-3-7-realtime-agent",
+   "klass": "cloud-api",
+   "vendor": "AssemblyAI",
+   "suggested_name": "AssemblyAI-STT-3.7-Realtime-Agent",
+   "note": "Separate GA model id; AssemblyAI's model-selection table lists it apart from -Realtime with different use cases and never says they are one model. Flag: catalog assemblyai/assemblyai-stt-3-7-realtime bundles this variant; split or confirm."
+  },
+  {
+   "orphan_id": "assemblyai/u3-rt-pro",
+   "klass": "cloud-api",
+   "vendor": "AssemblyAI",
+   "suggested_name": "Universal-3 Pro Realtime (u3-rt-pro)",
+   "note": "AA hostApiId=u3-rt-pro. AssemblyAI model reference marks u3-rt-pro retired and routed to Universal-3.6 Pro Realtime, so recent rows may measure universal-3-6-pro. Different version; not aliased."
+  },
+  {
+   "orphan_id": "assemblyai/universal-streaming-english",
+   "klass": "cloud-api",
+   "vendor": "AssemblyAI",
+   "suggested_name": "Universal-Streaming English",
+   "note": "Deprecated 2026-11-17, retires 2027-02-01, replacement AssemblyAI-STT-3.7-Realtime (AssemblyAI model reference)."
+  },
+  {
+   "orphan_id": "assemblyai/universal-streaming",
+   "klass": "cloud-api",
+   "vendor": "AssemblyAI",
+   "suggested_name": "Universal-Streaming (variant not stated)",
+   "note": "Coval id; English vs Multilingual not shown; both deprecated (retire 2027-02-01)."
+  },
+  {
+   "orphan_id": "assemblyai/universal-3-pro",
+   "klass": "cloud-api",
+   "vendor": "AssemblyAI",
+   "suggested_name": "Universal-3 Pro (pre-recorded)",
+   "note": "Deprecated 2026-11-17, routes to AssemblyAI-STT-3.7 after retirement; earlier version than catalog universal-3-5-pro."
+  },
+  {
+   "orphan_id": "assemblyai/unnamed-2024-system",
+   "klass": "cloud-api",
+   "vendor": "AssemblyAI",
+   "suggested_name": "AssemblyAI 2024 system (unnamed; possibly Universal-1)",
+   "note": "Vendor abstract (2024) does not name the system; Universal-1 attribution not verified."
+  }
+ ]
+}

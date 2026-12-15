@@ -1,0 +1,4 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+diar-nvidia-paper-callhome-p2-der,nvidia/nemotron-3-diarization,True,9.1,9.1,10.0,10.0,1,B-WS05-063,collar=0.25s; overlap scored; latency=30.4 s,B,B-WS05-063
+diar-nvidia-paper-callhome-p2-der,nvidia/diar_streaming_sortformer_4spk-v2.1,True,10.32,9.1,8.8178,5.0,1,B-WS05-087,collar=0.25s; overlap scored; latency=30.4 s,B,B-WS05-087
+diar-nvidia-paper-callhome-p2-der,but-fit/diarizen-wavlm-large-s80-md-v2,True,14.68,9.1,6.1989,0.0,1,B-WS05-113,collar=0.25s; overlap scored; offline,B,B-WS05-113

@@ -1,0 +1,15 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+oal-ce-earnings22-esb-wer,microsoft/phi-4-multimodal-instruct,True,10.16,10.16,10.0,10.0,1,B-WS03-2349,"short-form (<=30 s segments), batch",B,B-WS03-2349
+oal-ce-earnings22-esb-wer,qwen/qwen3-asr-1.7b,True,10.25,10.16,9.9122,9.2308,1,B-WS03-2126,"short-form (<=30 s segments), batch",B,B-WS03-2126
+oal-ce-earnings22-esb-wer,coherelabs/cohere-transcribe-03-2026,True,10.86,10.16,9.3554,8.4615,1,B-WS03-2057,"short-form (<=30 s segments), batch",B,B-WS03-2057
+oal-ce-earnings22-esb-wer,zai-org/glm-asr-nano-2512,True,11.08,10.16,9.1697,7.6923,1,B-WS03-2694,"short-form (<=30 s segments), batch",B,B-WS03-2694
+oal-ce-earnings22-esb-wer,nvidia/parakeet-tdt-0.6b-v2,True,11.15,10.16,9.1121,6.9231,1,B-WS03-2517,"short-form (<=30 s segments), batch",B,B-WS03-2517
+oal-ce-earnings22-esb-wer,distil-whisper/distil-large-v3.5,True,11.29,10.16,8.9991,6.1538,1,B-WS03-2180,"short-form (<=30 s segments), batch",B,B-WS03-2180
+oal-ce-earnings22-esb-wer,openai/whisper-large-v3,True,11.29,10.16,8.9991,5.3846,1,B-WS03-2617,"short-form (<=30 s segments), batch",B,B-WS03-2617
+oal-ce-earnings22-esb-wer,nvidia/canary-1b-v2,True,11.79,10.16,8.6175,4.6154,1,B-WS03-2477,"short-form (<=30 s segments), batch",B,B-WS03-2477
+oal-ce-earnings22-esb-wer,nvidia/canary-1b,True,12.19,10.16,8.3347,3.8462,1,B-WS03-2457,"short-form (<=30 s segments), batch",B,B-WS03-2457
+oal-ce-earnings22-esb-wer,nvidia/canary-1b-flash,True,12.77,10.16,7.9561,3.0769,1,B-WS03-2467,"short-form (<=30 s segments), batch",B,B-WS03-2467
+oal-ce-earnings22-esb-wer,espnet/owsm_ctc_v4_1b,True,13.66,10.16,7.4378,2.3077,1,B-WS03-2200,"short-form (<=30 s segments), batch",B,B-WS03-2200
+oal-ce-earnings22-esb-wer,espnet/owsm_ctc_v3.1_1b,True,13.74,10.16,7.3945,1.5385,1,B-WS03-2190,"short-form (<=30 s segments), batch",B,B-WS03-2190
+oal-ce-earnings22-esb-wer,nvidia/parakeet-rnnt-1.1b,True,13.94,10.16,7.2884,0.7692,1,B-WS03-2507,"short-form (<=30 s segments), batch",B,B-WS03-2507
+oal-ce-earnings22-esb-wer,nvidia/stt_en_fastconformer_ctc_large,True,18.81,10.16,5.4014,0.0,1,B-WS03-2567,"short-form (<=30 s segments), batch",B,B-WS03-2567

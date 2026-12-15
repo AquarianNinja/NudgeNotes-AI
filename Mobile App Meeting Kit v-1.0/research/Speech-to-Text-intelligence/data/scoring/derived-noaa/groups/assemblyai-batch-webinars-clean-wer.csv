@@ -1,0 +1,14 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+assemblyai-batch-webinars-clean-wer,coherelabs/cohere-transcribe-03-2026,True,5.9,5.9,10.0,10.0,1,B-WS03-3839,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3839
+assemblyai-batch-webinars-clean-wer,assemblyai/universal-3-5-pro,True,6.0,5.9,9.8333,9.1667,1,B-WS03-3828,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3828
+assemblyai-batch-webinars-clean-wer,openai/gpt-4o-transcribe,True,6.5,5.9,9.0769,8.3333,1,B-WS03-3872,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3872
+assemblyai-batch-webinars-clean-wer,soniox/stt-async-v5,True,6.5,5.9,9.0769,7.5,1,B-WS03-3894,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3894
+assemblyai-batch-webinars-clean-wer,mistralai/voxtral-mini-2602,True,6.7,5.9,8.806,6.6667,1,B-WS03-3861,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3861
+assemblyai-batch-webinars-clean-wer,gladia/solaria-1,True,6.8,5.9,8.6765,5.8333,1,B-WS03-3971,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3971
+assemblyai-batch-webinars-clean-wer,speechmatics/enhanced,True,8.1,5.9,7.284,5.0,1,B-WS03-3883,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3883
+assemblyai-batch-webinars-clean-wer,assemblyai/assemblyai-stt-3-7,True,9.2,5.9,6.413,4.1667,1,B-WS03-3850,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3850
+assemblyai-batch-webinars-clean-wer,google/gemini-3.5-transcribe,True,9.3,5.9,6.3441,3.3333,1,B-WS03-3916,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3916
+assemblyai-batch-webinars-clean-wer,amazon/transcribe,True,9.9,5.9,5.9596,2.5,1,B-WS03-3927,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3927
+assemblyai-batch-webinars-clean-wer,elevenlabs/scribe_v2,True,9.9,5.9,5.9596,1.6667,1,B-WS03-3905,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3905
+assemblyai-batch-webinars-clean-wer,microsoft/azure-transcribe,True,10.4,5.9,5.6731,0.8333,1,B-WS03-3960,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3960
+assemblyai-batch-webinars-clean-wer,nvidia/parakeet-tdt-0.6b-v3,True,11.6,5.9,5.0862,0.0,1,B-WS03-3938,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-3938

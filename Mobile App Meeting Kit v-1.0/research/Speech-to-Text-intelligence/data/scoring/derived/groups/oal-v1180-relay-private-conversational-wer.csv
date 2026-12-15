@@ -1,0 +1,14 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+oal-v1180-relay-private-conversational-wer,ishiki-labs/ishiki-asr-1.0,True,11.75,11.75,10.0,10.0,1,B-WS02-080,short-form,C,B-WS02-080
+oal-v1180-relay-private-conversational-wer,qwen/qwen3-asr-1.7b,True,12.29,11.75,9.5606,9.1667,1,B-WS02-088,short-form,C,B-WS02-088
+oal-v1180-relay-private-conversational-wer,thestageai/thewhisper-large-v3-turbo,True,12.31,11.75,9.5451,8.3333,1,B-WS02-108,short-form,C,B-WS02-108
+oal-v1180-relay-private-conversational-wer,musci-research/musci-asr-qwen-1019-hf,True,12.32,11.75,9.5373,7.5,1,B-WS02-173,short-form,C,B-WS02-173
+oal-v1180-relay-private-conversational-wer,nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b,True,13.01,11.75,9.0315,6.6667,1,B-WS02-084,short-form,C,B-WS02-084
+oal-v1180-relay-private-conversational-wer,moondream/parakeet-ultra,True,13.03,11.75,9.0177,5.8333,1,B-WS02-112,short-form,C,B-WS02-112
+oal-v1180-relay-private-conversational-wer,reson8/rumble-2-flash,True,13.14,11.75,8.9422,5.0,1,B-WS02-116,short-form,C,B-WS02-116
+oal-v1180-relay-private-conversational-wer,nvidia/parakeet-tdt-0.6b-v3,True,13.4,11.75,8.7687,4.1667,1,B-WS02-120,short-form,C,B-WS02-120
+oal-v1180-relay-private-conversational-wer,coherelabs/cohere-transcribe-03-2026,True,13.42,11.75,8.7556,3.3333,1,B-WS02-092,short-form,C,B-WS02-092
+oal-v1180-relay-private-conversational-wer,qwen/qwen3-asr-0.6b,True,13.47,11.75,8.7231,2.5,1,B-WS02-124,short-form,C,B-WS02-124
+oal-v1180-relay-private-conversational-wer,ibm-granite/granite-speech-5.0-470m-turboctc,True,14.69,11.75,7.9986,1.6667,1,B-WS02-128,short-form,C,B-WS02-128
+oal-v1180-relay-private-conversational-wer,mistralai/voxtral-small-24b-2507,True,15.46,11.75,7.6003,0.8333,1,B-WS02-096,short-form,C,B-WS02-096
+oal-v1180-relay-private-conversational-wer,openai/whisper-large-v3,True,15.66,11.75,7.5032,0.0,1,B-WS02-100,short-form,C,B-WS02-100

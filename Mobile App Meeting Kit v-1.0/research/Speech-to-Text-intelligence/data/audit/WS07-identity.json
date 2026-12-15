@@ -1,0 +1,434 @@
+{
+  "workstream": "WS07",
+  "lens": "identity-lifecycle-availability-categorisation",
+  "auditor": "WS10 independent audit (identity lens)",
+  "audit_date": "2026-12-13",
+  "status": "complete",
+  "scope_note": "WS07 has no models.json; model/system identities come from 61 distinct model_id values in WS07-benchmarks.csv plus ~22 system rows in report section 3.7. Records exceed 45 and carry no confidence field, so: every open-weight HF repo id is checked in bulk against the HF API; every proprietary API id, lifecycle and deprecation claim is checked on a live vendor page; datasets (identity lens = existence, version, size, speakers, conditions, access/licence) are checked for all 2024-2026 benchmarks claimed to supersede the spec list and for a priority sample of the spec datasets.",
+  "claims_to_check": [
+    "M01 Bulk: every HF-style model_id in WS07-benchmarks.csv resolves to a real HF repo (case-insensitive) or is a flagged generic/family id",
+    "M02 openai/gpt-transcribe exists and is the recommended STT model; whisper-1, gpt-4o-transcribe, gpt-4o-mini-transcribe, gpt-4o-transcribe-diarize deprecated with shutdown 2027-02-26",
+    "M03 elevenlabs scribe_v3 / Scribe v3 Live exist; scribe_v2 / scribe_v2_realtime ids; secondary_language_codes v3-only; 32 speakers; file size limit",
+    "M04 AssemblyAI 'AssemblyAI-STT-3.7' (speech_model id assemblyai-stt-3-7?) exists; Universal-2 legacy; 32 languages code switching; universal-3-pro id",
+    "M05 Deepgram flux-general-multi exists; Nova-3 language=multi 55 languages; per-word language field",
+    "M06 Speechmatics Melia 1 / Oak 1 / Linden 1 exist; bilingual packs list",
+    "M07 Soniox 'STT v6' and per-token LID",
+    "M08 Gladia solaria-1 + code_switching",
+    "M09 Sarvam saaras:v4 default, 23 languages, codemix mode, Saarika deprecated",
+    "M10 Mistral voxtral-mini-transcribe-3-0 (alias voxtral-mini-transcribe-latest); Voxtral Mini Transcribe V2 API id; Voxtral-Mini-4B-Realtime-2602 HF repo",
+    "M11 Google chirp_3 STT V2; Gemini 3 Pro; 'Gemini 3.6' naming; Gemini 2.0 Flash / 2.5 lifecycle",
+    "M12 Azure continuous LID candidate limits (4 at-start / 10 continuous) and no intra-sentence switching",
+    "M13 AWS Transcribe LID / multi-language ID",
+    "M14 Qwen3-ASR 52 languages/dialects; HF ids Qwen/Qwen3-ASR-1.7B and -0.6B; release date",
+    "M15 NVIDIA parakeet-tdt-0.6b-v3 (25 EU langs, auto LID), canary-1b-v2 (source_lang required; card date 2026-08-31?), canary-qwen-2.5b, canary-1b-flash, parakeet-tdt-0.6b-v2",
+    "M16 Meta Omnilingual ASR model names omniASR_LLM_7B(_v2); HF id facebook/omniasr_llm_7b(_v2); 1,600+ languages",
+    "M17 CohereLabs/cohere-transcribe-03-2026 exists; 14 languages; 'Cohere Transcribe 2.0' claim",
+    "M18 IBM granite-speech-4.1-2b exists; granite-speech-3.3-2b",
+    "M19 microsoft/VibeVoice-ASR; OpenMOSS-Team/MOSS-Transcribe-Diarize (category: joint ASR+diarization)",
+    "M20 Intron Sahara V2 / V2.5 existence",
+    "M21 Category/duplicate checks: openai/whisper vs whisper-large vs whisper-large-v3; elevenlabs/scribe vs scribe_v2; mistral/ vs mistralai/ slug; generic ids (google/gemma-3n, funasr/paraformer, qwen/qwen3-omni-30b-a3b, facebook/wav2vec2); placeholder ids (anonymous/..., unknown/..., mlc-slm/baseline-2026)",
+    "D01 arXiv ids for all 2024-2026 papers exist with claimed titles/dates (CS-FLEURS, CS-Dialogue, HiKE, AfriSwitch, CoSE-E, Perle, Nepali podcast, Yoruba, MLC-SLM 2026, Indic DiarBench, Open ASR LB v4, Omnilingual-MsASR, AppTek, MS-Bench, LongSpeech, TEIDAN, CHiME-9 ECHI, NOTSOFAR summary, CHiME-7/8 review, SI-cpWER, Voxtral Realtime, Qwen3-ASR report, AfriSpeech-MultiBench, Afrispeech-Dialog, PAREDA, CARB)",
+    "D02 HF dataset repos exist with claimed licence/gating: sarvamai/indic-diarbench, Perle-ai/ASR_Code_Switch, byan/cs-fleurs, BAAI/CS-Dialogue, CAiRE/ASCEND, edinburghcstr/ami, edinburghcstr/edacc, talkbank/callhome, kensho/spgispeech, speechcolab/gigaspeech(2), openslr/librispeech_asr, google/fleurs, bezzam/coraal, intronhealth/afrispeech-200, ai4bharat/Svarah, ai4bharat/IndicVoices, hf-audio/open-asr-leaderboard, mozilla-foundation/common_voice_17_0",
+    "D03 Open ASR Leaderboard Space v1.19.0 dated 12-12-2026; 11 multilingual languages; default English sets",
+    "D04 Common Voice v28.0 (2026-12) 42,540 h / 28,994 h / 296 languages; MDC-only distribution since Oct 2025",
+    "D05 CHiME-6 licence (non-commercial / GBP 2,000 commercial); CHiME-8 4 scenarios; NOTSOFAR-1 licence and meeting counts",
+    "D06 AliMeeting / AISHELL-4 sizes and licences (OpenSLR 119 / 111)",
+    "D07 Earnings-21/22 sizes, licences and release tags; SPGISpeech licence; GigaSpeech licence",
+    "D08 VoxPopuli archived + licences; TED-LIUM 3 licence; ICSI licence; MUCS SLR104 sizes/licence",
+    "D09 MISP 2025 data facts; VoxConverse audio availability; MSDWild licence; Ego4D access",
+    "D10 CORAAL version/licence; AfriSpeech-200 facts; Svarah; IndicVoices numbers; Kathbath",
+    "D11 Bangor Miami TalkBank facts; HiKE GitHub repo",
+    "D12 Spec-list coverage: claim of 'all 31 datasets named in the assignment' vs spec section 07"
+  ],
+  "findings": [
+    {
+      "finding_id": "WS07-ID-01",
+      "severity": "important",
+      "location": "WS07-benchmarks.csv B-WS07-058 (model_id assemblyai/universal-3-pro); report 3.4 table rank 2; report 3.5 long-form row",
+      "claim": "AssemblyAI Universal-3-Pro ranked #2 in the multilingual comparison group M1 (avg WER 3.23), presented with no lifecycle note",
+      "issue_type": "deprecated",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "AssemblyAI deprecations page (read 2026-12-13): pre-recorded 'universal-3-pro' status Deprecated, deprecated November 17, 2026, retirement 'To be announced', replacement assemblyai-stt-3-7; 'Starting December 8, 2026, existing accounts that don't set speech_models and default to universal-3-5-pro or universal-3-pro will switch to assemblyai-stt-3-7'. The models page no longer lists universal-3-pro at all.",
+      "evidence_url": "https://www.assemblyai.com/docs/deprecations",
+      "proposed_correction": "Keep the 3.23 row as historical evidence for universal-3-pro (March 2026 snapshot) but add lifecycle = deprecated 2026-11-17 (retirement TBA; replacement assemblyai-stt-3-7). Do not transfer the rank to AssemblyAI-STT-3.7 without new evidence. Add the same caveat wherever 'AAI Universal-3-Pro 8.34' is quoted in 3.5."
+    },
+    {
+      "finding_id": "WS07-ID-02",
+      "severity": "important",
+      "location": "WS07-benchmarks.csv B-WS07-128/129 (model_id mistral/voxtral-mini-transcribe-v2); report 3.4 vendor table (Voxtral Mini Transcribe V2 5.90 / 8.07)",
+      "claim": "Voxtral Mini Transcribe V2 (offline API) recorded as mistral/voxtral-mini-transcribe-v2 [API id not verified], no lifecycle note",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "Mistral models overview (read 2026-12-13), 'Deprecated & retired' table: 'Voxtral Mini Transcribe 2 (26.02)' API identifiers voxtral-mini-2602, voxtral-mini-latest; Deprecated Oct 31, 2026; retirement Apr 30, 2027; alternative Voxtral Mini Transcribe 3. The constructed id uses the 'mistral/' slug while the rest of WS07 and other workstreams use 'mistralai/' (other partials key this model as mistralai/voxtral-mini-2602).",
+      "evidence_url": "https://docs.mistral.ai/getting-started/models",
+      "proposed_correction": "Change model_id to mistralai/voxtral-mini-2602 (API id voxtral-mini-2602) and add lifecycle: deprecated 2026-10-31, retires 2027-04-30, successor voxtral-mini-transcribe-3-0 (Voxtral Mini Transcribe 3, itself labelled 'Public Preview')."
+    },
+    {
+      "finding_id": "WS07-ID-03",
+      "severity": "minor",
+      "location": "WS07-sources.csv S-WS07-013 (arXiv 2506.00291)",
+      "claim": "Source notes record 'Fine-tuned Whisper: ASCEND MER 9.4%, SEAME devman 6%, devsge 9.7%' as findings of the paper",
+      "issue_type": "other",
+      "verdict": "refuted",
+      "evidence": "arXiv API metadata for 2506.00291v2 (updated 2025-08-01) carries the author comment 'Incorrect results'. The source is not cited in the report body or benchmark CSV, but the numbers sit in the source register without a caveat.",
+      "evidence_url": "https://export.arxiv.org/api/query?id_list=2506.00291",
+      "proposed_correction": "Annotate S-WS07-013 as 'author-flagged incorrect results (v2 comment)'; do not reuse its numbers anywhere."
+    },
+    {
+      "finding_id": "WS07-ID-04",
+      "severity": "important",
+      "location": "WS07-benchmarks.csv B-WS07-052 (google/gemini-3-pro), B-WS07-086/137 (google/gemini-2.5-pro), B-WS07-098 (google/gemini-2.0-flash), B-WS07-100/115 (google/gemini-2.5-flash); report 3.4 WenetSpeech row, 3.5 AfriSpeech rows, 3.6 Indic DiarBench row, 3.7 'Google Gemini' row",
+      "claim": "Gemini 2.0 Flash, Gemini 2.5 Pro/Flash and 'Gemini 3 Pro' results presented with no lifecycle status",
+      "issue_type": "deprecated",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Google AI Studio deprecations page (read 2026-12-13): gemini-2.0-flash / -001 shutdown June 1, 2026 (replacement gemini-3.6-flash); gemini-2.5-pro shutdown December 1, 2026 (replacement gemini-3.8-flash); gemini-2.5-flash shutdown December 1, 2026 (replacement gemini-3.5-flash-lite), requests auto-route to replacements; gemini-3-pro-preview shutdown March 9, 2026 (replacement gemini-3.1-pro-preview); no model named 'gemini-3-pro' is listed. Indic DiarBench reference [25] shows its Gemini 3 access date as 2026-03-05, i.e. the preview endpoint four days before shutdown.",
+      "evidence_url": "https://aistudio.google.com/docs/deprecations",
+      "proposed_correction": "Keep the rows as historical evidence but tag each: gemini-2.0-flash retired 2026-06-01; gemini-2.5-pro and gemini-2.5-flash retired 2026-12-01; re-key B-WS07-052 to google/gemini-3-pro-preview (retired 2026-03-09). None of these can be called today, so exclude them from any current ranking or routing table and note the replacements."
+    },
+    {
+      "finding_id": "WS07-ID-05",
+      "severity": "minor",
+      "location": "WS07-benchmarks.csv B-WS07-016 (google/gemini-3.6); report 3.6 AfriSwitch row and 3.7 Gemini row (written as \"Gemini 3.6\" in quotes)",
+      "claim": "'Gemini 3.6' as named in the AfriSwitch paper, exact API id not stated, presented as doubtful",
+      "issue_type": "unsupported",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "AfriSwitch (arXiv 2608.26434v1) names the system only as 'Gemini 3.6' (cited as Gemini API Documentation) with a language prompt. Google's deprecations/models table lists gemini-3.6-flash, released July 21, 2026, not deprecated; it is the only Gemini 3.6 model listed. So the model family exists, but the paper does not state the variant.",
+      "evidence_url": "https://aistudio.google.com/docs/deprecations",
+      "proposed_correction": "Drop the scare quotes. Record model_id as google/gemini-3.6-flash with model_revision 'variant not stated in paper; gemini-3.6-flash is the only 3.6 model listed by Google (released 2026-07-21)'."
+    },
+    {
+      "finding_id": "WS07-ID-06",
+      "severity": "important",
+      "location": "WS07-benchmarks.csv B-WS07-051 (openai/gpt-4o-transcribe, Indic DiarBench cpWER 83.1, DER 36.2); report 3.6 Indic DiarBench row; contradiction C5",
+      "claim": "Indic DiarBench 'GPT-4o' / 'GPT-4o Transcribe' joint diarization + ASR result attributed to openai/gpt-4o-transcribe",
+      "issue_type": "category-conflation",
+      "verdict": "refuted",
+      "evidence": "The paper restricts evaluation 'to systems capable of producing joint ASR and diarization outputs' and lists the system under 'Multimod. LLMs' as 'GPT-4o' (text says 'GPT-4o Transcribe', ref [26] links the gpt-4o-transcribe doc page). OpenAI's speech-to-text guide says speaker diarization is supported by gpt-4o-transcribe-diarize, and plain gpt-4o-transcribe returns no speaker labels. A DER/cpWER for plain gpt-4o-transcribe is therefore not possible. The scored system was either gpt-4o-transcribe-diarize or a prompted GPT-4o audio model, and the paper does not say which.",
+      "evidence_url": "https://arxiv.org/html/2607.23808v1",
+      "proposed_correction": "Re-key B-WS07-051 to 'openai/gpt-4o (variant unresolved: gpt-4o-transcribe-diarize or prompted GPT-4o audio)'. Remove it from C5's gpt-4o-transcribe comparison, or mark C5 as unresolved identity. Note that every OpenAI candidate here is deprecated, shutdown 2027-02-26."
+    },
+    {
+      "finding_id": "WS07-ID-07",
+      "severity": "important",
+      "location": "WS07-benchmarks.csv B-WS07-054 (openmoss-team/moss-transcribe-diarize, tcpMER 14.93), B-WS07-055 (microsoft/vibevoice-asr, 15.84), B-WS07-056 (mlc-slm/baseline-2026, 79.15); report 3.6 MLC-SLM row",
+      "claim": "MLC-SLM 2026 Task 1 challenge-system results keyed to released model checkpoints",
+      "issue_type": "category-conflation",
+      "verdict": "corrected",
+      "evidence": "MLC-SLM 2026 paper, Table: rank 1 'MOSS Transcribe Diarize' is a team system of a Whisper-large-v3 encoder, an acoustic adaptor and Qwen3-8B, with three-stage training, speaker-attributed SFT and challenge-domain adaptation. The HF repo OpenMOSS-Team/MOSS-Transcribe-Diarize is 'MOSS-Transcribe-Diarize 0.9B', released 2026-07-09. Its card claims the challenge win, but the backbone and size differ, so it is not the same checkpoint. Rank 3 'Cake by VPBank' is VibeVoice-ASR with merged and fresh LoRA, label recovery and an external transcription model. The official baseline is 'Microsoft's open-source VibeVoice-ASR' fine-tuned on the challenge train set (frozen encoder, LoRA on a Qwen2.5-7B LLM). Under the brief's merge rule these rows will be attributed to the released 0.9B and base VibeVoice-ASR checkpoints.",
+      "evidence_url": "https://arxiv.org/html/2609.27514v1",
+      "proposed_correction": "Key the three rows to challenge-system ids, e.g. mlc-slm-2026/moss-transcribe-diarize-team (Whisper-large-v3 + Qwen3-8B), mlc-slm-2026/cake-by-vpbank (VibeVoice-ASR + LoRA) and mlc-slm-2026/baseline (VibeVoice-ASR LoRA-fine-tuned), with derived_from pointing to the base repos. Exclude them from any off-the-shelf model ranking."
+    },
+    {
+      "finding_id": "WS07-ID-08",
+      "severity": "important",
+      "location": "report 3.7 table and 'Product implication' paragraph (list of systems documenting intra-sentential switching; routing mode (c))",
+      "claim": "Only Deepgram multi, AssemblyAI STT-3.7, ElevenLabs Scribe v3 Live and Sarvam codemix explicitly document intra-sentential switching; Speechmatics Melia 1 / Oak 1 'Not documented'",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "microsoft/VibeVoice-ASR model card (MIT, open weights): 'It supports over 50 languages, requires no explicit language setting, and natively handles code-switching within and across utterances.' Deepgram docs: 'Deepgram Flux STT Multilingual handles code-switching natively' (flux-general-multi). Speechmatics languages page: Melia 1 handles 'spontaneous switching across all supported languages' (granularity not stated; Melia 1 / Oak 1 do not support 'auto', bilingual packs or translation). VibeVoice-ASR, a joint ASR+diarization open-weight model, is absent from 3.7, so routing mode (c) implies no local option exists.",
+      "evidence_url": "https://huggingface.co/microsoft/VibeVoice-ASR",
+      "proposed_correction": "Add VibeVoice-ASR to the documented intra-sentential list (Tier C vendor claim; no independent off-the-shelf CS benchmark, as MLC-SLM rows are fine-tuned). Add Deepgram flux-general-multi to the list. Change the Melia 1 cell from 'Not documented' to 'claimed: spontaneous switching across supported languages (granularity not stated)'."
+    },
+    {
+      "finding_id": "WS07-ID-09",
+      "severity": "minor",
+      "location": "report 3.1 table row 'MISP 2025 (MISP-Meeting)', Licence/access column; WS07-sources.csv S-WS07-161",
+      "claim": "MISP 2025 licence: 'Registration password; \"all rights reserved\"' and 'Restrictive licence'",
+      "issue_type": "license",
+      "verdict": "corrected",
+      "evidence": "On the MISP 2025 data page source, '(c) All rights reserved' is a list item in the site footer, next to the contact e-mail. The dataset text says: 'This dataset is available under the specified license. Before using the corpus, please navigate to the Registration page to sign up. After registering, you will receive a download password.' The licence text itself is not shown on the page. All other figures (119/3/3 h, 72/9/9 sessions, 4-8 participants, 23 rooms, 57.30% overlap) are confirmed.",
+      "evidence_url": "https://mispchallenge.github.io/mispchallenge2025/data.html",
+      "proposed_correction": "Replace with 'licence terms provided only after registration (not verified); registration yields a download password'. Keep the restrictive-access caveat but do not quote the footer as the licence."
+    },
+    {
+      "finding_id": "WS07-ID-10",
+      "severity": "minor",
+      "location": "report 3.3 table row 'LongSpeech (2026)', Access column 'Public'",
+      "claim": "LongSpeech benchmark access: Public",
+      "issue_type": "unsupported",
+      "verdict": "unverifiable",
+      "evidence": "arXiv 2601.13539 abstract and body: 'Our benchmark will be made publicly available to the research community', with no GitHub or HF link in the paper. An HF dataset search for 'LongSpeech' returns only unrelated same-name sets (ICTNLP/LongSpeech-Eval created 2025-07-20, zszhong/Lyra-LongSpeech, ATH-MaaS/Marco_Longspeech); none is tied to these authors (Alibaba International Digital Commerce / SJTU / TU Delft).",
+      "evidence_url": "https://arxiv.org/html/2601.13539",
+      "proposed_correction": "Change Access to 'release announced in paper; not located (2026-12-13)' and flag the name collision with ICTNLP/LongSpeech-Eval."
+    },
+    {
+      "finding_id": "WS07-ID-11",
+      "severity": "important",
+      "location": "WS07-benchmarks.csv B-WS07-015 (facebook/omniasr_llm_7b) and B-WS07-062 (facebook/omniasr_llm_7b_v2; report 3.4 M1 rank 6, Tier A)",
+      "claim": "Omnilingual ASR LLM 7B v1/v2 keyed as facebook/omniasr_llm_7b and facebook/omniasr_llm_7b_v2",
+      "issue_type": "incorrect",
+      "verdict": "corrected",
+      "evidence": "HF API: facebook/omniasr_llm_7b and facebook/omniasr_llm_7b_v2 return 401 (no such repo). The official v1 repo is facebook/omniASR-LLM-7B (created 2025-11-27). facebook has no v2 repo; the v2 checkpoints are fairseq2 model cards (omniASR_LLM_7B_v2) downloaded from dl.fbaipublicfiles.com, plus a transformers port hf-audio/omniasr-llm-7b-v2 (created 2026-11-13). Other workstream partials already key the v2 model as hf-audio/omniasr-llm-7b-v2, so the WS07 rows will not join and the model would be double-counted (brief rule 5).",
+      "evidence_url": "https://huggingface.co/api/models?author=facebook&search=omniASR",
+      "proposed_correction": "B-WS07-015 -> facebook/omniasr-llm-7b (the HF repo facebook/omniASR-LLM-7B, lowercased). Confirm v1 vs v2 with the AfriSwitch authors, as the paper does not state it. B-WS07-062 -> hf-audio/omniasr-llm-7b-v2, matching the other workstreams, with model_revision 'fairseq2 card omniASR_LLM_7B_v2'."
+    },
+    {
+      "finding_id": "WS07-ID-12",
+      "severity": "minor",
+      "location": "WS07-benchmarks.csv model_id column: sarvam/saaras (B-WS07-045/053), azure/speech-to-text (B-WS07-043/048/093/101/116), elevenlabs/scribe (B-WS07-017/047), mistral/ vs mistralai/ slugs (B-WS07-128/129)",
+      "claim": "Generic or inconsistent vendor model ids",
+      "issue_type": "duplicate",
+      "verdict": "corrected",
+      "evidence": "Other workstream partials key Sarvam as sarvam/saaras-v4 and Azure as microsoft/azure-transcribe or microsoft/mai-transcribe-*. WS07 alone uses the 'mistral/' slug next to 'mistralai/'. 'elevenlabs/scribe (version not stated)' sits next to elevenlabs/scribe_v2. Indic DiarBench accessed all vendor systems on 2026-03-05 (refs [19]-[26]), so the Sarvam system was not necessarily saaras:v4, which is the current default per Sarvam docs.",
+      "evidence_url": "https://arxiv.org/html/2607.23808v1",
+      "proposed_correction": "Use version-unresolved ids that cannot silently merge into a current model record: sarvam/saaras (version unresolved, accessed 2026-03-05), microsoft/azure-speech-to-text (model not stated), elevenlabs/scribe (version unresolved). Normalise the Mistral slug to 'mistralai/'."
+    },
+    {
+      "finding_id": "WS07-ID-13",
+      "severity": "minor",
+      "location": "report 3.7 Mistral row (voxtral-mini-transcribe-3-0); WS07-benchmarks.csv B-WS07-034 and B-WS07-120..127 (mistralai/voxtral-mini-4b-realtime-2602), B-WS07-106/112 (mistralai/voxtral-mini-3b-2507)",
+      "claim": "Mistral transcription models listed without lifecycle status",
+      "issue_type": "outdated",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Mistral docs: voxtral-mini-transcribe-3-0 (alias voxtral-mini-transcribe-latest) is labelled 'Premier' and 'Public Preview'. The hosted 'Voxtral Mini Transcribe Realtime (26.02)' (voxtral-mini-transcribe-realtime-2602) was deprecated Oct 31, 2026 and retires Apr 30, 2027. 'Voxtral Mini Transcribe (25.07)' (voxtral-mini-2507) and 'Voxtral Mini (25.07)' were deprecated Feb 27, 2026 and retired May 31, 2026. The open weights (HF mistralai/Voxtral-Mini-4B-Realtime-2602, Voxtral-Mini-3B-2507, Apache-2.0) are still downloadable.",
+      "evidence_url": "https://docs.mistral.ai/getting-started/models",
+      "proposed_correction": "Mark voxtral-mini-transcribe-3-0 as Public Preview. On the open-weight rows, note that the corresponding hosted API routes are deprecated (realtime 2602, retires 2027-04-30) or retired (2507, 2026-05-31), and that the weights remain available."
+    },
+    {
+      "finding_id": "WS07-ID-14",
+      "severity": "minor",
+      "location": "report 3.7 OpenAI rows; WS07-benchmarks.csv B-WS07-130/131 note ('deprecated 2027-02-26')",
+      "claim": "OpenAI gpt-transcribe recommended; streaming CS 'See WS01A'; gpt-4o-mini-transcribe deprecated 2027-02-26",
+      "issue_type": "other",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "The OpenAI deprecations page names 'gpt-live-transcribe or gpt-transcribe' as replacements, so gpt-live-transcribe is the realtime successor that 3.7 does not name. The snapshot gpt-4o-mini-transcribe-2025-03-20 has an earlier shutdown, Jan 20, 2027 (notice Jul 20, 2026), replacement gpt-4o-mini-transcribe-2025-12-15. Mistral's Feb 2026 run does not state which snapshot it used.",
+      "evidence_url": "https://developers.openai.com/api/docs/deprecations",
+      "proposed_correction": "Add gpt-live-transcribe as the realtime replacement in 3.7. Change the B-WS07-130/131 note to 'deprecated; shutdown 2027-02-26, or 2027-01-20 if the 2025-03-20 snapshot was used'."
+    },
+    {
+      "finding_id": "WS07-ID-15",
+      "severity": "minor",
+      "location": "report 3.7 Soniox row ('current real-time + async; docs mention STT v6')",
+      "claim": "Soniox current models not identified by API id",
+      "issue_type": "other",
+      "verdict": "corrected",
+      "evidence": "Soniox models page: stt-rt-v6 and stt-async-v6 Active, released Nov 3, 2026; stt-rt-v5 / stt-async-v5 deprecated, removed Dec 15, 2026; v4 aliases removed Jun 30, 2026; v3 removed Feb 28, 2026.",
+      "evidence_url": "https://docs.soniox.com/stt/models",
+      "proposed_correction": "Name the ids stt-rt-v6 / stt-async-v6 (GA 2026-11-03) and note the v5 removal on 2026-12-15."
+    },
+    {
+      "finding_id": "WS07-ID-16",
+      "severity": "minor",
+      "location": "report 3.2 rows HiKE ('data licence not verified'), Perle-ai/ASR_Code_Switch (no licence given); 3.3 Indic DiarBench ('open access')",
+      "claim": "Licences of three new CS/multilingual benchmarks unstated",
+      "issue_type": "missing-source",
+      "verdict": "corrected",
+      "evidence": "HF API licence tags: thetaone-ai/HiKE license:apache-2.0 (ungated; dataset repo linked from the HiKE GitHub README); Perle-ai/ASR_Code_Switch license:mit (ungated, created 2026-05-15); sarvamai/indic-diarbench license:cc-by-4.0 (ungated, created 2026-07-25).",
+      "evidence_url": "https://huggingface.co/api/datasets/thetaone-ai/HiKE",
+      "proposed_correction": "Fill the licences: HiKE Apache-2.0 (HF thetaone-ai/HiKE), Perle MIT, Indic DiarBench CC BY 4.0. Commercial evaluation use looks permitted per the tags, but the commercial-lens auditor should confirm."
+    },
+    {
+      "finding_id": "WS07-ID-17",
+      "severity": "minor",
+      "location": "report 2 discovery log / 3.2 code-switching table",
+      "claim": "Code-switching dataset discovery complete for 2025-2026",
+      "issue_type": "other",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "The common-voice/cv-dataset README release table now lists a third dataset type, 'Code Switching (CS) - Alpha'. Its README: 'Code Switching is an upcoming Common Voice modality where contributors produce speech that naturally switches between two or more languages within a single utterance ... currently gated to alpha testers. Status: Alpha test phase -- no releases yet.'",
+      "evidence_url": "https://raw.githubusercontent.com/common-voice/cv-dataset/main/datasets/code-switching/README.md",
+      "proposed_correction": "Add to the discovery log as 'announced, alpha, no release (2026-12)'. Watch it as a future crowd-sourced intra-utterance CS benchmark."
+    },
+    {
+      "finding_id": "WS07-ID-18",
+      "severity": "minor",
+      "location": "report contradiction C10 ('Speech-LLMs lead short-form English boards (Canary-Qwen 5.63 ...)')",
+      "claim": "Canary-Qwen-2.5B cited as a leader of the Open ASR short-form board",
+      "issue_type": "outdated",
+      "verdict": "confirmed-with-caveat",
+      "evidence": "Open ASR Leaderboard Space init.py VERSIONS registry, entry '09-12-2026': 'Remove nvidia/canary-qwen-2.5b, Edge0/Audio8-ASR-0.1B and FunAudioLLM/Fun-ASR-Nano-2512-hf.' The 5.63 figure comes from paper v4 (2026-03-30) and is no longer on the live board (v1.19.0, 12-12-2026).",
+      "evidence_url": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard/raw/main/init.py",
+      "proposed_correction": "Qualify C10: 'paper v4 (March 2026) figure; model removed from the live leaderboard on 2026-12-09 (reason not stated)'."
+    }
+  ],
+  "confirmed": [
+    {
+      "claim": "All 56 arXiv ids cited in WS07-sources.csv exist with matching titles and first authors (none fabricated), including late-2026 ids 2609.35645, 2609.39344, 2610.30860, 2611.41260",
+      "evidence_url": "https://export.arxiv.org/api/query?id_list=2509.14161,2502.18913,2609.35645,2609.39344,2611.41260"
+    },
+    {
+      "claim": "OpenAI gpt-transcribe is the recommended STT model; whisper-1, gpt-4o-transcribe, gpt-4o-mini-transcribe and gpt-4o-transcribe-diarize deprecated (notice 2026-08-26), shutdown 2027-02-26; 'languages' replaces 'language' for gpt-transcribe; 25 MB limit",
+      "evidence_url": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "claim": "ElevenLabs scribe_v3 and scribe_v2 ids; Scribe v3 Live 'Multilingual mode for mid-sentence language switches'; secondary_language_codes supported by scribe_v3; num_speakers max 32; file limit 5.0 GB",
+      "evidence_url": "https://elevenlabs.io/docs/api-reference/speech-to-text/convert"
+    },
+    {
+      "claim": "AssemblyAI-STT-3.7 (API string assemblyai-stt-3-7) handles code switching across 32 languages and 'follows speakers as they shift mid-sentence'; Universal-2 max two language codes, one must be 'en'; code_switching_confidence_threshold default 0.3",
+      "evidence_url": "https://www.assemblyai.com/docs/speech-to-text/pre-recorded-audio/code-switching"
+    },
+    {
+      "claim": "Deepgram: Multilingual Code Switching on Nova-2, Nova-3, nova-3-medical and Flux STT Multilingual (flux-general-multi, 'handles code-switching natively'); Nova-3 multilingual supports 55 languages; language_hint biases but does not restrict; endpointing=100 recommended",
+      "evidence_url": "https://developers.deepgram.com/docs/multilingual-code-switching"
+    },
+    {
+      "claim": "Sarvam saaras:v4 default/recommended/latest; 23 languages (22 Indian + English); five modes incl. codemix (English words in English, Indic in native script); diarization via batch API; keyterms up to 50; Saarika listed as deprecated",
+      "evidence_url": "https://docs.sarvam.ai/api/api-guides-tutorials/models/saaras"
+    },
+    {
+      "claim": "Speechmatics bilingual packs ar_en, en_ms, cmn_en, cmn_en_ms_ta, es+bilingual-en, en_ta, tl; 'auto' LID batch only; Melia 1 and Oak 1 switch automatically without language selection; Linden 1 for Agent STT",
+      "evidence_url": "https://docs.speechmatics.com/speech-to-text/languages"
+    },
+    {
+      "claim": "Soniox enable_language_identification=true, per-token language tags, sentence-level coherence, real-time tags may be revised; 'Introducing STT v6' banner",
+      "evidence_url": "https://docs.soniox.com/stt/concepts/language-identification"
+    },
+    {
+      "claim": "Gladia code switching with solaria-1 via language_config.code_switching; per-utterance detection, defined as switching between turns; explicit languages list recommended; empty list = 100+ languages and frequent misdetections; live uses Solaria-1",
+      "evidence_url": "https://docs.gladia.io/chapters/language/code-switching"
+    },
+    {
+      "claim": "Google chirp_3 language_codes=['auto'] transcribes the most prevalent language; expected locales can be listed; diarization not in StreamingRecognize",
+      "evidence_url": "https://docs.cloud.google.com/speech-to-text/v2/docs/chirp_3-model"
+    },
+    {
+      "claim": "Azure: up to 4 candidates at-start / 10 continuous; always returns a candidate; 'Continuous LID doesn't support changing languages within the same sentence'; billed duration can exceed audio; multilingual post-stream refinement suggested",
+      "evidence_url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-identification"
+    },
+    {
+      "claim": "AWS Transcribe batch LID dominant or all languages, optional list of 2+; streaming needs minimum two language options; Swedish and Vietnamese not supported with LID",
+      "evidence_url": "https://docs.aws.amazon.com/transcribe/latest/dg/lang-id.html"
+    },
+    {
+      "claim": "CohereLabs/cohere-transcribe-03-2026 exists (created 2026-03-24, apache-2.0, 14 language tags); Cohere Transcribe 2.0 and 2.0-nano repos exist (created 2026-12-04), supporting the report's gap note",
+      "evidence_url": "https://huggingface.co/api/models/CohereLabs/cohere-transcribe-03-2026"
+    },
+    {
+      "claim": "Bulk HF API check: 30 of 36 HF-style model ids resolve to real repos (case-insensitive), incl. CohereLabs/cohere-transcribe-03-2026, ibm-granite/granite-speech-4.1-2b (created 2026-04-16), OpenMOSS-Team/MOSS-Transcribe-Diarize, microsoft/VibeVoice-ASR, Qwen/Qwen3-ASR-1.7B/0.6B (created 2026-01-28), mistralai/Voxtral-Mini-4B-Realtime-2602, nvidia/canary-1b-v2 (card modified 2026-08-31). The 6 non-resolving ids are acknowledged generic family ids (openai/whisper, facebook/wav2vec2, google/gemma-3n, funasr/paraformer, qwen/qwen3-omni-30b-a3b) plus the Omnilingual ids (WS07-ID-11)",
+      "evidence_url": "https://huggingface.co/api/models/CohereLabs/cohere-transcribe-03-2026"
+    },
+    {
+      "claim": "Voxtral Realtime mapping is confirmed, not just inferred: the mistralai/Voxtral-Mini-4B-Realtime-2602 card links technical report arXiv 2602.11298 and states 13 languages (matches the 13-language FLEURS set)",
+      "evidence_url": "https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602"
+    },
+    {
+      "claim": "nvidia/parakeet-tdt-0.6b-v3: 25 European languages; 'automatically detects the language of the audio and transcribes it without requiring additional prompting'; canary-1b-v2 examples always pass source_lang/target_lang",
+      "evidence_url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3"
+    },
+    {
+      "claim": "Qwen3-ASR-1.7B/0.6B: LID + ASR for 52 languages and dialects (30 languages + 22 Chinese dialects); language=None auto; streaming via vLLM backend only (no timestamps in streaming)",
+      "evidence_url": "https://huggingface.co/Qwen/Qwen3-ASR-1.7B"
+    },
+    {
+      "claim": "Open ASR Leaderboard Space VERSIONS registry: v1.19.0 dated 12-12-2026; multilingual languages fr de es it pt hi nl hy zh ur vi (11); default English sets AMI-Cleaned, Earnings22-Cleaned-AA-chunked, Gigaspeech-Cleaned, SPGISpeech, URGENT24, Voice Arena Monsoon, Voxpopuli-AA-Cleaned, Private (scripted), Private (conversational); hf-audio/multilingual_evals returns 401",
+      "evidence_url": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard/raw/main/init.py"
+    },
+    {
+      "claim": "Common Voice Scripted Speech v28.0 'Latest (2026-12)': 296 languages, 42,540 h total / 28,994 h validated; Spontaneous Speech v6.0 (89 languages); downloads via Mozilla Data Collective; HF mozilla-foundation/common_voice_17_0 re-created 2025-10-24 with no licence/content",
+      "evidence_url": "https://raw.githubusercontent.com/common-voice/cv-dataset/main/README.md"
+    },
+    {
+      "claim": "HF dataset licence tags match WS07: BAAI/CS-Dialogue cc-by-nc-sa-4.0; byan/cs-fleurs cc-by-nc-4.0; CAiRE/ASCEND cc-by-sa-4.0; talkbank/callhome cc-by-nc-sa-4.0 (gated auto); bezzam/coraal cc-by-nc-sa-4.0; intronhealth/afrispeech-200 cc-by-nc-sa-4.0 (gated manual); ai4bharat/IndicVoices cc-by-4.0 (gated auto); google/fleurs cc-by-4.0; openslr/librispeech_asr cc-by-4.0; edinburghcstr/ami cc-by-4.0; EdAcc card 'CC-BY-SA' + Zoom dyadic 40 h",
+      "evidence_url": "https://huggingface.co/api/datasets/BAAI/CS-Dialogue"
+    },
+    {
+      "claim": "GigaSpeech/GigaSpeech2 HF metadata says apache-2.0, but the gated terms restrict use to 'non-commercial research and educational purposes' (supports WS07 C3); SPGISpeech gated terms: 'academic research purposes and internal use only'",
+      "evidence_url": "https://huggingface.co/api/datasets/speechcolab/gigaspeech"
+    },
+    {
+      "claim": "NOTSOFAR-1 repo: 237 meetings, 30 rooms, 4-8 attendees, 35 speakers; eval_small 80 meetings; eval_full 129 meetings; Dev-set-2 removed; data CC BY 4.0",
+      "evidence_url": "https://raw.githubusercontent.com/microsoft/NOTSOFAR1-Challenge/main/README.md"
+    },
+    {
+      "claim": "CHiME-6 / CHiME-5: free non-commercial licences only for not-for-profit organisations; all other organisations need a commercial licence regardless of intended usage, 2,000 GBP, perpetual",
+      "evidence_url": "https://chimechallenge.github.io/chime6/download.html"
+    },
+    {
+      "claim": "CHiME-8 Task 1: four scenarios CHiME-6 / DiPCo / Mixer 6 / NOTSOFAR1; ranked by scenario-wise macro tcpWER with a 5 s collar",
+      "evidence_url": "https://www.chimechallenge.org/challenges/chime8/task1/index"
+    },
+    {
+      "claim": "AMI licence page: 'released under the Creative Commons Attribution 4.0 license (CC BY 4.0)'; rendered overview text 'Creative Commons Attribution Licence ... any purpose' (older NC-SA/BY-SA wording appears only inside HTML comments); 100 h, 3 rooms, mostly non-native",
+      "evidence_url": "https://groups.inf.ed.ac.uk/ami/corpus/license.shtml"
+    },
+    {
+      "claim": "OpenSLR: AliMeeting SLR119 118.75 h, 212/8/20 sessions, 2-4 participants, 8-ch array + headset, CC BY-SA 4.0; AISHELL-4 SLR111 120 h, 211 meetings, 4-8 speakers, 8-ch circular array, CC BY-SA 4.0; MUCS SLR104 Hi-En 89.86/5.18 h, Bn-En 46.11/7.02 h, blind test archive, CC BY-SA 4.0",
+      "evidence_url": "https://www.openslr.org/104/"
+    },
+    {
+      "claim": "Rev speech-datasets: earnings21 44 files ~39 h; earnings22 125 files ~119 h; reference fixes in 202206 (earnings-21) and 202408 (earnings-21 off-by-one, earnings-22 tag symbols)",
+      "evidence_url": "https://raw.githubusercontent.com/revdotcom/speech-datasets/main/README.md"
+    },
+    {
+      "claim": "VoxConverse: VGG page 'The audio files are currently not available on this website' (audio zip returns 401, password form); research-purpose CC BY 4.0; repo notes v0.3 test RTTM fixes",
+      "evidence_url": "https://www.robots.ox.ac.uk/~vgg/data/voxconverse/"
+    },
+    {
+      "claim": "VoxPopuli: data CC0, pre-trained models and code CC BY-NC 4.0; 29 h accented English, 15 L2 accents; 1,791 h transcribed total",
+      "evidence_url": "https://raw.githubusercontent.com/facebookresearch/voxpopuli/main/README.md"
+    },
+    {
+      "claim": "ICSI: about 70 h; signals and transcription CC BY 4.0. TED-LIUM release 3: CC BY-NC-ND 3.0, 452 h (TFDS). CORAAL v2023.06: >220 interviews, CC BY-NC-SA 4.0. Bangor Miami: 56 recordings, 84 speakers, 35 h, 242,475 words, 15 one-speaker transcripts ('www')",
+      "evidence_url": "https://oraal.github.io/coraal"
+    },
+    {
+      "claim": "MISP 2025 MISP-Meeting: 125 h total; 119/3/3 h; 72/9/9 sessions; 4-8 participants; 23 rooms; overlap 57.30%; registration gives download password",
+      "evidence_url": "https://mispchallenge.github.io/mispchallenge2025/data.html"
+    },
+    {
+      "claim": "Ego4D: licence agreement via lab22.ai, ~48 h to receive credentials, credentials expire in 14 days",
+      "evidence_url": "https://ego4d-data.org/docs/start-here/"
+    },
+    {
+      "claim": "LDC catalog still returns 'LDC Catalog Temporarily Unavailable ... maintenance' on 2026-12-13 (supports WS07's Not Independently Verified status for SEAME, Switchboard/Fisher, CALLHOME, DIHARD, Mixer 6)",
+      "evidence_url": "https://catalog.ldc.upenn.edu/LDC97S42"
+    },
+    {
+      "claim": "Kathbath: IndicSUPERB README 1,684 h, 12 languages; 'We license the actual packaging of all this data under the Creative Commons CC0 license'; code/models MIT. Vistaar: 59 benchmarks, 12 languages, MIT (applies to fine-tuned models)",
+      "evidence_url": "https://raw.githubusercontent.com/AI4Bharat/IndicSUPERB/master/README.md"
+    },
+    {
+      "claim": "2025-2026 benchmark facts match arXiv: MLC-SLM 2026 ~2,100 h, 14 languages / 21 variants, adds Tagalog/Urdu/Turkish, mobile devices, quiet indoor, MeetEval 5 s collar, tcpCER for ja/ko/th, baseline 79.15 (dev); Indic DiarBench NF 53.2 / FF 26.8 / ITW 27.6 h (~108 h), overlap 12.8%, dual-script references, DER no collar; AfriSwitch 61.36 h, 16 languages, 5 systems; CS-FLEURS 113 pairs / 52 languages / 128 h TTS train; HiKE 1,121 scripted utterances ~2.2 h; Perle 4 pairs x 300, GPT-4o + Gemini 1.5 Pro selection; Nepali podcast 15.45 h (10,214 test / 2,830 dev); Yoruba 2,000 utt, 11 systems; CARB 43 h / 138 speakers / 54 countries; Omnilingual-MsASR 6 languages, <=30 min, <=20 speakers; AppTek 14 accents / 16 scenarios; CoSE-E 5 pairs synthetic; SI-cpWER 129-meeting NOTSOFAR + CHiME-6, ThyVoice first",
+      "evidence_url": "https://arxiv.org/html/2609.27514v1"
+    },
+    {
+      "claim": "Intron Sahara v2 and v2.5 exist as Intron speech-recognition API products (API ids not published on the homepage)",
+      "evidence_url": "https://www.intron.io/"
+    },
+    {
+      "claim": "Gladia code switching still documented on solaria-1 (newer Solaria-3 covers only en/fr/de/it/es; 'For conversations mixing languages, use Solaria-1')",
+      "evidence_url": "https://docs.gladia.io/chapters/language/supported-languages"
+    },
+    {
+      "claim": "AssemblyAI universal-2 is 'Legacy' on the code-switching page but 'GA', not deprecated, on the deprecations page; WS07's 'legacy' label matches AssemblyAI's own wording",
+      "evidence_url": "https://www.assemblyai.com/docs/deprecations"
+    },
+    {
+      "claim": "CHiME-9 has 'Task 1 - MCoRec' and 'Task 2 - ECHI'; results presented at the HSCMA&CHiME 2026 workshop (supports the 3.3 'CHiME-9 ECHI / MCoRec' row)",
+      "evidence_url": "https://www.chimechallenge.org/"
+    },
+    {
+      "claim": "ElevenLabs realtime WebSocket model_id enum is scribe_v2_realtime (default) and scribe_v3_live, plus multilang_mode and secondary_languages parameters. This resolves WS07's '[API id not verified]' flag on B-WS07-132/133 (elevenlabs/scribe_v2_realtime)",
+      "evidence_url": "https://elevenlabs.io/docs/api-reference/speech-to-text/v-1-speech-to-text-realtime"
+    },
+    {
+      "claim": "Gemini shutdown dates re-verified verbatim from the page source: gemini-2.0-flash June 1, 2026; gemini-2.5-pro and gemini-2.5-flash December 1, 2026 (requests auto-route to gemini-3.8-flash / gemini-3.5-flash-lite); gemini-3-pro-preview March 9, 2026; gemini-3.6-flash released July 21, 2026, no shutdown announced",
+      "evidence_url": "https://aistudio.google.com/docs/deprecations"
+    },
+    {
+      "claim": "Svarah repo README: 9.6 h, 117 speakers, 65 districts, 19 states, 19 of 22 scheduled languages as L1 (licence line not present in README; HF card gated)",
+      "evidence_url": "https://raw.githubusercontent.com/AI4Bharat/Svarah/master/README.md"
+    }
+  ],
+  "unverifiable_log": [
+    "LDC-gated facts (SEAME LDC2015S04 size/speakers, Switchboard/Fisher, CALLHOME LDC97S42, DIHARD III/II, Mixer 6): LDC catalog under maintenance on 2026-12-13 (fetched LDC97S42 page; maintenance notice only).",
+    "Sahara V2 / V2.5 API identifiers: intron.io names the products but no API model strings; docs.voice.intron.io not checked.",
+    "AfriSwitch 'Gemini 3.6' variant: paper gives no variant; only gemini-3.6-flash is listed by Google.",
+    "Indic DiarBench 'GPT-4o' variant: paper is internally inconsistent; OpenAI docs exclude plain gpt-4o-transcribe for diarization.",
+    "LongSpeech (2601.13539) public release: no link in paper; HF search found only unrelated same-name datasets.",
+    "Svarah licence: HF card gated (README 401) and GitHub README path 404 (main branch); CC BY 4.0 not re-verified this run.",
+    "hf-audio/multilingual_evals (live per-language numbers): 401, as WS07 reported."
+  ],
+  "counts": {
+    "claims_checked": 306,
+    "confirmed": 269,
+    "findings": 18,
+    "claims_inside_findings": 35,
+    "unverifiable_not_in_findings": 2,
+    "tally_method": "Claim groups: 36 HF model-repo identities (bulk HF API); 56 arXiv identities (arXiv API id_list); 22 HF dataset repos (existence, licence tag, gating); 65 vendor API/lifecycle claims across 15 vendors; 73 dataset primary-page facts across 25 datasets/pages; 39 paper-body/abstract facts for 2024-2026 benchmarks; 15 model-card capability claims. Confirmed = checked minus claims inside findings minus unverifiable."
+  },
+  "severity_summary": {
+    "important": 7,
+    "minor": 11
+  }
+}

@@ -1,0 +1,5 @@
+model_id,value,tier,evidence,note
+alibaba/fun-asr,1,C,S-WS01B-049;S-WS13TABT01-002,Cloud-only: diarization runs only inside the Model Studio API; no downloadable weights or local runtime (catalogue weights_available false).
+alibaba/paraformer-v2,1,C,S-WS01B-049;S-WS13TABT01-002,"Cloud-only: diarization runs only inside the Model Studio API (Beijing). The open-weight FunASR paraformer checkpoints are separate records, and no statement links them to this API model."
+alibaba/qwen-audio-3.0-asr-flash,1,C,S-WS01B-049;S-WS13TABT01-002,Cloud-only: runs only inside the Model Studio API; no downloadable weights.
+alibaba/qwen-audio-3.1-asr-flash,1,C,S-WS01B-049;S-WS13TABT01-002,Cloud-only: runs only inside the Model Studio API; no downloadable weights.

@@ -1,0 +1,8 @@
+{
+ "aliases": {
+  "google/gemini-3-pro-preview": "google/gemini-3-pro",
+  "bytedance/doubao-asr-1.0": "bytedance/doubao-asr",
+  "mlc-slm-2026/cake-by-vpbank": "mlc-slm2/cake-vpbank"
+ },
+ "_note": "WS12 orphans batch A, 2026-12-14"
+}

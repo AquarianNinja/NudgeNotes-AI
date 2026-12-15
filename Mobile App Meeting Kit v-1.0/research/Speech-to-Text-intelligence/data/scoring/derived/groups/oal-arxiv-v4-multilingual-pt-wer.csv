@@ -1,0 +1,14 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+oal-arxiv-v4-multilingual-pt-wer,elevenlabs/scribe_v2,True,2.83,2.83,10.0,10.0,1,B-WS03-1750,paper Table 4 entry 'ElevenLabs Scribe v2',A,B-WS03-1750
+oal-arxiv-v4-multilingual-pt-wer,assemblyai/universal-3-pro,True,3.63,2.83,7.7961,9.1667,1,B-WS03-1756,paper Table 4 entry 'AssemblyAI Universal 3 Pro',A,B-WS03-1756
+oal-arxiv-v4-multilingual-pt-wer,mistralai/voxtral-small-24b-2507,True,4.4,2.83,6.4318,8.3333,1,B-WS03-1762,paper Table 4 entry 'Mistral AI Voxtral Small 24B',A,B-WS03-1762
+oal-arxiv-v4-multilingual-pt-wer,openai/whisper-large-v3,True,4.96,2.83,5.7056,7.5,1,B-WS03-1810,paper Table 4 entry 'OpenAI Whisper Large v3',A,B-WS03-1810
+oal-arxiv-v4-multilingual-pt-wer,speechmatics/enhanced,True,4.97,2.83,5.6942,6.6667,1,B-WS03-1776,paper Table 4 entry 'Speechmatics Enhanced',A,B-WS03-1776
+oal-arxiv-v4-multilingual-pt-wer,microsoft/phi-4-multimodal-instruct,True,5.12,2.83,5.5273,5.8333,1,B-WS03-1789,paper Table 4 entry 'Microsoft Phi 4 Multimodal Instruct',A,B-WS03-1789
+oal-arxiv-v4-multilingual-pt-wer,hf-audio/omniasr-llm-7b-v2,True,5.18,2.83,5.4633,5.0,1,B-WS03-1782,paper Table 4 entry 'Meta Omnilingual ASR LLM 7B v2',A,B-WS03-1782
+oal-arxiv-v4-multilingual-pt-wer,coherelabs/cohere-transcribe-03-2026,True,5.6,2.83,5.0536,4.1667,1,B-WS03-1769,paper Table 4 entry 'Cohere Labs Transcribe',A,B-WS03-1769
+oal-arxiv-v4-multilingual-pt-wer,nvidia/parakeet-tdt-0.6b-v3,True,6.16,2.83,4.5942,3.3333,1,B-WS03-1817,paper Table 4 entry 'NVIDIA Parakeet TDT 0.6B v3',A,B-WS03-1817
+oal-arxiv-v4-multilingual-pt-wer,qwen/qwen3-asr-1.7b,True,6.29,2.83,4.4992,2.5,1,B-WS03-1824,paper Table 4 entry 'Qwen3 ASR 1.7B',A,B-WS03-1824
+oal-arxiv-v4-multilingual-pt-wer,nvidia/canary-1b-v2,True,6.33,2.83,4.4708,1.6667,1,B-WS03-1796,paper Table 4 entry 'NVIDIA Canary 1B v2',A,B-WS03-1796
+oal-arxiv-v4-multilingual-pt-wer,meta/omniasr_llm_7b,True,6.36,2.83,4.4497,0.8333,1,B-WS03-1803,paper Table 4 entry 'Meta Omnilingual ASR LLM 7B (v1)',A,B-WS03-1803
+oal-arxiv-v4-multilingual-pt-wer,hf-audio/omniasr-ctc-7b-v2,True,6.57,2.83,4.3075,0.0,1,B-WS03-1831,paper Table 4 entry 'Meta Omnilingual ASR CTC 7B v2',A,B-WS03-1831

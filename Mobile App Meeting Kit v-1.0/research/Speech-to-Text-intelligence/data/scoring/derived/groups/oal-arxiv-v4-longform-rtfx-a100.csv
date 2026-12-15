@@ -1,0 +1,9 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+oal-arxiv-v4-longform-rtfx-a100,nvidia/parakeet-ctc-0.6b,True,4383.0,4383.0,10.0,10.0,1,B-WS03-1853,paper Table 5 entry 'NVIDIA Parakeet CTC 0.6B',A,B-WS03-1853
+oal-arxiv-v4-longform-rtfx-a100,nvidia/parakeet-ctc-1.1b,True,2790.0,4383.0,6.3655,8.5714,1,B-WS03-1850,paper Table 5 entry 'NVIDIA Parakeet CTC 1.1B',A,B-WS03-1850
+oal-arxiv-v4-longform-rtfx-a100,nvidia/parakeet-tdt-0.6b-v3,True,1000.0,4383.0,2.2815,7.1429,1,B-WS03-1840,paper Table 5 entry 'NVIDIA Parakeet TDT 0.6B v3',A,B-WS03-1840
+oal-arxiv-v4-longform-rtfx-a100,coherelabs/cohere-transcribe-03-2026,True,418.0,4383.0,0.9537,5.7143,1,B-WS03-1838,paper Table 5 entry 'Cohere Labs Transcribe',A,B-WS03-1838
+oal-arxiv-v4-longform-rtfx-a100,distil-whisper/distil-large-v3.5,True,156.0,4383.0,0.3559,4.2857,1,B-WS03-1848,paper Table 5 entry 'Distil-Whisper Large v3.5',A,B-WS03-1848
+oal-arxiv-v4-longform-rtfx-a100,openai/whisper-large-v3-turbo,True,148.0,4383.0,0.3377,2.8571,1,B-WS03-1842,paper Table 5 entry 'OpenAI Whisper Large v3 Turbo',A,B-WS03-1842
+oal-arxiv-v4-longform-rtfx-a100,openai/whisper-large-v3,True,68.6,4383.0,0.1565,1.4286,1,B-WS03-1846,paper Table 5 entry 'OpenAI Whisper Large v3',A,B-WS03-1846
+oal-arxiv-v4-longform-rtfx-a100,nvidia/canary-qwen-2.5b,True,16.1,4383.0,0.0367,0.0,1,B-WS03-1844,paper Table 5 entry 'NVIDIA Canary Qwen 2.5B',A,B-WS03-1844

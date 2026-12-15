@@ -1,0 +1,189 @@
+board,criterion,model_id,score,tier,source,s,weight,value,best,evidence,condition_or_note
+diarization,streaming,advanced-media/amivoice-api,6.0,C,rubric:streaming_capability,10,,,,S-WS01B-081;S-WS01B-082;S-WS01B-174,streaming=native (documented capability)
+diarization,streaming,alibaba/fun-asr,6.0,C,rubric:streaming_capability,10,,,,S-WS01B-048;S-WS01B-049;S-WS01B-050;S-WS01B-051,streaming=native (documented capability)
+diarization,streaming,alibaba/paraformer-v2,6.0,C,rubric:streaming_capability,10,,,,S-WS01B-048;S-WS01B-049;S-WS01B-050;S-WS01B-051,streaming=native (documented capability)
+diarization,streaming,alibaba/qwen-audio-3.0-asr-flash,6.0,C,rubric:streaming_capability,10,,,,S-WS01B-048;S-WS01B-049;S-WS01B-050;S-WS01B-051,streaming=native (documented capability)
+diarization,streaming,alibaba/qwen-audio-3.1-asr-flash,6.0,C,rubric:streaming_capability,10,,,,S-WS01B-048;S-WS01B-049;S-WS01B-050;S-WS01B-051,streaming=native (documented capability)
+diarization,streaming,amazon/transcribe,6.9123,C,rubric:streaming_capability,10,,,,S-WS01A-051;S-WS01A-052;S-WS01A-053;S-WS01A-054,streaming=native (documented capability)
+diarization,streaming,amazon/transcribe,6.9123,C,assemblyai-stream-ami-der,2.5,0.6,26.16,15.93,B-WS05-705,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,amazon/transcribe,6.9123,C,assemblyai-stream-ami-cpwer,2.5,0.3,38.72,22.66,B-WS05-706,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,amazon/transcribe,6.9123,C,assemblyai-stream-callhome-der,0.0,0.48,27.89,13.74,B-WS05-703,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,amazon/transcribe,6.9123,C,assemblyai-stream-callhome-cpwer,1.25,0.24,41.66,12.54,B-WS05-704,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,amazon/transcribe,6.9123,C,assemblyai-stream-dipco-der,1.25,0.6,32.09,14.81,B-WS05-707,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,amazon/transcribe,6.9123,C,assemblyai-stream-dipco-cpwer,1.25,0.3,47.91,26.65,B-WS05-708,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,amazon/transcribe,6.9123,C,assemblyai-stream-notsofar-der,5.0,0.6,23.79,7.34,B-WS05-709,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,amazon/transcribe,6.9123,C,assemblyai-stream-notsofar-cpwer,3.75,0.3,55.98,35.07,B-WS05-710,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,assemblyai/assemblyai-stt-3-7,0.6,C,rubric:streaming_capability,1,,,,S-WS01A-031;S-WS01A-032;S-WS01A-033;S-WS01A-034,streaming=none (documented capability)
+diarization,streaming,assemblyai/assemblyai-stt-3-7-realtime,6.0,C,rubric:streaming_capability,10,,,,S-WS01A-031;S-WS01A-032;S-WS01A-033;S-WS01A-035,streaming=native (documented capability)
+diarization,streaming,assemblyai/assemblyai-stt-3-7-realtime-agent,6.0,C,rubric:streaming_capability,10,,,,S-WS11CLOUD5A-001;S-WS11CLOUD5A-002;S-WS11CLOUD5A-003;S-WS11CLOUD5A-004,streaming=native (documented capability)
+diarization,streaming,assemblyai/universal-2,0.6,C,rubric:streaming_capability,1,,,,S-WS01A-031;S-WS01A-032,streaming=none (documented capability)
+diarization,streaming,assemblyai/universal-3-5-pro,0.6,C,rubric:streaming_capability,1,,,,S-WS01A-031;S-WS01A-032,streaming=none (documented capability)
+diarization,streaming,assemblyai/universal-3-6-pro,9.3158,C,rubric:streaming_capability,10,,,,S-WS01A-031;S-WS01A-032;S-WS05-053;S-WS05-054,streaming=native (documented capability)
+diarization,streaming,assemblyai/universal-3-6-pro,9.3158,C,assemblyai-stream-ami-der,7.5,0.6,18.79,15.93,B-WS05-655,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; run 2026-09"
+diarization,streaming,assemblyai/universal-3-6-pro,9.3158,C,assemblyai-stream-ami-cpwer,7.5,0.3,28.16,22.66,B-WS05-656,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; run 2026-09"
+diarization,streaming,assemblyai/universal-3-6-pro,9.3158,C,assemblyai-stream-callhome-der,10.0,0.48,13.74,13.74,B-WS05-653,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; run 2026-09"
+diarization,streaming,assemblyai/universal-3-6-pro,9.3158,C,assemblyai-stream-callhome-cpwer,7.5,0.24,19.21,12.54,B-WS05-654,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; run 2026-09"
+diarization,streaming,assemblyai/universal-3-6-pro,9.3158,C,assemblyai-stream-dipco-der,7.5,0.6,22.1,14.81,B-WS05-657,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; run 2026-09"
+diarization,streaming,assemblyai/universal-3-6-pro,9.3158,C,assemblyai-stream-dipco-cpwer,8.75,0.3,34.2,26.65,B-WS05-658,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; run 2026-09"
+diarization,streaming,assemblyai/universal-3-6-pro,9.3158,C,assemblyai-stream-notsofar-der,8.75,0.6,12.09,7.34,B-WS05-659,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; run 2026-09"
+diarization,streaming,assemblyai/universal-3-6-pro,9.3158,C,assemblyai-stream-notsofar-cpwer,8.75,0.3,42.11,35.07,B-WS05-660,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; run 2026-09"
+diarization,streaming,assemblyai/universal-3-pro,0.6,C,rubric:streaming_capability,1,,,,S-WS11CLOUD5A-001;S-WS11CLOUD5A-002;S-WS11CLOUD5A-003;S-WS11CLOUD5A-005,streaming=none (documented capability)
+diarization,streaming,assemblyai/universal-streaming-english,6.0,C,rubric:streaming_capability,10,,,,S-WS11CLOUD5A-001;S-WS11CLOUD5A-002;S-WS11CLOUD5A-003;S-WS11CLOUD5A-004,streaming=native (documented capability)
+diarization,streaming,but-fit/diarizen-wavlm-base-s80-md,0.6,C,rubric:streaming_capability,1,,,,S-WS05-009,streaming=none (documented capability)
+diarization,streaming,but-fit/diarizen-wavlm-large-s80-md,0.6,C,rubric:streaming_capability,1,,,,S-WS05-009;S-WS05-016;S-WS05-024,streaming=none (documented capability)
+diarization,streaming,but-fit/diarizen-wavlm-large-s80-md-v2,0.6,C,rubric:streaming_capability,1,,,,S-WS05-009;S-WS05-010;S-WS05-024,streaming=none (documented capability)
+diarization,streaming,but-jhu/notsofar1-system,0.6,C,rubric:streaming_capability,1,,,,S-WS11BASELINE1B-031;S-WS11BASELINE1B-026;S-WS11BASELINE1B-029;S-WS11BASELINE1B-034,streaming=none (documented capability)
+diarization,streaming,bytedance/doubao-asr,6.0,C,rubric:streaming_capability,10,,,,S-WS11CLOUD7-008;S-WS11CLOUD7-009;S-WS11CLOUD7-010;S-WS11CLOUD7-011,streaming=native (documented capability)
+diarization,streaming,bytedance/seed-asr-2.0,6.0,C,rubric:streaming_capability,10,,,,S-WS01B-057;S-WS01B-058;S-WS01B-059;S-WS01B-060,streaming=native (documented capability)
+diarization,streaming,chime8/nemo-dasr-baseline,0.6,C,rubric:streaming_capability,1,,,,S-WS11BASELINE1C-001;S-WS11BASELINE1C-002;S-WS11BASELINE1C-003;S-WS11BASELINE1C-005,streaming=none (documented capability)
+diarization,streaming,cntxt/munsit,6.0,C,rubric:streaming_capability,10,,,,S-WS01B-144;S-WS01B-145;S-WS01B-146;S-WS01B-147,streaming=native (documented capability)
+diarization,streaming,cntxt/munsit-en-ar,6.0,C,rubric:streaming_capability,10,,,,S-WS01B-144;S-WS01B-145;S-WS01B-146;S-WS01B-147,streaming=native (documented capability)
+diarization,streaming,diarizers-community/diarizationlm-gemma-4-e4b-v2,0.6,C,rubric:streaming_capability,1,,,,S-WS05-035;S-WS05-037;S-WS05-089;S-WS05-093,streaming=none (documented capability)
+diarization,streaming,elevenlabs/scribe_v2,0.6,C,rubric:streaming_capability,1,,,,S-WS01A-056;S-WS01A-057;S-WS01A-058;S-WS01A-059,streaming=none (documented capability)
+diarization,streaming,elevenlabs/scribe_v3,0.6,C,rubric:streaming_capability,1,,,,S-WS01A-056;S-WS01A-057;S-WS01A-058;S-WS01A-059,streaming=none (documented capability)
+diarization,streaming,elevenlabs/scribe_v3_live,6.0,C,rubric:streaming_capability,10,,,,S-WS01A-056;S-WS01A-057;S-WS01A-058;S-WS01A-059,streaming=native (documented capability)
+diarization,streaming,espnet/speechlm-diarization,0.6,C,rubric:streaming_capability,1,,,,S-WS11BASELINE1C-028;S-WS11BASELINE1C-029;S-WS11BASELINE1C-030,streaming=none (documented capability)
+diarization,streaming,fano/eend-ta,0.6,C,rubric:streaming_capability,1,,,,S-WS05-026,streaming=none (documented capability)
+diarization,streaming,fluidinference/ls-eend-coreml,6.0,C,rubric:streaming_capability,10,,,,S-WS05-056;S-WS05-031;S-WS05-032;S-WS05-055,streaming=native (documented capability)
+diarization,streaming,gladia/solaria-1,6.0,C,rubric:streaming_capability,10,,,,S-WS01B-016;S-WS01B-017;S-WS01B-018;S-WS01B-019,streaming=native (documented capability)
+diarization,streaming,gladia/solaria-3,0.6,C,rubric:streaming_capability,1,,,,S-WS01B-016;S-WS01B-017;S-WS01B-018;S-WS01B-019,streaming=none (documented capability)
+diarization,streaming,gnani/prisma-v2.5,6.0,C,rubric:streaming_capability,10,,,,S-WS01B-139;S-WS01B-140;S-WS01B-141;S-WS01B-142,streaming=native (documented capability)
+diarization,streaming,gnani/prisma-v3.0,6.0,C,rubric:streaming_capability,10,,,,S-WS01B-139;S-WS01B-140;S-WS01B-141;S-WS01B-142,streaming=native (documented capability)
+diarization,streaming,google/chirp_3,6.0,C,rubric:streaming_capability,10,,,,S-WS01A-046;S-WS01A-047;S-WS01A-048;S-WS01A-102,streaming=native (documented capability)
+diarization,streaming,google/diarizationlm-8b-fisher-v2,0.6,C,rubric:streaming_capability,1,,,,S-WS05-036;S-WS05-037,streaming=none (documented capability)
+diarization,streaming,google/gemini-3.5-transcribe,6.0,C,rubric:streaming_capability,10,,,,S-WS01A-041;S-WS01A-042;S-WS01A-045;S-WS01A-103,streaming=native (documented capability)
+diarization,streaming,google/gemini-transcribe-1,0.6,C,rubric:streaming_capability,1,,,,S-WS01A-040;S-WS01A-041;S-WS01A-042;S-WS01A-103,streaming=none (documented capability)
+diarization,streaming,google/latest-long,6.0,C,rubric:streaming_capability,10,,,,S-WS11CLOUD2B-009;S-WS11CLOUD2B-010;S-WS11CLOUD2B-011;S-WS11CLOUD2B-016,streaming=native (documented capability)
+diarization,streaming,google/speech-to-text,6.0,C,rubric:streaming_capability,10,,,,S-WS11CLOUD2B-011;S-WS11CLOUD2B-016;S-WS11CLOUD2B-017;S-WS11CLOUD2B-019,streaming=native (documented capability)
+diarization,streaming,ibm/watson-speech-to-text,6.0,C,rubric:streaming_capability,10,,,,S-WS11CLOUD7-020;S-WS11CLOUD7-021;S-WS11CLOUD7-022;S-WS11CLOUD7-023,streaming=native (documented capability)
+diarization,streaming,ibm/watson-stt-lsm,6.0,C,rubric:streaming_capability,10,,,,S-WS01A-068;S-WS01A-069;S-WS01A-109;S-WS01A-110,streaming=native (documented capability)
+diarization,streaming,juanmc2005/diart,6.0,C,rubric:streaming_capability,10,,,,S-WS05-063,streaming=native (documented capability)
+diarization,streaming,k2-fsa/sherpa-onnx-speaker-diarization,0.6,C,rubric:streaming_capability,1,,,,S-WS05-064;S-WS05-085;S-WS05-086,streaming=none (documented capability)
+diarization,streaming,krisp/krisp-realtime-stt-humans-v1,6.0,C,rubric:streaming_capability,10,,,,S-WS11CLOUD6-023;S-WS11CLOUD6-024;S-WS11CLOUD6-026;S-WS11CLOUD6-027,streaming=native (documented capability)
+diarization,streaming,lokutor/conv-2.0,6.0,C,rubric:streaming_capability,10,,,,S-WS11CLOUD6-001;S-WS11CLOUD6-002;S-WS11CLOUD6-003;S-WS11CLOUD6-004,streaming=native (documented capability)
+diarization,streaming,m-bain/whisperx,0.6,C,rubric:streaming_capability,1,,,,S-WS05-033;S-WS05-014;S-WS06-322;S-WS06-323,streaming=none (documented capability)
+diarization,streaming,meta/muse-voice-transcribe-1.0,9.5263,C,rubric:streaming_capability,10,,,,S-WS01A-082;S-WS01A-083;S-WS01A-084;S-WS01A-085,streaming=native (documented capability)
+diarization,streaming,meta/muse-voice-transcribe-1.0,9.5263,C,assemblyai-stream-ami-der,6.25,0.6,19.45,15.93,B-WS05-645,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; run 2026-09"
+diarization,streaming,meta/muse-voice-transcribe-1.0,9.5263,C,assemblyai-stream-ami-cpwer,10.0,0.3,22.66,22.66,B-WS05-646,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; run 2026-09"
+diarization,streaming,meta/muse-voice-transcribe-1.0,9.5263,C,assemblyai-stream-callhome-der,6.25,0.48,16.44,13.74,B-WS05-643,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; run 2026-09"
+diarization,streaming,meta/muse-voice-transcribe-1.0,9.5263,C,assemblyai-stream-callhome-cpwer,10.0,0.24,12.54,12.54,B-WS05-644,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; run 2026-09"
+diarization,streaming,meta/muse-voice-transcribe-1.0,9.5263,C,assemblyai-stream-dipco-der,10.0,0.6,14.81,14.81,B-WS05-647,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; run 2026-09"
+diarization,streaming,meta/muse-voice-transcribe-1.0,9.5263,C,assemblyai-stream-dipco-cpwer,10.0,0.3,26.65,26.65,B-WS05-648,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; run 2026-09"
+diarization,streaming,meta/muse-voice-transcribe-1.0,9.5263,C,assemblyai-stream-notsofar-der,10.0,0.6,7.34,7.34,B-WS05-649,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; run 2026-09"
+diarization,streaming,meta/muse-voice-transcribe-1.0,9.5263,C,assemblyai-stream-notsofar-cpwer,10.0,0.3,35.07,35.07,B-WS05-650,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; run 2026-09"
+diarization,streaming,microsoft/azure-llm-speech,0.6,C,rubric:streaming_capability,1,,,,S-WS01A-022;S-WS01A-024;S-WS01A-029;S-WS01A-028,streaming=none (documented capability)
+diarization,streaming,microsoft/azure-transcribe,8.2982,C,rubric:streaming_capability,10,,,,S-WS01A-020;S-WS01A-021;S-WS01A-023;S-WS01A-024,streaming=native (documented capability)
+diarization,streaming,microsoft/azure-transcribe,8.2982,C,assemblyai-stream-ami-der,8.75,0.6,18.0,15.93,B-WS05-675,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; run 2026-08"
+diarization,streaming,microsoft/azure-transcribe,8.2982,C,assemblyai-stream-ami-cpwer,5.0,0.3,33.63,22.66,B-WS05-676,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; run 2026-08"
+diarization,streaming,microsoft/azure-transcribe,8.2982,C,assemblyai-stream-callhome-der,3.75,0.48,20.21,13.74,B-WS05-673,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; run 2026-08"
+diarization,streaming,microsoft/azure-transcribe,8.2982,C,assemblyai-stream-callhome-cpwer,2.5,0.24,34.68,12.54,B-WS05-674,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; run 2026-08"
+diarization,streaming,microsoft/azure-transcribe,8.2982,C,assemblyai-stream-dipco-der,6.25,0.6,24.3,14.81,B-WS05-677,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; run 2026-08"
+diarization,streaming,microsoft/azure-transcribe,8.2982,C,assemblyai-stream-dipco-cpwer,5.0,0.3,41.45,26.65,B-WS05-678,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; run 2026-08"
+diarization,streaming,microsoft/azure-transcribe,8.2982,C,assemblyai-stream-notsofar-der,6.25,0.6,19.19,7.34,B-WS05-679,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; run 2026-08"
+diarization,streaming,microsoft/azure-transcribe,8.2982,C,assemblyai-stream-notsofar-cpwer,5.0,0.3,54.06,35.07,B-WS05-680,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; run 2026-08"
+diarization,streaming,microsoft/mai-transcribe-2,0.6,C,rubric:streaming_capability,1,,,,S-WS01A-020;S-WS01A-021;S-WS01A-023;S-WS01A-028,streaming=none (documented capability)
+diarization,streaming,microsoft/mai-transcribe-2.5,0.6,C,rubric:streaming_capability,1,,,,S-WS01A-021;S-WS01A-022;S-WS01A-025;S-WS01A-096,streaming=none (documented capability)
+diarization,streaming,microsoft/notsofar1-baseline,0.6,C,rubric:streaming_capability,1,,,,S-WS11BASELINE1B-025;S-WS11BASELINE1B-026;S-WS11BASELINE1B-027;S-WS11BASELINE1B-028,streaming=none (documented capability)
+diarization,streaming,microsoft/vibevoice-asr,0.6,C,rubric:streaming_capability,1,,,,S-WS02-039;S-WS02-040;S-WS02-041;S-WS02-044,streaming=none (documented capability)
+diarization,streaming,microsoft/vibevoice-asr-streaming-7b,6.0,C,rubric:streaming_capability,10,,,,S-WS02-042;S-WS02-109;S-WS02-093;S-WS02-096,streaming=native (documented capability)
+diarization,streaming,minimax/asr-1.0,3.0,C,rubric:streaming_capability,5,,,,S-WS01B-120;S-WS01B-121;S-WS01B-122;S-WS01B-123,streaming=simulated (documented capability)
+diarization,streaming,mistralai/voxtral-mini-2602,0.6,C,rubric:streaming_capability,1,,,,S-WS01B-030;S-WS01B-035;S-WS01B-046;S-WS01B-036,streaming=none (documented capability)
+diarization,streaming,mistralai/voxtral-mini-transcribe-3-0,0.6,C,rubric:streaming_capability,1,,,,S-WS01B-026;S-WS01B-034;S-WS01B-036;S-WS01B-037,streaming=none (documented capability)
+diarization,streaming,mistralai/voxtral-mini-transcribe-realtime-3-0,6.0,C,rubric:streaming_capability,10,,,,S-WS01B-026;S-WS01B-034;S-WS01B-036;S-WS01B-037,streaming=native (documented capability)
+diarization,streaming,mistralai/voxtral-small-transcribe-3-0,0.6,C,rubric:streaming_capability,1,,,,S-WS01B-026;S-WS01B-034;S-WS01B-036;S-WS01B-037,streaming=none (documented capability)
+diarization,streaming,mlc-slm/baseline-2026,0.6,C,rubric:streaming_capability,1,,,,S-WS11BASELINE1C-015;S-WS11BASELINE1C-016;S-WS11BASELINE1C-017,streaming=none (documented capability)
+diarization,streaming,mlc-slm2/cake-vpbank,0.6,C,rubric:streaming_capability,1,,,,S-WS11BASELINE1C-015;S-WS11BASELINE1C-016,streaming=none (documented capability)
+diarization,streaming,mlc-slm2/hintt,0.6,C,rubric:streaming_capability,1,,,,S-WS11BASELINE1C-015;S-WS11BASELINE1C-016;S-WS11BASELINE1C-019,streaming=none (documented capability)
+diarization,streaming,mlc-slm2/moss-transcribe-diarize-system,0.6,C,rubric:streaming_capability,1,,,,S-WS12ORPHA-031,streaming=none (documented capability)
+diarization,streaming,mlc-slm2/roysun2006,0.6,C,rubric:streaming_capability,1,,,,S-WS11BASELINE1C-015;S-WS11BASELINE1C-016;S-WS11BASELINE1C-020,streaming=none (documented capability)
+diarization,streaming,mlc-slm2/trasr,0.6,C,rubric:streaming_capability,1,,,,S-WS11BASELINE1C-015;S-WS11BASELINE1C-016;S-WS11BASELINE1C-018,streaming=none (documented capability)
+diarization,streaming,modelscope/3d-speaker-diarization,0.6,C,rubric:streaming_capability,1,,,,S-WS05-034,streaming=none (documented capability)
+diarization,streaming,modulate/velma-2-stt-batch-english-vfast,0.6,C,rubric:streaming_capability,1,,,,S-WS11CLOUD6-013;S-WS11CLOUD6-014;S-WS11CLOUD6-015;S-WS11CLOUD6-017,streaming=none (documented capability)
+diarization,streaming,modulate/velma-2-stt-streaming-english-v2,6.0,C,rubric:streaming_capability,10,,,,S-WS11CLOUD6-013;S-WS11CLOUD6-014;S-WS11CLOUD6-016;S-WS11CLOUD6-017,streaming=native (documented capability)
+diarization,streaming,narcotic-sh/senko,0.6,C,rubric:streaming_capability,1,,,,S-WS05-069,streaming=none (documented capability)
+diarization,streaming,naver/clova-speech,6.0,C,rubric:streaming_capability,10,,,,S-WS01B-078;S-WS01B-079;S-WS01B-080;S-WS01B-175,streaming=native (documented capability)
+diarization,streaming,ntt/notsofar1-system,0.6,C,rubric:streaming_capability,1,,,,S-WS11BASELINE1B-032;S-WS11BASELINE1B-026;S-WS11BASELINE1B-029;S-WS11BASELINE1B-034,streaming=none (documented capability)
+diarization,streaming,nvidia/diar_sortformer_4spk-v1,0.6,C,rubric:streaming_capability,1,,,,S-WS05-007;S-WS05-016,streaming=none (documented capability)
+diarization,streaming,nvidia/diar_streaming_sortformer_4spk-v2,6.0,C,rubric:streaming_capability,10,,,,S-WS05-006;S-WS05-016;S-WS05-032;S-WS05-093,streaming=native (documented capability)
+diarization,streaming,nvidia/diar_streaming_sortformer_4spk-v2.1,6.0,C,rubric:streaming_capability,10,,,,S-WS05-006;S-WS05-024;S-WS05-018;S-WS05-032,streaming=native (documented capability)
+diarization,streaming,nvidia/nemo-clustering-msdd,0.6,C,rubric:streaming_capability,1,,,,S-WS05-070;S-WS05-058,streaming=none (documented capability)
+diarization,streaming,nvidia/nemotron-3-diarization,6.0,C,rubric:streaming_capability,10,,,,S-WS05-005;S-WS05-024;S-WS05-018;S-WS05-031,streaming=native (documented capability)
+diarization,streaming,nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b,0.6,C,rubric:streaming_capability,1,,,,S-WS01C-027;S-WS01C-026;S-WS01C-077;S-WS01C-057,streaming=none (documented capability)
+diarization,streaming,openai/gpt-4o-transcribe-diarize,0.6,C,rubric:streaming_capability,1,,,,S-WS01A-001;S-WS01A-004;S-WS01A-015;S-WS01A-017,streaming=none (documented capability)
+diarization,streaming,openmoss-team/moss-transcribe-diarize,0.6,C,rubric:streaming_capability,1,,,,S-WS01C-074;S-WS01C-066;S-WS02-044;S-WS02-034,streaming=none (documented capability)
+diarization,streaming,openmoss/moss-transcribe-diarize-pro,0.6,C,rubric:streaming_capability,1,,,,S-WS11CLOUD8-019;S-WS11CLOUD8-020;S-WS11CLOUD8-021;S-WS11CLOUD8-022,streaming=none (documented capability)
+diarization,streaming,picovoice/falcon,0.6,C,rubric:streaming_capability,1,,,,S-WS05-029;S-WS05-030;S-WS05-017;S-WS05-094,streaming=none (documented capability)
+diarization,streaming,picovoice/leopard,0.6,C,rubric:streaming_capability,1,,,,S-WS02-066;S-WS02-111,streaming=none (documented capability)
+diarization,streaming,pyannote/speaker-diarization,0.6,C,rubric:streaming_capability,1,,,,S-WS05-030;S-WS05-004;S-WS05-093,streaming=none (documented capability)
+diarization,streaming,pyannote/speaker-diarization-3.1,0.6,C,rubric:streaming_capability,1,,,,S-WS05-002;S-WS05-001;S-WS05-016;S-WS05-026,streaming=none (documented capability)
+diarization,streaming,pyannote/speaker-diarization-community-1,0.6,C,rubric:streaming_capability,1,,,,S-WS05-001;S-WS05-003;S-WS05-016;S-WS05-018,streaming=none (documented capability)
+diarization,streaming,pyannoteai/live-1,6.0,C,rubric:streaming_capability,10,,,,S-WS05-022;S-WS05-023;S-WS05-072;S-WS05-073,streaming=native (documented capability)
+diarization,streaming,pyannoteai/precision-2,0.6,C,rubric:streaming_capability,1,,,,S-WS05-001;S-WS05-003;S-WS05-016;S-WS05-019,streaming=none (documented capability)
+diarization,streaming,pyannoteai/precision-3,0.6,C,rubric:streaming_capability,1,,,,S-WS05-018;S-WS05-019;S-WS05-020;S-WS05-021,streaming=none (documented capability)
+diarization,streaming,reson8/resonant-1,9.1842,C,rubric:streaming_capability,10,,,,S-WS11CLOUD4-012;S-WS11CLOUD4-013;S-WS11CLOUD4-015;S-WS11CLOUD4-016,streaming=native (documented capability)
+diarization,streaming,reson8/resonant-1,9.1842,C,assemblyai-stream-ami-der,10.0,0.6,15.93,15.93,B-WS05-665,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,reson8/resonant-1,9.1842,C,assemblyai-stream-ami-cpwer,6.25,0.3,28.21,22.66,B-WS05-666,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,reson8/resonant-1,9.1842,C,assemblyai-stream-callhome-der,7.5,0.48,15.99,13.74,B-WS05-663,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,reson8/resonant-1,9.1842,C,assemblyai-stream-callhome-cpwer,6.25,0.24,22.34,12.54,B-WS05-664,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,reson8/resonant-1,9.1842,C,assemblyai-stream-dipco-der,8.75,0.6,15.98,14.81,B-WS05-667,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,reson8/resonant-1,9.1842,C,assemblyai-stream-dipco-cpwer,7.5,0.3,34.61,26.65,B-WS05-668,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,reson8/resonant-1,9.1842,C,assemblyai-stream-notsofar-der,7.5,0.6,18.98,7.34,B-WS05-669,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,reson8/resonant-1,9.1842,C,assemblyai-stream-notsofar-cpwer,7.5,0.3,52.11,35.07,B-WS05-670,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,reson8/rumble-2,6.0,C,rubric:streaming_capability,10,,,,S-WS11CLOUD4-012;S-WS11CLOUD4-013;S-WS11CLOUD4-014;S-WS11CLOUD4-015,streaming=native (documented capability)
+diarization,streaming,rev/reverb,6.0,C,rubric:streaming_capability,10,,,,S-WS01A-070;S-WS01A-071;S-WS01A-072;S-WS01A-073,streaming=native (documented capability)
+diarization,streaming,revai/reverb-diarization-v2,0.6,C,rubric:streaming_capability,1,,,,S-WS05-050;S-WS05-064;S-WS05-086,streaming=none (documented capability)
+diarization,streaming,rtzr/sommers,6.0,C,rubric:streaming_capability,10,,,,S-WS01B-125;S-WS01B-126;S-WS01B-127;S-WS01B-128,streaming=native (documented capability)
+diarization,streaming,rtzr/whisper,6.0,C,rubric:streaming_capability,10,,,,S-WS01B-125;S-WS01B-126;S-WS01B-127;S-WS01B-128,streaming=native (documented capability)
+diarization,streaming,smallest/pulse,6.5702,C,rubric:streaming_capability,10,,,,S-WS01B-099;S-WS01B-100;S-WS01B-102;S-WS01B-103,streaming=native (documented capability)
+diarization,streaming,smallest/pulse,6.5702,C,assemblyai-stream-ami-der,0.0,0.6,59.41,15.93,B-WS05-745,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,smallest/pulse,6.5702,C,assemblyai-stream-ami-cpwer,0.0,0.3,65.89,22.66,B-WS05-746,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,smallest/pulse,6.5702,C,assemblyai-stream-callhome-der,1.25,0.48,27.16,13.74,B-WS05-743,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,smallest/pulse,6.5702,C,assemblyai-stream-callhome-cpwer,3.75,0.24,31.65,12.54,B-WS05-744,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,smallest/pulse,6.5702,C,assemblyai-stream-dipco-der,0.0,0.6,50.98,14.81,B-WS05-747,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,smallest/pulse,6.5702,C,assemblyai-stream-dipco-cpwer,0.0,0.3,62.56,26.65,B-WS05-748,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,smallest/pulse,6.5702,C,assemblyai-stream-notsofar-der,2.5,0.6,27.87,7.34,B-WS05-749,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,smallest/pulse,6.5702,C,assemblyai-stream-notsofar-cpwer,6.25,0.3,53.26,35.07,B-WS05-750,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,soniox/stt-async-v5,0.6,C,rubric:streaming_capability,1,,,,S-WS05-049;S-WS05-028;S-WS05-020;S-WS05-078,streaming=none (documented capability)
+diarization,streaming,soniox/stt-async-v6,0.6,C,rubric:streaming_capability,1,,,,S-WS01A-061;S-WS01A-062;S-WS01A-063;S-WS01A-064,streaming=none (documented capability)
+diarization,streaming,soniox/stt-rt-v5,7.1842,C,rubric:streaming_capability,10,,,,S-WS11CLOUD4-012;S-WS11CLOUD4-035;S-WS11CLOUD4-036;S-WS11CLOUD4-037,streaming=native (documented capability)
+diarization,streaming,soniox/stt-rt-v5,7.1842,C,assemblyai-stream-ami-der,1.25,0.6,46.27,15.93,B-WS05-715,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; run 2026-09"
+diarization,streaming,soniox/stt-rt-v5,7.1842,C,assemblyai-stream-ami-cpwer,1.25,0.3,55.47,22.66,B-WS05-716,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; run 2026-09"
+diarization,streaming,soniox/stt-rt-v5,7.1842,C,assemblyai-stream-callhome-der,5.0,0.48,19.83,13.74,B-WS05-713,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; run 2026-09"
+diarization,streaming,soniox/stt-rt-v5,7.1842,C,assemblyai-stream-callhome-cpwer,8.75,0.24,17.2,12.54,B-WS05-714,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; run 2026-09"
+diarization,streaming,soniox/stt-rt-v5,7.1842,C,assemblyai-stream-dipco-der,3.75,0.6,27.23,14.81,B-WS05-717,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; run 2026-09"
+diarization,streaming,soniox/stt-rt-v5,7.1842,C,assemblyai-stream-dipco-cpwer,6.25,0.3,39.56,26.65,B-WS05-718,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; run 2026-09"
+diarization,streaming,soniox/stt-rt-v5,7.1842,C,assemblyai-stream-notsofar-der,0.0,0.6,33.76,7.34,B-WS05-719,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; run 2026-09"
+diarization,streaming,soniox/stt-rt-v5,7.1842,C,assemblyai-stream-notsofar-cpwer,1.25,0.3,58.88,35.07,B-WS05-720,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; run 2026-09"
+diarization,streaming,soniox/stt-rt-v6,6.0,C,rubric:streaming_capability,10,,,,S-WS01A-061;S-WS01A-062;S-WS01A-063;S-WS01A-064,streaming=native (documented capability)
+diarization,streaming,speechbrain/ecapa-sc-ami,0.6,C,rubric:streaming_capability,1,,,,S-WS11BASELINE1C-024;S-WS11BASELINE1C-025;S-WS11BASELINE1C-026;S-WS11BASELINE1C-027,streaming=none (documented capability)
+diarization,streaming,speechmatics/enhanced,7.9474,C,rubric:streaming_capability,10,,,,S-WS01B-002;S-WS01B-003;S-WS01B-004;S-WS01B-005,streaming=native (documented capability)
+diarization,streaming,speechmatics/enhanced,7.9474,C,assemblyai-stream-ami-der,5.0,0.6,19.96,15.93,B-WS05-685,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,speechmatics/enhanced,7.9474,C,assemblyai-stream-ami-cpwer,8.75,0.3,23.01,22.66,B-WS05-686,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,speechmatics/enhanced,7.9474,C,assemblyai-stream-callhome-der,8.75,0.48,14.58,13.74,B-WS05-683,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,speechmatics/enhanced,7.9474,C,assemblyai-stream-callhome-cpwer,5.0,0.24,24.69,12.54,B-WS05-684,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,speechmatics/enhanced,7.9474,C,assemblyai-stream-dipco-der,2.5,0.6,28.37,14.81,B-WS05-687,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,speechmatics/enhanced,7.9474,C,assemblyai-stream-dipco-cpwer,3.75,0.3,42.59,26.65,B-WS05-688,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,speechmatics/enhanced,7.9474,C,assemblyai-stream-notsofar-der,3.75,0.6,25.74,7.34,B-WS05-689,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,speechmatics/enhanced,7.9474,C,assemblyai-stream-notsofar-cpwer,2.5,0.3,58.25,35.07,B-WS05-690,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,speechmatics/linden-1,6.0,C,rubric:streaming_capability,10,,,,S-WS01B-002;S-WS01B-003;S-WS01B-004;S-WS01B-005,streaming=native (documented capability)
+diarization,streaming,speechmatics/melia-1,6.0,C,rubric:streaming_capability,10,,,,S-WS01B-002;S-WS01B-003;S-WS01B-004;S-WS01B-005,streaming=native (documented capability)
+diarization,streaming,speechmatics/oak-1,6.0,C,rubric:streaming_capability,10,,,,S-WS01B-002;S-WS01B-003;S-WS01B-004;S-WS01B-005,streaming=native (documented capability)
+diarization,streaming,speechmatics/standard,7.0614,C,rubric:streaming_capability,10,,,,S-WS01B-002;S-WS01B-003;S-WS01B-004;S-WS01B-005,streaming=native (documented capability)
+diarization,streaming,speechmatics/standard,7.0614,C,assemblyai-stream-ami-der,3.75,0.6,21.27,15.93,B-WS05-695,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,speechmatics/standard,7.0614,C,assemblyai-stream-ami-cpwer,3.75,0.3,33.66,22.66,B-WS05-696,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,speechmatics/standard,7.0614,C,assemblyai-stream-callhome-der,2.5,0.48,25.43,13.74,B-WS05-693,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,speechmatics/standard,7.0614,C,assemblyai-stream-callhome-cpwer,0.0,0.24,47.84,12.54,B-WS05-694,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,speechmatics/standard,7.0614,C,assemblyai-stream-dipco-der,5.0,0.6,24.68,14.81,B-WS05-697,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,speechmatics/standard,7.0614,C,assemblyai-stream-dipco-cpwer,2.5,0.3,43.43,26.65,B-WS05-698,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,speechmatics/standard,7.0614,C,assemblyai-stream-notsofar-der,1.25,0.6,31.47,7.34,B-WS05-699,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,speechmatics/standard,7.0614,C,assemblyai-stream-notsofar-cpwer,0.0,0.3,70.49,35.07,B-WS05-700,"STREAMING; vendor public streaming APIs, default settings; collar/overlap not stated; one shared normaliser; runs 2026-0"
+diarization,streaming,sprag/rhythm,6.0,C,rubric:streaming_capability,10,,,,S-WS12ORPHA-001;S-WS12ORPHA-002;S-WS12ORPHA-003;S-WS12ORPHA-004,streaming=native (documented capability)
+diarization,streaming,stcon/notsofar1-system,0.6,C,rubric:streaming_capability,1,,,,S-WS11BASELINE1B-033;S-WS11BASELINE1B-026;S-WS11BASELINE1B-029;S-WS11BASELINE1B-034,streaming=none (documented capability)
+diarization,streaming,tencent/16k_zh_large,6.0,C,rubric:streaming_capability,10,,,,S-WS01B-071;S-WS01B-072;S-WS01B-073;S-WS01B-074,streaming=native (documented capability)
+diarization,streaming,ustc-nercslip/notsofar1-system,0.6,C,rubric:streaming_capability,1,,,,S-WS11BASELINE1B-030;S-WS11BASELINE1B-026;S-WS11BASELINE1B-029;S-WS11BASELINE1B-034,streaming=none (documented capability)
+diarization,streaming,voicegain/kappa,6.0,C,rubric:streaming_capability,10,,,,S-WS01A-075;S-WS01A-113,streaming=native (documented capability)
+diarization,streaming,voicegain/omega,0.6,C,rubric:streaming_capability,1,,,,S-WS01A-075;S-WS01A-113,streaming=none (documented capability)
+diarization,streaming,zoom/zoom-scribe-en,6.0,C,rubric:streaming_capability,10,,,,S-WS01A-087;S-WS01A-088;S-WS01A-089;S-WS01A-090,streaming=native (documented capability)
+diarization,streaming,zoom/zoom-scribe-en-pro,6.0,C,rubric:streaming_capability,10,,,,S-WS01A-087;S-WS01A-088;S-WS01A-089;S-WS01A-090,streaming=native (documented capability)
+diarization,streaming,zoom/zoom-scribe-en-pro-v2.1,6.0,C,rubric:streaming_capability,10,,,,S-WS11CLOUD3A-001;S-WS11CLOUD3A-002;S-WS11CLOUD3A-003;S-WS11CLOUD3A-004,streaming=native (documented capability)
+diarization,streaming,zoom/zoom-scribe-multilingual,6.0,C,rubric:streaming_capability,10,,,,S-WS01A-087;S-WS01A-088;S-WS01A-089;S-WS01A-090,streaming=native (documented capability)

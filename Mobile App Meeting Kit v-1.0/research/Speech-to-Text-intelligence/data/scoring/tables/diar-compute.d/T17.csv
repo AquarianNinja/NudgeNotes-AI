@@ -1,0 +1,5 @@
+model_id,value,tier,evidence,note
+soniox/stt-async-v6,1,C,S-WS05-049;S-WS11CLOUD4-042,"Cloud-only: diarization (enable_speaker_diarization) runs only inside Soniox's hosted async API (US, EU, JP or IN regions); no downloadable weights or local runtime (catalogue weights_available false)."
+soniox/stt-async-v5,1,C,S-WS05-049;S-WS11CLOUD4-042,Cloud-only: diarization runs only inside Soniox's hosted async API; no downloadable weights or local runtime.
+soniox/stt-rt-v6,1,C,S-WS05-049;S-WS11CLOUD4-038,Cloud-only: real-time diarization runs only inside Soniox's hosted WebSocket API (stt-rt.soniox.com and regional hosts); no downloadable weights or local runtime.
+soniox/stt-rt-v5,1,C,S-WS05-049;S-WS11CLOUD4-038,Cloud-only: real-time diarization runs only inside Soniox's hosted WebSocket API; no downloadable weights or local runtime.

@@ -1,0 +1,29 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+coval-wildasr-phonecodec-wer,assemblyai/assemblyai-stt-3-7-realtime-agent,True,1.3,1.3,10.0,10.0,1,B-WS03-2907,"streaming, quality sweep; host AssemblyAI",A,B-WS03-2907
+coval-wildasr-phonecodec-wer,zoom/zoom-scribe-en-pro-v2.1,True,1.3,1.3,10.0,9.6296,1,B-WS03-2908,"streaming, quality sweep; host Zoom",A,B-WS03-2908
+coval-wildasr-phonecodec-wer,assemblyai/universal-3-6-pro,True,1.4,1.3,9.2857,9.2593,1,B-WS03-2909,"streaming, quality sweep; host AssemblyAI",A,B-WS03-2909
+coval-wildasr-phonecodec-wer,assemblyai/universal-3-5-pro,True,1.5,1.3,8.6667,8.8889,1,B-WS03-2910,"streaming, quality sweep; host AssemblyAI",A,B-WS03-2910
+coval-wildasr-phonecodec-wer,aircaps/aircaps-live-1,True,1.6,1.3,8.125,8.5185,1,B-WS03-2911,"streaming, quality sweep; host AirCaps AI",A,B-WS03-2911
+coval-wildasr-phonecodec-wer,reson8/rumble-2,True,1.8,1.3,7.2222,8.1481,1,B-WS03-2912,"streaming, quality sweep; host Reson8",A,B-WS03-2912
+coval-wildasr-phonecodec-wer,nari/qwen3-asr-fast,True,1.9,1.3,6.8421,7.7778,1,B-WS03-2914,"streaming, quality sweep; host Nari Labs",A,B-WS03-2914
+coval-wildasr-phonecodec-wer,zoom/zoom-scribe-en,True,1.9,1.3,6.8421,7.4074,1,B-WS03-2913,"streaming, quality sweep; host Zoom",A,B-WS03-2913
+coval-wildasr-phonecodec-wer,polyai/dialog-owl-1.0,True,2.2,1.3,5.9091,7.037,1,B-WS03-2916,"streaming, quality sweep; host PolyAI",A,B-WS03-2916
+coval-wildasr-phonecodec-wer,reson8/resonant-1,True,2.4,1.3,5.4167,6.6667,1,B-WS03-2917,"streaming, quality sweep; host Reson8",A,B-WS03-2917
+coval-wildasr-phonecodec-wer,elevenlabs/scribe_v3_live,True,2.6,1.3,5.0,6.2963,1,B-WS03-2919,"streaming, quality sweep; host ElevenLabs",A,B-WS03-2919
+coval-wildasr-phonecodec-wer,google/chirp_3,True,2.6,1.3,5.0,5.9259,1,B-WS03-2918,"streaming, quality sweep; host Google",A,B-WS03-2918
+coval-wildasr-phonecodec-wer,google/gemini-3.5-transcribe,True,2.8,1.3,4.6429,5.5556,1,B-WS03-2920,"streaming, quality sweep; host Gemini",A,B-WS03-2920
+coval-wildasr-phonecodec-wer,soniox/stt-rt-v6,True,2.8,1.3,4.6429,5.1852,1,B-WS03-2921,"streaming, quality sweep; host Soniox",A,B-WS03-2921
+coval-wildasr-phonecodec-wer,saidwire/saidwire-en-2026-10-30,True,3.0,1.3,4.3333,4.8148,1,B-WS03-2922,"streaming, quality sweep; host Saidwire",A,B-WS03-2922
+coval-wildasr-phonecodec-wer,elevenlabs/scribe_v2_realtime,True,3.2,1.3,4.0625,4.4444,1,B-WS03-2923,"streaming, quality sweep; host ElevenLabs",A,B-WS03-2923
+coval-wildasr-phonecodec-wer,cartesia/ink-2,True,3.3,1.3,3.9394,4.0741,1,B-WS03-2925,"streaming, quality sweep; host Cartesia",A,B-WS03-2925
+coval-wildasr-phonecodec-wer,speechmatics/linden-1,True,3.3,1.3,3.9394,3.7037,1,B-WS03-2924,"streaming, quality sweep; host Speechmatics",A,B-WS03-2924
+coval-wildasr-phonecodec-wer,guava/daytona-stt,True,3.5,1.3,3.7143,3.3333,1,B-WS03-2926,"streaming, quality sweep; host Guava",A,B-WS03-2926
+coval-wildasr-phonecodec-wer,qwen/qwen3-asr-1.7b,True,3.6,1.3,3.6111,2.963,1,B-WS03-2927,"streaming, quality sweep; host Baseten",A,B-WS03-2927
+coval-wildasr-phonecodec-wer,krisp/krisp-realtime-stt-agents-v1,True,3.9,1.3,3.3333,2.5926,1,B-WS03-2928,"streaming, quality sweep; host Krisp",A,B-WS03-2928
+coval-wildasr-phonecodec-wer,google/chirp_2,True,4.0,1.3,3.25,2.2222,1,B-WS03-2929,"streaming, quality sweep; host Google",A,B-WS03-2929
+coval-wildasr-phonecodec-wer,openai/gpt-realtime-whisper,True,4.2,1.3,3.0952,1.8519,1,B-WS03-2930,"streaming, quality sweep; host OpenAI",A,B-WS03-2930
+coval-wildasr-phonecodec-wer,krisp/krisp-realtime-stt-humans-v1,True,4.7,1.3,2.766,1.4815,1,B-WS03-2931,"streaming, quality sweep; host Krisp",A,B-WS03-2931
+coval-wildasr-phonecodec-wer,smallest/pulse,True,4.7,1.3,2.766,1.1111,1,B-WS03-2932,"streaming, quality sweep; host Smallest",A,B-WS03-2932
+coval-wildasr-phonecodec-wer,gradium/default,True,5.4,1.3,2.4074,0.7407,1,B-WS03-2934,"streaming, quality sweep; host Gradium",A,B-WS03-2934
+coval-wildasr-phonecodec-wer,assemblyai/universal-streaming-english,True,6.3,1.3,2.0635,0.3704,1,B-WS03-2936,"streaming, quality sweep; host AssemblyAI",A,B-WS03-2936
+coval-wildasr-phonecodec-wer,gladia/solaria-1,True,7.0,1.3,1.8571,0.0,1,B-WS03-2938,"streaming, quality sweep; host Gladia",A,B-WS03-2938

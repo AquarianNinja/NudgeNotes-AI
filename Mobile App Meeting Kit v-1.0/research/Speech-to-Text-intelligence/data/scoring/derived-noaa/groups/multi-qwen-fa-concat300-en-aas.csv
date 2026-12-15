@@ -1,0 +1,4 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+multi-qwen-fa-concat300-en-aas,qwen/qwen3-forcedaligner-0.6b,True,58.6,58.6,10.0,10.0,1,B-WS06-352,300 s concatenated long-form,C,B-WS06-352
+multi-qwen-fa-concat300-en-aas,nvidia/nemo-forced-aligner,True,226.7,58.6,2.5849,5.0,1,B-WS06-353,300 s concatenated long-form,C,B-WS06-353
+multi-qwen-fa-concat300-en-aas,m-bain/whisperx,True,227.2,58.6,2.5792,0.0,1,B-WS06-354,300 s concatenated long-form,C,B-WS06-354

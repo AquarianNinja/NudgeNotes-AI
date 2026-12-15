@@ -1,0 +1,13 @@
+group_id,model_id,in_catalog,value,best,s_ratio,s_rank_pct,n_rows,chosen_benchmark_id,chosen_condition,tier,all_benchmark_ids
+assemblyai-batch-entity-medical-terms,elevenlabs/scribe_v2,True,8.7,8.7,10.0,10.0,1,B-WS03-4460,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4460
+assemblyai-batch-entity-medical-terms,assemblyai/universal-3-5-pro,True,9.7,8.7,8.9691,9.0909,1,B-WS03-4340,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4340
+assemblyai-batch-entity-medical-terms,google/gemini-3.5-transcribe,True,10.4,8.7,8.3654,8.1818,1,B-WS03-4328,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4328
+assemblyai-batch-entity-medical-terms,soniox/stt-async-v5,True,11.4,8.7,7.6316,7.2727,1,B-WS03-4352,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4352
+assemblyai-batch-entity-medical-terms,speechmatics/enhanced,True,11.7,8.7,7.4359,6.3636,1,B-WS03-4436,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4436
+assemblyai-batch-entity-medical-terms,openai/gpt-4o-transcribe,True,11.9,8.7,7.3109,5.4545,1,B-WS03-4424,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4424
+assemblyai-batch-entity-medical-terms,gladia/solaria-1,True,14.5,8.7,6.0,4.5455,1,B-WS03-4400,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4400
+assemblyai-batch-entity-medical-terms,amazon/transcribe,True,14.6,8.7,5.9589,3.6364,1,B-WS03-4364,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4364
+assemblyai-batch-entity-medical-terms,mistralai/voxtral-mini-2602,True,15.2,8.7,5.7237,2.7273,1,B-WS03-4376,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4376
+assemblyai-batch-entity-medical-terms,coherelabs/cohere-transcribe-03-2026,True,16.1,8.7,5.4037,1.8182,1,B-WS03-4388,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4388
+assemblyai-batch-entity-medical-terms,microsoft/azure-transcribe,True,17.1,8.7,5.0877,0.9091,1,B-WS03-4448,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4448
+assemblyai-batch-entity-medical-terms,nvidia/parakeet-tdt-0.6b-v3,True,21.6,8.7,4.0278,0.0,1,B-WS03-4472,"vendor-run batch API, default settings, language auto-detect unless noted",C,B-WS03-4472

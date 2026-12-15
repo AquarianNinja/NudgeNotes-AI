@@ -1,0 +1,3421 @@
+[
+  {
+    "model_id": "pyannote/speaker-diarization-community-1",
+    "name": "pyannote speaker-diarization community-1",
+    "developer": "pyannoteAI (pyannote.audio maintainers)",
+    "category": "diarization",
+    "openness": "open-weight",
+    "version": "community-1 (pyannote.audio 4.x)",
+    "release_date": "2025-09",
+    "architecture": "Pipeline: powerset segmentation + WeSpeaker embeddings + VBx clustering (per FluidAudio description); exclusive-diarization output option",
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/pyannote/speaker-diarization-community-1",
+    "license_weights": "CC-BY-4.0",
+    "license_code": "MIT",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server",
+      "local-mobile",
+      "cloud-api"
+    ],
+    "languages": "Language-agnostic acoustic pipeline; benchmarked on English, Mandarin, French and multi-domain sets",
+    "language_detection": "no",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "segment",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "Whole-file offline; benchmarked on ~1 h AMI files",
+    "native_diarization": "yes",
+    "diarization_notes": "Offline/post-processing only. num_speakers/min_speakers/max_speakers hints. No documented max speaker cap. Mono 16 kHz (multichannel downmixed).",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "pyannoteAI",
+        "model_identifier": "community-1",
+        "endpoint": "https://api.pyannote.ai (diarize endpoint)",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Hosted 'at cost' (docs); pricing-page cell read in table order ~EUR 0.035/h (~USD 0.038/h at ECB 1.0820, 2026-12-11) - mapping inferred, not calculator-confirmed; availability of hosted transcription/identification with community-1 not verified",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": "100 requests/min (Developer/Starter), 500/min Enterprise (pricing page); WS10 verifier also reported 300 rpm for reads (not re-checked)",
+        "regions_residency": "Batch jobs: 'Any region' by default (may be processed outside the EEA); EU (EEA-only) region selectable; Enterprise EU-only processing",
+        "data_retention": "Job outputs kept 24 h after completion; media:// uploads deleted within 48 h; URL inputs not retained after processing; delete endpoints for earlier deletion (data-retention page)",
+        "training_use": "Not used for training (vendor statement: 'We never use your audio data ... to train')",
+        "byok": "unknown",
+        "auth": "API key",
+        "sdks": null,
+        "source_ids": [
+          "S-WS05-019",
+          "S-WS05-072",
+          "S-WS05-074",
+          "S-WS05-075",
+          "S-WS05-095"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "local": {
+      "runtimes": [
+        "pyannote.audio (PyTorch CPU/GPU)",
+        "FluidAudio CoreML/ANE",
+        "Argmax SpeakerKit (CoreML)",
+        "sherpa-onnx (unverified for community-1)"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "laptop-cpu | apple-silicon | gpu-workstation | server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Gated HF download (token + accept conditions) once; offline loading from local clone documented. Telemetry on by default (opt-out PYANNOTE_METRICS_ENABLED=0)."
+    },
+    "strengths": [
+      "Best-documented open pipeline; Full-protocol DER published on 12 datasets",
+      "Permissive CC-BY-4.0 weights (attribution) + MIT code",
+      "Improved speaker counting vs 3.1",
+      "Ports to CoreML (FluidAudio, Argmax) for on-device"
+    ],
+    "weaknesses": [
+      "Clearly behind precision-2/3, DiariZen and Nemotron 3 on meeting DER",
+      "Offline only; clustering-based streaming adaptations perform poorly (FluidAudio harness: 38-56% DER on the AMI headset mix read by its 'ami-sdm' flag, forgiving scorer)",
+      "Gated download and default-on telemetry"
+    ],
+    "source_ids": [
+      "S-WS05-001",
+      "S-WS05-003",
+      "S-WS05-016",
+      "S-WS05-018",
+      "S-WS05-031",
+      "S-WS05-032",
+      "S-WS05-033",
+      "S-WS05-072"
+    ],
+    "confidence": "high",
+    "notes": "WhisperX default diarizer. AMI IHM DER 17.0 (pyannote Full protocol) vs FluidAudio CoreML 20.3 % (pyannote protocol) and 9.4 % (FluidAudio forgiving scorer) on the same overlapping output (2026-10-30); the earlier 10.6 % was an exclusive-output run with old threshold semantics (WS05-NUM-03). WS10 (WS05-ID-015): also hosted on the pyannoteAI API as model 'community-1'; HF repo pyannote/speaker-diarization-community-1-cloud exists."
+  },
+  {
+    "model_id": "pyannote/speaker-diarization-3.1",
+    "name": "pyannote speaker-diarization 3.1 (legacy)",
+    "developer": "pyannote",
+    "category": "diarization",
+    "openness": "open-weight",
+    "version": "3.1",
+    "release_date": "2023-11",
+    "architecture": "pyannote/segmentation-3.0 powerset segmentation + WeSpeaker ResNet34 embeddings + agglomerative clustering (pure PyTorch)",
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/pyannote/speaker-diarization-3.1",
+    "license_weights": "MIT",
+    "license_code": "MIT",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "Labelled 'legacy' in pyannote.audio 4.x benchmark; superseded by community-1",
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "segment",
+    "streaming": "none",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": "Offline. Speaker-count hints supported.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "pyannote.audio 3.1+",
+        "FluidAudio (streaming adaptation)",
+        "Argmax SpeakerKit (pyannote-v3-pro)"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "laptop-cpu | gpu-workstation | server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Gated HF download"
+    },
+    "strengths": [
+      "MIT weights",
+      "Huge installed base; most-cited baseline"
+    ],
+    "weaknesses": [
+      "Superseded; worst DER among current pyannote options",
+      "CPU very slow per Picovoice (442 core-hours claim for older pyannote)"
+    ],
+    "source_ids": [
+      "S-WS05-002",
+      "S-WS05-001",
+      "S-WS05-016",
+      "S-WS05-026"
+    ],
+    "confidence": "high",
+    "notes": "WS10 (WS05-ID-022): FluidAudio README calls its streaming pipeline 'Pyannote 3.1 pipeline (segmentation + WeSpeaker embeddings)', while FluidAudio Benchmarks.md says both offline and online versions use community-1 - conflicting vendor pages (contradiction C14); streaming benchmark rows stay keyed to community-1."
+  },
+  {
+    "model_id": "pyannote/speaker-diarization",
+    "name": "pyannote speaker-diarization (original 2.x pipeline)",
+    "developer": "pyannote",
+    "category": "diarization",
+    "openness": "open-weight",
+    "version": "pyannote.audio 2.1.1 pipeline (card); exact release used by Picovoice not stated",
+    "release_date": "2022-03",
+    "architecture": null,
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/pyannote/speaker-diarization",
+    "license_weights": "MIT (verified via HF API 2026-12-13; gated)",
+    "license_code": "MIT",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "Superseded by 3.x and community-1; no vendor deprecation notice (card only suggests switching to pyannoteAI) - 'legacy' is a WS05 judgement",
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "segment",
+    "streaming": "none",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "strengths": [],
+    "weaknesses": [],
+    "source_ids": [
+      "S-WS05-030",
+      "S-WS05-004",
+      "S-WS05-093"
+    ],
+    "confidence": "low",
+    "notes": "Record exists only to anchor Picovoice benchmark rows. WS10 (WS05-ID-014, COM-06): licence verified MIT; lifecycle changed from 'deprecated' to GA-superseded; 562,638 downloads (HF API 2026-12-13)."
+  },
+  {
+    "model_id": "pyannoteai/precision-2",
+    "name": "pyannoteAI Precision-2",
+    "developer": "pyannoteAI",
+    "category": "diarization",
+    "openness": "proprietary",
+    "version": "precision-2",
+    "release_date": "2025",
+    "architecture": "Not disclosed",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "Still the API default as of 2026-12-13 ('Precision-3 will become the default soon'); pyannoteAI states Precision-2 will be deprecated after Precision-3 becomes default (2026-09 blog)",
+    "deployment": [
+      "cloud-api",
+      "local-server"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "segment",
+    "streaming": "none",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": "Batch diarization API and on-prem package; optional transcription (parakeet-tdt-0.6b-v3 or faster-whisper-large-v3-turbo); speaker count hints; confidence scores.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "pyannoteAI",
+        "model_identifier": "precision-2",
+        "endpoint": "https://api.pyannote.ai (diarize endpoint)",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Not listed on the pyannoteAI pricing page (2026-12-13); precision-3 launched 'at the Precision-2 rate' (changelog). Output deleted 24 h after job.",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": "100 requests/min (Developer/Starter), 500/min Enterprise (pricing page); WS10 verifier also reported 300 rpm for reads (not re-checked)",
+        "regions_residency": "Batch jobs: 'Any region' by default (may be processed outside the EEA); EU (EEA-only) region selectable; Enterprise EU-only processing",
+        "data_retention": "Job outputs kept 24 h after completion; media:// uploads deleted within 48 h; URL inputs not retained after processing; delete endpoints for earlier deletion (data-retention page)",
+        "training_use": "Not used for training (vendor statement: 'We never use your audio data ... to train')",
+        "byok": "unknown",
+        "auth": "API key",
+        "sdks": null,
+        "source_ids": [
+          "S-WS05-019",
+          "S-WS05-074",
+          "S-WS05-075",
+          "S-WS05-077"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [
+      "Best overall DER in independent ETH study (11.2 %, collar 0.25 s; aggregation not stated)",
+      "Strong on CALLHOME/RAMC/DIHARD vs community-1"
+    ],
+    "weaknesses": [
+      "Closed model; cloud or paid on-prem only",
+      "Being superseded by precision-3"
+    ],
+    "source_ids": [
+      "S-WS05-001",
+      "S-WS05-003",
+      "S-WS05-016",
+      "S-WS05-019",
+      "S-WS05-021",
+      "S-WS05-072",
+      "S-WS05-074",
+      "S-WS05-075",
+      "S-WS05-076",
+      "S-WS05-077"
+    ],
+    "confidence": "high",
+    "notes": null
+  },
+  {
+    "model_id": "pyannoteai/precision-3",
+    "name": "pyannoteAI Precision-3",
+    "developer": "pyannoteAI",
+    "category": "diarization",
+    "openness": "proprietary",
+    "version": "precision-3",
+    "release_date": "2026-09-17",
+    "architecture": "Not disclosed; frame-level speech/crosstalk/speaker probabilities exposed",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-api",
+      "local-server"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "segment",
+    "streaming": "none",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": "Batch. vadSensitivity / crosstalkSensitivity (-5..5); exclusive diarization; no documented max speakers. Operating modes accuracy/balance/speed on-prem only. Opt-in on the API (model='precision-3'); precision-2 remains the default until Precision-3 'takes over' (no date). 'confidence' output not supported (frame-level speech/crosstalk/speaker probabilities instead). pyannoteAI also sells speaker identification with voiceprints (biometric).",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "pyannoteAI",
+        "model_identifier": "precision-3",
+        "endpoint": "https://api.pyannote.ai (diarize endpoint)",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": 0.121,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "pyannoteAI pricing page/calculator (2026-12-13): EUR 0.112/h on Developer (calculator-confirmed) = ~USD 0.121/h at ECB 1.0820 (2026-12-11); Starter EUR 0.096/h (~USD 0.104/h; unlabelled cell, table-order inference). Plans: Developer EUR 19/month incl. EUR 19 credit, Starter EUR 99/month incl. EUR 99 credit, Enterprise volume-based. STT orchestration EUR 0.168/h Developer (calculator-confirmed; ~USD 0.182/h) / EUR 0.144/h Starter (inferred). Voiceprint EUR 0.015 each (inferred). Pricing unchanged vs the precision-2 rate (changelog). WS10 verifier: API returns 402 'Subscription is required' without a plan (not re-checked).",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": "100 requests/min (Developer/Starter), 500/min Enterprise (pricing page); WS10 verifier also reported 300 rpm for reads (not re-checked)",
+        "regions_residency": "Batch jobs: 'Any region' by default (may be processed outside the EEA); EU (EEA-only) region selectable; Enterprise EU-only processing",
+        "data_retention": "Job outputs kept 24 h after completion; media:// uploads deleted within 48 h; URL inputs not retained after processing; delete endpoints for earlier deletion (data-retention page)",
+        "training_use": "Not used for training (vendor statement: 'We never use your audio data ... to train')",
+        "byok": "unknown",
+        "auth": "API key",
+        "sdks": null,
+        "source_ids": [
+          "S-WS05-019",
+          "S-WS05-021",
+          "S-WS05-074",
+          "S-WS05-075",
+          "S-WS05-076",
+          "S-WS05-077",
+          "S-WS05-095"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [
+      "Lowest DER outright on 5/11 OpenBench sets (AISHELL-4, AVA-AVD, AliMeeting, EGO4D, MSDWILD) and tied on CALLHOME (with Nemotron 3) and Earnings-21 (with community-1), run 2026-09-22; Nemotron 3 is lowest on 4/11 with the lower macro average (0.19 vs 0.20)",
+      "Vendor per-dataset DER (docs, Oct 2026; scoring not stated): best published value in WS05 G1 on AMI SDM 13.5, AMI IHM 10.7, CALLHOME p2 15.6, MSDWild 15.3",
+      "10.4% relative DER reduction vs precision-2 (vendor, 15-dataset average)",
+      "Crosstalk-region confusion/miss improvements"
+    ],
+    "weaknesses": [
+      "Closed; per-dataset numbers vendor-only (docs table, Tier C, scoring conditions not stated)",
+      "Opt-in on the API (precision-2 still default as of 2026-12-13); no confidence output",
+      "OpenBench AMI forced-alignment DER (30-32%) ~3x worse than Nemotron 3 (9-11%) - annotation-convention sensitivity"
+    ],
+    "source_ids": [
+      "S-WS05-018",
+      "S-WS05-019",
+      "S-WS05-020",
+      "S-WS05-021",
+      "S-WS05-072",
+      "S-WS05-074",
+      "S-WS05-075",
+      "S-WS05-076",
+      "S-WS05-077"
+    ],
+    "confidence": "medium",
+    "notes": "WS10 (2026-12-13; WS05-ID-005, ID-016, NUM-04, COM-04, COM-14): per-dataset DER, opt-in status, price, retention and residency added."
+  },
+  {
+    "model_id": "pyannoteai/live-1",
+    "name": "pyannoteAI live-1 (streaming diarization)",
+    "developer": "pyannoteAI",
+    "category": "diarization",
+    "openness": "proprietary",
+    "version": "live-1",
+    "release_date": "2026-10",
+    "architecture": null,
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "unknown",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "segment",
+    "streaming": "native",
+    "batch": false,
+    "long_form": "Up to 5 h per stream",
+    "native_diarization": "yes",
+    "diarization_notes": "Real-time diarization over WebSocket: 16 kHz mono pcm_f32le audio in 100 ms chunks, paced in real time; vendor-stated label latency sub-300 ms; up to 8 speakers; up to 5 h per stream; stream created via /v1/live (single-use WebSocket URL). Vendor DIHARD III DER 19.8 % (FA 4.8, miss 7.7, confusion 7.3; collar/overlap not stated). Whether transcription is returned in the stream was not verified (S-WS05-022 describes pairing with transcription).",
+    "max_speakers": 8,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "pyannoteAI",
+        "model_identifier": "live-1",
+        "endpoint": "/v1/live on the pyannoteAI API (returns a single-use WebSocket URL)",
+        "api_types": [
+          "REST (stream creation)",
+          "WebSocket"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Pricing page row 'Diarization - Live-1 [Streaming]': unlabelled cells read in table order give EUR 0.198/h (Developer) and EUR 0.170/h (Starter) = ~USD 0.214/0.184 at ECB 1.0820 (2026-12-11) - mapping inferred, not calculator-confirmed.",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": "5 h per stream",
+        "formats": "pcm_f32le 16 kHz mono, 100 ms chunks",
+        "rate_limits": "Streaming concurrency 10 (pricing page)",
+        "regions_residency": "Streaming always processed in the EEA (data-retention page)",
+        "data_retention": "Stream audio never stored (data-retention page)",
+        "training_use": "Not used for training (vendor statement: 'We never use your audio data ... to train')",
+        "byok": "unknown",
+        "auth": "API key",
+        "sdks": null,
+        "source_ids": [
+          "S-WS05-022",
+          "S-WS05-072",
+          "S-WS05-073",
+          "S-WS05-074",
+          "S-WS05-075",
+          "S-WS05-095"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [
+      "Vendor-stated sub-300 ms label latency, up to 8 speakers, up to 5 h per stream",
+      "Vendor DIHARD III DER 19.8 % (only published figure)"
+    ],
+    "weaknesses": [
+      "Only vendor-published accuracy (Tier C, one dataset, collar not stated); no independent evaluation",
+      "8-speaker cap"
+    ],
+    "source_ids": [
+      "S-WS05-022",
+      "S-WS05-023",
+      "S-WS05-072",
+      "S-WS05-073",
+      "S-WS05-074",
+      "S-WS05-075"
+    ],
+    "confidence": "low",
+    "notes": "WS10 (2026-12-13; WS05-ID-004, COM-03): limits, latency and DER verified on docs.pyannote.ai; available on the API but no GA/beta label (lifecycle kept 'unknown'); first-publication date of these figures not established."
+  },
+  {
+    "model_id": "nvidia/nemotron-3-diarization",
+    "name": "Nemotron 3 Diarization",
+    "developer": "NVIDIA",
+    "category": "diarization",
+    "openness": "open-weight",
+    "version": "v1 (HF nvidia/Nemotron-3-Diarization)",
+    "release_date": "2026-09-23",
+    "architecture": "31-layer Transformer encoder (RoPE) from NEST SSL init; Sortformer-style arrival-order outputs; Arrival-Order Speaker Cache + FIFO for streaming; 80 ms frames upsampled to 10 ms",
+    "parameters": "~100M (99.2M)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/nvidia/Nemotron-3-Diarization",
+    "license_weights": "OpenMDW License Agreement v1.1",
+    "license_code": "Apache-2.0 (NeMo; not re-verified)",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-server",
+      "local-desktop",
+      "local-mobile"
+    ],
+    "languages": "Trained on English, Mandarin, Hindi, Kannada, Telugu, Bengali and others; no formal list",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "segment",
+    "streaming": "native",
+    "batch": true,
+    "long_form": "Chunked streaming inference with no maximum duration",
+    "native_diarization": "yes",
+    "diarization_notes": "Single model for streaming (0.32/0.64/1.04 s buffer latency) and offline-style (30.4 s). Max 8 speakers. Overlap-aware frame-level outputs.",
+    "max_speakers": 8,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "NeMo Framework 3.0 (PyTorch)",
+        "Hugging Face Transformers (from source)",
+        "NeMo-Speech.cpp",
+        "FluidAudio CoreML",
+        "Argmax SpeakerKit",
+        "ONNX/GGUF/MLX/LiteRT community conversions"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "gpu-workstation | server | apple-silicon (via CoreML ports)",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "None after download (ungated per HF listing; not re-verified)"
+    },
+    "strengths": [
+      "Best published open-weight DER on DIHARD III, CALLHOME and forced-alignment AMI/AliMeeting/NOTSOFAR (developer + OpenBench)",
+      "Streaming at 0.32-1.04 s costs only 0.8-3.5 DER points",
+      "Highest speaker-count accuracy in OpenBench (71% avg)",
+      "Commercial-use licence; small (~100M)"
+    ],
+    "weaknesses": [
+      "8-speaker cap; Earnings-21 speaker count accuracy 25% (OpenBench)",
+      "Most evidence is developer-reported (NVIDIA) or Argmax-run; no independent academic replication yet",
+      "Trained on forced-alignment references - advantage partly convention-dependent on AMI"
+    ],
+    "source_ids": [
+      "S-WS05-005",
+      "S-WS05-024",
+      "S-WS05-018",
+      "S-WS05-031",
+      "S-WS05-091",
+      "S-WS05-087"
+    ],
+    "confidence": "medium",
+    "notes": "Commercial use with conditions (OpenMDW-1.1, S-WS05-091): distributors keep the agreement and copyright/origin notices; rights terminate on patent/copyright suits (except defensive); no restrictions on outputs; card: 'ready for commercial or non-commercial use'. Licence-free Apple path: FluidInference/nemotron-3-diarization-coreml (openmdw-1.1, ungated). The Argmax SpeakerKit Pro build (684_74MB) benchmarked in OpenBench is Argmax-proprietary (COM-02). WS09 to confirm."
+  },
+  {
+    "model_id": "nvidia/diar_streaming_sortformer_4spk-v2.1",
+    "name": "Streaming Sortformer 4spk v2.1",
+    "developer": "NVIDIA",
+    "category": "diarization",
+    "openness": "open-weight",
+    "version": "v2.1",
+    "release_date": "2025-10-22",
+    "architecture": "17-layer NEST FastConformer encoder + 18-layer Transformer; Arrival-Order Speaker Cache; 4 sigmoid outputs per 80 ms frame",
+    "parameters": "117M",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/nvidia/diar_streaming_sortformer_4spk-v2.1",
+    "license_weights": "NVIDIA Open Model License",
+    "license_code": "Apache-2.0 (NeMo; not re-verified)",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "Card points users to Nemotron-3-Diarization (8 speakers, better accuracy)",
+    "deployment": [
+      "local-server",
+      "local-desktop",
+      "local-mobile"
+    ],
+    "languages": "Mainly English",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "segment",
+    "streaming": "native",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": "Streaming; 30.4 s or 1.04 s latency configs; degrades with >=5 speakers; may degrade on very long recordings.",
+    "max_speakers": 4,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "NeMo",
+        "FluidAudio CoreML (V2/V3)",
+        "Argmax SpeakerKit",
+        "GGUF/MLX/ONNX community"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "gpu-workstation | apple-silicon | phone (CoreML)",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "None after download"
+    },
+    "strengths": [
+      "Very fast (RTF 0.002 at 30.4 s)",
+      "Used as diarizer for Multitalker-Parakeet speaker-attributed ASR"
+    ],
+    "weaknesses": [
+      "Hard 4-speaker limit",
+      "Large DER gap to Nemotron 3 on meetings"
+    ],
+    "source_ids": [
+      "S-WS05-006",
+      "S-WS05-024",
+      "S-WS05-018",
+      "S-WS05-032",
+      "S-WS05-090"
+    ],
+    "confidence": "high",
+    "notes": "Commercial use with conditions (NVIDIA Open Model License, 2025-10-24; S-WS05-090): include the NOTICE 'Licensed by NVIDIA Corporation under the NVIDIA Open Model License' when redistributing (e.g. bundled in an app); licence is revocable - rights end automatically on guardrail circumvention and on patent/copyright litigation; NVIDIA Trustworthy AI terms and export rules apply. WS09 to confirm. The Argmax SpeakerKit Pro build (384_94MB) benchmarked in OpenBench is Argmax-proprietary (COM-02)."
+  },
+  {
+    "model_id": "nvidia/diar_streaming_sortformer_4spk-v2",
+    "name": "Streaming Sortformer 4spk v2",
+    "developer": "NVIDIA",
+    "category": "diarization",
+    "openness": "open-weight",
+    "version": "v2",
+    "release_date": "2025-06-04",
+    "architecture": null,
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/nvidia/diar_streaming_sortformer_4spk-v2",
+    "license_weights": "CC-BY-4.0",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": "Superseded by v2.1 and Nemotron 3 Diarization; no vendor deprecation notice (card only says 'A new version of Sortformer diarization model Nemotron-3-Diarization has been released', the same pointer as on the v2.1 card)",
+    "deployment": [
+      "local-server",
+      "local-desktop"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "segment",
+    "streaming": "native",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": null,
+    "max_speakers": 4,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "NeMo",
+        "FluidAudio CoreML"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": null,
+      "offline_inference_verified": "documented",
+      "internet_dependencies": null
+    },
+    "strengths": [],
+    "weaknesses": [],
+    "source_ids": [
+      "S-WS05-006",
+      "S-WS05-016",
+      "S-WS05-032",
+      "S-WS05-093"
+    ],
+    "confidence": "medium",
+    "notes": "Paper: Streaming Sortformer arXiv 2507.18446. WS10 (WS05-ID-002, COM-05): licence verified CC-BY-4.0 (HF metadata + card Licence section; attribution required); lifecycle changed from 'deprecated' to GA-superseded. FluidInference/diar-streaming-sortformer-coreml ships both v2 (CC-BY-4.0) and v2.1 (NVIDIA OML) variants."
+  },
+  {
+    "model_id": "nvidia/diar_sortformer_4spk-v1",
+    "name": "Sortformer 4spk v1 (offline)",
+    "developer": "NVIDIA",
+    "category": "diarization",
+    "openness": "open-weight",
+    "version": "v1",
+    "release_date": "2024-12-09",
+    "architecture": null,
+    "parameters": "~123M",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/nvidia/diar_sortformer_4spk-v1",
+    "license_weights": "CC-BY-NC-4.0",
+    "license_code": null,
+    "commercial_use": "no",
+    "lifecycle": "research",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-server"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "segment",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "~12 min max on 48 GB GPU (memory-bound)",
+    "native_diarization": "yes",
+    "diarization_notes": null,
+    "max_speakers": 4,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "NeMo"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "gpu-workstation",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": null
+    },
+    "strengths": [],
+    "weaknesses": [
+      "Non-commercial licence",
+      "4 speakers",
+      "Length limited by GPU memory"
+    ],
+    "source_ids": [
+      "S-WS05-007",
+      "S-WS05-016"
+    ],
+    "confidence": "high",
+    "notes": "Card: 'For an RTX A6000 48GB model, the limit is around 12 minutes' - 48 GB is the test GPU, not a requirement (WS10 WS05-ID-024)."
+  },
+  {
+    "model_id": "nvidia/multitalker-parakeet-streaming-0.6b-v1",
+    "name": "Multitalker Parakeet Streaming 0.6B v1",
+    "developer": "NVIDIA",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "v1",
+    "release_date": "2025-10-15",
+    "architecture": "NEST FastConformer (Parakeet) with speaker-kernel injection; one instance per speaker conditioned on Streaming Sortformer activity",
+    "parameters": "~600M",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/nvidia/multitalker-parakeet-streaming-0.6b-v1",
+    "license_weights": "NVIDIA Open Model License",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-server",
+      "local-desktop"
+    ],
+    "languages": "Not stated (English evaluation)",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "no",
+    "diarization_notes": "Requires external diarizer (Streaming Sortformer v2/v2.1 or Nemotron 3). Speakers = number of diarizer outputs (4 with Sortformer, 8 with Nemotron 3 - latter combination evaluated in NVIDIA paper).",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "NeMo",
+        "GGUF/MLX/CoreML community conversions"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "gpu-workstation",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": null
+    },
+    "strengths": [
+      "True overlapped-speech speaker-attributed streaming ASR",
+      "tcpWER AMI-MHM 13.84 with Nemotron 3 diarizer"
+    ],
+    "weaknesses": [
+      "One ASR instance per speaker - compute scales with speakers",
+      "English-centric"
+    ],
+    "source_ids": [
+      "S-WS05-008",
+      "S-WS05-024",
+      "S-WS05-090"
+    ],
+    "confidence": "medium",
+    "notes": "Speaker-attributed (speaker-kernel) multitalker ASR that needs an external diarizer - not native diarization and not a service. WS10 (WS05-ID-012): category asr+diarization-service -> dedicated-asr (as WS02); max_speakers null (set by the paired diarizer); removed from D2. Commercial use with conditions (NVIDIA Open Model License, 2025-10-24; S-WS05-090): include the NOTICE 'Licensed by NVIDIA Corporation under the NVIDIA Open Model License' when redistributing (e.g. bundled in an app); licence is revocable - rights end automatically on guardrail circumvention and on patent/copyright litigation; NVIDIA Trustworthy AI terms and export rules apply. WS09 to confirm."
+  },
+  {
+    "model_id": "but-fit/diarizen-wavlm-large-s80-md-v2",
+    "name": "DiariZen Large-s80 v2",
+    "developer": "Brno University of Technology (BUT Speech@FIT)",
+    "category": "diarization",
+    "openness": "open-weight",
+    "version": "large-s80-md-v2",
+    "release_date": "2025-12-09",
+    "architecture": "EEND (WavLM Large pruned 80% + Conformer) local segmentation + pyannote-style embedding clustering (VBx)",
+    "parameters": "WavLM-Large backbone 63.3M after 80% structured pruning (316.6M before); full-pipeline count (Conformer back-end + clustering embedding model) not stated",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/BUT-FIT/diarizen-wavlm-large-s80-md-v2",
+    "license_weights": "CC-BY-NC-4.0",
+    "license_code": "MIT",
+    "commercial_use": "no",
+    "lifecycle": "research",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-server",
+      "local-desktop"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "segment",
+    "streaming": "none",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": "Offline; up to 4 overlapping speakers per local window; global speaker count via clustering (no fixed cap documented).",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "DiariZen (PyTorch, bundled pyannote-audio)",
+        "community CoreML/QNN/ONNX conversions"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "gpu-workstation | laptop-cpu (slow)",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": null
+    },
+    "strengths": [
+      "Best open-weight DER on far-field meeting sets with original annotations (AMI SDM 13.9, AliMeeting far 10.8, NOTSOFAR-1 16.7)",
+      "Best open model in independent ETH study (v1)"
+    ],
+    "weaknesses": [
+      "Non-commercial weights (research-only training data)",
+      "RTFx ~20 on A6000 (ETH, measured for v1 large-s80) - much slower than Sortformer/Nemotron",
+      "Offline only"
+    ],
+    "source_ids": [
+      "S-WS05-009",
+      "S-WS05-010",
+      "S-WS05-024"
+    ],
+    "confidence": "high",
+    "notes": null
+  },
+  {
+    "model_id": "but-fit/diarizen-wavlm-large-s80-md",
+    "name": "DiariZen Large-s80 (v1)",
+    "developer": "BUT Speech@FIT",
+    "category": "diarization",
+    "openness": "open-weight",
+    "version": "large-s80-md",
+    "release_date": "2025-04-15",
+    "architecture": null,
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/BUT-FIT/diarizen-wavlm-large-s80-md",
+    "license_weights": "CC-BY-NC-4.0",
+    "license_code": "MIT",
+    "commercial_use": "no",
+    "lifecycle": "research",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-server",
+      "local-desktop"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "segment",
+    "streaming": "none",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "DiariZen"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": null,
+      "offline_inference_verified": "documented",
+      "internet_dependencies": null
+    },
+    "strengths": [],
+    "weaknesses": [],
+    "source_ids": [
+      "S-WS05-009",
+      "S-WS05-016",
+      "S-WS05-024"
+    ],
+    "confidence": "high",
+    "notes": null
+  },
+  {
+    "model_id": "but-fit/diarizen-wavlm-base-s80-md",
+    "name": "DiariZen Base-s80",
+    "developer": "BUT Speech@FIT",
+    "category": "diarization",
+    "openness": "open-weight",
+    "version": "base-s80-md",
+    "release_date": "2025-06-03",
+    "architecture": null,
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/BUT-FIT/diarizen-wavlm-base-s80-md",
+    "license_weights": "CC-BY-NC-4.0 (per DiariZen README for all released weights)",
+    "license_code": "MIT",
+    "commercial_use": "no",
+    "lifecycle": "research",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "segment",
+    "streaming": "none",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "DiariZen"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": null,
+      "offline_inference_verified": "documented",
+      "internet_dependencies": null
+    },
+    "strengths": [],
+    "weaknesses": [],
+    "source_ids": [
+      "S-WS05-009"
+    ],
+    "confidence": "medium",
+    "notes": null
+  },
+  {
+    "model_id": "openmoss-team/moss-transcribe-diarize",
+    "name": "MOSS Transcribe Diarize 0.9B",
+    "developer": "OpenMOSS / MOSI.AI",
+    "category": "audio-llm",
+    "openness": "open-weight",
+    "version": "0.9B",
+    "release_date": "2026-07-09",
+    "architecture": "Audio-LLM, single-pass speaker-attributed time-stamped transcription (SATS), 128k context; released config: Whisper-type audio encoder (d_model 1024, 24 layers = whisper-medium size) + Qwen3 text model (hidden 1024, 28 layers, intermediate 3072 = Qwen3-0.6B size)",
+    "parameters": "0.9B (908,513,280 BF16)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/OpenMOSS-Team/MOSS-Transcribe-Diarize",
+    "license_weights": "Apache-2.0",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-server",
+      "local-desktop"
+    ],
+    "languages": "50+ claimed; MLC-SLM 14 languages",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "segment",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "Up to 90 min single pass",
+    "native_diarization": "yes",
+    "diarization_notes": "Joint ASR+diarization; anonymous [S01].. labels; max speakers not stated.",
+    "max_speakers": null,
+    "hallucination_notes": "LLM-based decoder; omission/hallucination behaviour not characterised",
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "Transformers (trust_remote_code)",
+        "GGUF/llama.cpp, MLX community conversions"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "gpu-workstation | apple-silicon",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": null
+    },
+    "strengths": [
+      "Lowest cpCER in its own card comparison on AISHELL-4/AliMeeting vs Doubao, ElevenLabs, Gemini 3 Pro, VibeVoice (developer-run; several comparator values copied from Microsoft's VibeVoice report, where Gemini was fed 240 s chunks)"
+    ],
+    "weaknesses": [
+      "Only developer-reported evidence for this checkpoint; no DER published",
+      "The Tier-A MLC-SLM 2 Task 1 win belongs to the team's Whisper-large-v3 + Qwen3-8B system, not this 0.9B checkpoint",
+      "cpCER < CER on AliMeeting suggests non-standard scoring"
+    ],
+    "source_ids": [
+      "S-WS05-011",
+      "S-WS05-012",
+      "S-WS05-067",
+      "S-WS05-093",
+      "S-WS05-014"
+    ],
+    "confidence": "low",
+    "notes": "WS10 (2026-12-13; WS05-NUM-01, critical): the organiser paper (S-WS05-067) describes the winning MOSS system as Whisper-large-v3 + acoustic adaptor + Qwen3-8B; this checkpoint's config is Qwen3-0.6B-sized with a whisper-medium-sized encoder, so the Tier-A row was re-keyed to evidence-only id mlc-slm2/moss-transcribe-diarize-system. The card's 'won first place' news item refers to the MOSS-Transcribe-Diarize team/family. API-only 'MOSS Transcribe Diarize Pro' (MOSI platform) is a separate system (evidence-only id openmoss-team/moss-transcribe-diarize-pro). WS05-ID-013: category -> audio-llm (as WS01C/WS02)."
+  },
+  {
+    "model_id": "microsoft/vibevoice-asr",
+    "name": "VibeVoice-ASR",
+    "developer": "Microsoft Research",
+    "category": "audio-llm",
+    "openness": "open-weight",
+    "version": "VibeVoice-ASR (HF, 2026-01)",
+    "release_date": "2026-01-21",
+    "architecture": "LLM-based unified ASR + diarization + timestamping on continuous acoustic tokenizer (details in report)",
+    "parameters": "8.67B (8,674,021,857 BF16; ~17.3 GB / 16.2 GiB weights)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/microsoft/VibeVoice-ASR",
+    "license_weights": "MIT",
+    "license_code": "MIT",
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-server"
+    ],
+    "languages": "50+ (51 tagged); code-switching claimed",
+    "language_detection": "unknown",
+    "code_switching": "claimed",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "customized hotwords",
+    "timestamps": "segment",
+    "streaming": "none",
+    "batch": true,
+    "long_form": "60 min single pass (64K tokens)",
+    "native_diarization": "yes",
+    "diarization_notes": "Joint model; max speakers not stated.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "Transformers (VibeVoice-ASR-HF)",
+        "GGUF/llama.cpp",
+        "MLX",
+        "BitNet variant"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "gpu-workstation | server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": null
+    },
+    "strengths": [
+      "Developer-reported DER 6.8-13.4 on AISHELL-4/AMI/AliMeeting with tcpWER close to cpWER (good time alignment; Gemini comparators were run by Microsoft on 240 s chunks while VibeVoice processed full audio)",
+      "MIT licence"
+    ],
+    "weaknesses": [
+      "8.67B params (~17.3 GB BF16 weights) - heavy",
+      "Evidence developer-run; independent MOSS comparison shows poor podcast/movies cpCER (48.3/42.5)",
+      "Collar not disclosed"
+    ],
+    "source_ids": [
+      "S-WS05-013",
+      "S-WS05-014",
+      "S-WS05-011",
+      "S-WS05-093"
+    ],
+    "confidence": "medium",
+    "notes": "WS10: category asr+diarization-service -> audio-llm (WS05-ID-013); parameter count from HF safetensors (WS05-ID-020, NUM-16)."
+  },
+  {
+    "model_id": "microsoft/vibevoice-asr-streaming-7b",
+    "name": "VibeVoice-ASR-Streaming 7B",
+    "developer": "Microsoft Research",
+    "category": "audio-llm",
+    "openness": "open-weight",
+    "version": null,
+    "release_date": "2026-09-02",
+    "architecture": null,
+    "parameters": "8.67B (8,674,021,857 BF16, ~17.3 GB; name says 7B); 1.5B sibling = 2.81B (2,814,116,321 BF16)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/microsoft/VibeVoice-ASR-Streaming-7B",
+    "license_weights": "MIT",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-server"
+    ],
+    "languages": "10",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "segment",
+    "streaming": "native",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": "Streaming speaker-attributed transcription; latency/DER not in card text - technical report arXiv 2609.02812 not yet extracted by WS05; 1.5B sibling exists.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "Transformers",
+        "GGUF community"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": null,
+      "offline_inference_verified": "documented",
+      "internet_dependencies": null
+    },
+    "strengths": [],
+    "weaknesses": [
+      "Technical report (arXiv 2609.02812) results not yet extracted by WS05 (open item)"
+    ],
+    "source_ids": [
+      "S-WS05-015",
+      "S-WS05-004",
+      "S-WS05-092",
+      "S-WS05-093"
+    ],
+    "confidence": "low",
+    "notes": "WS10 (WS05-ID-020, ID-013): technical report arXiv 2609.02812 (v1 2026-09-02, v2 2026-09-10) linked from the card; category -> audio-llm."
+  },
+  {
+    "model_id": "picovoice/falcon",
+    "name": "Picovoice Falcon Speaker Diarization",
+    "developer": "Picovoice",
+    "category": "diarization",
+    "openness": "proprietary",
+    "version": "not stated in benchmark",
+    "release_date": null,
+    "architecture": null,
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "restricted",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-mobile",
+      "local-desktop",
+      "browser"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "segment",
+    "streaming": "none",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": "On-device SDK; accuracy evidence only vendor-run on VoxConverse English.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "Picovoice Falcon SDK (AccessKey required)"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": 0.1,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "phone-low | phone-mid | laptop-cpu (Linux, macOS, Windows, Raspberry Pi 3/4/5, Android, iOS, web browsers)",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "Online AccessKey validation against Picovoice licence servers is required even though inference runs 100% offline - not air-gap capable (Falcon README, 2026-12-13)"
+    },
+    "strengths": [
+      "Very low CPU/RAM (vendor: 2 core-hours vs 442 for pyannote; 0.1 GB)",
+      "Best JER in its own benchmark"
+    ],
+    "weaknesses": [
+      "Highest DER in SDBench (Argmax) on CALLHOME/AMI-IHM",
+      "Vendor-only accuracy evidence; free-tier limits"
+    ],
+    "source_ids": [
+      "S-WS05-029",
+      "S-WS05-030",
+      "S-WS05-017",
+      "S-WS05-094"
+    ],
+    "confidence": "low",
+    "notes": "WS10 (WS05-COM-09): AccessKey dependency and platforms verified on the README; commercial use after the trial via a Picovoice Enterprise agreement; repo licence covers wrapper code only (per verifier); pricing page returned no content."
+  },
+  {
+    "model_id": "m-bain/whisperx",
+    "name": "WhisperX pipeline",
+    "developer": "Max Bain et al.",
+    "category": "alignment",
+    "openness": "open-source",
+    "version": "v3.x (main branch, 2026)",
+    "release_date": null,
+    "architecture": "faster-whisper batched ASR + VAD + wav2vec2 phoneme forced alignment + pyannote community-1 diarization + word-to-speaker assignment",
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": "Mixed (Whisper MIT; wav2vec2 aligners various; pyannote community-1 CC-BY-4.0)",
+    "license_code": "BSD-2-Clause",
+    "commercial_use": "restricted",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": "Whisper languages; default aligners en/fr/de/es/it, others via HF",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "word",
+    "streaming": "none",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "no",
+    "diarization_notes": "External diarization (pyannote) assigned to aligned words; overlap poorly handled; numerals/symbols outside aligner vocab get no timestamps.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "faster-whisper/CTranslate2",
+        "PyTorch"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": 8,
+      "quantizations": null,
+      "devices": "gpu-workstation | laptop-cpu (slow)",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": "HF token for pyannote gated model"
+    },
+    "strengths": [
+      "De-facto reference cascade for word-level speaker-attributed transcripts"
+    ],
+    "weaknesses": [
+      "Overlap; Chinese AliMeeting DER 35.5 in VibeVoice report",
+      "Alignment gaps on numbers/symbols"
+    ],
+    "source_ids": [
+      "S-WS05-033",
+      "S-WS05-014"
+    ],
+    "confidence": "medium",
+    "notes": "Pipeline/toolkit, not a model: faster-whisper ASR + wav2vec2 forced alignment + external pyannote community-1 diarization (whisperx/diarize.py default). Code: https://github.com/m-bain/whisperX. WS10 (WS05-ID-012): category asr+diarization-service -> 'alignment' (the brief has no pipeline category; WS06 uses 'alignment'); weights_available false (no weights of its own - downloads third-party weights; WS06 has true - coordinator to reconcile)."
+  },
+  {
+    "model_id": "google/diarizationlm-8b-fisher-v2",
+    "name": "DiarizationLM 8B Fisher v2",
+    "developer": "Google (not an official product)",
+    "category": "diarization",
+    "openness": "open-weight",
+    "version": "v2",
+    "release_date": "2024-08-02",
+    "architecture": "Llama-3-8B LoRA (rank 256) text post-corrector of speaker-tagged ASR",
+    "parameters": "8B",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/google/DiarizationLM-8b-Fisher-v2",
+    "license_weights": "Llama 3 Community License",
+    "license_code": null,
+    "commercial_use": "restricted",
+    "lifecycle": "research",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-server"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "none",
+    "streaming": "none",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "no",
+    "diarization_notes": "Post-processing only: corrects word-speaker labels of ASR+diarizer output; prompt <=6,000 chars so long meetings need segmentation.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "Transformers",
+        "GGUF"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "gpu-workstation",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": null
+    },
+    "strengths": [],
+    "weaknesses": [],
+    "source_ids": [
+      "S-WS05-036",
+      "S-WS05-037"
+    ],
+    "confidence": "medium",
+    "notes": "TEXT-ONLY LLM post-corrector: needs ASR + diarizer output; not an acoustic diarizer (WS05-ID-013; category 'diarization' kept). Llama 3 Community License confirmed by the WS10 verifier (COM-07); terms not read in full - WS09."
+  },
+  {
+    "model_id": "diarizers-community/diarizationlm-gemma-4-e4b-v2",
+    "name": "DiarizationLM Gemma 4 E4B v2",
+    "developer": "diarizers-community",
+    "category": "diarization",
+    "openness": "open-weight",
+    "version": "v2",
+    "release_date": "2026-11-22",
+    "architecture": "Gemma 4 E4B fine-tune; TEXT-ONLY post-corrector of speaker tags in ASR + diarizer output (not an acoustic diarizer)",
+    "parameters": "E4B: ~4B effective; 8.0B stored (7,996,156,490 BF16, ~16 GB)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/diarizers-community/DiarizationLM-Gemma-4-E4B-v2",
+    "license_weights": "Apache-2.0 (base google/gemma-4-E4B also Apache-2.0)",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "research",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-server",
+      "local-desktop"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "none",
+    "streaming": "none",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "no",
+    "diarization_notes": "Multilingual (synthetic non-English data); multi-domain (Fisher, CALLHOME, ICSI, AMI).",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "Transformers",
+        "GGUF (mradermacher)"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": null,
+      "offline_inference_verified": "documented",
+      "internet_dependencies": null
+    },
+    "strengths": [],
+    "weaknesses": [
+      "Training data include Fisher/CALLHOME (LDC), ICSI and AMI - dataset-terms review needed before commercial use (WS09)",
+      "Requires an upstream ASR + diarizer"
+    ],
+    "source_ids": [
+      "S-WS05-035",
+      "S-WS05-037",
+      "S-WS05-089",
+      "S-WS05-093",
+      "S-WS05-096"
+    ],
+    "confidence": "low",
+    "notes": "WS10 (WS05-ID-003, COM-07): licence chain verified (fine-tune apache-2.0 on an apache-2.0 base; Gemma 4 licence page is the Apache-2.0 text). WS05-ID-013: text post-corrector, category 'diarization' kept for merge. WS05-ID-027: a 12B sibling (diarizers-community/DiarizationLM-Gemma-4-12B-v1, Apache-2.0, base gemma-4-12B) and the 'diarizers' PyPI pipeline (1.3.0, Apache-2.0, 2026-12-01) exist - not evaluated."
+  },
+  {
+    "model_id": "modelscope/3d-speaker-diarization",
+    "name": "3D-Speaker diarization recipe",
+    "developer": "Alibaba Tongyi Lab (ModelScope)",
+    "category": "diarization",
+    "openness": "open-source",
+    "version": "2024-12 recipes",
+    "release_date": null,
+    "architecture": "VAD + segmentation + CAM++/ERes2Net embeddings + clustering; optional pyannote overlap detection; audio-visual variant",
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://github.com/modelscope/3D-Speaker",
+    "license_weights": "Apache-2.0 (ModelScope models; not re-verified per checkpoint)",
+    "license_code": "Apache-2.0",
+    "commercial_use": "unknown",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-server",
+      "local-desktop"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "segment",
+    "streaming": "none",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "PyTorch",
+        "ONNX Runtime"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": null,
+      "offline_inference_verified": "documented",
+      "internet_dependencies": null
+    },
+    "strengths": [
+      "Strong on Mandarin meetings (AISHELL-4 10.3)"
+    ],
+    "weaknesses": [
+      "Collar not stated",
+      "Overlap detection depends on gated pyannote model"
+    ],
+    "source_ids": [
+      "S-WS05-034"
+    ],
+    "confidence": "low",
+    "notes": null
+  },
+  {
+    "model_id": "fluidinference/ls-eend-coreml",
+    "name": "LS-EEND (Long-form Streaming EEND)",
+    "developer": "Westlake University (Di Liang, Xiaofei Li)",
+    "category": "diarization",
+    "openness": "open-weight",
+    "version": "paper v2 (2025-09); FluidAudio CoreML conversion",
+    "release_date": null,
+    "architecture": "Streaming EEND with online attractor extraction",
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/FluidInference/ls-eend-coreml",
+    "license_weights": "MIT (upstream Audio-WestlakeU/FS-EEND LS-EEND/LICENSE, Copyright (c) 2023 Audio-WestlakeU; CoreML conversion also MIT)",
+    "license_code": "MIT (upstream LS-EEND/LICENSE)",
+    "commercial_use": "yes",
+    "lifecycle": "research",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-mobile"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "segment",
+    "streaming": "native",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": "Paper: up to 8 speakers, ~1 h recordings. FluidAudio documents up to 10 speakers, 100 ms updates, 900 ms tentative preview; default FluidAudio streaming diarizer. WS10 verifier read the conversion card as configured max_speakers 10 with output capacity 12 (not re-checked).",
+    "max_speakers": 8,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "FluidAudio CoreML (CPU/ANE)",
+        "ONNX community"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "apple-silicon | phone (CoreML)",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": null
+    },
+    "strengths": [
+      "FluidAudio harness AMI 20.7 % (labelled SDM; channel and collar not documented for this run); paper online AMI headset mix 20.76 % at collar 0, CALLHOME 12.11 % at 0.25 s",
+      "More speakers than Sortformer"
+    ],
+    "weaknesses": [
+      "Research prototype (FluidAudio: 'a research prototype from Westlake University')",
+      "Real-data checkpoints adapted on CALLHOME/DIHARD (LDC) and AMI - dataset-terms review needed for commercial use (WS09)",
+      "Only developer + FluidAudio evidence"
+    ],
+    "source_ids": [
+      "S-WS05-056",
+      "S-WS05-031",
+      "S-WS05-032",
+      "S-WS05-055",
+      "S-WS05-088"
+    ],
+    "confidence": "low",
+    "notes": "WS10 (2026-12-13; WS05-ID-010, COM-08): upstream licence verified MIT (subfolder LICENSE; no top-level LICENSE). model_id changed from westlake/ls-eend (no such HF repo) to the HF repo hosting downloadable weights; upstream code and checkpoints: https://github.com/Audio-WestlakeU/FS-EEND (checkpoints linked on Google Drive per verifier)."
+  },
+  {
+    "model_id": "fano/eend-ta",
+    "name": "EEND-TA (Fano Labs)",
+    "developer": "Fano Labs",
+    "category": "diarization",
+    "openness": "proprietary",
+    "version": "Interspeech 2025 paper",
+    "release_date": null,
+    "architecture": null,
+    "parameters": null,
+    "weights_available": false,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "unknown",
+    "lifecycle": "research",
+    "deprecation_notes": null,
+    "deployment": [],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "segment",
+    "streaming": "none",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": "Non-autoregressive EEND with transformer attractors, 8-speaker simulated pretraining. No public weights found.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "strengths": [],
+    "weaknesses": [],
+    "source_ids": [
+      "S-WS05-026"
+    ],
+    "confidence": "low",
+    "notes": "Included as SOTA reference point only; not deployable."
+  },
+  {
+    "model_id": "revai/reverb-diarization-v2",
+    "name": "Rev Reverb diarization v2",
+    "developer": "Rev",
+    "category": "diarization",
+    "openness": "open-weight",
+    "version": "v2",
+    "release_date": "2024-10",
+    "architecture": "pyannote.audio pipeline-compatible (loaded via pyannote Pipeline); fine-tuning base not stated",
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/Revai/reverb-diarization-v2",
+    "license_weights": "Rev Model Non-Production License (gated; testing/research/personal/evaluation use in non-production environments only; outputs restricted; commercial licence via licensing@rev.com)",
+    "license_code": null,
+    "commercial_use": "no",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-server",
+      "local-desktop"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "segment",
+    "streaming": "none",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "pyannote.audio",
+        "sherpa-onnx (reverb diarization v1 segmentation, same Non-Production License)"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": null,
+      "offline_inference_verified": "documented",
+      "internet_dependencies": null
+    },
+    "strengths": [
+      "Word-level diarization tuned on 26k h of Rev-annotated data (per paper title claims, not re-verified)"
+    ],
+    "weaknesses": [
+      "Non-production licence: no commercial/SaaS use of the model or its outputs without a separate Rev licence",
+      "Only WDER reported (no DER)"
+    ],
+    "source_ids": [
+      "S-WS05-050",
+      "S-WS05-064",
+      "S-WS05-086"
+    ],
+    "confidence": "low",
+    "notes": "WS10 (WS05-COM-01): licence text read (v1 and v2 LICENSE files identical)."
+  },
+  {
+    "model_id": "aws/transcribe",
+    "name": "Amazon Transcribe (speaker partitioning)",
+    "developer": "Amazon Web Services",
+    "category": "asr+diarization-service",
+    "openness": "proprietary",
+    "version": null,
+    "release_date": null,
+    "architecture": null,
+    "parameters": null,
+    "weights_available": null,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "unknown",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": "Batch (ShowSpeakerLabels + MaxSpeakerLabels) and streaming (show-speaker-label) speaker partitioning; labels spk_0..spk_29; max 30 speakers.",
+    "max_speakers": 30,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "AWS",
+        "model_identifier": "Amazon Transcribe (StartTranscriptionJob / StartStreamTranscription)",
+        "endpoint": "https://transcribe.<region>.amazonaws.com",
+        "api_types": [
+          "REST",
+          "HTTP/2",
+          "WebSocket",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Pricing: see WS01A",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "IAM (SigV4)",
+        "sdks": null,
+        "source_ids": [
+          "S-WS05-039"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "30-speaker cap highest among verified APIs",
+      "Streaming diarization available"
+    ],
+    "weaknesses": [
+      "OpenBench macro DER 37% over 9 datasets (no AMI; latest AWS run 2025-02-17) and lowest speed factor (6x real time incl. API round-trip)",
+      "Realtime DER 27.5% / cpWER 46% (AssemblyAI vendor benchmark)"
+    ],
+    "source_ids": [
+      "S-WS05-039",
+      "S-WS05-018",
+      "S-WS05-028",
+      "S-WS05-030",
+      "S-WS05-061"
+    ],
+    "confidence": "medium",
+    "notes": "WS10 (WS05-ID-011, NUM-06): 'AWS Transcribe Streaming' RT rows re-keyed here from aws/transcribe-streaming."
+  },
+  {
+    "model_id": "deepgram/nova-3",
+    "name": "Deepgram Nova-3 with diarization",
+    "developer": "Deepgram",
+    "category": "asr+diarization-service",
+    "openness": "proprietary",
+    "version": null,
+    "release_date": null,
+    "architecture": null,
+    "parameters": null,
+    "weights_available": null,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "unknown",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-api",
+      "local-server"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": "diarize_model=latest|v2|v1. Batch latest = v2; streaming only v1 (v2 returns validation error). diarize=true deprecated -> v1. Word-level speaker + speaker_confidence (batch). Compatible with Nova-1/2/3; not Whisper. Flux has no diarization (Deepgram's diarization page shows the 'Streaming: Flux STT' badge as unavailable, S-WS05-040). Max speakers not documented.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Deepgram",
+        "model_identifier": "nova-3 + diarize_model",
+        "endpoint": "https://api.deepgram.com/v1/listen",
+        "api_types": [
+          "REST",
+          "WebSocket",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Pricing: see WS01A",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "API key",
+        "sdks": null,
+        "source_ids": [
+          "S-WS05-040"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [
+      "Fast (OpenBench speed factor 322x)",
+      "Versioned diarizer with response metadata (diarize_info)"
+    ],
+    "weaknesses": [
+      "OpenBench (2026-09) used deprecated diarize=true -> v1 diarizer; AssemblyAI config undisclosed; v2 batch diarizer has no third-party benchmark found",
+      "Language autodetect failure on Chinese inflates DER (OpenBench)",
+      "Streaming DER 32-34% (AssemblyAI vendor benchmark)"
+    ],
+    "source_ids": [
+      "S-WS05-040",
+      "S-WS05-018",
+      "S-WS05-028",
+      "S-WS05-061"
+    ],
+    "confidence": "medium",
+    "notes": "WS10 (WS05-ID-011, ID-026): 'Nova-3 Multi' RT rows (multilingual mode as labelled by AssemblyAI) re-keyed here from deepgram/nova-3-multi; Flux limitation now cited to Deepgram's own page."
+  },
+  {
+    "model_id": "speechmatics/enhanced",
+    "name": "Speechmatics Enhanced (model 'enhanced') speaker diarization",
+    "developer": "Speechmatics",
+    "category": "asr+diarization-service",
+    "openness": "proprietary",
+    "version": null,
+    "release_date": null,
+    "architecture": null,
+    "parameters": null,
+    "weights_available": null,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "unknown",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-api",
+      "local-server"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": "Speaker, channel, and channel+speaker (realtime only) diarization; max_speakers >= 2, no limit by default (S-WS05-082); speaker_sensitivity 0-1 (default 0.5); prefer_current_speaker (default false); speaker identification via enrolled identifiers (<=50 per session, enrolment from 5-30 s clips; S-WS05-081). Diarization is also supported on Melia 1 / Oak 1, speaker identification is not.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Speechmatics",
+        "model_identifier": "model: 'enhanced' (other models 'standard', 'melia-1', 'oak-1' have own ids; operating_point is a deprecated alias in SaaS)",
+        "endpoint": "https://asr.api.speechmatics.com / wss realtime",
+        "api_types": [
+          "REST",
+          "WebSocket",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Pricing: see WS01x",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "API key",
+        "sdks": null,
+        "source_ids": [
+          "S-WS05-041",
+          "S-WS05-081",
+          "S-WS05-082",
+          "S-WS05-083"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [
+      "Realtime per-word speaker labels",
+      "Built-in speaker enrolment/identification"
+    ],
+    "weaknesses": [
+      "Enrolment = biometric processing",
+      "Realtime mean DER 22.16 (Enhanced RT) in a vendor-run competitor benchmark"
+    ],
+    "source_ids": [
+      "S-WS05-041",
+      "S-WS05-028",
+      "S-WS05-081",
+      "S-WS05-082",
+      "S-WS05-083"
+    ],
+    "confidence": "medium",
+    "notes": "WS10 (WS05-ID-017, NUM-18, ID-011): 'Enhanced Realtime' RT rows re-keyed here from speechmatics/enhanced-realtime; 'Standard Realtime' rows keyed to the new speechmatics/standard record (matches WS01B)."
+  },
+  {
+    "model_id": "speechmatics/standard",
+    "name": "Speechmatics Standard (model 'standard') speaker diarization",
+    "developer": "Speechmatics",
+    "category": "asr+diarization-service",
+    "openness": "proprietary",
+    "version": null,
+    "release_date": null,
+    "architecture": null,
+    "parameters": null,
+    "weights_available": null,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "unknown",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "unknown",
+    "streaming": "native",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": "Speaker diarization and speaker identification supported (models page); max_speakers >= 2, no limit by default (realtime diarization page); default model when 'model' is not set; prioritises throughput over accuracy.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Speechmatics",
+        "model_identifier": "model: 'standard' (default when model is not set; operating_point deprecated alias in SaaS)",
+        "endpoint": "https://asr.api.speechmatics.com / wss realtime",
+        "api_types": [
+          "REST",
+          "WebSocket",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Pricing: see WS01B",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "API key",
+        "sdks": null,
+        "source_ids": [
+          "S-WS05-083",
+          "S-WS05-082"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [],
+    "weaknesses": [
+      "RT mean DER 25.71 / cpWER 48.85 in AssemblyAI's vendor-run RT table (competitor-run, Tier C)"
+    ],
+    "source_ids": [
+      "S-WS05-083",
+      "S-WS05-082",
+      "S-WS05-028"
+    ],
+    "confidence": "low",
+    "notes": "Added by WS10 (WS05-ID-011) so 'Speechmatics Standard Realtime' rows join a record (matches WS01B id speechmatics/standard)."
+  },
+  {
+    "model_id": "openai/gpt-4o-transcribe-diarize",
+    "name": "OpenAI gpt-4o-transcribe-diarize",
+    "developer": "OpenAI",
+    "category": "asr+diarization-service",
+    "openness": "proprietary",
+    "version": null,
+    "release_date": null,
+    "architecture": null,
+    "parameters": null,
+    "weights_available": null,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "unknown",
+    "lifecycle": "deprecated",
+    "deprecation_notes": "Docs (accessed 2026-12-12): listed models deprecated, shut down 2027-02-26; no non-deprecated OpenAI model documented with diarization.",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "segment",
+    "streaming": "simulated",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": "response_format=diarized_json; up to 4 known-speaker reference clips (2-10 s); chunking_strategy required >30 s; stream=true emits per-segment speaker events; not available in Realtime API; 25 MB upload limit.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "OpenAI",
+        "model_identifier": "gpt-4o-transcribe-diarize",
+        "endpoint": "https://api.openai.com/v1/audio/transcriptions",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Pricing: see WS01A",
+        "free_tier": null,
+        "max_file_size": "25 MB",
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "API key",
+        "sdks": null,
+        "source_ids": [
+          "S-WS05-042"
+        ],
+        "verified_on": "2026-12-12"
+      }
+    ],
+    "strengths": [],
+    "weaknesses": [
+      "Deprecated - do not build on it",
+      "Known-speaker clips = biometric matching",
+      "No independent DER found"
+    ],
+    "source_ids": [
+      "S-WS05-042"
+    ],
+    "confidence": "high",
+    "notes": null
+  },
+  {
+    "model_id": "elevenlabs/scribe_v3",
+    "name": "ElevenLabs Scribe v3 (scribe_v3) / Scribe v3 Live diarization",
+    "developer": "ElevenLabs",
+    "category": "asr+diarization-service",
+    "openness": "proprietary",
+    "version": null,
+    "release_date": null,
+    "architecture": null,
+    "parameters": null,
+    "weights_available": null,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "unknown",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "90+",
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": "Batch diarization up to 32 speakers; multichannel (<=5 ch) speaker by channel; Scribe v3 Live realtime diarize=true with draft labels in partials; infer_speaker_names maps labels to names from transcript content ('free for now on all plans' - vendor wording, may change; batch + v3 Live); use_speaker_library identifies known speakers by matching registered speakers in the workspace speaker library (known-speaker identification; registration mechanism not documented - WS09 to confirm whether it is voiceprint-based); infer_speaker_names cannot be combined with use_speaker_library. Silence counts toward billed duration.",
+    "max_speakers": 32,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "ElevenLabs",
+        "model_identifier": "scribe_v3 (string referenced in the API reference; Scribe v3 Live realtime model string not re-verified)",
+        "endpoint": "https://api.elevenlabs.io/v1/speech-to-text",
+        "api_types": [
+          "REST",
+          "WebSocket",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Pricing: see WS01A",
+        "free_tier": null,
+        "max_file_size": "5 GB",
+        "max_duration": "15 h",
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "API key",
+        "sdks": null,
+        "source_ids": [
+          "S-WS05-043",
+          "S-WS05-080"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [
+      "32-speaker batch cap (above AWS 30; below Azure fast transcription 35 and Speechmatics, which has no default limit)",
+      "Realtime diarization on Scribe v3 Live"
+    ],
+    "weaknesses": [
+      "Scribe v3 diarization unbenchmarked - all WS05 ElevenLabs rows are Scribe v2 or version-unstated",
+      "Scribe v2 Realtime had no diarization (AssemblyAI page); v3 Live diarization unbenchmarked",
+      "Indic DiarBench DER 35.0 (Scribe version not stated)",
+      "use_speaker_library = known-speaker identification (consent/retention obligations)"
+    ],
+    "source_ids": [
+      "S-WS05-043",
+      "S-WS05-028",
+      "S-WS05-061",
+      "S-WS05-011",
+      "S-WS05-080"
+    ],
+    "confidence": "medium",
+    "notes": "WS10 (2026-12-13; WS05-ID-007, ID-019, COM-11): model_id corrected from elevenlabs/scribe-v3 to the API string scribe_v3 (matches WS01A). Scribe v2 benchmark rows are keyed to elevenlabs/scribe_v2 (separate record); version-unstated rows stay on evidence-only id elevenlabs/scribe."
+  },
+  {
+    "model_id": "elevenlabs/scribe_v2",
+    "name": "ElevenLabs Scribe v2 (scribe_v2) diarization",
+    "developer": "ElevenLabs",
+    "category": "asr+diarization-service",
+    "openness": "proprietary",
+    "version": "scribe_v2",
+    "release_date": null,
+    "architecture": null,
+    "parameters": null,
+    "weights_available": null,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "unknown",
+    "lifecycle": "unknown",
+    "deprecation_notes": "Superseded by scribe_v3; still accepted by the API (used in API reference examples, 2026-12-13); no deprecation notice found",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "unknown",
+    "streaming": "none",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": "Batch diarization via the speech-to-text convert endpoint (diarize; num_speakers max 32 - stated for the endpoint, not per model). The separate Scribe v2 Realtime model had no diarization per the AssemblyAI page.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "ElevenLabs",
+        "model_identifier": "scribe_v2",
+        "endpoint": "https://api.elevenlabs.io/v1/speech-to-text",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Pricing: see WS01A",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "API key",
+        "sdks": null,
+        "source_ids": [
+          "S-WS05-080"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [
+      "Batch DER 14.58 / cpWER 26.41 in AssemblyAI's vendor-run benchmark (3rd DER / 2nd cpWER of 10; competitor-run, Tier C)"
+    ],
+    "weaknesses": [
+      "Superseded by scribe_v3",
+      "Only competitor-run evidence"
+    ],
+    "source_ids": [
+      "S-WS05-080",
+      "S-WS05-028",
+      "S-WS05-043"
+    ],
+    "confidence": "low",
+    "notes": "Added by WS10 (WS05-ID-011, ID-019) so Scribe v2 benchmark rows join a record (matches WS01A id elevenlabs/scribe_v2)."
+  },
+  {
+    "model_id": "azure/speech-to-text",
+    "name": "Azure AI Speech diarization (real-time ConversationTranscriber, fast + batch transcription)",
+    "developer": "Microsoft",
+    "category": "asr+diarization-service",
+    "openness": "proprietary",
+    "version": null,
+    "release_date": null,
+    "architecture": null,
+    "parameters": null,
+    "weights_available": null,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "unknown",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": "Real-time diarization via Speech SDK ConversationTranscriber (Guest-1.. labels; intermediate results need DiarizeIntermediateResults). Fast transcription maxSpeakers 2-35, mono only, <5 h/<500 MB; diarization on Azure Transcribe, Azure LLM Speech and MAI-Transcribe-2.",
+    "max_speakers": 35,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Microsoft Azure",
+        "model_identifier": "Fast transcription (models: Azure Transcribe (default), Azure LLM Speech, MAI-Transcribe-2)",
+        "endpoint": "https://<region>.api.cognitive.microsoft.com/speechtotext/transcriptions:transcribe",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Pricing: see WS01A",
+        "free_tier": null,
+        "max_file_size": "500 MB (fast)",
+        "max_duration": "5 h (fast)",
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "API key or Entra ID",
+        "sdks": null,
+        "source_ids": [
+          "S-WS05-045"
+        ],
+        "verified_on": "2026-12-13"
+      },
+      {
+        "provider": "Microsoft Azure",
+        "model_identifier": "Real-time: Speech SDK ConversationTranscriber",
+        "endpoint": "Azure Speech SDK real-time endpoint (<region>; URL not re-verified by WS05)",
+        "api_types": [
+          "SDK",
+          "WebSocket"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Pricing: see WS01A",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "API key or Entra ID",
+        "sdks": null,
+        "source_ids": [
+          "S-WS05-044"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [
+      "Realtime mean DER 20.43 (4th of 11) in AssemblyAI's vendor-run RT table"
+    ],
+    "weaknesses": [
+      "Diarization mono only",
+      "Picovoice VoxConverse DER 15.7 (older run)"
+    ],
+    "source_ids": [
+      "S-WS05-044",
+      "S-WS05-045",
+      "S-WS05-028",
+      "S-WS05-030",
+      "S-WS05-061"
+    ],
+    "confidence": "medium",
+    "notes": "WS10 (WS05-ID-011, ID-023, NUM-22): 'Azure Realtime STT' rows re-keyed here from azure/realtime-stt; routes split by mode. One record spans several Azure API models (WS01A keys microsoft/azure-transcribe and microsoft/azure-llm-speech separately; slug azure/ vs microsoft/) - coordinator to reconcile."
+  },
+  {
+    "model_id": "google/chirp_3",
+    "name": "Google Cloud Speech-to-Text Chirp 3 diarization",
+    "developer": "Google Cloud",
+    "category": "asr+diarization-service",
+    "openness": "proprietary",
+    "version": null,
+    "release_date": null,
+    "architecture": null,
+    "parameters": null,
+    "weights_available": null,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "unknown",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": "No streaming diarization: diarization in Recognize and BatchRecognize only, NOT in StreamingRecognize (chirp_3 itself supports StreamingRecognize transcription); mono only; min/maxSpeakerCount hints; BatchRecognize 1 min-1 h (20 min with word timestamps).",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Google Cloud",
+        "model_identifier": "chirp_3",
+        "endpoint": "https://<region>-speech.googleapis.com (v2)",
+        "api_types": [
+          "REST",
+          "gRPC"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Pricing: see WS01A",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "IAM / API key",
+        "sdks": null,
+        "source_ids": [
+          "S-WS05-046",
+          "S-WS05-047"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [],
+    "weaknesses": [
+      "No streaming diarization on Chirp 3",
+      "Older Google STT DER 24-50% on VoxConverse (Picovoice, model unknown)"
+    ],
+    "source_ids": [
+      "S-WS05-046",
+      "S-WS05-047",
+      "S-WS05-030"
+    ],
+    "confidence": "medium",
+    "notes": "WS10 (WS05-ID-025): record-level streaming now describes transcription; diarization is not available in StreamingRecognize."
+  },
+  {
+    "model_id": "gladia/solaria-1",
+    "name": "Gladia Solaria-1 diarization",
+    "developer": "Gladia",
+    "category": "asr+diarization-service",
+    "openness": "proprietary",
+    "version": null,
+    "release_date": null,
+    "architecture": null,
+    "parameters": null,
+    "weights_available": null,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "unknown",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "segment",
+    "streaming": "native",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": "Pre-recorded diarization documented (number_of_speakers/min/max are hints); no streaming diarization documented - Solaria-1 streams transcription (pre-recorded + live) but diarization is documented for pre-recorded only (AssemblyAI page: no RT diarization). Gladia also offers solaria-3 (pre-recorded only, EN/FR/DE/ES/IT; WS01B record gladia/solaria-3) - its diarization is unbenchmarked.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Gladia",
+        "model_identifier": "solaria-1 (default when the model parameter is omitted; verified on Gladia Models page)",
+        "endpoint": "https://api.gladia.io",
+        "api_types": [
+          "REST",
+          "WebSocket"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Pricing: see WS01B",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "API key",
+        "sdks": null,
+        "source_ids": [
+          "S-WS05-048",
+          "S-WS05-084"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [],
+    "weaknesses": [],
+    "source_ids": [
+      "S-WS05-048",
+      "S-WS05-028",
+      "S-WS05-084"
+    ],
+    "confidence": "low",
+    "notes": "WS10 (WS05-ID-018, ID-025): identifier verified; record-level streaming describes transcription. solaria-3 is left to its WS01B record rather than added as a route here (one model = one record)."
+  },
+  {
+    "model_id": "soniox/stt-async-v5",
+    "name": "Soniox stt-async-v5 / stt-rt-v5 speaker diarization (v5 generation; deprecated)",
+    "developer": "Soniox",
+    "category": "asr+diarization-service",
+    "openness": "proprietary",
+    "version": "v5 (stt-async-v5 released 2026-06-11; stt-rt-v5 released 2026-06-16)",
+    "release_date": "2026-06-11",
+    "architecture": null,
+    "parameters": null,
+    "weights_available": null,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "unknown",
+    "lifecycle": "deprecated",
+    "deprecation_notes": "Soniox models page (2026-12-13): stt-async-v5 and stt-rt-v5 'Deprecated - Will be removed Dec 15, 2026'; after 2026-12-15 requests auto-route to stt-async-v6 / stt-rt-v6 (released 2026-11-03; 'Replaces: stt-rt-v5, stt-async-v5'). Current model: soniox/stt-async-v6 record.",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": "enable_speaker_diarization; up to 15 speakers; RT labels may switch before stabilising and endpoint detection reduces accuracy; async significantly more accurate.",
+    "max_speakers": 15,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Soniox",
+        "model_identifier": "stt-async-v5 (deprecated; removed 2026-12-15, then auto-routed to stt-async-v6)",
+        "endpoint": "https://api.soniox.com",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Pricing: see WS01x",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "API key",
+        "sdks": null,
+        "source_ids": [
+          "S-WS05-049",
+          "S-WS05-078"
+        ],
+        "verified_on": "2026-12-13"
+      },
+      {
+        "provider": "Soniox",
+        "model_identifier": "stt-rt-v5 (deprecated; removed 2026-12-15, then auto-routed to stt-rt-v6)",
+        "endpoint": "Soniox real-time WebSocket API (URL not re-verified by WS05; see WS01A soniox/stt-rt-v6)",
+        "api_types": [
+          "WebSocket"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Pricing: see WS01x",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "API key",
+        "sdks": null,
+        "source_ids": [
+          "S-WS05-049",
+          "S-WS05-078"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [],
+    "weaknesses": [
+      "Deprecated: removed 2026-12-15 (requests auto-route to v6); all WS05 Soniox evidence is for v5",
+      "Lowest batch DER rank (24.19) in AssemblyAI vendor benchmark",
+      "RT mean DER 31.77 in AssemblyAI vendor benchmark (presumably stt-rt-v5); RT AMI DER 46%"
+    ],
+    "source_ids": [
+      "S-WS05-049",
+      "S-WS05-028",
+      "S-WS05-020",
+      "S-WS05-078"
+    ],
+    "confidence": "low",
+    "notes": "WS10 (2026-12-13; WS05-ID-001, critical): re-labelled deprecated; record id kept stable as the anchor for v5 benchmark rows - the current Soniox model is the soniox/stt-async-v6 record. AssemblyAI 'Soniox Realtime' rows (run 2026-09-21..09-23) re-keyed here from soniox/realtime as presumably stt-rt-v5 (inferred from run dates)."
+  },
+  {
+    "model_id": "soniox/stt-async-v6",
+    "name": "Soniox stt-async-v6 / stt-rt-v6 speaker diarization (v6 generation)",
+    "developer": "Soniox",
+    "category": "asr+diarization-service",
+    "openness": "proprietary",
+    "version": "v6 (stt-async-v6, stt-rt-v6)",
+    "release_date": "2026-11-03",
+    "architecture": null,
+    "parameters": null,
+    "weights_available": null,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "unknown",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "unknown",
+    "streaming": "native",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": "Soniox documents speaker diarization for async and real-time (enable_speaker_diarization; up to 15 speakers; RT labels may switch before stabilising) on a model-agnostic concept page (S-WS05-049) - not re-checked specifically for v6. No diarization benchmark found for v6.",
+    "max_speakers": 15,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Soniox",
+        "model_identifier": "stt-async-v6",
+        "endpoint": "https://api.soniox.com",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Pricing: see WS01A",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "API key",
+        "sdks": null,
+        "source_ids": [
+          "S-WS05-078",
+          "S-WS05-049"
+        ],
+        "verified_on": "2026-12-13"
+      },
+      {
+        "provider": "Soniox",
+        "model_identifier": "stt-rt-v6",
+        "endpoint": "Soniox real-time WebSocket API (URL not re-verified by WS05; see WS01A soniox/stt-rt-v6)",
+        "api_types": [
+          "WebSocket"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Pricing: see WS01A",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "API key",
+        "sdks": null,
+        "source_ids": [
+          "S-WS05-078",
+          "S-WS05-049"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [],
+    "weaknesses": [
+      "No published diarization benchmark for v6 (all WS05 Soniox rows are v5)"
+    ],
+    "source_ids": [
+      "S-WS05-078",
+      "S-WS05-049"
+    ],
+    "confidence": "low",
+    "notes": "Added by WS10 (WS05-ID-001). WS01A keys the two API ids as separate records (soniox/stt-async-v6, soniox/stt-rt-v6); WS05 keeps one record with two routes - coordinator to reconcile. Pricing/endpoints: see WS01A."
+  },
+  {
+    "model_id": "mistral/voxtral-mini-transcribe-3-0",
+    "name": "Mistral Voxtral Mini Transcribe 3 (+ Realtime 3) diarization",
+    "developer": "Mistral AI",
+    "category": "asr+diarization-service",
+    "openness": "proprietary",
+    "version": null,
+    "release_date": null,
+    "architecture": null,
+    "parameters": null,
+    "weights_available": null,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "unknown",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "segment",
+    "streaming": "native",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": "diarize=true requires segment timestamps (offline); realtime diarize in session.update (not compatible with turn_detection; RT segments have null start/end); speaker_references up to 8 reference clips, and with references the total speakers across references and prediction must not exceed 10 - no cap documented without references; overlapping speech not supported.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Mistral AI",
+        "model_identifier": "voxtral-mini-transcribe-3-0 (examples use alias voxtral-mini-transcribe-3)",
+        "endpoint": "https://api.mistral.ai/v1/audio/transcriptions",
+        "api_types": [
+          "REST"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Pricing: see WS01B",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "API key",
+        "sdks": null,
+        "source_ids": [
+          "S-WS05-051",
+          "S-WS05-052"
+        ],
+        "verified_on": "2026-12-13"
+      },
+      {
+        "provider": "Mistral AI",
+        "model_identifier": "voxtral-mini-transcribe-realtime-3-0 (examples use alias voxtral-mini-transcribe-realtime-3)",
+        "endpoint": "Mistral realtime transcription WebSocket (URL not re-verified by WS05)",
+        "api_types": [
+          "WebSocket"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Pricing: see WS01B",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "API key",
+        "sdks": null,
+        "source_ids": [
+          "S-WS05-051",
+          "S-WS05-052"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [],
+    "weaknesses": [
+      "No overlap support",
+      "Benchmarked only as older 'Voxtral Mini Transcribe 2' (DER 15.9, cpWER 38.1, AssemblyAI vendor run)",
+      "Reference clips = biometric"
+    ],
+    "source_ids": [
+      "S-WS05-051",
+      "S-WS05-052",
+      "S-WS05-028"
+    ],
+    "confidence": "medium",
+    "notes": "WS10 (WS05-ID-023, NUM-23): one route per API model; the 10-speaker limit applies only with speaker_references. WS01B keys these as two records under org slug 'mistralai' (WS05 uses 'mistral') - coordinator to reconcile."
+  },
+  {
+    "model_id": "assemblyai/assemblyai-stt-3-7",
+    "name": "AssemblyAI-STT-3.7 (pre-recorded) diarization",
+    "developer": "AssemblyAI",
+    "category": "asr+diarization-service",
+    "openness": "proprietary",
+    "version": null,
+    "release_date": null,
+    "architecture": null,
+    "parameters": null,
+    "weights_available": null,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "unknown",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "word",
+    "streaming": "none",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": "Batch: speaker_labels with speakers_expected / min/max_speakers_expected (hard bounds); speaker identification by name/role (content-based). Batch max speakers not documented. Streaming diarization is on the separate real-time models (records assemblyai/assemblyai-stt-3-7-realtime and assemblyai/universal-3-6-pro).",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "AssemblyAI",
+        "model_identifier": "assemblyai-stt-3-7 (pre-recorded; docs speech_models example)",
+        "endpoint": "https://api.assemblyai.com/v2/transcript",
+        "api_types": [
+          "REST",
+          "SDK"
+        ],
+        "streaming": "none",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Pricing: see WS01A",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "API key",
+        "sdks": null,
+        "source_ids": [
+          "S-WS05-027",
+          "S-WS05-054"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [
+      "Best batch DER/cpWER in its own multi-vendor benchmark (12.05 / 24.22; vendor-run)"
+    ],
+    "weaknesses": [
+      "All accuracy evidence vendor-run (Tier C); collar/overlap undisclosed",
+      "Indic DiarBench: Universal-2 DER 40.5 / cpWER 88.6 (older model)"
+    ],
+    "source_ids": [
+      "S-WS05-027",
+      "S-WS05-028",
+      "S-WS05-053",
+      "S-WS05-054",
+      "S-WS05-061"
+    ],
+    "confidence": "medium",
+    "notes": "WS10 (2026-12-13; WS05-ID-009, NUM-02, NUM-23): record narrowed to the pre-recorded model; real-time models split into assemblyai/assemblyai-stt-3-7-realtime (beta diarization, no published result) and assemblyai/universal-3-6-pro (the benchmarked RT row); max_speakers 10 removed (streaming-only cap). universal-3-5-pro (deprecated) and universal-2 rows stay evidence-only ids."
+  },
+  {
+    "model_id": "assemblyai/assemblyai-stt-3-7-realtime",
+    "name": "AssemblyAI-STT-3.7-Realtime (+ -Realtime-Agent) streaming diarization",
+    "developer": "AssemblyAI",
+    "category": "asr+diarization-service",
+    "openness": "proprietary",
+    "version": null,
+    "release_date": null,
+    "architecture": null,
+    "parameters": null,
+    "weights_available": null,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "unknown",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "word",
+    "streaming": "native",
+    "batch": false,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": "Streaming speaker diarization is beta: speaker_labels; optional max_speakers hard cap 1-10; overlapping speech assigned to one speaker; first 1-2 turns may be misassigned; turns of ~1 s or less labelled 'PENDING'. No published diarization result (AssemblyAI benchmarks page: 'no published result on this metric' for STT-3.7-Realtime and -Agent).",
+    "max_speakers": 10,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "AssemblyAI",
+        "model_identifier": "assemblyai-stt-3-7-realtime | assemblyai-stt-3-7-realtime-agent (ids as listed on the streaming diarization page)",
+        "endpoint": "wss://streaming.assemblyai.com/v3/ws (per WS01A; not re-verified by WS05)",
+        "api_types": [
+          "WebSocket",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Pricing: see WS01A",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "API key",
+        "sdks": null,
+        "source_ids": [
+          "S-WS05-053",
+          "S-WS05-054"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [],
+    "weaknesses": [
+      "Diarization is beta",
+      "No published diarization accuracy (absent from the vendor's own RT table)",
+      "10-speaker hard cap; overlap assigned to one speaker"
+    ],
+    "source_ids": [
+      "S-WS05-053",
+      "S-WS05-054",
+      "S-WS05-028"
+    ],
+    "confidence": "low",
+    "notes": "Added by WS10 (WS05-ID-009). lifecycle GA, timestamps and endpoint follow the WS01A record for the same id (WS01A: released 2026-11-17, supersedes Universal-3.6 Pro Realtime); diarization facts from S-WS05-053."
+  },
+  {
+    "model_id": "assemblyai/universal-3-6-pro",
+    "name": "AssemblyAI Universal-3.6 Pro (Realtime) streaming diarization",
+    "developer": "AssemblyAI",
+    "category": "asr+diarization-service",
+    "openness": "proprietary",
+    "version": null,
+    "release_date": null,
+    "architecture": null,
+    "parameters": null,
+    "weights_available": null,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "unknown",
+    "lifecycle": "GA",
+    "deprecation_notes": "Previous flagship streaming model that 'remains fully supported' (models page, 2026-12-13); superseded by AssemblyAI-STT-3.7-Realtime",
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "unknown",
+    "streaming": "native",
+    "batch": false,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": "Listed on the streaming diarization page as supported (beta; same limits as STT-3.7-Realtime: max_speakers hard cap 1-10, overlap to one speaker, PENDING short turns). This is the AssemblyAI row in the vendor's RT table: mean DER 16.68 / cpWER 30.92 (run 2026-09-15..10-24).",
+    "max_speakers": 10,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "AssemblyAI",
+        "model_identifier": "universal-3-6-pro",
+        "endpoint": "AssemblyAI streaming v3 WebSocket (URL not re-verified by WS05)",
+        "api_types": [
+          "WebSocket",
+          "SDK"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": null,
+        "price_stream_usd_per_hour": null,
+        "price_notes": "Pricing: see WS01A",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": "API key",
+        "sdks": null,
+        "source_ids": [
+          "S-WS05-053",
+          "S-WS05-054"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [
+      "2nd-best RT mean DER (16.68) and cpWER (30.92) of 11 systems in AssemblyAI's own RT table (vendor-run, Tier C)"
+    ],
+    "weaknesses": [
+      "Previous-generation model",
+      "Evidence is the vendor's own benchmark (Tier C)"
+    ],
+    "source_ids": [
+      "S-WS05-053",
+      "S-WS05-054",
+      "S-WS05-028"
+    ],
+    "confidence": "low",
+    "notes": "Added by WS10 (WS05-ID-009, ID-011); matches the WS01A id. WS01A records diarization 'unknown' for this model from the models page; WS05 relies on the streaming diarization page, which lists universal-3-6-pro as supported."
+  },
+  {
+    "model_id": "but-fit/dicow_v3_3_large",
+    "name": "DiCoW v3.3 large (Diarization-Conditioned Whisper)",
+    "developer": "Brno University of Technology",
+    "category": "dedicated-asr",
+    "openness": "open-weight",
+    "version": "v3.3 large",
+    "release_date": "2026-06-09",
+    "architecture": "Whisper large-v3 + FDDT frame-level diarization-dependent transformations; target-speaker ASR per diarized speaker",
+    "parameters": "~1.6B (1,626,606,080 F32; Whisper large-v3 + FDDT conditioning)",
+    "weights_available": true,
+    "weights_url": "https://huggingface.co/BUT-FIT/DiCoW_v3_3_large",
+    "license_weights": "CC-BY-4.0 (card; Whisper base MIT)",
+    "license_code": null,
+    "commercial_use": "yes",
+    "lifecycle": "research",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-server"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "segment",
+    "streaming": "none",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "no",
+    "diarization_notes": "Needs external diarization (STNO masks). Best published single-mic tcpWER on AMI/NOTSOFAR when fed Nemotron 3 soft diarization (NVIDIA paper).",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "PyTorch / Transformers (BUT inference pipeline)",
+        "ONNX community"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "gpu-workstation",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": null
+    },
+    "strengths": [
+      "Handles overlapped speech via per-speaker decoding",
+      "Near-oracle tcpWER with strong diarizer"
+    ],
+    "weaknesses": [
+      "Compute scales with number of speakers",
+      "Research code"
+    ],
+    "source_ids": [
+      "S-WS05-065",
+      "S-WS05-024",
+      "S-WS05-093"
+    ],
+    "confidence": "medium",
+    "notes": "Target-speaker ASR conditioned on external diarization (STNO masks). WS10 (WS05-ID-012, ID-021): category asr+diarization-service -> dedicated-asr; release_date = HF repo creation date (2026-06-09); parameters from HF safetensors."
+  },
+  {
+    "model_id": "narcotic-sh/senko",
+    "name": "Senko diarization pipeline",
+    "developer": "Senko maintainers (community)",
+    "category": "diarization",
+    "openness": "open-source",
+    "version": null,
+    "release_date": null,
+    "architecture": "pyannote segmentation-3.0 or Silero VAD + CAM++ embeddings + spectral / UMAP+HDBSCAN clustering",
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://github.com/narcotic-sh/senko",
+    "license_weights": "Mixed (pyannote segmentation-3.0 MIT, CAM++ 3D-Speaker Apache-2.0 - not re-verified)",
+    "license_code": "MIT",
+    "commercial_use": "unknown",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "segment",
+    "streaming": "none",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "PyTorch",
+        "CoreML (FluidAudio segmentation on Mac)",
+        "RAPIDS GPU clustering"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "laptop-cpu | apple-silicon | gpu-workstation",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": null
+    },
+    "strengths": [
+      "Very fast: ~5 s per audio hour on RTX 4090, 7.7 s on M3 (self-reported)"
+    ],
+    "weaknesses": [
+      "Clustering-only (no overlap assignment documented)",
+      "AMI-IHM DER 26.5 (scoring unstated)"
+    ],
+    "source_ids": [
+      "S-WS05-069"
+    ],
+    "confidence": "low",
+    "notes": null
+  },
+  {
+    "model_id": "nvidia/nemo-clustering-msdd",
+    "name": "NeMo cascaded diarizer (clustering + MSDD)",
+    "developer": "NVIDIA",
+    "category": "diarization",
+    "openness": "open-source",
+    "version": null,
+    "release_date": null,
+    "architecture": "VAD + TitaNet embeddings + multi-scale clustering + MSDD (TS-VAD-style) neural refinement",
+    "parameters": null,
+    "weights_available": null,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": "Apache-2.0 (NeMo; not re-verified)",
+    "commercial_use": "unknown",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-server"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "segment",
+    "streaming": "none",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": "Cascaded; fewer restrictions on speaker count/length than E2E Sortformer; CHiME-7/8 DASR NeMo baseline used modified MSDD + NME-SC.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "NeMo"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": "gpu-workstation | server",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": null
+    },
+    "strengths": [],
+    "weaknesses": [],
+    "source_ids": [
+      "S-WS05-070",
+      "S-WS05-058"
+    ],
+    "confidence": "low",
+    "notes": "No current DER evidence collected; superseded in NVIDIA's own reporting by Sortformer/Nemotron 3. | WS10 (WS05-ID-024): weights_url previously pointed at the NeMo docs page (documentation, not a checkpoint); checkpoint location not verified. Docs still describe MSDD with no deprecation notice."
+  },
+  {
+    "model_id": "juanmc2005/diart",
+    "name": "Diart (streaming diarization framework)",
+    "developer": "Universite Paris-Saclay / CNRS (Coria et al.)",
+    "category": "diarization",
+    "openness": "open-source",
+    "version": null,
+    "release_date": null,
+    "architecture": null,
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://github.com/juanmc2005/diart",
+    "license_weights": "Depends on chosen pyannote segmentation/embedding models (gated HF)",
+    "license_code": "MIT",
+    "commercial_use": "unknown",
+    "lifecycle": "unknown",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-desktop",
+      "local-server"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "segment",
+    "streaming": "native",
+    "batch": false,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": "Online incremental clustering over pyannote segmentation; latency 500 ms-5 s; tuned hyper-parameters per dataset.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "PyTorch",
+        "ONNX embeddings"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": null,
+      "devices": null,
+      "offline_inference_verified": "documented",
+      "internet_dependencies": null
+    },
+    "strengths": [],
+    "weaknesses": [
+      "Recommends pyannote.audio<3.1 to reproduce results - maintenance lag",
+      "Results only as image; no current numbers extracted"
+    ],
+    "source_ids": [
+      "S-WS05-063"
+    ],
+    "confidence": "low",
+    "notes": null
+  },
+  {
+    "model_id": "k2-fsa/sherpa-onnx-speaker-diarization",
+    "name": "sherpa-onnx speaker diarization",
+    "developer": "k2-fsa (Next-gen Kaldi)",
+    "category": "diarization",
+    "openness": "open-source",
+    "version": null,
+    "release_date": null,
+    "architecture": "Runtime + pipeline (not a model): ONNX pyannote segmentation-3.0 or reverb-diarization-v1 + 3D-Speaker/NeMo embeddings + clustering; the 'stream-based' API is an offline multi-recording API (OfflineStream objects, v2.0.4), not incremental real-time diarization",
+    "parameters": null,
+    "weights_available": true,
+    "weights_url": "https://k2-fsa.github.io/sherpa/onnx/speaker-diarization/index.html",
+    "license_weights": "Depends on chosen models: pyannote segmentation-3.0 (MIT; commercial-safe path) or Revai reverb-diarization-v1 (Rev Model Non-Production License - not for production/commercial use) + 3D-Speaker/NeMo embeddings (licences not re-verified)",
+    "license_code": "Apache-2.0 (sherpa-onnx LICENSE verified 2026-12-13)",
+    "commercial_use": "restricted",
+    "lifecycle": "GA",
+    "deprecation_notes": null,
+    "deployment": [
+      "local-mobile",
+      "local-desktop",
+      "browser",
+      "local-server"
+    ],
+    "languages": null,
+    "language_detection": "unknown",
+    "code_switching": "unknown",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "segment",
+    "streaming": "none",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": null,
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [],
+    "local": {
+      "runtimes": [
+        "sherpa-onnx (C/C++/Python/Kotlin/Swift/Dart/Go/Rust/C#/WASM)"
+      ],
+      "disk_size_mb": null,
+      "ram_gb": null,
+      "vram_gb": null,
+      "quantizations": "int8",
+      "devices": "phone-low | phone-mid | laptop-cpu | browser",
+      "offline_inference_verified": "documented",
+      "internet_dependencies": null
+    },
+    "strengths": [
+      "Broadest platform coverage incl. Android APKs and WASM",
+      "int8 models"
+    ],
+    "weaknesses": [
+      "No DER published on docs page"
+    ],
+    "source_ids": [
+      "S-WS05-064",
+      "S-WS05-085",
+      "S-WS05-086"
+    ],
+    "confidence": "low",
+    "notes": "WS10 (WS05-ID-006, COM-01): streaming native -> none (offline only); commercial use depends on the segmentation/embedding models chosen."
+  },
+  {
+    "model_id": "meta/muse-voice-transcribe-1.0",
+    "name": "Meta Muse Voice Transcribe (muse-voice-transcribe-1.0)",
+    "developer": "Meta",
+    "category": "asr+diarization-service",
+    "openness": "proprietary",
+    "version": "1.0",
+    "release_date": null,
+    "architecture": null,
+    "parameters": null,
+    "weights_available": null,
+    "weights_url": null,
+    "license_weights": null,
+    "license_code": null,
+    "commercial_use": "unknown",
+    "lifecycle": "unknown",
+    "deprecation_notes": null,
+    "deployment": [
+      "cloud-api"
+    ],
+    "languages": "25 (with code-switching, per docs)",
+    "language_detection": "unknown",
+    "code_switching": "documented",
+    "punctuation_casing": "unknown",
+    "keyword_prompting": "unknown",
+    "timestamps": "segment",
+    "streaming": "native",
+    "batch": true,
+    "long_form": null,
+    "native_diarization": "yes",
+    "diarization_notes": "DIARIZATION mode on batch (POST /v1/asr/transcribe) and realtime WebSocket (speaker events labelling the active turn: A, B, ...). Turn-level timestamps only (no word-level), so word-to-speaker alignment is at turn granularity. Max speakers not stated.",
+    "max_speakers": null,
+    "hallucination_notes": null,
+    "routes": [
+      {
+        "provider": "Meta",
+        "model_identifier": "muse-voice-transcribe-1.0",
+        "endpoint": "POST https://api.meta.ai/v1/asr/transcribe ; wss://api.meta.ai/v1/asr/realtime",
+        "api_types": [
+          "REST",
+          "WebSocket"
+        ],
+        "streaming": "native",
+        "price_batch_usd_per_hour": 0.18,
+        "price_stream_usd_per_hour": 0.18,
+        "price_notes": "USD 0.18 per audio hour, streaming and batch (Meta docs, 2026-12-13); WS01x to confirm",
+        "free_tier": null,
+        "max_file_size": null,
+        "max_duration": null,
+        "formats": null,
+        "rate_limits": null,
+        "regions_residency": null,
+        "data_retention": null,
+        "training_use": null,
+        "byok": "unknown",
+        "auth": null,
+        "sdks": null,
+        "source_ids": [
+          "S-WS05-079"
+        ],
+        "verified_on": "2026-12-13"
+      }
+    ],
+    "strengths": [
+      "Best real-time mean DER / cpWER in AssemblyAI's vendor-run RT table (14.51 / 24.23; NOTSOFAR DER 7.34; run 2026-09-03..09-15; competitor-run, Tier C)",
+      "25 languages with code-switching (docs)"
+    ],
+    "weaknesses": [
+      "Turn-level timestamps only (no word-level)",
+      "Lifecycle, launch date and max speakers not stated",
+      "Only competitor-run evidence; no batch diarization benchmark found"
+    ],
+    "source_ids": [
+      "S-WS05-079",
+      "S-WS05-028"
+    ],
+    "confidence": "low",
+    "notes": "Added by WS10 (WS05-ID-008): identity and API verified on Meta developer docs; 10 AssemblyAI RT rows re-keyed from meta/muse-voice-transcribe. Same id is used by WS01A/WS03 benchmark rows (orphans in the merged catalog)."
+  }
+]

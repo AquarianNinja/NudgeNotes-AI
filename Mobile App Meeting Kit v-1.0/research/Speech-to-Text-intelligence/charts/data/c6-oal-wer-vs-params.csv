@@ -1,0 +1,20 @@
+label,model_id,group,"Parameters, billions (log)",Average WER (%) — lower is better,pareto_optimal,benchmark_ids
+cohere-transcribe-03-2026,coherelabs/cohere-transcribe-03-2026,open-weight model,2.0,5.42,yes,B-WS03-1701
+granite-4.0-1b-speech,ibm-granite/granite-4.0-1b-speech,open-weight model,2.31,5.52,dominated,B-WS03-1704
+canary-qwen-2.5b,nvidia/canary-qwen-2.5b,open-weight model,2.5,5.63,dominated,B-WS03-1706
+qwen3-asr-1.7b,qwen/qwen3-asr-1.7b,open-weight model,1.7,5.76,yes,B-WS03-1710
+granite-speech-3.3-8b,ibm-granite/granite-speech-3.3-8b,open-weight model,8.65,5.76,dominated,B-WS03-1708
+granite-speech-3.3-2b,ibm-granite/granite-speech-3.3-2b,open-weight model,3.0,6.0,dominated,B-WS03-1713
+phi-4-multimodal-instruct,microsoft/phi-4-multimodal-instruct,open-weight model,5.6,6.02,dominated,B-WS03-1715
+parakeet-tdt-0.6b-v2,nvidia/parakeet-tdt-0.6b-v2,open-weight model,0.6,6.05,yes,B-WS03-1717
+parakeet-tdt-0.6b-v3,nvidia/parakeet-tdt-0.6b-v3,open-weight model,0.6,6.32,dominated,B-WS03-1720
+canary-1b,nvidia/canary-1b,open-weight model,1.0,6.5,dominated,B-WS03-1723
+voxtral-small-24b-2507,mistralai/voxtral-small-24b-2507,open-weight model,24.0,6.62,dominated,B-WS03-1725
+crisperwhisper,nyralabs/crisperwhisper,open-weight model,1.55,6.67,dominated,B-WS03-1727
+canary-1b-v2,nvidia/canary-1b-v2,open-weight model,0.978,7.15,dominated,B-WS03-1731
+distil-large-v3.5,distil-whisper/distil-large-v3.5,open-weight model,0.756,7.21,dominated,B-WS03-1733
+parakeet-ctc-1.1b,nvidia/parakeet-ctc-1.1b,open-weight model,1.1,7.4,dominated,B-WS03-1735
+whisper-large-v3,openai/whisper-large-v3,open-weight model,1.55,7.44,dominated,B-WS03-1737
+whisper-large-v3-turbo,openai/whisper-large-v3-turbo,open-weight model,0.809,7.83,dominated,B-WS03-1739
+omniasr-llm-7b-v2,hf-audio/omniasr-llm-7b-v2,open-weight model,7.8,8.14,dominated,B-WS03-1741
+stt_en_fastconformer_ctc_large,nvidia/stt_en_fastconformer_ctc_large,open-weight model,0.115,8.96,yes,B-WS03-1743

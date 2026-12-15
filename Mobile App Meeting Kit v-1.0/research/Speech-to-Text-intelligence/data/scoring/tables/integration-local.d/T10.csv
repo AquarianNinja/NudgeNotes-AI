@@ -1,0 +1,13 @@
+model_id,item,status,tier,evidence,note
+google/android-speechrecognizer,licence_commercial_clear,n/a,C,S-WS02-070,OS-provided engine: no model weights or code are distributed with the app; use is governed by the Android platform/SDK terms (not re-read).
+google/android-speechrecognizer,licence_redistribution,n/a,C,S-WS02-070,Nothing to bundle: the recognizer is supplied by the device's RecognitionService.
+google/android-speechrecognizer,ungated_download,n/a,C,S-WS02-070,No downloadable artefact; language models are fetched by the system (triggerModelDownload).
+google/android-speechrecognizer,offline_verified,yes,C,S-WS02-070,"createOnDeviceSpeechRecognizer returns 'a new on-device SpeechRecognizer' when isOnDeviceRecognitionAvailable is true (reference updated 2026-12-04). Documented, not independently tested; both methods carry a pending deprecation at API level 10000 (unreleased)."
+google/android-speechrecognizer,no_default_telemetry,unknown,U,S-WS02-070;S-WS13TABT10-015,"The default createSpeechRecognizer 'is likely to stream audio to remote servers'; the on-device factory avoids that for audio, but no page states that the on-device service makes no network calls, and EXTRA_PREFER_OFFLINE 'may have no effect' depending on the implementation."
+google/android-speechrecognizer,cross_platform_runtime,no,C,S-WS02-070,Android framework API only.
+google/android-speechrecognizer,quantised_artifacts,n/a,C,S-WS02-070,Model artefacts are managed by the OS and not exposed to apps.
+google/android-speechrecognizer,active_maintenance,yes,C,S-WS02-070;S-WS02-100,Reference updated 2026-12-04 with API changes in the current development build (two on-device methods marked deprecated at API level 10000 = CUR_DEVELOPMENT).
+google/android-speechrecognizer,long_form_support,no,C,S-WS02-070,"'This API is not intended to be used for continuous recognition, which would consume a significant amount of battery and bandwidth.'"
+google/android-speechrecognizer,word_timestamps,yes,C,S-WS13TABT10-015;S-WS13TABT10-016,RecognizerIntent.EXTRA_REQUEST_WORD_TIMING requests the timestamp of each word; each RecognitionPart then carries an offset in ms from the session start (references updated 2026-12-04). Support depends on the device's recognizer implementation.
+google/android-speechrecognizer,revision_pinning,no,C,S-WS02-070,The API exposes no model or version selector; the model is whatever the device's recognition service provides.
+google/android-speechrecognizer,multiple_runtimes,no,C,S-WS02-070,Available only through the Android framework; no other runtime or port.

@@ -1,0 +1,13 @@
+model_id,item,status,tier,evidence,note
+libricss/hybrid-asr-baseline-2020,licence_commercial_clear,no,C,S-WS13TABT05-010;S-WS13TABT05-011,"The code is MIT (repo LICENSE, read 2026-12-14). No licence covers the acoustic model libri_AM.zip, which install.sh downloads from Google Drive outside the repo. GitHub reports the repo licence as NOASSERTION because LICENSE concatenates several notices. The weights licence cannot be established."
+libricss/hybrid-asr-baseline-2020,licence_redistribution,unknown,C,S-WS13TABT05-010;S-WS13TABT05-011,The MIT grant covers the repository 'Software'. Permission to redistribute the separately hosted acoustic model is not established.
+libricss/hybrid-asr-baseline-2020,ungated_download,yes,C,S-WS13TABT05-012;S-WS13TABT05-013;S-WS11BASELINE1B-024,"Public GitHub repo. The AM comes from a public Google Drive link (page resolves without sign-in, 2026-12-14; file not downloaded) and the PyKaldi2 image from a public Docker Hub tag (active)."
+libricss/hybrid-asr-baseline-2020,offline_verified,unknown,C,S-WS11BASELINE1B-024,"Decoding runs locally in Docker after a one-time download, but offline operation is not documented and was not tested."
+libricss/hybrid-asr-baseline-2020,no_default_telemetry,unknown,,,Not documented.
+libricss/hybrid-asr-baseline-2020,cross_platform_runtime,no,C,S-WS11BASELINE1B-024;S-WS13TABT05-011,Only a Linux Docker image (PyKaldi2) driven by bash scripts is documented.
+libricss/hybrid-asr-baseline-2020,quantised_artifacts,no,C,S-WS13TABT05-011,Only the single libri_AM.zip acoustic model is offered.
+libricss/hybrid-asr-baseline-2020,active_maintenance,no,C,S-WS13TABT05-010,"Last push 2023-01-18, latest commit 2020-06-15 (GitHub API, 2026-12-14)."
+libricss/hybrid-asr-baseline-2020,long_form_support,yes,C,S-WS11BASELINE1B-024,Continuous ~10-minute session recordings are segmented by VAD (gen_asrinput_raw_continuous.sh) before decoding: documented chunking.
+libricss/hybrid-asr-baseline-2020,word_timestamps,yes,C,S-WS11BASELINE1B-024,decode.sh writes CTM files (time-marked words) per session (README).
+libricss/hybrid-asr-baseline-2020,revision_pinning,no,C,S-WS13TABT05-011,"Code can be pinned by git commit and the runtime by Docker tag libcss.v1.0, but the AM is fetched by a Google Drive file id with no version or checksum."
+libricss/hybrid-asr-baseline-2020,multiple_runtimes,no,C,S-WS11BASELINE1B-024,Only the PyKaldi2 (Kaldi + PyTorch) Docker runtime exists.

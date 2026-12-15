@@ -1,0 +1,80 @@
+label,model_id,group,"List price, USD per audio hour (log)","AA-WER (%, log) — lower is better",pareto_optimal,benchmark_ids
+Fun-Realtime-ASR-preview,alibaba/fun-asr-realtime-2026-02-28,proprietary API,0.1692,1.728,yes,B-WS03-001;B-WS03-007
+MAI-Transcribe-2.5,microsoft/mai-transcribe-2.5,proprietary API,0.1002,1.948,yes,B-WS03-008;B-WS03-014
+"Scribe v3, ElevenLabs",elevenlabs/scribe_v3,proprietary API,0.2,1.95,dominated,B-WS03-015;B-WS03-021
+MAI-Transcribe-2,microsoft/mai-transcribe-2,proprietary API,0.1002,2.04,dominated,B-WS03-022;B-WS03-028
+Zoom Scribe V2.1 Pro,zoom/zoom-scribe-en-pro-v2.1,proprietary API,0.4,2.06,dominated,B-WS03-029;B-WS03-551
+Voxtral Small Transcribe 3,mistralai/voxtral-small-transcribe-3-0,proprietary API,0.24,2.09,dominated,B-WS03-036;B-WS03-042
+Scribe v2,elevenlabs/scribe_v2,proprietary API,0.2202,2.18,dominated,B-WS03-043;B-WS03-049
+Gemini Transcribe 1,google/gemini-transcribe-1,proprietary API,0.192,2.184,dominated,B-WS03-050;B-WS03-056
+Voxtral Mini Transcribe 3,mistralai/voxtral-mini-transcribe-3-0,proprietary API,0.21,2.22,dominated,B-WS03-057;B-WS03-063
+MAI-Transcribe-1.5,microsoft/mai-transcribe-1.5,proprietary API,0.36,2.38,dominated,B-WS03-071;B-WS03-077
+"StepAudio 3 ASR, StepFun",stepfun/stepaudio-3-asr-max,proprietary API,0.4,2.5,dominated,B-WS03-078;B-WS03-084
+AssemblyAI-STT-3.7,assemblyai/assemblyai-stt-3-7,proprietary API,0.21,2.51,dominated,B-WS03-085;B-WS03-091
+Gemini 3.5 Transcribe,google/gemini-3.5-transcribe,proprietary API,0.54,2.6,dominated,B-WS03-092;B-WS03-965
+Azure Speech 11-2026,microsoft/azure-llm-speech,proprietary API,0.36,2.65,dominated,B-WS03-099;B-WS03-105
+Rumble-2,reson8/rumble-2,proprietary API,1.3352,2.68,dominated,B-WS03-106;B-WS03-641
+Zoom Scribe V2 Pro,zoom/zoom-scribe-en-pro,proprietary API,0.35,2.75,dominated,B-WS03-113;B-WS03-119
+Voxtral Small,mistralai/voxtral-small-24b-2507,open-weight (hosted),0.24,2.77,dominated,B-WS03-120;B-WS03-126
+voxtral-small-24b-2507,mistralai/voxtral-small-24b-2507,open-weight (hosted),0.24,2.77,dominated,B-WS01C-129;B-WS01C-134
+Gemini 2.5 Pro,google/gemini-2.5-pro,proprietary API,0.5213,2.86,dominated,B-WS03-135;B-WS03-141
+Gemini 3 Flash (High),google/gemini-3-flash-preview,proprietary API,0.2504,2.93,dominated,B-WS03-142;B-WS03-148
+Universal-3.5 Pro,assemblyai/universal-3-5-pro,proprietary API,0.45,2.99,dominated,B-WS03-149;B-WS03-1001
+Universal-3 Pro,assemblyai/universal-3-pro,proprietary API,0.21,3.12,dominated,B-WS03-156;B-WS03-162
+"Solaria-3, Gladia",gladia/solaria-3,proprietary API,0.1788,3.23,dominated,B-WS03-163;B-WS03-169
+"GPT Transcribe, OpenAI",openai/gpt-transcribe,proprietary API,0.27,3.31,dominated,B-WS03-170;B-WS03-176
+Smallest AI Pulse,smallest/pulse,proprietary API,0.24,3.33,dominated,B-WS03-177;B-WS03-1217
+Resonant-1,reson8/resonant-1,proprietary API,1.3398,3.39,dominated,B-WS03-184;B-WS03-731
+Smallest AI Pulse Pro,smallest/pulse-pro,proprietary API,0.24,3.41,dominated,B-WS03-191;B-WS03-197
+Nemotron 3.5 Transcribe,nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b,open-weight (hosted),0.12,3.42,dominated,B-WS03-198;B-WS03-204
+nvidia-nemotron-3.5-transcribe-30b-a4b,nvidia/nvidia-nemotron-3.5-transcribe-30b-a4b,open-weight (hosted),0.12,3.42,dominated,B-WS01C-117;B-WS01C-122
+Gemini 3.1 Flash-Lite Preview (Minimal),google/gemini-3.1-flash-lite,proprietary API,0.0662,3.43,yes,B-WS03-205;B-WS03-211
+Voxtral Small,mistralai/voxtral-small-24b-2507,open-weight (hosted),0.18,3.45,dominated,B-WS03-212;B-WS03-218
+voxtral-small-24b-2507,mistralai/voxtral-small-24b-2507,open-weight (hosted),0.18,3.45,dominated,B-WS01C-123;B-WS01C-128
+Gemini 3.1 Pro Preview (Low),google/gemini-3.1-pro-preview,proprietary API,0.4632,3.58,dominated,B-WS03-219;B-WS03-225
+Voxtral Mini Transcribe 2,mistralai/voxtral-mini-2602,proprietary API,0.18,3.59,dominated,B-WS03-226;B-WS03-232
+Soniox v5 Async,soniox/stt-async-v5,proprietary API,0.0996,3.81,dominated,B-WS03-233;B-WS03-239
+"Universal, AssemblyAI",assemblyai/universal-2,proprietary API,0.15,3.82,dominated,B-WS03-240;B-WS03-246
+Voxtral Mini,mistralai/voxtral-mini-3b-2507,open-weight (hosted),0.06,3.84,yes,B-WS03-248;B-WS03-254
+voxtral-mini-3b-2507,mistralai/voxtral-mini-3b-2507,open-weight (hosted),0.06,3.84,yes,B-WS01C-135;B-WS01C-140
+GPT-4o Transcribe,openai/gpt-4o-transcribe,proprietary API,0.36,3.96,dominated,B-WS03-262;B-WS03-268
+Speechmatics Enhanced,speechmatics/enhanced,proprietary API,0.7998,4.05,dominated,B-WS03-270;B-WS03-1451
+Whisper Large v2,openai/whisper-large-v2,open-weight (hosted),0.36,4.06,dominated,B-WS03-278;B-WS03-284
+whisper-large-v2,openai/whisper-large-v2,open-weight (hosted),0.36,4.06,dominated,B-WS01C-152;B-WS01C-157
+whisper-large-v3,openai/whisper-large-v3,open-weight (hosted),0.4068,4.07,dominated,B-WS01C-058;B-WS01C-063
+"Solaria-1, Gladia",gladia/solaria-1,proprietary API,0.759,4.07,dominated,B-WS03-294;B-WS03-1415
+WhisperX,m-bain/whisperx,open-weight (hosted),0.6354,4.11,dominated,B-WS03-301;B-WS03-307
+whisper-large-v3,openai/whisper-large-v3,open-weight (hosted),0.6354,4.11,dominated,B-WS01C-088;B-WS01C-093
+Amazon Transcribe,amazon/transcribe,proprietary API,0.6,4.12,dominated,B-WS03-309;B-WS03-1235
+Whisper Large v2,openai/whisper-large-v2,open-weight (hosted),0.1596,4.16,dominated,B-WS03-317;B-WS03-323
+whisper-large-v2,openai/whisper-large-v2,open-weight (hosted),0.1596,4.16,dominated,B-WS01C-158;B-WS01C-163
+Modulate STT Batch English VFast,modulate/velma-2-stt-batch-english-vfast,proprietary API,0.025,4.23,yes,B-WS03-325;B-WS03-331
+"Canary Qwen 2.5B, NVIDIA",nvidia/canary-qwen-2.5b,open-weight (hosted),0.321,4.27,dominated,B-WS03-332;B-WS03-338
+canary-qwen-2.5b,nvidia/canary-qwen-2.5b,open-weight (hosted),0.321,4.27,dominated,B-WS01C-141;B-WS01C-146
+"Chirp 3, Google",google/chirp_3,proprietary API,0.96,4.32,dominated,B-WS03-340;B-WS03-1181
+GPT-4o Mini Transcribe,openai/gpt-4o-mini-transcribe,proprietary API,0.18,4.47,dominated,B-WS03-347;B-WS03-353
+Whisper Large v3,openai/whisper-large-v3,open-weight (hosted),0.111,4.49,dominated,B-WS03-355;B-WS03-361
+whisper-large-v3,openai/whisper-large-v3,open-weight (hosted),0.111,4.49,dominated,B-WS01C-046;B-WS01C-051
+whisper-large-v3,openai/whisper-large-v3,open-weight (hosted),0.09,4.53,dominated,B-WS01C-052;B-WS01C-057
+parakeet-tdt-0.6b-v3,nvidia/parakeet-tdt-0.6b-v3,open-weight (hosted),0.09,4.55,dominated,B-WS01C-106;B-WS01C-111
+Whisper Large v3 Turbo,openai/whisper-large-v3-turbo,open-weight (hosted),0.04,4.62,dominated,B-WS03-385;B-WS03-391
+whisper-large-v3-turbo,openai/whisper-large-v3-turbo,open-weight (hosted),0.04,4.62,dominated,B-WS01C-094;B-WS01C-099
+"StepAudio 2.5 ASR, StepFun",stepfun/stepaudio-2.5-asr,proprietary API,0.18,4.67,dominated,B-WS03-393;B-WS03-1325
+Wizper Large v3,openai/whisper-large-v3,open-weight (hosted),0.0702,4.69,dominated,B-WS03-400;B-WS03-406
+whisper-large-v3,openai/whisper-large-v3,open-weight (hosted),0.0702,4.69,dominated,B-WS01C-064;B-WS01C-069
+Nova 2 Pro,amazon/nova-2-pro,proprietary API,0.186,4.86,dominated,B-WS03-415;B-WS03-421
+Speechmatics Melia,speechmatics/melia-1,proprietary API,0.24,4.87,dominated,B-WS03-422;B-WS03-428
+Speechmatics Standard,speechmatics/standard,proprietary API,0.45,5.12,dominated,B-WS03-436;B-WS03-442
+Gemini 2.5 Flash,google/gemini-2.5-flash,proprietary API,0.1504,5.14,dominated,B-WS03-444;B-WS03-450
+Gemini 2.5 Flash Lite,google/gemini-2.5-flash-lite,proprietary API,0.04,5.17,dominated,B-WS03-451;B-WS03-457
+"Whisper Large v3 Turbo, Telnyx",openai/whisper-large-v3-turbo,open-weight (hosted),0.9,5.53,dominated,B-WS03-466;B-WS03-472
+whisper-large-v3-turbo,openai/whisper-large-v3-turbo,open-weight (hosted),0.9,5.53,dominated,B-WS01C-100;B-WS01C-105
+whisper-large-v3,openai/whisper-large-v3,open-weight (hosted),0.1662,5.65,dominated,B-WS01C-082;B-WS01C-087
+Rev AI,rev/reverb,proprietary API,0.1998,5.92,dominated,B-WS03-481;B-WS03-1505
+Whisper Large v3,openai/whisper-large-v3,open-weight (hosted),0.027,6.41,dominated,B-WS03-488;B-WS03-494
+whisper-large-v3,openai/whisper-large-v3,open-weight (hosted),0.027,6.41,dominated,B-WS01C-070;B-WS01C-075
+Gradium Speech-to-Text,gradium/default,proprietary API,0.78,6.79,dominated,B-WS03-504;B-WS03-1379
+Whisper Large v3,openai/whisper-large-v3,open-weight (hosted),0.1824,10.06,dominated,B-WS03-511;B-WS03-517
+whisper-large-v3,openai/whisper-large-v3,open-weight (hosted),0.1824,10.06,dominated,B-WS01C-076;B-WS01C-081
+Qwen3.5 Omni Flash,alibaba/qwen3.5-omni-flash,proprietary API,0.0906,13.52,dominated,B-WS03-519;B-WS03-525
+Chirp,google/chirp,proprietary API,0.96,31.21,dominated,B-WS03-526;B-WS03-532

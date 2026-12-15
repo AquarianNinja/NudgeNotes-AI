@@ -1,0 +1,16 @@
+board,criterion,model_id,score,tier,source,s,weight,value,best,evidence,condition_or_note
+local-desktop,speed,alphacephei/vosk-model-en-us,8.0506,C,local-picovoice-stream-cpu-corehours,8.0506,0.18,33.6,8.7,B-WS03-1988,engine 'Vosk Large'
+local-desktop,speed,alphacephei/vosk-model-small-en-us-0.15,9.5726,C,local-picovoice-stream-cpu-corehours,9.5726,0.18,11.7,8.7,B-WS03-1990,engine 'Vosk Small'
+local-desktop,speed,fermionresearch/phonon-2,10.0,C,local-fluidaudio-m5pro-earnings22-1h-rtfx,10.0,0.48,480.0,480.0,B-WS08-068,runtime=FluidAudio Core ML (ANE); long-form
+local-desktop,speed,moondream/parakeet-ultra,9.9292,C,local-fluidaudio-m5pro-earnings22-1h-rtfx,9.9292,0.48,457.0,480.0,B-WS08-061,runtime=FluidAudio Core ML (ANE); long-form
+local-desktop,speed,moonshine-ai/moonshine-streaming-medium,4.7287,C,local-picovoice-stream-cpu-corehours,4.7287,0.18,336.0,8.7,B-WS03-1996,engine 'Moonshine Streaming Medium'
+local-desktop,speed,moonshine-ai/moonshine-streaming-small,5.3266,C,local-picovoice-stream-cpu-corehours,5.3266,0.18,222.0,8.7,B-WS03-1994,engine 'Moonshine Streaming Small'
+local-desktop,speed,moonshine-ai/moonshine-streaming-tiny,6.4345,C,local-picovoice-stream-cpu-corehours,6.4345,0.18,103.0,8.7,B-WS03-1992,engine 'Moonshine Streaming Tiny'
+local-desktop,speed,nvidia/nemotron-3.5-asr-streaming-0.6b,5.1962,C,local-picovoice-stream-cpu-corehours,5.1962,0.18,243.0,8.7,B-WS03-1998,engine 'Nemotron 3.5 ASR Streaming'
+local-desktop,speed,nvidia/parakeet-tdt-0.6b-v3,9.4811,C,local-fluidaudio-m5pro-earnings22-1h-rtfx,9.4811,0.48,335.0,480.0,B-WS08-054,runtime=FluidAudio Core ML (ANE); long-form
+local-desktop,speed,openai/whisper-base,6.052,C,local-picovoice-batch-cpu-corehours,6.365,0.18,32.3,2.6,B-WS03-1980,engine 'Whisper Base'
+local-desktop,speed,openai/whisper-base,6.052,C,local-picovoice-stream-cpu-corehours,5.739,0.18,166.8,8.7,B-WS03-1984,engine 'Whisper.cpp Streaming Base'
+local-desktop,speed,openai/whisper-medium,4.1287,C,local-picovoice-batch-cpu-corehours,4.1287,0.18,152.2,2.6,B-WS03-1976,engine 'Whisper Medium'
+local-desktop,speed,openai/whisper-small,4.7521,C,local-picovoice-batch-cpu-corehours,4.7521,0.18,98.8,2.6,B-WS03-1978,engine 'Whisper Small'
+local-desktop,speed,openai/whisper-tiny,7.1283,C,local-picovoice-batch-cpu-corehours,7.3967,0.18,15.8,2.6,B-WS03-1982,engine 'Whisper Tiny'
+local-desktop,speed,openai/whisper-tiny,7.1283,C,local-picovoice-stream-cpu-corehours,6.8599,0.18,76.7,8.7,B-WS03-1986,engine 'Whisper.cpp Streaming Tiny'
