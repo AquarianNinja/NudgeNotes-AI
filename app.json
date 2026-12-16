@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "minuteglass-app",
+    "name": "MinuteGlass",
     "slug": "minuteglass-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "minuteglassapp",
+    "scheme": "minuteglass",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon"
@@ -37,6 +37,7 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "newArchEnabled": true
   }
 }
