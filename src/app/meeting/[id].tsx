@@ -5,7 +5,7 @@ import { BottomSheet } from '@/components/ui/bottom-sheet';
 import { Button } from '@/components/ui/button';
 import { SpeakerChip } from '@/components/ui/speaker-chip';
 import { StateMessage } from '@/components/ui/state-message';
-import { useAppStore } from '@/data/mock/store';
+import { useAppStore } from '@/data/store';
 import type { Meeting } from '@/data/types';
 import { useTheme } from '@/theme/theme-context';
 import {  spacing, typeScale } from '@/theme/tokens';

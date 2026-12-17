@@ -61,6 +61,21 @@ export const MIGRATIONS: string[] = [
     created_at TEXT NOT NULL
   );
 
+  CREATE TABLE IF NOT EXISTS engines (
+    id TEXT PRIMARY KEY NOT NULL,
+    name TEXT NOT NULL,
+    provider TEXT NOT NULL,
+    lane TEXT NOT NULL,
+    languages TEXT NOT NULL,
+    price_label TEXT NOT NULL,
+    price_date TEXT,
+    band TEXT NOT NULL,
+    band_reason TEXT,
+    evidence_chip TEXT NOT NULL,
+    size_label TEXT,
+    sort INTEGER NOT NULL DEFAULT 0
+  );
+
   CREATE TABLE IF NOT EXISTS settings (
     key TEXT PRIMARY KEY NOT NULL,
     value TEXT NOT NULL

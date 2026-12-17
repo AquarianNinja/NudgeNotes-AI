@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, TextInput } from 'react-native';
 import { BottomSheet } from '@/components/ui/bottom-sheet';
 import { Button } from '@/components/ui/button';
-import { useAppStore } from '@/data/mock/store';
+import { useAppStore } from '@/data/store';
 import { useTheme } from '@/theme/theme-context';
 import {  spacing, typeScale } from '@/theme/tokens';
 

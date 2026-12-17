@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Button } from '@/components/ui/button';
 import { StateMessage } from '@/components/ui/state-message';
-import { useAppStore } from '@/data/mock/store';
+import { useAppStore } from '@/data/store';
 import { useTheme } from '@/theme/theme-context';
 import { spacing } from '@/theme/tokens';
 

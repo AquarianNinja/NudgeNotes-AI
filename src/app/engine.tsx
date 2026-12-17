@@ -2,7 +2,7 @@ import { useRouter } from 'expo-router';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Button } from '@/components/ui/button';
 import { ModelCard } from '@/components/ui/model-card';
-import { useAppStore } from '@/data/mock/store';
+import { useAppStore } from '@/data/store';
 import { useTheme } from '@/theme/theme-context';
 import {  spacing, typeScale } from '@/theme/tokens';
 

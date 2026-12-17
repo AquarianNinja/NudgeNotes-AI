@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { LevelMeter } from '@/components/ui/level-meter';
 import { BottomSheet } from '@/components/ui/bottom-sheet';
 import { Button } from '@/components/ui/button';
-import { useAppStore } from '@/data/mock/store';
+import { useAppStore } from '@/data/store';
 import { useTheme } from '@/theme/theme-context';
 import {  spacing, typeScale } from '@/theme/tokens';
 

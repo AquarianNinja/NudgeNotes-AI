@@ -1,7 +1,7 @@
 import { DarkTheme, DefaultTheme, Stack, SplashScreen, ThemeProvider as NavigationThemeProvider } from 'expo-router';
 import { useEffect } from 'react';
 import { ThemeProvider as AppThemeProvider, useTheme } from '@/theme/theme-context';
-import { AppStoreProvider } from '@/data/mock/store';
+import { AppStoreProvider } from '@/data/store';
 
 SplashScreen.preventAutoHideAsync();
 

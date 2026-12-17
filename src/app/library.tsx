@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { ListRow } from '@/components/ui/list-row';
 import { StateMessage } from '@/components/ui/state-message';
-import { useAppStore } from '@/data/mock/store';
+import { useAppStore } from '@/data/store';
 import { useTheme } from '@/theme/theme-context';
 import {  radii, shadows, spacing, typeScale } from '@/theme/tokens';
 

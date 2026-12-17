@@ -41,6 +41,7 @@ export type Meeting = {
   title: string;
   recordedAt: string;
   durationMs: number;
+  state?: 'recording' | 'processing' | 'ready' | 'failed' | 'deleted';
   transcript: TranscriptVersion | null;
 };
 
