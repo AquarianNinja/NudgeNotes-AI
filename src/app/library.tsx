@@ -22,12 +22,20 @@ export default function LibraryScreen() {
         <Text style={[styles.title, { color: colors.textPrimary }]}>Meetings</Text>
         <View style={styles.headerActions}>
           <Link href="/gallery" asChild>
-            <Pressable accessibilityRole="button" accessibilityLabel="Open component gallery">
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Open component gallery"
+              hitSlop={12}
+            >
               <Text style={{ color: colors.accentDefault }}>Gallery</Text>
             </Pressable>
           </Link>
           <Link href="/settings/privacy" asChild>
-            <Pressable accessibilityRole="button" accessibilityLabel="Open settings">
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Open settings"
+              hitSlop={12}
+            >
               <Text style={{ color: colors.accentDefault }}>Settings</Text>
             </Pressable>
           </Link>
