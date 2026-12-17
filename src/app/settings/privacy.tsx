@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { StateMessage } from '@/components/ui/state-message';
 import { useAppStore } from '@/data/mock/store';
 import { useTheme } from '@/theme/theme-context';
-import { spacing } from '@/theme/tokens';
+import {  spacing, typeScale } from '@/theme/tokens';
 
 export default function PrivacyScreen() {
   const { colors } = useTheme();
@@ -64,8 +64,8 @@ const styles = StyleSheet.create({
   content: { padding: spacing[4], gap: spacing[4] },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing[4] },
   rowText: { flex: 1, gap: spacing[1] },
-  body: { fontSize: 16, lineHeight: 24 },
-  caption: { fontSize: 13, lineHeight: 18 },
-  heading: { fontSize: 17, lineHeight: 22, fontWeight: '600' },
+  body: { ...typeScale.body },
+  caption: { ...typeScale.caption },
+  heading: { ...typeScale.heading, fontWeight: '600' },
   record: { gap: spacing[1] },
 });

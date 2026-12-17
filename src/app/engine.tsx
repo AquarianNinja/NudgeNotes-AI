@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { ModelCard } from '@/components/ui/model-card';
 import { useAppStore } from '@/data/mock/store';
 import { useTheme } from '@/theme/theme-context';
-import { spacing } from '@/theme/tokens';
+import {  spacing, typeScale } from '@/theme/tokens';
 
 export default function EnginePickerScreen() {
   const { colors } = useTheme();
@@ -41,5 +41,5 @@ export default function EnginePickerScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1 },
   content: { padding: spacing[4], gap: spacing[3] },
-  notice: { fontSize: 13, lineHeight: 18 },
+  notice: { ...typeScale.caption },
 });

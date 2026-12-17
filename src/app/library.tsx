@@ -5,7 +5,7 @@ import { ListRow } from '@/components/ui/list-row';
 import { StateMessage } from '@/components/ui/state-message';
 import { useAppStore } from '@/data/mock/store';
 import { useTheme } from '@/theme/theme-context';
-import { radii, shadows, spacing } from '@/theme/tokens';
+import {  radii, shadows, spacing, typeScale } from '@/theme/tokens';
 
 export default function LibraryScreen() {
   const { colors } = useTheme();
@@ -110,7 +110,7 @@ const styles = StyleSheet.create({
     paddingTop: spacing[6],
     paddingBottom: spacing[3],
   },
-  title: { fontSize: 22, lineHeight: 28, fontWeight: '600' },
+  title: { ...typeScale.title, fontWeight: '600' },
   headerActions: { flexDirection: 'row', gap: spacing[4] },
   list: { padding: spacing[4], gap: spacing[2] },
   fabRow: {

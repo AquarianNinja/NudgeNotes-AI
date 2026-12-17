@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { Button } from './button';
 import { useTheme } from '@/theme/theme-context';
-import { spacing } from '@/theme/tokens';
+import {  spacing, typeScale } from '@/theme/tokens';
 
 export type StateMessageProps = {
   icon?: string;
@@ -47,15 +47,11 @@ const styles = StyleSheet.create({
     lineHeight: 38,
   },
   title: {
-    fontSize: 17,
-    lineHeight: 22,
-    fontWeight: '600',
+    ...typeScale.heading, fontWeight: '600',
     textAlign: 'center',
   },
   message: {
-    fontSize: 16,
-    lineHeight: 24,
-    textAlign: 'center',
+    ...typeScale.body, textAlign: 'center',
     maxWidth: 280,
   },
 });

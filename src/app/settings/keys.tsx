@@ -3,7 +3,7 @@ import { StyleSheet, Text, TextInput, View } from 'react-native';
 import { Button } from '@/components/ui/button';
 import { useAppStore } from '@/data/mock/store';
 import { useTheme } from '@/theme/theme-context';
-import { radii, spacing } from '@/theme/tokens';
+import {  radii, spacing, typeScale } from '@/theme/tokens';
 
 export default function KeysScreen() {
   const { colors } = useTheme();
@@ -57,8 +57,8 @@ export default function KeysScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, gap: spacing[3], padding: spacing[4] },
-  heading: { fontSize: 17, lineHeight: 22, fontWeight: '600' },
-  body: { fontSize: 16, lineHeight: 24 },
+  heading: { ...typeScale.heading, fontWeight: '600' },
+  body: { ...typeScale.body },
   input: {
     minHeight: 48,
     borderWidth: StyleSheet.hairlineWidth,
@@ -66,5 +66,5 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing[3],
     fontSize: 16,
   },
-  error: { fontSize: 16, lineHeight: 24 },
+  error: { ...typeScale.body },
 });

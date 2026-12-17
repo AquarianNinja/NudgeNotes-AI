@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '@/theme/theme-context';
-import { radii, spacing } from '@/theme/tokens';
+import {  radii, spacing, typeScale } from '@/theme/tokens';
 
 export type ListRowProps = {
   title: string;
@@ -58,21 +58,15 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   title: {
-    fontSize: 16,
-    lineHeight: 24,
-  },
+    ...typeScale.body, },
   subtitle: {
-    fontSize: 13,
-    lineHeight: 18,
-  },
+    ...typeScale.caption, },
   badge: {
     borderRadius: radii.full,
     paddingHorizontal: spacing[2],
     paddingVertical: 2,
   },
   badgeText: {
-    fontSize: 11,
-    lineHeight: 14,
-    fontWeight: '500',
+    ...typeScale.micro, fontWeight: '500',
   },
 });

@@ -1,7 +1,7 @@
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '@/theme/theme-context';
-import { radii, spacing } from '@/theme/tokens';
+import {  radii, spacing, typeScale } from '@/theme/tokens';
 
 export type BottomSheetProps = {
   visible: boolean;
@@ -60,8 +60,6 @@ const styles = StyleSheet.create({
     borderRadius: radii.full,
   },
   title: {
-    fontSize: 17,
-    lineHeight: 22,
-    fontWeight: '600',
+    ...typeScale.heading, fontWeight: '600',
   },
 });

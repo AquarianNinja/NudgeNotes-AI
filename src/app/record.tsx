@@ -5,7 +5,7 @@ import { BottomSheet } from '@/components/ui/bottom-sheet';
 import { Button } from '@/components/ui/button';
 import { useAppStore } from '@/data/mock/store';
 import { useTheme } from '@/theme/theme-context';
-import { spacing } from '@/theme/tokens';
+import {  spacing, typeScale } from '@/theme/tokens';
 
 type Phase = 'idle' | 'recording' | 'paused';
 
@@ -97,15 +97,11 @@ const styles = StyleSheet.create({
     padding: spacing[5],
   },
   indicator: {
-    fontSize: 15,
-    lineHeight: 20,
-    fontWeight: '600',
+    ...typeScale.callout, fontWeight: '600',
     minHeight: 20,
   },
   timer: {
-    fontSize: 28,
-    lineHeight: 34,
-    fontWeight: '600',
+    ...typeScale.display, fontWeight: '600',
     fontVariant: ['tabular-nums'],
   },
   controls: {
@@ -117,12 +113,8 @@ const styles = StyleSheet.create({
     minWidth: 120,
   },
   note: {
-    fontSize: 13,
-    lineHeight: 18,
-    textAlign: 'center',
+    ...typeScale.caption, textAlign: 'center',
   },
   sheetBody: {
-    fontSize: 16,
-    lineHeight: 24,
-  },
+    ...typeScale.body, },
 });

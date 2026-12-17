@@ -4,7 +4,7 @@ import { BottomSheet } from '@/components/ui/bottom-sheet';
 import { Button } from '@/components/ui/button';
 import { useAppStore } from '@/data/mock/store';
 import { useTheme } from '@/theme/theme-context';
-import { spacing } from '@/theme/tokens';
+import {  spacing, typeScale } from '@/theme/tokens';
 
 export default function AccountScreen() {
   const { colors } = useTheme();
@@ -60,8 +60,8 @@ export default function AccountScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1 },
   content: { padding: spacing[4], gap: spacing[3] },
-  heading: { fontSize: 17, lineHeight: 22, fontWeight: '600' },
-  body: { fontSize: 16, lineHeight: 24 },
+  heading: { ...typeScale.heading, fontWeight: '600' },
+  body: { ...typeScale.body },
   input: {
     minHeight: 48,
     borderWidth: StyleSheet.hairlineWidth,

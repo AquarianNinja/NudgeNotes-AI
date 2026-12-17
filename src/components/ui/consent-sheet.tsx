@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Button } from './button';
 import { BottomSheet } from './bottom-sheet';
 import { useTheme } from '@/theme/theme-context';
-import { spacing } from '@/theme/tokens';
+import {  spacing, typeScale } from '@/theme/tokens';
 
 export type ConsentSheetProps = {
   visible: boolean;
@@ -37,9 +37,7 @@ export function ConsentSheet({ visible, vendor, purpose, retentionNote, onGrant,
 
 const styles = StyleSheet.create({
   body: {
-    fontSize: 16,
-    lineHeight: 24,
-  },
+    ...typeScale.body, },
   strong: {
     fontWeight: '600',
   },

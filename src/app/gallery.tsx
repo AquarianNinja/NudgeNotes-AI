@@ -7,7 +7,7 @@ import { SpeakerChip } from '@/components/ui/speaker-chip';
 import { StateMessage } from '@/components/ui/state-message';
 import { sampleEngines } from '@/data/mock/mock-meetings';
 import { useTheme } from '@/theme/theme-context';
-import { spacing } from '@/theme/tokens';
+import {  spacing, typeScale } from '@/theme/tokens';
 
 export default function GalleryScreen() {
   const { colors, glassTier } = useTheme();
@@ -71,7 +71,7 @@ export default function GalleryScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1 },
   content: { padding: spacing[4], gap: spacing[4] },
-  section: { fontSize: 17, lineHeight: 22, fontWeight: '600' },
+  section: { ...typeScale.heading, fontWeight: '600' },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing[2], alignItems: 'center' },
   stack: { gap: spacing[2] },
   glass: { padding: spacing[4] },

@@ -1,6 +1,6 @@
 import { StyleSheet, Text } from 'react-native';
 import { useTheme } from '@/theme/theme-context';
-import { speakerPalette, radii, spacing } from '@/theme/tokens';
+import {  speakerPalette, radii, spacing, typeScale } from '@/theme/tokens';
 
 export type SpeakerChipProps = {
   label: string;
@@ -32,9 +32,7 @@ export function SpeakerChip({ label, index }: SpeakerChipProps) {
 
 const styles = StyleSheet.create({
   chip: {
-    fontSize: 15,
-    lineHeight: 20,
-    fontWeight: '500',
+    ...typeScale.callout, fontWeight: '500',
     borderWidth: StyleSheet.hairlineWidth,
     borderRadius: radii.full,
     paddingHorizontal: spacing[2],

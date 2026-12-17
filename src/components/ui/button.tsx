@@ -1,6 +1,6 @@
 import { ActivityIndicator, Pressable, StyleSheet, Text, type ViewStyle } from 'react-native';
 import { useTheme } from '@/theme/theme-context';
-import { radii, spacing } from '@/theme/tokens';
+import {  radii, spacing, typeScale } from '@/theme/tokens';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'destructive';
 
@@ -74,8 +74,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
   },
   label: {
-    fontSize: 15,
-    lineHeight: 20,
-    fontWeight: '500',
+    ...typeScale.callout, fontWeight: '500',
   },
 });

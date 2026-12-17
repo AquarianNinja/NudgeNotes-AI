@@ -2,7 +2,7 @@ import { useRouter } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import { Button } from '@/components/ui/button';
 import { useTheme } from '@/theme/theme-context';
-import { spacing } from '@/theme/tokens';
+import {  spacing, typeScale } from '@/theme/tokens';
 
 export default function OnboardingScreen() {
   const router = useRouter();
@@ -41,9 +41,9 @@ const styles = StyleSheet.create({
     gap: spacing[4],
     padding: spacing[5],
   },
-  brand: { fontSize: 28, lineHeight: 34, fontWeight: '600' },
-  lede: { fontSize: 17, lineHeight: 22, fontWeight: '600' },
+  brand: { ...typeScale.display, fontWeight: '600' },
+  lede: { ...typeScale.heading, fontWeight: '600' },
   points: { gap: spacing[3] },
-  point: { fontSize: 16, lineHeight: 24 },
-  note: { fontSize: 13, lineHeight: 18 },
+  point: { ...typeScale.body },
+  note: { ...typeScale.caption },
 });

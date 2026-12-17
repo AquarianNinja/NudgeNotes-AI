@@ -8,7 +8,7 @@ import { StateMessage } from '@/components/ui/state-message';
 import { useAppStore } from '@/data/mock/store';
 import type { Meeting } from '@/data/types';
 import { useTheme } from '@/theme/theme-context';
-import { spacing } from '@/theme/tokens';
+import {  spacing, typeScale } from '@/theme/tokens';
 
 function formatTime(ms: number): string {
   const totalSeconds = Math.floor(ms / 1000);
@@ -86,11 +86,11 @@ export default function MeetingDetailScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1 },
   content: { padding: spacing[4], gap: spacing[3] },
-  honesty: { fontSize: 13, lineHeight: 18 },
+  honesty: { ...typeScale.caption },
   segment: { gap: 2 },
-  timestamp: { fontSize: 13, lineHeight: 18 },
-  text: { fontSize: 16, lineHeight: 24 },
+  timestamp: { ...typeScale.caption },
+  text: { ...typeScale.body },
   actions: { flexDirection: 'row', gap: spacing[2], padding: spacing[4] },
   action: { flex: 1 },
-  sheetBody: { fontSize: 16, lineHeight: 24 },
+  sheetBody: { ...typeScale.body },
 });

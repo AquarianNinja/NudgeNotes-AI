@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { useTheme } from '@/theme/theme-context';
-import { radii, spacing } from '@/theme/tokens';
+import {  radii, spacing, typeScale } from '@/theme/tokens';
 
 export type ModelCardProps = {
   name: string;
@@ -88,15 +88,11 @@ const styles = StyleSheet.create({
     gap: spacing[2],
   },
   name: {
-    fontSize: 17,
-    lineHeight: 22,
-    fontWeight: '600',
+    ...typeScale.heading, fontWeight: '600',
     flexShrink: 1,
   },
   laneChip: {
-    fontSize: 11,
-    lineHeight: 14,
-    fontWeight: '500',
+    ...typeScale.micro, fontWeight: '500',
   },
   factRow: {
     flexDirection: 'row',
@@ -104,16 +100,10 @@ const styles = StyleSheet.create({
     gap: spacing[3],
   },
   fact: {
-    fontSize: 13,
-    lineHeight: 18,
-  },
+    ...typeScale.caption, },
   band: {
-    fontSize: 15,
-    lineHeight: 20,
-    fontWeight: '500',
+    ...typeScale.callout, fontWeight: '500',
   },
   evidence: {
-    fontSize: 13,
-    lineHeight: 18,
-  },
+    ...typeScale.caption, },
 });
