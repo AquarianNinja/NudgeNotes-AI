@@ -1,6 +1,7 @@
 import { DarkTheme, DefaultTheme, Stack, SplashScreen, ThemeProvider as NavigationThemeProvider } from 'expo-router';
 import { useEffect } from 'react';
 import { ThemeProvider as AppThemeProvider, useTheme } from '@/theme/theme-context';
+import { AppStoreProvider } from '@/data/mock/store';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -33,6 +34,7 @@ function Shell() {
         <Stack.Screen name="library" options={{ headerShown: false }} />
         <Stack.Screen name="record" options={{ presentation: 'modal', title: 'Recording' }} />
         <Stack.Screen name="import" options={{ presentation: 'modal', title: 'Import audio' }} />
+        <Stack.Screen name="engine" options={{ presentation: 'modal', title: 'Choose engine' }} />
         <Stack.Screen name="meeting/[id]" options={{ title: 'Meeting' }} />
         <Stack.Screen name="gallery" options={{ title: 'Component gallery' }} />
         <Stack.Screen name="settings/keys" options={{ title: 'API keys' }} />
@@ -46,7 +48,9 @@ function Shell() {
 export default function RootLayout() {
   return (
     <AppThemeProvider>
-      <Shell />
+      <AppStoreProvider>
+        <Shell />
+      </AppStoreProvider>
     </AppThemeProvider>
   );
 }
