@@ -1,26 +1,19 @@
 import { Link, Stack } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { ListRow } from '@/components/ui/list-row';
 import { StateMessage } from '@/components/ui/state-message';
-import { mockMeetingsRepository } from '@/data/mock/mock-meetings';
-import type { Meeting } from '@/data/types';
+import { useAppStore } from '@/data/mock/store';
 import { useTheme } from '@/theme/theme-context';
 import { radii, shadows, spacing } from '@/theme/tokens';
 
 export default function LibraryScreen() {
   const { colors } = useTheme();
-  const [meetings, setMeetings] = useState<Meeting[] | null>(null);
+  const { meetings, loading, loadError, refresh, pendingRecordingId } = useAppStore();
 
   useEffect(() => {
-    let mounted = true;
-    mockMeetingsRepository.list().then((rows) => {
-      if (mounted) setMeetings(rows);
-    });
-    return () => {
-      mounted = false;
-    };
-  }, []);
+    refresh();
+  }, [refresh]);
 
   return (
     <View style={[styles.container, { backgroundColor: colors.bgBase }]}>
@@ -41,44 +34,74 @@ export default function LibraryScreen() {
         </View>
       </View>
 
-      {meetings && meetings.length === 0 ? (
+      {loadError ? (
+        <StateMessage
+          icon="⚠"
+          title="Could not load meetings"
+          message="Check the device storage and try again."
+          error
+          actionLabel="Retry"
+          onAction={refresh}
+        />
+      ) : loading ? (
+        <StateMessage icon="◌" title="Loading…" message="Fetching your meetings." />
+      ) : meetings.length === 0 ? (
         <StateMessage
           icon="◷"
           title="No meetings yet"
           message="Tap the record button to capture your first meeting."
         />
-      ) : null}
+      ) : (
+        <FlatList
+          data={meetings}
+          keyExtractor={(meeting) => meeting.id}
+          renderItem={({ item }) => (
+            <Link href={`/meeting/${item.id}`} asChild>
+              <ListRow
+                title={item.title}
+                subtitle={new Date(item.recordedAt).toLocaleString()}
+                badge={
+                  pendingRecordingId === item.id
+                    ? 'Processing'
+                    : item.transcript
+                      ? item.transcript.speakerAttributed
+                        ? 'Speakers'
+                        : 'Plain text'
+                      : 'Processing'
+                }
+              />
+            </Link>
+          )}
+          contentContainerStyle={styles.list}
+        />
+      )}
 
-      <FlatList
-        data={meetings ?? []}
-        keyExtractor={(meeting) => meeting.id}
-        renderItem={({ item }) => (
-          <ListRow
-            title={item.title}
-            subtitle={new Date(item.recordedAt).toLocaleString()}
-            badge={item.transcript ? (item.transcript.speakerAttributed ? 'Speakers' : 'Plain text') : 'Processing'}
-          />
-        )}
-        contentContainerStyle={styles.list}
-      />
-
-      <Link href="/record" asChild>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Start recording"
-          style={[styles.fab, { backgroundColor: colors.accentDefault }, shadows.fab]}
-        >
-          <Text style={[styles.fabIcon, { color: colors.accentOnAccent }]}>◉</Text>
-        </Pressable>
-      </Link>
+      <View style={styles.fabRow}>
+        <Link href="/import" asChild>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Import audio file"
+            style={[styles.fabSmall, { backgroundColor: colors.bgElevated, borderColor: colors.borderSubtle }]}
+          >
+            <Text style={[styles.fabSmallIcon, { color: colors.textPrimary }]}>＋</Text>
+          </Pressable>
+        </Link>
+        <Link href="/record" asChild>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Start recording"
+            style={[styles.fab, { backgroundColor: colors.accentDefault }, shadows.fab]}
+          >
+            <Text style={[styles.fabIcon, { color: colors.accentOnAccent }]}>◉</Text>
+          </Pressable>
+        </Link>
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
+  container: { flex: 1 },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -87,31 +110,32 @@ const styles = StyleSheet.create({
     paddingTop: spacing[6],
     paddingBottom: spacing[3],
   },
-  title: {
-    fontSize: 22,
-    lineHeight: 28,
-    fontWeight: '600',
-  },
-  headerActions: {
-    flexDirection: 'row',
-    gap: spacing[4],
-  },
-  list: {
-    padding: spacing[4],
-    gap: spacing[2],
-  },
-  fab: {
+  title: { fontSize: 22, lineHeight: 28, fontWeight: '600' },
+  headerActions: { flexDirection: 'row', gap: spacing[4] },
+  list: { padding: spacing[4], gap: spacing[2] },
+  fabRow: {
     position: 'absolute',
     bottom: spacing[6],
     right: spacing[5],
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing[2],
+  },
+  fabSmall: {
+    width: 48,
+    height: 48,
+    borderRadius: radii.full,
+    borderWidth: StyleSheet.hairlineWidth,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  fabSmallIcon: { fontSize: 20, lineHeight: 24 },
+  fab: {
     width: 64,
     height: 64,
     borderRadius: radii.full,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  fabIcon: {
-    fontSize: 26,
-    lineHeight: 30,
-  },
+  fabIcon: { fontSize: 26, lineHeight: 30 },
 });

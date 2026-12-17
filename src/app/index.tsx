@@ -11,12 +11,23 @@ export default function OnboardingScreen() {
   return (
     <View style={[styles.container, { backgroundColor: colors.bgBase }]}>
       <Text style={[styles.brand, { color: colors.textPrimary }]}>MinuteGlass</Text>
-      <Text style={[styles.lede, { color: colors.textSecondary }]}>
-        Meetings become transcripts you control. On your device, your engine, your key.
+      <Text style={[styles.lede, { color: colors.textPrimary }]}>
+        Meetings become transcripts you control.
       </Text>
+      <View style={styles.points}>
+        <Text style={[styles.point, { color: colors.textSecondary }]}>
+          ◈ On-device: transcribe without any network. Audio never leaves your phone.
+        </Text>
+        <Text style={[styles.point, { color: colors.textSecondary }]}>
+          ◈ Cloud: faster, speaker-labelled transcripts — only for recordings where you grant consent.
+        </Text>
+        <Text style={[styles.point, { color: colors.textSecondary }]}>
+          ◈ Your engine, your key: choose the transcription engine and bring your own API key. Keys stay in your device credential store.
+        </Text>
+      </View>
       <Text style={[styles.note, { color: colors.textSecondary }]}>
-        Full onboarding and consent flow arrive with the screen build. Nothing records and nothing
-        leaves your device in this build.
+        Recording starts only after you allow microphone access. Nothing records and nothing leaves
+        your device in this sample build.
       </Text>
       <Button label="Get started" onPress={() => router.replace('/library')} />
     </View>
@@ -26,26 +37,13 @@ export default function OnboardingScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
     justifyContent: 'center',
     gap: spacing[4],
     padding: spacing[5],
   },
-  brand: {
-    fontSize: 28,
-    lineHeight: 34,
-    fontWeight: '600',
-  },
-  lede: {
-    fontSize: 16,
-    lineHeight: 24,
-    textAlign: 'center',
-    maxWidth: 300,
-  },
-  note: {
-    fontSize: 13,
-    lineHeight: 18,
-    textAlign: 'center',
-    maxWidth: 300,
-  },
+  brand: { fontSize: 28, lineHeight: 34, fontWeight: '600' },
+  lede: { fontSize: 17, lineHeight: 22, fontWeight: '600' },
+  points: { gap: spacing[3] },
+  point: { fontSize: 16, lineHeight: 24 },
+  note: { fontSize: 13, lineHeight: 18 },
 });
