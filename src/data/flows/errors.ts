@@ -63,7 +63,7 @@ export const ERROR_RECOVERY: Record<ErrorClass, Recovery> = {
   },
 };
 
-const RETRYABLE_CLASSES: ErrorClass[] = ['transient', 'rate-limit', 'limit-exceeded'];
+export const RETRYABLE_CLASSES: ErrorClass[] = ['transient', 'rate-limit', 'limit-exceeded'];
 
 export class FlowError extends Error {
   readonly errorClass: ErrorClass;
@@ -76,7 +76,7 @@ export class FlowError extends Error {
     super(detail ? `${recovery.title} — ${detail}` : recovery.title);
     this.name = 'FlowError';
     this.errorClass = errorClass;
-    this.retryable = recovery.retryable;
+    this.retryable = RETRYABLE_CLASSES.includes(errorClass);
     this.recoveryTitle = recovery.title;
     this.recoveryText = recovery.text;
   }
