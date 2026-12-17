@@ -20,7 +20,7 @@ export function BottomSheet({ visible, title, onClose, children }: BottomSheetPr
         accessibilityRole="button"
         accessibilityLabel="Close sheet"
         onPress={onClose}
-        style={styles.backdrop}
+        style={[styles.backdrop, { backgroundColor: colors.bgBackdrop }]}
       />
       <View
         accessibilityViewIsModal
@@ -41,7 +41,6 @@ const styles = StyleSheet.create({
   backdrop: {
     position: 'absolute',
     top: 0, left: 0, right: 0, bottom: 0,
-    backgroundColor: 'rgba(0,0,0,0.4)',
   },
   sheet: {
     position: 'absolute',

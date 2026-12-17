@@ -14,6 +14,7 @@ export const lightColors = {
   feedbackWarning: '#B54708',
   borderSubtle: 'rgba(23,26,33,0.12)',
   focusRing: '#4F46E5',
+  bgBackdrop: 'rgba(0,0,0,0.4)',
 } as const;
 
 export const darkColors = {
@@ -32,6 +33,7 @@ export const darkColors = {
   feedbackWarning: '#FDB022',
   borderSubtle: 'rgba(242,243,247,0.14)',
   focusRing: '#818CF8',
+  bgBackdrop: 'rgba(0,0,0,0.55)',
 } as const;
 
 export type SemanticColors = { [K in keyof typeof lightColors]: string };
