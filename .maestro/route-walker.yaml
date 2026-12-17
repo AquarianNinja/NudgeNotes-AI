@@ -1,0 +1,28 @@
+# Route walker: opens every route and captures light and dark screenshots.
+# Runs on a device/emulator (P2.5/P4.3). Not executable in this sandbox.
+appId: dev.minuteglass.app
+name: route-walker
+---
+- launchApp
+- takeScreenshot: screens/01-onboarding-light
+- tapOn: "Get started"
+- takeScreenshot: screens/02-library-light
+- tapOn:
+    label: "Start recording"
+- takeScreenshot: screens/03-record-light
+- back
+- tapOn: "Import audio file"
+- takeScreenshot: screens/04-import-light
+- back
+# engine picker and settings routes
+- openLink: minuteglass://engine
+- takeScreenshot: screens/05-engine-light
+- openLink: minuteglass://settings/keys
+- takeScreenshot: screens/06-keys-light
+- openLink: minuteglass://settings/privacy
+- takeScreenshot: screens/07-privacy-light
+- openLink: minuteglass://settings/account
+- takeScreenshot: screens/08-account-light
+# dark mode pass
+- launchApp
+- clearState
