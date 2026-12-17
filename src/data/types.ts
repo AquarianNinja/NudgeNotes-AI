@@ -32,6 +32,7 @@ export type TranscriptVersion = {
   engineId: string;
   engineModelId: string;
   speakerAttributed: boolean;
+  speakers?: Speaker[];
   segments: Segment[];
 };
 
